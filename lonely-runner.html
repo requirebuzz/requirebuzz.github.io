@@ -1,0 +1,21 @@
+---
+layout: null
+research_note: true
+permalink: /results/lonely-runner-consecutive-speeds/
+note_date: '2026-11-28T19:55:40+09:00'
+problem: Wills and Cusick’s Lonely Runner Conjecture
+title: The Lonely Runner Conjecture with a Consecutive Speed Block
+description: The sharp lonely runner bound holds for every runner when all but at most three of the distinct integer speeds are consecutive.
+details: The note proves a special case of the Lonely Runner Conjecture. It also gives a range in which the number of additional speeds can grow with the length of the consecutive block. The fixed-three result uses exact finite verification, and the growing-range proof is analytic. The note is unrefereed.
+proof: https://gist.github.com/requirebuzz/3daac2b4be76f58644e2674da5563d1e
+reference: https://geodesic.mathdoc.fr/item/MOMA_1968__72_177428/
+reference_label: Read Wills’s original work
+---
+{% capture result_statement %}
+<p>Let <var>p</var> ≥ 3 and <var>h</var> ≥ 1 be integers. Suppose <var>p</var> + <var>h</var> runners start at the same point on a circle of circumference one, with distinct integer velocities that include <var>p</var> consecutive integers. If <var>h</var> ≤ 3, every runner has a time when its circular distance from each other runner is at least <span>1/(<var>p</var> + <var>h</var>)</span>. The times may differ between runners. The bound is sharp.</p>
+<p>For any fixed constant <var>C</var> with 0 &lt; <var>C</var> &lt; 1/4, the same conclusion holds for sufficiently large <var>p</var> whenever <var>h</var> ≤ <var>C</var> √(<var>p</var>/log <var>p</var>).</p>
+{% endcapture %}
+{% capture proof_idea %}
+<p>From the perspective of an additional runner, the absolute relative speeds of the consecutive block form a translated interval of consecutive integers. For large blocks, times near reduced rational numbers provide a set whose measure exceeds the total time excluded by the other speeds. For the remaining small blocks, interval estimates reduce the unbounded speeds to finitely many cases, which the accompanying Python program checks using exact arithmetic.</p>
+{% endcapture %}
+{% include_relative _note.html %}
