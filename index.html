@@ -1,5 +1,39 @@
-<!DOCTYPE html>
-<html>
-  <head><meta charset="utf-8"><title>My Page</title></head>
-  <body><h1>Hello, GitHub Pages!</h1></body>
+---
+layout: null
+title: Mathematics Research Notes
+description: Proofs, counterexamples and corrections by requirebuzz, with links to the original problems and full research notes.
+---
+<!doctype html>
+<html lang="en">
+{% include_relative _head.html %}
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="container bar-content">
+      <a class="wordmark" href="{{ '/' | relative_url }}">requirebuzz</a>
+      <a class="profile-link" href="https://github.com/requirebuzz">GitHub profile</a>
+    </div>
+  </header>
+  <main class="container main-content" id="main">
+    <div class="intro">
+      <h1>Mathematics Research Notes</h1>
+      <p class="lead">Proofs, counterexamples and corrections, with links to the original problems and full notes.</p>
+    </div>
+    {% assign notes = site.pages | where: 'research_note', true | sort: 'note_date' | reverse %}
+    <ul class="note-list">
+      {% for note in notes %}
+      <li>
+        <article class="entry">
+          <div class="entry-meta">
+            <p class="subject">{{ note.problem | escape }}</p>
+            <time datetime="{{ note.note_date | date: '%Y-%m-%d' }}">{{ note.note_date | date: '%-d %B %Y' }}</time>
+          </div>
+          <h2><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h2>
+          <p>{{ note.description | escape }}</p>
+        </article>
+      </li>
+      {% endfor %}
+    </ul>
+  </main>
+</body>
 </html>
