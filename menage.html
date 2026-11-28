@@ -11,4 +11,27 @@ proof: https://gist.github.com/requirebuzz/9b8691c483deeec1b7e6197abb7e08f1
 reference: https://oeis.org/A000181
 reference_label: Read the original conjecture at OEIS A000181
 ---
+{% capture result_statement %}
+<p>Let <var>A</var>(<var>n</var>) be the number of permutations of the labels 0 through <var>n</var> − 1 with exactly four hits. Position <var>i</var> is a hit if its label is <var>i</var> or <var>i</var> + 1 modulo <var>n</var>. For every integer <var>n</var> ≥ 4 and every prime <var>p</var> &gt; 3, the congruence in OEIS A000181 holds.</p>
+<div class="formula-display">
+  <math display="block">
+    <semantics>
+      <mrow><mi>A</mi><mo>(</mo><mi>n</mi><mo>+</mo><mn>2</mn><mi>p</mi><mo>)</mo><mo>+</mo><mn>2</mn><mi>A</mi><mo>(</mo><mi>n</mi><mo>+</mo><mi>p</mi><mo>)</mo><mo>+</mo><mi>A</mi><mo>(</mo><mi>n</mi><mo>)</mo><mo>≡</mo><mn>0</mn><mspace width="0.55em"/><mo>(</mo><mtext>mod</mtext><mspace width="0.2em"/><mi>p</mi><mo>)</mo><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">A(n+2p)+2A(n+p)+A(n)\equiv 0\pmod{p}.</annotation>
+    </semantics>
+  </math>
+</div>
+<p>More generally, let <var>U</var><sub><var>n</var></sub>(<var>t</var>) be the polynomial that counts permutations by their number of hits. The note proves the following identity in the polynomial ring modulo <var>m</var> for all integers <var>n</var>, <var>m</var> ≥ 2, with <var>q</var> = (<var>t</var> − 1)<sup><var>m</var></sup>.</p>
+<div class="formula-display">
+  <math display="block">
+    <semantics>
+      <mrow><msub><mi>U</mi><mrow><mi>n</mi><mo>+</mo><mn>2</mn><mi>m</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>−</mo><mn>2</mn><mi>q</mi><msub><mi>U</mi><mrow><mi>n</mi><mo>+</mo><mi>m</mi></mrow></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>+</mo><msup><mi>q</mi><mn>2</mn></msup><msub><mi>U</mi><mi>n</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>.</mo></mrow>
+      <annotation encoding="application/x-tex">U_{n+2m}(t)-2qU_{n+m}(t)+q^2U_n(t)=0.</annotation>
+    </semantics>
+  </math>
+</div>
+{% endcapture %}
+{% capture proof_idea %}
+<p>Mark compatible hits as disjoint edges on a cycle and group the resulting rook expansion by the number of unmarked positions. In the second difference, a binomial-coefficient factor multiplied by the factorial of the unmarked positions supplies a factor of <var>m</var>. At <var>m</var> = <var>p</var>, the reduction <var>q</var> ≡ <var>t</var><sup><var>p</var></sup> − 1 modulo <var>p</var> lets the coefficient of <var>t</var><sup>4</sup> give the four-hit congruence.</p>
+{% endcapture %}
 {% include_relative _note.html %}

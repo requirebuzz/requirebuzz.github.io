@@ -18,7 +18,18 @@
       <h1>{{ page.title | escape }}</h1>
       <p class="date"><time datetime="{{ page.note_date | date: '%Y-%m-%d' }}">{{ page.note_date | date: '%-d %B %Y' }}</time></p>
       <p class="lead">{{ page.description | escape }}</p>
-      <p>{{ page.details | escape }}</p>
+      {% if result_statement %}
+        <section class="note-section" aria-labelledby="result">
+          <h2 id="result">Result</h2>
+          {{ result_statement }}
+        </section>
+        <section class="note-section" aria-labelledby="proof-idea">
+          <h2 id="proof-idea">Proof idea</h2>
+          {{ proof_idea }}
+        </section>
+      {% else %}
+        <p>{{ page.details | escape }}</p>
+      {% endif %}
       <div class="note-links">
         <a class="proof-link" href="{{ page.proof }}">Read the proof on GitHub Gist</a>
         <a href="{{ page.reference }}">{{ page.reference_label | escape }}</a>
