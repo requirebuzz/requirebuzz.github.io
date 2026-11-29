@@ -1,0 +1,29 @@
+---
+layout: null
+research_note: true
+permalink: /results/wide-schubert-z-polynomials/
+note_date: '2026-11-29T22:47:44+09:00'
+problem: 'Alexandersson’s real-rootedness conjecture for Schubert (nested) matroid Z-polynomials'
+title: Real Zeros of Schubert Z Polynomials for Wide Ferrers Boards
+description: Explicit width conditions give simple negative zeros in every rank, including a family with ten unrestricted terminal rows.
+proof: https://gist.github.com/requirebuzz/339a4d0b30d92e13b806fab3e0b50699
+reference: https://www.symmetricfunctions.com/schubertMatroidZ.htm
+reference_label: Alexandersson’s Motzkin-path formula and Schubert matroid notes
+---
+{% capture result_statement %}
+<p>Let λ = (λ<sub>1</sub> ≥ ⋯ ≥ λ<sub><var>n</var></sub> ≥ 1) be a positive partition, and let <var>M</var><sub>λ</sub> be its rank-<var>n</var> Schubert matroid. Its associated Ferrers board has <var>m</var> = <var>n</var> − 1 rows of widths <var>w</var><sub><var>i</var></sub> = λ<sub><var>i</var>+1</sub> − 1. Each of the following conditions guarantees that <var>Z</var><sub><var>M</var><sub>λ</sub></sub> has <var>n</var> distinct negative zeros.</p>
+<p><strong>Theorem 1: all rows sufficiently wide.</strong> For <var>n</var> ≥ 2, it is enough that the smallest width satisfy</p>
+<p><var>w</var><sub><var>m</var></sub> ≥ <var>m</var> − 1 + ⌈4<var>m</var><sup>2</sup><var>n</var><sup>5/2</sup>⌉.</p>
+<p>The other widths have no upper bound or ratio restriction.</p>
+<p><strong>Theorem 2: ten unrestricted terminal rows.</strong> For <var>n</var> ≥ 20, put <var>p</var> = <var>n</var> − 11. It is enough that</p>
+<p><var>w</var><sub><var>p</var></sub> ≥ <var>m</var> − 1 + ⌈16384<var>p</var><var>m</var><var>n</var><sup>5/2</sup>⌉.</p>
+<p>The last ten widths, in rows <var>p</var> + 1 through <var>m</var>, may be any nonnegative integers consistent with the Ferrers condition.</p>
+<p>Both theorems also locate the zeros of the gamma polynomial Γ. Let <var>r</var><sub>1</sub> &lt; ⋯ &lt; <var>r</var><sub><var>d</var></sub> &lt; 0 be the zeros of the empty-board Motzkin polynomial <var>G</var><sub><var>n</var></sub>, where <var>d</var> = ⌊<var>n</var>/2⌋. Then Γ has exactly one zero in each interval (<var>r</var><sub><var>i</var></sub>, <var>r</var><sub><var>i</var>+1</sub>) and one in (<var>r</var><sub><var>d</var></sub>, 0).</p>
+<p>The proofs take <a href="https://www.symmetricfunctions.com/schubertMatroidZ.htm">Alexandersson’s publicly posted, unpublished Motzkin-path formula</a> as an external theorem. These are sufficient conditions for partial families; the <a href="https://www.symmetricfunctions.com/realRootedOpenProblems.htm">general Schubert matroid conjecture</a> remains open. Adjoining coloops preserves real-rootedness, but may introduce repeated zeros at −1.</p>
+{% endcapture %}
+{% capture proof_idea %}
+<p>Group decreasing rook placements by their chosen columns. Their allowed row sets form principal order ideals. At a zero of the empty-board gamma polynomial, Legendre polynomial estimates control the contribution of a Motzkin excursion that stays above zero. An insertion-counting argument bounds all placements missing required rows, so their combined contribution cannot reverse the sign. This proves Theorem 1 analytically.</p>
+<p>For Theorem 2, an exact certificate shows that every relevant principal-ideal average for the last ten rows is at least one quarter of the full-row contribution. Substituting <var>n</var> = 20 + <var>u</var> reduces the claim for all <var>u</var> ≥ 0 to coefficient inequalities. Integer Bernstein subdivision verifies all 1,024 principal ideals on 26 leaf intervals, with maximum subdivision depth two. Independent Motzkin dynamic programming checks the ratio formula in 114 cases. The proof uses no floating-point root approximation.</p>
+<p><a href="{{ '/verify-wide-schubert.py' | relative_url }}">Download the exact Python verifier</a>. The full manuscript explains why the finite certificate covers every rank in Theorem 2, and gives an exact counterexample to a stronger termwise sign condition.</p>
+{% endcapture %}
+{% include_relative _note.html %}
