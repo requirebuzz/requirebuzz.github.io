@@ -1,0 +1,83 @@
+# The Erdős–Lovász cover number at uniformity six
+
+29 November 2026
+
+For a hypergraph $H$, write $\tau(H)$ for the minimum number of vertices meeting every edge. Let $g(r)$ be the minimum number of edges in an $r$-uniform pairwise intersecting hypergraph with $\tau(H)=r$.
+
+**Theorem.** $g(6)=17$.
+
+Barát proved that eighteen lines are necessary and sufficient when the family is restricted to the projective plane $\mathrm{PG}(2,5)$ [2, Corollary 7.5]. The construction below takes place in an unrestricted hypergraph. The lower bound is computer-assisted. Its finite checks and the data for the upper bound are supplied with this note.
+
+## An explicit 17-edge family
+
+Use vertices $1,\ldots,27$, with one edge per line.
+
+```text
+1 2 3 4 5 21
+1 6 7 8 9 22
+2 6 10 11 12 23
+2 7 13 14 15 24
+3 8 10 16 17 24
+4 7 11 16 18 25
+3 9 11 13 19 26
+1 12 13 17 20 25
+5 9 14 17 18 23
+8 12 15 18 19 21
+4 10 14 19 20 22
+5 6 15 16 20 26
+2 5 8 19 25 27
+3 6 14 21 25 27
+1 11 18 20 24 27
+9 10 15 21 25 27
+4 7 12 17 26 27
+```
+
+The 136 edge pairs have intersection sizes 1, 2 and 3 with multiplicities 125, 10 and 1, respectively. The supplied Python verifier lists all 80,730 five-element subsets and checks that each is disjoint from some edge. A smaller cover could be extended to a five-element cover. An edge itself is a cover because the family is intersecting. Hence the cover number is six.
+
+One way to obtain the first twelve edges is to delete one label from a noncyclic Steiner triple system of order 13 and retain the twenty triples that avoid that label. Add six two-element supports for the pairs that lose their triple. Regard the twelve remaining labels as edge indices and the supports as vertices. The other five edges come from five covers of that twelve-edge family and share the new vertex 27. The explicit list above suffices to verify the construction.
+
+## A covering lemma for eleven edges
+
+**Lemma.** Every 6-uniform intersecting family with at most eleven edges has a cover of size at most four.
+
+At most eight edges can be covered by pairing edges and taking their intersections, with one vertex for an unpaired edge. With nine edges, some vertex has degree at least three, since an edge has only six vertices and meets eight others. Choose such a vertex and pair the remaining edges.
+
+For ten edges, a vertex of degree at least four gives the result. Suppose the maximum degree is three and there is no four-vertex cover. Choose a degree-three vertex with incident edge labels $A$, where $|A|=3$. The seven remaining edges cannot have a three-vertex cover. A vertex of residual degree at least three would give such a cover by pairing the remaining at most four edges. Thus the seven edges have maximum degree two. Each of their six vertices is required to meet a different one of the other six edges. In particular every vertex of the residual family has degree two there. This holds for every choice of $A$. The distinct degree-three supports therefore form a linear intersecting triple system. A distinct triple meets $A$ in one label, and a degree-two support cannot cross from $A$ to its complement. Covering the 21 crossing label pairs requires at least eleven other triple supports. A linear intersecting triple system on ten labels has at most seven triples. If a label has degree at least four, all triples must contain it, giving at most four triples. Otherwise a fixed triple meets at most six other triples. This contradiction handles ten edges.
+
+For eleven edges, degree at least five reduces the problem to at most six edges after choosing that vertex. For maximum degree at most three, let $T$ be the set of distinct degree-three supports on the eleven edge labels. For each label $i$, let $a_i$ count the triples containing it and $c_i$ count the distinct neighboring labels in those triples. The original edge needs at least $a_i+10-c_i$ vertices, since each label pair outside the triples needs its own degree-two point. Consequently $c_i-a_i\ge4$. Three disjoint triples give a cover by their three vertices and the intersection of the two leftover edges. There must be two disjoint triples. Otherwise, deleting the edges indexed by a fixed triple leaves eight pairwise intersecting edges of maximum degree two, which is impossible in a 6-uniform family. Existence of a triple follows already from the intersection requirements on any one of the eleven edges.
+
+The first C++ verifier rules out this triple system. Fix two disjoint triples to be $\{0,1,2\}$ and $\{3,4,5\}$. Up to relabeling, a triple through label 6 is $\{0,6,7\}$, $\{0,1,6\}$ or $\{0,3,6\}$. A triple wholly outside the two fixed triples is forbidden. For a deficient label $i$, any valid completion must include a triple through $i$ giving two presently unseen neighbors. Indeed, if $k$ new triples supply $n$ new neighbors, a deficit $d>0$ requires $n-k\ge d$. Hence at least $d$ available triples must each contain two presently unseen neighbors, and at least $2d$ such neighbors must be available. The search branches on the first such added triple in a fixed order and forbids a matching of size three. The three roots give 37,291, 28,119 and 41,254 search states, with no solution.
+
+Finally suppose the maximum degree is four. Remove the four edges through a degree-four vertex $x$. If the seven residual edges have no three-vertex cover, they again have maximum degree two and their points correspond exactly to the pairs of their seven labels, the edges of $K_7$. Each removed edge determines an edge cover of $K_7$ of size at most five. Each graph edge is in at most two of the four edge covers because its original point already has residual degree two. The first C++ program checks that some four-edge cover meets all four edge covers in this situation. To enumerate them, shrink them to inclusion-minimal edge covers. These are star forests, with component sizes $3,2,2$, $5,2$ or $4,3$. There are 840 minimal covers of the allowed sizes and 315 four-edge covers. Fix the first cover up to relabeling and order the other three, allowing repetitions. There are 46,594,618, 39,006,310 and 39,876,758 admissible choices, respectively. In every case a four-edge cover meets all four. The corresponding four original vertices cover both the residual and the removed edges. This proves the lemma.
+
+The lemma rules out all families with at most fifteen edges and cover number six. A family of size twelve or thirteen has a vertex of degree at least three. A family of size fourteen or fifteen has a vertex of degree at least four. These claims follow by counting edge pairs, using $\sum_v \binom{d(v)}2\ge\binom{|H|}2$ and $\sum_v d(v)=6|H|$. Choosing the vertex leaves at most eleven edges.
+
+## Excluding sixteen edges
+
+Suppose $H$ has sixteen edges and cover number six. The lemma gives maximum degree at most four. No edge has a degree-one vertex, because deleting it from the edge would give a five-vertex cover.
+
+For an edge $e$, let $h_e$ be its number of degree-four vertices. Meeting the other fifteen edges requires $h_e\ge3$, since its six vertices can contribute at most $12+h_e$ incidences with other edges. Let $s$ count the degree-four vertices. The number of their pairs in a common edge, counted with multiplicity, is at most
+```math
+\sum_e \binom{h_e}{2}\le\sum_e(4h_e-9)=16s-144.
+```
+Since $\binom{s}{2}>16s-144$ for every integer $s$, some two degree-four vertices $x,y$ share no edge. Write $A,B$ for the four edges through each, and $R$ for the eight remaining edges. Then $\tau(R)=4$. A residual vertex of degree at least four would allow a three-vertex cover of $R$, so its maximum degree is at most three.
+
+Each edge in $A\cup B$ meets all edges in $R$, and hence contains at least four residual points. As the residual degree sum is 48 and the total degree is at most four, the residual point count $n$ satisfies $4n-48\ge32$. The full number $N$ of nonisolated points is at most 30. For degrees $2\le d\le4$, $\binom d2\le5d/2-4$, so $120\le240-4N$. The possible range of $n$ is therefore 20 through 28.
+
+The second C++ verifier enumerates the eight-edge residual families and checks their possible attachments. The residual degree-three supports are pairwise intersecting triples, with multiplicities allowed. Two disjoint triples, together with the intersection of the last two edges, would cover $R$ in three vertices. Conversely, under the pairwise intersection constraint on the triples, three supports of size at most three cover at most seven labels. Each label must belong to a triple, since six supports of size at most two cannot connect it to seven other labels. List the multisets of triples by fixing one triple and generating extensions in order. Add a pair support for each missing label pair. Then distribute unused incidences as extra pairs and singletons to reach six points in each edge. Canonical forms use relabeling of the eight labels and preserve support multiplicity. The search records 128 triple types at the enumeration stage and 463 complete residual types.
+
+For each $e\in A\cup B$, choose an inclusion-minimal cover $F_e\subseteq e\cap V(R)$ of $R$. It has four or five elements, and a residual point of degree $j$ can occur in at most $4-j$ of these sets. Within either group of four, no four-point cover of $R$ can meet all four selected sets, since adding the other group's center would yield a five-point cover of $H$.
+
+The verifier lists all groups of four minimal covers satisfying these conditions. At each step, it takes a four-point cover still meeting every chosen set and branches on the first remaining selected set that avoids it. With one selection left, the candidate must avoid the union of all such four-point covers. The program enumerates 69,961 multisets across 176 residual types that admit at least one such group. It compares groups for every residual type using the joint point capacities, including two copies of the same group where permitted. In every compatible pair, some four-point cover of $R$ misses exactly one selected set in each group. The two corresponding original edges intersect. Add a point of their intersection to cover $H$ in at most five vertices. Thus sixteen edges are impossible, completing the proof.
+
+## Reproduction
+
+[Download the complete verification ZIP](https://requirebuzz.github.io/erdos-lovasz-g6-verification.zip). The two C++ files use only the C++20 standard library. The second program can be run as eight independent shards. See the included README for commands and expected counts. The upper-bound checker uses only the Python standard library and the explicit edge list.
+
+## References
+
+1. P. Erdős and L. Lovász, “Problems and results on 3-chromatic hypergraphs and some related questions,” in *Infinite and Finite Sets*, Colloquia Mathematica Societatis János Bolyai 10, North-Holland, 1975, pp. 609–627. [Problem context](https://www.erdosproblems.com/21).
+2. J. Barát, “Intersecting and 2-intersecting hypergraphs with maximal covering number: the Erdős–Lovász theme revisited,” *Journal of Combinatorial Designs* 29 (2021), 193–209. [arXiv:2011.04444](https://arxiv.org/abs/2011.04444).
+3. M. Bućić, V. Jain and V. Sivashankar, “Intersecting hypergraphs with large cover number,” *Combinatorial Theory* 6 (2026), no. 3. [Article](https://escholarship.org/uc/item/5zp2t8zc).
+
+**Provenance.** ChatGPT generated the proof and prepared this exposition at the request of the person sharing it.
