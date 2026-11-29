@@ -2,28 +2,33 @@
 layout: null
 research_note: true
 permalink: /results/gessel-zhuang-small-rows/
-note_date: '2026-11-30T00:12:00+09:00'
+note_date: '2026-11-30T01:34:00+09:00'
 problem: 'Gessel–Zhuang Conjecture 7.1: two-sided permutation statistics'
-title: Small Fixed-Statistic Rows in the Gessel–Zhuang Conjecture
-description: All-size real-rootedness, with simple negative nonzero roots, for the smallest ordinary-peak, left-peak, up-down-run, and birun rows. The full conjecture is not proved.
+title: Eventual Real-Rootedness of Every Fixed Gessel–Zhuang Row
+description: For all seven families of Conjecture 7.1, every fixed conditioning value gives real-rooted rows for all sufficiently large sizes, with simple negative nonzero roots. The full conjecture remains open in this work.
 proof: https://gist.github.com/requirebuzz/f728305755e1568990ffaa8c273bee71
 reference: https://arxiv.org/abs/2306.15785
 reference_label: Gessel and Zhuang, Two-sided permutation statistics via symmetric functions, Conjecture 7.1
 ---
 {% capture result_statement %}
-<p>For every admissible permutation size, the following cases of Conjecture 7.1 in Ira M. Gessel and Yan Zhuang's <em>Two-sided permutation statistics via symmetric functions</em> have real-rooted row polynomials:</p>
+<p>For each of the seven families (a)–(g) in Ira M. Gessel and Yan Zhuang's Conjecture 7.1, and every fixed conditioning statistic value <em>k</em>, there is a threshold <em>N(k)</em> such that the corresponding row polynomial is real-rooted for every permutation size <em>n</em> at least <em>N(k)</em>.</p>
+<p><strong>The order of quantifiers is: for every fixed <em>k</em>, there exists <em>N(k)</em>, and then every <em>n</em> at least <em>N(k)</em>.</strong> Every nonzero root is simple and negative; a root at zero, when present, is simple. Identically zero rows are excluded from the root assertions. No explicit threshold, threshold uniform in <em>k</em>, or proof for all admissible sizes and values is claimed.</p>
+<p>The seven families condition on ordinary peaks in (a) and (d), left peaks in (b) and (c), up-down runs in (e) and (f), and biruns in (g). The exponent is the inverse permutation's ordinary peak number plus one in (a), (c), (e), and (g), or its left peak number in (b), (d), and (f).</p>
+<p>The main manuscript, <em>Eventual real-rootedness of every fixed row in the Gessel–Zhuang conjecture</em>, is included in the linked public Gist. It also identifies the limiting positions of the roots closest to zero using Mittag–Leffler functions.</p>
+<h3>Companion result for every admissible size</h3>
+<p>The earlier <em>Small fixed-statistic rows in the Gessel–Zhuang conjecture</em> remains in the same Gist and proves all-size real-rootedness for:</p>
 <ul>
   <li>Ordinary peak number 0 or 1: parts (a) and (d).</li>
   <li>Left peak number 0 or 1: parts (b) and (c).</li>
   <li>Up-down run number 1, 2, or 3: parts (e) and (f).</li>
   <li>Birun number 1 or 2: part (g).</li>
 </ul>
-<p>A row sums a monomial over all permutations with the stated fixed statistic. The exponent is the ordinary peak number of the inverse permutation plus one in parts (a), (c), (e), and (g); it is the left peak number of the inverse in parts (b), (d), and (f). Every nonzero root of each nonzero row covered here is simple and negative. If zero is a root, it is simple. Empty rows are identically zero and excluded from these root assertions.</p>
-<p>The result holds for every admissible size, without a finite upper bound. Values outside the listed ranges, and hence the full conjecture, are not proved in this note.</p>
+<p>These companion results include small sizes that the eventual theorem alone does not cover. The full all-size, all-value conjecture is not proved here.</p>
 {% endcapture %}
 {% capture proof_idea %}
-<p>Signed words on three letters with increasing, decreasing, increasing blocks represent each permutation with one left peak exactly four times. Four signed letters with decreasing, increasing, decreasing, increasing blocks represent each permutation with one ordinary peak exactly eight times. The remaining contributions come from elementary boundary rows. Exact transfer matrices give cubic and quartic characteristic polynomials.</p>
-<p>For negative arguments, the characteristic roots yield oscillatory formulas with strictly monotone phases. At the required integer phase multiples, explicit amplitude inequalities show that subtracting the boundary rows preserves alternating signs. The degree bounds and endpoint leading coefficients then locate every nonzero root in a different negative interval. The three-up-down-run case is obtained by an additional binary-row subtraction, with uniform bounds from size eight onward and explicit exact checks of the five smaller nonempty cases.</p>
-<p>The enumerative formulas belong to the existing framework of Gessel–Zhuang and enriched order polynomials of Fulman–Petersen. The claim here is the stated all-size root theorem; priority over literature not examined is not asserted. Direct permutation enumeration, independent signed-word calculations, symbolic matrix inversion, and finite exact root counts corroborate the proof. No formal proof-assistant certificate or external peer review is claimed.</p>
+<p>General signed-word generating functions give exact row extraction formulas. The leading contribution uses a fixed alphabet size, while lower-alphabet contributions have coefficients polynomial in the permutation size with controlled degrees.</p>
+<p>Near zero, rescaling the variable by a power of the size gives locally uniform Mittag–Leffler limits. A theorem of Popov and Sedletskii supplies simple negative limiting roots and separating intervals. Away from that shrinking neighborhood, a uniform dominant-conjugate-pair estimate preserves alternating signs at monotone phase points. Matching the two interval counts and the exact polynomial degree locates every root. The estimates include the transition between the two regimes and the unbounded negative tail.</p>
+<p>The signed-word and enriched-order-polynomial framework is drawn from Gessel–Zhuang and Fulman–Petersen. The claimed contribution is the fixed-value eventual root theorem and its root-scaling consequence. Priority over literature not examined is not asserted.</p>
+<p>The proof has undergone internal mathematical audit, independent direct permutation and signed-word checks, and exact symbolic checks. Finite computations support the formulas; the all-size conclusion follows from the analytic proof. No formal proof-assistant certificate or external peer review is claimed.</p>
 {% endcapture %}
 {% include_relative _note.html %}
