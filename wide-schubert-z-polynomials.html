@@ -3,14 +3,17 @@ layout: null
 research_note: true
 permalink: /results/wide-schubert-z-polynomials/
 note_date: '2026-11-29T22:47:44+09:00'
+last_modified_at: '2026-11-29T23:46:27+09:00'
 problem: 'Alexandersson’s real-rootedness conjecture for Schubert (nested) matroid Z-polynomials'
-title: Real Zeros of Schubert Z Polynomials for Wide Ferrers Boards
-description: Explicit width conditions give simple negative zeros in every rank, including a family with ten unrestricted terminal rows.
+title: Real Zeros of Schubert Z Polynomials — Wide Boards and One-Column Families
+description: Explicit width conditions and cubic rank bounds give simple negative zeros and strict gamma interlacing for families of Schubert matroids.
 proof: https://gist.github.com/requirebuzz/339a4d0b30d92e13b806fab3e0b50699
 reference: https://www.symmetricfunctions.com/schubertMatroidZ.htm
 reference_label: Alexandersson’s Motzkin-path formula and Schubert matroid notes
 ---
 {% capture result_statement %}
+<p class="date">Updated <time datetime="2026-11-29T23:46:27+09:00">29 November 2026 (JST)</time> with cubic rank bounds for one-column boards.</p>
+<h3>Wide Ferrers boards</h3>
 <p>Let λ = (λ<sub>1</sub> ≥ ⋯ ≥ λ<sub><var>n</var></sub> ≥ 1) be a positive partition, and let <var>M</var><sub>λ</sub> be its rank-<var>n</var> Schubert matroid. Its associated Ferrers board has <var>m</var> = <var>n</var> − 1 rows of widths <var>w</var><sub><var>i</var></sub> = λ<sub><var>i</var>+1</sub> − 1. Each of the following conditions guarantees that <var>Z</var><sub><var>M</var><sub>λ</sub></sub> has <var>n</var> distinct negative zeros.</p>
 <p><strong>Theorem 1: all rows sufficiently wide.</strong> For <var>n</var> ≥ 2, it is enough that the smallest width satisfy</p>
 <p><var>w</var><sub><var>m</var></sub> ≥ <var>m</var> − 1 + ⌈4<var>m</var><sup>2</sup><var>n</var><sup>5/2</sup>⌉.</p>
@@ -19,11 +22,41 @@ reference_label: Alexandersson’s Motzkin-path formula and Schubert matroid not
 <p><var>w</var><sub><var>p</var></sub> ≥ <var>m</var> − 1 + ⌈16384<var>p</var><var>m</var><var>n</var><sup>5/2</sup>⌉.</p>
 <p>The last ten widths, in rows <var>p</var> + 1 through <var>m</var>, may be any nonnegative integers consistent with the Ferrers condition.</p>
 <p>Both theorems also locate the zeros of the gamma polynomial Γ. Let <var>r</var><sub>1</sub> &lt; ⋯ &lt; <var>r</var><sub><var>d</var></sub> &lt; 0 be the zeros of the empty-board Motzkin polynomial <var>G</var><sub><var>n</var></sub>, where <var>d</var> = ⌊<var>n</var>/2⌋. Then Γ has exactly one zero in each interval (<var>r</var><sub><var>i</var></sub>, <var>r</var><sub><var>i</var>+1</sub>) and one in (<var>r</var><sub><var>d</var></sub>, 0).</p>
-<p>The proofs take <a href="https://www.symmetricfunctions.com/schubertMatroidZ.htm">Alexandersson’s publicly posted, unpublished Motzkin-path formula</a> as an external theorem. These are sufficient conditions for partial families; the <a href="https://www.symmetricfunctions.com/realRootedOpenProblems.htm">general Schubert matroid conjecture</a> remains open. Adjoining coloops preserves real-rootedness, but may introduce repeated zeros at −1.</p>
+<p>The wide-board proofs take <a href="https://www.symmetricfunctions.com/schubertMatroidZ.htm">Alexandersson’s publicly posted, unpublished Motzkin-path formula</a> as an external theorem. Adjoining coloops preserves real-rootedness, but may introduce repeated zeros at −1.</p>
+
+<h3>One-column boards: cubic sufficient conditions</h3>
+<p>For <var>n</var> ≥ 2 and 0 ≤ <var>h</var> ≤ <var>n</var> − 1, set λ = (2<sup><var>h</var>+1</sup>, 1<sup><var>n</var>−<var>h</var>−1</sup>), meaning <var>h</var> + 1 parts equal to 2 and <var>n</var> − <var>h</var> − 1 parts equal to 1. Let <var>M</var><sub><var>n</var>,<var>h</var></sub> be the rank-<var>n</var> Schubert matroid on [<var>n</var> + 2] whose bases {<var>j</var><sub>1</sub> &lt; ⋯ &lt; <var>j</var><sub><var>n</var></sub>} satisfy <var>j</var><sub><var>i</var></sub> ≥ <var>i</var> + 2 − λ<sub><var>i</var></sub>. Its Ferrers board has one column of height <var>h</var>, with the remaining rows empty.</p>
+<p>Write Γ<sub><var>n</var>,<var>h</var></sub> for its gamma polynomial, defined by</p>
+<p><var>Z</var><sub><var>M</var><sub><var>n</var>,<var>h</var></sub></sub>(<var>z</var>) = (1 + <var>z</var>)<sup><var>n</var></sup> Γ<sub><var>n</var>,<var>h</var></sub>(<var>z</var>/(1 + <var>z</var>)<sup>2</sup>).</p>
+<p>The comparison polynomial is <var>G</var><sub><var>n</var></sub>(<var>y</var>) = ∑<sub><var>k</var>=0</sub><sup>⌊<var>n</var>/2⌋</sup> binom(<var>n</var>, 2<var>k</var>) Cat<sub><var>k</var></sub> <var>y</var><sup><var>k</var></sup>, where Cat<sub><var>k</var></sub> = binom(2<var>k</var>, <var>k</var>)/(<var>k</var> + 1) is the Catalan number.</p>
+<p><strong>Prefix condition.</strong> It is sufficient that</p>
+<p><var>h</var> ≥ 1 and <var>n</var> ≥ 16<var>h</var><sup>3</sup>.</p>
+<p><strong>Condition from either end.</strong> Put <var>d</var> = min(<var>h</var>, <var>n</var> − 1 − <var>h</var>). It is sufficient that</p>
+<p><var>d</var> ≥ 1 and <var>n</var> ≥ 64<var>d</var><sup>3</sup>.</p>
+<p>Under either condition, let <var>q</var> = ⌊<var>n</var>/2⌋. The zeros <var>g</var><sub><var>i</var></sub> of <var>G</var><sub><var>n</var></sub> and γ<sub><var>i</var></sub> of Γ<sub><var>n</var>,<var>h</var></sub>, in increasing order, satisfy strict interlacing:</p>
+<p><var>g</var><sub>1</sub> &lt; γ<sub>1</sub> &lt; <var>g</var><sub>2</sub> &lt; γ<sub>2</sub> &lt; ⋯ &lt; <var>g</var><sub><var>q</var></sub> &lt; γ<sub><var>q</var></sub> &lt; 0.</p>
+<p>Consequently, <var>Z</var><sub><var>M</var><sub><var>n</var>,<var>h</var></sub></sub> has exactly <var>n</var> distinct negative zeros. These conditions allow unbounded height. At <var>h</var> = <var>n</var> − 1, the same conclusions hold for every <var>n</var> ≥ 2. At <var>h</var> = 0, Γ<sub><var>n</var>,0</sub> = <var>G</var><sub><var>n</var></sub> and the Z polynomial still has <var>n</var> distinct negative zeros; strict interlacing of identical polynomials is not asserted.</p>
+<p><strong>Known central-height corollary.</strong> For every <var>h</var> ≥ 1 and <var>n</var> = 2<var>h</var> + 1, the same strict gamma interlacing and distinct-negative-zero conclusions hold. In this case Γ<sub>2<var>h</var>+1,<var>h</var></sub> is the arithmetic mean of <var>G</var><sub>2<var>h</var>+1</sub> and the gamma polynomial of the uniform matroid <var>U</var><sub>2<var>h</var>+1,2<var>h</var>+3</sub>, with subscripts denoting rank and ground-set size. This is a consequence of <a href="https://arxiv.org/html/2609.07636v1">Xie–Zhang, Theorem 1.3(ii)</a>. The manuscript also gives an independent differential identity and proof; the corollary is not claimed as a new real-rootedness result.</p>
+<p>The <a href="https://www.symmetricfunctions.com/realRootedOpenProblems.htm">general Schubert matroid conjecture</a> and the remaining middle-height range of the one-column family remain unresolved. These are partial sufficient conditions, with no claim of optimal constants or priority.</p>
 {% endcapture %}
 {% capture proof_idea %}
+<h3>Wide boards</h3>
 <p>Group decreasing rook placements by their chosen columns. Their allowed row sets form principal order ideals. At a zero of the empty-board gamma polynomial, Legendre polynomial estimates control the contribution of a Motzkin excursion that stays above zero. An insertion-counting argument bounds all placements missing required rows, so their combined contribution cannot reverse the sign. This proves Theorem 1 analytically.</p>
 <p>For Theorem 2, an exact certificate shows that every relevant principal-ideal average for the last ten rows is at least one quarter of the full-row contribution. Substituting <var>n</var> = 20 + <var>u</var> reduces the claim for all <var>u</var> ≥ 0 to coefficient inequalities. Integer Bernstein subdivision verifies all 1,024 principal ideals on 26 leaf intervals, with maximum subdivision depth two. Independent Motzkin dynamic programming checks the ratio formula in 114 cases. The proof uses no floating-point root approximation.</p>
-<p><a href="{{ '/verify-wide-schubert.py' | relative_url }}">Download the exact Python verifier</a>. The full manuscript explains why the finite certificate covers every rank in Theorem 2, and gives an exact counterexample to a stronger termwise sign condition.</p>
+<p><a href="{{ '/verify-wide-schubert.py' | relative_url }}">Download the exact wide-board Python verifier</a>. The full manuscript explains why the finite certificate covers every rank in Theorem 2, and gives an exact counterexample to a stronger termwise sign condition.</p>
+
+<h3>One-column boards</h3>
+<p>Published valuative identities of <a href="https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.12984">Ferroni–Schröter, Corollary 5.7, Theorem 9.3, and Lemma 9.8</a> give the exact convolution formula</p>
+<p>Γ<sub><var>n</var>,<var>h</var></sub>(<var>y</var>) = (<var>h</var> + 1)<var>G</var><sub><var>n</var></sub>(<var>y</var>) − ∑<sub><var>j</var>=1</sub><sup><var>h</var></sup> <var>G</var><sub><var>j</var></sub>(<var>y</var>)<var>G</var><sub><var>n</var>−<var>j</var></sub>(<var>y</var>).</p>
+<p>The one-column proof therefore uses published input and does not assume the unpublished general Motzkin-path formula. A Gegenbauer normalization converts the required interlacing signs into a polynomial-kernel inequality. An exact positive Fejér decomposition of the limiting Gegenbauer–Chebyshev kernel gives uniform lower and upper bounds. Positive Chebyshev connection coefficients then bound the finite-rank error by 2<var>h</var>(<var>h</var><sup>2</sup> − 1)/<var>n</var>. The lower bound gives the prefix condition; convolution symmetry and the upper bound give the condition from either end. Exact finite symbolic checks accompany this all-height analytic argument.</p>
+<p><a href="https://gist.github.com/requirebuzz/339a4d0b30d92e13b806fab3e0b50699">Read the manuscripts and exact verification code on GitHub Gist</a>.</p>
+
+<h3>Sources and context</h3>
+<ul>
+  <li>Per Alexandersson, <a href="https://www.symmetricfunctions.com/schubertMatroidZ.htm">Z-polynomials of Schubert matroids</a>, The Symmetric Functions Catalog, updated 27 November 2026. Source of the conjecture, conventions, and the unpublished formula used for the wide-board results.</li>
+  <li>Luis Ferroni and Benjamin Schröter, <a href="https://doi.org/10.1112/jlms.12984">Valuative invariants for large classes of matroids</a>, Journal of the London Mathematical Society 110 (2024), e12984. Theorem 9.11 also establishes real-rootedness for all corank-two matroids on at most 80 elements, which includes <var>n</var> ≤ 78 in the one-column family.</li>
+  <li>Matthew H. Y. Xie and Philip B. Zhang, <a href="https://arxiv.org/html/2609.07636v1">Real-rootedness of the Z-polynomials of sparse paving matroids and strict interlacing for uniform matroids</a>, arXiv:2609.07636v1, 7 September 2026. Theorem 1.3(ii) implies the central-height corollary.</li>
+  <li>NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/18.2.vi">orthogonal-polynomial zeros</a> and <a href="https://dlmf.nist.gov/18.9">recurrence relations and derivatives</a>, for the classical Gegenbauer and Legendre identities.</li>
+</ul>
 {% endcapture %}
 {% include_relative _note.html %}
