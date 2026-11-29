@@ -3,16 +3,16 @@ layout: null
 research_note: true
 permalink: /results/wide-schubert-z-polynomials/
 note_date: '2026-11-29T22:47:44+09:00'
-last_modified_at: '2026-11-29T23:46:27+09:00'
+last_modified_at: '2026-11-30T01:20:45+09:00'
 problem: 'Alexandersson’s real-rootedness conjecture for Schubert (nested) matroid Z-polynomials'
 title: Real Zeros of Schubert Z Polynomials — Wide Boards and One-Column Families
-description: Explicit width conditions and cubic rank bounds give simple negative zeros and strict gamma interlacing for families of Schubert matroids.
+description: Width conditions, cubic rank bounds, and central-height estimates give strict gamma interlacing and simple negative zeros for Schubert matroid families.
 proof: https://gist.github.com/requirebuzz/339a4d0b30d92e13b806fab3e0b50699
 reference: https://www.symmetricfunctions.com/schubertMatroidZ.htm
 reference_label: Alexandersson’s Motzkin-path formula and Schubert matroid notes
 ---
 {% capture result_statement %}
-<p class="date">Updated <time datetime="2026-11-29T23:46:27+09:00">29 November 2026 (JST)</time> with cubic rank bounds for one-column boards.</p>
+<p class="date">Updated <time datetime="2026-11-30T01:20:45+09:00">30 November 2026 (JST)</time> with both even central heights and a growing central range for one-column boards.</p>
 <h3>Wide Ferrers boards</h3>
 <p>Let λ = (λ<sub>1</sub> ≥ ⋯ ≥ λ<sub><var>n</var></sub> ≥ 1) be a positive partition, and let <var>M</var><sub>λ</sub> be its rank-<var>n</var> Schubert matroid. Its associated Ferrers board has <var>m</var> = <var>n</var> − 1 rows of widths <var>w</var><sub><var>i</var></sub> = λ<sub><var>i</var>+1</sub> − 1. Each of the following conditions guarantees that <var>Z</var><sub><var>M</var><sub>λ</sub></sub> has <var>n</var> distinct negative zeros.</p>
 <p><strong>Theorem 1: all rows sufficiently wide.</strong> For <var>n</var> ≥ 2, it is enough that the smallest width satisfy</p>
@@ -36,7 +36,13 @@ reference_label: Alexandersson’s Motzkin-path formula and Schubert matroid not
 <p>Under either condition, let <var>q</var> = ⌊<var>n</var>/2⌋. The zeros <var>g</var><sub><var>i</var></sub> of <var>G</var><sub><var>n</var></sub> and γ<sub><var>i</var></sub> of Γ<sub><var>n</var>,<var>h</var></sub>, in increasing order, satisfy strict interlacing:</p>
 <p><var>g</var><sub>1</sub> &lt; γ<sub>1</sub> &lt; <var>g</var><sub>2</sub> &lt; γ<sub>2</sub> &lt; ⋯ &lt; <var>g</var><sub><var>q</var></sub> &lt; γ<sub><var>q</var></sub> &lt; 0.</p>
 <p>Consequently, <var>Z</var><sub><var>M</var><sub><var>n</var>,<var>h</var></sub></sub> has exactly <var>n</var> distinct negative zeros. These conditions allow unbounded height. At <var>h</var> = <var>n</var> − 1, the same conclusions hold for every <var>n</var> ≥ 2. At <var>h</var> = 0, Γ<sub><var>n</var>,0</sub> = <var>G</var><sub><var>n</var></sub> and the Z polynomial still has <var>n</var> distinct negative zeros; strict interlacing of identical polynomials is not asserted.</p>
-<p><strong>Known central-height corollary.</strong> For every <var>h</var> ≥ 1 and <var>n</var> = 2<var>h</var> + 1, the same strict gamma interlacing and distinct-negative-zero conclusions hold. In this case Γ<sub>2<var>h</var>+1,<var>h</var></sub> is the arithmetic mean of <var>G</var><sub>2<var>h</var>+1</sub> and the gamma polynomial of the uniform matroid <var>U</var><sub>2<var>h</var>+1,2<var>h</var>+3</sub>, with subscripts denoting rank and ground-set size. This is a consequence of <a href="https://arxiv.org/html/2609.07636v1">Xie–Zhang, Theorem 1.3(ii)</a>. The manuscript also gives an independent differential identity and proof; the corollary is not claimed as a new real-rootedness result.</p>
+<h3>One-column boards: central heights and a growing range</h3>
+<p>The following two statements give the same strict gamma interlacing displayed above and exactly <var>n</var> distinct negative zeros of the Z polynomial.</p>
+<p><strong>Both even central heights.</strong> For every integer <var>m</var> ≥ 2, take <var>n</var> = 2<var>m</var>. Both heights <var>h</var> = <var>m</var> − 1 and <var>h</var> = <var>m</var> satisfy these conclusions. Equivalently, the two partitions are (2<sup><var>m</var></sup>, 1<sup><var>m</var></sup>) and (2<sup><var>m</var>+1</sup>, 1<sup><var>m</var>−1</sup>). This statement has no additional rank threshold.</p>
+<p><strong>A growing central range.</strong> For <var>n</var> ≥ 20, put <var>r</var> = |<var>n</var> − 1 − 2<var>h</var>|. It is sufficient that</p>
+<p><var>n</var> ≥ 256<var>r</var><sup>2</sup>.</p>
+<p>Equivalently, the height may satisfy |<var>h</var> − (<var>n</var> − 1)/2| ≤ √<var>n</var>/32. The number of covered heights grows with the rank. The theorem for the two even central heights holds independently of this quadratic threshold.</p>
+<p><strong>Known odd-central corollary.</strong> For every <var>h</var> ≥ 1 and <var>n</var> = 2<var>h</var> + 1, the same strict gamma interlacing and distinct-negative-zero conclusions hold. In this case Γ<sub>2<var>h</var>+1,<var>h</var></sub> is the arithmetic mean of <var>G</var><sub>2<var>h</var>+1</sub> and the gamma polynomial of the uniform matroid <var>U</var><sub>2<var>h</var>+1,2<var>h</var>+3</sub>, with subscripts denoting rank and ground-set size. This is a consequence of <a href="https://arxiv.org/html/2609.07636v1">Xie–Zhang, Theorem 1.3(ii)</a>. The manuscript also gives an independent differential identity and proof; the corollary is not claimed as a new real-rootedness result.</p>
 <p>The <a href="https://www.symmetricfunctions.com/realRootedOpenProblems.htm">general Schubert matroid conjecture</a> and the remaining middle-height range of the one-column family remain unresolved. These are partial sufficient conditions, with no claim of optimal constants or priority.</p>
 {% endcapture %}
 {% capture proof_idea %}
@@ -49,14 +55,17 @@ reference_label: Alexandersson’s Motzkin-path formula and Schubert matroid not
 <p>Published valuative identities of <a href="https://londmathsoc.onlinelibrary.wiley.com/doi/full/10.1112/jlms.12984">Ferroni–Schröter, Corollary 5.7, Theorem 9.3, and Lemma 9.8</a> give the exact convolution formula</p>
 <p>Γ<sub><var>n</var>,<var>h</var></sub>(<var>y</var>) = (<var>h</var> + 1)<var>G</var><sub><var>n</var></sub>(<var>y</var>) − ∑<sub><var>j</var>=1</sub><sup><var>h</var></sup> <var>G</var><sub><var>j</var></sub>(<var>y</var>)<var>G</var><sub><var>n</var>−<var>j</var></sub>(<var>y</var>).</p>
 <p>The one-column proof therefore uses published input and does not assume the unpublished general Motzkin-path formula. A Gegenbauer normalization converts the required interlacing signs into a polynomial-kernel inequality. An exact positive Fejér decomposition of the limiting Gegenbauer–Chebyshev kernel gives uniform lower and upper bounds. Positive Chebyshev connection coefficients then bound the finite-rank error by 2<var>h</var>(<var>h</var><sup>2</sup> − 1)/<var>n</var>. The lower bound gives the prefix condition; convolution symmetry and the upper bound give the condition from either end. Exact finite symbolic checks accompany this all-height analytic argument.</p>
+<h3>Central ranges</h3>
+<p>At even central rank, symmetry expresses each of the two partial convolutions as half the full convolution plus or minus one squared Gegenbauer polynomial. A monotone energy expression for the Gegenbauer differential equation bounds that square strictly below the full convolution at every comparison zero. Explicit rational margins cover the small ranks, and monotone ratios establish the estimate in every remaining rank.</p>
+<p>For the growing central range, a second energy expression after the substitution <var>t</var> = cos θ controls every product in the omitted central block. At a positive zero of the comparison polynomial, each product has absolute value less than 16/√<var>n</var> times the absolute value of the full convolution. There are exactly <var>r</var> terms in the block, so <var>n</var> ≥ 256<var>r</var><sup>2</sup> preserves the required strict sign. The proof includes elementary bounds on the central binomial coefficients and on the comparison zeros. Exact symbolic and rational checks audit the algebra; the energy estimates establish the statements for unbounded ranks.</p>
 <p><a href="https://gist.github.com/requirebuzz/339a4d0b30d92e13b806fab3e0b50699">Read the manuscripts and exact verification code on GitHub Gist</a>.</p>
 
 <h3>Sources and context</h3>
 <ul>
   <li>Per Alexandersson, <a href="https://www.symmetricfunctions.com/schubertMatroidZ.htm">Z-polynomials of Schubert matroids</a>, The Symmetric Functions Catalog, updated 27 November 2026. Source of the conjecture, conventions, and the unpublished formula used for the wide-board results.</li>
   <li>Luis Ferroni and Benjamin Schröter, <a href="https://doi.org/10.1112/jlms.12984">Valuative invariants for large classes of matroids</a>, Journal of the London Mathematical Society 110 (2024), e12984. Theorem 9.11 also establishes real-rootedness for all corank-two matroids on at most 80 elements, which includes <var>n</var> ≤ 78 in the one-column family.</li>
-  <li>Matthew H. Y. Xie and Philip B. Zhang, <a href="https://arxiv.org/html/2609.07636v1">Real-rootedness of the Z-polynomials of sparse paving matroids and strict interlacing for uniform matroids</a>, arXiv:2609.07636v1, 7 September 2026. Theorem 1.3(ii) implies the central-height corollary.</li>
-  <li>NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/18.2.vi">orthogonal-polynomial zeros</a> and <a href="https://dlmf.nist.gov/18.9">recurrence relations and derivatives</a>, for the classical Gegenbauer and Legendre identities.</li>
+  <li>Matthew H. Y. Xie and Philip B. Zhang, <a href="https://arxiv.org/html/2609.07636v1">Real-rootedness of the Z-polynomials of sparse paving matroids and strict interlacing for uniform matroids</a>, arXiv:2609.07636v1, 7 September 2026. Theorem 1.3(ii) implies the odd central-height corollary.</li>
+  <li>NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/18.2.vi">orthogonal-polynomial zeros</a>, <a href="https://dlmf.nist.gov/18.8">differential equations</a>, and <a href="https://dlmf.nist.gov/18.9">recurrence relations and derivatives</a>, for the classical Gegenbauer and Legendre identities.</li>
 </ul>
 {% endcapture %}
 {% include_relative _note.html %}
