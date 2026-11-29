@@ -60,7 +60,7 @@ A_{n+1,i}=D_{3n-i+1}
 
 with out-of-range terms zero. For $s>0$, applying $T_s$ to a polynomial with positive leading coefficient and simple negative zeros produces one additional simple negative zero, interlacing the input zeros. Indeed, at an input zero $r<0$, the value is $r(1-r)f'(r)$, and the signs at these zeros, at zero, and at negative infinity account for all the new roots. This is the standard insertion argument [2, Lemma 2].
 
-A deletion set corresponds to a composition of $N$ with parts 1 and 2: a deleted barred letter contributes 1, and a retained barred letter contributes 2. If the composition has $n$ parts, its operator word uses the label $j$ as many times as the $j$th part, except that the first part contributes one fewer occurrence of $T_1$. The word acts on 1 in increasing order of its labels. This also follows directly from the two insertion operations in [2, equations (8)-(9)].
+A deletion set corresponds to a composition of $N$ with parts 1 and 2: a deleted barred letter contributes 1, and a retained barred letter contributes 2. If the composition has $n$ parts, its operator word uses the label $j$ as many times as part $j$, except that the first part contributes one fewer occurrence of $T_1$. The word acts on 1 in increasing order of its labels. This also follows directly from the two insertion operations in [2, equations (8)-(9)].
 
 Let $F_{d,n}$ be the sum for compositions ending in 1, and $G_{d,n}$ the sum for compositions ending in 2. Then
 
@@ -210,12 +210,12 @@ Conversely, specialize a real value of $u$ into the stable polynomial $h_d(x,-u)
 **Proposition 2 (a discriminant certificate).** For $d\ge1$, define
 
 ```math
-\Delta_d(u)=\operatorname{disc}_x h_d(x,u).
+\Delta_d(u)=\mathrm{disc}_x h_d(x,u).
 ```
 
 If $\Delta_d(a)>0$ for every real $a$, then $H_d(x,-u)$ is real stable.
 
-To see this, regard $h_d$ as a degree-$d$ binary form by homogenizing in $x$. At $u=0$, its $d$ roots are simple, real, and negative. For odd $d$, this is the all-retained insertion word. For even $d\ge2$, it is the one-deletion sum, covered by [2, Corollary 2]. A nonzero degree-$d$ discriminant prevents collision of projective roots. As $u$ moves along the real line, a pair of nonreal conjugate roots can only arise through a collision, so all finite roots stay real. A drop of degree by one corresponds to a simple root at infinity and causes no problem; a drop by at least two would force the binary discriminant to vanish. For $d=1$, every nonzero fiber is already real-rooted. Theorem B applies.
+To see this, regard $h_d$ as a binary form of degree $d$ by homogenizing in $x$. At $u=0$, its $d$ roots are simple, real, and negative. For odd $d$, this is the all-retained insertion word. For even $d\ge2$, it is the one-deletion sum, covered by [2, Corollary 2]. A nonzero discriminant of this degree $d$ binary form prevents collision of projective roots. As $u$ moves along the real line, a pair of nonreal conjugate roots can only arise through a collision, so all finite roots stay real. A drop of degree by one corresponds to a simple root at infinity and causes no problem; a drop by at least two would force the binary discriminant to vanish. For $d=1$, every nonzero fiber is already real-rooted. Theorem B applies.
 
 Strict positivity is a sufficient condition; no necessity is asserted for this particular discriminant test.
 
@@ -295,7 +295,7 @@ For each $1\le d\le15$, the supplied Python/SymPy program computes $\Delta_d$ in
 2. All monomial coefficients of $\Delta_d(-4-v)$ are strictly positive. This covers $u\le-4$.
 3. Exact dyadic Bernstein subdivision certifies strict positivity on $[-4,0]$.
 
-Here is why the third check is a proof on a whole interval. If $p(a+(b-a)t)=\sum_{j=0}^{D}c_jt^j$, write it in degree-$D$ Bernstein form as
+Here is why the third check is a proof on a whole interval. If $p(a+(b-a)t)=\sum_{j=0}^{D}c_jt^j$, write it in Bernstein form of degree $D$ as
 
 ```math
 p(a+(b-a)t)=\sum_{i=0}^{D}
