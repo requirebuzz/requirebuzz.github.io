@@ -2,10 +2,10 @@
 layout: null
 research_note: true
 permalink: /results/jacobi-stirling-fixed-degree-stability/
-note_date: '2026-11-29T22:54:00+09:00'
+note_date: '2026-11-29T23:53:00+09:00'
 problem: 'Gessel–Lin–Zeng Conjecture 15: Jacobi–Stirling descent polynomials'
 title: Fixed-Degree Stability Certificates for Jacobi-Stirling Descent Polynomials
-description: Exact integer certificates prove a two-variable stability refinement in every degree from zero to fifteen. The full conjecture is not proved.
+description: Version 2 adds an all-parameter stability-preserving operator and simple negative zeros for the x=1 fiber in every degree, alongside exact two-variable certificates through degree fifteen. The full conjecture is not proved.
 proof: https://gist.github.com/requirebuzz/587a0886caa8d4875a94fe0aa00674e2
 reference: https://arxiv.org/abs/1201.0622
 reference_label: Gessel–Lin–Zeng, Conjecture 15
@@ -13,11 +13,15 @@ reference_label: Gessel–Lin–Zeng, Conjecture 15
 {% capture result_statement %}
 <p>Let <var>A</var><sub><var>n</var>,<var>i</var></sub>(<var>x</var>) be the Jacobi–Stirling polynomial counting internal descents with <var>i</var> deleted barred letters. For each fixed degree <var>d</var>, define <var>R</var><sub><var>d</var></sub>(<var>x</var>,<var>v</var>) by summing <var>A</var><sub><var>d</var>+1−<var>r</var>,<var>d</var>+1−2<var>r</var></sub>(<var>x</var>)<var>v</var><sup><var>r</var></sup> over integers <var>r</var> from zero to the floor of (<var>d</var>+1)/2.</p>
 <p>For every <var>d</var> from zero to fifteen, this polynomial is real stable: it is nonzero whenever both variables have positive imaginary part. In particular, every real specialization of <var>v</var> gives a polynomial with only real zeros in <var>x</var>.</p>
-<p>The note also proves, without a degree bound, an orientation formula for the roots and equivalence of three stability formulations. Stability in all degrees remains unproved. Two exact counterexamples rule out stronger auxiliary assertions without refuting the original conjecture.</p>
+<p>Version 2 also proves that, for every <var>d</var> at least one, the fiber <var>R</var><sub><var>d</var></sub>(1,<var>v</var>) has only simple real zeros, all strictly less than −3/16. Its coefficients follow from Gessel–Lin–Zeng Proposition 12; a reciprocal change of variable identifies it with a classical Jacobi polynomial. This result concerns the deletion-weight variable <var>v</var> at a fixed descent value, and does not settle the original real-rootedness conjecture in <var>x</var>.</p>
+<p>The note proves an Euler-type operator preserves stability for every real parameter on nonnegative stable input, as well as an all-degree product generating function. An explicit input pair has a stable positive cone but its next cone has a cubic fiber with discriminant −1055, ruling out a generic two-state induction. The pair is not an actual Jacobi–Stirling state.</p>
+<p>The all-degree root-orientation formula and equivalence of three stability formulations remain part of the note. Joint stability in arbitrary degree remains unproved.</p>
 {% endcapture %}
 {% capture proof_idea %}
 <p>A recurrence from compositions with parts one and two gives an explicit positive root velocity at <var>x</var> = 0. This fixes the half-plane orientation and reduces the finite stability theorem to positivity of polynomial discriminants on the entire real parameter line. Integer Bernstein subdivision certifies the remaining compact interval, so the calculation uses no approximate root or sign tests. Homogenization and hyperbolicity establish the equivalence with the reciprocal and perspective forms.</p>
+<p>The added operator theorem follows from homogenization and a strict sign for the imaginary part of a logarithmic derivative. At <var>x</var> = 1, a product of elementary root-preserving operators gives a second, self-contained proof of the simple negative zeros. Exact counterexamples explain why separate zero information about the product coefficients is insufficient for joint stability.</p>
 <p>The manuscript distinguishes these results from known insertion lemmas and known infinite families. Comparison with the full text of a related 2023 paper remains incomplete; no priority or peer-review claim is made.</p>
-<p><a href="{{ '/jacobi_stirling_degree_diagonal.py' | relative_url }}">Download the exact Python/SymPy verifier</a> · <a href="https://gist.github.com/requirebuzz/587a0886caa8d4875a94fe0aa00674e2/raw/be89cde44bd5f9ebe160f8a0035c25f13978a7a1/jacobi-stirling-fixed-degree-stability.md">Download the Markdown manuscript</a></p>
+<p><a href="{{ '/jacobi_stirling_degree_diagonal.py' | relative_url }}">Download the degree-fifteen verifier</a> · <a href="{{ '/jacobi_stirling_sum_obstruction.py' | relative_url }}">Download the structural verifier</a> · <a href="https://gist.github.com/requirebuzz/587a0886caa8d4875a94fe0aa00674e2/raw/89d9f5d1a61d78094be53b4c0ecfd5524ddf138f/jacobi-stirling-fixed-degree-stability.md">Download the Version 2 manuscript</a></p>
 {% endcapture %}
 {% include_relative _note.html %}
+

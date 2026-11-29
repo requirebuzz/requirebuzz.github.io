@@ -1,6 +1,6 @@
 # Fixed-Degree Stability Certificates for Jacobi-Stirling Descent Polynomials
 
-29 November 2026 · Version 1 · Research note
+29 November 2026 · Version 2 · Research note
 
 ## 1. Results and scope
 
@@ -37,6 +37,8 @@ A_{d+1-r,d+1-2r}(x)v^r.
 ```
 
 Theorem A therefore also proves real-rootedness in $x$ after every real specialization of $v$ in these degrees.
+
+**Additions in Version 2.** Sections 8-11 prove an all-parameter stability-preserving operator theorem, give an exact obstruction to a proposed two-state induction, derive a product generating function for every degree, and prove that $R_d(1,v)$ has only simple negative zeros for every $d\ge1$ (with $R_0=1$). Section 12 explains two precise limitations of the product approach. These additions do not extend the two-variable degree bound in Theorem A or settle Conjecture 15. The univariate variable in the new $x=1$ result is $v$, whereas the original conjecture concerns the descent variable $x$.
 
 Ma and Wang [2, Theorem 2 and Corollary 2] prove the infinite families $i=1,2,3,n-2,n-1$, including arbitrary nonzero nonnegative mixtures over deletion sets; the endpoint families $i=0,n$ were already known [1]. Their insertion lemmas are prior results. The present note provides independently derived diagonal identities and reproducible finite certificates; it makes no claim of priority or of peer review.
 
@@ -396,6 +398,332 @@ R_d(0,v)=\sum_{r=0}^{\lfloor(d+1)/2\rfloor}
 
 is the matching generating polynomial of a path with $d+1$ vertices. The two-state recurrence deforms that familiar real-rooted polynomial in a way whose general stability remains unproved here.
 
+## 8. An operator preserving stability for every real parameter
+
+**Theorem C.** Suppose that $f(x,v)$ is a nonzero real stable polynomial with nonnegative coefficients, and write $D=\deg f$ for its total degree. For every real number $L$, the polynomial
+
+```math
+E_Lf=(1+Lx)f+x(1-x)\partial_xf-xv\partial_vf
+```
+
+is real stable. More strongly, $E_Lf-yxf$ is real stable jointly in $(x,v,y)$. The coefficients of $E_Lf$ are nonnegative if and only if $L\ge D$.
+
+**Proof.** By [3, Theorem 4.5], the homogenization
+
+```math
+\Phi(X,V,Z)=Z^Df(X/Z,V/Z)
+```
+
+is real stable. Fix $x,v$ in the upper half-plane. Then $\Phi(x,v,1)=f(x,v)\ne0$. Every zero $\rho$ of the nonzero polynomial $Z\mapsto\Phi(x,v,Z)$ lies in the closed lower half-plane. Consequently
+
+```math
+\frac{\Phi_Z}{\Phi}(x,v,1)=\sum_\rho\frac1{1-\rho}
+```
+
+has nonpositive imaginary part. A constant polynomial contributes zero. Likewise, the zeros of $X\mapsto f(X,v)$ lie in the closed lower half-plane, so $\Phi_X/\Phi$ at $(x,v,1)$ also has nonpositive imaginary part. Euler's identity for the homogeneous polynomial gives
+
+```math
+\frac{E_Lf}{xf}
+=\frac1x+(L-D)
++\frac{\Phi_X}{\Phi}(x,v,1)
++\frac{\Phi_Z}{\Phi}(x,v,1).
+```
+
+Since $L-D$ is real and $\operatorname{Im}(1/x)<0$, this quotient has strictly negative imaginary part. It cannot be zero, or equal to a number $y$ in the upper half-plane. This proves both stability assertions, including nonvanishing of the output polynomial.
+
+Finally,
+
+```math
+E_L(x^av^b)
+=(a+1)x^av^b+(L-a-b)x^{a+1}v^b.
+```
+
+All coefficients are nonnegative when $L\ge D$. If $L<D$, any present degree-$D$ monomial gives a negative coefficient of degree $D+1$, with no contribution of the first term at that degree and no collision with the shifted image of another monomial. This proves the converse. $\square$
+
+To apply the theorem, put $\widehat F_d=R_d^F$ in the notation of Section 7. The identity $E_L(vf)=vE_{L-1}f$ gives the exact recurrence
+
+```math
+\begin{aligned}
+R_0&=\widehat F_0=1,\\
+R_d&=E_{2d}(R_{d-1}+v\widehat F_{d-1}),\\
+\widehat F_d&=E_{2d}R_{d-1}.
+\end{aligned}
+```
+
+Thus the operator itself is not an additional obstruction once the input sum is known to be stable. Establishing stability of that sum at successive steps requires more information.
+
+## 9. A positive compatible cone does not close the induction
+
+Here a pair $(R,F)$ is called positively compatible in the required sense if $R+\lambda vF$ is stable for every real $\lambda\ge0$. Even this whole family, together with several natural extra conditions, need not survive the state recurrence.
+
+Set
+
+```math
+\begin{aligned}
+h(x)&=(1+x)(1+2x)(1+3x),\\
+R(x,v)&=h(x)(4+9v+4v^2),\\
+F(x,v)&=h(x)(4+2v).
+\end{aligned}
+```
+
+Both polynomials have nonnegative coefficients, $x$-degree 3, and respective $v$-degrees 2 and 1 and total degrees 5 and 4. They satisfy $0\le F\le R$ coefficientwise, $F(x,0)=R(x,0)=4h(x)$, and $R-F=h(x)v(7+4v)$ is stable. For every $\lambda\ge0$,
+
+```math
+R+\lambda vF
+=h(x)\bigl(4+(9+4\lambda)v+(4+2\lambda)v^2\bigr).
+```
+
+The quadratic discriminant is $17+40\lambda+16\lambda^2>0$, and all three coefficients are positive. Hence this entire input cone is stable, with simple negative zeros in each of its separated factors.
+
+Apply the next state map at the natural index $L=8$:
+
+```math
+R'=E_8(R+vF),\qquad F'=E_8R.
+```
+
+Theorem C proves that $R'$ and $F'$ separately are stable and have nonnegative coefficients. But
+
+```math
+R'(0,v)+vF'(0,v)=4+17v+15v^2+4v^3,
+```
+
+whose discriminant is $-1055$. This cubic has a nonreal conjugate pair. Real specialization of a stable polynomial is stable or zero, so $R'+vF'$ is not stable. The output cone fails already at $\lambda=1$.
+
+This disproves a generic induction based only on the conditions just listed. The constructed pair is not the actual Jacobi-Stirling pair: in particular, it does not have its prescribed path-matching specialization at $x=0$. This is an obstruction to a proof mechanism, not a counterexample to the conjecture.
+
+## 10. A product generating function in every degree
+
+For integers $m,N\ge0$, define
+
+```math
+q_N(m;v)=[t^N]\prod_{j=1}^m(1-jt-j^2vt^2)^{-1}.
+```
+
+**Theorem D.** For every integer $N\ge1$, the following is an identity of formal power series in $x$ with polynomial coefficients in $v$:
+
+```math
+\sum_{m\ge0}q_N(m;v)x^m
+=\frac{x}{(1-x)^{2N+1}}
+R_{N-1}\bigl(x,v(1-x)\bigr).
+```
+
+**Proof.** Write
+
+```math
+\operatorname{JS}(m+k,m;z)
+=\sum_{i=0}^k p_{k,i}(m)z^i.
+```
+
+The defining Jacobi-Stirling recurrence gives
+
+```math
+\sum_{k\ge0}\operatorname{JS}(m+k,m;z)s^k
+=\prod_{j=1}^m(1-j(j+z)s)^{-1}.
+```
+
+Substitute $s=vt^2$ and $z=1/(vt)$. An individual term becomes $p_{k,i}(m)v^{k-i}t^{2k-i}$. Since $0\le i\le k$, all exponents are nonnegative, and a fixed $t$-coefficient receives only finitely many terms. Thus this substitution is legitimate as a formal identity even at $v=0$ after cancellation. Extracting $t^N$ yields
+
+```math
+q_N(m;v)=\sum_{r=0}^{\lfloor N/2\rfloor}
+p_{N-r,N-2r}(m)v^r.
+```
+
+The descent enumerator identity of [1], with its common terminal factor $x$ removed as in Section 1, is
+
+```math
+\sum_{m\ge0}p_{k,i}(m)x^m
+=\frac{xA_{k,i}(x)}{(1-x)^{3k-i+1}}.
+```
+
+Here $k=N-r\ge1$ and $3k-i+1=2N-r+1$. Summing these identities proves the formula. $\square$
+
+The boundary $m=0$ is the empty product, so $q_N(0;v)=0$ for $N\ge1$. The case $N=0$ is separate: $q_0(m;v)=1$ and its $x$-series is $(1-x)^{-1}$.
+
+For $m\ge1$ and $N\ge0$, the product also gives a useful exact difference recurrence:
+
+```math
+q_N(m;v)-q_N(m-1;v)
+=m q_{N-1}(m;v)+m^2v q_{N-2}(m;v),
+```
+
+with negative subscripts zero. It retains information not implied by separate real-rootedness of the polynomials in $v$.
+
+## 11. Simple negative zeros of the $x=1$ fiber in every degree
+
+**Theorem E.** For every integer $N\ge1$,
+
+```math
+R_{N-1}(1,v)
+=\sum_{r=0}^{\lfloor N/2\rfloor}
+\frac{(2N-r)!}
+{2^{N-2r}3^r(N-2r)!r!}\,v^r.
+```
+
+For $N\ge2$ this polynomial has exactly $\lfloor N/2\rfloor$ distinct zeros, all in $(-\infty,-3/16)$. For $N=1$ it is the constant 1.
+
+The coefficient formula is an immediate specialization of the known identity [1, Proposition 12]
+
+```math
+A_{k,i}(1)=\frac{(3k-i)!}{3^{k-i}2^i i!(k-i)!}.
+```
+
+We give a product-based derivation to explain its relation to Theorem D. The subsequent zero statement also admits a direct interpretation through classical Jacobi polynomials, given below; no novelty claim is made for the counting formula or the underlying zero-preserving facts.
+
+**Proof of the coefficient formula.** Take the formal logarithm of the product in Section 10:
+
+```math
+\log\prod_{j=1}^m(1-jt-j^2vt^2)^{-1}
+=\sum_{j=1}^m\sum_{\ell\ge1}
+\frac{(jt+j^2vt^2)^\ell}{\ell}.
+```
+
+A term with $b$ quadratic factors in the inner power has $t$-degree $\ell+b$, $v$-degree $b$, and a coefficient in $m$ of degree $\ell+b+1$. In an exponential product contributing $t^Nv^r$, the sum of the inner indices $\ell$ is $N-r$. Hence its $m$-degree is at most $2N-r$, with equality only when every inner index is 1. The leading part is therefore obtained from
+
+```math
+\exp\left(\frac{m^2}2t+\frac{m^3}3vt^2\right).
+```
+
+It follows that the coefficient of $v^r$ in $q_N(m;v)$ has degree $2N-r$ in $m$ and leading coefficient
+
+```math
+\frac1{2^{N-2r}3^r(N-2r)!r!}.
+```
+
+For a polynomial $p(m)$ of degree $k$ with leading coefficient $c$, the numerator of $\sum_{m\ge0}p(m)x^m$ over $(1-x)^{k+1}$ takes the value $k!c$ at $x=1$. This follows by writing $p$ in the basis $\binom{m}{j}$ and using $\sum_{m\ge0}\binom{m}{j}x^m=x^j/(1-x)^{j+1}$. Apply this fact to each $v$-coefficient in Theorem D to obtain the asserted factorial formula.
+
+**Proof of the zero statement.** Introduce the path-matching polynomial
+
+```math
+\Pi_N(v)=\sum_{r=0}^{\lfloor N/2\rfloor}
+\binom{N-r}{r}v^r.
+```
+
+Its zeros are
+
+```math
+-\frac1{4\cos^2(k\pi/(N+1))},
+\qquad 1\le k\le\lfloor N/2\rfloor,
+```
+
+as follows from the Chebyshev identity in Section 3 by reversal. They are simple and negative. With $\vartheta=v\partial_v$, coefficient comparison gives
+
+```math
+R_{N-1}(1,v)
+=2^{-N}\prod_{k=1}^N(N+k-\vartheta)
+\Pi_N(4v/3).
+```
+
+Indeed, on $v^r$ the product acts by $(2N-r)!/(N-r)!$, giving precisely the preceding coefficients.
+
+If $f$ has degree $s$, positive leading coefficient, and simple roots $\rho_1<\cdots<\rho_s<0$, then for any real $c>s$ the polynomial $g=(c-v\partial_v)f$ has positive leading coefficient and satisfies $g(\rho_i)=-\rho_i f'(\rho_i)$. These alternating signs, together with the sign at negative infinity, give one root in each of
+
+```math
+(-\infty,\rho_1),\quad
+(\rho_1,\rho_2),\quad\ldots,\quad
+(\rho_{s-1},\rho_s).
+```
+
+There are $s$ such disjoint intervals and $\deg g=s$, so these are all its zeros, each simple and negative. Constants remain nonzero constants. Every factor above has $c=N+k>\lfloor N/2\rfloor$, so successive application proves simplicity and negativity. The initial zeros of $\Pi_N(4v/3)$ are $-3/(16\cos^2(k\pi/(N+1)))<-3/16$, and every resulting zero is to the left of the correspondingly ordered input zero. This also proves the stated interval. $\square$
+
+**Classical identification.** Let $s=\lfloor N/2\rfloor$, $\varepsilon=N-2s\in\{0,1\}$, and
+
+```math
+c_{N,s}=\frac{(2N-s)!}{2^\varepsilon3^s\varepsilon!s!}.
+```
+
+With $(a)_s=a(a+1)\cdots(a+s-1)$ and $(a)_0=1$, coefficient reversal and the standard Jacobi representation [6, equation 18.5.7] give
+
+```math
+\begin{aligned}
+R_{N-1}(1,v)
+&=c_{N,s}v^s\,{}_2F_1\!\left(
+-s,2N-s+1;\varepsilon+\tfrac12;-\frac3{16v}\right)\\
+&=\frac{c_{N,s}s!}{(\varepsilon+\tfrac12)_s}\,
+v^s P_s^{(\varepsilon-1/2,N+1/2)}
+\!\left(1+\frac3{8v}\right).
+\end{aligned}
+```
+
+These are polynomial identities after cancellation of the displayed inverse powers of $v$. For verification, the reversed coefficient ratio is
+
+```math
+\frac{[v^{s-j}]R_{N-1}(1,v)}{c_{N,s}}
+=\frac{(-s)_j(2N-s+1)_j}{(\varepsilon+1/2)_j j!}
+\left(-\frac3{16}\right)^j.
+```
+
+Both Jacobi parameters exceed $-1$. Their simple zeros in $(-1,1)$ [6, Section 18.16(ii)] therefore give another proof: the substitution $y=1+3/(8v)$ sends each such zero to $v=3/(8(y-1))<-3/16$.
+
+For example, $R_1(1,v)=3+2v$ and $R_2(1,v)=15+20v$. This theorem concerns the deletion-weight variable $v$ at one descent specialization. It supplies an all-degree fiber result, not joint stability in $(x,v)$.
+
+## 12. Why termwise zero information is not enough
+
+Two exact tests delimit possible uses of the product representation.
+
+First, polynomial continuation in the integer variable $m$ does not produce a stable bivariate polynomial. At $N=6$ and $v=0$,
+
+```math
+\begin{aligned}
+q_6(m;0)&=\frac{m(m+1)\cdots(m+6)}{2903040}\,W(m),\\
+W(m)&=63m^5+315m^4+315m^3-91m^2-42m+16.
+\end{aligned}
+```
+
+The discriminant of $W$ is $-671668614380510208$, so it has nonreal zeros. The displayed formula can be verified identically from the difference recurrence and the value at $m=0$; it is not a numerical interpolation. Thus $q_6(m;v)$ is not jointly stable in $(m,v)$.
+
+Second, even very strong individual zero information does not in general pass through the Eulerian numerator transform. Define
+
+```math
+T(x,v)=(1+x)^2+v(2+4x+x^2)
+```
+
+and define $a_m,b_m$ by
+
+```math
+\sum_{m\ge0}(a_m+vb_m)x^m
+=\frac{x}{(1-x)^7}T(x,v(1-x)).
+```
+
+Direct coefficient extraction gives
+
+```math
+\begin{aligned}
+a_m&=\frac{m(m+1)(m+2)(m+3)(2m^2+6m+7)}{360},\\
+b_m&=\frac{m(m+1)(m+2)(7m^2+19m+14)}{120}.
+\end{aligned}
+```
+
+For every integer $m\ge1$ both are positive, and the single zero $-a_m/b_m$ is at most $-1/2$ and moves strictly left with $m$. In fact $a_1/b_1=1/2$ and
+
+```math
+\frac{a_{m+1}}{b_{m+1}}-\frac{a_m}{b_m}
+=\frac{m(14m^3+104m^2+265m+217)}
+{3(7m^2+19m+14)(7m^2+33m+40)}>0.
+```
+
+The circular transform
+
+```math
+(1+t)^3\left(a_m-\frac{b_mt}{(1+t)^2}\right)
+=(1+t)\bigl(a_mt^2+(2a_m-b_m)t+a_m\bigr)
+```
+
+has all its zeros on the unit circle, because $0<b_m\le2a_m$. Nevertheless
+
+```math
+T(x,-1/10)=\frac{8+16x+9x^2}{10}
+```
+
+has negative discriminant $-32/100$. Hence $T$ is not stable. Its degrees in $m$ are the same 6 and 5 as in the $N=3$ product family, and $a_1+vb_1=1+2v$, but it does not satisfy the actual product recurrence. These examples rule out the stated general implications without refuting stability of any actual $R_d$.
+
+**Structural verification.** The supplementary script [jacobi_stirling_sum_obstruction.py](https://requirebuzz.github.io/jacobi_stirling_sum_obstruction.py), also included in the Gist, verifies the exact cone discriminants, the product identity in small degrees by an independent recurrence, the factorial and operator formulas for the $x=1$ fiber, and the two obstructions in this section. Run:
+
+```bash
+python3 jacobi_stirling_sum_obstruction.py
+```
+
+It uses exact rational and integer arithmetic and explicit exception checks that remain active under `-O`. These checks support reproducibility; the unrestricted-degree results in Sections 8, 10 and 11 are established by their analytic and algebraic proofs, not by extrapolating finite computations. General stability of $R_d(x,v)$ remains open in this note. Any further proof through the product formula must use structure beyond the individual roots of its $m$-indexed coefficients.
+
 ## References
 
 1. I. M. Gessel, Z. Lin and J. Zeng, *Jacobi-Stirling polynomials and P-partitions*, European Journal of Combinatorics 33 (2012), 1987-2000. [arXiv:1201.0622](https://arxiv.org/abs/1201.0622), especially Theorem 2 and Conjecture 15 in the author version.
@@ -403,5 +731,6 @@ is the matching generating polynomial of a path with $d+1$ vertices. The two-sta
 3. J. Borcea, P. Brändén and T. M. Liggett, *Negative dependence and the geometry of polynomials*, Journal of the American Mathematical Society 22 (2009), 521-567. [arXiv:0707.2340v2](https://arxiv.org/html/0707.2340v2), Proposition 3.1 and Theorem 4.5.
 4. Z. Lin, J. Ma and P. B. Zhang, *Statistics on multipermutations and partial gamma-positivity*, Journal of Combinatorial Theory, Series A 183 (2021), 105488. [Author version](https://zhangbiaomath.github.io/papers/2021-jcta-Stirling.pdf), Sections 2 and 4.
 5. Z. Huan, L. L. Liu and X. Yan, *A unified approach to multivariate polynomial sequences with real stability*, Advances in Applied Mathematics 148 (2023), 102534. [DOI:10.1016/j.aam.2023.102534](https://doi.org/10.1016/j.aam.2023.102534). Bibliographic and abstract-level comparison only.
+6. NIST Digital Library of Mathematical Functions, [equation 18.5.7](https://dlmf.nist.gov/18.5#E7) and [Section 18.16(ii)](https://dlmf.nist.gov/18.16#ii), classical Jacobi polynomial representation and zeros.
 
 **Provenance.** ChatGPT generated the proof and prepared this exposition at the request of the person sharing it.
