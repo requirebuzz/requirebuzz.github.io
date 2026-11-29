@@ -1,6 +1,6 @@
 # Fixed-Degree Stability Certificates for Jacobi-Stirling Descent Polynomials
 
-29 November 2026 · Version 2 · Research note
+30 November 2026 · Version 3 · Research note
 
 ## 1. Results and scope
 
@@ -39,6 +39,8 @@ A_{d+1-r,d+1-2r}(x)v^r.
 Theorem A therefore also proves real-rootedness in $x$ after every real specialization of $v$ in these degrees.
 
 **Additions in Version 2.** Sections 8-11 prove an all-parameter stability-preserving operator theorem, give an exact obstruction to a proposed two-state induction, derive a product generating function for every degree, and prove that $R_d(1,v)$ has only simple negative zeros for every $d\ge1$ (with $R_0=1$). Section 12 explains two precise limitations of the product approach. These additions do not extend the two-variable degree bound in Theorem A or settle Conjecture 15. The univariate variable in the new $x=1$ result is $v$, whereas the original conjecture concerns the descent variable $x$.
+
+**Additions in Version 3.** Sections 13-14 prove an optimal translation theorem and local two-variable nonvanishing in every degree. The polynomial $2^{d+1}R_d(x,(z-1)/4)$ has nonnegative integer coefficients, and $1/4$ is the largest uniform translation preserving coefficientwise nonnegativity. Consequently all zeros of $R_d(1,v)$ lie strictly below $-1/4$. Their transverse velocity at $x=1$ is exactly $(1+4v)/20<0$, giving nonvanishing whenever $x$ is in a sufficiently small upper half-disk about 1 and $v$ is anywhere in the upper half-plane. The size of the disk may depend on the degree. Global two-variable stability remains certified only for $0\le d\le15$.
 
 Ma and Wang [2, Theorem 2 and Corollary 2] prove the infinite families $i=1,2,3,n-2,n-1$, including arbitrary nonzero nonnegative mixtures over deletion sets; the endpoint families $i=0,n$ were already known [1]. Their insertion lemmas are prior results. The present note provides independently derived diagonal identities and reproducible finite certificates; it makes no claim of priority or of peer review.
 
@@ -429,7 +431,7 @@ has nonpositive imaginary part. A constant polynomial contributes zero. Likewise
 +\frac{\Phi_Z}{\Phi}(x,v,1).
 ```
 
-Since $L-D$ is real and $\operatorname{Im}(1/x)<0$, this quotient has strictly negative imaginary part. It cannot be zero, or equal to a number $y$ in the upper half-plane. This proves both stability assertions, including nonvanishing of the output polynomial.
+Since $L-D$ is real and $\Im(1/x)<0$, this quotient has strictly negative imaginary part. It cannot be zero, or equal to a number $y$ in the upper half-plane. This proves both stability assertions, including nonvanishing of the output polynomial.
 
 Finally,
 
@@ -438,7 +440,7 @@ E_L(x^av^b)
 =(a+1)x^av^b+(L-a-b)x^{a+1}v^b.
 ```
 
-All coefficients are nonnegative when $L\ge D$. If $L<D$, any present degree-$D$ monomial gives a negative coefficient of degree $D+1$, with no contribution of the first term at that degree and no collision with the shifted image of another monomial. This proves the converse. $\square$
+All coefficients are nonnegative when $L\ge D$. If $L<D$, any present monomial of degree $D$ gives a negative coefficient of degree $D+1$, with no contribution of the first term at that degree and no collision with the shifted image of another monomial. This proves the converse. $\square$
 
 To apply the theorem, put $\widehat F_d=R_d^F$ in the notation of Section 7. The identity $E_L(vf)=vE_{L-1}f$ gives the exact recurrence
 
@@ -510,14 +512,14 @@ R_{N-1}\bigl(x,v(1-x)\bigr).
 **Proof.** Write
 
 ```math
-\operatorname{JS}(m+k,m;z)
+\mathrm{JS}(m+k,m;z)
 =\sum_{i=0}^k p_{k,i}(m)z^i.
 ```
 
 The defining Jacobi-Stirling recurrence gives
 
 ```math
-\sum_{k\ge0}\operatorname{JS}(m+k,m;z)s^k
+\sum_{k\ge0}\mathrm{JS}(m+k,m;z)s^k
 =\prod_{j=1}^m(1-j(j+z)s)^{-1}.
 ```
 
@@ -723,6 +725,226 @@ python3 jacobi_stirling_sum_obstruction.py
 ```
 
 It uses exact rational and integer arithmetic and explicit exception checks that remain active under `-O`. These checks support reproducibility; the unrestricted-degree results in Sections 8, 10 and 11 are established by their analytic and algebraic proofs, not by extrapolating finite computations. General stability of $R_d(x,v)$ remains open in this note. Any further proof through the product formula must use structure beyond the individual roots of its $m$-indexed coefficients.
+
+## 13. Optimal translation with nonnegative coefficients
+
+The actual two-state recurrence has a useful property that holds in every degree. Here $F_d$ denotes the transformed first state $R_d^F$ of Section 8, so that
+
+```math
+R_0=F_0=1,\qquad
+R_d=E_{2d}(R_{d-1}+vF_{d-1}),\qquad
+F_d=E_{2d}R_{d-1}.
+```
+
+**Theorem F.** For every integer $d\ge0$, the polynomial
+
+```math
+2^{d+1}R_d\!\left(x,\frac{z-1}{4}\right)
+```
+
+has nonnegative integer coefficients. Its constant coefficient is $d+2$. Consequently
+
+```math
+R_d(x,v)>0\qquad
+\text{for real }x\ge0,\ v\ge-\frac14.
+```
+
+More generally, for a real number $c$, every polynomial $R_d(x,w-c)$, $d\ge0$, has nonnegative coefficients if and only if $c\le1/4$. Thus $1/4$ is the largest translation that works uniformly over the whole sequence.
+
+*Proof.* Define the two integer-normalized states
+
+```math
+\begin{aligned}
+U_d(x,z)&=2^d(2R_d-F_d)\!\left(x,\frac{z-1}{4}\right),\\
+V_d(x,z)&=2^dF_d\!\left(x,\frac{z-1}{4}\right)
+\end{aligned}
+```
+
+and the operator
+
+```math
+K_L=(1+Lx)+x(1-x)\partial_x+x(1-z)\partial_z.
+```
+
+Substitution in the actual recurrence gives
+
+```math
+\begin{aligned}
+U_0&=V_0=1,\\
+U_d&=K_{2d}(U_{d-1}+zV_{d-1}),\\
+V_d&=K_{2d}(U_{d-1}+V_{d-1}).
+\end{aligned}
+```
+
+For a monomial,
+
+```math
+K_L(x^az^b)
+=(a+1)x^az^b+(L-a-b)x^{a+1}z^b
++b x^{a+1}z^{b-1},
+```
+
+where the last term is absent when $b=0$. If $L$ is a nonnegative integer and the input has nonnegative integer coefficients and total degree at most $L$, the output also has nonnegative integer coefficients. Inductively $U_d,V_d$ have total degree at most $2d$: the two inputs at stage $d$ have degree at most $2d-1$ and $2d-2$, respectively. This proves their coefficientwise nonnegativity and integrality, and
+
+```math
+U_d+V_d
+=2^{d+1}R_d\!\left(x,\frac{z-1}{4}\right).
+```
+
+At $x=z=0$, $K_L$ preserves the constant coefficient. Hence $U_d(0,0)=1$ and $V_d(0,0)=d+1$. The claimed strict positivity follows on putting $z=4v+1\ge0$.
+
+If $c\le1/4$, substitute $z=4w+1-4c$ in the nonnegative polynomial above. Both the scale and the translation are nonnegative, so $R_d(x,w-c)$ has nonnegative coefficients.
+
+For optimality, setting $x=0$ gives the path polynomial
+
+```math
+R_{N-1}(0,v)=\Pi_N(v)
+=\sum_{r=0}^{\lfloor N/2\rfloor}\binom{N-r}{r}v^r.
+```
+
+Its largest zero is
+
+```math
+-\frac1{4\cos^2(\pi/(N+1))}
+\longrightarrow-\frac14
+\qquad(N\longrightarrow\infty).
+```
+
+For any $c>1/4$, a sufficiently large $N$ therefore makes $\Pi_N(w-c)$ have a strictly positive zero. A nonzero polynomial with nonnegative coefficients cannot have a strictly positive zero. This rules out every larger uniform translation. $\square$
+
+**Corollary.** Every zero of $\rho_N(v):=R_{N-1}(1,v)$ is strictly less than $-1/4$ for $N\ge2$. Indeed, Theorem E already proves that all these zeros are simple and real, while Theorem F excludes the entire real interval $[-1/4,\infty)$. This strengthens the interval $(-\infty,-3/16)$ obtained in Section 11.
+
+The positive real region in Theorem F does not itself imply real stability. The balanced recurrence still requires controlling the sums $U+zV$ and $U+V$ on complex upper half-planes.
+
+For comparison with the operator theorem, $K_L$ does preserve stability on nonzero nonnegative stable input for every real $L$. In the notation of Section 8, its homogenized logarithmic quotient has one extra term:
+
+```math
+\frac{K_Lf}{xf}
+=\frac1x+(L-D)
++\frac{\Phi_X}{\Phi}
++\frac{\Phi_Z}{\Phi}
++\frac{\Phi_W}{\Phi}.
+```
+
+Here $\Phi(X,W,Z)=Z^D f(X/Z,W/Z)$, evaluated at $(x,z,1)$; $Z$ is the homogenizing variable and $W$ the second polynomial variable. Every logarithmic-derivative term has nonpositive imaginary part, and $1/x$ has strictly negative imaginary part. This establishes preservation exactly as before, but it does not prove that either input sum in the balanced recurrence is stable.
+
+## 14. Exact transverse motion and local stability in every degree
+
+The translation theorem determines the sign of an exact root-velocity formula at the real specialization $x=1$.
+
+**Theorem G.** For every integer $N\ge1$, with $\rho_N(v)=R_{N-1}(1,v)$,
+
+```math
+\partial_xR_{N-1}(1,v)
+=\frac{7(N-1)}{10}\rho_N(v)
+-\frac{1+4v}{20}\rho_N'(v).
+```
+
+If $N\ge2$ and $r$ is any zero of $\rho_N$, its analytic continuation as a $v$-root has velocity
+
+```math
+\left.\frac{dv}{dx}\right|_{x=1,v=r}
+=\frac{1+4r}{20}<0.
+```
+
+For every $N\ge1$ there is $\varepsilon_N>0$ such that
+
+```math
+R_{N-1}(x,v)\ne0
+\quad\text{whenever}\quad
+|x-1|<\varepsilon_N,\quad
+\Im x>0,\quad
+\Im v>0.
+```
+
+The radius may depend on $N$. This is an all-degree local nonvanishing statement; it makes no assertion about the entire upper half-plane in $x$.
+
+*Proof of the derivative identity.* We first compute the mean internal descent number. Put
+
+```math
+C_{n,i}=A_{n,i}(1)
+=\frac{(3n-i)!}{2^i3^{n-i}i!(n-i)!},
+\qquad
+\mu_{n,i}=\frac{A_{n,i}'(1)}{C_{n,i}}.
+```
+
+The count is [1, Proposition 12], in the normalization of this note. The insertion recurrence gives, for $n\ge1$ and $0\le i\le n$,
+
+```math
+\mu_{n,i}
+=\frac{12n-5i-7}{10}
+-\frac{i(i-1)}{15(3n-i)}.
+```
+
+Here is an algebraic induction verifying this formula. For any $f$,
+
+```math
+D_Lf(1)=(L+1)f(1),
+\qquad
+(D_Lf)'(1)=L(f(1)+f'(1)).
+```
+
+For a transition from row $n$ to row $n+1$, let $a=3n-i+1$. Then
+
+```math
+\begin{aligned}
+A_{n+1,i}'(1)
+=a\bigl(& (2a-1)C_{n,i}
++(a-1)C_{n,i}\mu_{n,i}\\
+&+C_{n,i-1}(1+\mu_{n,i-1})\bigr).
+\end{aligned}
+```
+
+The exact count ratios are
+
+```math
+\frac{C_{n,i}}{C_{n+1,i}}
+=\frac{3(n+1-i)}{a(a+1)(a+2)},
+\qquad
+\frac{C_{n,i-1}}{C_{n+1,i}}
+=\frac{2i}{(a+1)(a+2)}.
+```
+
+Substitution of the proposed rational expression for $\mu$ makes this recurrence an identity. The initial values are $\mu_{1,0}=1/2$ and $\mu_{1,1}=0$. At $i=0$ or $i=n+1$, the unavailable summand is omitted; its displayed count ratio is zero. Thus the induction includes both boundary families.
+
+Now write $c_r=[v^r]\rho_N$. The factorial formula in Section 11 gives
+
+```math
+\frac{(r+1)c_{r+1}}{c_r}
+=\frac{4(N-2r)(N-2r-1)}{3(2N-r)}.
+```
+
+At the upper endpoint take $c_{r+1}=0$, consistent with the zero numerator. Substituting $n=N-r$ and $i=N-2r$ into the mean formula yields
+
+```math
+\mu_{N-r,N-2r}
+=\frac{7(N-1)}{10}
+-\frac r5-\frac{(r+1)c_{r+1}}{20c_r}.
+```
+
+Comparing the coefficient of $v^r$ proves the asserted polynomial identity.
+
+*Proof of root motion and local nonvanishing.* Theorem E gives simplicity, so the implicit function theorem applies to every root $r$. Differentiating $R_{N-1}(x,v(x))=0$ at $x=1$ gives the displayed velocity. Theorem F gives $r<-1/4$, making that velocity strictly negative.
+
+Choose a disk about 1 in which the leading coefficient in $v$ is nonzero and the distinct root branches $v_j(x)$ are analytic. These branches contain all the $v$-roots. Shrink the disk so that $\Re v_j'(x)<0$ for every branch throughout it. Their values on the real diameter are real, by uniqueness and conjugation. If $x=b+it$ lies in the upper half of this disk, its vertical segment from $b$ remains in the disk and
+
+```math
+\Im v_j(b+it)
+=\int_0^t\Re v_j'(b+is)\,ds<0.
+```
+
+Thus no root lies in the upper half-plane in $v$. The case $N=1$ is the constant polynomial 1. $\square$
+
+For example, $\rho_2=3+2v$ has root $-3/2$ and velocity $-1/4$, while $\rho_3=15+20v$ has root $-3/4$ and velocity $-1/10$.
+
+**Verification and scope of Version 3.** The supplementary [jacobi_stirling_shift_tangent.py](https://requirebuzz.github.io/jacobi_stirling_shift_tangent.py) checks the balanced recurrence against the original two-state recurrence, the nonnegative integer coefficients and constant terms, the mean-descent identity, and the first-derivative identity by exact arithmetic. It also verifies the rational induction identity symbolically. Run:
+
+```bash
+python3 jacobi_stirling_shift_tangent.py
+```
+
+The finite checks are independent consistency checks of the unrestricted proofs above. The local result does not enlarge the globally certified two-variable range $0\le d\le15$. It does not prove Gessel-Lin-Zeng Conjecture 15. The remaining question is whether the actual two-state sums stay stable far enough from $x=1$ to cover the entire upper half-plane; coefficientwise positivity alone cannot establish this.
+
 
 ## References
 
