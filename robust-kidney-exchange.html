@@ -1,0 +1,349 @@
+---
+layout: null
+research_note: true
+permalink: /results/robust-kidney-exchange/
+note_date: '2026-12-07'
+problem: 'Kidney exchange with one withdrawal and limited recourse'
+title: Robust Kidney Exchange with a Given Maximum Plan
+description: 'Selecting a withdrawal-resilient maximum kidney-exchange plan is NP-complete in a directed three-cycle model, even when a maximum plan is supplied.'
+---
+<!doctype html>
+<html lang="en">
+{% include_relative _head.html %}
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="container bar-content">
+      <a class="wordmark" href="{{ '/' | relative_url }}">requirebuzz</a>
+      <a class="profile-link" href="{{ '/' | relative_url }}">Research notes</a>
+    </div>
+  </header>
+  <main class="container main-content" id="main">
+    <article>
+      <h1>Robust Kidney Exchange with a Given Maximum Plan</h1>
+      <p><em>Research note · 7 December 2026 · Not peer reviewed</em></p>
+{% raw %}
+<h2 id="abstract">Abstract</h2>
+<p>We study a worst-case kidney-exchange planning problem in which a
+patient–donor pair may withdraw after the initial plan has been chosen.
+The initial plan must attain the ordinary maximum number of scheduled
+patients. The hit exchange can be replaced freely, but at most one
+additional initial exchange may be cancelled. The score counts only
+patients scheduled in both plans. We prove that deciding whether there
+is a maximum initial plan that loses at most two originally scheduled
+patients in every single withdrawal is NP-complete. This holds for
+directed three-cycles alone, with no opposite arc pairs, exactly one
+initially unscheduled pair, and an explicit ordinary maximum plan
+supplied with the input. In the reduction the optimal worst-case scores
+are
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M-1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">M-3</annotation></semantics></math>
+in yes- and no-instances, respectively.</p>
+<h2 id="model-and-theorem">1. Model and theorem</h2>
+<p>The vertices of a directed compatibility graph represent
+patient–donor pairs. An arc
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>→</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">u\to v</annotation></semantics></math>
+means that the donor of pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>u</mi><annotation encoding="application/x-tex">u</annotation></semantics></math>
+can donate to the patient of pair
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>.
+In the restricted problem each exchange is a directed three-cycle, and a
+plan is a collection of vertex-disjoint exchanges. Write
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(P)</annotation></semantics></math>
+for the patient vertices covered by plan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+for the ordinary maximum of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|S(P)|</annotation></semantics></math>.
+If
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+withdraws, a repaired plan
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>
+must avoid
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+and omit at most one cycle of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math>
+not containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.
+The cycle that contains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,
+if any, does not count. Newly chosen cycles do not count against this
+budget. The score is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">|</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>P</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∩</mo><mi>S</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>Q</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">|</mo></mrow><annotation encoding="application/x-tex">|S(P)\cap S(Q)|</annotation></semantics></math>.</p>
+<p><strong>Theorem 1.</strong> The following ordinary decision language
+is NP-complete. The input is a directed graph on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n\ge4</annotation></semantics></math>
+vertices with no pair of opposite arcs,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≡</mo><mn>1</mn><mrow><mspace width="0.222em"></mspace><mo stretchy="false" form="prefix">(</mo><mo>mod</mo><mspace width="0.222em"></mspace><mn>3</mn><mo stretchy="false" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">n\equiv1\pmod3</annotation></semantics></math>,
+and an explicit packing of three-cycles covering
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+vertices. Does some plan covering
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>=</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M=n-1</annotation></semantics></math>
+vertices guarantee a score of at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">M-2</annotation></semantics></math>
+after every single withdrawal, allowing at most one cancellation of an
+unhit cycle?</p>
+<p>Invalid encodings can be rejected in polynomial time. A supplied
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+packing certifies the ordinary optimum since every legal cycle has three
+vertices. This avoids having to verify an arbitrary promised optimum. On
+this restricted class the target
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">M-2</annotation></semantics></math>
+is equivalent to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M-1</annotation></semantics></math>:
+if a scheduled vertex withdraws, a repair avoiding it covers either all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math>
+remaining vertices or at most
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">M-3</annotation></semantics></math>
+vertices. Covering all of them saves the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M-1</annotation></semantics></math>
+surviving scheduled patients. If the standby vertex withdraws, the
+initial plan itself remains valid.</p>
+<h2 id="reduction">2. Reduction</h2>
+<p>We reduce from balanced tripartite <strong>vertex</strong> partition
+into triangles, which is NP-complete even on the class specified in
+Proposition 5.1 of <a
+href="https://arxiv.org/pdf/1409.0845#page=8">Ćustić, Klinz and
+Woeginger</a>. Let the three parts be
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>,</mo><mi>Y</mi><mo>,</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">X,Y,Z</annotation></semantics></math>,
+each of size
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.
+Add up to two disjoint isolated triangle components, with one new vertex
+per part in each, to make
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>
+divisible by three without changing the answer. Direct original edges
+cyclically from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>,
+from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>,
+and from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>.
+Within each part place arbitrary disjoint directed triangles covering
+the part; call these fallback cycles. A cycle on data vertices is either
+a fallback cycle or an original tripartite triangle, because a directed
+cycle using exactly two parts cannot cross between those parts in both
+directions.</p>
+<p><strong>Seven-vertex repair gadget.</strong> On
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℤ</mi><mi>/</mi><mn>7</mn><mi>ℤ</mi></mrow><annotation encoding="application/x-tex">\mathbb Z/7\mathbb Z</annotation></semantics></math>,
+put arcs
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>→</mo><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">i\to i+1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>→</mo><mi>i</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">i\to i-2</annotation></semantics></math>.
+There are no opposite arcs. A directed three-cycle has two steps of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math>
+and one step of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">-2</annotation></semantics></math>,
+since the only total divisible by seven among the possible step sums is
+zero. Hence the three-cycles are exactly the consecutive triples. With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">t=0</annotation></semantics></math>,
+the two triples
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2,3)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo>,</mo><mn>6</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(4,5,6)</annotation></semantics></math>
+cover every private vertex. Translating this packing by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+covers all vertices except
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>,
+so any private withdrawal can be repaired by replacing at most one unhit
+exchange within the gadget. The port is vertex
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>:
+it can be lent to a data repair by replacing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,2,3)</annotation></semantics></math>
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,2)</annotation></semantics></math>.</p>
+<p>Use three copies of this gadget, sharing just
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+one for each part. For the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>X</mi><annotation encoding="application/x-tex">X</annotation></semantics></math>
+gadget, connect its port
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>X</mi></msub><annotation encoding="application/x-tex">q_X</annotation></semantics></math>
+by outgoing arcs to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+and by incoming arcs from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>.
+Define the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Z</mi><annotation encoding="application/x-tex">Z</annotation></semantics></math>
+gadgets cyclically. There are no other arcs connecting gadgets and data
+or connecting private vertices of distinct gadgets. In particular,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+is not adjacent to data. The only mixed cycles use exactly one port and
+two data vertices from distinct parts; they close only when those two
+vertices have the corresponding original interpart edge. The output has
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3</mn><mi>r</mi><mo>+</mo><mn>19</mn></mrow><annotation encoding="application/x-tex">n=3r+19</annotation></semantics></math>
+vertices. All fallback cycles and the two private cycles of each gadget
+give an explicit packing of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math>
+vertices, irrespective of the source answer.</p>
+<h2 id="correctness">3. Correctness</h2>
+<p><strong>If the source has a triangle partition</strong>, use its
+triangles, the two private cycles in each gadget, and standby
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+When
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+withdraws, keep the plan. A gadget withdrawal is handled by translation
+within that gadget. When a data patient in a tripartite cycle withdraws,
+use the port of its part to complete the cycle on the two survivors, and
+use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(0,1,2)</annotation></semantics></math>
+for that port’s two former partners. The original port cycle is the only
+unhit cycle cancelled. Every case preserves all surviving scheduled
+patients.</p>
+<p><strong>Conversely, suppose a robust maximum plan exists.</strong> We
+first show that its standby is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+Suppose otherwise. The standby lies in at most one gadget’s private set,
+and the initial cycle containing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+uses private vertices from at most one gadget. A third gadget has all
+six private vertices scheduled and does not use
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+Its port cannot appear in a mixed cycle, since the remaining five
+private vertices could not be covered internally. This gadget is
+therefore covered by two internal cycles.</p>
+<p>In an oriented graph, at most one of the three vertices of a directed
+cycle can be replaced by a given outside vertex to form another directed
+cycle. For example, if the old cycle is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>→</mo><mi>b</mi><mo>→</mo><mi>c</mi><mo>→</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">a\to b\to c\to a</annotation></semantics></math>,
+replacing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>→</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">c\to t</annotation></semantics></math>,
+whereas replacing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>
+requires
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>→</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">t\to c</annotation></semantics></math>;
+the other pairs follow by rotation. Choose a withdrawal
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>
+in one of the two cycles of the third gadget for which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+cannot replace
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math>.
+A successful repair must cover every surviving vertex. If the other
+cycle in the same gadget is cancelled,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+stays in its old cycle. Only the port can leave in a mixed cycle, so
+four or five private vertices would have to be covered internally, which
+is impossible. Otherwise only the two survivors of the hit cycle are
+free in the gadget. If the port is used in a mixed cycle, it leaves a
+lone private survivor with no way to be covered. If not, both free
+survivors can only be covered with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>,
+and the chosen withdrawal forbids that cycle. Thus the standby is indeed
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.</p>
+<p>With
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+on standby, no port can be used by the initial plan on data, again
+because five private vertices would remain. Therefore the data are
+partitioned into original tripartite cycles and fallback cycles. A
+fallback cycle cannot occur in a robust plan: after a withdrawal it
+leaves two survivors in the same part. A direct repair with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+does not exist. Cancelling another data cycle frees no private vertices
+to accompany
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>.
+Cancelling a gadget cycle allows
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+to use two of its private vertices, but the remaining private vertex
+cannot finish a mixed cycle with two same-part data vertices. Hence all
+data are covered by original tripartite cycles, giving a triangle
+partition.</p>
+<p>For membership in NP, a certificate lists the initial packing and one
+repair for every withdrawal. Vertex-disjointness, legality, target
+scores, and unhit cancellations can all be checked in polynomial time.
+This completes the proof.</p>
+<h2 id="consequences-limitations-and-related-work">4. Consequences,
+limitations and related work</h2>
+<p>Without cancelling any unhit exchange, discarding only the hit one
+always guarantees at least
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">M-3</annotation></semantics></math>.
+In a yes-instance the reduction attains
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M-1</annotation></semantics></math>,
+the most possible after a scheduled withdrawal; in a no-instance the
+three-cycle divisibility argument and Theorem 1 give exactly
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">M-3</annotation></semantics></math>.
+Therefore it is NP-hard to <strong>return a feasible maximum initial
+plan</strong> whose worst-case score is at most one patient below
+optimum. This does not rule out a two-sided error of one in a numerical
+estimate that returns no plan.</p>
+<p>In the broader model allowing two- or three-patient cycles and chains
+of up to three patients, the NP-hardness applies on the same restricted
+instances. For a given maximum initial plan, discarding the hit exchange
+gives an additive-two guarantee relative to the best maximum plan. For
+fixed one-cancellation budget the score of a given plan can be verified
+in polynomial time: try the cancelled exchange and keep only new
+exchanges that protect a formerly scheduled patient released from the at
+most two removed exchanges. There are at most six such patients and only
+polynomially many legal bounded-length exchanges. Thus feasible-plan
+additive-one and additive-two guarantees differ in general.</p>
+<p><a href="https://doi.org/10.1007/978-3-030-30048-7_7">Chisca et
+al.</a> already study limited modification; see also the author’s <a
+href="https://amsdottorato.unibo.it/id/eprint/9177/1/phd_chisca_unibo.pdf#page=138">thesis,
+Section 5.4</a>, where additions and removals enter a Hamming-distance
+condition. <a href="https://doi.org/10.1016/j.cor.2023.106470">Blom,
+Hojny and Smeulders</a> study worst-case preservation of originally
+scheduled patients, including full and fix-successful-exchange policies.
+<a
+href="https://link.springer.com/article/10.1007/s10107-026-02385-7#Sec5">Hommelsheim
+et al., Theorem 8</a> show NP-completeness of choosing a maximum
+bipartite matching that can recover from a single edge failure by adding
+an edge while keeping every unfailed matched edge. Their failure does
+not remove a vertex. Theorem 1 concerns this paper’s combination of
+vertex withdrawal, one-sided cancellation, preservation of originally
+planned patients, and a supplied nominal maximum packing. We do not
+claim to introduce limited recourse or to demonstrate clinical
+benefit.</p>
+<h2 id="reproduction">5. Reproduction</h2>
+<p>The proof does not depend on computation. <a
+href="/robust-kidney-exchange-reproduction.zip">Download the
+verification ZIP</a>. The supplementary JavaScript below constructs the
+reduced graph from its directed arcs, independently enumerates its
+directed three-cycles and all maximum plans across every standby choice,
+and checks each withdrawal by exact cover on the at most six freed
+surviving vertices. In a deterministic 36-instance regression with three
+original vertices per part, 10 sources were yes-instances and 26
+no-instances. The check examined 2,680 maximum output plans; every
+instance agreed with directly enumerating the source triangle
+partitions. Run the code with Node.js. It deliberately uses 32-bit masks
+and is only a small-instance checker, not a general solver.</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode javascript"><code class="sourceCode javascript"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> bit<span class="op">=</span>i<span class="kw">=&gt;</span><span class="dv">1</span><span class="op">&lt;&lt;</span>i<span class="op">;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">exactCover</span>(n<span class="op">,</span>cycles<span class="op">,</span>mask<span class="op">,</span>visit){</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a> <span class="kw">const</span> rows<span class="op">=</span><span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span>n}<span class="op">,</span>(_<span class="op">,</span>v)<span class="kw">=&gt;</span>cycles<span class="op">.</span><span class="fu">filter</span>(e<span class="kw">=&gt;</span>e<span class="op">&amp;</span><span class="fu">bit</span>(v)))<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a> <span class="kw">function</span> <span class="fu">go</span>(left<span class="op">,</span>P){<span class="cf">if</span>(<span class="op">!</span>left)<span class="cf">return</span> <span class="fu">visit</span>(P)<span class="op">;</span><span class="kw">let</span> choices<span class="op">=</span><span class="kw">null</span><span class="op">;</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span>(<span class="kw">let</span> t<span class="op">=</span>left<span class="op">;</span>t<span class="op">;</span>t<span class="op">&amp;=</span>t<span class="op">-</span><span class="dv">1</span>){<span class="kw">const</span> x<span class="op">=</span>t<span class="op">&amp;-</span>t<span class="op">;</span><span class="kw">const</span> c<span class="op">=</span>rows[<span class="dv">31</span><span class="op">-</span><span class="bu">Math</span><span class="op">.</span><span class="fu">clz32</span>(x)]<span class="op">.</span><span class="fu">filter</span>(e<span class="kw">=&gt;</span>(e<span class="op">&amp;</span>left)<span class="op">===</span>e)<span class="op">;</span><span class="cf">if</span>(<span class="op">!</span>choices<span class="op">||</span>c<span class="op">.</span><span class="at">length</span><span class="op">&lt;</span>choices<span class="op">.</span><span class="at">length</span>)choices<span class="op">=</span>c<span class="op">;</span><span class="cf">if</span>(<span class="op">!</span>choices<span class="op">.</span><span class="at">length</span>)<span class="cf">return</span> <span class="kw">false</span><span class="op">;</span>}</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span>(<span class="kw">const</span> e <span class="kw">of</span> choices)<span class="cf">if</span>(<span class="fu">go</span>(left<span class="op">^</span>e<span class="op">,</span>[<span class="op">...</span>P<span class="op">,</span>e]))<span class="cf">return</span> <span class="kw">true</span><span class="op">;</span><span class="cf">return</span> <span class="kw">false</span><span class="op">;</span>}</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a> <span class="cf">return</span> <span class="fu">go</span>(mask<span class="op">,</span>[])<span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">audit</span>(sizes<span class="op">,</span>arcs){</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a> <span class="kw">const</span> A<span class="op">=</span><span class="kw">new</span> <span class="bu">Set</span>(arcs<span class="op">.</span><span class="fu">map</span>(([i<span class="op">,</span>j])<span class="kw">=&gt;</span>i<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>j))<span class="op">;</span><span class="kw">const</span> n<span class="op">=</span>sizes<span class="op">.</span><span class="fu">reduce</span>((a<span class="op">,</span>b)<span class="kw">=&gt;</span>a<span class="op">+</span>b<span class="op">,</span><span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a> <span class="kw">const</span> cyc<span class="op">=</span>(arr<span class="op">,</span>N)<span class="kw">=&gt;</span>{<span class="kw">let</span> <span class="cn">E</span><span class="op">=</span>[]<span class="op">;</span><span class="cf">for</span>(<span class="kw">let</span> i<span class="op">=</span><span class="dv">0</span><span class="op">;</span>i<span class="op">&lt;</span>N<span class="op">;</span>i<span class="op">++</span>)<span class="cf">for</span>(<span class="kw">let</span> j<span class="op">=</span>i<span class="op">+</span><span class="dv">1</span><span class="op">;</span>j<span class="op">&lt;</span>N<span class="op">;</span>j<span class="op">++</span>)<span class="cf">for</span>(<span class="kw">let</span> k<span class="op">=</span>j<span class="op">+</span><span class="dv">1</span><span class="op">;</span>k<span class="op">&lt;</span>N<span class="op">;</span>k<span class="op">++</span>)<span class="cf">if</span>(arr<span class="op">.</span><span class="fu">has</span>(i<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>j)<span class="op">&amp;&amp;</span>arr<span class="op">.</span><span class="fu">has</span>(j<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>k)<span class="op">&amp;&amp;</span>arr<span class="op">.</span><span class="fu">has</span>(k<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>i)<span class="op">||</span>arr<span class="op">.</span><span class="fu">has</span>(i<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>k)<span class="op">&amp;&amp;</span>arr<span class="op">.</span><span class="fu">has</span>(k<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>j)<span class="op">&amp;&amp;</span>arr<span class="op">.</span><span class="fu">has</span>(j<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>i))<span class="cn">E</span><span class="op">.</span><span class="fu">push</span>(<span class="fu">bit</span>(i)<span class="op">|</span><span class="fu">bit</span>(j)<span class="op">|</span><span class="fu">bit</span>(k))<span class="op">;</span><span class="cf">return</span> <span class="cn">E</span><span class="op">;</span>}<span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a> <span class="kw">const</span> source<span class="op">=</span><span class="fu">exactCover</span>(n<span class="op">,</span><span class="fu">cyc</span>(A<span class="op">,</span>n)<span class="op">,</span>(<span class="dv">1</span><span class="op">&lt;&lt;</span>n)<span class="op">-</span><span class="dv">1</span><span class="op">,</span>()<span class="kw">=&gt;true</span>)<span class="op">;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a> <span class="kw">const</span> N<span class="op">=</span>n<span class="op">+</span><span class="dv">19</span><span class="op">,</span>t<span class="op">=</span>n<span class="op">;</span><span class="cf">for</span>(<span class="kw">const</span> [b<span class="op">,</span>a] <span class="kw">of</span> [[<span class="dv">0</span><span class="op">,</span>sizes[<span class="dv">0</span>]]<span class="op">,</span>[sizes[<span class="dv">0</span>]<span class="op">,</span>sizes[<span class="dv">1</span>]]<span class="op">,</span>[sizes[<span class="dv">0</span>]<span class="op">+</span>sizes[<span class="dv">1</span>]<span class="op">,</span>sizes[<span class="dv">2</span>]]])<span class="cf">for</span>(<span class="kw">let</span> i<span class="op">=</span>b<span class="op">;</span>i<span class="op">&lt;</span>b<span class="op">+</span>a<span class="op">;</span>i<span class="op">+=</span><span class="dv">3</span>){A<span class="op">.</span><span class="fu">add</span>(i<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>(i<span class="op">+</span><span class="dv">1</span>))<span class="op">;</span>A<span class="op">.</span><span class="fu">add</span>((i<span class="op">+</span><span class="dv">1</span>)<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>(i<span class="op">+</span><span class="dv">2</span>))<span class="op">;</span>A<span class="op">.</span><span class="fu">add</span>((i<span class="op">+</span><span class="dv">2</span>)<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>i)<span class="op">;</span>}</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a> <span class="kw">const</span> groups<span class="op">=</span>[<span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span>sizes[<span class="dv">0</span>]}<span class="op">,</span>(_<span class="op">,</span>j)<span class="kw">=&gt;</span>j)<span class="op">,</span><span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span>sizes[<span class="dv">1</span>]}<span class="op">,</span>(_<span class="op">,</span>j)<span class="kw">=&gt;</span>j<span class="op">+</span>sizes[<span class="dv">0</span>])<span class="op">,</span><span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span>sizes[<span class="dv">2</span>]}<span class="op">,</span>(_<span class="op">,</span>j)<span class="kw">=&gt;</span>j<span class="op">+</span>sizes[<span class="dv">0</span>]<span class="op">+</span>sizes[<span class="dv">1</span>])]<span class="op">;</span><span class="cf">for</span>(<span class="kw">let</span> k<span class="op">=</span><span class="dv">0</span><span class="op">;</span>k<span class="op">&lt;</span><span class="dv">3</span><span class="op">;</span>k<span class="op">++</span>){<span class="kw">let</span> V<span class="op">=</span>[t<span class="op">,...</span><span class="bu">Array</span><span class="op">.</span><span class="fu">from</span>({<span class="dt">length</span><span class="op">:</span><span class="dv">6</span>}<span class="op">,</span>(_<span class="op">,</span>j)<span class="kw">=&gt;</span>n<span class="op">+</span><span class="dv">1</span><span class="op">+</span><span class="dv">6</span><span class="op">*</span>k<span class="op">+</span>j)]<span class="op">;</span><span class="cf">for</span>(<span class="kw">let</span> i<span class="op">=</span><span class="dv">0</span><span class="op">;</span>i<span class="op">&lt;</span><span class="dv">7</span><span class="op">;</span>i<span class="op">++</span>)<span class="cf">for</span>(<span class="kw">const</span> d <span class="kw">of</span> [<span class="dv">1</span><span class="op">,</span><span class="dv">5</span>])A<span class="op">.</span><span class="fu">add</span>(V[i]<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>V[(i<span class="op">+</span>d)<span class="op">%</span><span class="dv">7</span>])<span class="op">;</span><span class="kw">let</span> q<span class="op">=</span>V[<span class="dv">3</span>]<span class="op">;</span><span class="cf">for</span>(<span class="kw">const</span> y <span class="kw">of</span> groups[(k<span class="op">+</span><span class="dv">1</span>)<span class="op">%</span><span class="dv">3</span>])A<span class="op">.</span><span class="fu">add</span>(q<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>y)<span class="op">;</span><span class="cf">for</span>(<span class="kw">const</span> z <span class="kw">of</span> groups[(k<span class="op">+</span><span class="dv">2</span>)<span class="op">%</span><span class="dv">3</span>])A<span class="op">.</span><span class="fu">add</span>(z<span class="op">+</span><span class="st">&quot;,&quot;</span><span class="op">+</span>q)<span class="op">;</span>}</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a> <span class="kw">const</span> C<span class="op">=</span><span class="fu">cyc</span>(A<span class="op">,</span>N)<span class="op">,</span>U<span class="op">=</span>(<span class="dv">1</span><span class="op">&lt;&lt;</span>N)<span class="op">-</span><span class="dv">1</span><span class="op">,</span>S<span class="op">=</span><span class="kw">new</span> <span class="bu">Set</span>(C)<span class="op">;</span><span class="kw">let</span> maxPlans<span class="op">=</span><span class="dv">0</span><span class="op">,</span>yesPlans<span class="op">=</span><span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a> <span class="cf">for</span>(<span class="kw">let</span> z<span class="op">=</span><span class="dv">0</span><span class="op">;</span>z<span class="op">&lt;</span>N<span class="op">;</span>z<span class="op">++</span>)<span class="fu">exactCover</span>(N<span class="op">,</span>C<span class="op">,</span>U<span class="op">^</span><span class="fu">bit</span>(z)<span class="op">,</span>P<span class="kw">=&gt;</span>{maxPlans<span class="op">++;</span><span class="cf">if</span>(P<span class="op">.</span><span class="fu">every</span>(p<span class="kw">=&gt;</span>{<span class="cf">for</span>(<span class="kw">let</span> t<span class="op">=</span>p<span class="op">;</span>t<span class="op">;</span>t<span class="op">&amp;=</span>t<span class="op">-</span><span class="dv">1</span>){<span class="kw">const</span> fail<span class="op">=</span>t<span class="op">&amp;-</span>t<span class="op">,</span>base<span class="op">=</span>p<span class="op">^</span>fail<span class="op">^</span><span class="fu">bit</span>(z)<span class="op">;</span><span class="cf">if</span>(S<span class="op">.</span><span class="fu">has</span>(base))<span class="cf">continue</span><span class="op">;</span><span class="kw">let</span> ok<span class="op">=</span><span class="kw">false</span><span class="op">;</span><span class="cf">for</span>(<span class="kw">const</span> q <span class="kw">of</span> P){<span class="cf">if</span>(q<span class="op">===</span>p)<span class="cf">continue</span><span class="op">;</span><span class="kw">const</span> target<span class="op">=</span>q<span class="op">|</span>base<span class="op">;</span><span class="cf">if</span>(C<span class="op">.</span><span class="fu">some</span>(e<span class="kw">=&gt;</span>(e<span class="op">&amp;</span>target)<span class="op">===</span>e<span class="op">&amp;&amp;</span>S<span class="op">.</span><span class="fu">has</span>(target<span class="op">^</span>e))){ok<span class="op">=</span><span class="kw">true</span><span class="op">;</span><span class="cf">break</span><span class="op">;</span>}}<span class="cf">if</span>(<span class="op">!</span>ok)<span class="cf">return</span> <span class="kw">false</span><span class="op">;</span>}<span class="cf">return</span> <span class="kw">true</span><span class="op">;</span>}))yesPlans<span class="op">++;</span><span class="cf">return</span> <span class="kw">false</span><span class="op">;</span>})<span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a> <span class="cf">if</span>(maxPlans<span class="op">===</span><span class="dv">0</span><span class="op">||</span>source<span class="op">!==</span>(yesPlans<span class="op">&gt;</span><span class="dv">0</span>))<span class="cf">throw</span> <span class="bu">Error</span>(<span class="bu">JSON</span><span class="op">.</span><span class="fu">stringify</span>({source<span class="op">,</span>maxPlans<span class="op">,</span>yesPlans}))<span class="op">;</span><span class="cf">return</span> {source<span class="op">,</span>maxPlans<span class="op">,</span>yesPlans}<span class="op">;</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> seed<span class="op">=</span><span class="dv">8</span><span class="op">;</span><span class="kw">const</span> rnd<span class="op">=</span>()<span class="kw">=&gt;</span>((seed<span class="op">=</span>(<span class="bu">Math</span><span class="op">.</span><span class="fu">imul</span>(<span class="dv">1664525</span><span class="op">,</span>seed)<span class="op">+</span><span class="dv">1013904223</span>)<span class="op">&gt;&gt;&gt;</span><span class="dv">0</span>)<span class="op">/</span><span class="dv">2</span><span class="op">**</span><span class="dv">32</span>)<span class="op">;</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="kw">let</span> ct<span class="op">=</span><span class="dv">0</span><span class="op">,</span>yes<span class="op">=</span><span class="dv">0</span><span class="op">,</span>nplans<span class="op">=</span><span class="dv">0</span><span class="op">,</span>res<span class="op">=</span>[<span class="dv">3</span><span class="op">,</span><span class="dv">3</span><span class="op">,</span><span class="dv">3</span>]<span class="op">;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(<span class="kw">let</span> z<span class="op">=</span><span class="dv">0</span><span class="op">;</span>z<span class="op">&lt;</span><span class="dv">36</span><span class="op">;</span>z<span class="op">++</span>){<span class="kw">const</span> arcs<span class="op">=</span>[]<span class="op">;</span><span class="cf">for</span>(<span class="kw">let</span> d<span class="op">=</span><span class="dv">0</span><span class="op">;</span>d<span class="op">&lt;</span><span class="dv">3</span><span class="op">;</span>d<span class="op">++</span>)<span class="cf">for</span>(<span class="kw">let</span> i<span class="op">=</span><span class="dv">0</span><span class="op">;</span>i<span class="op">&lt;</span><span class="dv">3</span><span class="op">;</span>i<span class="op">++</span>)<span class="cf">for</span>(<span class="kw">let</span> j<span class="op">=</span><span class="dv">0</span><span class="op">;</span>j<span class="op">&lt;</span><span class="dv">3</span><span class="op">;</span>j<span class="op">++</span>)<span class="cf">if</span>(<span class="fu">rnd</span>()<span class="op">&lt;</span>(<span class="op">.</span><span class="dv">15</span><span class="op">+</span>z<span class="op">%</span><span class="dv">6</span><span class="op">*.</span><span class="dv">14</span>))arcs<span class="op">.</span><span class="fu">push</span>([<span class="dv">3</span><span class="op">*</span>d<span class="op">+</span>i<span class="op">,</span><span class="dv">3</span><span class="op">*</span>((d<span class="op">+</span><span class="dv">1</span>)<span class="op">%</span><span class="dv">3</span>)<span class="op">+</span>j])<span class="op">;</span><span class="kw">const</span> r<span class="op">=</span><span class="fu">audit</span>(res<span class="op">,</span>arcs)<span class="op">;</span>ct<span class="op">++;</span>yes<span class="op">+=</span>r<span class="op">.</span><span class="at">source</span><span class="op">;</span>nplans<span class="op">+=</span>r<span class="op">.</span><span class="at">maxPlans</span><span class="op">;</span>}</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="bu">console</span><span class="op">.</span><span class="fu">log</span>({ct<span class="op">,</span>yes<span class="op">,</span>nplans})<span class="op">;</span></span></code></pre></div>
+<p><strong>AI tools used:</strong> ChatGPT, Gemini</p>
+{% endraw %}
+
+    </article>
+  </main>
+</body>
+</html>
