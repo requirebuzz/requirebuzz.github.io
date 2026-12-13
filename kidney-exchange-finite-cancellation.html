@@ -1,0 +1,68 @@
+---
+layout: null
+title: When Maximum Initial Plans Lose in Kidney Exchange
+description: "For every finite cancellation budget, a uniquely maximum initial plan can lose to a plan one patient smaller. With unrestricted recourse, this reversal cannot occur in the model studied here."
+permalink: /results/kidney-exchange-finite-cancellation/
+research_note: true
+problem: Kidney exchange
+note_date: 2026-12-13
+---
+<!doctype html>
+<html lang="en">
+{% include_relative _head.html %}
+<body>
+<header class="topbar"><div class="container bar-content"><a class="wordmark" href="{{ '/' | relative_url }}">requirebuzz</a><a class="profile-link" href="https://github.com/requirebuzz">GitHub profile</a></div></header>
+<main id="main" class="container main-content">
+<article>
+<header class="intro"><p class="subject">Kidney exchange · Preprint · 13 December 2026</p><h1>When Maximum Initial Plans Lose in Kidney Exchange</h1><p class="lead">For every finite cancellation budget, a uniquely maximum initial plan can lose to a plan one patient smaller. With unrestricted recourse, this reversal cannot occur in the model studied here.</p><p>requirebuzz · v1</p></header>
+<h2>Abstract</h2>
+<p>Consider 2-cycles and donor-initiated chains serving at most two patients. One participant withdraws uniformly at random after the initial plan is chosen. Recourse is evaluated by the number of originally scheduled patients still served, excluding the withdrawn participant. For every finite budget B on canceling intact exchanges, we construct a graph whose unique nominal maximum loses to a plan scheduling one fewer patient. The improvement is exactly 1/n in expectation, where n is the number of participants. This is the sharp bound in terms of n for a reversal, and no strict reversal against the best nominal maximum is possible with unrestricted recourse.</p>
+
+<h2>1. Model and statement</h2>
+<p>A vertex denotes a patient–donor pair or a non-directed donor (NDD). The allowed elements are directed 2-cycles on patients, one-patient chains from an NDD, and two-patient chains from an NDD. A plan is a vertex-disjoint collection of allowed elements. Arcs point to patients only. For a plan M, write S(M) for its scheduled patients and let T* be the largest possible |S(M)|.</p>
+<p>After a vertex d withdraws, a repair may use any remaining vertices. A cancellation is an old element not containing d that does not appear unchanged in the repair. Dropping or shortening a directly hit element is free. In the non-destructive chain-extension variant, extending an intact one-patient chain to two patients is also free. Let Σ<sub>B</sub>(M) be the sum, over all withdrawals, of the maximum number of patients in S(M) other than d served by a repair with at most B cancellations. The expected score is Σ<sub>B</sub>(M)/n.</p>
+<p><strong>Theorem 67.</strong> In either cancellation model: (i) a nonmaximum plan beats the best nominal maximum by at most 1 in Σ<sub>B</sub>; a strict reversal requires n ≥ 6; (ii) with unrestricted recourse some nominal maximum is expectation-optimal; (iii) for every finite B there is a graph with a unique nominal maximum and a plan of size T*−1 beating it by exactly 1 in Σ<sub>B</sub>. The witnesses use n=6 for B=0 and n=6B+9 for B≥1.</p>
+
+<h2>2. Universal upper bound and unrestricted recourse</h2>
+<p>Let ℓ<sub>B</sub>(M,d) count scheduled survivors the best repair fails to serve. Then Σ<sub>B</sub>(M)=(n−1)|S(M)|−∑<sub>d</sub>ℓ<sub>B</sub>(M,d). Keeping intact elements and retaining whatever prefix survives in the hit element gives a bound on the sum of losses: at most 2 per 2-cycle, 3 per two-patient chain (loss bounds 2,1,0), and 1 per one-patient chain. Thus ∑<sub>d</sub>ℓ<sub>B</sub>(M,d) ≤ n−u−s, with u the number of unused vertices and s the number of one-patient chains.</p>
+<p>A plan scheduling Δ≥1 fewer patients than a nominal maximum can therefore improve the total by at most n−Δ(n−1)≤1. For a strict improvement against every nominal maximum, equality forces Δ=1, no loss in the smaller plan under any withdrawal, and every nominal maximum to cover all vertices without one-patient chains. Here n≥2 whenever a smaller plan exists. In particular T*=|P| is even, where P is the patient set. There must be an NDD to allow the smaller plan’s odd size. If there is exactly one NDD, removing it from the smaller plan's instance must still allow a repair serving its |P|−1 scheduled patients. Only 2-cycles then remain, so the repair covers all |P| patients. That gives a nominal maximum leaving the NDD unused, a contradiction. Hence there are at least two NDDs, each in a two-patient chain of a nominal maximum, so n≥6.</p>
+<p>Under unrestricted recourse, the same equality conditions would force a nominal maximum to schedule every patient. For each deletion, any repair of the smaller plan then serves at least as many originally scheduled patients when scored against the nominal maximum. Since the unrestricted feasible repairs are identical, a strict reversal is impossible.</p>
+
+<h2>3. Witness for budget zero</h2>
+<p>Use donors a₁,a₂, patient paths p₁→p₂ and q₁→q₂, and donor arcs a₁→p₁ and a₂→q₁,p₁,p₂. Add the 2-cycle p₂↔q₁. There are eight arcs. The unique full plan is a₁→p₁→p₂ and a₂→q₁→q₂: covering q₂ forces the latter chain, after which the former is forced. Keeping the intact chain gives losses 2,1,0 on deletion of the donor, first patient, and last patient of either chain; no free repair can improve these scores. Thus Σ₀=5·4−6=14.</p>
+<p>The smaller plan uses a₁→p₁ and p₂↔q₁. If a₁, p₂, or q₁ withdraws, the unused donor a₂ serves p₁, q₁, or p₂ respectively. For other withdrawals no new element is required. All scheduled survivors are served with no cancellation, so Σ₀=5·3=15.</p>
+
+<h2>4. Witness for every positive finite budget</h2>
+<p>Fix B≥1. There are patient blocks S, A, C₁,…,C<sub>B</sub>, D₁,…,D<sub>B+1</sub>. Block X has an NDD a<sub>X</sub>, a first patient x<sub>X</sub>, and a terminal patient y<sub>X</sub>. Use the following arcs, and no others. In the table, X→Y:x means a<sub>X</sub>→x<sub>Y</sub>; X→Y:y is defined similarly.</p>
+<ul>
+<li>Each block has a<sub>X</sub>→x<sub>X</sub>→y<sub>X</sub>. Add the patient 2-cycle x<sub>S</sub>↔x<sub>A</sub>.</li>
+<li>Use A→D₁:x; D<sub>j</sub>→D<sub>j+1</sub>:x for 1≤j≤B; and D<sub>B+1</sub>→A:y.</li>
+<li>Write C₀=S. For 0≤i&lt;B use C<sub>i</sub>→C<sub>i+1</sub>:x and :y. Add C<sub>B</sub>→A:y.</li>
+<li>For 0≤i≤B use C<sub>i</sub>→D<sub>i+1</sub>:x and :y.</li>
+</ul>
+<p>The nominal plan is all original block chains. It is unique: y<sub>S</sub> forces the S chain, disabling the only 2-cycle. All remaining donors must serve two patients. The A chain is then forced by x<sub>A</sub>, the C chains are forced in increasing order by their first patients, and the D chains are forced in increasing order for the same reason.</p>
+<p>The alternative uses x<sub>S</sub>↔x<sub>A</sub>, a<sub>A</sub>→x<sub>D₁</sub>→y<sub>D₁</sub>, the shifted D chains a<sub>Dⱼ</sub>→x<sub>Dⱼ₊₁</sub>→y<sub>Dⱼ₊₁</sub> for 1≤j≤B, the one-patient chain a<sub>D<sub>B+1</sub></sub>→y<sub>A</sub>, and the original C chains. The unused vertices are a<sub>S</sub> and y<sub>S</sub>.</p>
+<h3>4.1 The alternative serves all scheduled survivors</h3>
+<ul>
+<li>Unused-vertex deletions require no change. A terminal deletion in a chain leaves its available prefix.</li>
+<li>If x<sub>A</sub> withdraws, use a<sub>S</sub>→x<sub>S</sub>. If x<sub>S</sub> withdraws, replace the intact A-donor chain by a<sub>S</sub>→x<sub>D₁</sub>→y<sub>D₁</sub> and a<sub>A</sub>→x<sub>A</sub>, costing one cancellation.</li>
+<li>If a<sub>A</sub> or x<sub>D₁</sub> withdraws, use the S donor for the D₁ pair or the surviving D₁ terminal, respectively.</li>
+<li>If a<sub>Cᵢ</sub> or x<sub>Cᵢ</sub> withdraws, shift the C donors along blocks 1 through i, starting at S, serving only the terminal in the last block when its first patient withdrew. This cancels i−1 intact chains.</li>
+<li>If a<sub>Dⱼ</sub> (1≤j≤B) or x<sub>Dⱼ₊₁</sub> (1≤j≤B) withdraws, shift through C₁,…,C<sub>j</sub>, then use a<sub>Cⱼ</sub> for the D<sub>j+1</sub> pair or terminal as appropriate. This cancels j intact chains.</li>
+<li>If a<sub>D<sub>B+1</sub></sub> withdraws, shift through C₁,…,C<sub>B</sub> and use a<sub>C<sub>B</sub></sub>→y<sub>A</sub>. This cancels B intact chains.</li>
+</ul>
+<p>Every repair is allowed even under the standard cancellation rule. Thus the alternative attains Σ<sub>B</sub>=(n−1)(T*−1).</p>
+<h3>4.2 The nominal maximum cannot improve on its immediate repair</h3>
+<p>Only the hit block and at most B canceled blocks are active. All other vertices remain occupied by frozen chains. Form a block digraph with a nonloop arc X→Y when the donor in X can reach a patient in Y directly. From the arc list its only directed cycle is A→D₁→⋯→D<sub>B+1</sub>→A (B+2 vertices). Every directed path from S to A has at least B+2 vertices: it either stays on the C track until C<sub>B</sub> or enters the D track and continues to its end.</p>
+<p>A terminal deletion needs no extra rescue. A first-patient deletion could improve the immediate repair only by serving every remaining active patient. If x<sub>S</sub> was deleted this is impossible, since y<sub>S</sub> has lost its only in-neighbor. Otherwise, using either cross-block patient arc or the 2-cycle would strand y<sub>S</sub> if S is active, and these elements are unavailable if S is frozen. Thus each active block requires at least one donor, and there are exactly as many surviving donors as active blocks. Their assignment is a permutation. The hit block cannot keep its own donor because it lacks a donor-to-terminal arc. The permutation must contain a nontrivial directed cycle, which has too many blocks.</p>
+<p>Upon donor deletion, a repair improving on the immediate repair must use the 2-cycle, since chains with the surviving donors alone cannot beat the immediate score. This consumes x<sub>S</sub>,x<sub>A</sub> and leaves y<sub>S</sub> unserved. Improvement now requires serving every other surviving active patient. There is one donor per remaining demand block, and A cannot keep its own donor, because it needs y<sub>A</sub> directly. If the lost donor is S’s, this bijection is a permutation and A lies on a nontrivial cycle. Otherwise the assignment decomposes into cycles and a path from S to the hit block. A is on a nontrivial cycle or on that path. Both possibilities require at least B+2 active blocks, but at most B+1 are allowed.</p>
+<p>For each block, the immediate losses under donor, first-patient and terminal deletion are 2,1,0. The nominal maximum therefore has Σ<sub>B</sub>=(n−1)T*−n. Its chains all have length two, so non-destructive extension does not change the lower bound. The difference is exactly 1 as asserted.</p>
+
+<h2>5. Scope and related work</h2>
+<p>The witness graph depends on B. The score is the expected number of <em>originally scheduled</em> patients served, not the total number of transplants after recourse. This is a theorem about the specified mathematical model, not an empirical or clinical claim. Related formulations include <a href="https://arxiv.org/abs/2105.08565">Blom, Hojny and Smeulders, <em>Cutting Plane Approaches for the Robust Kidney Exchange Problem</em></a> (worst-case recourse), and <a href="https://link.springer.com/chapter/10.1007/978-3-030-30048-7_7">Chisca et al., <em>Kidney Exchange with a Limited Number of Changes</em></a> (change limits with a different counting convention). See also the separate <a href="{{ '/results/robust-kidney-exchange/' | relative_url }}">earlier complexity result</a>. This preprint makes no priority claim.</p>
+<p>The proof above does not depend on computation. The witness totals were checked by independently enumerating the feasible plans and repairs for B=0, 1, and 2. The respective finite-budget totals (nominal, alternative) were (14,15), (125,126), and (259,260). Gemini assisted in developing the original proof draft; the witness checks and publication preparation used ChatGPT.</p>
+</article>
+</main>
+<footer class="container"><p><a href="{{ '/' | relative_url }}">Mathematics Research Notes</a></p></footer>
+</body>
+</html>
