@@ -1,0 +1,263 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\hypersetup{pdfauthor={requirebuzz},pdftitle={The most frequent shifted-prime Bernoulli denominator, version 2}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\Z}{\mathbb Z}
+\title{The most frequent shifted-prime\\Bernoulli denominator}
+\author{\texttt{requirebuzz}}
+\date{Version 2, 15 December 2026 (JST)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Version 1 proved the Pomerance--Wagstaff conjecture that \(6\) is the
+unique most frequent value of \(D_{p-1}/p\) among odd primes \(p\),
+where \(D_n\) is the reduced denominator of \(B_n\).
+Here we find the unique most frequent value in every fixed reduced
+arithmetic progression of primes, and show that density strictly
+decreases along divisibility between distinct values of positive
+density. For \(p\equiv h\pmod M\) the most frequent value is
+\(D_{\lcm(2,\gcd(h-1,M))}\).
+The density comparison extends to even positive linear forms in \(p\)
+after removal of the factor \(p\), when present.
+There is no uniform gap between the two largest densities over all
+progressions, even for the original quotient.
+\end{abstract}
+
+\section{Statement}
+For even \(n>0\), put \(T(n)=\{q:q\text{ prime},\ q-1\mid n\}\).
+Von Staudt--Clausen gives \(D_n=\prod_{q\in T(n)}q\).
+Pomerance and Wagstaff studied the shifted-prime density of
+\(D_{p-1}/p\) and asked whether \(6\) is the mode \cite[\S5.1]{PW}.
+This is not the distribution over all even indices. The
+\href{https://requirebuzz.github.io/bernoulli-density-v1.pdf}{first edition}
+gave a three-quarter bound for every competitor. We recover that bound
+below and identify which comparisons get stronger.
+
+Fix integers \(u>0,v\) with \(u+v\) even, and consider odd primes with
+\(up+v>0\). Set \(X_p=D_{up+v}/p^{\mathbf 1_{p-1\mid up+v}}\).
+Fix a reduced progression \(p\equiv h\bmod M\), let
+\(N=\lcm(2,M)\), and choose \(a\bmod N\) odd with \(a\equiv h\bmod M\).
+Let \(B=\gcd(ua+v,uN)\), a positive even integer. Write \(c_d\) for the
+relative natural density of \(X_p=d\) among the primes in the progression.
+
+\begin{theorem}\label{thm:mode}
+All the densities exist and sum to one. If \(d_1,d_2\) have positive density
+and \(d_1\) properly divides \(d_2\), then \(c_{d_2}<c_{d_1}\).
+The unique mode is \(D_B\).
+For \(u=1,v=-1\), this gives \(B=\lcm(2,\gcd(h-1,M))\).
+\end{theorem}
+
+\section{The probability model}
+Let \(A\) be Haar uniform in \(\prod_\ell\Z_\ell^\times\), conditioned on
+\(A\equiv a\bmod N\); here and below \(\ell\) runs over primes. The
+coordinates remain independent. Write \(V_\ell=v_\ell(uA+v)\) and interpret
+divisibility of \(uA+v\) by testing each coordinate. The prime number theorem
+in arithmetic progressions identifies the finite tests
+\(q-1\mid up+v\), for primes \(q\le Y\), with those for \(uA+v\) in the limit.
+In these tests one can omit \(p\le Y\). By the estimate of Luca,
+Pizarro-Madariaga and Pomerance \cite[Theorem 3]{LPP}, the relative
+upper density of primes with a factor \(q>Y\), \(q\ne p\),
+such that \(q-1\mid up+v\), is \(O_{u,v,N}((\log Y)^{-\gamma})\)
+for some \(\gamma>0\). The same bound holds in the model: first bound
+the finite event \(Y<q\le Z\) by this estimate and then let \(Z\) grow.
+Thus \(T(uA+v)\) is almost surely finite, and \(c_d\) is exactly the
+probability that its product is \(d\). This also proves the sum assertion.
+
+Write \(e=v_\ell(u), m=v_\ell(N), t=v_\ell(B)\). If \(t<e+m\) then
+\(V_\ell=t\) almost surely. For \(t=e+m\) and \(m>0\),
+\(A=a+\ell^m Z\) in that coordinate, with \(Z\) uniform in \(\Z_\ell\).
+Consequently \(\PP(V_\ell\ge t+j)=\ell^{-j}\) for \(j\ge0\).
+For \(m=0,t=e\), the prime \(\ell\) is odd. If \(v_\ell(v)>e\),
+then \(V_\ell=e\); otherwise \(v_\ell(v)=e\) and the tail is
+\[
+\PP(V_\ell\ge e+j)=\frac{1}{\ell^{j-1}(\ell-1)}
+\quad (j\ge1).
+\]
+Indeed the congruence specifying that tail singles out one reduced
+residue modulo \(\ell^j\). Every variable coordinate therefore has
+positive mass at every integer at least its minimum \(t\).
+If \(v=0\), the model is deterministic with \(B=u\), yielding the theorem
+in that case. For \(v\ne0\) only finitely many coordinates are fixed,
+since outside the prime divisors of \(uvN\) the odd-unit law applies.
+
+\section{Comparing two values}
+For a squarefree \(d\), define \(b(d)=\lcm(B,\{q-1:q\mid d,\ q\text{ prime}\})\).
+If \(c_d>0\), then \(D_{b(d)}=d\), and \(b(d)\) agrees with \(B\)
+at every fixed coordinate. Indeed \(b(d)\mid uA+v\) on the event, and
+the sets of prime divisors of \(d\) and of \(D_{b(d)}\) then contain
+one another. Call these two conditions admissibility.
+
+Suppose \(d_2\) has positive density and \(d_1\mid d_2\) is admissible,
+not yet assuming \(c_{d_1}>0\). Put \(b_i=b(d_i)\), and let \(S\)
+be the set of coordinates where \(a_{1\ell}=v_\ell(b_1)\) is smaller than
+\(a_{2\ell}=v_\ell(b_2)\). These coordinates are variable. Fix all
+other coordinates where the event \(X=d_2\) is possible. Reset each
+coordinate in \(S\) to \(a_{1\ell}\). This can add no primes to the
+denominator; any surviving \(q\) has \(q-1\mid b_2\) and, after the reset,
+\(q-1\mid b_1\). Conversely \(b_1\) divides the reset element. Thus
+the reset gives \(d_1\). Put
+\[
+k_{i\ell}=\min\{j\ge1:D_{b_i\ell^j}\ne d_i\},
+\]
+with the minimum of an empty set taken to be \(+\infty\).
+The event for \(d_2\) requires
+\(a_{2\ell}\le V_\ell<a_{2\ell}+k_{2\ell}\) at every \(\ell\in S\).
+Independence therefore gives the weak comparison
+\begin{equation}\label{eq:ratio}
+c_{d_2}\ \le\ c_{d_1}
+ \prod_{\ell\in S}\frac{\PP(a_{2\ell}\le V_\ell<a_{2\ell}+k_{2\ell})}
+ {\PP(V_\ell=a_{1\ell})}.
+\end{equation}
+Each factor is at most one, even without its upper cutoff.
+In the geometric case the uncut factor at a difference \(j\ge1\)
+is \(\ell^{1-j}/(\ell-1)\); at the bottom of the odd-unit case it is
+\(1/[\ell^{j-1}(\ell-2)]\). In particular \(D_B\) is admissible and
+divides every attainable value, so it has positive density and is a weak
+mode in every progression.
+
+For later use, any \(n\) divisible by \(B\) with the same valuations at
+the fixed coordinates can be made the new baseline in a finer
+reduced progression. At the finitely many coordinates to be raised,
+choose a unit realizing the desired valuation, and specify its
+residue to enough precision to fix that valuation exactly. The Chinese
+remainder theorem combines the conditions. One may also fix any
+finite selection of unchanged coordinates at their baseline. In this
+finer class \(D_n\) has positive probability by the weak-mode result.
+This in particular proves that admissibility is sufficient.
+
+To make \eqref{eq:ratio} strict, take \(\ell\in S\) and
+\(j=a_{2\ell}-a_{1\ell}\), and set \(b_*=b_1\ell^j\).
+Choose an auxiliary prime \(Q\) by applying the weak-mode result to
+\(Q-1\), not to \(uQ+v\). Prescribe \(v_r(Q-1)=v_r(b_*)\) at all primes
+\(r\) dividing \(b_*\), at the primes in \(S\), and at the original
+fixed coordinates. To fix a positive valuation \(w\), use
+\(Q\equiv1+r^w\bmod r^{w+1}\); to fix zero use \(Q\equiv2\bmod r\),
+which is needed only at odd \(r\). The resulting progression has
+baseline \(b_*\) for \(Q-1\), so there exist arbitrarily large \(Q\)
+in it with \(D_{Q-1}/Q=D_{b_*}\). Choose one exceeding \(d_2\) and
+put \(n=(Q-1)/\ell^j\). Then \(b_1\mid n\) and \(\gcd(n,b_*)=b_1\).
+Each prime \(q\) with \(q-1\mid n\) is different from \(Q\) and
+has \(q-1\mid b_*\), hence \(q-1\mid b_1\). Thus \(D_n=d_1\).
+Moreover \(n\) has the \(b_1\) valuations on \(S\) and on all fixed
+coordinates.
+
+Make \(n\) the baseline in a finer class and fix the \(S\)-coordinates
+at \(a_{1r}\), as above. There is positive measure on the untouched
+coordinates where \(n\)'s required divisibilities hold and the reset yields
+\(d_1\). On all such assignments, raising the \(S\)-coordinates to at
+least \(a_{2r}\) introduces \(Q\), since \(Q-1=\ell^j n\); it cannot
+yield \(d_2\). The product in \eqref{eq:ratio} is positive since \(d_2\)
+has positive density. Integrating gives strict inequality for distinct
+values, proving Theorem~\ref{thm:mode}.
+
+\section{Sharpness under refinement}
+\begin{theorem}\label{thm:sharp}
+Suppose the two positive-density values in \eqref{eq:ratio} differ in
+just one valuation of their baselines, at \(\ell\). Suppress the
+coordinate subscript. Among finer reduced classes obtained by
+adding conditions away from \(\ell\) in which both values survive,
+the supremum of \(c_{d_2}/c_{d_1}\) is
+\[
+R=\frac{\PP(a_2\le V_\ell<a_2+k_2)}
+        {\PP(a_1\le V_\ell<a_1+k_1)}.
+\]
+It is not attained.
+\end{theorem}
+\begin{proof}
+In a fiber supporting \(d_2\), every \(\ell\)-valuation
+from \(a_1\) to \(a_1+k_1-1\) yields \(d_1\).
+Indeed \(k_1\le a_2-a_1\); until \(a_2\), the surviving primes are all
+in \(d_2\) and are determined by the current valuation and the
+common other valuations of \(b_1,b_2\). The strictness argument above
+still applies with this larger reset interval. Under the stated
+refinements, \(a_i\) do not change, \(k_2\) cannot increase, and
+\(k_1\) stays the same: up to \(a_2\) the primes outside \(d_2\)
+cannot appear, and within \(d_2\) their entry thresholds are unchanged.
+Thus the same strict bound \(R\) holds.
+
+First fix the other prime valuations dividing \(b_1\) at their baseline.
+Then, for each sufficiently large \(Y\), also fix the remaining
+coordinates \(r\le Y\) other than \(\ell\) at zero. Compare this
+refinement with the ideal law in which all other valuations are fixed at
+those of \(b_1\). Both have identical finite tests \(q\le Y\) when
+coupled with the same \(\ell\)-coordinate. Both are dominated
+coordinatewise by the model after the first, fixed refinement, since
+the extra conditions only lower coordinates. The chance of a
+disagreement is bounded by the large-\(q\) tail in that fixed model,
+which tends to zero. In the ideal law, each target value occurs
+exactly on its displayed interval, both of positive probability.
+The ratios in the finite refinements therefore converge to \(R\).
+\end{proof}
+
+For the original quotient the ratio of a competitor to the mode has
+supremum one when the progression is allowed to vary. To see this,
+fix \(K\ge1\) and choose \(t\ge1\) so that none of
+\(t+1,\ldots,t+K+1\) is a power of two. Then
+\(D_{2^t}=D_{2^{t+K+1}}\), since \(2^s+1\) is composite when \(s\)
+is not a power of two. Apply the weak-mode result to \(2^K(Q-1)\)
+in the class \(v_2(Q-1)=t+1\). It gives arbitrarily large primes \(Q\)
+with \(D_{2^K(Q-1)}/Q=D_{2^{t+K+1}}\).
+Putting \(B=(Q-1)/2\) gives
+\[
+D_B=D_{2^t},\qquad D_{2^i B}=Q D_B\quad(1\le i\le K+1).
+\]
+Indeed the rightmost denominator has precisely the old primes and
+\(Q\), and \(Q\) enters exactly at the first doubling.
+For \(p-1\) now prescribe \(V_2\ge t\), and fix the odd valuations
+on the prime divisors of \(B\) at their values in \(B\), using a
+single reduced progression. The baseline is \(B\).
+The two values \(D_B,QD_B\) are admissible and have baselines \(B,2B\).
+In the ideal law in the preceding proof their masses are \(1/2\)
+and at least \((1-2^{-(K+1)})/2\), respectively, by the geometric law.
+Finite refinements approximate these two masses, so both can approach
+\(1/2\). Theorem~\ref{thm:mode} excludes equality in any single class.
+In a fixed class a positive gap does exist because the masses sum to one.
+
+\section{The original conjecture and the classes modulo twelve}
+For all odd primes, \(B=2\). Except for \(b(d)=4,6,12\) (or \(2\), the
+mode), some uncut factor in \eqref{eq:ratio} is at most \(1/2\).
+For \(b=4,12\), the absence of \(17\) requires \(V_2\le3\), giving
+a factor \(3/4\). For \(b=6,12\), the absence of \(19\) requires \(V_3=1\),
+giving \(2/3\). Thus \(c_{30}<\tfrac34c_6\), \(c_{42}<\tfrac23c_6\),
+and \(c_d<\tfrac12 c_6\) for \(d\notin\{6,30,42\}\), recovering the
+first-edition bound. The two constants \(3/4\) and \(2/3\) are sharp
+for the respective pairs under the refinements in
+Theorem~\ref{thm:sharp}, not claimed sharp in the unrefined class.
+
+The first three classes in the following table have all competitors
+below half of the modal density; the last class has all competitors
+below one third. At \(3\) either the valuation is fixed or a rise
+from \(1\) costs a factor at most \(1/2\); at primes at least \(5\)
+the factor is at most \(1/3\). At \(2\) a rise is possible only
+in the first two classes, and one step alone cannot change the
+denominator because \(D_8=D_4\) and \(D_{24}=D_{12}\).
+\[
+\begin{array}{c|rrrr}
+h\bmod12&1&5&7&11\\ \hline
+B&12&4&6&2\\
+\text{unique mode }D_B&2730&30&42&6
+\end{array}
+\]
+
+\noindent\textbf{AI assistance.} ChatGPT was used in developing, checking
+and editing this manuscript. The arithmetic-progression extension was
+developed with Astra Ultra. This is a preprint.
+
+\begin{thebibliography}{9}
+\bibitem{LPP}
+F. Luca, A. Pizarro-Madariaga and C. Pomerance,
+\emph{On the counting function of irregular primes},
+Indag. Math. \textbf{26} (2015), 147--161; \href{https://math.dartmouth.edu/~carlp/irreg.pdf}{author's manuscript},
+Theorem 3.
+\bibitem{PW}
+C. Pomerance and S. S. Wagstaff, Jr.,
+\emph{The denominators of the Bernoulli numbers},
+Acta Arith. \textbf{209} (2023), 1--15.
+\href{https://doi.org/10.4064/aa210601-16-11}{doi:10.4064/aa210601-16-11}.
+\end{thebibliography}
+\end{document}
