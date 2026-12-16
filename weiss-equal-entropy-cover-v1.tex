@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\textwidth}{6.05in}
+\setlength{\oddsidemargin}{.22in}
+\setlength{\textheight}{9.1in}
+\setlength{\topmargin}{-.2in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\LQ}{\mathcal L}
+\title{A sofic shift with no equal-entropy cover}
+\author{requirebuzz}
+\date{Version 1 --- December 17, 2026}
+\hypersetup{pdftitle={A sofic shift with no equal-entropy cover},pdfauthor={requirebuzz}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $d\ge2$ we construct a factor of a full shift on $\Z^d$ whose topological entropy is strictly smaller than that of every shift of finite type that factors onto it. This gives a negative answer to the equal-entropy cover question recorded by Hochman and Meyerovitch. In the construction, a finite rectangle requires its left and right data arrays to be different. Under any finite-type cover, uniformly resampling the left halves conditional on their collars produces low-rank event matrices. The discrepancy from the original matrices gives a positive entropy gap.
+\end{abstract}
+\noindent\textbf{AI assistance.} AI tools were used in research, proof development, checking, and writing.
+
+\section{The question}
+For a subshift $X$ on $\Z^d$ over a finite alphabet, let $\LQ_Q(X)$ be the set of restrictions of points of $X$ to a finite cube $Q$. The topological entropy is the limit of $|Q|^{-1}\log|\LQ_Q(X)|$ along cubes of growing side length. The limit exists by packing large cubes with smaller cubes of any fixed size and bounding the number of symbols on leftover sites. A shift of finite type, or SFT, is specified by forbidding a finite collection of patterns at all translates. A sofic shift is a factor of an SFT, where a factor map is a continuous, shift-commuting surjection. We call an SFT equipped with such a map onto a given shift a cover.
+
+Hochman and Meyerovitch ask whether every sofic shift has an SFT cover of the same entropy \cite[Problem 9.4, p.~2036]{HM}. Desai records the question in the form due to Weiss and proves that an SFT cover can have entropy arbitrarily close to that of the given sofic shift \cite[Sec.~2.3, Question 2.5 and Proposition 2.7]{Desai}. Thus a strict gap for each individual cover need not be uniform over all covers. The question also differs from whether a countable sofic shift admits a countable SFT cover \cite{Torma}.
+\begin{theorem}\label{thm}
+For every $d\ge2$ there is a positive-entropy factor $X_d$ of a full shift on $\Z^d$ such that $h(Y)>h(X_d)$ for every SFT cover $Y$ of $X_d$.
+\end{theorem}
+
+\section{A finite-box rank obstruction}
+\begin{lemma}\label{rank}
+Let $X$ have a one-block cover by an SFT $Y$ on alphabet $B$ with every forbidden support of sup-norm diameter at most $r$. Fix pairwise disjoint finite sets $L,R,F$, a pattern $w$ on $F$, and $s$ distinct patterns on each of $L$ and $R$, written $l_i,r_j$ respectively. Let $T=(L+[-r,r]^d)\setminus L$ (with lattice sites understood), and suppose $L,R,F,T$ fit inside a cube of side $a$. Under the uniform law on $\LQ_Q(X)$, suppose the visible matrix
+\[
+ P_{ij}=\Pr(X_L=l_i,\ X_R=r_j,\ X_F=w)
+\]
+is $pM$ for each translate of the side-$a$ cube in any sufficiently large cube $Q$, where $M$ is fixed with least singular value $\sigma>0$ and $p\ge p_0>0$ may depend on the placement. If $|B|^{|T|}<s$, then $h(Y)-h(X)\ge p_0^2\sigma^2/(2a^d)$.
+\end{lemma}
+\begin{proof}
+Pack $Q$ with disjoint translates of the side-$a$ cube in an axis-aligned grid, with copies indexed by $\nu$. Let $C=Q\setminus\bigcup_\nu L_\nu$. Choose, for each visible word, the restriction to $Q$ of one global lift. The resulting hidden random word $Z$ has entropy $\log|\LQ_Q(X)|$, since its visible projection recovers the original word.
+
+For each exterior value $c$ on $C$ in the support, the globally allowable fillings of $L_\nu$ are precisely those avoiding the forbidden tests meeting it with collar $c_{T_\nu}$. Every relevant test only sees this collar and the interior. No test touches two interiors. To see that these replacements extend simultaneously, start with a global extension of a realization with exterior $c$ and replace the interiors, leaving all other sites unchanged. Write $U_{\nu,t}$ for the uniform law on the fillings for collar $t$.
+
+Keep $Z_C$, but draw each interior independently given $Z_C$ with law $U_{\nu,Z_{T_\nu}}$, obtaining $Z'$. The chain rule and conditional subadditivity give
+\begin{align*}
+  \log|\LQ_Q(Y)|-\log|\LQ_Q(X)|&\ge H(Z')-H(Z)\\
+   &\ge\sum_\nu \mathbb E\,D_{\rm KL}\bigl(
+   \operatorname{Law}(Z_{L_\nu}\mid Z_C)\,\|\,U_{\nu,Z_{T_\nu}}\bigr).
+\end{align*}
+The expectation is the relative entropy between the two joint laws of the exterior and this interior. After projecting to the displayed $s^2$ visible events and one residual event, the original matrix is $P$ and the resampled matrix is
+\[
+ P'_{ij}=\sum_t U_{\nu,t}(\pi=l_i)\,
+       \Pr(Z_{T_\nu}=t,\ \pi Z_{R_\nu}=r_j,\ \pi Z_{F_\nu}=w),
+\]
+where $\pi$ denotes the one-block projection. The terms for positive-probability collars are outer products, so $P'$ has rank at most $|B|^{|T|}$. Apply $P-P'$ to a unit vector in the right kernel of $P'$; its Euclidean norm is at least $p_0\sigma$. In particular the entrywise $\ell^1$ difference is at least $p_0\sigma$. Data processing and Pinsker's inequality, using natural logarithms, bound each relative entropy below by $p_0^2\sigma^2/2$. The copy count divided by $|Q|$ tends to $a^{-d}$, proving the bound.
+\end{proof}
+An arbitrary factor map from an SFT can be recoded as one-block: take symbols recording overlapping boxes containing its finite coding window and impose their overlaps and the original rules. The recoded shift is conjugate to the original and still an SFT.
+
+\section{An erasure-closed local model}
+We first work in the plane. Rows run top to bottom and columns left to right. The alphabet has two blank symbols and finitely many occupied symbols, each carrying a row type $T,M,B$, a column type $L_s,L_m,L_e,R_s,R_m,R_e$, one data bit, two visible signal bits, and the hidden fields defined below. Each test is imposed only on \emph{all-occupied} supports. Singleton tests consequently only apply to occupied sites. No support exceeds a $2$ by $2$ square.
+
+\subsection*{Visible rules}
+A horizontal occupied pair has equal row types and its column types must be an adjacent pair in the language $L_sL_m^*L_eR_sR_m^*R_e$. A vertical occupied pair has equal column types and its row types must be an adjacent pair in $TM^+B$. The $+$ signal equals $1$ at a site of type $(T,L_s)$. It agrees at northwest and southeast sites of an all-occupied $2$ by $2$ square. At any site with $+$ signal $1$, row type $B$ is equivalent to column type $R_s$. The $-$ test is the reflected rule, starting at $(T,R_e)$, ending in column type $L_e$, and using the northeast and southwest corners for copying.
+
+A complete rectangle has all sites occupied, top and bottom on row types $T,B$ and extreme left and right on column types $L_s,R_e$. In such a rectangle, row and column types are constant in the corresponding directions. The $+$ diagonal from the northwest corner must reach the first right-half column exactly when it reaches the bottom. Reaching either earlier violates the equivalence; the right edge cannot precede that column. Thus the left half-width equals the height minus one. The $-$ test gives the same for the right half. Every complete rectangle is consequently $2n$ wide and $n+1$ high, with $n\ge2$. Conversely, on a rectangle of this shape one may fix each signal to be $1$ on its starting diagonal and zero elsewhere.
+
+\subsection*{Hidden rules}
+\begin{enumerate}
+\item A row selector with states $0,1,2$ is constant on horizontal occupied pairs. Vertically the allowed transitions are $00,01,12,22$. The top disallows $2$ and the bottom disallows $0$. In a complete rectangle this selects exactly one row, the row of state $1$.
+\item A column selector with states $0,1,2$ is constant on vertical occupied pairs. In each half separately use the same transitions horizontally and the analogous endpoint prohibitions, at its start and end columns. There is no selector transition across the halves. Thus each half has exactly one selected column.
+\item A transport bit equals $1$ at a top-row site exactly when the site is in the left half and its column is selected. At a non-top site of type $L_s$ it is zero. In an all-occupied $2$ by $2$ square the southeast bit equals the northwest bit. At the bottom right-half sites it equals the indicator of a selected column. In a complete rectangle, transport from top to bottom shifts by $n$ columns to the right; the selected columns must therefore have the same relative index.
+\item One hidden bit is constant on all horizontal and vertical occupied pairs. Where both the row and column are selected, the visible data equals the hidden bit in the left half and its opposite in the right half.
+\end{enumerate}
+In a complete rectangle the test system is satisfiable exactly when the two data arrays differ. The selectors and transport force a mismatch. Conversely, choose one mismatching coordinate, assign the selectors according to position, transport the top bits with zero on the incoming west boundary, and take the constant hidden bit to be the left data bit at that coordinate. This equivalence is for complete rectangles only; no description of the possible images of incomplete rectangles is needed.
+
+Let $Y_0$ be the SFT defined by the tests. In any configuration on its alphabet, replace every site of every violated test by a fixed blank, simultaneously. This map is local. Every all-occupied test support in the output is unchanged from the input, so its test was not violated. The map thus takes the full shift into $Y_0$ and fixes every point of $Y_0$. Forgetting the hidden fields defines its visible factor $X_2$. For $d>2$, apply the tests independently on parallel planar layers and use the same erasure and projection. Both blanks remain distinct and give a full two-symbol subsystem, hence $h(X_d)\ge\log 2$.
+
+\section{Proof of Theorem~\ref{thm}}
+Take a complete rectangle of width $2n$ and height $n+1$ with a one-site blank frame (including the corners), fixing the tags and the standard signals. In dimension $d$, take this pattern of tags and frame in each layer of an extra-dimensional box of side $n$. Write $L,R$ for the stacked halves and $F$ for the stacked blank frames, and set $D=L\cup R\cup F$. Let $N=n(n+1)$, $j=n^{d-2}$, and $u=2^N$. Each side has $u^j$ possible arrays. The pair is admissible exactly when its two arrays differ in every layer. Therefore the admissibility matrix is
+\[
+             M=(J_u-I_u)^{\otimes j},
+\]
+where $J_u$ is the all-ones matrix and $I_u$ the identity. It has least singular value one, since $J_u-I_u$ has eigenvalues $u-1$ and $-1$.
+
+For any word on $Q\setminus D$ realized in $X_d$, take a global $Y_0$-lift (layered as above when $d>2$) and erase $D$. Insert the indicated complete rectangles and their blank frames for any chosen admissible pair. No test reaches a filled rectangle and an exterior occupied site: tests lie inside a $2$ by $2$ square in one layer. This shows that the same exterior words may be combined with every admissible pair. If there are $m_0$ such exterior words, each allowed entry contributes exactly $m_0$ visible words and the total is at most $m_0|A|^{|D|}$, where $A$ is the visible alphabet. Under the uniform visible law the matrix is thus $pM$ with $p\ge |A|^{-|D|}$, independently of $Q$ and the placement.
+
+For an arbitrary recoded cover with range $r$ and alphabet $B$, the collar of $L$ has size $O_{r,d}(n^{d-1})$. The logarithm of the number of hidden collar patterns is at most $|T|\log|B|$, but
+\[
+       \log(u^j)=n(n+1)n^{d-2}\log 2 .
+\]
+Choose $n$ large enough that $|B|^{|T|}<u^j$, then a fixed enclosing side-$a$ cube. Lemma~\ref{rank} gives a strictly positive entropy gap. The choice of $n$ depends on the cover, so the gap is not asserted to be uniform. The construction does not settle the zero-entropy version of the question.
+
+\begin{thebibliography}{9}
+\bibitem{HM} M. Hochman and T. Meyerovitch, A characterization of the entropies of multidimensional shifts of finite type, \emph{Annals of Mathematics} 171 (2010), 2011--2038. \href{https://annals.math.princeton.edu/wp-content/uploads/annals-v171-n3-p12-p.pdf#page=28}{Problem 9.4}.
+\bibitem{Desai} A. V. Desai, \emph{$\Z^d$ Symbolic Dynamics: Coding with an Entropy Inequality}, Ph.D. thesis, University of Maryland, 2006. \href{https://drum.lib.umd.edu/items/83294be0-8a46-4893-bdb5-a9fb2aebdfb8}{University of Maryland repository}.
+\bibitem{Torma} I. T\"orm\"a, Countable sofic shifts with a periodic direction, \emph{Theory of Computing Systems} 64 (2020), 1042--1066. \href{https://doi.org/10.1007/s00224-019-09962-8}{DOI: 10.1007/s00224-019-09962-8}.
+\end{thebibliography}
+\end{document}
+
