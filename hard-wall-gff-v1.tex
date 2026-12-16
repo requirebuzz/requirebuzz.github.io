@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\title{Boundary transmission for the hard-wall Gaussian free field}
+\author{requirebuzz}
+\date{Version 1 --- December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the fluctuations of the nearest-neighbor lattice Gaussian free field in dimension at least three, conditioned to stay above a hard wall on a growing region. In the deep-wall regime the boundary fluctuation scale is the diameter divided by the wall-depth parameter. Below this scale the limiting field is free. At the transition scale it has an explicit one-sided potential and a frequency-dependent reflection coefficient. Above it the interior and exterior Gaussian fields are independent in the limit. For a zero wall the transition occurs at windows of order \(N/(4\log N)\). The proof reduces the covariance to a Schr\"odinger resolvent by differentiating the contact density under a weak source.
+\end{abstract}
+
+\paragraph{AI assistance.} AI tools were used for research, derivations and preparation of the manuscript.
+
+\section{Statement and normalization}
+Let \(d\ge3\). Let \(P\) be the nearest-neighbor simple random walk transition operator on \(\Z^d\), \(K=I-P\), and \(g=K^{-1}\) its Green kernel. Let \(\phi\) be the centered Gaussian field with covariance \(g\), and write \(v=g(0,0)\). Let \(D\subset\R^d\) be a bounded smooth domain with connected exterior, and let \(D_N=N\overline D\cap\Z^d\). Denote the conditioned law and its mean by
+\[
+ \mu_N=\mathcal L(\phi\mid \phi_x\ge-h_N\ \text{for all }x\in D_N),
+ \qquad m_N(x)=\E_{\mu_N}\phi_x .
+\]
+Put \(L=\log N\), \(M=\sqrt{v(4L+\log L)}\), \(b=v/M\), and \(A=(M-h_N)/b\). We assume \(h_N\ge0\) and \(A\to\infty\). The equilibrium potential \(e_D\) is equal to one on \(\overline D\), harmonic in the exterior and vanishes at infinity. At \(s\in\partial D\), write \(q(s)=-\partial_{\nu}e_D(s)>0\), with the outward derivative taken from the exterior.
+
+Fix \(s\in\partial D\), and use orthonormal coordinates centered at \(Ns\) with last coordinate \(z\) measured along the inward normal. For an observation length \(n=n_N\), let \(\xi_x\) be the coordinate of \(x\) in this system divided by \(n\), and set
+\[
+ X_N(f)=n^{-(d+2)/2}\sum_{x\in\Z^d} f(\xi_x)(\phi_x-m_N(x)),
+ \qquad f\in C_c^\infty(\R^d).
+\]
+All convergence statements below refer to joint convergence for finitely many such tests. Inverses of continuum operators are interpreted as Green forms on compactly supported tests.
+
+\begin{theorem}[Three boundary regimes]\label{thm:main}
+Assume \(N^\delta\le n\) for some fixed \(\delta>0\), \(n/N\to0\), and \(nA/N\to\ell\in[0,\infty]\). The limiting field is centered Gaussian with covariance \(2d(-\Delta+V_\ell)^{-1}\), where \(V_\ell=0\) for \(z<0\), and for \(z>0\)
+\[
+ V_\ell(z)=
+ \begin{cases}
+ 0, & \ell=0,\\[2pt]
+ 2a^2/(1+az)^2,\quad a=q(s)\ell/2, & 0<\ell<\infty,\\[2pt]
+ 2/z^2, & \ell=\infty.
+ \end{cases}
+\]
+For \(\ell=\infty\) the form is the direct sum of the exterior Dirichlet form and the interior Dirichlet form with potential \(2/z^2\). At finite positive \(\ell\), for tangential frequency \(p=|\zeta|>0\), the exterior--exterior Green kernel in the normal coordinates \(z,z'<0\) is
+\[
+ \frac{d}{p}\big(e^{-p|z-z'|}+\mathcal R_a(p)e^{p(z+z')}\big),
+ \qquad
+ \mathcal R_a(p)=-\frac{a^2}{2p^2+2ap+a^2}.
+\]
+In particular \(\mathcal R_a(p)\to0\) as \(a\downarrow0\) and tends to \(-1\) as \(a\uparrow\infty\). For \(h_N=0\), one has \(N/A\sim N/(4\log N)\).
+\end{theorem}
+
+The question here is about the covariance across the boundary, not the leading hard-wall probability. Li and Shi~\cite[Theorems 0.1 and 0.3, and Section 0.4(1)]{LS} study the competing costs of the wall event and ask about the conditioned profile. He~\cite[Theorems 1--2]{He} establishes concentration of the original harmonic projection in the critical and subcritical regimes and obtains the wall-rate asymptotic for \(t_N=o(\log N)\), where \(t_N\to\infty\) is the negative critical parameter. We do not claim those results as new. Theorem~\ref{thm:main} concerns the actual centered field on boundary windows, not the concentration of its harmonic projection. Local recovery of the free field is an earlier phenomenon; see Chiarini and Pasqui~\cite[Theorem 1.1(iii) and Remark 5]{CP} for local weak convergence and mesoscopic one-point concentration, in the random conductance setting. Those statements do not identify the joint limit of boundary-window tests at the transmission scale.
+
+\section{The deterministic profile and its boundary layer}
+Let \(\varphi\) and \(Q\) be the standard normal density and upper tail. The continuum profile \(U=U_N\), decaying at infinity, minimizes
+\[
+ J(u)=\frac{1}{4d}\int_{\R^d}|\nabla u|^2\dd x+
+ \int_D N^2 Q((h_N+u)/\sqrt v)\dd x .
+\]
+Here the minimization is over the nonnegative homogeneous energy space. The direct method and strict convexity give uniqueness; extending the potential to negative arguments by its tangent at zero yields the first variation
+\begin{equation}\label{eq:PDE}
+ -\Delta U=2d\one_D R_N(U),\qquad
+ R_N(t)=\frac{N^2}{\sqrt v}\varphi((h_N+t)/\sqrt v).
+\end{equation}
+Define \(W=A-U/b\), \(k(s)=q(s)/2\), and \(c=4d/(v\sqrt{2\pi})\). At a point at inward distance \(t=o(1)\) from the boundary, with nearest point \(s'\), the boundary profile is
+\begin{equation}\label{eq:profile}
+ W=2\log A-\log (2c/q(s')^2)-2\log(1+k(s')At)+o(1).
+\end{equation}
+The error is uniform in the shrinking tubular neighborhoods needed for the observation windows.
+
+Here is the barrier argument. In \(D\), after the above substitution,
+\[
+ \Delta W=c_N\exp(W-\kappa W^2),\qquad
+ \kappa=\frac{v}{2M^2},\quad c_N=\frac{2dM}{v\sqrt{2\pi vL}}\longrightarrow c.
+\]
+The upper barrier for \(U/b\) is \(A+C\) plus a fixed multiple of the Newton potential of \(\one_D\). A lower barrier on the inner side is \(A-2\log A-C+B(1-\chi(t)e^{-At})\), with \(B>\max q\) and a smooth collar cutoff \(\chi\), joined to \((A-2\log A-C)e_D\) outside. The normal derivative jump has the correct subsolution sign, and taking \(C\) large bounds its interior Laplacian by the exponential source. Thus \(-C\le W\le2\log A+C\); in particular \(\kappa W^2=o(1)\). A ball supersolution for \(W\) gives \(W\le C-2\log\operatorname{dist}(\cdot,\partial D)\).
+
+In a fixed narrow collar \(0\le t\le\varepsilon_0\), compare \(U/b\) with
+\begin{multline*}
+ A-2\log A+\log(2c/q(s')^2)\pm\varepsilon
+ +2\log(1+k(s')(1\mp\varepsilon/8)At)\\
+ \pm H_{\varepsilon_0}t/\varepsilon_0,
+ \qquad H_{\varepsilon_0}=C_*(1+|\log\varepsilon_0|).
+\end{multline*}
+Use exterior harmonic extension of their boundary values. The derivative jump is controlled by the factor \(1\mp\varepsilon/8\); at the inner edge the ball bound and the global upper bound apply. In the interior the leading negative second derivative in \(t\) is \(2[k(s')(1\mp\varepsilon/8)A]^2/(1+k(s')(1\mp\varepsilon/8)At)^2\). After division by this term the metric and tangential errors are \(O(\varepsilon_0(1+H_{\varepsilon_0}))+o(1)\). The factors \((1-\varepsilon/8)^2>e^{-\varepsilon}\) and \((1+\varepsilon/8)^2<e^{\varepsilon}\) give the two comparison signs. First shrink the collar at fixed \(\varepsilon\), then send \(N\to\infty\) and \(\varepsilon\downarrow0\) on the shrinking collar. This proves~\eqref{eq:profile}. Fixed barriers also give \(e^W\le C A^2/(1+At)^2\) in a fixed sufficiently small collar.
+
+\section{Finite-size approximation of the mean}
+\begin{lemma}[Quantitative mean input]\label{lem:mean}
+For some \(\eta>0\), one has
+\[
+ \sup_{x\in\Z^d}|m_N(x)-U(x/N)|=O(N^{-\eta}).
+\]
+On the wall region \(h_N+U\ge 2\sqrt{vL}-C(\log L)/\sqrt L\), and \(U\), its first derivatives and \(R_N(U)\) are bounded by powers of \(L\).
+\end{lemma}
+
+\begin{proof}
+First we give a uniform lower bound on the height at the wall. Write \(\epsilon=L^{-B}\), where \(B>2\), and take the equilibrium potential of the inward erosion of \(D\) at distance \(\epsilon\). Smoothness gives balls of a fixed radius on the inner side, tangent to the eroded boundary. The Brownian hitting probability of such a ball of radius \(r_0\) from distance \(r_0+O(\epsilon)\) from its center is \(1-O(\epsilon)\). Thus the potential on the \(\epsilon/2\)-neighborhood of \(D\) is at least \(1-C\epsilon\). Convolution with a nonnegative mollifier of radius \(\epsilon/2\) gives a function \(e\) with the same lower bound on \(D\), \(0\le e\le1\), and \(0\le-\Delta e\le C\epsilon^{-2}\) supported in \(D\). Let \(T_0=2\sqrt{vL}-C_0(\log L)/\sqrt L\). For \(h_N<T_0\), the function \((T_0-h_N)e\) is a subsolution of~\eqref{eq:PDE}: since \(h_N+(T_0-h_N)e\le T_0\), the right-hand side on \(D\) is at least a constant times \(L^{2C_0/\sqrt v-o(1)}\). Choose \(C_0\) large compared with \(B\). If \(h_N\ge T_0\), no subsolution is needed. The loss \(O(\epsilon\sqrt L)\) is absorbed in the claimed lower bound. Newton's formula for~\eqref{eq:PDE}, whose kernel and first derivative are locally integrable, now bounds \(U\), \(\nabla U\), and \(R_N(U)\) by powers of \(L\).
+
+Let \(B_N=\lfloor N^\theta\rfloor\) for a sufficiently small positive \(\theta\). Partition a finite box of side of order \(N\) containing a fixed macroscopic ball around \(D_N\) into cubes of side \(B_N\); their boundaries form a finite skeleton. The Gaussian conditional on the skeleton decomposes into harmonic means and independent zero-boundary box fields. Let \(u\) be the harmonic extension of the conditioned mean on the skeleton, and \(\widetilde u\) its scaled multilinear interpolation. Write \(p_N=-\log\Pr(\phi\ge-h_N\text{ on }D_N)\), and \(I\) for the lattice Cameron--Martin cost. Relative entropy on the skeleton is at least \(I(u)\) by the variational inequality for Gaussian linear tilts. Conditional box entropies are the negative logarithms of box success probabilities; these are convex functions of the harmonic mean by Pr\'ekopa. Hence \(p_N\ge I(u)+\sum_B C_B(u)\), where \(C_B(u)\) is the negative logarithm of the success probability for the Gaussian box with mean \(u\). Also \(I(m_N)\le p_N\) by Gaussian linear tilts on the full field. Here \(m_N\) is the harmonic extension of its restriction to \(D_N\), so this energy is defined in the transient homogeneous space.
+
+For the lower estimate, retain sites at distance at least \(r_N=\lfloor N^{\theta/2}\rfloor\) from the skeleton. At a retained site \(x\), replace its standardized violation threshold by
+\[
+ w_x=\max\{\sqrt L,(h_N+u_x)/\sqrt{v_x}\},\qquad
+ v-Cr_N^{2-d}\le v_x\le v .
+\]
+This decreases the violation event. For retained \(x\ne y\), their correlation is at most a constant \(\rho<1\): the numerator is bounded by \(v-1\) (the value at a nearest neighbor, by the discrete maximum principle), while the variances tend uniformly to \(v\). With \(w=\min(w_x,w_y)\), a Gaussian tail for the sum of the two standardized variables bounds their joint violation by \(\exp[-w^2/(1+\rho)]\). Compared with \(Q(w)\) this is \(O(N^{-c})\) for some \(c>0\), uniformly for \(w\ge\sqrt L\). Taking \(d\theta<c/2\), Bonferroni therefore gives \(C_B(u)\ge (1-O(N^{-c/2}))\sum_{x\text{ retained}}Q(w_x)\) within each box.
+
+Set \(T_x=U(x/N)\) and \(V(t)=N^2Q((h_N+t)/\sqrt v)\). The conditioned skeleton mean \(u_x\) is nonnegative, by Gaussian positive association and harmonic extension. Where the tangent \(V(T_x)-R_N(T_x)(u_x-T_x)\) is positive, Mills' bound implies that \((h_N+u_x)/\sqrt v\) is at most \((h_N+T_x)/\sqrt v\) plus its reciprocal. Therefore replacing \(v\) by \(v_x\) changes the tail by a relative error \(O(L^C r_N^{2-d})\). If the cutoff \(\sqrt L\) is active, then \(N^2Q(\sqrt L)\) itself exceeds the positive tangent, which is at most a power of \(L\). Convexity of \(V\) on the nonnegative half-line gives
+\[
+ N^2Q(w_x)\ge(1-O(N^{-\eta}))[V(T_x)-R_N(T_x)(u_x-T_x)]_+ .
+\]
+The discarded skeleton collar occupies fraction \(O(r_N/B_N)\), so its missing positive tangent integral is power-small. The same is true for boundary cells of total volume \(O(N^{-1})\); for the possible negative part there, use local \(L^2\) control and Cauchy--Schwarz. Jensen on coordinate edges gives \((4d)^{-1}\|\nabla\widetilde u\|_2^2\le N^{2-d}I(u)\), and the constant-cell and multilinear interpolations differ in local \(L^2\) by \(O(N^{-1}\sqrt L)\) since \(p_N=O(N^{d-2}L)\) by the upper bound below. Summing the tangents and using the first variation~\eqref{eq:PDE} thus yields
+\[
+ N^{2-d}p_N\ \ge\ J(U)+(4d)^{-1}\|\nabla(\widetilde u-U)\|_2^2-O(N^{-\eta}).
+\]
+
+For the upper estimate, shift the skeleton by sampled values of \(U\), choosing a sampling offset in the unit cell for which Jensen's inequality on coordinate segments bounds the discrete energy by the continuum energy after scaling. Write \(F\) for the harmonic extension of the shift and \(H\) for the harmonic extension of the unshifted Gaussian skeleton. Harmonicity and the Lipschitz bound on \(U\) give \(\sup_{D_N}|F_x-T_x|\le L^C B_N/N\). Impose the symmetric constraint \(|Z_x|\le h_N+F_x\) on the centered skeleton \(Z\) only at affected wall sites; denote it by \(S\). By the Gaussian rectangle inequality its logarithmic cost is \(O(N^{d-2}L^C/B_N)\). The Cameron--Martin linear term has mean zero under \(S\). Positive Gaussian association on each box gives a product of single-site lower bounds for its success probability. Apply Jensen to the remaining average. The resulting box cost is bounded above by a sum of \(\E[\ell_s(h_N+F_x+H_x)\mid S]\), where \(\ell_s(y)=-\log\Phi(y/\sqrt{s})\) and \(1\le s\le v\) is the box variance. The even log-concave function \(\Pr(S\mid H_x)\) is nonincreasing in \(|H_x|\); convexity of \(\ell_s\) implies that its symmetric average about \(h_N+F_x\) is nondecreasing in \(|H_x|\). Hence the expectation increases when \(S\) is removed.
+
+Unconditionally \(H_x\) has variance \(v-s\). In the last expectation the first-order tail convolves exactly to \(Q((h_N+F_x)/\sqrt v)\). On nonnegative arguments the squared-tail error is at most \(C\exp[-(h_N+F_x)^2/(2v-s)]\): it is bounded by the event that the average of two independent box errors plus their common Gaussian harmonic part violates the threshold. On negative arguments the integrated remaining error is bounded by \(L^C\exp[-(h_N+F_x)^2/(2(v-1))]\), or vanishes when \(s=v\). Each error is \(O(N^{-2-\eta})\) by the height lower bound and \(s\ge1\). Riemann sums, with the established polynomial-logarithmic bounds and the approximate equality of \(U\) and \(F\) on the wall, prove \(N^{2-d}p_N\le J(U)+O(N^{-\eta})\).
+
+By both bounds and the homogeneous Sobolev inequality, the scaled interpolation of \(u\) is within \(O(N^{-\eta})\) of \(U\) in \(L^2\) on fixed macroscopic balls. In each box \(m_N-u\) vanishes on its boundary; the box Poincar\'e inequality and the energy bound transfer the same estimate to the constant-cell interpolation of \(m_N\), with an extra error \(O(B_N\sqrt L/N)\). Now \(Km_N=\lambda_N\ge0\) with support on \(D_N\), where the source is the wall-edge density. Smooth for \(k=\lfloor N^{2-2\xi}\rfloor\) steps. Cauchy--Schwarz and \(\|P^k(x,\cdot)\|_{\ell^2}\le C k^{-d/4}\) give \(O(N^{d\xi/2-\eta})\) from the local \(L^2\) discrepancy. Outside a larger fixed macroscopic ball the walk tail is exponentially small, while \(\|m_N\|_\infty\le\sqrt{2vp_N}\) by the entropy inequality. The smoothing error for sampled \(U\) is \(O(N^{-\xi}L^C)\). Thus \(P^km_N\) is uniformly close to \(U\) on a neighborhood of \(D_N\) for \(\xi\) sufficiently small. Since \(m_N\ge P^km_N\), the pointwise height lower bound carries to \(m_N\). The one-point tilted Gaussian law is sub-Gaussian around this mean with proxy variance \(v\), by completing the square and applying Pr\'ekopa to the translated wall probability. The marginal density is the free Gaussian density multiplied by a nondecreasing function. Integrating over the right wall interval of width \(L^{-1/2}\) gives \(\lambda_N\le N^{-2}L^C\). Therefore \(0\le m_N-P^km_N=\sum_{j<k}P^j\lambda_N\le N^{-2\xi}L^C\), proving the desired uniform power estimate on the fixed ball. Outside it the sampled continuum harmonic function has lattice Laplacian bounded by \(C N^{-4}L^C(1+|x|/N)^{-d-2}\), by its fourth derivative bound. Its Green convolution is \(O(N^{-2}L^C)\): split the kernel sum at distance \(N\). Exterior discrete comparison extends the uniform estimate to all sites.
+\end{proof}
+
+
+\section{Contact response and the lattice covariance}\label{sec:response}
+Let \(j\) be a weak source with size \(O(n^{-(d+2)/2})\) on a set of diameter \(O(n)\), and write \(m_j\) and \(\lambda_j\) for the mean and the wall density under the tilt by \(e^{(j,\phi)}\). Integration by parts gives \(Km_j=j+\lambda_j\). For \(j'\ge j\), a monotone coupling gives
+\[
+ 0\le\phi'-\phi\le g(j'-j).
+\]
+In finite boxes, couple single-site updates by the same quantile. Truncating below a fixed wall gives a quantile nondecreasing and \(1\)-Lipschitz in the underlying Gaussian mean, so the Green bound is preserved by the updates. Exhaustion gives the whole-space statement. The same argument for the increase of a pinned site's value bounds the effect at a second site by the killed-walk hitting probability times the increase. Put \(\sigma=n^{-(d-2)/2}\); the coupled difference for source increments of size \(u n^{-(d+2)/2}\) is \(O(u\sigma)\).
+
+For a box of side comparable to \(N^\gamma\) centered at a wall site \(x\), freeze its exterior. Write the internal Gaussian mean as \(G_B b\) and interpolate the boundary-plus-source vector from \(b\) to \(b+\Delta b\), with \(\Delta b\ge0\). Let \(D_x\) be the wall-edge density under all the box constraints, \(M_y\) the conditioned mean, \(\overline M_y\) the mean with the site \(x\) pinned to the wall, and \(l=G_B\Delta b\). The exact differentiation identity is
+\begin{equation}\label{eq:contact}
+ -D_x'=D_x\sum_y\Delta b_y(M_y-\overline M_y),
+ \qquad 0\le-D_x'\le D_x\frac{l_x(M_x+h_N)}{G_B(x,x)} .
+\end{equation}
+Both expressions follow respectively by differentiating the numerator and denominator and by the pinned coupling. In particular the small source increment remains a factor even on exceptional exteriors.
+
+The center of the harmonic mean has variance proxy \(O(N^{-\gamma(d-2)})\). Lemma~\ref{lem:mean} and the wall-density bound locate its expectation at \(U(x/N)\) up to a power error; the tilt shifts this by \(O(\sigma)\). At all other sites in the box, a drop of a small fixed multiple of \(\sqrt L\) below their expected harmonic means has probability \(O(N^{-c})\) after summing if \(\gamma\) is sufficiently small. On the good event the conditional offsets are therefore of order \(\sqrt L\) both with and without the pin: for \(y\ne x\), the coefficient \(G_B(y,x)/G_B(x,x)\le(v-1)/(v-o(1))<1\). Gaussian tails and Cauchy--Schwarz give power-small errors when the remaining constraints are restored in the Gaussian pin calculation. Consequently,
+\[
+ \begin{aligned}
+ D_x&=N^{-2}R_N(U(x/N))(1+O(N^{-\eta})),\\
+ \sum_y\Delta b_y(M_y-\overline M_y)
+   &=l_x\frac{h_N+U(x/N)}v+O(u\sigma N^{-\eta}).
+ \end{aligned}
+\]
+In the second line the sum of the weight increments is \(O(N^{d\gamma}u\sigma)\); choose \(\gamma\) smaller than the fixed tail exponents. Where only the other sites fail the good event, the center is still good and therefore \(D_x\le N^{-2}L^C\). Apply~\eqref{eq:contact}, Cauchy--Schwarz and the bounded second moment of \(M_x+h_N\) at scale \(L^{1/2}\). Where the center is bad, use its arbitrarily small power tail, the truncated one-point Mills bound \(D_x\le C(1+|h_N+(G_B b)_x|)\), and fourth moments instead. Both contributions are \(O(u\sigma N^{-2-\eta})\).
+
+Set \(a_x=\one_{D_N}(x)(h_N+U(x/N))R_N(U(x/N))/v\) and \(H=K+N^{-2}\operatorname{diag}(a)\). After integration of~\eqref{eq:contact}, the conditional expectation of \(l_x\) can be replaced by \(m_{j'}(x)-m_j(x)\): their difference is the Green average over the box of the difference of wall densities. This costs another power since the latter is bounded by \(u\sigma N^{-2}L^C\). Therefore
+\[
+ H(m_{j'}-m_j)=j'-j+ O(u\sigma N^{-2-\eta})\one_{D_N}.
+\]
+Positivity and \(H^{-1}\le g\) as kernels, and \(\|g\one_{D_N}\|_\infty\le CN^2\), give a uniform power approximation of the mean increment. A coordinatewise common lower source treats mixed signs. With \(F_x=n^{-(d+2)/2}f(\xi_x)\), integrate this identity for \(j=tF\). Because \(\|F\|_1=O(1/\sigma)\), for bounded \(t\)
+\begin{equation}\label{eq:mgf}
+ \log \E_{\mu_N}\!\left[e^{tX_N(f)}\right]
+ =\frac{t^2}{2}(F,H^{-1}F)+O(t^2N^{-\eta}).
+\end{equation}
+This derivation explains why a bound on the mean alone cannot simply be differentiated to obtain the theorem.
+
+\section{The limiting covariance and reflected kernel}
+In observation coordinates the rescaled potential is \(2d(n/N)^2a_x\). Formula~\eqref{eq:profile}, with curvature contributing a relative \(o(1)\) distance error on either open half-space, gives the three potentials of Theorem~\ref{thm:main} locally uniformly off the interface. For finite \(\ell\) the potentials are uniformly bounded on each compact set, including a neighborhood of the interface.
+
+To pass to the Green form, use its Legendre variational representation: take the supremum over compactly supported grid functions of twice the test pairing minus the discrete energy. In scaled coordinates this energy is \((2d)^{-1}\) times the discrete \(L^2\) gradient and potential energies. The free Green bound bounds energies of optimizing sequences. The discrete Sobolev inequality, interpolation, and local compactness yield a locally strongly \(L^2\) convergent subsequence. Forward difference quotients give the sharp lower semicontinuity for the gradient; restrict to compact sets off the interface and use nonnegativity for the potential. Conversely, for finite \(\ell\), sample smooth compactly supported functions on the grid and use the uniform bounds. In the infinite case finite energy entails \(u/z\in L^2\) from the positive side, hence zero trace; then the Hardy inequality on the negative side and on the positive side permits cutoff in a shrinking boundary layer. Thus functions supported away from the interface suffice for the recovery sequence and the two sides have independent limiting Green forms. Equation~\eqref{eq:mgf} and linear combinations of tests now give joint Gaussian convergence.
+
+For the explicit coefficient at \(a>0\), Fourier transform in the tangential variables. A decaying solution on \(z>0\) is
+\[
+ w_p(z)=e^{-pz}\left(1+\frac{a}{p(1+az)}\right),
+ \qquad -w_p'(0)/w_p(0)=p+\frac{a^2}{p+a}=\beta.
+\]
+Match the value and derivative at zero to the free exterior Green solution. Its reflected amplitude is \((p-\beta)/(p+\beta)\), giving the stated formula. The limiting value \(-1\) agrees with the exterior Dirichlet image; the direct-sum statement additionally identifies the interior and the vanishing cross-covariance.
+
+\begin{thebibliography}{9}
+\bibitem{LS} X. Li and J. Shi, \emph{Phase transitions in the hard-wall large deviations for the Gaussian free field}, arXiv:2611.14448 (2026), \url{https://arxiv.org/abs/2611.14448}.
+\bibitem{He} Z. He, \emph{Conditional GFF profiles and the full subcritical hard-wall range}, Zenodo, version 1.0, 10 December 2026, \url{https://doi.org/10.5281/zenodo.25036678}.
+\bibitem{CP} A. Chiarini and E. Pasqui, \emph{Hard wall repulsion for the discrete Gaussian free field in random environment on \(\Z^d\), \(d\ge3\)}, Probab. Theory Related Fields 196 (2026), 3183--3241, \url{https://doi.org/10.1007/s00440-026-01529-2}.
+\end{thebibliography}
+\end{document}
