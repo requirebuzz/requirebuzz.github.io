@@ -1,0 +1,619 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183650}
+\definecolor{teal}{HTML}{036864}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={Prescribing the least common index of Kazhdan groups},pdfauthor={requirebuzz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Least common index of Kazhdan groups}
+\fancyhead[R]{\small\sffamily\color{teal}Unrefereed draft}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{main}{Theorem}
+\renewcommand\themain{\Alph{main}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{prop}[lemma]{Proposition}
+\newtheorem{cor}[lemma]{Corollary}
+\newcommand{\kk}{\mathbb F_2}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\EL}{\mathrm{EL}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lc}{\operatorname{LC}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\st}{\mathbf{*}}
+\newcommand{\prf}[1]{\widehat{#1}}
+\newcommand{\ga}{\Gamma}
+\newcommand{\GS}{\Gamma_{\st}}
+\newcommand{\QF}{\mathcal Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bv}{\mathbf b}
+\newcommand{\zt}{\mathbf z}
+\newcommand{\uu}{\mathbf u}
+\newcommand{\cc}{\mathbf c}
+\newcommand{\tf}{\mathsf T}
+\newcommand{\Hr}{\mathcal H}
+\newcommand{\Sone}{S_1}
+\newcommand{\Stwo}{S_2}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+
+\begin{document}
+\thispagestyle{plain}
+{\noindent\color{teal}\sffamily\small RESEARCH DRAFT \hfill 16 DECEMBER 2026\par}
+\vspace{5pt}
+{\color{ink}\noindent\rule{\linewidth}{1pt}\par}
+\vspace{6pt}
+{\noindent\LARGE\bfseries\color{ink}Prescribing the least common index of Kazhdan groups\par}
+\vspace{8pt}
+{\noindent\small\sffamily requirebuzz \quad$\cdot$\quad AI-assisted, unrefereed draft\par}
+\vspace{12pt}
+\noindent\textbf{Abstract.}
+We prescribe the least index at which pairs of Kazhdan groups have isomorphic finite-index subgroups, while holding their complex group $*$-algebra and profinite completion fixed. More precisely, finitely many computably enumerable equivalence relations can be encoded at once: the least common index is two to the power of the number of relations in which the inputs fail to agree. An independent coarse relation prescribes when the groups are commensurable at all. The groups are finitely presented, residually finite and ICC, with a uniform bound on presentation size. The proof combines an equivariant binary-carry construction with an algebra that can be intrinsically recovered from every finite-index subgroup. The paper is based on AI-assisted proofs and has not been externally refereed.
+
+
+\section{Exact least common indices}\label{indices}
+For groups $G,H$, let
+\[
+ d_{\mathrm{fi}}(G,H)=
+ \min_{U\leq_f G,\,V\leq_f H,\,U\cong V}
+ \max\{[G:U],[H:V]\}.
+\]
+Here $\leq_f$ means finite index and the minimum of the empty set is infinity.
+
+\begin{main}\label{thm-index}
+Fix a positive integer $r$. Let $F$ and $E_1,\ldots,E_r$ be computably enumerable equivalence relations on $\mathbb N$. There is a computable sequence of finitely presented, residually finite ICC groups $G_i$ with property (T) whose complex group $*$-algebras and topological profinite completions are all isomorphic, and
+\[
+ d_{\mathrm{fi}}(G_i,G_j)=
+ \begin{cases}
+ 2^{|\{a: \neg\,iE_a j\}|},&iFj,\\[2pt]
+ \infty,&\text{otherwise}.
+ \end{cases}
+\]
+The $*$-isomorphisms preserve the canonical trace and augmentation. The numbers of generators and relators are uniformly bounded in $i$. Every finite minimum is attained with the indicated index on both sides.
+\end{main}
+
+For example, take $F$ to be the universal relation, let $r=2$, and let $E_1,E_2$ on a computable list of finite presentations be, respectively, isomorphism and abstract commensurability. Both relations are c.e., by the enumerations described below. The output groups may be realized with one common normal subgroup of index four. Nevertheless, the least common index is $1$, $2$, or $4$, according as the two input groups are isomorphic, commensurable but not isomorphic, or not commensurable. In particular, it is the inputs, not the outputs in this example, that can fail to be commensurable.
+
+Unlike the undecidable recognition of pairs with common profinite completion in \cite{Br}, the numerical invariant here is prescribed simultaneously along an effective family while both the complex group algebra and the profinite completion are fixed. The binary-carry construction motivated by \cite[Ch.~4]{OAI} underlies the common algebra, not the lower bound on the first possible index. The complete proof uses the binary-carry and recovery arguments reproduced in the subsequent sections.
+
+\subsection{Recovering multiplication from a finite-index subgroup}
+For a finitely presented associative unital $k$-algebra $C$, with $k=\kk$, put
+\[
+ D_0^{\rm dual}=k[\epsilon]/(\epsilon^2),\qquad
+ T(C)=
+ \begin{pmatrix}
+ C\otimes D_0^{\rm dual} & (C\otimes D_0^{\rm dual})\oplus C\\
+ 0 & D_0^{\rm dual}
+ \end{pmatrix}.
+\]
+On the second summand in the off-diagonal corner, $\epsilon$ acts by zero on both sides; on the first it acts in the usual way. This is a finite presentation: use two diagonal idempotents and two off-diagonal generators $u,v$ with $\epsilon u=u\epsilon$ and $\epsilon v=v\epsilon=0$, in addition to the diagonal presentations. The normal form of the off-diagonal corner is $a u+c v$, with $a\in C\otimes D_0^{\rm dual}$ and $c\in C$. Commutation with the diagonal idempotents and $u$ gives $Z(T(C))=D_0^{\rm dual}$ through its diagonal embedding.
+
+Use $B=L_k(1,2)\otimes T(C)$ as the coefficient algebra in the array construction. For a finite-index subgroup $H$ of its carry group, the intrinsic module $Z_H$ from Section~\ref{recovery} is the array $B^{d^2}$, and its endomorphism ring is $D_0^{\rm dual}$. Multiplication by $\epsilon$ is thus the unique nonzero square-zero endomorphism $N$. The quotient $U_H=\ker N/\im N$ is an array on $L\otimes C$ from the second off-diagonal summand. The two elementary matrix actions give all the left coefficients in $L\otimes C$ and right coefficients in $L$. The array matrix units force a commuting endomorphism to be the same in each cell; commuting with the left action makes it right multiplication. The right coefficients commuting with $L$ are precisely $1\otimes C$ (expand in linearly independent coefficients of $C$ and use $Z(L)=k$). Hence
+\[
+ \End_{k[H]}(U_H)^{\op}\cong C.
+\]
+For a smaller finite-index subgroup the inclusion induces the identity on the common array: both intrinsic modules map onto that array with exactly the finite-orbit submodule as kernel before taking $Z_H$. The recovery is therefore unchanged on restriction. Isomorphisms act functorially on the recovered algebra.
+
+\subsection{Finite actions and the index formula}
+Here we make the carry construction equivariant for a fixed finite group $P$. Suppose $\rho:P\to\operatorname{Aut}(C)$ is given by words on the generators, and equip $B$ with the action $\theta=1\otimes T(\rho)$. In the five-letter presentation of $B$ from Lemma~\ref{nonzero}, keep the four letters for $L$ fixed, and replace the fifth with a free regular orbit $(z_g)_{g\in P}$ mapping to $\theta_g(z)$. Add a second regular orbit $(y_g)$ mapping to zero. For each $g$, express $\theta_g(z)$ in the old generators, and pack the resulting equations for $z_g$ together with the old packed relator into one relator $b$, using the equal-length prefix trick in Lemma~\ref{nonzero}. Impose the whole orbit of $b$, and $y_g=0$. The new presentation defines $B$: one translate already recovers the old presentation by elimination, and all other translates hold in $B$.
+
+The column for this presentation has nine fixed entries (the four left/right differences and the five Leavitt relators), four regular orbits (the two kinds of differences, the $y$ relators and the $b$ relators), four regular orbits of zero entries, and a final fixed zero. The free coefficient algebra has $4+2|P|$ letters, and the column has $10+8|P|$ entries. The action on the copy indices and on the coefficient algebra makes the map $F_r$ equivariant. Denote the carry group by $K_\rho$ and its finite extension by $G_\rho=K_\rho\rtimes P$.
+
+The finite presentation and property (T) arguments in Sections~5--\ref{fp} apply with these fixed sizes: the bounds on auxiliary rows depend on the tensor degrees one and two, not on the number of letters or copies. A finite extension adds only finitely many relations, with the number fixed here. Residual finiteness passes to a finite extension by taking cores of separating finite-index subgroups. For ICC, an element with finite conjugacy class projects to an element $(g,a)$ in the two elementary groups extended by $P$ that commutes with finite-index subgroups of all root groups. Comparing matrix entries of $g e_{ij}(a(s))=e_{ij}(s)g$ for nonzero parameters forces $g$ to be diagonal. The free coefficient ring has only the unit $1$, so $g=1$. A nonidentity $a$ moves a free letter, and the powers of that letter span an infinite-dimensional subspace without nonzero $a$-fixed vectors; a cofinite subgroup of root parameters cannot avoid it. Thus $a=1$, and the infinite-orbit argument for the abelian kernel applies as in Section~5.
+
+All these groups have the same group $*$-algebra by Fourier transformation: the underlying compact space, product Haar measure, action of the two elementary groups extended by $P$, and the zero character are independent of the column. The profinite comparison is also equivariant, by a separate argument. In a finite $P$-stable coefficient quotient consider only the subalgebra generated by the four fixed letters. The nine entries generate the unit left ideal in its enveloping algebra. Indeed, in the quotient left module by that ideal, the left/right differences move all right words on the cyclic vector to left words. The five relators annihilate the cyclic vector and then all such words, by commuting with the opposite action. If the quotient were nonzero it would be a finite-dimensional unital $L(1,2)$-module, contrary to Lemma~\ref{nonzero}. A left inverse can therefore be chosen inside the fixed subalgebra. Choose these inverses compatibly along a cofinal chain of finite quotients, using the correction $t'= \widetilde t+(1-\sum_i\widetilde t_i r_i')u$ from Section~\ref{finite}, within the fixed subalgebra. The resulting shear creates a $1$ in the final fixed zero row and clears every other row; the clearings are constant on the action orbits in the equivariant sense. The reduction ideals can be chosen $P$-stable by intersecting their translates. This proves the common profinite completion, independently of the common group algebra.
+
+We record also the lifting property. An equivariant algebra isomorphism for subgroups $Q,Q'\le P$ identified by $\eta:Q\to Q'$ lifts to an $\eta$-equivariant isomorphism of the carry groups. On restricting the regular orbits to these subgroups, pair their free orbits. Choose inverse polynomial substitutions on orbit representatives and extend equivariantly; the auxiliary $y$-orbit gives the triangular automorphisms of Section~\ref{recovery}. The old and new columns now generate the same left ideal. Choose expressions for each family of nonfixed rows in terms of the other and the fixed rows, first on orbit representatives, then extend equivariantly. The four zero orbits allow one to create the new rows, clear the old rows and swap the two blocks, just as in the change-of-presentation argument. These operations leave the target array unchanged except for the chosen algebra isomorphism.
+
+When $\rho,\rho'$ are faithful, this proves the following exact formula:
+\[
+ d_{\mathrm{fi}}(G_\rho,G_{\rho'})
+ =
+ \frac{|P|}
+ {\displaystyle\max_{\phi:C\cong C'}
+    |\phi\rho(P)\phi^{-1}\cap\rho'(P)|},
+\]
+with value infinity if no such $\phi$ exists. For the lower bound, start with any finite-index isomorphism $f:J\to J'$. Restrict it to $J\cap K_\rho\cap f^{-1}(K_{\rho'})$. Recovery on this finite-index subgroup of the kernel gives $\phi$. It is natural under conjugation by $J$: elements of the kernel act trivially on the recovered algebra and those over $p$ act by $\rho(p)$. Hence the projected images of $J,J'$ have equal order and their identified image lies in the intersection displayed. Both indices are at least $|P|$ divided by this order. For the upper bound apply the lifting property to the two inverse images in $P$ of a maximizing intersection. Both indices then equal the displayed number.
+
+\subsection{Central markers and proof of Theorem~\ref{thm-index}}
+Fix a finitely presented group $D$ with universal c.e.\ word equality, as in Section~\ref{input-algebra}. Let $D'=D*\langle h\rangle$. Construct a three-vertex triangular algebra with two arrows $a:0\to1$ and $b:1\to2$, with middle ring $k[D']$, scalar endpoints, and free regular arrow modules. Equivalently, it has diagonal $k,k[D'],k$ and corners $a k[D']$, $k[D'] b$, and $a k[D'] b$, with composition through the middle ring given by its multiplication. Adjoin a central indeterminate $t$ throughout to form $R$. This is finitely presented. Every nonzero idempotent $e$ has infinite-dimensional corner since $t^ne$ are linearly independent. The units on the two outer diagonal corners are $1$, and the strictly upper triangular part annihilates $a k[D'] b$ on either side. Consequently for each $j=1,\ldots,r$ and $w\in D$ the unit
+\[
+ u_{j,w}=1+a h^j w b
+\]
+is central in $R^\times$ and has order two. They form an independent family of commuting bits, because the corresponding words $h^j w$ are distinct group basis elements in the free product.
+
+We explain how to make $R^\times$ the outer automorphism group without losing a coarse marker $v\in D$. Take a fixed algebra generating list $x_1,\ldots,x_s$ of $R$. Form a finite acyclic quiver with source $a_0$, sink $b_0$, and intermediate vertices $i=1,\ldots,s+2$ joined by $a_0\to i\to b_0$. Attach a chain of length $i$ to intermediate vertex $i$. At each quiver vertex place a copy of the left regular $R$-module; along the arrows into $b_0$ use right multiplication by $1,x_1,\ldots,x_s,v$, respectively. Use identity maps along the remaining arrows except the length-one chain, where the map is zero. Keep all arrows in the path algebra, including this last arrow. Let $C_v$ be the triangular algebra with $R$ and the quiver path algebra on its diagonal and this representation off-diagonal. The relations are $m_i e=d_e m_j$ for an arrow $e:i\to j$, with $d_e$ its specified multiplier. These relations present the stated modules because they reduce every product with an off-diagonal generator to the unique regular module at its terminal vertex.
+
+In an algebra isomorphism preserving the structure abstractly, the scalar vertex idempotents have zero projection to $R$: otherwise their one-dimensional corners would surject onto a nonzero corner of $R$. Modulo the nilpotent ideal of positive paths and the off-diagonal modules their images therefore permute the scalar vertices. A simultaneous inner conjugacy then aligns all the idempotents (use the invertible element $\sum_i f_i e_i$ for corresponding complete orthogonal systems modulo a nilpotent ideal). The quiver is rigid by the lengths of the attached chains, and each arrow is the only path between its endpoints, so the arrows are fixed. On the off-diagonal modules an isomorphism is given by $z\mapsto\alpha(z)c_i$ with $c_i\in R^\times$ and one algebra isomorphism $\alpha$ of $R$. The identity-labeled arrows connect all vertices except the terminal vertex of the zero arrow. After a diagonal inner conjugacy the units on the connected part are $1$. The generator-labeled arrows then force $\alpha$ to fix every $x_i$, and the final labeled arrow forces $v=v'$. The unit at the isolated terminal module is free; right multiplication by its inverse gives a homomorphic section $u\mapsto\sigma_u$ and identifies $\operatorname{Out}(C_v)$ with $R^\times$. None of these residual operations is inner except the identity: a diagonal implementing unit is forced to be $1$ on the scalar vertices and on $R$ by the other regular modules.
+
+Use universal word equality to choose $v_i,w_{i,a}\in D$ effectively so that $v_i=v_j$ iff $iFj$ and $w_{i,a}=w_{j,a}$ iff $iE_a j$. Set $P=(C_2)^r$, sending the $a$th standard generator to $\sigma_{u_{a,w_{i,a}}}$ on $C_{v_i}$. This is faithful already in the outer group. If $iFj$ does not hold, no recovered-algebra isomorphism exists. Otherwise the algebras are literally the same model. Conjugation by any of their automorphisms fixes the image of the central markers in $\operatorname{Out}(C_{v_i})$; their independence forces the intersection to have at most $2^{|\{a:iE_a j\}|}$ elements. On precisely those agreeing coordinates the chosen representatives are the same, giving the reverse inequality. The exact index formula gives the theorem. For universal $F$ all the carry kernels are isomorphic by the lifting with the trivial subgroup, giving the common index-$2^r$ normal subgroup assertion. No identification of this kernel isomorphism with the profinite or Fourier isomorphisms is asserted.
+\section{Supporting construction and comparison}
+Two groups are \emph{abstractly commensurable} if they admit isomorphic finite-index subgroups. A group is ICC if it is infinite and every nonidentity element has infinite conjugacy class. Write $\widehat G$ for the profinite completion of $G$. Fix a computably enumerable (c.e.) complete set $\Hr$, for example the halting set, under many-one reductions.
+
+\begin{main}\label{main}
+There are a fixed group $\GS$ and a computable sequence $(\Gamma_e)_{e\ge 0}$, all given by finite presentations, with the following properties.
+\begin{enumerate}
+\item All these groups are residually finite, ICC and have Kazhdan's property \textup{(T)}. The numbers of generators and relators can be bounded independently of $e$.
+\item For every $e$ there are isomorphisms
+\[
+ \CC[\Gamma_e]\cong\CC[\GS],\qquad
+ \widehat{\Gamma_e}\cong\widehat{\GS}.
+\]
+The first preserves the involution, the coefficient-of-identity trace and the augmentation. The second is an isomorphism of topological groups. In particular, the full and reduced group $C^*$-algebras and group $\mathrm{II}_1$ factors are respectively isomorphic.
+\item For every $e$,
+\[
+ e\in\Hr\quad\Longleftrightarrow\quad
+ \Gamma_e\cong\GS\quad\Longleftrightarrow\quad
+ \Gamma_e\text{ is abstractly commensurable with }\GS.
+\]
+\end{enumerate}
+\end{main}
+\noindent The algebra maps and their inverses can even be supplied on the chosen generators, each image supported on at most two elements with coefficients in $\mathbb Z[i,1/2]$. The two kinds of isomorphism in part 2 are separate. No compatibility between the Fourier identification and the profinite one is asserted.
+
+
+\begin{main}\label{universal}
+There is a computable construction $C\mapsto G(C)$ from finite presentations of unital associative $\kk$-algebras to finite presentations of groups with the same properties and common invariants as in parts 1 and 2 of Theorem~\ref{main}, with the same $\GS$. Isomorphic algebras give isomorphic groups. From any finite-index subgroup of $G(C)$ one recovers intrinsically the center of $C$ and the lattice of two-sided ideals of $C$. In particular for commutative $C,C'$,
+\[
+ C\cong C'\quad\Longleftrightarrow\quad G(C)\cong G(C')
+ \quad\Longleftrightarrow\quad
+ G(C)\text{ and }G(C')\text{ are abstractly commensurable}.
+\]
+\end{main}
+\noindent Recovery is an abstract invariant. Computing it from a finite presentation is not required. For commutative input one first includes the commutation relations on the given finite generating set.
+
+\begin{cor}\label{inf}
+A single group factor of an ICC Kazhdan group admits countably infinitely many abstract commensurability classes of finitely presented, residually finite ICC Kazhdan group realizations, even with the other invariants in part 2 fixed.
+\end{cor}
+\begin{proof}
+Isomorphism of two finitely presented groups is c.e. by enumerating mutually inverse maps and proofs of the requisite relations. Abstract commensurability is c.e. by enumerating transitive finite permutation actions, forming presentations of point stabilizers by Reidemeister--Schreier, and dovetailing the isomorphism tests. If the sequence met only finitely many commensurability classes, hard-code one representative of each, marking the class of $\GS$. Running these searches in parallel would decide $\Hr$. Countability here already follows from finite presentation. For the stronger countability theorem for all realizations of an ICC property-(T) factor see \cite[Prop.~3.5]{IPV}.
+\end{proof}
+
+\paragraph{Related results.}
+OpenAI \cite[Ch.~4, Thm.~1.2 and Prop.~6.5]{OAI} changed the abelian group structure on a compact space without changing the action or its invariant probability. The shifted groups in that paper contain finite-index copies of a common group. Its separate untwisted group has torsion of exponent two and is outside that shifted family. Liu \cite{Liu} replaced the shift by a polynomial and recovered finite coefficient algebras. Zhou \cite{Zhou} varied the action. Anthropic \cite{Anth} compared a split extension and a nonsplit extension, both of finite index in the same overgroup. The continuous dual identification in the binary-carry construction already gives a group-algebra identification by locally constant functions.
+
+The separate recovery claim of OpenAI \cite{OAIlattice} concerns groups commensurable with property-(T) lattices over characteristic-zero local fields. Our construction uses large abelian normal subgroups and makes no assertion about rigidity in that lattice setting.
+
+Miller \cite{Miller} studied undecidable recognition among residually finite groups. Bridson \cite[Thm.~B]{Br} obtained undecidable isomorphism for varying pairs involving a subgroup inclusion inducing a profinite isomorphism. Dahmani and Guirardel \cite[Props.~6.17 and 6.19]{DG} obtained undecidability in a property-(T) setting. The point here is the simultaneous restriction to an effective family in one algebra isomorphism class and one profinite isomorphism class, with a fixed target even for commensurability. We do not assert that an inclusion of our groups induces the profinite isomorphism.
+
+\paragraph{Plan.}
+A column $r$ over a noncommutative ring will have a left inverse in every finite quotient. Over the original ring the existence of a left inverse will encode $\Hr$. We arrange that the image of the corresponding module map is precisely the subgroup of doubles in an abelian normal subgroup. This explains why profinite density, even in residually finite groups, does not suffice for recognizing the group. We give the algebraic construction first and prove the finite presentation assertion in Section~\ref{fp}.
+
+
+\section{A left ideal that looks full in every finite quotient}\label{input-algebra}
+Throughout, $k=\kk$ and unmarked tensor products are over $k$. By Nies and Sorbi \cite[Thm.~3.2 and p.~1]{NS}, fix a finitely presented group $D$ with universal c.e.\ word equivalence. There are computable words $w_e$ with
+\[
+ w_e=1\text{ in }D\quad\Longleftrightarrow\quad e\in\Hr .
+\]
+Indeed, reduce the c.e.\ equivalence relation with one class $\{0\}\cup\{e+1:e\in\Hr\}$ and all remaining classes singletons to word equality, then compare the image of $e+1$ with that of $0$.
+
+Write $k[D]$ as a finitely presented unital associative algebra using letters for the group generators and their inverses, both inverse identities, and the group relators. Allow the zero algebra. Form $C_e$ by adjoining two free noncommuting letters $a,b$ and one relation
+\[
+ a(w_e-1)b=1.
+\]
+Then $C_e=0$ exactly when $e\in\Hr$. Indeed if $w_e=1$ this forces $0=1$. Otherwise act on a countable direct sum $U$ of copies of the left regular $k[D]$-module. The operator $T=w_e-1$ has infinite rank since it is nonzero on each copy. Choose $b$ carrying a basis of $U$ onto a sequence with linearly independent $T$-images, then choose a left inverse $a$ of $Tb$. This realizes the relations on a nonzero space.
+
+\subsection{A uniform encoding of algebras}\label{pack}
+Let $C$ be any finitely presented unital associative $k$-algebra. Use the Leavitt algebra $L=L_k(1,2)$ on $p_1,p_2,q_1,q_2$ with relations
+\begin{equation}\label{alg}
+ p_iq_j=\delta_{ij}1\ (1\le i,j\le2),\qquad q_1p_1+q_2p_2=1.
+\end{equation}
+It acts on the vector space with basis the one-sided infinite binary strings over $\{1,2\}$ by prefixing $i$ with $q_i$ and removing a leading $i$ with $p_i$, giving zero on a mismatch. In particular $L\ne0$. For a finite word $v$ use $q_v$ in forward order and $p_v$ in reverse order, so $p_u q_v=\delta_{uv}1$ for words of the same length. Empty words give the identity.
+
+\begin{lemma}\label{nonzero}
+$B(C)=L\otimes C$ vanishes precisely when $C=0$. It has no nonzero finite-dimensional unital left modules. From a finite presentation of $C$ one can compute a presentation of $B(C)$ with five letters and six relations.
+\end{lemma}
+\begin{proof}
+The first claim follows from tensoring over a field. On a finite-dimensional module $p_1q_1=1$ forces $p_1$ invertible, so $p_1q_2=0$ forces $q_2=0$, contradicting $p_2q_2=1$ unless the module is zero.
+
+For generators $c_1,\ldots,c_s$ of $C$, choose distinct words $v_i$ of the same length. Add a fifth letter $z$ to the four for $L$, and abbreviate $z_i=p_{v_i}zq_{v_i}$. Require the relations of $C$ on the $z_i$, commutation of all $z_i$ with the four letters of $L$, and
+\[
+ z=\sum_i q_{v_i}z_i p_{v_i}.
+\]
+These relations present $B(C)$ over $L$. In one direction take $z=\sum_i q_{v_i}p_{v_i}\otimes c_i$, so $z_i=1\otimes c_i$. In the other direction the two commuting homomorphisms from $L$ and $C$ give the inverse on the generators. Finally pack all the added relator polynomials $f_j$ into the single relation $\sum_j q_{u_j}f_j p_{u_j}=0$ using a new list of distinct words of equal length. Multiplying by $p_{u_j}$ and $q_{u_j}$ recovers each $f_j=0$ by \eqref{alg}.
+\end{proof}
+
+\subsection{From a presentation to a column}
+Let $S=k\langle\mathcal A\rangle$ be free on ten letters. Use the first five as in Lemma~\ref{nonzero}, and set the last five to zero by five further relations. Denote the resulting eleven relator polynomials by $h_j$, and the quotient map by $\pi:S\to B(C)$. Put $S_1=S$, $S_2=S^{\op}$ and $R=S_1\otimes S_2$. Use $m=42$ and the column $r=r[C]\in R^m$ whose entries, in order, are
+\begin{equation}\label{column}
+ x\otimes1-1\otimes x^{\op}\ (x\in\mathcal A),\qquad
+ h_j\otimes1\ (1\le j\le11),\qquad \underbrace{0,\ldots,0}_{21}.
+\end{equation}
+The spare entries and spare letters will allow changes of presentation. Write $I_r=\sum_i Rr_i$ for the \emph{left} ideal. Write $r(e)=r[C_e]$ and use reference column $r_\st=(0,\ldots,0,1)^{\mathsf t}$.
+
+\begin{lemma}\label{ideal}
+The left $R$-module map $R\to B(C)$ given by $s\otimes t^{\op}\mapsto\pi(s)\pi(t)$ has kernel $I_r$, where $(s\otimes t^{\op})z=\pi(s)z\pi(t)$. Thus $I_r=R$ exactly when $C=0$, and otherwise its codimension is infinite. In every finite-dimensional algebra quotient of $R$ the entries of $r$ generate the unit left ideal.
+\end{lemma}
+\begin{proof}
+Modulo the left ideal of the first set of generators one has
+$ux\otimes v^{\op}\equiv u\otimes (xv)^{\op}$. Repetition identifies this first quotient with $S$ under the multiplication map, with inverse $z\mapsto 1\otimes z^{\op}$. The left submodule generated by the other entries corresponds exactly to $\sum_j S h_j S$. Any $R$-submodule of $B(C)$ is a two-sided ideal, since both left and right multiplications act. Thus $R/I_r$ has no nonzero finite-dimensional module quotient by Lemma~\ref{nonzero}. The residual module obtained in any finite-dimensional algebra quotient is such a quotient.
+\end{proof}
+
+\paragraph{A reversible column operation.}
+If $\sum_{i<m}t_i r_i=1$ and $r_m=0$ over any unital ring, add to the last row the sum of the first $m-1$ rows multiplied on the left by $t_i$. Then subtract $r_i$ times the new last row from row $i$ for $i<m$. This gives an invertible matrix $U$ with $Ur=r_\st$. The order of multiplication will matter below.
+
+\section{The group and its common algebra}\label{carry}
+Fix $d=12$. Set
+\[
+ K=\EL_d(S_1)\times\EL_d(S_2),\quad
+ V=S_1^d\otimes S_2^d,\quad W=V^{\oplus m}.
+\]
+Here $\EL$ is generated by $e_{ij}(s)=1+sE_{ij}$ for $i\ne j$. In each factor the entries $1$ and the letters suffice, by additivity and $[e_{il}(s),e_{lj}(t)]=e_{ij}(st)$ for distinct indices. Both rings are free associative algebras. By Krsti\'c--McCool \cite[Thm.~4 and its proof]{KM}, these elementary groups are finitely presented (they have finite index in the corresponding general linear groups). By Ershov--Jaikin-Zapirain \cite[Thm.~1.1]{EJ} they have property (T). Thus $K$ is finitely presented and has property (T).
+
+With column coordinates, $V$ is a free right $R$-module of rank $d^2$, and $K$ acts by right-module automorphisms via the two left matrix actions. Regard the copies of $V$ in $W$ as a row. Each column $r$ gives a $K$-equivariant $k$-linear map
+\[
+ F=F_r:W\longrightarrow V,\qquad w\longmapsto wr=\sum_i w_i r_i.
+\]
+Its image is $I_r^{\,d^2}$ in coordinates. Let $P=F_{r_\st}$ be the last projection. When $Ur=r_\st$, right multiplication by $U$ gives a $K$-automorphism $L$ of $W$ with $FL=P$. Only $k$-linearity and $K$-equivariance are needed of $L$ and $F$.
+
+\subsection{The carry for a linear map}
+Let $\QF(W)$ denote the span of $\bv(w)=w\otimes w$ inside $W\otimes W$. In a basis $(u_j)$ it has basis
+\[
+ \bv(u_j),\qquad u_j\otimes u_l+u_l\otimes u_j\quad (j<l).
+\]
+Indeed, expanding squares proves spanning and the ordinary tensor basis proves independence. There is a natural exact sequence
+\begin{equation}\label{exactQ}
+ 0\longrightarrow\bigwedge\nolimits^2 W
+ \xrightarrow{\,v\wedge w\mapsto v\otimes w+w\otimes v\,}
+ \QF(W)\xrightarrow{\,\bv(w)\mapsto w\,}W\longrightarrow0 .
+\end{equation}
+The last map drops the off-diagonal terms and uses $c^2=c$ in $k$.
+
+A superscript star on a discrete vector space means its full $k$-linear dual with the topology of pointwise convergence. On the common compact space $X=V^*\times\QF(W)^*$ put
+\begin{align*}
+ (\lambda,q)+_F(\lambda',q')
+  &=\big(\lambda+\lambda',q+q'+c_F(\lambda,\lambda')\big),\\
+ c_F(\lambda,\lambda')&=\left.((\lambda F)\otimes(\lambda' F))\right|_{\QF(W)}.
+\end{align*}
+The second term is continuous, symmetric and bilinear in the two functionals, so this is a compact abelian group $X_F$ of exponent dividing four. Translations first shift $\lambda$ and then translate each $q$-fiber, hence product Haar probability is Haar for every law. The usual contragredient $K$-action preserves every law. This is the binary carry of \cite[Ch.~4]{OAI} with a general map between two modules.
+
+Let $A_F$ be the discrete Pontryagin dual of $X_F$, written additively, and put $G_F=A_F\rtimes K$. There is an exact sequence of $K$-groups
+\begin{equation}\label{exactA}
+ 0\longrightarrow V\xrightarrow{\iota}A_F
+ \xrightarrow{\sigma}\QF(W)\longrightarrow0.
+\end{equation}
+Here $\iota(v)(\lambda,q)=(-1)^{\lambda(v)}$, and $\sigma$ restricts a character to the subgroup with $\lambda=0$. Explicit lifts, using the integer representatives $0,1$ of bits, are
+\begin{equation}\label{epsilon}
+ \eps_F(w)(\lambda,q)=i^{\lambda(Fw)}(-1)^{q(\bv(w))},\qquad
+ \sigma\eps_F(w)=\bv(w),\qquad 2\eps_F(w)=\iota(Fw).
+\end{equation}
+The carry cancels the sign from adding two bits in the exponent of $i$, so these are characters. They give surjectivity, and the kernel consists exactly of the characters factoring through $V^*$. In particular
+\begin{equation}\label{double}
+ 2A_F=\iota(\im F).
+\end{equation}
+The polarization $D_F(u,v)=\eps_F(u+v)-\eps_F(u)-\eps_F(v)$ is biadditive. Its value at $(\lambda,q)$ is
+\[
+ (-1)^{q(u\otimes v+v\otimes u)+\lambda(Fu)\lambda(Fv)}.
+\]
+Every element has a unique expression
+\begin{equation}\label{nf}
+ \iota(v)+\sum_j a_j\eps_F(u_j)+\sum_{j<l}b_{jl}D_F(u_j,u_l)
+\end{equation}
+with finitely supported bit coefficients. This follows by applying $\sigma$ and the displayed basis of $\QF(W)$, then using injectivity of $\iota$. In particular arithmetic is effective on word-monomial bases. A change of coordinates $FL=P$ as above induces a $K$-isomorphism $A_P\to A_F$ sending $\iota(v)$ to itself and $\eps_P(w)$ to $\eps_F(Lw)$. On the compact groups its dual sends $(\lambda,q)$ to $(\lambda,q\circ(L\otimes L)|_{\QF(W)})$. The same functoriality holds for simultaneous quotient maps of $V,W$ intertwining the two parameter maps.
+
+\subsection{Fourier identification}
+Let $\mathcal O=\mathbb Z[i,1/2]$. Fourier transformation identifies $\mathcal O[A_F]$ with the pointwise algebra $\lc(X,\mathcal O)$ of locally constant functions, with complex conjugation. Indeed, each continuous character has open kernel and every locally constant function on this compact group factors through a finite quotient. One can see the latter assertion by restricting the dual coordinates to finite-dimensional spaces $W'\subset W$ and $V'\subset V$ with $F(W')\subset V'$, large enough to include all coordinates in a finite cylinder description. Finite Fourier inversion uses only fourth roots of unity and division by powers of two. The action is the same for all $F$, so
+\[
+ \mathcal O[G_F]\cong \lc(X,\mathcal O)\rtimes_{\rm alg} K
+\]
+independently of $F$. In the identity coefficient of the crossed product, integration against product Haar gives the canonical trace. Evaluation at $(0,0)$ on every coefficient followed by summation gives the augmentation. Both are preserved.
+
+Extending scalars to $\CC$ gives the required $*$-algebra maps. The full norm is preserved by the universal property and the reduced norm by the trace representation. Taking weak closures in the trace representations gives the factor identification once ICC is proved. In fact the map from the $F$ model to the $P$ model fixes $K$ and $\iota(V)$, and replaces the group unitary for $\eps_F(w)$ by that for $\eps_P(w)$ times the function
+\[
+ i^{\lambda(Fw)} i^{-\lambda(Pw)}.
+\]
+Each factor is a linear combination of $1$ and a sign character since $i^z=(1+i)/2+(1-i)(-1)^z/2$ for a bit $z$. This gives four terms. To obtain two, write $W=W'\oplus V$ separating the last copy. The columns in \eqref{column} vanish on the last copy and $P$ vanishes on $W'$. For the generating lifts $\eps(w)$ of single basis vectors and sums of two in the same summand, one of the two factors is always $1$. For $u,v$ in opposite summands replace the generating lift $\eps(u+v)$ by $D(u,v)$. This is a fixed change of generators since both singletons are retained. The polarization formulas for $F$ and $P$ agree on such pairs, so these replacement generators are fixed. This proves the asserted bound in both directions after the change of generators.
+
+\section{Finite quotients and the obstruction to commensurability}\label{finite}
+For a proper two-sided ideal $J\lhd S$ of finite codimension let
+$R_J=(S/J)\otimes(S/J)^{\op}$. Use a subscript $J$ for coordinate reduction of $V,W,r,F$ and for the resulting finite group $A_{F_J}$. Write $K_J$ for the image of $K$ on the two reduced matrix spaces. The natural map
+\[
+ G_F\longrightarrow A_{F_J}\rtimes K_J
+\]
+is onto by \eqref{epsilon} and the generators in \eqref{nf}. The ideals killing all monomials of length at least $n$ separate the elements in both matrix groups and in $A_F$ by \eqref{nf}. Indeed all basis vectors occurring in a given normal form survive independently for large $n$. This proves residual finiteness. It also shows that $\iota(V)$ is closed in the profinite topology of $G_F$, by first testing the projection to $K$ and then $\sigma$.
+
+\begin{lemma}\label{cofinal}
+For any homomorphism from $G_F$ to a finite group, its restriction to $A_F$ factors through some $A_{F_J}$.
+\end{lemma}
+\begin{proof}
+In each elementary group take the parameters of each root subgroup mapping to the identity. These are cofinite additive subgroups and are equal across ordered pairs by constant permutation matrices. The elementary commutator identity makes this common subgroup a two-sided ideal. Intersect the two ideals, viewing the second in $S$, and shrink by a proper cofinite ideal if necessary. Thus every transvection with entry in $J$ acts trivially on the image of $A_F$.
+
+Write $f(w)$ and $D(u,v)$ for the images of $\eps_F(w)$ and its polarization. Consider the first matrix factor and write $W$ by its first row index. Let $x$ have a single nonzero row $i$ equal to $s z$ with $s\in J$. For any $j\ne i$ let $w$ be supported at row $j$ with value $z$. The transvection $e_{ij}(s)$ sends $w$ to $w+x$, so
+\[
+ f(x)+D(w,x)=0.
+\]
+Replacing $w$ by $w+y$ with $y_j=0$ gives $D(y,x)=0$. For every single-row $y$ we can pick $j$ distinct from its row and $i$. Thus $D(W,x)=0$ and $f(x)=0$. The second factor gives the same conclusion for its rows. Such $x$ span $\ker(W\to W_J)$, so biadditivity gives vanishing of both $f$ and the corresponding polarizations on that kernel. The linear version of the same transvection argument kills $\iota(\ker(V\to V_J))$ in the image. Choose bases adapted to the two kernels. In \eqref{nf}, terms involving a killed basis vector vanish and the remaining basis vectors map to bases downstairs. This proves the factorization.
+\end{proof}
+
+\begin{prop}\label{profinite}
+For each $F=F_{r[C]}$ the group $G_F$ has the same profinite completion as $G_P$. In $G_P$ and all these $G_F$ the closure \emph{inside the discrete group in its profinite topology} satisfies
+\[
+ \overline{2A_F}^{\,G_F}=\iota(V).
+\]
+\end{prop}
+\begin{proof}
+The split projection to $K$ extends to the completions. Its kernel is the closure of $A_F$, since that closure times the compact image of $\widehat K$ is closed and contains $G_F$. The intersection of the factors is trivial by the retraction. By Lemma~\ref{cofinal} and the actual finite quotients above,
+\[
+ \widehat{G_F}\cong\left(\varprojlim_J A_{F_J}\right)\rtimes\widehat K.
+\]
+This argument does not require that every finite quotient of $K$ be a matrix reduction.
+
+By Lemma~\ref{ideal} each reduced column $r_J$ admits a left inverse using only the entries before the final zero. We can choose compatible coefficients $t_i$ effectively along a cofinal chain. Enumerate the finite images of $S$ by finite algebra tables and assignments to the ten letters. Use the successive intersections of their kernels, computed by the images in finite products. For a finer quotient, lift the old coefficients arbitrarily to $\tilde t_i$ and find any new solution $(u_i)$ by finite search. With $r_i'$ the finer entries, set
+\[
+ t_i'=\tilde t_i+\left(1-\sum_{j<m}\tilde t_j r_j'\right)u_i .
+\]
+This is a solution reducing to the old one. The correction is on the left, so it works over these noncommutative rings. The reversible column operation gives compatible invertible $U_J$ with $U_Jr_J=r_\st$. Functoriality in Section~\ref{carry} gives compatible equivariant isomorphisms $A_{P_J}\to A_{F_J}$. They commute with $\widehat K$ by continuity. This proves the first assertion.
+
+For the closure, $\iota(V)$ is closed and contains $2A_F$. The image of $2A_F$ fills the image of $\iota(V)$ in each $A_{F_J}$ by surjectivity of $F_J$ and \eqref{double}. Lemma~\ref{cofinal} transfers this to every finite quotient, proving the reverse inclusion.
+\end{proof}
+
+\begin{lemma}\label{radical}
+For every finite-index subgroup $H\le G_F$, its largest abelian normal subgroup is $T_H=H\cap A_F$.
+\end{lemma}
+\begin{proof}
+A finite-index subgroup $L\le\EL_d(S)$ has no nontrivial abelian normal subgroup. Indeed, if $g$ belongs to such a subgroup then it commutes with $(1+E)g(1+E)$ for $E=sE_{ij}$ whenever $1+E\in L$. For each $i\ne j$ this holds for parameters $s$ of arbitrarily high degree since those parameters form a finite-index additive subgroup. The $(j,j)$ entry of the commutation identity after cancellation gives
+\[
+ (g^2)_{ji}s+g_{ji}s\,g_{ji}s=0.
+\]
+If $g_{ji}\ne0$, the degree of the second summand eventually exceeds that of the first whenever the latter is nonzero. Degrees add for nonzero products by a degree-lexicographic leading word in a free algebra. Hence $g$ is diagonal. Its diagonal entries are units, necessarily $1$. The same proof applies to $S^{\op}$. The projections of $H$ to the two elementary groups have finite index, and the projections of each abelian normal subgroup are abelian and normal in these images. Thus every such subgroup lies in $A_F$, as required.
+\end{proof}
+
+For a group $H$ as above consider the intrinsic index
+\begin{equation}\label{invariant}
+ \nu(H)=[\,\overline{2T_H}^{\,H}:2T_H\,].
+\end{equation}
+It is preserved by abstract isomorphisms, as is the profinite topology.
+
+\begin{prop}\label{gap}
+If $e\in\Hr$ then $G_{F_{r(e)}}\cong G_P$. If $e\notin\Hr$, every finite-index subgroup of $G_{F_{r(e)}}$ has $\nu=\infty$ and every finite-index subgroup of $G_P$ has $\nu<\infty$.
+\end{prop}
+\begin{proof}
+In the first case Lemma~\ref{ideal} gives a left inverse, so the column operation and \eqref{epsilon} give the isomorphism. In general $2T_H$ has finite index in $2A_F$, by doubling the finite coset decomposition of $A_F$ over $T_H$. Finite-index subgroups are closed and open and carry the induced profinite topology, since any finite-index subgroup of $H$ has finite index in $G_F$ and contains a finite-index normal subgroup of $G_F$ by taking the core. Taking the closure of the finite coset decomposition of $2A_F$ and using Proposition~\ref{profinite} shows that $\overline{2T_H}^{\,H}$ has finite index in $\iota(V)$. Thus $\nu(H)$ is finite exactly when $2A_F$ has finite index in $\iota(V)$. This holds for $P$, and fails for $F_{r(e)}$ when $e\notin\Hr$, by Lemma~\ref{ideal} and \eqref{double}.
+\end{proof}
+
+\section{Infinite conjugacy classes and property (T)}
+For $r=1,2$ in this section and the next, $r$ is a tensor degree, distinct from the earlier column notation. Write $M_r=V^{\otimes r}$ with its diagonal $K$-action. In either matrix factor there are $r$ vector slots, each a copy of $S_h^d$ for $h\in\{1,2\}$. By \emph{constant} vectors or tensors we mean those over $k$, using the empty monomial in every slot.
+
+\begin{lemma}
+$G_F$ is ICC for every parameter $F$.
+\end{lemma}
+\begin{proof}
+An element of either elementary group with finite conjugacy class commutes with some $1+sE_{ij}$ with $s\ne0$ for every $i\ne j$. Since the coefficient ring has no zero divisors, comparing entries forces every off-diagonal entry to vanish. The unit argument of Lemma~\ref{radical} gives the identity. This proves ICC for $K$.
+
+Every nonzero element in $M_r$ has an infinite orbit. Decompose a tensor by the row indices in the first matrix factor. For $r=1$, a nonzero component in row $i$ is detected by $e_{pi}(s)-1$ for $p\ne i$ and every nonzero $s$, since left multiplication by $s$ is injective. For $r=2$, choose a nonzero component $(i,j)$, allowing $i=j$, and distinct $p,q$ outside $\{i,j\}$. If the orbit were finite, its stabilizer would contain both $e_{pi}(s)$ and $e_{qj}(t)$ for some nonzero $s,t$. The $(p,q)$ component after applying
+\[
+ (e_{pi}(s)-1)(e_{qj}(t)-1)
+\]
+to the tensor is the original $(i,j)$ component with left multiplication by $s,t$ in the two first-factor slots. Indeed each of the two distinct target rows must be created by its own transvection in the mixed difference. This is nonzero, a contradiction. The same argument applies in a finite direct sum. Since $\QF(W)\subset W^{\otimes2}$, \eqref{exactA} now rules out nonzero finite orbits in $A_F$. Projecting first to $K$ proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{tensorT}
+For $r=1,2$, $M_r\rtimes K$ has property \textup{(T)}.
+\end{lemma}
+\begin{proof}
+We give an evaluation argument in the spirit of \cite[Ch.~4, \S5]{OAI}. Identify the dual of $M_r$ with $k$-linear functionals by the sign character. Let $\mathcal C_r$ be the finite set of pure standard constant tensors with the $r$ chosen rows distinct in each matrix factor. For every $K$-invariant probability $\mu$ on this dual we claim
+\begin{equation}\label{eval}
+ \sum_{c\in\mathcal C_r}\mu\{\chi:\chi(c)=1\}
+ \ \ge\ 2^{-2r}\big(1-\mu(\{0\})\big),
+\end{equation}
+where $\chi(c)=1$ means the nonzero bit.
+
+For each such constant tensor, independently add in each slot a uniformly random column of polynomials of degree at most $N$ supported outside its factor's $r$ chosen rows. This gives a $K$-translate of the tensor, because the prescribed entries can be inserted simultaneously by elementary shears with disjoint source and target sets. For a fixed nonzero $\chi$, choose a pure monomial basis tensor on which it is nonzero. Choose the $r$ constant rows in each factor avoiding all its rows. For large $N$ evaluation on the perturbed tensor is a Boolean polynomial with a nonzero monomial of degree $2r$, obtained by choosing precisely the prescribed basis coefficient in every slot. The independent slot variables prevent cancellation. A nonzero multilinear Boolean polynomial of degree $a$ is nonzero on a fraction at least $2^{-a}$ of the cube. Fix all variables outside a highest-degree monomial and that monomial still survives. Integrating, using $K$-invariance and Fatou's lemma as $N\to\infty$, gives \eqref{eval}.
+
+In a unitary representation with almost invariant unit vectors, property (T) of $K$ makes the vectors asymptotically close to their projections onto the $K$-fixed space. Normalize those projections. Their spectral measures for the abelian normal subgroup are $K$-invariant, and four times each summand of \eqref{eval} is the squared displacement by $c$. Thus the measures give mass tending to one to the zero functional. Projection onto the $M_r$-fixed space therefore gives a nonzero vector fixed by the full group for a sufficiently far term of the almost invariant sequence.
+\end{proof}
+
+\begin{prop}\label{TG}
+Every $G_F$ has property \textup{(T)}.
+\end{prop}
+\begin{proof}
+For an exact sequence of abelian $K$-groups $0\to N\to E\to Q\to0$, if $N\rtimes K$ and $Q\rtimes K$ have property (T), then so does $E\rtimes K$. Almost invariant vectors are asymptotically close to the $N$-fixed subspace by property (T) of $N\rtimes K$. This subspace is invariant under $E\rtimes K$, and the action there factors through $Q\rtimes K$. This proves the assertion and handles finite direct sums. Apply Lemma~\ref{tensorT} to $W$ and $W^{\otimes2}$, use the quotient $\bigwedge^2W$ of $W^{\otimes2}$, and then use \eqref{exactQ} followed by \eqref{exactA}.
+\end{proof}
+
+\section{Finite presentations by auxiliary coordinates}\label{fp}
+We need actual finite presentations of the groups, including the relations enforcing commutativity throughout the abelian kernel. Finite generation of the kernel as a module alone would give insufficient control of those relations.
+
+\begin{lemma}\label{tensorFP}
+For $r=1,2$ and any fixed positive integer $b$, the group
+$(M_r^{\oplus b})\rtimes K$ is finitely presented.
+\end{lemma}
+\begin{proof}
+Write $M=M_r^{\oplus b}$ and $M^0$ for its constant subspace. We use all $b$ copies throughout. Begin with finite presentations of $K$ and the additive group $M^0$. Use the indicated elementary generators for $K$ and the standard tensor basis for $M^0$. Impose the action of the finite subgroup $K^0=\GL_d(k)^2$ on $M^0$. It lies in $K$ by elementary reduction over $k$. Also impose the following finite set of relations for each matrix factor:
+\begin{equation}\label{fix}
+ [e_{ij}(s),y]=1\quad\text{if row $j$ occurs in no slot of that factor in $y$},
+\end{equation}
+for $y$ a standard basis tensor in any copy, and $s$ equal to $1$ or a letter. Write $L$ for the presented group. There is a natural map $L\to M\rtimes K$. The relations \eqref{fix} hold in $L$ for every parameter $s$. For a longer word write $s=uv$ and use $[e_{il}(u),e_{lj}(v)]=e_{ij}(uv)$ with $l$ outside the rows of $y$ and distinct from $i,j$. Both shorter elements fix $y$. Then use additivity of the root subgroups.
+
+\paragraph{Tensors with auxiliary rows.}
+In each factor $h$ choose a row set $P_h$ of size at most four and put $C_h=[d]\setminus P_h$. Write $P=(P_1,P_2)$. In the $r$ slots of each factor choose independent constant vectors $c_s$ supported on $C_h$ and arbitrary columns $u_s$ supported on $P_h$. The index $s$ here ranges over the $2r$ slots. In a chosen copy define in $L$
+\[
+ Y_P(\cc,\uu)=g\cdot\left(\bigotimes_s c_s\right)
+\]
+where the dot denotes conjugation and $g$ consists in the two factors of block shears $1+B_h$ with entries of $B_h$ supported on $P_h\times C_h$ and $B_h c_s=u_s$. They exist by completing the independent constant columns to bases of $k^{C_h}$. The value is independent of the shears. Their difference in the shear group fixes the $c_s$, and a constant change of basis on $C_h$ reduces this to shears with zero columns on the chosen standard rows. These fix the constant tensor by \eqref{fix}. The same reasoning lets us use a single shear for any collection of assignments on independent constant vectors in each factor.
+
+For fixed other slots, $Y_P$ respects addition of two pairs $(c,u),(c',u')$ in a slot whenever $c,c'$ together with the other rows' vectors in its factor are independent. Indeed one shear realizes both assignments and the sum, so conjugating constant multilinearity gives
+$Y(c+c',u+u')=Y(c,u)Y(c',u')$ in multiplicative notation. Two such $Y_P$ commute whenever the combined two frames are independent in each factor, by conjugating a constant commutator.
+
+In fact \emph{all} the $Y_P$ for this $P$ commute, across copies as well. Given two frames, in each factor choose $r$ extra vectors $d_s$ independent modulo the span of both frames. This is possible since $|C_h|\ge8\ge3r$. In the first tensor split each pair, one slot at a time, as
+\[
+ (c_s,u_s)=(d_s,0)+(d_s+c_s,u_s).
+\]
+Each splitting uses the addition identity just proved. To check independence at an intermediate split, project modulo the span of the original first frame. The fresh directions for different slots are independent, and the sum of the two directions in the slot being split gives the old vector $c_s$, independent of all remaining unsplit vectors. After expansion every first frame is jointly independent of the second, as seen by projecting modulo both original frames. Hence each product factor commutes with the second tensor. Every $Y_P$ has order dividing two, so their subgroup is an elementary abelian group in which additive notation is valid.
+
+\paragraph{Removing the auxiliary rows.}
+Define the mixed difference
+\begin{equation}\label{diff}
+ \Phi_P(\uu)=
+ \sum_{J\subseteq[2r]}(-1)^{2r-|J|}
+ Y_P(\cc,\mathbf 1_J\uu),
+\end{equation}
+where tails outside $J$ are set to zero. For a single varying slot write $Y(c,u)$ with other slots fixed. Then
+\[
+ Y(c,u)-Y(c,0)=Y(c',u)-Y(c',0)
+\]
+by expanding $Y(c+c',u)$ in two ways when $c,c'$ are jointly independent modulo the other vectors. If necessary use a fresh intermediate vector. This common difference is additive in $u$ by expanding $Y(c+c',u+u')$ and $Y(c+c',0)$. Taking the other differences shows that \eqref{diff} is additive in each slot and independent of each auxiliary vector while the others are fixed. Any two frames can be connected by changing one slot at a time through a frame independent modulo both, so it is independent of the whole frame. If all $u_s$ are constant, constant covariance and ordinary multilinearity identify \eqref{diff} with $\bigotimes_s u_s$ in $M^0$.
+
+These maps are compatible under enlarging the $P_h$ within the size bound. Choose the same auxiliary rows outside the larger sets and shears with entries from those rows into the smaller sets. Consequently \eqref{diff} defines a homomorphism $\Phi:M\to L$ as follows. On each pure monomial basis tensor take the sets of rows used, at most $r$ per factor. The images of any two basis tensors commute by using the union of their row sets, of size at most $2r\le4$. Extend additively. Multilinearity shows that the restriction to any allowed row sets agrees with \eqref{diff}.
+
+For an elementary generator $e_{ij}(s)$ enlarge the row sets of a basis tensor by $i,j$ in the relevant factor, still using at most $r+2\le4$ rows there. The generator fixes all auxiliary vectors and their tensor by \eqref{fix}, and conjugates each shear into the shear with the transformed tails. Indeed $x(1+B)x^{-1}=1+xB$ for this elementary matrix $x$, since $Bx^{-1}=B$ in the given block positions. Hence $\Phi$ is $K$-equivariant. Its composite into $M\rtimes K$ is the identity on $M$ by expansion of the tensor of the sums $c_s+u_s$. Conversely $\Phi$ agrees with the given generators of $M^0$, so together with $K$ it gives a two-sided inverse to the natural map. This proves the lemma.
+\end{proof}
+
+\paragraph{A consequence of the same calculation.}
+In $M$ all tensors are sums of translates of constant tensors by shears whose source columns avoid \emph{any prescribed set of at most two rows per factor}. For each pure monomial basis tensor use \eqref{diff} with standard auxiliary rows chosen outside both its row support and the forbidden sets. Use shears supported on these auxiliary source columns alone. This consequence passes to any $K$-module quotient with the images of the constants.
+
+\begin{lemma}\label{extension}
+Both $\QF(W)\rtimes K$ and $A_F\rtimes K$ have finite presentations. For the latter the presentations are computable in the column entries with bounded numbers of generators and relators for fixed $S,d,m$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{tensorFP}, $V\rtimes K$, $W\rtimes K$ and $W^{\otimes2}\rtimes K$ have finite presentations. The module $\bigwedge^2 W$ is generated by images of constant tensors as a quotient of $W^{\otimes2}$. By \eqref{exactQ}, $\QF(W)$ is generated as a $K$-module by $\bv(w)$ for $w$ a constant basis vector or a sum of two such vectors. Indeed the singletons lift the generators of $W$ and polarizations give the images of the constant exterior generators. Therefore $(\bigwedge^2 W)\rtimes K$ is finitely presented by killing these finitely many generators of $\QF(W)$ inside $W^{\otimes2}\rtimes K$.
+
+We give the same extension argument for \eqref{exactQ} and \eqref{exactA}, in that order. Write the sequence as $0\to N\to E\to Q\to0$. We have presentations for $N\rtimes K$ and $Q\rtimes K$ using the same generators of $K$ and the indicated constant module generators. For the first sequence lift the constant generators $w$ of $W$ to $\bv(w)$. For the second lift the indicated generators $\bv(w)$ of $\QF(W)$ to $\eps_F(w)$. Each lift is fixed by all elementary operations whose source avoids the at most two rows of $w$ in the relevant factor.
+
+Start with the presentation of $N\rtimes K$ and adjoin these lifts. For each relator of $Q\rtimes K$ impose its lifted word equal to its actual value in $N$, written in $N\rtimes K$. Impose also the following finite relations for each lift:
+\begin{enumerate}
+\item it commutes with all constant kernel generators,
+\item it commutes with elementary matrices having source outside its indicated rows, for unit parameter $1$ and each letter.
+\end{enumerate}
+As in \eqref{fix}, the second condition extends to all parameters. By the consequence of \eqref{diff} above, the kernel $N$ is generated by translates of its constant generators by shears fixing that lift. This applies to $V$ directly and to $\bigwedge^2W$ by passage to the quotient. Hence each lift commutes with the whole image of $N$. That image is therefore normal. The presented group maps onto $E\rtimes K$, with the given copy of $N\rtimes K$ embedded since the composite on it is the natural inclusion. Modulo $N$ the lifted relators give a quotient of $Q\rtimes K$ mapping back identically on its generators. This proves injectivity and completes the two extension steps.
+
+All fixed finite presentations may be chosen once, changing generators by finite Tietze transformations. Only the last step depends on $F$. The correction words there are computable by \eqref{nf} and ordinary free-algebra arithmetic. One may also enumerate words in the fixed $V\rtimes K$ until reaching the computed value, with equality checked in matrices and vectors. The number of lifted relators stays fixed. The final change to polarization generators in Section~3.2 uses a fixed number of substitutions. This proves the effective assertion.
+\end{proof}
+
+\section{Recovering algebras from every finite-index subgroup}\label{recovery}
+For the parameter $r[C]$ let $G(C)=G_{F_{r[C]}}$. The notation initially refers to a presentation of $C$. We will show that its isomorphism type is independent of that presentation.
+
+\subsection{What survives finite index}
+For $H$ of finite index in $G(C)$ define the intrinsic groups
+\begin{equation}\label{modules}
+ Y_H=\overline{2T_H}^{\,H}/2T_H,\qquad
+ Z_H=Y_H/\{y\in Y_H:|H\cdot y|<\infty\}.
+\end{equation}
+Here $H$ acts by conjugation, and $Y_H$ has exponent dividing two since the closure lies in $\iota(V)$. Elements of finite orbit form a submodule since intersections of finitely many finite-index stabilizers have finite index. All the ingredients, including the action, are intrinsic to $H$.
+
+\begin{prop}\label{centers}
+For $B=B(C)$, the action on $Z_H$ is isomorphic to the action of $H$ on the $d$-by-$d$ array $B^{d^2}$ induced by the projection to $K$ and the algebra map $\pi$. Moreover
+\[
+ \End_{k[H]}(Z_H)\cong Z(B)
+\]
+and the lattice of $H$-invariant subspaces of $Z_H$ is the lattice of two-sided ideals of $B$.
+\end{prop}
+\begin{proof}
+By Proposition~\ref{profinite}, inclusion into $\iota(V)$ induces an $H$-equivariant map
+\[
+ Y_H\longrightarrow \iota(V)/2A_F
+ \cong (R/I_r)^{d^2}\cong B^{d^2}.
+\]
+Its kernel is $(\overline{2T_H}^{\,H}\cap 2A_F)/2T_H$, finite since $[2A_F:2T_H]<\infty$. Its image has finite codimension by the finite coset argument in Proposition~\ref{gap}. In the array, the first matrix group acts by elementary operations on rows with coefficients multiplying on the left, and the second by elementary operations on columns with coefficients multiplying on the right.
+
+The projection of $H$ to $K$ contains a finite-index normal subgroup of $K$. Apply the root-parameter argument of Lemma~\ref{cofinal} to this finite quotient of $K$, taking elementary matrices in one factor at a time with identity in the other. It yields a cofinite ideal $J$ of $S$ for both factors. Then $\pi(J)=B$, since $B/\pi(J)$ would be a finite-dimensional quotient. Thus the action contains every elementary operation just described, with arbitrary coefficient in $B$.
+
+Subtracting identity gives the off-diagonal matrix units with coefficients, and composing gives the diagonal projections. Applying the row and column projections together singles out any cell. Moving cells and multiplying on both sides now shows that every invariant subspace is $D^{d^2}$ for a two-sided ideal $D$ of $B$. By Lemma~\ref{nonzero} there is no proper invariant subspace of finite codimension and no nonzero finite-dimensional invariant subspace. The map is therefore onto, and its finite kernel is exactly the finite-orbit submodule, since a finite orbit spans a finite-dimensional submodule. This identifies $Z_H$.
+
+An endomorphism commuting with the action commutes with these projections and moves, so it acts in each cell by one and the same additive map $f:B\to B$. Arbitrary coefficients force $f(b)=bf(1)=f(1)b$. Conversely multiplication by a central element commutes with the action. This gives the ring identification, also valid with the zero-ring convention.
+\end{proof}
+
+\begin{lemma}\label{leavitt}
+The center of $L\otimes C$ is $1\otimes Z(C)$, and its two-sided ideals are exactly $L\otimes D$ for two-sided ideals $D$ of $C$.
+\end{lemma}
+\begin{proof}
+Using \eqref{alg}, every element is a finite sum of $q_u p_v\otimes c_{uv}$, with all $v$ of a common length $N$. To increase a length insert $1=\sum_i q_i p_i$ between $q_u$ and $p_v$ and collect identical terms.
+
+First take $C=k$. A central element acts on each infinite string $\omega$ by a scalar, since it commutes with the prefix projections $q_w p_w$ for all prefixes of $\omega$, whose images intersect in the line spanned by $\omega$. Fix a non-eventually-periodic string $\tau$. For each $v$ of length $N$, evaluating on $v\tau$ gives a linear combination of the distinct strings $u\tau$. They are distinct because equality for unequal prefixes would make $\tau$ periodic. Hence all coefficients with $u\ne v$ vanish. The diagonal coefficients agree, since the operator commutes with $q_v$ taking $\tau$ to $v\tau$. As $\sum_{|v|=N}q_v p_v=1$, the element itself is scalar. Expanding a general central element in linearly independent coefficients in $C$ shows, by commuting with $L\otimes1$, that it lies in $1\otimes C$. Commuting with $1\otimes C$ gives the claimed center.
+
+For an element of an ideal, fix $v$ and choose a sufficiently long prefix $x$ of $\tau$ that the words $ux$ involved for this $v$ are pairwise prefix-incomparable. Such a choice is possible by the distinctness of the finitely many strings $u\tau$. Multiplication on the left by $p_{ux}\otimes1$ and on the right by $q_{vx}\otimes1$ extracts $1\otimes c_{uv}$. Thus the ideal equals $L\otimes D$ for $D=\{c:1\otimes c\text{ belongs to the ideal}\}$.
+\end{proof}
+
+\subsection{Changing the presentation}
+Suppose $C\cong C'$. Identify $B(C)$ and $B(C')$ with a common algebra $B$. The resulting two surjections from $S$ send its ten letters to pairs of five-tuples $(x,0)$ and $(y,0)$. Choose five-tuples of noncommutative polynomials $f,g$ with $f(x)=y$, $g(y)=x$. Precompose the first surjection with successive triangular automorphisms of the two blocks of letters and a swap. On images these steps read
+\[
+ (x,0)\longmapsto(x,f(x))=(x,y)
+ \longmapsto(x-g(y),y)=(0,y)\longmapsto(y,0).
+\]
+Each step is invertible on the free algebra because the block being added depends only on the other block. Hence $\pi'=\pi\alpha$ for an automorphism $\alpha$ of $S$.
+
+Acting on entries by $\beta=\alpha\otimes\alpha^{\op}$ and on both elementary groups by the corresponding substitutions intertwines the actions on $V,W$ and sends the group with column $r$ to the group with column $\beta(r)$. This follows from $\beta(wr)=\beta(w)\beta(r)$ and the functoriality of the carry. By Lemma~\ref{ideal}, $r[C]$ and $\beta(r[C'])$ generate the same left ideal. Both columns have a zero second block of size $21$. If their first blocks are $a$ and $b$, write $b=Ma$ and $a=Nb$ with matrices over $R$. Invertible block row operations give
+\[
+ (a,0)^{\mathsf t}\longmapsto(a,b)^{\mathsf t}
+ \longmapsto(0,b)^{\mathsf t}\longmapsto(b,0)^{\mathsf t}
+\]
+by adding $M$ times the top block, subtracting $N$ times the bottom block, then swapping. This gives an isomorphism by Section~\ref{carry}.
+
+\begin{proof}[Proof of Theorem~\ref{universal}]
+The common invariants and finite presentation follow from Sections 3--6, since Lemma~\ref{ideal} works for every $C$. The preceding change of presentation proves the forward implication from algebra isomorphism to group isomorphism. Group isomorphism implies commensurability. If two finite-index subgroups are isomorphic, \eqref{modules} and Proposition~\ref{centers} recover isomorphic centers, and Lemma~\ref{leavitt} identifies these with $C$ and $C'$ in the commutative case. Ring isomorphism is automatically $k$-linear here. The same argument recovers the two-sided ideal lattice in the general case.
+\end{proof}
+
+\paragraph{An explicit sequence.}
+Take $C^{(n)}=k[t]/(t^n)$ for $n\ge1$. To write the column without choosing any auxiliary presentations, take the four letters of $L$ and $z$ as the first five. Impose \eqref{alg} and use the relators
+\[
+ f_1=[z,p_1],\quad f_2=[z,p_2],\quad f_3=[z,q_1],\quad
+ f_4=[z,q_2],\quad f_5=z^n,
+\]
+where brackets denote algebra commutators. Use $(u_1,\ldots,u_5)=(111,112,121,122,211)$, respectively, to form the sixth relator $\sum_j q_{u_j}f_jp_{u_j}$. Set the five unused letters to zero as before. The quotient is exactly $L\otimes C^{(n)}$. Apply \eqref{column}. The ring $\End_{k[H]}(Z_H)$ recovered from \emph{every} finite-index subgroup $H$ has exactly $2^n$ elements. These groups give a computably indexed, pairwise noncommensurable family with the fixed invariants of Theorem~\ref{main}, independently of the undecidability argument.
+
+\section{Conclusion and scope}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use $\GS=G_P$ and $\Gamma_e=G_{F_{r(e)}}$ with \eqref{column}. Lemma~\ref{extension} gives the required presentations. Section~\ref{finite} gives residual finiteness, the profinite identification and the gap for finite-index subgroups. Section~\ref{carry} supplies the algebra identifications, and Section~5 proves ICC and property (T). Proposition~\ref{gap} now gives both equivalences. The positive instances are c.e. by the searches in Corollary~\ref{inf}.
+\end{proof}
+
+The reduction has a further formulation inside a \emph{fixed} algebra. Present the groups by the displayed generating unitaries in $\mathcal O[\GS]$. Each tuple generates a group whose elements form an orthonormal basis of the trace Hilbert space and a linear basis of the group algebra. Even for the resulting computable tuples of unitaries of support at most two, recognizing abstract commensurability of the generated group with the original group is c.e.-complete on this sequence. The support bound concerns the tuple entries. Products can have larger support. A bound of one on the generators of an augmentation-preserving isomorphism would force them to be group elements. Surjectivity on the group algebra would then imply surjectivity on the group, so the bound of two is sharp for the negative instances.
+
+The individual word problems of these groups are uniformly decidable by matrix arithmetic and \eqref{nf}. The word problem used in the reduction belongs to the auxiliary group $D$. Its words enter the parameter polynomials without being evaluated in $D$. The theorem makes no claim about testing the promises on arbitrary inputs.
+
+\paragraph{Status.}
+This is an AI-assisted proof draft. The construction depends on the published structural results cited in Sections 2 and 3. The recent counterexample manuscripts are used for comparison and motivation. The arguments needed from the binary carry are proved here. The arguments here have not been formally verified or externally refereed.
+
+\begin{thebibliography}{10}\small
+\bibitem{Anth} Anthropic.
+\href{https://assets.claude.com/1f7272990efcd274cbf92b6fdc14e3e280f59fdc.pdf}{Two non-isomorphic ICC property (T) groups with isomorphic group von Neumann algebras}. Research manuscript, 2026, Sections 3--5.
+
+\bibitem{Br} M.~R. Bridson.
+\href{https://arxiv.org/abs/0810.0390}{Decision problems and profinite completions of groups}.
+\emph{J. Algebra} \textbf{326} (2011), 59--73.
+
+\bibitem{DG} F.~Dahmani and V.~Guirardel.
+\href{https://arxiv.org/abs/1506.03233}{Recognizing a relatively hyperbolic group by its Dehn fillings}.
+arXiv:1506.03233v4, 2018.
+
+\bibitem{EJ} M.~Ershov and A.~Jaikin-Zapirain.
+\href{https://arxiv.org/abs/0809.4095}{Property (T) for noncommutative universal lattices}.
+\emph{Invent. Math.} \textbf{179} (2010), 303--347.
+
+\bibitem{IPV} A.~Ioana, S.~Popa and S.~Vaes.
+\href{https://arxiv.org/abs/1007.1412}{A class of superrigid group von Neumann algebras}.
+\emph{Ann. of Math.} \textbf{178} (2013), 231--286.
+
+\bibitem{KM} S.~Krsti\'c and J.~McCool.
+\href{https://doi.org/10.1016/S0022-4049(98)00022-X}{Presenting $\GL_n(k\langle T\rangle)$}.
+\emph{J. Pure Appl. Algebra} \textbf{141} (1999), 175--183.
+
+\bibitem{Liu} Z.~Liu.
+\href{https://doi.org/10.5281/zenodo.21745972}{Polynomial carry parameters in a common property-(T) group factor}.
+Zenodo, v1, 1 August 2026. Comparison based on the posted abstract.
+
+\bibitem{Miller} C.~F. Miller III.
+\emph{On group-theoretic decision problems and their classification}.
+Annals of Mathematics Studies 68, Princeton University Press, 1971, Ch.~IV, Thm.~26.
+
+\bibitem{NS} A.~Nies and A.~Sorbi.
+\href{https://arxiv.org/abs/1609.03371}{Calibrating word problems of groups via the complexity of equivalence relations}.
+arXiv:1609.03371, 2016.
+
+\bibitem{OAI} OpenAI.
+\href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{Ten advances in mathematics and theoretical computer science}.
+6 August 2026 revision, Ch.~4, pp.~96--113.
+
+\bibitem{OAIlattice} OpenAI.
+\href{https://github.com/openai/math/blob/main/preprints/The-arithmetic-category-and-stable-recovery-of-lattice-factors-September-23-2026/paper.pdf}{The arithmetic category and stable recovery of lattice factors}. Research manuscript, 23 September 2026.
+
+\bibitem{Zhou} S.~Zhou.
+\href{https://arxiv.org/abs/2608.02327}{ICC property (T) groups without $W^*$-superrigidity}.
+arXiv:2608.02327, 2026.
+\end{thebibliography}
+\end{document}
+
