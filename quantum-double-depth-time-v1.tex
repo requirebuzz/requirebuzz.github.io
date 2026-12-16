@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\hypersetup{pdfauthor={requirebuzz},pdftitle={Sharp depth and time laws for stabilizer fidelity in non-Abelian quantum doubles}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\opnorm}[1]{\left\lVert #1\right\rVert}
+\title{Sharp depth and time laws for stabilizer fidelity\\ in non-Abelian quantum doubles}
+\author{requirebuzz}
+\date{Preprint, version 1 \enspace\textbullet\enspace December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the quantum double of a fixed non-Abelian finite group on a two-dimensional torus, we determine how the best stabilizer fidelity depends on the depth of a geometrically local circuit. If the system has \(n\) qubits and the circuit has depth \(d\) up to a sufficiently small linear-size fraction, the negative logarithm of the optimal fidelity is \(\Theta(n/(d+1)^2)\). The constants are uniform in the depth. The same law holds after sufficiently weak finite-range perturbations, with no assumption of translation invariance or commutativity of the perturbation. It also holds with depth replaced by bounded-strength finite-range evolution time. The obstruction applies to an entire low-energy spectral subspace. The proof uses a recoverable local fusion degree of freedom, dimension-independent stabilizer amplification, and exponential transport estimates for local defect counts. A block gauge fixing combined with local adiabatic simulation gives the matching construction. In the unperturbed model we also obtain the sharp exact stabilizer-rank law by a block extraction argument.
+\end{abstract}
+
+\section{Model and main theorem}
+Fix a non-Abelian finite group \(G\). Put an oriented group register on each edge of an \(L\times L\) square torus. Encode the register in \(q=\lceil\log_2|G|\rceil\) qubits in a computational basis, with \(n=q|E|\). The Hamiltonian \(H_0=\sum_x h_x\) counts failed vertex and face tests and invalid edge labels. Each test is a projector. On a star or face with an invalid edge label we set its own violation projector to zero and count the invalid label separately. These extensions commute: on each fixed valid-edge mask the active tests act by the original quantum-double rules and the others vanish. Let \(H_g=H_0+g\sum_Z V_Z\), with \(V_Z\) self-adjoint, of uniformly bounded range and uniformly bounded local strength. There are fixed bounds on allowed gate range and support size; they are large enough to allow local operations on one register and neighboring registers, or their constant-depth implementation on nearby qubits. For continuous controls we use a fixed finite range and fixed positive local strength budget. Constants may depend on these bounds and \(G\), but not on \(L\).
+
+For a unit vector \(\psi\) set \(F_{\rm stab}(\psi)=\max_{\phi\in\Stab}|\langle\phi,\psi\rangle|^2\), where \(\Stab\) is the set of pure qubit stabilizer states. Write \(\mathcal U_\ell\) for either circuits of depth at most \(\ell\) or allowed Hamiltonian evolutions of duration at most \(\ell\). The two choices are treated separately.
+
+\begin{theorem}\label{thm:main}
+There exist \(g_0,b,c,a,A>0\) such that, for sufficiently large \(L\), \(|g|\le g_0\) and \(0\le\ell\le cL\), the following hold. Set \(M_\ell=n/(\ell+1)^2\), \(E_g=\min\operatorname{spec}(H_g)\), and \(P_g=\1_{[0,bM_\ell]}(H_g-E_g)\). Then
+\[
+ \sup_{U\in\mathcal U_\ell,\,\phi\in\Stab}
+        \langle\phi,U P_g U^\dagger\phi\rangle
+ \le \exp(-aM_\ell).
+\]
+If \(\psi\) is any unit vector in the isolated lowest band of \(H_g\), then
+\[
+ \exp(-A M_\ell)\le \sup_{U\in\mathcal U_\ell} F_{\rm stab}(U\psi)
+ \le \exp(-a M_\ell).
+\]
+\end{theorem}
+
+The comparison to Zhang, Kim, Bao and Vijay \cite[Theorems~3 and~5 and Proposition~9]{zkbv} is important. Their results already give extensive long-range magic at fixed depth for a broader class of non-Abelian string nets, and use a packing with order \(n/d^2\) patches. Their quantitative obstruction retains a depth-dependent coefficient. Their fixed-point renormalization construction already gives the upper order \(O(n/d^2)\) in two dimensions \cite[Section~3.5, Eq.~(75)]{zkbv}. Here we give a matching lower order with a depth-uniform coefficient for finite-group quantum doubles, extend both bounds to weak noncommuting perturbations, and obtain the analogous real-time law. Our explicit block gauge fixing also counts the computational support of low-defect syndromes. We do not claim the same result for arbitrary string nets or a sharp variational description at higher energy densities.
+
+\section{Fusion information gives a uniform patch test}\label{sec:fusion}
+The following argument uses only the planar quantum-double rules. On a large spherical cellulation a flat assignment has the form \(g_{uv}=h_u h_v^{-1}\); the \(h_v\) are unique up to common right multiplication. The vacuum \(\Omega\) is the normalized equal superposition on these assignments. Choose an irreducible unitary representation \(V\) with dimension \(D>1\), and four well-separated vertices carrying \(R_1,R_2,R_3,R_4=V,V^*,V,V^*\). The invariant tensors in \(\bigotimes_j R_j\) contain two independent pairings. With fixed unit basis covectors, use amplitudes
+\[
+ \Psi_\nu(g)=|\{\text{flat assignments}\}|^{-1/2}
+ D^2 \left(\bigotimes_{j=1}^4 \langle i_j|R_j(h_{v_j})\right)\nu .
+\]
+The common right multiplication leaves this invariant. Schur orthogonality gives \(\langle\Psi_\nu,\Psi_\mu\rangle=\langle\nu,\mu\rangle\).
+
+Two properties of this isometry will be used. First, in a disk that does not meet any of the charge vertices and whose complement edge graph is connected, all its matrix elements equal the vacuum matrix elements times \(\langle\nu,\mu\rangle\). Indeed the equality of complementary edge labels permits one common right multiplication to align vertex variables on the complementary graph; independent averaging of the four charged vertex variables then gives Schur orthogonality. Second, a connected frame around four disjoint holes, each containing one charge, recovers the full invariant space even when the region outside the frame is also erased. To verify the erasure criterion, write the matrix element of an arbitrary erased operator as a sum over two configurations with equal retained labels. The gauge can be fixed so that the two vertex assignments coincide on all endpoints of retained edges. On each component of the erased edge graph, right-multiply the two vertex assignments by the same group element, simultaneously at all endpoints, including boundary endpoints. This preserves the two erased label configurations and the equality of retained labels. The erased components have disjoint endpoint sets; each charge belongs to its own component and the exterior component contains no charge. Source amplitudes can therefore be averaged by independent Schur twirls, giving a scalar times \(\langle\nu,\mu\rangle\) for every erased operator. This is the Knill--Laflamme erasure criterion.
+
+\begin{lemma}[Patch obstruction]\label{lem:patch}
+For blocks of linear size \(C(1+\ell)\), with fixed sufficiently large \(C\), let \(Q_i\) pass the local unperturbed quantum-double tests in an interior rectangle. Enlarge each block enough to truncate the spectral flow of the weak perturbation with an interior buffer, and, if needed, to implement a clipped real-time control of duration \(\ell\). After these transformations the pass projector has stabilizer expectation at most \(1-\eta\), for some fixed \(\eta>0\). In the circuit case one may instead conjugate by the full depth-\(\ell\) circuit using its exact light cone. In either case the output supports can be arranged to be disjoint.
+\end{lemma}
+\begin{proof}
+We give the stability details of the local argument. Use a spherical patch with a rectangular frame around the four holes. Measure lengths in units of \(1+\ell\); by enlarging all fixed proportional spacings, the frame, each hole, and the exterior have buffers larger than the circuit light cone or the real-time propagation radius, plus an additional fixed multiple of \(1+\ell\). Cover the buffered frame by a fixed number \(J\) of small overlapping rectangles, each far from the four charges. One explicit way to arrange this is to take a square frame domain with four disjoint square holes, with each hole's inradius and all mutual separations greater than ten buffer widths, and then tile the frame and its buffer by squares of one buffer width. Dilating each tile by the requisite light-cone width still avoids the charge centers; the number of tiles is independent of \(L,\ell\). Assign each original commuting test touching the enlarged frame to a tile containing its support. Group the assigned tests by products, and multiply all remaining tests into a single far projector.
+
+Let \(Y\) be the local transformed unitary in the spherical patch: a truncated spectral flow followed by the restricted control, or by the relevant gates of a circuit. For either direction of conjugation, an observable on a buffered rectangle is approximated by the observable obtained with the unitary truncated to the next buffered rectangle. Fix a uniform operator-norm error \(\delta\) for unit-norm observables; this can be made arbitrarily small. For exact circuit propagation this follows from the cone; for finite-range evolution use the Lieb--Robinson estimate; for spectral flow use its quasi-local interaction with arbitrary inverse-power tails \cite[Sections~3, 5 and 6]{nsy}. The area factor \(O((\ell+1)^2)\) is absorbed by the tail and the chosen buffers. Thus all the relevant local reduced-state comparisons also hold with \(O(\delta)\) error in trace norm. The inverse truncated transformation on the buffered frame followed by the original recovery recovers the encoded qubit with \(O(\delta)\) error; the reference is only a qubit, so applying the same bound to its four matrix entries suffices.
+
+Suppose the outer reduction of \(Y\Omega\) is within trace norm \(\varepsilon\) of a normalized stabilizer projector. On each tile containing the transformed test support, let \(S_j\) be the support projector of the corresponding stabilizer reduction. The \(S_j\) belong to one commuting stabilizer group. Let \(P\) be a Pauli supported on the buffered recovery frame and commuting with all \(S_j\). It preserves each of those stabilizer reductions, so \(PY\Omega\) fails each conjugated test group with probability at most \(2\varepsilon+O(\delta)\). For the far group, \(Y^\dagger P Y\) is within \(\delta\) of an operator supported in the enlarged frame; the latter commutes with the far projector. The far failure probability is therefore at most \(\delta^2\). In this step the far tests are handled together, without multiplying errors by their number. On the sphere the common vacuum is unique. Thus \(|\langle Y\Omega,PY\Omega\rangle|^2\ge 1-O(J(\varepsilon+\delta))>1/2\) for sufficiently small parameters. Two such Paulis cannot anticommute since the sum of their squared expectations would then exceed one.
+
+By fusion local indistinguishability, a Bell pair between the encoded qubit and a reference passes \(\prod_j S_j\) with probability \(1-O(J(\varepsilon+\delta))\). Projecting onto that code and replacing failures by a fixed code state changes trace norm by \(O(\sqrt{J(\varepsilon+\delta)})\). On the resulting code the reduction to the recovery frame is a channel with commuting outputs: Paulis not centralizing the code stabilizers have zero expectation, and all the others on the frame commute by the preceding argument. This channel is entanglement breaking. Its output cannot be decoded to have Bell fidelity greater than \(1/2\), whereas the recovery has fidelity \(1-O(\delta)-O(\sqrt{J(\varepsilon+\delta)})\). This gives a fixed positive lower bound on \(\varepsilon\).
+
+For transfer to the torus, condition on passing all tests on a buffered rectangle. Theorem~3.1 of Cui et al. \cite{cui} gives the vacuum reduced state on the interior rectangle; include the valid-edge tests in the buffer before applying their theorem. In the trivial-holonomy vacuum on the torus, as on the sphere, the reduced kernel on such a rectangle is obtained by aligning the bra and ket on the connected complementary edge graph and summing the exterior vertex variables. The exterior-only variables cancel in normalization, leaving the same kernel. After the local transformation, choose the interior big enough to contain the inverse cone used for this comparison. A stabilized input passing with probability \(p\) changes trace norm by \(2\sqrt{1-p}\) on conditioning. The spherical separation, with the localization errors made small first, forces \(p\le1-\eta\). Enlarging the inter-block gaps makes the resulting supports disjoint.
+\end{proof}
+
+\section{Amplification without a block-dimension factor}
+For a positive operator \(A\) define
+\[
+ h(A)=\max_{Q\ {\rm stabilizer\ code}}
+ \left(\frac{\Tr[(QAQ)^2]}{\operatorname{rank}Q}\right)^{1/2}.
+\]
+We use the multiplicativity \(h(A\otimes B)=h(A)h(B)\), which is also stated by Yu \cite{yu}. For completeness, a bipartite code has a local Clifford normal form consisting of a maximally entangled factor of dimension \(r\), matching classical labels of size \(s\), independent free registers of dimensions \(u,v\), and fixed local factors. This follows from the tripartite stabilizer normal form \cite{bfg} by stabilizer purification and tracing the purifier. Absorb the fixed factors. In the compressed matrix the \((i,\alpha,\beta),(j,\alpha',\beta')\) entry is
+\(r^{-1}\Tr(A_{i\alpha,j\alpha'}B_{i\beta,j\beta'}^{\mathsf T})\).
+Cauchy--Schwarz bounds the squared Frobenius norm by
+\(r^{-2}\sum_{ij}\|A_{ij}\|_F^2\|B_{ij}\|_F^2\).
+Allowing all classical labels on the \(A\) side gives
+\(\sum_{ij}\|A_{ij}\|_F^2\le sur\,h(A)^2\).
+Positivity gives
+\(\|B_{ij}\|_F^2\le\|B_{ii}\|_F\|B_{jj}\|_F\le vr\,h(B)^2\);
+for the first inequality factor the positive matrix as a block Gram matrix and use Cauchy--Schwarz on the block Gram operators. Divide by the code rank \(suv\). Product codes give the opposite inequality.
+
+If \(Q_i\) are disjoint pass projectors with individual stabilizer expectation at most \(1-\eta\), then \(h(Q_i)\le\sqrt{1-\eta}\), since the squared compression of a projection is bounded by its compression and normalized code projectors are stabilizer mixtures. The expectation of any product of selected \(Q_i\) in a pure stabilizer state is at most the product of their \(h\)-bounds. One can tensor in the identity on unused sites, since \(h(I)=1\). Set \(R_i=I-Q_i\). For a sufficiently small fixed \(u>0\),
+\begin{equation}\label{eq:tailstab}
+ \Pr_{\rm stab}\!\left(\sum_i R_i\le um\right)
+ \le \sum_{j=0}^{\lfloor um\rfloor}
+       \binom mj(1-\eta)^{(m-j)/2}
+ \le \exp(-a_0m).
+\end{equation}
+This is a union bound over subsets of passing tests, not an assumption that tests are statistically independent.
+
+
+\section{Exponential transport for a weakly perturbed Hamiltonian}
+Write \(H'=H_g-E_g\). The stability theorem of Bravyi and Hastings \cite[Theorem~1 and Lemmas~3, 6, 7]{bh} applies with a macroscopic TQO length. For the quantum double the local indistinguishability and local consistency are furnished by the rectangular local code property \cite{cui}. In the qubit embedding, a rectangle's validity checks put the compared reductions back in the group registers. These checks and the original projectors have bounded support and bounded multiplicity; the per-square counting in \cite{bh} remains valid for a fixed number of tests per square.
+
+The associated spectral flow \(W\) gives, up to a scalar,
+\[
+ W^\dagger H_gW=H_0+\sum_Z W_Z+\Delta .
+\]
+There are a bounded number of summands for each square and scale, with
+\(\|W_Z\|\le C_N |g|(1+\operatorname{diam}Z)^{-N}\) and
+\(\|\Delta\|\le C_N L^{-N}\) for every fixed \(N\).
+Subtracting the local scalar part as in \cite[Corollary~1 and Lemma~5]{bh}, the operator \(W_Z\) is supported, on both sides, by \(D_Z=I-P_{Z^+}\), where \(P_{Z^+}\) passes the tests in a fixed-width enlargement of \(Z\). In particular \(D_Z\le\sum_{x\subset Z^+}h_x\). The sum of the absolute form bounds \(\|W_Z\|D_Z\) is at most \(C|g|H_0\) because each test meets \(O((r+1)^2)\) boxes at scale \(r\). The difference between the scalar and \(E_g\) is at most \(\|\Delta\|\): the lower inequality holds by the form bound and the upper inequality is obtained by testing on an unperturbed ground state. With \(K=WH_0W^\dagger\),
+\begin{equation}\label{eq:relative}
+ H'\ \ge\ (1-C|g|)K-2\|\Delta\|I .
+\end{equation}
+
+Choose \(m=\Theta(M_\ell)\) separated patches of linear size comparable to \(b_0(1+\ell)\), with \(b_0\) to be taken large. Write \(B_i\) for the unperturbed fail projector in each inner rectangle. Thus \(\sum_i B_i\le H_0\). Write \(P_i=WB_iW^\dagger\) and \(R_i=W_iB_iW_i^\dagger\), where \(W_i\) is the spectral flow restricted to a buffered rectangle. Denote its buffer scale by \(s_0=b_0(1+\ell)\). The quasi-local truncation estimate gives \(\|R_i-P_i\|\le C_N s_0^{-N}\) (possibly after using a larger power for the interaction tail). In particular \(R=\sum_iR_i\le K+C_Nm s_0^{-N}I\).
+
+The double commutator is bounded in form by
+\begin{equation}\label{eq:dcomm}
+  \left|\left\langle v,\sum_i[R_i,[R_i,H']]v\right\rangle\right|
+ \le C|g|\langle v,Kv\rangle+C_N m s_0^{-N}\|v\|^2 .
+\end{equation}
+Here are the estimates with the volume dependence explicit. For each \(i\), first replace \(R_i\) by \(P_i\). For the \(O(s_0^2)\) finite-range terms in a fixed multiple of its box, the error per term \(h\) is at most \(8\|h\|\|R_i-P_i\|\). For distant terms the \(R_i\) double commutator vanishes; to bound that of \(P_i\), approximate \(P_i\) by conjugation within a neighborhood of its original support whose buffer has half the distance to the term. The commutator norm is bounded by a fixed polynomial in \(s_0\) times an arbitrary inverse power of that distance, and summing distance shells costs only a fixed polynomial. These two errors are \(O_N(m s_0^{-N})\) after choosing a larger exponent in the truncation bounds. Conjugate by \(W\). The double commutators of \(B_i\) with \(H_0\) vanish; those with \(\Delta\) are bounded by \(4m\|\Delta\|\). Each \(B_i\) commutes with \(D_Z\), so the double commutator with \(W_Z\) is supported by \(D_Z\) and has form bound \(4\|W_Z\|D_Z\). The number of potentially nonzero \(B_i\)'s per \(Z\) is \(O((r+1)^2)\), for \(r=\operatorname{diam}Z\). Each defect term is in at most \(O((r+1)^2)\) relevant \(Z^+\)'s. The summable quasi-local tail gives \eqref{eq:dcomm}.
+
+Because a finite-range term of \(H'\) touches at most one \(R_i\), its off-diagonal blocks for that projection are multiplied by \(\e^s\) and \(\e^{-s}\) under conjugation. Its Hermitian part changes by \(\cosh(s)-1\) times its double commutator. Summing,
+\[
+ \operatorname{Re}\bigl(\e^{sR}H'\e^{-sR}\bigr)
+     = H'+(\cosh s-1)\sum_i[R_i,[R_i,H']] .
+\]
+For \(F(s)=\e^{sR}\e^{-2sH'}\), \(0\le s\le1\), the Hermitian part of \(F'F^{-1}\) is therefore bounded by
+\((-1+O(|g|))K+C_Nm s_0^{-N}I\).
+Integrating the squared norm differential inequality gives
+\begin{equation}\label{eq:exptransfer}
+ \|\e^{R}\e^{-2H'}\|\le \exp(C_N m s_0^{-N}) .
+\end{equation}
+For fixed \(u>0\) small and \(v<u/4\), this yields
+\[
+ \|\1_{[um,\infty)}(R)\,\1_{[0,vm]}(H')\|
+ \le \exp(-um+2vm+C_Nm s_0^{-N}) .
+\]
+We use \(b_0\) sufficiently large for the error to be smaller than \(um/4\). For a circuit, conjugate all these operators by \(U\). Its exact propagation allows the tested output boxes to be disjoint. Combine the estimate with \eqref{eq:tailstab}, splitting a stabilizer state into the low and high defect sectors, to bound its squared projection on the rotated band by \(\exp(-\Omega(m))\). The proportionality in \(m=\Theta(M_\ell)\) is fixed. Decreasing the upper range fraction \(c\) for \(\ell\) if needed ensures enough patches to absorb fixed prefactors.
+
+\section{The real-time obstruction}
+For physical time \(0\le t\le T=\ell\), let \(G(t)=G_{\mathrm{in}}(t)+G_{\mathrm{out}}(t)\) be the control generator, split into terms wholly inside the disjoint outer boxes and all remaining terms. Let \(V(t)=\bigotimes_i V_i(t)\) be evolution generated by \(G_{\mathrm{in}}\), and \(U(t)\) the full control. Put \(R(t)=V(t)RV(t)^\dagger\). All \(R_i(t)\) are exactly box-supported. The actual dynamical comparison is multiplicative:
+\begin{equation}\label{eq:physical}
+ \|\e^{R(T)}U(T)\e^{-R}\|\le\exp(C_N m s_0^{-N}).
+\end{equation}
+Indeed \(F(t)=\e^{R(t)}U(t)\e^{-R}\) satisfies
+\[
+ F'F^{-1}=-iG_{\mathrm{in}}(t)
+          -i\e^{R(t)}G_{\mathrm{out}}(t)\e^{-R(t)}.
+\]
+Each term in \(G_{\mathrm{out}}\) is disjoint from the boxes or touches only one. The norm of the Hermitian part of a term \(-i\e^{P}h\e^{-P}\) with \(P\) a projection is at most \(\sinh(1)\|[P,h]\|\), by the two-by-two block decomposition. A touching term meets only the boundary of its box, and \(R_i\) was supported a distance at least \(c_0s_0\) inside. A finite-range Lieb--Robinson estimate bounds its commutator with \(R_i(t)\) by a polynomial in \(s_0\) times \(\exp(-\mu(c_0s_0-v_{\rm LR}T))\) times its norm. Take \(b_0\) so that \(c_0s_0\ge 2v_{\rm LR}T+c_0 b_0/2\). There are at most \(O(ms_0^2)\) touching terms. Integrating gives \eqref{eq:physical}. Combining it with \eqref{eq:exptransfer} bounds \(\|\e^{R(T)}U(T)\e^{-2H'}\|\) by \(\exp(O_N(ms_0^{-N}))\). The same spectral split now uses \(R(T)\) at the output. Lemma~\ref{lem:patch} applies to \(V_i(T)W_i\), so \eqref{eq:tailstab} remains valid. This proves the low-band obstruction for real-time controls.
+
+\section{Matching construction}\label{sec:construction}
+We first record a common-basis statement for the unperturbed model. Divide the torus into blocks of width comparable to \(\ell+1\) and take a rooted breadth-first tree in each block. There are \(O_G(M_\ell)\) roots. There is an \(O_G(\ell+1)\)-depth gauge change. For a nonroot vertex \(v\) store the tree path product \(t_v\) in its parent edge register; for nontree \(uv\) update \(g_{uv}\) to \(t_u g_{uv}t_v^{-1}\). Copy-free controlled group multiplications implement the prefix products in place one tree level at a time, with a fixed number of gate colors per level. Nontree updates similarly use a fixed coloring. This operation is one reversible circuit independent of the syndrome. On invalid tree registers it makes the path product restart at the next valid edge, and reads any invalid control as the identity; all steps preserve validity masks. A fixed register rotation sends the uniform group vector to a basis vector and can preserve the invalid subspace.
+
+Given a syndrome with \(j\) defects, a valid nonroot vertex passing its star test fixes its tree register to the uniform group vector: the local gauge group acts on precisely that \(t_v\) coordinate, leaving the transformed nontree labels invariant. Invalid edges cut the forest and cost \(O(j)\) extra free registers and adjacent tests. On the graph dual to valid nontree edges, take a forest rooted at failed faces and, if necessary, one additional face per component. Removing a primal forest leaves a connected dual graph before invalid edges are deleted, since a disconnected side would have a cycle boundary consisting entirely of primal tree edges. Deleting the invalid nontree edges creates at most \(O(j)\) additional components. Each nonroot face imposes the plaquette condition and determines its last unknown label uniquely by the group product. This eliminates all but \(O_G(M_\ell+j)\) free registers, by torus Euler characteristic. A fixed syndrome is consequently supported in a common computational basis on at most \(\exp(O_G(M_\ell+j))\) basis strings. Summing over syndromes, unperturbed energy at most \(j\) requires a list of size no more than
+\begin{equation}\label{eq:listsize}
+ \exp(C_G M_\ell)\sum_{i\le j}\binom{C_G n}{i}C_G^{\,i} .
+\end{equation}
+The representation of each syndrome by a subset of a fixed number of local binary tests is sufficient for this counting bound. Taking the block widths a sufficiently small fixed multiple of the available depth or control time ensures the gauge change fits the allotted budget. A local circuit is implemented in real time by scheduling the fixed-size gates at constant strength one layer at a time.
+
+Start now in the perturbed lowest band. Follow a smooth reverse path from \(H_g\) to \(H_0\); take the schedule flat at both endpoints. The many-body adiabatic theorem of Bachmann, De Roeck and Fraas \cite[Theorem~2.3(ii)]{bdrf} applies to the isolated band, since along the path the gap is uniformly positive by \cite{bh}, and the bounded finite-range interactions are smooth with the required endpoint derivatives zero. It bounds the final expectation of each local defect by \(O_k(\tau^{-k})\) after physical time \(\tau\), for any fixed \(k\), uniformly in the system size and in the initial band vector. For the real-time construction devote a fixed fraction of the time to this path and the rest to gauge fixing.
+
+For the circuit construction choose \(\tau=d^{1/8}\), take \(N\) steps with \(N=\Theta(d)\) and a small enough coefficient, and use the time-dependent Suzuki formula of order 12 \cite[Theorem~3]{wbhs}. Color the interaction into a fixed number of disjoint-support layers. Each Suzuki step has a fixed number of layers of bounded-size gates, so \(N\) can be chosen to use at most half the depth. The approximation needed is local, not a global operator norm bound. To see this, propagate a fixed final defect operator backwards exactly past the later steps, and telescope the error from replacing the current step, using the approximate unitary for earlier steps. By Lieb--Robinson, the backwards observable is within \(d^{-10}\) of one on a ball of radius \(C(\tau+\log(d+2))=O(\tau)\). Restrict the current exact step to the double-radius ball with another \(O(d^{-10})\) error. Restricting the current circuit step to that ball is exact on the truncated observable because one step has a fixed cone. Inside the ball each colored generator and its fixed-order derivatives obey the Suzuki smoothness bound with parameter \(O(\tau^2)\): there are \(O(\tau^2)\) interactions and the rescaled schedule has bounded derivatives. The short-step parameter is \(O(\tau^3/N)=o(1)\). The resulting error per normalized defect observable for the full evolution is
+\[
+ O\!\left(N(\tau^3/N)^{13}+Nd^{-10}\right)=O(d^{-57/8}).
+\]
+Choosing adiabatic order 50 yields total expected unperturbed defects \(E=O(nd^{-6})\) at the end of this circuit. The same bound with \(T\) holds in real time, by choosing a fixed sufficiently high adiabatic order there.
+
+After gauge fixing, Markov's inequality places probability at least \(1/2\) on the list \eqref{eq:listsize} with \(j=\lfloor2E\rfloor\). This also holds when \(j=0\). At least one basis state has squared overlap at least the captured probability divided by the list size. The logarithm of that size is
+\[
+ O_G\!\left(M_\ell+j\log(2+n/\max\{1,j\})\right)=O_G(M_\ell).
+\]
+All depths or times below a fixed constant can be covered by the elementary computational-basis bound \(F_{\rm stab}\ge 2^{-n}\), after adjusting constants. This proves the matching estimate and completes Theorem~\ref{thm:main}.
+
+\section{Two consequences in the same setting}
+A direct operation-count consequence does not require bounds on amplitudes in a stabilizer decomposition. Suppose a pure output branch is obtained with free Clifford gates, stabilizer ancillas, Pauli measurements and postselection, and \(k\) arbitrary gates of bounded width \(w\), before the final local control. A Pauli measurement cannot increase stabilizer nullity, and a \(w\)-qubit gate increases it by at most \(2w\) because the old stabilizers supported off the gate remain. If ancillas are discarded, one may refine the branch by computational measurements of those ancillas and consider a resulting pure-output state; the overlap of a mixture is the average of these overlaps. Thus each pure branch before the final control lies in a stabilizer code of rank at most \(2^{2wk}\). Summing the low-energy overlap bound over a stabilizer basis of that code bounds its entire projection by \(2^{2wk}\e^{-aM_\ell}\). Any branch with constant overlap in the target band therefore needs \(k=\Omega(M_\ell)\). This lower bound is independent of the probability of the branch.
+
+For the unperturbed model there is also a finite-temperature consequence. Let \(\rho_\beta\) be the Gibbs state at inverse temperature \(\beta\), and define \(\mathcal R(\rho)\) as the infimum of \(\sum_j|c_j|\) over real signed decompositions \(\rho=\sum_j c_j|\phi_j\rangle\langle\phi_j|\) into stabilizer projectors. For \(0\le d\le cL\) as in Theorem~\ref{thm:main} and \(\beta\ge2\log(d+1)+C_G\),
+\[
+ \min_{\operatorname{depth}(U)\le d}
+   \log \mathcal R(U\rho_\beta U^\dagger)=\Theta_G(M_d).
+\]
+To prove the lower bound, use the dimension estimate from the proof of \eqref{eq:listsize} with a single spanning tree instead of the block forest. The dimension of the exact \(j\)-defect eigenspace is at most \(C_G\binom{C_Gn}{j}C_G^j\). The partition function is at least one. The Gibbs probability above \(bM_d\) is therefore at most \(\exp(-c_1M_d)\) when \(C_G\) is sufficiently large, by the binomial tail and \(n\e^{-\beta}=O(M_d)\) with an arbitrarily small constant. Apply the low-band overlap bound termwise to any signed stabilizer decomposition. For the upper bound, the block gauge change sends the state conditional on each \(j\)-defect syndrome into a basis support of size \(L_j\le\exp(C(M_d+j))\). A positive trace-one matrix on a support of size \(L_j\) has entrywise absolute sum at most \(L_j\), by positivity and Cauchy--Schwarz. Its real and imaginary off-diagonal parts can be written as differences of projectors onto \((|x\rangle\pm |y\rangle)/\sqrt2\) and \((|x\rangle\pm i|y\rangle)/\sqrt2\), all stabilizer states. Thus its signed decomposition cost is \(O(L_j)\). Averaging over the exact syndrome probabilities and using the same dimension bound yields \(\mathcal R\le\exp(O(M_d+n\e^{-\beta}))\).
+
+
+\section{Exact stabilizer rank of the unperturbed band}\label{sec:rank}
+For a nonzero vector \(v\), let \(\chi(v)\) be the least number of pure stabilizer vectors spanning \(v\), with arbitrary complex coefficients. The next conclusion uses the exact CCZ reduction for one-qubit magic of Rizzo and Leone \cite{rl} and the exponential exact rank lower bound for tensor powers of CCZ from Labib and Russo \cite[Theorem~1]{lr}. These inputs, in particular the planar stability input to the latter, are separate from the fidelity theorem.
+
+\begin{theorem}\label{thm:rank}
+There exist constants \(a_1,b_1,c_1>0\) such that every nonzero vector \(\psi\) in the unperturbed spectral band of energy at most \(b_1 M_d\) and every geometric circuit \(U\) of depth \(d\le c_1L\) satisfy \(\chi(U\psi)\ge\exp(a_1M_d)\). For all ground states the minimum exact rank over these circuits is \(\exp(\Theta(M_d))\).
+\end{theorem}
+
+We give a dimension-independent extraction proof. Two elementary facts will be useful. First, every pure nonstabilizer qubit-register state can be sent by some nonzero postselected stabilizer branch either to a pure nonstabilizer qubit or directly to CCZ. In computational coordinates, if two nonzero amplitudes have ratio of unequal modulus or outside \(\{1,i,-1,-i\}\), project onto their two-point affine line and decode it. Otherwise all phases relative to one reference amplitude are fourth roots. If the support is not affine, it contains three points of an affine plane but not the fourth (closure under \(x+y+z\) characterizes nonempty affine binary sets). Restrict to the plane. In one direction there is a pair of occupied positions and a singleton in the other row. Choosing the sign of an \(X\) measurement gives a nonzero sum of the pair of modulus \(\sqrt2\) or \(2\) in units of the singleton's modulus. This leaves a nonstabilizer qubit. On affine support decode to full support with phases \(i^{f(x)}\), \(f:\mathbf{F}_2^b\to\mathbf{Z}/4\). If \(f\bmod2\) is not affine, there is a plane with odd parity sum. One row then has two phases of equal parity, and the other two phases of unequal parity. Choose the \(X\) sign so the first sum has modulus \(2\); the other has modulus \(\sqrt2\). Otherwise a product of single-qubit phase gates removes the affine parity (up to an overall phase), leaving signs \((-1)^{p(x)}\). Quadratic \(p\) gives a stabilizer state. If its degree is at least three, some third binary difference is nonzero and restricting to the corresponding affine 3-cube gives a cubic coefficient one. Diagonal Clifford gates remove the degree at most two terms and the state is CCZ. All affine restrictions and decodings above are stabilizer operations. Thus a bounded copy number \(b_*\) suffices to extract CCZ from any pure nonstabilizer state, regardless of dimension: either the single-copy branch already does, or follow it on each of \(b_*\) copies by the fixed one-qubit exact protocol of \cite{rl}. Only nonzero probability is needed.
+
+Second, let \(r_1,\ldots,r_m\) be fixed nonzero pure vectors on disjoint blocks. Suppose a nonzero vector \(w\) is in the span of vectors with at most \(k\) arbitrary blocks and \(r_i\) on all other blocks. We can extract a nonzero multiple of the product of at least \(m-k\) of the \(r_i\)'s by contracting at most \(k\) blocks, with a stabilizer-rank overhead at most \(2^k\). To see this, choose a computational bra \(\alpha_i\) with \(\alpha_i(r_i)\ne0\). Subtract \(\left(\langle z|r_i\rangle/\alpha_i(r_i)\right)\alpha_i\) from each other computational basis bra \(\langle z|\). The new bras annihilate \(r_i\) and together with \(\alpha_i\) make a basis. Pick a nonzero coefficient in the product dual basis with the largest possible set of annihilating bras. Its size is at most \(k\). Contract with those annihilating bras only. By maximality all other contractions using even one additional annihilating bra vanish. The remaining vector is a nonzero multiple of the reference product. Each contracted bra is a linear combination of at most two stabilizer bras, establishing the overhead by expansion.
+
+To prove Theorem~\ref{thm:rank}, choose \(m=\Theta(M_d)\) well-separated buffered rectangles, including an inner region \(A_i\) and an outer unperturbed test projector \(P_i\), transformed by \(U\). The patch witness from Lemma~\ref{lem:patch} is placed strictly inside \(A_i\), with enough buffer that the outside \(P_i\) tests enforce its pass condition. A vector passing \(P_i\) has the fixed reduction \(\rho_i\) on \(A_i\), by the local code property. In operator form,
+\[
+ P_i O_{A_i}P_i=\Tr(\rho_i O_{A_i})P_i
+ \quad\text{for every }O_{A_i}.
+\]
+The inner pass witness has expectation one in \(\rho_i\), and expectation at most \(1-\eta\) in every stabilizer state on its support. Thus \(r_i=\operatorname{vec}(\rho_i)\) is not a stabilizer vector: its normalized reduction to the witness region is supported in the pass space, whereas the reduction of a pure stabilizer state is a stabilizer mixture. To obtain the nested rectangles, place the Lemma~\ref{lem:patch} test first, include its whole output support in \(A_i\), then enlarge again to accommodate the inverse circuit cone of \(A_i\) and the local-code margin.
+
+Write \(v=U\psi\), normalize it, and decompose it as \(\sum_{S}v_S\) into the disjoint fail sets of the outer tests. Since the outer tests came from commuting projectors and each failed patch costs at least one unperturbed defect, \(|S|\le t=\lfloor b_1M_d\rfloor\). In a cross term \(\operatorname{Tr}_{A^c}|v_S\rangle\langle v_T|\), for \(A=\bigcup_i A_i\), each \(i\notin S\cup T\) produces a tensor factor \(\rho_i\) by the displayed operator identity. It applies also with arbitrary operators on the other \(A_j\)'s, which are disjoint from the whole support of \(P_i\). On vectorizing, the nonzero vector \(w=\operatorname{vec}(\operatorname{Tr}_{A^c}|v\rangle\langle v|)\) is in the span with at most \(2t\) arbitrary blocks. Also \(\chi(w)\le\chi(v)^2\), because one forms \(v\otimes\bar v\) and contracts the paired complementary registers with Bell stabilizer bras.
+
+By the second extraction fact, the exact product of at least \(m-2t\) nonstabilizer block vectors has rank at most \(2^{2t}\chi(v)^2\). Apply the first extraction fact separately to the blocks on \(b_*\) copies of this product. Postselection does not increase rank, and the resulting rank is at least \(\exp(c_2(m-2t))\) by \cite{lr}. Therefore \((2^{2t}\chi(v)^2)^{b_*}\ge\exp(c_2(m-2t))\). Choosing \(b_1\) sufficiently small yields the stated exponential lower bound. The rank upper bound for a ground state is the \(j=0\) common computational list of \eqref{eq:listsize}.
+
+
+
+\begin{corollary}[Typical low-band approximate rank]\label{cor:typical}
+Fix \(0<\delta<1\), and put \(t=\lfloor b_1M_d\rfloor\). For a Haar-random unit vector \(\psi\) in the unperturbed band of energy at most \(t\), as \(d\to\infty\) and \(M_d\to\infty\), with probability tending to one,
+\[
+ \min_{\operatorname{depth}(U)\le d}\log\chi_\delta(U\psi)
+    =(1+o(1))\,t\log(n/t).
+\]
+Here \(\chi_\delta\) is the least number of stabilizer vectors in a linear combination within Euclidean distance \(\delta\) of the target. The randomness is a hypothesis, not a conclusion about every vector in the band.
+\end{corollary}
+\begin{proof}
+The common basis bound \eqref{eq:listsize} gives the upper bound with additive error \(O_G(M_d+t)\). For the ambient band dimension \(D_t\), use the flat trivial-holonomy sector and any chosen set of \(t\) vertices at which to put a nontrivial charge. Realize the space as functions of vertex variables invariant under common right multiplication. At a charged vertex choose a fixed local nontrivial sector for the left action, equivalently use the sum of all nontrivial left isotypic spaces. Its character for the right action is the regular character minus the trivial character. The invariant multiplicity in the tensor product of these \(t\) factors is
+\[
+ \frac{(|G|-1)^t+(|G|-1)(-1)^t}{|G|}>0\qquad(t\ge2).
+\]
+All unselected vertices are uniform and the selected supports distinguish orthogonal defect syndromes. This gives \(D_t\ge \binom{|V|}{t}\) and \(\log D_t\ge t\log(n/t)-O_G(t)\).
+
+There are at most \(\exp(Cn^2r)\) subspaces generated by \(r\) stabilizer vectors. The depth-\(d\) geometric circuits have a fixed-accuracy operator-norm net with \(\exp(O_\delta(nd\log(nd+2)))\) elements: enumerate the fixed-range placements and net each bounded-size gate in accuracy \(O_\delta(1/(nd+1))\). For any fixed circuit and rank-\(r\) subspace, the band compression of the rotated subspace projection is dominated by a rank at most \(r\) projector. The probability of projecting a Haar band vector into that projector with mass above a fixed positive threshold is \(\exp(-\Omega_\delta(D_t))\) when \(r=o(D_t)\), by the spherical projection tail. Fix the net accuracy so the projection threshold remains positive after the net replacement, using \(1-\delta^2>0\). For \(r=\lfloor c_\delta D_t/n^2\rfloor\) and sufficiently small \(c_\delta\), the union bound defeats the number of subspaces and net elements. In the stated asymptotic regime \(D_t\) dominates all fixed polynomials in \(n\). This proves the lower bound with additive error \(O_\delta(\log n+t)\), negligible compared to \(t\log(n/t)\).
+\end{proof}
+
+
+\section{Scope and attribution}
+The results are for stabilizer fidelity on an explicit qubit realization of the group registers. The finite-temperature statement concerns unperturbed Gibbs states. No claim about fixed-error approximate stabilizer rank at every growing depth follows merely by bounding fidelity. In particular, arbitrary complex cancellation cannot be controlled by counting the terms of a nonorthogonal stabilizer expansion. We also do not apply the real-time transport argument to interactions of unbounded range.
+
+AI assistance was used in the research, proof development, checking, and preparation of the manuscript. The named author is responsible for its contents. No institutional affiliation is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{zkbv} Y. Zhang, I. H. Kim, Y. Bao and S. Vijay, Extensive long-range magic in non-Abelian topological orders, \href{https://arxiv.org/abs/2605.15150}{arXiv:2605.15150}.
+\bibitem{cui} S. X. Cui, D. Ding, X. Han, G. Penington, D. Ranard, B. C. Rayhaun and Z. Shangnan, Kitaev's quantum double model as an error correcting code, \href{https://arxiv.org/abs/1908.02829}{arXiv:1908.02829}.
+\bibitem{bh} S. Bravyi and M. B. Hastings, A short proof of stability of topological order under local perturbations, \href{https://arxiv.org/abs/1001.4363}{arXiv:1001.4363}.
+\bibitem{nsy} B. Nachtergaele, R. Sims and A. Young, Quasi-locality bounds for quantum lattice systems. Part I. Lieb--Robinson bounds, quasi-local maps, and spectral flow automorphisms, \href{https://arxiv.org/abs/1810.02428}{arXiv:1810.02428}.
+\bibitem{bdrf} S. Bachmann, W. De Roeck and M. Fraas, The adiabatic theorem and linear response theory for extended quantum systems, \href{https://arxiv.org/abs/1705.02838}{arXiv:1705.02838}.
+\bibitem{wbhs} N. Wiebe, D. Berry, P. H{\o}yer and B. C. Sanders, Higher order decompositions of ordered operator exponentials, \href{https://arxiv.org/abs/0812.0562}{arXiv:0812.0562}.
+\bibitem{bfg} S. Bravyi, D. Fattal and D. Gottesman, GHZ extraction yield for multipartite stabilizer states, \href{https://arxiv.org/abs/quant-ph/0504208}{arXiv:quant-ph/0504208}.
+\bibitem{yu} Y. Yu, Two-qubit stabilizer alignment, additivity of boundary R\'enyi magic for finite products, and a three-qubit counterexample, \href{https://doi.org/10.5281/zenodo.24703201}{doi:10.5281/zenodo.24703201}.
+\bibitem{rl} J. Rizzo and L. Leone, Universal magic state concentration, \href{https://arxiv.org/abs/2608.13376}{arXiv:2608.13376}.
+\bibitem{lr} F. Labib and V. Russo, Exponential lower bounds on approximate stabilizer rank from planar tensor stability, \href{https://arxiv.org/abs/2612.22763}{arXiv:2612.22763}.
+
+\end{thebibliography}
+\end{document}
+
