@@ -1,0 +1,390 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\at}{\mathrm{at}}
+\newcommand{\nc}{\mathrm{c}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cl}{\operatorname{clip}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\law}{\stackrel{\mathrm{law}}{=}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\setlength{\emergencystretch}{1.7em}
+\title{Optimal invariant line ensembles\\on random trees\\[5pt]\large Residual components and spectral tails}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a variational formula for the maximum density of an invariant union of disjoint bi-infinite paths on a unimodular Galton--Watson tree. The formula uses finite grids and admits an explicit exponential error bound in the supercritical case. Every optimizer leaves only finite components after deletion of the covered vertices. In the supercritical case even the number of vertices in the residual root component has an exponential moment, without a second moment assumption on the degree. This yields an exponential bound on the mass of atoms of high tree complexity in the expected spectral measure. For regularly varying degrees we identify the high-energy tail and show that it is asymptotically carried by the nonatomic part.
+\end{abstract}
+
+\section{The optimization problem}
+
+A locally finite random rooted tree $(T,o)$, possibly marked, is unimodular if for every nonnegative measurable isomorphism-invariant transport $f$,
+\[
+ \E\sum_v f(T,o,v)=\E\sum_v f(T,v,o).
+\]
+We call this the mass-transport principle (MTP). An invariant line ensemble is a marking of the edges by zeros and ones preserving unimodularity, with each vertex incident to zero or two selected edges. Its nontrivial components are bi-infinite paths. Write $\Sigma$ for the maximum probability that the root is covered. As in \cite[\S5.4]{bsv}, this maximum exists by compactness of the space of marked laws over a fixed tree law. The marking need not be a factor of independent labels.
+
+For a unimodular Galton--Watson tree (UGW), the root has degree $D$, with generating function $P$ and $0<d=\E D<\infty$. Each subsequent vertex has independently $N$ children, where $\phi(s)=\E s^N=P'(s)/d$. We allow $\phi'(1)=\infty$; supercritical means $\phi'(1)>1$. The excluded case $d=0$ consists of an isolated root.
+
+\begin{thm}\label{main}
+For a UGW tree, the decreasing limit in Theorem~\ref{formula} gives $\Sigma$. In the supercritical case its error at step $k$ decays exponentially with explicit constants. For every optimal invariant line ensemble, all components left after deleting the covered vertices are almost surely finite. In the supercritical case, writing $Z_o$ for the size of the remaining root component and zero if covered, there exist $\lambda,C>0$ depending only on the degree law such that
+\[
+ \E \exp(\lambda Z_o)\le C.
+\]
+\end{thm}
+
+This addresses Questions 5.8 and 5.9 of Bordenave, Sen and Vir\'ag \cite{bsv}. For bounded degrees the discussion there excludes more than one end in any residual component. Our argument excludes even a single ray, and controls the full size by a branching estimate. We also give a sharp degree bound related to their Question 1.12. Unlike ordinary matchings \cite{bls}, the local constraint here excludes degree one while allowing degree two. We first permit endpoints at a cost and derive a dual inequality that remains useful as the cost tends to infinity.
+
+\section{A finite-grid formula}
+
+For $k\ge1$ an integer, allow selected degree $j\le2$ with payoff $j/2-k\ind_{\{j=1\}}$. Denote the maximum expected root payoff by $V_k$. For a finite list $x$ let $a,b$ be its largest and second largest entries with multiplicities, using $-\infty$ for missing entries. Put
+\begin{align*}
+ G_k(x)&=\max(0,a-k,a+b),\\
+ F_k(x)&=1+\max(-k,a)-G_k(x)
+       =1+\min\{k,\max(-k,a),-b\}.
+\end{align*}
+The last equality follows by splitting according to the maximizing term. In particular an empty list gives $F_k=1-k$.
+
+\begin{thm}\label{formula}
+Let $\nu$ range over probability laws on the $4k+3$ points of $[-k,k+1]\cap\frac12\mathbb Z$ satisfying
+\[
+ X\law F_k(X_1,\ldots,X_N),
+\]
+where $X,X',X_1,\ldots$ are independent with law $\nu$ and independent of the counts. Then
+\begin{equation}\label{dual}
+ \Sigma=\lim_{k\to\infty}V_k,\qquad
+ V_k=\min_\nu Y_k(\nu),\qquad
+ Y_k(\nu)=\E G_k(X_1,\ldots,X_D)-\frac d2\E(X+X'-1)_+.
+\end{equation}
+In particular we minimize over fixed points, without a uniqueness assertion.
+\end{thm}
+
+The sequence decreases and dominates $\Sigma$. At an optimum the endpoint probability is at most $1/(k-1/2)$, since the payoff is nonnegative in expectation. A subsequential limit of optimal markings has no endpoints at the root and hence none anywhere, by MTP applied at each distance. Its coverage is at least the limiting payoff. This proves the limit. We next allow arbitrary laws on the whole interval in the fixed-point equation.
+
+\subsection{Three constructions on trees}
+
+\paragraph{Messages.}
+For a distributional fixed point of a continuous recursion $F$, put a message on every directed edge according to
+\[
+ M_{u\to v}=F((M_{w\to u})_{w\sim u,\ w\ne v}).
+\]
+Generate the UGW tree to finite depth, give the inward boundary messages independent fixed-point values, then compute inward and outward. Cutting one level deeper gives the same marginal by the fixed-point identity, so these laws extend consistently. Conditional on the root degree, distinct incoming branches with their inward messages are independent. Under the oriented-edge law obtained by summing over neighbors of the root and dividing by $d$, both sides of the distinguished edge are independent forward branching trees with offspring $N$. In particular the two messages across that edge are independent with the fixed-point law. The construction on any finite neighborhood is symmetric under interchanging the two sides, so the marked law is invariant under edge reversal. This implies MTP: for transports at a fixed distance route mass along the unique path and equate expected nonnegative sums at successive positions by edge reversal. Sum over distances.
+
+\paragraph{Joining markings.}
+Any two unimodular markings over the same underlying tree admit a unimodular joining. Attach independent continuous vertex labels in each law to identify vertices without automorphism ambiguities. Given the same labeled tree, take the product of the two conditional marking laws. Under oriented-edge sampling the bias and choice of neighbor depend only on the underlying labeled tree. Uniqueness of disintegration and edge reversal therefore identify the two rooting conventions for each conditional kernel almost surely. This continues to hold for their product. Forget the auxiliary labels.
+
+\paragraph{Gluing local choices.}
+Suppose invariant local probability laws on subsets of incident edges agree in their one-edge marginals at both endpoints. Sample at the root from its law, then in successive branches independently subject to agreement on the parent edge. Null conditioning events do not arise. Rerooting across an edge leaves this construction unchanged: sample that edge first and then both sides independently conditional on its state. This gives an invariant selection. These constructions also work with auxiliary marks already present.
+
+\subsection{A local dual inequality}
+
+At a vertex write $x_i$ for the incoming values and $z_i=F_k(x_{\ne i})$ for the replies. For $|S|\le2$ put
+\[
+ g(S)=\sum_{i\in S}x_i-k\ind_{\{|S|=1\}},\qquad G=\max_S g(S)=G_k(x).
+\]
+The best score including $i$ minus the best excluding it is $\Delta_i=x_i+z_i-1$. We claim
+\begin{equation}\label{gap}
+ G-g(S)\ \ge\ \tfrac12\Big(\sum_{i\notin S}(\Delta_i)_+
+                      +\sum_{i\in S}(-\Delta_i)_+\Big).
+\end{equation}
+Choose a maximizer $T$. Nonzero terms occur only in the symmetric difference and are each bounded by the left side. This suffices if the difference has size at most two. For disjoint pairs, match their elements and perform each of the two swaps separately starting from $T$. Each swap bounds the two corresponding gaps by its cost, and the two costs sum to $G-g(S)$. For a singleton and a disjoint pair, swap the singleton with one element and separately insert or remove the remaining element, again starting from $T$. The two costs still sum to the loss and bound two gaps and one gap respectively. This exhausts the cases.
+
+Rearrangement gives
+\begin{equation}\label{slack}
+ g(S)-\tfrac12\sum_{i\in S}\Delta_i
+ \ \le\ G-\tfrac12\sum_i(\Delta_i)_+ .
+\end{equation}
+The left side is the payoff plus $\sum_{i\in S}(x_i-z_i)/2$, whose correction has mean zero by the unimodular joining and edge reversal. The right side has mean $Y_k(\nu)$. Thus $V_k\le Y_k(\nu)$ for every fixed point.
+
+\subsection{Existence of a tight fixed point}
+
+At inverse temperature $\beta>0$ use $h=e^{-\beta k}$, $u_i=e^{\beta x_i}$ and the recursion
+\[
+ F_{k,\beta}(x)=1+\beta^{-1}\log
+ \frac{h+\sum_i u_i}{1+h\sum_i u_i+\sum_{i<j}u_i u_j}.
+\]
+The fraction is positive and at most $1/h$. On the compactified interval $[-\infty,k+1]$ the distributional map is a continuous self-map on the compact convex set of probability laws: condition on the finite count and use weak continuity, then mix. Schauder--Tychonoff gives a fixed point, assigning no mass to $-\infty$. Place its messages on the tree. At each vertex choose the local law proportional to $\exp(\beta g(S))$. The odds for each edge are $\exp(\beta(x_i+z_i-1))$, using the positive-temperature reply, hence agree at both ends. Glue the choices as above.
+
+Take a subsequential marked local limit as $\beta\to\infty$. The tree law is fixed and marks live in compact spaces. The degree bias for edge reversal is uniformly integrable since $d<\infty$. Conditional on a fixed count the error between a scaled log-sum-exp and the maximum is bounded by the logarithm of the number of terms divided by $\beta$. Both maxima have finite constant alternatives, so even a limiting input of $-\infty$ causes no problem. The limiting output lies in $[-k,k+1]$, and the branch laws give a fixed point for $F_k$. The limiting selected set satisfies $g(S)=G$ almost surely: a positive gap at fixed degree has exponentially small selection probability. No moment of a positive-temperature message is needed. Equality in \eqref{slack} now holds, so the limiting payoff equals $Y_k(\nu)$, establishing tightness.
+
+\subsection{Exact rounding and evaluation}
+
+For $0<c<1/2$ preserve the integer part and replace the fractional part in $[0,c)$, $[c,1-c]$, $(1-c,1)$ by $0,1/2,1$ respectively. The resulting map $R_c$ is nondecreasing, odd and commutes with integer translations. For uniform $c$, $\E_cR_c(x)=x$. Its common application to all inputs for a fixed $c$ commutes with $F_k$, by the min-max formula, and preserves independence. Comparisons in $G_k$ involve only $a$ versus $k$, $b$ versus $-k$, and $a$ versus $-b$. Thus a maximizing term remains maximizing after rounding, and likewise for the edge term by comparing $x$ with $1-x'$. Averaging the rounded $Y_k$ over $c$ returns its original value. Rounding a tight fixed point consequently gives a tight grid fixed point for almost every $c$. This finishes Theorem~\ref{formula}.
+
+For an input count with generating function $H$ and single-input distribution function $C$, the top two entries have joint distribution, for $u\ge v$,
+\[
+ \PP(a\le u,b\le v)=H(C(v))+(C(u)-C(v))H'(C(v)).
+\]
+For $u<v$ the answer is $H(C(u))$. Use $C(-\infty)=0$ and interpret the derivative term as zero for zero increment. Differences give all masses. Use $H=\phi$ for the fixed-point equations and $H=P$ for the vertex term. For finitely supported rational degree laws this is polynomial optimization over a compact semialgebraic set with rational coefficients, so quantifier elimination and bisection suffice in principle. We make no efficiency claim.
+
+\section{Error estimate and limiting messages}\label{est}
+
+If $\phi'(1)\le1$ and $N\not\equiv1$, extinction is almost sure and $\Sigma=0$. For $N\equiv1$ the root is isolated or lies on a double ray and $\Sigma=\PP(D=2)$. The residual claim is immediate in these cases.
+
+Assume henceforth that $\phi'(1)>1$, possibly infinite. Let $q$ be the smallest fixed point of $\phi$, the extinction probability of a forward branch. Strict convexity gives $q<1$, $\phi'(q)<1$ and a unique $s_*\in(q,1)$ with $\phi'(s_*)=1$. For a tight fixed point at penalty $k$ write
+\[
+ p(t)=\PP(X>t),\qquad r(t)=\PP(X<-t).
+\]
+For $0\le u\le1$ put
+\begin{align*}
+ g_0(u)&=1-\phi(1-u)-u\phi'(1-u),\\
+ J(u)&=u(1+\phi(1-u))-2\int_{1-u}^1\phi(v)\dd v,\qquad
+ B(u)=u g_0(u)-J(u).
+\end{align*}
+Use $g_0(0)=0$; $g_0(u)$ is the probability of at least two successes among $N$ independent trials of probability $u$. Since $J'=g_0$, $B$ increases and is positive for $u>0$.
+
+For almost every $0<t<k$ the recursion gives
+\begin{equation}\label{tails}
+ p(t+1)=p(t)\phi'(r(t)),\qquad
+ r(t-1)=\phi(r(t))+g_0(p(t)).
+\end{equation}
+The first event requires exactly one input above $t$ and all others below $-t$. The second requires all inputs below $-t$ or at least two above $t$. For $k<t<k+1$, $r(t)=0$ and $r(t-1)=g_0(p(t))$. In the first interval $r(t)<1$: if all inputs were below $-t$, the output on a nonempty list could reach arbitrarily close to one above the essential supremum, a contradiction. If $p(t)>0$, monotonicity and the first identity yield $r(t)\le s_*$. Otherwise $r(t)\le\phi(r(t))$ and $r(t)\le q$.
+
+\begin{lem}\label{identity}
+With $\cl(z)=\min(1,\max(0,z))$,
+\[
+ \frac{Y_k}{d}
+ =\int_0^{k+1}\!\!\big[B(p(t))-p(t)(r(t-1)-r(t))\big]\dd t
+   +\tfrac12\E\cl(X+X').
+\]
+\end{lem}
+\begin{proof}
+Clamp $a,b$ to $[-k,k]$, replacing missing values by $-k$. The vertex score is the positive part of the clamped sum plus the two excesses over $k$. The former integrates $\ind_{\{a>t,b>-t\}}$ over $-k<t<k$. Adding positive and negative levels gives the expected integrand on $0<t<k$,
+\[
+ 2-2P(1-p)-p\{P'(1-p)+P'(r)\},
+\]
+with $p=p(t)$, $r=r(t)$. On $k<t<k+1$ the excesses give the same expression without $pP'(r)$. Integrating the analogous indicator for two independent inputs gives
+$\E(X+X')_+=2\int_0^{k+1}p(t)(1-r(t))\dd t$.
+Subtracting the clipped expectation from this gives $\E(X+X'-1)_+$. Using $P'=d\phi$ leaves the integrand $p(r-\phi(r))-J(p)$ below $k$ and $-J(p)$ above $k$. Substitute the formulas for $r(t-1)$.
+\end{proof}
+
+Since $Y_k\le1$ and the integral of $r(t-1)-r(t)$ is at most one,
+\[
+ \int_0^{k+1}B(p(t))\dd t\le 1+1/d .
+\]
+Choose
+\[
+ s=(q+s_*)/2,\quad \theta=\phi'(s)\in(0,1),\quad
+ 0<\delta<1,\quad g_0(\delta)<s-\phi(s),\quad
+ T_0=1+\frac{1+1/d}{B(\delta)}.
+\]
+For $T_0\le t<k$, monotonicity gives $p(t)\le\delta$. As $r-\phi(r)\le g_0(p)$ and $z-\phi(z)$ is increasing on $[0,s_*]$, we have $r(t)\le s$ almost everywhere there. Thus $p(t+1)\le\theta p(t)$. Iterating outside finitely many translates of null sets and taking left limits gives
+\begin{equation}\label{positive}
+ \PP(X\ge t)\le \theta^{\max(0,\lfloor t-T_0\rfloor-1)}
+ \qquad (0<t\le k).
+\end{equation}
+
+In the tight coupling obtained by cooling, a selected singleton requires $a\ge k$. Its probability is at most $d\PP(X\ge k)$. Using that marking for the next penalty gives $0\le V_k-V_{k+1}\le d\PP(X\ge k)$. Summing, we obtain the explicit estimate
+\begin{equation}\label{error}
+ V_k-\frac{d\,\theta^{\lfloor k-T_0\rfloor-1}}{1-\theta}
+ \ \le\ \Sigma\ \le\ V_k
+ \qquad (k\ge T_0+2).
+\end{equation}
+
+\paragraph{The limit on a branch.}
+Join the tight message process for each $k$ to any fixed optimal line ensemble. Pass to a subsequence as $k\to\infty$, compactifying both ends of the message interval. The marginal of the ensemble is unchanged. Distinct forward branches together with their inward messages remain independent in the message marginal, by finite-depth convergence. Write $M$ for the limiting forward message. There is no mass at $+\infty$ by \eqref{positive}. On extinction the value is $-\infty$, by induction from the leaves. Conversely pass to continuity points in $r(t)\le s_*$ and $r(t)-\phi(r(t))\le g_0(p(t))$, then let $t\to\infty$. The mass at $-\infty$ is at most $q$ by strict convexity, so
+\begin{equation}\label{extinct}
+ M\text{ is finite if and only if the forward branch survives, a.s.}
+\end{equation}
+Oriented-edge bias and MTP give this assertion simultaneously for every directed edge. The limiting reply to inputs with top two $a,b$ is
+$1+\min(a,-b)$, with value $-\infty$ if $a=-\infty$. This follows by local convergence, also when only one input is finite.
+
+\section{Rigidity of an uncovered path}
+
+The core is the set of vertices having at least two infinite branches upon removal. At a core vertex the finite incoming values are precisely those along core edges. Denote them by $x_i$ and the replies by $z_i$. The expected slack in \eqref{slack} for an arbitrary optimal ensemble at penalty $k$ is $V_k-\Sigma$, tending to zero. Along a coupled almost surely convergent representation, at an uncovered core vertex the limiting right side of \eqref{slack} is therefore zero, by nonnegativity and Fatou. Indeed the left side is zero and the local maxima converge using the finite incoming values; any input tending to $-\infty$ has nonpositive inclusion advantage eventually. MTP makes this simultaneous at all uncovered core vertices.
+
+Write $a\ge b\ge c\ge\cdots$ for the finite inputs, padding with $-\infty$. Then $G=(a+b)_+$ and
+\begin{equation}\label{rigid}
+ a+b>0\ \Longrightarrow\ a+c\le0,\qquad
+ (x_i-z_i)+(x_j-z_j)\le-2\quad(i\ne j).
+\end{equation}
+In fact, only members of a maximizing pair can have positive inclusion advantage, each at most $G$. If $a+c>0$, excluding the second member retains a strictly positive score, so the two advantages cannot sum to $2G$. The second assertion follows by putting $S=\{i,j\}$ in \eqref{slack} with right side zero.
+
+If $x_i-z_i\ge0$, the inputs other than $i$ contain no pair with positive sum. Otherwise, writing $A\ge B$ for their two largest, \eqref{rigid} forces $x_i\le -A$ (deleting any member of a positive maximizing pair precludes another such pair). Then $x_i-z_i=x_i-1+B<0$. Thus in this case
+\begin{equation}\label{direction}
+ z_i=1+\max_{j\ne i}x_j,\qquad x_i\ge z_i,\qquad z_j\le1+x_i\quad(j\ne i).
+\end{equation}
+
+On a putative uncovered core ray $v_0,v_1,\ldots$ let $f_i,b_i$ be the two messages on edge $v_i v_{i+1}$ in the forward and backward directions and let $D_i=f_i-b_i$. By \eqref{rigid}, $D_i\ge D_{i-1}+2$. Eventually $D_{i-1}\ge0$, so by \eqref{direction} we have $f_i\le f_{i-1}+1$ and all inputs to $v_i$ other than from its predecessor are at most
+\[
+ b_{i-1}-1=f_{i-1}-D_{i-1}-1\le C-i
+\]
+for some path-dependent constant.
+
+Choose an integer $H>0$ so large that $u=\PP(M\le-H)$ satisfies $\alpha=\phi'(u)<1$, using \eqref{extinct}. The expected number of length-$\ell$ downward paths in a forward tree for which every unchosen child at every step has message at most $-H$ is $\alpha^\ell$. Indeed the chosen child subtree is independent of the other inputs, giving the factor $\E[Nu^{N-1}]$ per step, finite even for infinite mean offspring. Thus almost surely no such infinite path starts at any forward vertex, by conditioning on each generation and taking a countable union. Every ray eventually goes downward, excluding the proposed ray.
+
+On survival there is almost surely a core: given survival in a forward branch the chance of just one surviving child is $\phi'(q)<1$, and its surviving subtree has the same conditional law. The core is connected and every branch leaving it is finite. Local finiteness now excludes all infinite uncovered components.
+
+\section{An exponential moment for the residual size}
+
+Call a forward vertex \emph{passable} if its top two child inputs satisfy $a+b\le0$, with the same padding convention. Its message is then $1+a$ and at most one child input is positive. Let $W$ count the root component consisting of passable vertices in a forward tree, with zero if the root is not passable. Its depth approximations satisfy
+\[
+ W_0=0,\qquad W_{n+1}=\ind_{\{\text{passable}\}}\Big(1+\sum_i W_{n,i}\Big).
+\]
+The pairs $(M_i,W_{n,i})$ on the child branches are independent with identical laws.
+
+\begin{lem}
+For some $\lambda>0$, $\E e^{\lambda W}<\infty$ and
+$\E[e^{\lambda W}\ind_{\{M\le0\}}]<1$.
+\end{lem}
+\begin{proof}
+Set $r_t=\PP(M\le t)$, $A_n(t)=\E[e^{\lambda W_n}\ind_{\{M\le t\}}]$ and $U_n(t)=A_n(t)-r_t$. We have $r_0<1$: otherwise all vertices are passable and the essential supremum, finite since there is positive survival probability, contradicts the recursion $M=1+a$.
+
+Use $H,u$ from the preceding section. At a passable vertex with $M\le-H$ all child inputs are at most $-H-1$. Bounding the nonnegative excess $e^{\lambda W_{n+1}}-1$ on the larger event that they are all at most $-H$ yields
+\[
+ U_{n+1}(-H)\le e^\lambda\phi(u+U_n(-H))-\phi(u).
+\]
+Since $\phi'(u)<1$, we may choose arbitrarily small $v>0$ and then sufficiently small $\lambda>0$ so that
+\[
+ u+v<1,\qquad e^\lambda\phi(u+v)-\phi(u)\le v,\qquad
+ e^\lambda\phi'(u+v)<1.
+\]
+Hence $\sup_n U_n(-H)\le v$. For integers $-H<t\le0$ the same argument gives
+\[
+ U_{n+1}(t)\le e^\lambda\phi(A_n(t-1))-\phi(r_{t-1}).
+\]
+Since all $r_t\le r_0<1$ in this range, finite induction by continuity gives $\sup_n U_n(t)\to0$ as $\lambda\downarrow0$. Fix $\lambda$ small enough that $a_0=\sup_n A_n(0)<1$.
+
+For $1\le t\le H+1$ at most one child at a passable vertex is positive and its input is at most $t-1$ on $\{M\le t\}$. Thus
+\[
+ A_{n+1}(t)\le 1+e^\lambda\{\phi(a_0)+A_n(t-1)\phi'(a_0)\}.
+\]
+Again finite induction bounds these expressions uniformly in $n$. Finally if passable and $M>H+1$, exactly one child has input above $H$ and all others have input below $-H$. Therefore $B_n=\E e^{\lambda W_n}$ satisfies
+\[
+ B_{n+1}\le\sup_m A_m(H+1)+1+e^\lambda\phi'(u+v)B_n .
+\]
+The last coefficient is strictly below one. Apply monotone convergence.
+\end{proof}
+
+Orient each edge of the finite uncovered core components in the direction with larger message, using independent continuous vertex labels to break ties. By \eqref{rigid} each vertex has indegree at most one. Each component therefore has exactly one source, called its center, and all edges point outward. Away from the center, the incoming edge and \eqref{direction} make the vertex passable relative to its parent. The finite branches off the core are also passable. The center has at most two positive inputs by \eqref{rigid}. Consequently, when $o$ is a center, $Z_o\le1+\sum_i W_i$. Dropping the center condition except for the number of positive inputs gives
+\[
+ \E[\ind_{\{o\text{ center}\}}e^{\lambda Z_o}]
+ \le e^\lambda\big[P(A)+BP'(A)+B^2P''(A)/2\big]<\infty ,
+\]
+where $A=\E[e^{\lambda W}\ind_{\{M\le0\}}]<1$ and $B=\E[e^{\lambda W}\ind_{\{M>0\}}]$. Independence is used only after dropping the conditioning. Send mass $e^{\lambda Z_o/2}$ from every vertex of such a residual component to its center. The size factor at the receiver is absorbed by $\sup_{m\ge1}m e^{-\lambda m/2}<\infty$.
+
+On an infinite tree, a residual component missing the core is an entire finite branch attached to a covered core vertex. Sending the same mass to its attachment bounds the expected receipt by
+$d\,\E[\ind_{\{\text{extinction}\}}W e^{\lambda W/2}]<\infty$.
+On a finite tree all root branches are extinct, so the contribution to the exponential moment at exponent $\lambda$ is at most $e^\lambda P(A)$. This proves Theorem~\ref{main}. The message subsequence can be fixed before joining any optimum, and the bounds use only this common marginal, so the constants are uniform over optimizers.
+
+\section{A sharp degree bound}
+
+\begin{prop}\label{degree}
+For any unimodular tree of maximum degree at most $b\ge3$,
+\[
+ \Sigma\ge\max\{0,(\E D-2)/(b-2)\}.
+\]
+This is sharp given only the mean and degree bound.
+\end{prop}
+
+\begin{proof}
+At a core vertex with core degree $h$, choose a uniform pair of core edges with probability $h/b$ and otherwise the empty set. Off the core choose nothing. Each core edge has marginal $2/b$ at both ends, so gluing realizes coverage $\E h/b$, where $h=0$ off the core. Orient each noncore edge toward the core, toward the end in a one-ended tree, or toward a uniformly chosen vertex in a finite tree. Each off-core vertex sends along at most one edge, each noncore edge is oriented once. MTP gives
+\[
+ \E D-\E h\le2\PP(o\notin\mathrm{core}),\qquad
+ \E h\le b\PP(o\in\mathrm{core}).
+\]
+Combining yields the bound.
+
+For means at least two mix the regular tree of degree $b$ with uniformly rooted long finite paths at the required mean and let the path lengths tend to infinity. Means below two are realized by mixtures of finite paths. Even with infinite trees only, mix the regular tree with the local limit of a uniform vertex in deeper and deeper complete $(b-1)$-ary trees. The latter has mean two and one end: height above the leaves has a geometric tail and only the direction of the ancestors is infinite. Its unimodularity follows from local convergence.
+\end{proof}
+
+For infinite trees alone this gives the degree-independent function $f(x)=\max(0,3x-2)$ at $x=\E D/b$ in \cite[Question 1.12]{bsv}, including $b=2$ where MTP rules out a ray and only the double ray remains. If finite trees and $b=2$ are both allowed there is no such uniform function tending to one, by long finite paths.
+
+\section{Spectral atoms of large complexity}
+
+Let $\mu$ be the expected spectral measure of the adjacency operator at the root, with atomic and nonatomic parts $\mu_{\at},\mu_{\nc}$. Essential self-adjointness holds by \cite[Proposition 1.4]{bsv}; we recall a dimension argument below. For real $t$, let $\tau(t)$ be the least order of a finite tree having eigenvalue $t$, or infinity if there is none. See also Salez \cite{salez} on spectral atoms and tree complexity.
+
+\begin{thm}\label{atom}
+For supercritical UGW trees,
+\[
+ \mu_{\at}\{\tau\ge n\}\le\PP(Z_o\ge n)\le C e^{-cn}
+\]
+when the ensemble is optimal. The same exponential bound holds for the mass of atoms of algebraic degree at least $n$. If $\PP(D=1)\PP(D=2)>0$, both tails are at least $e^{-C'n}$ for all large $n$. The exponential bounds persist for the expected spectral measure conditional on survival.
+\end{thm}
+\begin{proof}
+By \cite[Theorem 1.5]{bsv}, each atom is bounded by the expected mass at that point for the residual root tree, counting a covered root as zero. This theorem has no uniform degree bound. Sum over the countable set of relevant atoms and use Theorem~\ref{main}. Algebraic degree cannot exceed tree order. Also every finite tree of order $m$ has a symmetric spectrum and trace of the squared adjacency equal to $2(m-1)$, so $\tau(t)\ge1+t^2$. Thus the high-energy atomic tail is at most Gaussian. Conditioning on survival costs at most the reciprocal survival probability.
+
+For the lower bound choose $b\ge2$ with $\PP(N=b)>0$. Start with the root a leaf, then a path to a branching point at distance $m$ with all intermediate vertices having one child. Give the branching point $b$ children, the first starting a path of $m$ vertices terminating in a leaf and the second having an infinite forward tree. Use an independent ordering of children. This event has probability at least $e^{-O(m)}$. The two paths of $m$ vertices excluding the branch point support opposite sine eigenvectors with eigenvalue $t=2\cos(\pi/(m+1))$, extended by zero elsewhere. The branch point cancels. The normalized squared root coordinate is
+$\sin^2(\pi/(m+1))/(m+1)\ge c_0(m+1)^{-3}$.
+By Bertrand's postulate take $m+1$ prime strictly between $2n$ and $4n$. The real cyclotomic degree of $t$ is $m/2\ge n$. This proves both lower bounds, also under survival.
+\end{proof}
+
+\section{High-energy mass}
+
+\begin{thm}\label{energy}
+For any UGW law of finite mean and $0<\ep<1/2$ there is a constant $c_\ep>0$ such that, for all large $x$,
+\begin{align*}
+ \PP(D>(1+\ep)x^2)-e^{-c_\ep x^2}
+ &\le \mu((x,\infty))\\
+ &\le \PP(D>(1-\ep)x^2)+e^{-c_\ep x^2}.
+\end{align*}
+\end{thm}
+
+\paragraph{Dimension and domains.}
+For an invariant closed random subspace of $\ell^2(V)$ define its dimension to be the expected root diagonal of its orthogonal projection. A bounded equivariant injection into another such space implies the corresponding dimension inequality. Indeed, extend the map by zero on the orthogonal complement and take its polar partial isometry $U$. MTP for squared matrix entries equates expected diagonals of $U^*U$ and $UU^*$, and the final projection is dominated by the target projection.
+
+For clarity, the adjacency $A$ on finitely supported vectors has deficiency spaces $\ker(A^*\pm i)$. Restriction of either space to the set of vertices of degree greater than $R$ is injective: a vector vanishing there would restrict to an eigenvector with nonreal eigenvalue on the remaining bounded-degree induced forest, whose adjacency is bounded self-adjoint. Each deficiency dimension is therefore bounded by $\PP(D>R)\to0$. Its projection has zero diagonal at the root and then everywhere by MTP, proving essential self-adjointness. The projections are measurable: the deficiency conditions are countably many coordinate equations, each with a finite row, and their orthogonal complements are closed spans of those rows (with complex conjugation). One may use auxiliary independent continuous labels for a measurable enumeration, then project by increasing finite spans. Spectral projections for the closure follow also from bounded-degree truncations, which agree eventually on each finitely supported vector and hence converge in strong resolvent sense. Below, $A$ denotes this closure.
+
+A symmetric weighted forest with squared incident weights summing to at most $R^2$ at every vertex has norm at most $2R$. Root each component arbitrarily. The operator from children to parents has disjoint row supports and norm at most $R$; add its adjoint.
+
+\begin{proof}[Proof of Theorem~\ref{energy}]
+Fix $\eta>0$ sufficiently small that
+\[
+ \sqrt{1-\ep}+2\eta<1,\qquad
+ 2\sqrt{1-\eta^2}-4\eta>1+1/(1+\ep).
+\]
+Call vertices of degree above $\eta^2 x^2$ high, all others low. A private leaf of a high vertex is a low neighbor adjacent to no other high vertex; edges between low vertices are immaterial. A high vertex $v$ is bad if more than $\eta^2D_v$ neighbors are not private, where $D_v$ is its degree. Conditional on a high root's degree, these failures are independent with common probability $\rho_x\to0$, since the first two forward generations are almost surely finite. The binomial bound $2^{D_o}\rho_x^{\eta^2D_o}$ shows that the root is bad with probability at most $e^{-c_\ep x^2}$ for large $x$.
+
+For the upper bound delete bad vertices and those above $(1-\ep)x^2$ in degree. The private stars left have disjoint supports and combined norm at most $\sqrt{1-\ep}\,x$. All remaining edges have residual degrees at most $\eta^2 x^2$ at both high and low vertices, so their norm is at most $2\eta x$. The induced operator has norm below $x$. Restriction of $\ran\ind_{(x,R]}(A)$ to the deleted vertices is injective: a vector vanishing there has quadratic form equal to its induced-forest form, by the coordinate equations, contrary to its spectral support unless zero. Compare dimensions and send $R$ to infinity.
+
+For the lower bound use as centers the nonbad vertices with $D_v>(1+\ep)x^2$. To each attach the vector with coefficient $x/\sqrt{D_v}$ at $v$, coefficient $1/\sqrt{m_v}$ at each of its $m_v$ private leaves, and zero elsewhere. Supports are disjoint. For a finite linear combination $f$ with coefficients $u_v$,
+\[
+ \|f\|^2\le (1+1/(1+\ep))\sum_v|u_v|^2 .
+\]
+The private stars contribute at least $2x\sqrt{1-\eta^2}\sum_v|u_v|^2$ to the adjacency form. Low-low edges cost at most $2\eta x\sum_v|u_v|^2$ by the forest estimate. On the coefficient space, center-center edges have weights $x^2/\sqrt{D_vD_w}$. Their squared row sums are at most $\eta^2x^2$ because there are at most $\eta^2D_v$ such neighbors. Their cost has the same bound. No other edge contributes. Thus the Rayleigh quotient is uniformly above $x$.
+
+First take only centers with all degrees within distance two at most $R$. On the resulting trial space adjacency acts boundedly, by the row and column bounds on the support and its neighbors. Closedness extends the calculation to all square-summable coefficients. Projecting the trial vectors into $\ran\ind_{(x,\infty)}(A)$ gives a bounded equivariant injection from the coefficient space. Compare dimensions and send $R$ to infinity. This proves the lower bound.
+\end{proof}
+
+\begin{thm}
+In the supercritical case suppose $F(y)=\PP(D>y)$ is regularly varying, with finite mean degree as above. Then
+\[
+ \mu_{\nc}((x,\infty))\sim\mu((x,\infty))\sim F(x^2),\qquad
+ \mu_{\nc}(\{|t|>x\})\sim 2F(x^2).
+\]
+For the nonatomic part conditional on survival, divide these equivalents by the survival probability. Even if only $-\log F(y)=o(y)$ is assumed, the proportion of the high-energy mass due to atoms tends to zero.
+\end{thm}
+\begin{proof}
+Divide Theorem~\ref{energy} by $F(x^2)$ and let $\ep$ decrease to zero. Theorem~\ref{atom} and $\tau(t)\ge1+t^2$ make the atoms negligible, even relative to the lower bound under the weaker hypothesis. Bipartiteness gives symmetry. Extinction contributes a countable mixture of finite trees and hence only atoms.
+\end{proof}
+
+These conclusions concern the expected measure. Nonatomicity here asserts neither absolute continuity nor absence of localization on individual trees.
+
+\begin{thebibliography}{9}
+\bibitem{bls} C. Bordenave, M. Lelarge and J. Salez.
+\emph{Matchings on infinite graphs}. \href{https://arxiv.org/abs/1102.0712}{arXiv:1102.0712}.
+\bibitem{bsv} C. Bordenave, A. Sen and B. Vir\'ag.
+\emph{Mean quantum percolation}. J. Eur. Math. Soc. \textbf{19} (2017), 3679--3707.
+\href{https://doi.org/10.4171/JEMS/750}{doi:10.4171/JEMS/750}.
+\bibitem{salez} J. Salez.
+\emph{Spectral atoms of unimodular random trees}. \href{https://arxiv.org/abs/1609.09374}{arXiv:1609.09374}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

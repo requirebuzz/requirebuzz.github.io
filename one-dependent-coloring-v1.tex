@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{1.6em}\raggedbottom
+\title{One-dependent colorings on every bounded-degree graph}
+\author{requirebuzz}\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every degree bound, sufficiently many colors suffice for a proper one-dependent coloring on every finite or countably infinite graph. A single choice of laws is consistent under passage to induced subgraphs, is invariant under graph isomorphisms and color permutations, and gives every proper finite pattern positive probability. The law has an isomorphism-equivariant finitary coding from independent vertex labels with any prescribed exponential moment of its coding radius, if the palette is allowed to grow. We prove a hypergraph correspondence version by the same construction.
+\end{abstract}
+\begin{theorem}\label{thmain}
+Fix positive \(d,\lambda\) and \(r\ge2\). Let \(F\) be a finite or countably infinite hypergraph with edge sizes in \([2,r]\) and vertex incidence degree at most \(d\). At an incidence \(ev\), let a permutation \(\sigma_{ev}\) of \(q\) colors be given. A coloring is proper if the transformed colors are not all equal on any edge. For sufficiently large \(q=q(d,r,\lambda)\), there is a proper coloring law consistent under induced restriction and equivariant under isomorphisms of the decorated hypergraph. It is one-dependent in the graph connecting vertices in a common hyperedge: sets at distance at least two have independent restrictions. Every proper coloring of a finite induced subhypergraph has positive probability. The same law is an equivariant finitary factor of independent vertex labels with \(\mathbb E e^{\lambda L_v}\) uniformly bounded, where \(L_v\) is its coding radius. Without decorations the law is invariant under all color permutations.
+\end{theorem}
+For ordinary graphs take \(r=2\) and all permutations the identity. This improves the dependence distance rather than the number of colors. See Liggett--Tang \cite{lt} for the regular-tree question and Timár \cite[Theorems 1--2]{timar} for dependence ranges two and four in related settings. Jin \cite{jin} has a one-dependent construction for regular trees. The construction below uses a related word-space and tensor idea; the positivity estimate is formulated for hypergraphs with cycles, and induced consistency and finitary sampling are part of the result.
+
+We use
+\[
+ B=1+d(r-1),\quad \rho=2Be^\lambda,\quad
+ \eta=(1+\sqrt2)^d/\sqrt q,\quad a=2^{d+1}\eta .
+\]
+Assume \(\eta\le1/2\) and \(e\rho a\le(4B^2)^{-1}\).
+
+\section{The word tensors}
+Let \(H\) be the real \(\ell^2\) space on finite words without consecutive equal letters, including the empty word, with empty coordinate \(o\). For color \(c\), let \(P_c\) project onto words not starting with \(c\), including the empty word, and let \(S_c\) prepend \(c\) on this subspace and vanish on its orthogonal complement. Write \(Q_c=(I+S_c)P_c\) and \(D_c=Q_c-I\). On the pair \((w,cw)\), \(Q_c\) maps \((x,y)\) to \((x,x)\); \(D_c\) maps it to \((0,x-y)\). Their norms are \(\sqrt2\), and the images of the \(D_c\) for distinct \(c\) are mutually orthogonal. The empty-coordinate functional \(\epsilon\) satisfies \(\epsilon Q_c=\epsilon\).
+
+For \(0\le k\le d\) set
+\[
+ A_k=\frac{1}{q}\sum_c Q_c^{\otimes k},\qquad
+ T_{k,c}=Q_c^{\otimes k}A_k^{-1}o^{\otimes k}.
+\]
+For \(k=0\) both are \(1\). For \(k\ge1\), expand each tensor product using \(Q_c=I+D_c\). For any nonempty set of legs assigned \(D_c\), the resulting operators for distinct \(c\) have orthogonal ranges. The norm of their average is at most \(2^{|J|/2}/\sqrt q\). Summing gives \(\|A_k-I\|\le\eta\). Hence \(A_k\) is invertible by a Neumann series. With \(b_c=o+e_c\), put \(R_{k,c}=T_{k,c}-b_c^{\otimes k}\); then
+\[
+ \frac1q\sum_c T_{k,c}=o^{\otimes k},
+ \qquad \|R_{k,c}\|_2\le2^{k/2}\eta/(1-\eta).
+\]
+Applying \(\epsilon\) on one leg intertwines \(A_k\) with \(A_{k-1}\), hence also their inverses and the corresponding \(T\) and \(R\). The tensors are unchanged by permutations of legs and transform naturally under color permutations.
+
+\section{Contraction and consistency}
+At vertex \(v\) put \(T_{\deg v,x_v}\). Apply \(\sigma_{ev}\) letterwise on its leg for \(e\). For every edge \(e\) choose one word \(w_e\), use it as the coordinate on all legs of \(e\), multiply all vertex entries and also \(\prod_e(-1)^{|w_e|}\), then sum over the choices of words to define \(Z_F(x)\). The sum is absolutely convergent. To see this, sum first over an edge variable \(w_e\), holding all other variables fixed. Hölder with the number of incident legs as the exponent, followed by \(\ell^h\le\ell^2\) for \(h\ge2\), replaces each incidence factor by its partial \(\ell^2\) norm without affecting other factors. Iteration over the edge variables yields an upper bound by the product of all full vertex \(\ell^2\) norms. One may first truncate and then use monotone convergence for absolute values.
+
+If the transformed colors at an edge all equal \(c\), pair its words \(w,cw\). Each tensor coordinate has the same value on the pair because of \(Q_c\), while the sign changes. Therefore improper colorings have \(Z_F(x)=0\). Averaging the color at a vertex puts the vacuum on all its legs. On every incident edge this forces the empty coordinate on its other legs; deleting those legs gives exactly the tensors on \(F-v\). Thus \(q^{-|V|}Z_F(x)\) sums under restriction to the corresponding quantity for the induced restriction. It factors over disjoint hypergraphs. It remains to prove positivity.
+
+\section{Positive weights and locality}
+For a proper \(x\), replace every \(T=b^{\otimes k}+R\) by \(b^{\otimes k}+zR\), and call the resulting polynomial \(Z_F(x;z)\). Call a vertex selecting \(R\) a defect. A defect-free edge contributes \(1\), because the intersection of the supports of the individual \(b\) vectors then consists only of the empty word. The contribution of a defect set factors over its components in the graph of common hyperedges. Distinct components have no common edge, and nondefect vertices have pure product tensors. Consequently \(Z_F(x;z)\) is a polymer sum over pairwise separated connected vertex sets \(S\), with activities \(z^{|S|}w(S)\). These depend only on the incident edges and their colors. They satisfy \(|w(S)|\le a^{|S|}\): at edges with two or more defects the nondefect coordinates are bounded by one, and at edges with one defect they supply an extra one-leg factor of norm at most \(\sqrt2\). Apply the preceding absolute contraction bound, with at most \(d|S|\) such extra legs, and \(\|R\|_2\le2^{d/2}\eta/(1-\eta)\).
+
+Allow defects only in \(U\) and keep the same background, writing the sum as \(Z_U\). For \(|z|\le\rho\), we claim \(Z_U\ne0\) and, for \(v\in U\),
+\[
+ |Z_U/Z_{U-v}-1|\le(2B)^{-1}.
+\]
+Induct on \(|U|\), starting with \(Z_\varnothing=1\). The term in the difference for a connected set \(S\ni v\) multiplies its activity by \(Z_{U\setminus N[S]}/Z_{U-v}\). Removing at most \(B|S|\) vertices in sequence bounds this ratio by \((1-1/(2B))^{-B|S|}\le e^{|S|}\). There are at most \(B^{2(s-1)}\) connected sets of size \(s\) containing \(v\), by a fixed traversal of a spanning tree. Summing a geometric series bounds the difference by \(1/(3B^2)\le1/(2B)\). This proves the claim, and real positivity at \(z=1\) follows from \(Z_U(0)=1\) and the absence of zeros on the interval. Consistency now gives probability laws. For sets at distance two or more their joint induced hypergraph has no joining edge, which proves independence for finite sets and then for arbitrary sets. Countable extension follows by the Kolmogorov extension theorem.
+
+For a finite induced hypergraph of already colored vertices plus \(v\), adding a proper proposed color \(c\) has conditional probability \(q^{-1}\exp(\ell(z)|_{z=1})\), where
+\[
+ \ell(z)=\log Z_F(x;z)-\log Z_{F-v}(x_{-v};z).
+\]
+Take analytic logarithms vanishing at zero. Forbid defects in \(N_F[v]\) on both sides; the remaining background activities coincide. Restoring the defect permissions takes at most \(2B\) ratios as above, giving \(|\ell|\le2\) on \(|z|\le\rho\). The coefficient of \(z^k\) depends only on colored vertices and edges within distance \(k+1\) of \(v\). Indeed one can give every activity a separate formal variable. A monomial in the logarithm cannot have a support that splits into mutually compatible groups, as setting other variables to zero then factors the polynomial. The union of the polymer supports in a surviving monomial is connected, of size at most \(k\); to survive the difference it must touch \(N[v]\). One further layer suffices for all data on incident edges. Distances may be measured in the ambient graph of common hyperedges. If \(p_n(c)\) uses only previously colored vertices within distance \(n\) and \(p(c)\) uses them all, the radius bound and the geometric tail from Cauchy's estimate give
+\begin{equation}\label{local}
+ |p_n(c)-p(c)|\le 8e^2 \rho^{-n}/q,\qquad n\ge1 .
+\end{equation}
+Here the logarithmic coefficients agree through degree \(n-1\). On the real interval the exponential is \(e^2\)-Lipschitz for the two logarithms, and the tested coloring is improper if and only if it already violates a local incident edge, in which case both probabilities are zero.
+
+\section{Sampling by local queries}
+Provide each vertex with independent continuous priority, auxiliary sampling randomness and an integer \(N_v\) independent of the priority, with \(\mathbb P(N_v>n)=h_n=\min(1,8e^2\rho^{-n})\) for \(n\ge1\), and \(h_0=1\). In a finite graph we generate colors in increasing priority order. Write
+\[
+ b_n(c)=\max(0,p_n(c)-8e^2\rho^{-n}/q).
+\]
+By \eqref{local}, \(b_n(c)\le p(c)\); also \(\sum_c b_n(c)\ge1-h_n\) since \(p_n\) is a probability distribution. Starting with \(s_0(c)=0\), add a mass of \(h_{n-1}-h_n\) proportionally to the nonnegative slack \((b_n(c)-s_{n-1}(c))_+\), or add none if the increment is zero. The total slack is at least the increment. Induction gives \(s_n(c)\le p(c)\) and \(\sum_c s_n(c)=1-h_n\); therefore \(s_n(c)\to p(c)\). Given \(N_v=n\), draw from the normalized increment \(s_n-s_{n-1}\). Mixing over \(N_v\) yields \(p\) exactly. The previous colors within distance \(N_v\) suffice. An independent random ordering of colors may be used for symmetric implementation.
+
+Query all lower-priority vertices in this finite ball around \(v\), then recursively do the same for queried vertices. For a fixed path through \(m\) queries, strictly decreasing priorities have probability \(1/(m+1)!\) if all vertices are distinct and zero otherwise. Independently, the radii cover the jumps. The number of possible vertices at distance \(j\) is at most \(B^j\). If \(D\) is the sum of jump lengths plus the last queried radius, the sum of \(\mathbb E e^{\lambda D}\) over all admissible query paths, including zero jumps, is at most
+\[
+ \mathbb E e^{\lambda N_v}\sum_{m\ge0}\frac{K^m}{(m+1)!},
+ \qquad K=\sum_{j\ge1}B^je^{\lambda j}h_{j-1}<\infty .
+\]
+The first factor is also finite since \(\rho=2Be^\lambda\). This finite weighted sum implies a finite query set almost surely and an exponential moment for the maximum inspected distance. If the local graph representation requires one extra layer to read adjacency, increase the coding radius by one. Finite induced exhaustions, with the same labels, eventually contain all queried balls, including all hyperedge vertices on the paths determining those balls. Their generated colors then agree at the root; restriction consistency identifies the limiting law. The construction uses only local structure and labels and hence is equivariant. This proves Theorem~\ref{thmain}.
+
+\section{Sparse correspondence constraints}
+The same argument works if the forbidden tuples on one edge are injective in each coordinate, not necessarily a full correspondence. At each incidence restrict its word leg to the colors appearing in a forbidden tuple, and identify its letters by that tuple's index. This operator is a coordinate restriction followed by relabeling and has norm at most one. The empty word is preserved, and the cancellation for a forbidden tuple still pairs empty-leading complements with prepending the specified tuple index; the projection \(Q_c\) pairs exactly those two coordinates. The positivity argument only needs that the nondefect supports have no common nonempty word for a proper tuple. Vertex-dependent list sizes are allowed by using the reciprocal local palette size in the local average; the estimates use the minimum size. If for each position a color occurs in at most \(m\) forbidden tuples, form an auxiliary graph on these tuples with edges between tuples sharing a coordinate value at the same position. It has maximum degree at most \(r(m-1)\), so greedily partition the tuples into at most \(1+r(m-1)\) partial correspondences. Enforce each as a parallel hyperedge and replace \(d\) by \(d(1+r(m-1))\). A specified partition is treated as decoration; otherwise an independent randomized greedy order on each edge makes the average law equivariant. Edge labels can be generated from independent vertex-label stacks: use the minimum marked endpoint and assign distinct coordinates to its owned edges in the order of their sorted endpoint marks. Conditional on the marks these labels are independent, and their conditional law does not depend on the marks. The additional radius for deriving edge labels is bounded.
+
+\begin{thebibliography}{9}
+\bibitem{lt} T.~M.~Liggett and W.~Tang, \emph{One-dependent colorings of the star graph}, \href{https://arxiv.org/abs/1804.06877}{arXiv:1804.06877}.
+\bibitem{timar} A.~Timár, \emph{Finitely dependent random colorings of bounded degree graphs}, \href{https://arxiv.org/abs/2402.17068}{arXiv:2402.17068}.
+\bibitem{jin} K.~Jin, \emph{Symmetric one-dependent colorings of regular trees}, \href{https://clopen.solutions/OP-00768/}{AIM problem 583, public solution manuscript}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

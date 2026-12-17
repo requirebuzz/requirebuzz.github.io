@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.07in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\lo}{\underline{\dim}_{\mathrm B}}
+\newcommand{\up}{\overline{\dim}_{\mathrm B}}
+\newcommand{\hd}{\dim_{\mathrm H}}
+\newcommand{\pd}{\dim_{\mathrm P}}
+\newcommand{\ld}{\underline{\dim}_{\mathrm P}}
+\newcommand{\ad}{\dim_{\mathrm A}}
+\newcommand{\eps}{\varepsilon}
+\title{The joint range of six fractal dimensions\\of Cartesian products}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Which dimension data can one prescribe simultaneously for Cartesian products of compact subsets of the line, allowing a factor to appear more than once? We give finite rational linear tests for the joint range of Hausdorff, packing, lower packing, lower and upper box, and Assouad dimensions. Every feasible vector is attained, and finite feasibility suffices for countably many prescriptions. A separate construction realizes power profiles on every subset of positive outer measure and gives both strict inequalities asked about by Zindulka for the countably modified productive Hausdorff dimension on a single compact set.
+\end{abstract}
+
+\section{The realization problem}
+For nonempty compact sets $E_i\subseteq[0,1]$ and nonzero finite vectors of multiplicities $t=(t_i)$ with nonnegative integer entries, write
+\[
+ X_t=\prod_i E_i^{t_i},\qquad
+ (h_t,q_t,p_t,\ell_t,u_t,a_t)
+ =(\hd,\ld,\pd,\lo,\up,\ad)(X_t).
+\]
+We use the sup metric. Our lower packing dimension is the modified lower box dimension, also called the Hewitt--Stromberg dimension:
+\[
+ \ld X=\inf_{X=\bigcup_j A_j}\sup_j\lo A_j,\qquad
+ \pd X=\inf_{X=\bigcup_j A_j}\sup_j\up A_j .
+\]
+The covers are countable and need not be increasing; the second formula is the usual characterization of packing dimension. The distinction from a directed cover is important \cite{zp}.
+
+\begin{theorem}\label{main}
+For every nonempty finite list $T$ of types the joint range of these six dimensions is a closed rational polytope. The tests in Section~\ref{tests} give an explicit finite description with auxiliary variables. One may prescribe just some of the entries. For countably many factors and countably many finite products, every prescription whose finite parts are realizable is realizable.
+\end{theorem}
+
+Wei, Wen and Wen \cite{www} give sharp examples for individual two-factor dimension inequalities. Fraser \cite{fraser} proves projection inequalities for several dimensions. Our question is an inverse problem specifically for products. Even for powers of one set, a single list of allowed binary positions is inadequate: the number of free bits in such a power would simply multiply by the exponent. Here the positions can also depend on the prefix of a code for the point. The upper estimates exploit different kinds of synchronization: for Hausdorff dimension the covering depth can vary with the current prefix; lower packing needs a common depth on a whole piece of a countable cover.
+
+\section{Finite tests}\label{tests}
+Take $d$ colors corresponding to the factors, let $|t|=\sum_i t_i$, and put $M=\max_{t\in T}|t|$. Require
+\[
+ 0\le h_t\le q_t\le p_t\le u_t\le a_t\le |t|,
+ \qquad q_t\le\ell_t\le u_t.
+\]
+A \emph{kind} is a pair $(J,t)$ with $J\in\{H,P,L\}$ and $t\in T$. A group of this kind has $t_i$ distinct slots of color $i$; copies preserve the ordering of slots. For a set $S$ of slots write $\tau(S)$ for its color counts, and $r(S)=\sum_{v\in S}r_v$. Vector comparisons are coordinatewise.
+
+\paragraph{Common constraints.}
+Each test gets fresh variables $b_i$ and $r_v$. On the array of groups for that test impose
+\begin{align}
+ &0\le r_v\le b_{i(v)}\le 1,\quad 0\le b_i\le1,\quad
+ \ell_t\le t\cdot b\le u_t\quad(t\in T), \label{box}\\
+ &r(G)\ge h_t\quad(G\text{ of kind }(H,t)),\qquad
+ r(G)\ge q_t\quad(G\text{ of kind }(L,t)),\label{witness}\\
+ &r(S)\le p_t\quad(t\in T,\ \tau(S)\le t).\label{mix}
+\end{align}
+Here $i(v)$ is the color of $v$. In \eqref{mix} any slots can be mixed across groups.
+
+\paragraph{First array.}
+Take $2M+1$ groups of each kind. Test the following targets \emph{separately}, in addition to the common constraints.
+\begin{enumerate}
+\item For each $t$, test $t\cdot b=\ell_t$ and, separately, $t\cdot b=u_t$.
+\item For each group $G$ of kind $(P,t)$, test $r(G)\ge p_t$.
+\item For each $t$ and $U$ with $\tau(U)\le t$, test $r(U)\le h_t$. In this test only, replace the lower bound in \eqref{witness} for every $L$ group meeting $U$ by the requirement that all its slots have rate zero.
+\end{enumerate}
+
+\paragraph{Second array: the lower packing tests.}
+For each $t,U$ as in item 3, give each group meeting $U$ a separate special kind inheriting its former label and type. Make $M$ copies of each special kind and $M$ of each original kind. Use \eqref{box}--\eqref{mix} without exceptions, requiring identical rates in corresponding slots of all copies of each kind. Require $r(U)\le q_t$, using one copy of each special kind to reconstruct $U$. The rates of the original kind need not match those of its special kinds.
+
+\paragraph{Local tests.}
+For each $t$ require a separate $c\in[0,1]^d$ with
+\[
+ t\cdot c=a_t,\qquad s\cdot c\le a_s\quad(s\in T).
+\]
+These are all the tests. They form a bounded finite rational linear system before projection. We claim no efficiency for its size.
+
+\section{Extracting feasible rates}
+Use half-open dyadic cells of depth $n$, assigning the endpoint $1$ to the last interval. Let $N_n(A)$ count cells meeting $A$, with logarithms to base two. Lower and upper box dimensions are the lower and upper limits of $n^{-1}\log N_n(A)$. Closing a piece increases the count by at most a dimension-dependent factor. Hence when covering a compact space for either modified dimension we can use relatively closed pieces. The elementary dimension bounds in Section~\ref{tests} follow from these descriptions, countable stability of Hausdorff dimension and the Assouad covering bound.
+
+\begin{lemma}\label{information}
+For a Borel probability on a compact $Y\subseteq[0,1]^k$, write $I_n(y)$ for minus the logarithm of the mass of the cell containing $y$. Almost surely
+\[
+ \liminf_n I_n(y)/n\le\hd Y,\qquad
+ \limsup_n I_n(y)/n\le\pd Y.
+\]
+For any $\eps>0$ one can choose a probability with lower limit at least $\hd Y-\eps$ almost surely, or another with upper limit at least $\pd Y-\eps$ almost surely.
+\end{lemma}
+\begin{proof}
+If the first inequality failed, a positive mass piece would have cell masses at most $2^{-ns}$ for all sufficiently large $n$ with a common threshold and some $s>\hd Y$. This contradicts the mass distribution bound: any set of diameter at most $2^{-n}$ meets a bounded number of such cells. For the second inequality cover by closed pieces of upper box dimension below $s>\pd Y$. On each piece, for large $n$ the total mass in intersecting cells of mass less than $2^{-n(s+\eps)}$ is at most $2^{-n\eps}$. Apply Borel--Cantelli, then take countable limits.
+
+Frostman's lemma on the compact Euclidean set gives the lower-limit witness. For the upper-limit witness choose $0<s<s'<\pd Y$ with $s>\pd Y-\eps$ if the desired bound is positive; otherwise a point mass suffices. Delete the union of relatively open sets with packing dimension at most $s'$. The union has dimension at most $s'$ by second countability and countable stability. The remaining compact kernel is nonempty and every nonempty relative open part of it has packing dimension greater than $s'$: otherwise adjoining back the deleted part in the same open set contradicts the deletion rule.
+
+Starting in this kernel, in each parent open part choose at some arbitrarily large depth $n$ at least $2^{ns}$ points mutually more than $3\cdot2^{-n}$ apart. This follows from upper box dimension greater than $s'$ by retaining separated cells at bounded cost. Take small relative open neighborhoods with disjoint closures inside the parent, of diameter below $2^{-n}/4$, and distribute the parent's mass equally. Choose depths increasing down branches and so deep that a cell cannot also meet another parent at the same generation. This is possible by the finite disjoint closures. The nested construction gives a probability; on each path the selected depths give $I_n\ge ns$.
+\end{proof}
+
+For each $H$ group take its lower-limit witness on the corresponding product; for a targeted $P$ group take an upper-limit witness and for all other $P$ groups use points. Denote their independent product by $\nu$. For each active $L$ group take the analogous compact kernel using lower packing dimension and threshold $q_t-\eps$, or a point if $q_t\le\eps$. Countable stability follows directly from the cover definition. Every nonempty relative open part of this kernel meets at least $2^{n(q_t-2\eps)}$ cells at all sufficiently large depths. Inactive $L$ groups use points.
+
+\begin{lemma}\label{slice}
+Let $B$ be a positive $\nu$-measure Borel set and $W$ a nonempty relative open rectangle in the product of the $L$ kernels. Given a countable closed cover of the full product space, there are Borel $B'\subseteq B$ of positive measure and a nonempty open subrectangle $W'\subseteq W$ such that $B'\times W'$ lies in one cover member.
+\end{lemma}
+\begin{proof}
+Above each point of $B$ the closed sections cover $W$, a Baire space. Some section contains a nonempty basic rectangle. There are countably many choices for the member and rectangle, and containment is Borel since one need only check a countable dense set in the rectangle. One choice works on a positive measure set.
+\end{proof}
+
+For every pair $S,t$ in \eqref{mix} project to $S$, reorder and pad missing coordinates by fixed points to land in $X_t$. Pull back a countable closed cover by pieces of upper box dimension at most $p_t+\eps$. Repeating Lemma~\ref{slice} finitely often fixes one such piece for every pair simultaneously. Start with the full spaces unless specified otherwise.
+
+Draw the $H,P$ sample \emph{once} from $\nu$ conditioned on the resulting set $B'$. At each depth $n$ independently for the active $L$ groups choose uniform representatives of the cells meeting the final open factors of $W'$, one per cell. We may take these choices independent over depths on a common probability space. Write $Y_v$ for the sampled depth-$n$ cell index in slot $v$, ordering slots by whole groups with $H,P$ first. Using the law at this depth set
+\[
+ r_v(n)=-n^{-1}\log\Pr(Y_v\mid Y_w,\ w<v),\qquad
+ b_i(n)=n^{-1}\log N_n(E_i).
+\]
+At the sampled values, for every slot subset $S$ we have almost surely
+\begin{equation}\label{chain}
+ \sum_{v\in S}r_v(n)\le -n^{-1}\log\Pr(Y_S)+o(1).
+\end{equation}
+Indeed the ratio of the probability of the observed value conditional on just the preceding slots in $S$ to that conditional on all preceding slots has expectation at most one, by summing given the full past. The probability of a ratio above $2^{n\delta}$ is summable for every $\delta>0$. Multiply over $S$ and apply Borel--Cantelli for a sequence $\delta\downarrow0$. Likewise if a cell variable has at most $D_n$ possible values, its information is at most $\log D_n+o(n)$ almost surely, by summing probabilities below $2^{-n\delta}/D_n$. These bounds need no independence over depths.
+
+Thus singleton rates satisfy \eqref{box} up to $o(1)$, since product cell counts multiply, and the fixed pieces give \eqref{mix} up to $\eps+o(1)$. Each active $L$ group has normalized information at least $q_t-2\eps$ eventually. For an $H$ or $P$ group, given preceding group cells $C$, its conditional cell probability is bounded by its original independent cell probability divided by $\nu(B'\mid C)$. Under the conditioned law the probability that this denominator is below $2^{-n\delta}$ is at most $2^{-n\delta}/\nu(B')$. Hence the chain sum for that group retains the original asymptotic lower bound or peak, with loss $o(1)$ in normalized information.
+
+For a box target choose depths attaining its extremum; for a packing peak use the designated witness's upper limit. For the Hausdorff target all $L$ groups meeting $U$ are point masses. The projected law on $U$ thus comes from one fixed random point across all depths. Apply Lemma~\ref{information} on $X_t$ after padding, and \eqref{chain}, along a lower-limit subsequence. In each case take a converging subsequence of the finite rate vector and then pass to a limit as $\eps\downarrow0$.
+
+\paragraph{Synchronizing the lower packing tests.}
+First take just one of each special group. Apply Lemma~\ref{slice} to the pullback under $U$ of a closed cover with lower box dimensions at most $q_t+\eps$. Keep the resulting positive set and rectangle. Replicate this \emph{whole tuple} $M$ times, add the ordinary groups, and start the above upper box refinements with this product of positive sets and rectangles. No refinement spoils the first containment. All $M$ aligned copies of $U$ now lie, after padding, in the \emph{same} lower box piece. Along a common subsequence attaining its lower box dimension, \eqref{chain} yields the desired upper bound up to $\eps+o(1)$ for all aligned copies. Average the limiting rates over simultaneous permutations of the $M$ tuple indices and independently over copies of each ordinary kind. The mixed bounds are invariant, all corresponding rates now agree, and the aligned inequalities survive by linearity. Passing to $\eps\downarrow0$ proves the test, also when $U$ is empty.
+
+\paragraph{Local tests.}
+Let $D_i(j,k)$ be the greatest number of occupied depth-$(j+k)$ cells inside a single depth-$j$ cell for $E_i$. The analogous maximum for $X_t$ is $\prod_i D_i(j,k)^{t_i}$. The Assouad dimension is therefore
+\[
+ \limsup_{k\to\infty}\ \sup_{j\ge0}
+ \sum_i t_i\, k^{-1}\log D_i(j,k).
+\]
+Indeed a ball at the parent scale meets boundedly many parents, each parent fits in a comparable ball about a point of the set, and child cells and comparable balls cover one another at bounded cost. Rounding both scales changes counts by bounded factors. Select a sequence for the indicated type and a subsequential limit of the vector to obtain $c$. This finishes necessity.
+
+\section{Constructing the factors}
+Assume all the tests pass. First, the first array can be replaced by any finite number of copies of each kind, with any allowed target. To see this, identify the groups distinguished by the target with at most $M$ groups in the original array. Average over permutations of the remaining copies within each kind. At least $M$ copies of each kind have the resulting identical undistinguished rates. Replicate or discard these as necessary: any mixed constraint uses at most $M$ groups and can be injected back into the original array. The second array, by its equal rates, likewise permits arbitrarily many descendants of a special group, all at its common rates.
+
+\subsection{Digit schedule}
+Take one basic group of each kind. Its slots return real numbers as functions of a single infinite binary code $\omega$ for the group. Divide the output positions into epochs $m=1,2,\ldots$. The epoch starts with a position in which every slot copies its own code's $m$th bit, followed by a position fixed at zero. These identifying digits ensure injectivity, and infinitely many forced zeros give the chosen binary convention.
+
+In epoch $m$, regard every length-$m$ prefix of each basic group as a separate copy. Run each first-array test with every possible target on these copies, once each. Also, for every $1\le j\le m$, run the second-array tests with targets on the length-$j$ prefixes. For each group distinguished at this older level give \emph{all} its current descendant prefixes the corresponding special rates. All other copies use their ordinary rates. Thus every current mixed constraint holds. In a Hausdorff test only the individual current $L$ copies meeting its target are inactive; in a lower packing test no copy is inactive.
+
+Allocate to each such test one long block of length $(N+2)^2$ if $N$ positions precede it. After each long block, at current total length $N'$, insert a short block of length $\lfloor\sqrt{N'}\rfloor$. Cycle through the local targets on these short blocks. The short blocks, identifying digits and forced separators together occupy $o(n)$ of the first $n$ positions, including at intermediate depths: the previous total is negligible against the next long block and each new short block is negligible against the total just reached. Both sorts of block lengths tend to infinity, so the number of blocks intersecting any interval of length $k$ is $o(k)$ uniformly in the starting point. Indeed after a fixed initial segment each block has length at least any prescribed constant; identifying pairs are separated by at least one long block.
+
+On a long block give color $i$ a common mask with $\lfloor b_i s\rfloor$ allowed positions in every initial segment of length $s$. In a copy, slot $v$ of that color selects as free positions $\lfloor z r_v/b_i\rfloor$ among the first $z$ allowed positions, consistently for every $z$, or none when $b_i=0$. These masks are just successive differences of floors. The number of free positions in an initial segment is $sr_v+O(1)$ uniformly. Short blocks have a similar common mask at rate $c_i$, but no free positions in the basic groups. All identifying digits are allowed. Denote the total allowed positions by $D_i$.
+
+For one input code in a basic group, order its free positions across \emph{all} slots first by output position, then by slot. Put successive bits of the code there, starting with bit one and never resetting. The identifying positions do not advance this pointer. All other output bits are zero. This is a continuous map in each slot since any finite output uses only finitely many input bits. Every joint output prefix of length $n$ in the group reveals the identifying bits thus far, hence the free positions and the first $F_n$ input bits, where $F_n$ is the total number of free positions used. For a fair code, the mass of the resulting joint cell is at most
+\begin{equation}\label{free}
+ 2^{-F_n}.
+\end{equation}
+An identifying bit may repeat a free bit, but two free positions never repeat the same input index.
+
+For $E_i$ take the union of all the slot images of color $i$ with zero and the following countable set. For each $n$ include every finite binary string supported on
+\[
+ D_i\cap\{\lfloor\sqrt n\rfloor+1,\ldots,n\},
+\]
+continued by zeros. These extra points form a compact set with zero, since the strings tend uniformly to zero with $n$. Thus each $E_i$ is compact.
+
+\subsection{Box and Assouad dimensions}
+The common mask and extra points give
+\[
+ |D_i\cap[1,n]|-\sqrt n\le \log N_n(E_i)\le |D_i\cap[1,n]|.
+\]
+By \eqref{box} the weighted mask averages at all depths for type $t$ lie between $\ell_t-o(1)$ and $u_t+o(1)$. Floor errors contribute $O(1)$ per block per slot. Both endpoints are attained in the limit at the ends of their target blocks. For an interval of length $k$ the weighted number of allowed positions is at most $a_t k+o(k)$ uniformly: use $t\cdot b\le u_t\le a_t$, the local constraints and bounded floor errors on partial blocks. This gives the Assouad upper bound. At the end $n$ of a sufficiently late targeted short block, its whole length lies beyond $\lfloor\sqrt n\rfloor$. In the parent whose earlier digits are all zero the extra points realize every allowed choice in this block. Its length tends to infinity, proving the reverse bound.
+
+\subsection{Witness groups}
+Put a fair code into all slots of one basic group simultaneously and use the joint image in $X_t$. For $H$, \eqref{witness} holds on every long block and up to bounded error on every initial segment thereof, so $\liminf F_n/n\ge h_t$. For $P$ each code has a targeted peak in every epoch and hence $\limsup F_n/n\ge p_t$. Equation~\eqref{free} and Lemma~\ref{information} give the two dimension lower bounds.
+
+For $L$ the needed estimate is different. At depth $n$ consider the two most recently started long blocks, counting the current one if inside it. Exclude all codes inactive in either block. At most $M$ prefixes per block are excluded and their lengths tend to infinity, so their total probability tends to zero. The length preceding the earlier of the two blocks is $o(n)$ by the growth rule, even when the latest block has just started. On every remaining code $F_n\ge nq_t-o(n)$ uniformly by \eqref{witness}. Consequently any subset of the image of positive outer measure meets at least $2^{nq_t-o(n)}$ cells for all sufficiently large $n$: the cells meeting the good portion cover outer measure bounded away from zero and satisfy \eqref{free}. In any countable cover one piece has positive outer measure. This proves the lower packing lower bound.
+
+\subsection{Covering arbitrary tuples}
+Fix $t$. For every coordinate choose a slot image or fix one of the extra points. Within each basic group specify which input codes are equal and choose an epoch $j$ at which all its distinct codes already have distinct prefixes. Fix these prefixes too. This gives a countable cover by classes. For a fixed class the same slot used on the same code need only be counted once. At every epoch $m\ge j$, after specifying the current prefixes, the variable slots thus form a set $U$ on current copies with $\tau(U)\le t$.
+
+If depth $n$ is in epoch $m$, the current prefix choices cost at most $|t|m=o(n)$ bits. These prefixes determine all free positions up to depth $n$, even when the current identifying digit has not yet been seen. Bound the number of outputs by allowing every selected free bit to vary independently. Unselected slots can change which input indices are read but do not add output positions. Earlier than epoch $j$ the cost is bounded in terms of the class. Subsequently \eqref{mix} applies in every long block, with the corresponding prefixes at that time. Thus the class needs at most $2^{np_t+o(n)}$ cells and the countable cover proves the packing upper bound.
+
+For Hausdorff dimension, fix the current prefixes in turn and use the end of the long block targeting their $U$ in item 3. Its initial history is $o(n)$ uniformly over these choices. That prefix piece therefore uses at most $2^{nh_t+o(n)}$ cells at its own depth $n$. For $s>h_t$ the total $s$-cost is at most
+\[
+ 2^{|t|m}\,2^{-n_{\min}(s-h_t)/2}
+\]
+for large $m$, where $n_{\min}$ is the earliest chosen depth. This tends to zero. Countable stability gives the Hausdorff bound.
+
+For lower packing use the second-array target for the \emph{fixed} prefixes at epoch $j$ and their selected slots. At every subsequent epoch this gives a common block end for the entire class: all current descendants of each distinguished prefix have the same rates. Including current prefix choices, the class uses at most $2^{nq_t+o(n)}$ cells at those depths. Its lower box dimension is at most $q_t$, as required.
+
+\subsection{Countably many prescriptions}
+For missing coordinates use compactness first. Place each potential entry in $[0,|t|]$ and impose all finite feasibility conditions and prescribed values. They are closed by the finite result and have the finite intersection property. Fix a full compatible choice.
+
+Exhaust the prescribed products by increasing finite lists $T_m$, slowly enough that $M_m=\max_{t\in T_m}|t|\le 2^{m/2}$ eventually. Use the current finite list at each epoch. New groups have only zero outputs before their introduction; their identifying digits start at bit one on introduction and their prefix lengths count epochs since introduction. Use the older-prefix tests for groups already present at the older epoch. Ensure each local target occurs infinitely often, for example by including all current local targets once per epoch using the short blocks after distinct box tests. Colors not yet present have empty masks. For fixed groups the prefix lengths are $m-O(1)$, so $M_m2^{-m+O(1)}\to0$ in the inactive-code estimate. For each fixed product all other errors use only its own number of slots, apart from finitely many initial epochs. There are finitely many new groups per epoch, and their images tend uniformly to zero as the introduction epoch increases. Zero was included, so compactness persists. This proves Theorem~\ref{main}.
+
+\section{An example with nonlinear powers}
+For a single factor let subscripts be exponents. The tests imply
+\[
+ p_{j+k}\ge p_j+\frac{k}{n}h_n,\qquad 1\le k\le n,\quad j\ge1.
+\]
+In the peak test for a $P$ group of size $j$ take in addition the $k$ largest slots of an $H$ group of size $n$ and use \eqref{mix}. In particular $p_1=h_2=1$ forces $p_2\ge3/2$.
+
+There is one compact set with $h_n=\lfloor n/2\rfloor$ and $p_n=(n+1)/2$ for every $n\ge1$. Here are the details of a reduced schedule. Use only an $H$ pair and a $P$ singleton as basic groups, full allowed masks on long blocks and no short blocks or extra points. Keep each pair at rates $(1/2,1/2)$ and each singleton at zero except for the following separate targets. In every epoch $m$ give each current singleton its own peak block of rate one. For each $n\le m$ and set of at most $n$ slots, run a Hausdorff upper target. If an odd number of pair slots are selected, there is a partly selected pair; change just this pair to rate zero on its selected side and one on the other. Thus the selected sum is at most $\lfloor n/2\rfloor$, and any $n$ slots at any time have sum at most $(n+1)/2$. The preceding covering arguments apply.
+
+The lower Hausdorff bound follows by taking $\lfloor n/2\rfloor$ independent joint pairs and padding by a point if necessary, using \eqref{free}. For packing use one singleton and one slot from each of $n-1$ independent copies of the pair with distinct fixed initial code prefixes, then fair independent tails. At late singleton peaks these pair codes are distinct at the current prefix level. Each selected pair slot reveals half the length of the peak block up to bounded error in distinct input indices, and the singleton reveals the full length. All index locations are determined by the identifying digits in the observed slots. Only a bounded number of these bits per code can belong to the initially fixed prefixes. Independence and the negligible preceding length give upper information limit at least $(n+1)/2$. This example also shows that $h_n/n$ need not be nondecreasing for general compact sets.
+
+\section{Power profiles stable on positive outer measure sets}
+The following construction needs neither the finite tests nor extra points.
+\begin{theorem}\label{profile}
+Let $0\le b\le1$, $h_0=0$, and suppose
+\[
+ 0\le h_{n+1}-h_n\le b\quad(n\ge0),\qquad
+ h_n/n\ \text{is nondecreasing for } n\ge1.
+\]
+There is a compact $K\subseteq[0,1]$ carrying a Borel probability $\mu$ such that, for every $Y\subseteq K$ of positive $\mu$-outer measure,
+\[
+ \hd(Y^n)=h_n\quad(n\ge1),\qquad
+ \lo Y=\up Y=\ld Y=\pd Y=b.
+\]
+Moreover for every $n$, the lower limit of normalized dyadic cell information for $\mu^{\otimes n}$ equals $h_n$ almost surely. With this last requirement the sequence conditions are necessary.
+\end{theorem}
+\begin{proof}
+Use a single code and one slot, with the identifying digit and zero at the beginning of epoch $m$ as before. For each $j$ from 1 to $m$ and each set $S$ of $j$ distinct length-$m$ prefixes give one long block of length $(N+2)^2$ when the preceding length is $N$. The free rate in that block is $h_j/j$ on $S$ and $b$ elsewhere. Thin a common mask of rate $b$ by the floor rule above. If $b=0$ just keep the identifying digits. Use the same consecutive assignment of code bits; let $K$ be the continuous image and $\mu$ the image of fair coin measure. The common mask gives $\up K\le b$.
+
+Consider $n$ distinct points. Eventually their prefixes are distinct because the coding is injective. Fix a separation epoch and cover the corresponding tuples at epoch $m\ge n$ beyond that epoch, splitting by current prefixes. For each choice use the block targeting exactly those $n$ prefixes. Its ending depth $D$ needs at most $2^{Dh_n+o(D)}$ cells for the choice, since the history preceding the block is negligible. Summing over at most $2^{mn}$ choices as in the Hausdorff covering argument proves the bound $h_n$. Take the countable union over separation epochs. Tuples with only $k<n$ distinct points are Lipschitz images of such distinct $k$-tuples under coordinate repetition, and $h_k\le h_n$.
+
+Almost surely $n$ independent codes eventually have distinct prefixes. If $k$ of them are in a block's target of size $j$, the total rate satisfies
+\[
+ k\,h_j/j+(n-k)b\ \ge\ h_k+(n-k)b\ \ge\ h_n.
+\]
+For $k=0$ use $h_0=0$. This holds up to bounded counting errors on every initial segment of the block. By \eqref{free} the product measure's lower normalized information limit is at least $h_n$, and the upper bound just proved and Lemma~\ref{information} give equality.
+
+For $Y$ of positive outer measure $\alpha$ the product outer measure of $Y^n$ is at least $\alpha^n$. Indeed for every Borel superset of $Y^n$, its sections above $Y^{n-1}$ have measure at least $\alpha$. The measurable set of base points where this holds therefore has measure at least $\alpha^{n-1}$ by induction. Integrate. For any $s<h_n$, intersect $Y^n$ with the sets on which cell masses are at most $2^{-Ds}$ for all $D$ beyond a common threshold. Some intersection has positive outer measure, proving the lower Hausdorff bound by the mass distribution argument.
+
+At any depth $D$ discard the target prefixes of the two most recently started blocks. Their combined measure tends to zero, since a block in epoch $m$ discards at most $m2^{-m}$. In the remaining codes the rate is $b$ over both blocks, including any partial last block. The preceding history is $o(D)$. Thus every remaining cell has mass at most $2^{-Db+o(D)}$ by \eqref{free}, and $\lo Y\ge b$. Every countable cover of $Y$ has a piece of positive outer measure. This proves the modified lower box bound and all the remaining equalities.
+
+Finally, under the product-information requirement, normalized cell information adds across factors and is nonnegative. For a typical $n$-tuple every $k$-subtuple has lower limit $h_k$. Averaging over all such subtuples gives $h_n/n\ge h_k/k$. On a subsequence attaining the first $n$ coordinates' lower limit, the next coordinate adds at most $b+o(1)$ almost surely by the upper box count. This gives $h_{n+1}\le h_n+b$, also for $n=0$. Monotonicity follows by dropping a coordinate.
+\end{proof}
+
+Write $\pi_H(X)=\sup_{n\ge1}\hd(X^n)/n$ and let $\sigma\pi_H(X)$ be its countable-cover modification, the infimum over countable covers of the supremum of the pieces' values. For $0\le a\le q\le b\le1$, put $h_n=a+(n-1)q$ for $n\ge1$. Theorem~\ref{profile} gives
+\[
+ \hd K=a,\qquad \sigma\pi_H(K)=\pi_H(K)=q,\qquad \ld K=b,
+\]
+since any cover contains a positive outer measure piece. Using limits rather than suprema gives the same power value on $K$ and every such piece. Taking $a<q<b$ realizes both strict inequalities of the last two questions on slide 35 of \cite{slides} on one compact set. This is an assertion about those questions as stated, not about their subsequent history.
+
+\begin{thebibliography}{9}
+\bibitem{fraser} J. M. Fraser, \emph{Brascamp--Lieb inequalities for fractal dimensions}, \href{https://arxiv.org/abs/2605.20412}{arXiv:2605.20412}.
+\bibitem{www} C. Wei, S. Wen and Z. Wen, \emph{Remarks on dimensions of Cartesian product sets}, \href{https://arxiv.org/abs/1501.01713}{arXiv:1501.01713}.
+\bibitem{slides} O. Zindulka, \emph{Packing dimensions and cartesian products}, St Andrews, 2007, \href{https://mat.fsv.cvut.cz/zindulka/papers/whisky.pdf}{slides 27, 28 and 35}.
+\bibitem{zp} O. Zindulka, \emph{Packing measures and dimensions on Cartesian products}, \href{https://mat.fsv.cvut.cz/zindulka/papers/product.pdf}{author's manuscript}, p.~2.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

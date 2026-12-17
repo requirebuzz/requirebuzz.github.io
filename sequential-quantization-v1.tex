@@ -1,0 +1,583 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[hidelinks,pdfauthor={requirebuzz},pdftitle={A sequential Zador theorem in every finite dimension}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\D}{\operatorname{dist}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1em}
+\title{A sequential Zador theorem in every finite dimension\\[3pt]\large The strict cost of irrevocable point placement}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much does one lose by requiring every quantizer to extend its predecessor?
+For every norm and every positive distortion exponent we prove that the best
+normalized limsup over infinite sequences is strictly larger than the classical
+reoptimized constant on the unit cube. We represent the sequential constant
+by an invariant marked point process and realize the optimum by a single
+sequence. For general input laws the density factor is exactly the classical
+one. No crystallization hypothesis is used: a locally optimal configuration
+and its enlargement by one point cannot both minimize the same priced energy.
+\end{abstract}
+
+\section{Two optimization problems}
+
+Fix a norm on $\R^d$, $d\ge1$, and $p>0$. Put $a=p/d$ and let $\omega$
+be the Lebesgue volume of the norm unit ball. Write
+\[
+ D(x,A)=\inf_{z\in A}\norm{x-z},\qquad
+ V_\mu(A)=\int D(x,A)^p\dd\mu(x)
+\]
+with distance to the empty set infinite. For the uniform probability $U$
+on $[0,1]^d$, put
+\[
+ Q=\inf_{n\ge1} n^a\inf_{\# A\le n} V_U(A).
+\]
+The points need not lie in the cube. The infimum over $n$ agrees with
+the limit: tile the cube by $k^d$ subcubes with
+$k=\lfloor(N/n)^{1/d}\rfloor$ and use a scaled copy of any $n$-point rule
+on each subcube. Let $N\to\infty$ and then take the infimum over rules and
+$n$. Also $0<Q<\infty$: $n$ balls of radius $(2n\omega)^{-1/d}$ cover at
+most half the cube, and a grid gives the upper estimate.
+
+A sequential rule is a single sequence $(b_j)$ in $\R^d$ with
+$A_n=\{b_1,\ldots,b_n\}$. The choice may use the entire law and arbitrary
+planning; there is no one-step optimality requirement.
+
+\begin{theorem}\label{main}
+There is a constant $Q<S<\infty$ depending only on the norm, $d$ and $p$.
+For every probability law $\mu=f\,dx+\mu_s$ with singular part $\mu_s$,
+and every sequence,
+\begin{equation}\label{avg}
+ \liminf_{N\to\infty}\frac1{\log N}
+ \sum_{n\le N}\frac{n^aV_\mu(A_n)}n
+ \ \ge\ S I^{1+a},\qquad I=\int_{\R^d} f^{1/(1+a)}\,dx .
+\end{equation}
+If $\int\norm{x}^{p+\delta}\dd\mu(x)<\infty$ for some $\delta>0$, then
+\begin{equation}\label{main-eq}
+ \min_{(b_j)}\limsup_{n\to\infty} n^aV_\mu(A_n)=S I^{1+a}.
+\end{equation}
+The minimum is attained even with distinct points. For an attaining
+sequence the logarithmic averages in \eqref{avg} converge to this value.
+For $d=1$,
+\[
+ \frac SQ=\frac{1-2^{-p}}{p(\log 2)^{p+1}} .
+\]
+\end{theorem}
+
+The classical Zador formula (see \cite[Theorem 1.1]{lp}) has $Q$ instead
+of $S$ when the points can be chosen afresh for each $n$. The strict cost
+is therefore present whenever $I>0$; for a purely singular law both
+normalized values vanish under the stated moment assumption. Our
+objective differs from successive greedy placement studied, for example,
+in \cite{bbss,lp}. In particular, the question of whether the best
+\emph{greedy} sequence attains the sequential constant
+\cite[Section 5, Open question 2]{lp} is not the comparison $S>Q$.
+
+\section{The process formula and a price for each point}
+
+Use locally finite counting measures on $\R^d\times[0,\infty)$ with
+the vague topology; multiplicities are allowed. The second coordinate
+is a birth time. Let $\cP$ consist of laws invariant under all spatial
+translations and under
+\[
+ T_\lambda(v,u)=(\lambda^{1/d}v,u/\lambda),\qquad \lambda>0,
+\]
+with mean measure at most $dv\,du$. Let $X_t$ denote the spatial
+configuration of all points with marks at most $t$. We define
+\begin{equation}\label{process}
+ S=\min_{P\in\cP}\E_P D(0,X_1)^p.
+\end{equation}
+
+Here and below we use the standard weak-convergence facts for point
+processes: uniformly bounded expected counts on compacts imply tightness
+of the laws, and the Laplace functionals of nonnegative continuous
+compactly supported tests determine a point-process law
+(see \cite{kallenberg}). For the former fact one can bound the counts on
+successive enlarged compact boxes by Markov's inequality with summable
+error probabilities and use vague relative compactness on every box.
+Invariance is closed, and the mean bound is closed by truncating
+nonnegative test integrals. Thus $\cP$ is compact. The mean measure is
+$c\,dv\,du$ for some $0\le c\le1$: translation invariance gives the first
+factor, and the mass of $[0,t]$ in the second factor scales linearly
+with $t$. There is almost surely no point on the mark boundary $u=1$.
+The distance power truncated above at any finite value is then almost
+surely continuous in the configuration, since only a bounded window
+matters. Monotone convergence gives lower semicontinuity of the
+expectation and existence in \eqref{process}. The unit intensity
+Poisson law gives $S\le\Gamma(1+a)\omega^{-a}$ by integrating its void
+probabilities.
+
+\begin{lemma}\label{price}
+For a spatially stationary configuration $A$ of finite intensity $\rho>0$,
+$\E D(0,A)^p\ge Q\rho^{-a}$. Consequently, for all $\sigma>0$ and
+$\gamma_\sigma=aQ\sigma^{-1-a}$,
+\begin{equation}\label{tangent}
+ \E D(0,A)^p+\gamma_\sigma\rho
+ \ge Q\sigma^{-a}+\gamma_\sigma\sigma .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In a cube of side $L$, add a grid of mesh $\eps^{-1/d}$, including a
+boundary layer so that the whole cube is within distance $R_\eps$ of the
+grid, independently of $L$. Keep the points of $A$ within $R_\eps$ of
+the cube. The resulting distortion on the cube is no larger than before.
+The expected count $m$ is at most $(\rho+\eps)L^d+O_\eps(L^{d-1})$.
+For a realized count $M$ the integral is at least
+$Q L^{d+p}M^{-a}$. Jensen's inequality and stationarity therefore give
+$L^d\E D(0,A)^p\ge Q L^{d+p}m^{-a}$.
+Let $L\to\infty$ and then $\eps\downarrow0$. The second bound is the
+tangent inequality for $Q\rho^{-a}$.
+\end{proof}
+
+In particular $S\ge Q$. A minimizing law in \eqref{process} must
+have $c=1$: for $0<c<1$ scaling space alone by $c^{1/d}$ gives a unit
+intensity law with cost multiplied by $c^a<1$, and intensity zero has
+infinite cost. It follows by the same change of scale in both directions
+that the minimum among invariant laws of any prescribed finite positive
+intensity $c$ is $S c^{-a}$.
+
+\section{Why the two constants cannot coincide}
+
+We call a configuration locally optimal at price $\gamma$ if no finite
+change decreases its integrated distance power plus $\gamma$ times
+the point count. Only differences are integrated and counted.
+\begin{lemma}\label{local}
+At equality in \eqref{tangent}, almost surely $A$ has a deterministic
+finite covering bound and is locally optimal at price $\gamma_\sigma$.
+The covering bound may be chosen uniformly for $\sigma$ in a compact
+subinterval of $(0,\infty)$.
+\end{lemma}
+\begin{proof}
+If $D(x,A)>R$, inserting $x$ saves at least
+\[
+ \omega (R/4)^d\big[(3R/4)^p-(R/4)^p\big]
+\]
+on its radius-$R/4$ ball. Choose $R$ so large this exceeds the price.
+If the event has positive probability at the origin, take a sufficiently
+sparse lattice with an independent uniform shift in its fundamental
+cell and insert every qualifying site. The saving balls are disjoint,
+and stationarity is preserved. Per unit volume, expected savings exceed
+the price times the intensity increase: both estimates use the lattice
+density times the probability that a site qualifies, by integrating the
+shift. This contradicts \eqref{tangent}. A countable dense set and
+continuity of the distance give the covering bound everywhere.
+
+For changes confined to a fixed ball, the distance is unaffected outside
+its $R$-neighborhood. On that neighborhood, even after all points of the
+ball are deleted, the new distance has a deterministic bound: take an
+auxiliary location more than $R$ outside the ball and use an unchanged
+point within $R$ of that location. Thus a larger deterministic window
+suffices to evaluate the entire change.
+For a strict improvement it suffices to consider integer ball radii,
+finite lists of indices of old points in lexicographic order and rational
+coordinates for insertions. This follows by continuity of the difference
+integral in the new locations, enlarging the ball if needed.
+If an improvement exists with positive probability, one such rule
+improves by a fixed positive amount with positive probability.
+Apply it in relative coordinates at the qualifying sites of a uniformly
+shifted lattice with all the evaluation windows disjoint. It preserves
+stationarity and finite intensity. By Fubini applied to the uniform
+shift the expected net saving per unit volume is the expected saving
+at one site times the lattice density. Again this contradicts
+\eqref{tangent}. In particular multiplicities are impossible, as
+deleting one copy would save its price.
+\end{proof}
+
+Assume now $S=Q$ and use a minimizing process. By scale invariance
+$X_t$ attains \eqref{tangent} at $\sigma=t$ for each $t>0$.
+Apply Lemma~\ref{local} simultaneously at all positive rational times.
+Choose a birth at $b$ with time $\tau>0$ in such a realization:
+there is a point by time 1 by finite cost, and no point at time zero.
+Set $A=X_{\tau-}$ and $B=X_\tau$. On every bounded window the
+configurations at rational times approaching $\tau$ from below and
+above eventually coincide with $A$ and $B$, respectively, by local
+finiteness. The common covering bound near $\tau$ passes to both
+configurations. Every finite change can therefore be tested in a
+fixed larger window as in the lemma. Passing to the limit in its
+inequality shows that $A$ and $B$ are both locally optimal at the same
+price $\gamma_\tau$. They are simple and $b\in B\setminus A$.
+
+There may be infinitely many simultaneous births. Nevertheless, the
+gain from adding $b$ to $F$,
+\[
+ G(b,F)=\int_{\R^d} \big[D(x,F)^p-\norm{x-b}^p\big]_+\,dx,
+\]
+is decreasing under inclusion. Inserting in $A$ and deleting from $B$
+give
+\[
+ \gamma_\tau\ge G(b,A)\ge G(b,B\setminus\{b\})\ge\gamma_\tau.
+\]
+Thus $A\cup\{b\}$ too is locally optimal at that price, since any further
+strict improvement would give one for $A$.
+
+Fix a measurable nearest-point allocation for $A$; in $A\cup\{b\}$
+switch to $b$ only on $E=\{x:\norm{x-b}<D(x,A)\}$. This bounded open
+set contains a neighborhood of $b$. Some old site $z$ has an allocated
+region $W$ meeting $E$ in positive volume. The covering bound makes
+$W$ bounded. Keeping the allocations fixed while moving $z$ cannot give
+an improvement, since reallocating to nearest sites can only help.
+Hence both functions
+\[
+ v\longmapsto\int_W\norm{x-v}^p\,dx,\qquad
+ v\longmapsto\int_{W\setminus E}\norm{x-v}^p\,dx
+\]
+are minimized at $z$. Both have zero directional derivative toward $b$.
+Indeed the norm is differentiable almost everywhere, and away from a
+ball of radius $2|h|\norm{b-z}$ around $z$ the difference quotients
+are bounded by a constant times $\norm{x-z}^{p-1}$, locally integrable
+even for $0<p<1$. Inside that ball their absolute integral is
+$O(|h|^{d+p-1})=o(1)$. But almost everywhere on $W\cap E$ convexity
+gives, with $g=\nabla\norm{\cdot}(x-z)$,
+\[
+ g\cdot(b-z)\ge\norm{x-z}-\norm{x-b}>0 .
+\]
+The derivative of the difference of the two functions is therefore
+strictly negative, a contradiction. This proves $S>Q$ without requiring
+strict convexity of the norm or null Voronoi ties.
+
+\section{The logarithmic lower bound}
+
+Fix a bounded cube $J$ of positive volume and a uniform observation
+point $X$ in $J$. At $t=e^s$ define
+\[
+ M_t(X)=\sum_{j\ge1}\delta_{(t^{1/d}(b_j-X),\,j/t)} .
+\]
+Average the joint law of $(X,M_t(X))$ over $s\in[0,L]$ and take a
+subsequential limit $dx\,P_x/|J|$, with the first coordinate restricted
+to $J$. Indeed the expected count in $K\times[0,B]$ is at most
+$|K|B/|J|$, so the laws are tight. For each nonnegative continuous
+compactly supported test $\phi$,
+\[
+ \E\langle\phi,M_t(X)\rangle\le
+ \frac1{|J|t}\sum_{j\ge1}\int_{\R^d}\phi(v,j/t)\,dv
+ \longrightarrow \frac1{|J|}\iint\phi(v,u)\,dv\,du ,
+\]
+where the limit refers to the upper bound. The averaged limit has mean
+measure bounded by this last measure by lower semicontinuity.
+
+Shifting $X$ by $t^{-1/d}v$ translates the microscopic configuration,
+with vanishing change to the macroscopic coordinate and with a boundary
+error tending to zero. More precisely one tests by a continuous
+function of $X$ times a bounded continuous function of the configuration
+and changes variables on $J$. Shifting $s$ by a constant realizes
+$T_\lambda$ and changes the average only at its endpoints. By
+disintegration, first on a countable dense set of translations and
+dilations and then by continuity, $P_x$ has both invariances for almost
+every $x$. Its mean is locally finite almost everywhere, by the
+averaged bound on a countable exhaustion. It is consequently
+$c(x)\,dv\,du$, with $\int_J c(x)\,dx\le1$.
+
+Choose the subsequence first to attain the lower limit of the
+logarithmic average of the distortion. Restrict to $f\,dx$ on $J$
+and truncate the rescaled distance power above at $R$. The truncated
+functional is almost surely continuous under the limit law, since
+the mark-1 boundary is null. We can also multiply by $f(X)$: approximate
+$f$ in $L^1(J)$ by continuous functions, using the uniform marginal
+and the fixed bound $R$. Let $R\to\infty$ and use the intensity formula
+and H\"older's inequality to obtain
+\[
+ \liminf_{L\to\infty}\frac1L\int_0^L t^a V_\mu(A_{\lfloor t\rfloor})\,ds
+ \ge S\int_J f c^{-a}\,dx
+ \ge S\left(\int_J f^{1/(1+a)}\,dx\right)^{1+a}.
+\]
+The integrand is zero where $f=0$, infinite where $f>0=c$.
+Exhaust $\R^d$ by cubes. On $[n,n+1)$ the integral of $t^{a-1}$ is
+$n^{a-1}(1+O(1/n))$, so taking $L=\log(N+1)$ proves \eqref{avg}
+by disregarding a finite initial segment and bounding the relative
+error on the rest. An infinite $p$th moment makes every finite error
+infinite. In particular \eqref{avg} bounds every limsup from below.
+
+\section{Realizing a marked process by one sequence}
+
+We give the realization argument needed for the reverse bound.
+It is important that the approximation works at \emph{all} large
+scales, not just along a subsequence. Use the unit torus $\mathbb T^d$
+with Lebesgue probability and periodically repeat points in local
+coordinates.
+
+\begin{lemma}\label{realize}
+Let $x\mapsto P_x$ be a measurable family of laws on marked
+configurations as above, each translation and scale invariant, of mean
+measure $c(x)\,dv\,du$ with $\int_{\mathbb T^d}c\,dx=1$.
+There is a deterministic sequence $(z_j)$ in the torus such that for
+a uniform $X$, as $t\to\infty$,
+\[
+ \left(X,\sum_{j\ge1}\sum_{h\in\Z^d}
+ \delta_{(t^{1/d}(z_j-X+h),\,j/t)}\right)
+ \ \Longrightarrow\ dx\,P_x .
+\]
+\end{lemma}
+
+\begin{proof}
+We first give points positive real marks $u$ instead of their ranks.
+Use the half-open cube for torus coordinates. Split $\log u$ into
+blocks $[k^2,(k+1)^2)$ for all sufficiently large integers $k$.
+Divide each block into equal cells of logarithmic length at most $1/k$
+and at least $1/(2k)$. There are $O(k^2)$ cells. Write $J$ for such a
+cell in the original $u$ coordinate and $\Delta_J$ for its length;
+$\Delta_J\ge e^{k^2}/(2k)$.
+
+For every layer $i$ partition the cube into $M_i=i^{30d}$ equal cubes
+$B$. In each draw an independent uniform $X_B$ in $B$, then a
+configuration with law $P_{X_B}$, keeping the points in $B$.
+All experiments for distinct layer-cube pairs are independent. Use
+these samples in the original coordinates, not rescaled.
+To switch layers define
+\[
+ q_i(x)=i^2+(2x_1-1)i/3.
+\]
+At each position $x$ and cell $J$ keep only the sample from the unique
+layer $i$ for which the log midpoint of $J$ lies in
+$[q_i(x),q_{i+1}(x))$. A block $k$ uses only layers $k-1,k,k+1$.
+Within each layer, cube and cell of block $k$, cap the selected count
+at $\lceil k^8\Delta_J/M_i\rceil$, keeping any measurable ordering.
+
+\medskip\noindent\emph{Local statistics away from mark zero.}
+For one layer and cell the total expected count before selection is
+$\Delta_J\int c=\Delta_J$. By Markov's inequality the expected volume
+of cubes affected by the cap is at most $k^{-8}$. Summing over cells
+and layers gives $O(k^{-6})$ per block. Almost surely this total volume
+tends to zero, by summability.
+
+Fix a continuous macroscopic function $g$ and a nonnegative continuous
+test $\phi$ with support in a bounded spatial window and mark ratios
+in $[\alpha,H]\subset(0,\infty)$. For $t$ in block $k$ we inspect the
+configuration around $X$ on scale $t^{-1/d}$ with marks divided by $t$.
+Only the block and its two neighbors can contribute eventually.
+Outside a set of observation points of volume
+$O_\phi(k^{30} e^{-k^2/d})$ no relevant cube boundary is crossed.
+The set where a switch $q_i$ meets the log mark window, enlarged by
+one on both sides to include cell midpoints and the spatial variation
+of $q_i$, has volume $O_{\alpha,H}(1/k)$ by its linear slope.
+This also accounts for the coordinate seam by the boundary exclusion.
+Outside these deterministic exceptions the window uses one layer and
+one cube. Excluding affected cubes as well, the cap makes no difference
+there.
+
+Before capping, integrate $g(X)\exp(-\langle\phi,M\rangle)$ over
+the deterministic good region, where $M$ denotes the observed
+configuration. This is a sum of independent variables indexed by
+layer and cube, each bounded in absolute value by
+$\|g\|_\infty/M_i$. The variance is $O_g(k^{-30d})$.
+By both invariances its expectation uses in each cube the cube
+average of $h(x)=\E_{P_x}\exp(-\langle\phi,M\rangle)$ in place of
+$h(X)$. These averages converge in $L^1$ by approximation by continuous
+functions; restricting to the selected region does not increase the
+$L^1$ error. Thus the expectation converges to $\int gh$ uniformly
+for $t$ in block $k$.
+
+Apply Chebyshev and Borel--Cantelli at the $O(k^2)$ cell endpoints
+of each block, for countably many convergence-determining tests.
+Restoring the discarded regions and capping changes the spatial
+integrals by $o(1)$. This proves convergence of the conditional laws
+under the uniform observation point for almost every realization, at
+the endpoints, on positive marks. To pass between endpoints use the
+exact action $T_{t'/t}$ on the observed configuration. The ratios
+tend uniformly to one; joint continuity of the action and tightness
+of the endpoint laws give the same convergence at all times.
+
+\medskip\noindent\emph{Counts, padding and ranks.}
+Let $R_J$ denote the total selected count in a cell after capping.
+Prior to capping, for a position in a cube of layer $i$ the mean
+density is the cube average $c_i$ of $c$. The selected regions partition
+the torus for that cell. Consequently
+\[
+ \E R_J/\Delta_J\le 1+\sum_{i=k-1}^{k+1}\|c_i-c\|_1=1+o(1),
+ \qquad \operatorname{Var}(R_J/\Delta_J)=O(k^{16-30d}).
+\]
+The variance estimate follows by independence and the cap, since
+$\Delta_J$ dominates every power of $k$. Chebyshev at tolerance $1/k$
+and a union bound over $O(k^2)$ cells give a summable
+$O(k^{20-30d})$ bound. Almost surely the normalized counts are thus
+at most $1+o(1)$ uniformly in each block. If needed pad each cell to
+$\lfloor\Delta_J\rfloor$ points at a single fixed spatial location,
+with marks within the cell. These added points affect a bounded test
+window only for a set of $X$ of measure $O_\phi(1/t)$.
+
+Now every cell has $(1+o(1))\Delta_J$ points. The cumulative count
+through $u$ is $u(1+o(1))$, since the final partial cell has length
+$O(u/k)$. Ordering by mark with arbitrary tie breaking yields
+$u_j/j\to1$. In any compact positive ratio window the expected number
+of observed points over $X$ stays bounded: there are $O(t)$ possible
+points and each is seen with probability $O(1/t)$. Hence replacing
+$u_j$ by $j$ does not change convergence, by uniform continuity of
+tests on a slightly larger window. Finally points with $j/t\le\alpha$
+in a bounded spatial window have expected count $O(\alpha)$, and the
+same holds for the limit law. Letting $\alpha\downarrow0$ restores
+the mark-zero boundary. Fixing one realization proves the lemma.
+\end{proof}
+
+\section{Attainment for general laws}
+
+Assume the moment condition in Theorem~\ref{main} and write
+$W(x)=(1+\norm{x})^{p+\delta}$. Then $I<\infty$ by H\"older's
+inequality applied to $(fW)^{1/(1+a)}W^{-1/(1+a)}$, since
+$(p+\delta)/a>d$. For $I>0$ put $w=f^{1/(1+a)}/I$.
+Fix a minimizing law $P$ in \eqref{process}.
+
+Partition space into half-open unit lattice cubes $J$, and put
+$b_J=\int_J w$. For $b_J>0$ use Lemma~\ref{realize} on that cube
+viewed as a torus. At $x$ take $P_x$ to be $P$ scaled in space alone
+by $(w(x)/b_J)^{-1/d}$, taking the empty process if $w(x)=0$.
+Its intensity is $w(x)/b_J$, as required. Interleave the resulting
+sequences so the fraction of visits to each $J$ tends to $b_J$;
+for instance fix one sample of independent cube labels satisfying
+all the countably many strong laws. Denote the resulting main sequence
+of sets by $A_n^0$.
+
+For every fixed $R>0$,
+\begin{equation}\label{trunc}
+ \limsup_n\int\min\{n^aD(x,A_n^0)^p,R\} f(x)\,dx
+ \le S\int f w^{-a}\,dx=S I^{1+a}.
+\end{equation}
+Indeed, in a fixed cube $J$ of positive mass, use just the $n_J$
+points assigned to that cube. The truncated functional with mark
+cutoff 1 is almost surely continuous for the limiting process.
+Multiplication by $f$ is justified by $L^1$ approximation as before.
+The spatial scaling factor is
+$(n/n_J)^{1/d}(w/b_J)^{-1/d}\to w^{-1/d}$
+at positive density. Replacing periodic by actual cube distances
+changes the truncated integral only in a boundary layer of vanishing
+$f$-mass, since only distances of order $n^{-1/d}$ matter.
+Sum over finitely many cubes and bound the rest by $R$ times their
+$f$-mass. If $I=0$, take any main sequence; \eqref{trunc} has zero
+left side.
+
+We remove truncation without requiring moment convergence of the
+realization lemma. First, for every $M\ge1$ a net $G_M$ of at most
+$M$ points can be chosen so that
+\begin{equation}\label{net}
+ D(x,G_M)^p\le C M^{-a}W(x)\qquad(x\in\R^d).
+\end{equation}
+Include the origin, allocate $\lfloor cM\rfloor$ points to the ball
+of radius 2 and $\lfloor cM2^{-j\delta/a}\rfloor$ to each annulus
+$2^j\le\norm{x}\le2^{j+1}$, $j\ge1$, with $c$ small enough that the
+total allocation apart from the origin is at most $M/2$. A positive
+allocation $m$ gives a grid with radius $O(2^j m^{-1/d})$ by norm
+equivalence. When the allocation is zero the origin suffices, since
+$M^{-a}2^{j\delta}$ is then bounded below by a positive constant.
+The bounded ball is treated with $j=0$.
+
+Fix $0<\eps<1$. Take a bounded cube $K$ with
+$\int_{K^c} W f\,dx\le\eps^{1+a}$ and cover a compact null carrier of
+all but at most $\eps^{1+a}$ of the finite measure $W\mu_s$ by a
+finite family of bounded open cubes of total volume at most
+$\eps^{d+1}$. Denote their union by $O$. This uses inner regularity
+on a null carrier followed by a finite subcover.
+
+Just before the $2^j$-th main point insert $G_{\lceil\eps 2^j\rceil}$
+and a net on $O$ of mesh $\eps 2^{-j/d}$. For fixed $\eps$ and
+sufficiently large $j$ the latter takes at most $C\eps 2^j$ points:
+a cube of side $\ell$ needs at most
+$C(1+\ell^d2^j\eps^{-d})$. For main counts $2^j\le n<2^{j+1}$
+and normalization $n^a$, \eqref{net} bounds the total contribution
+of the absolutely continuous part outside $K$ and the singular part
+outside $O$ by $C\eps$. The net on $O$ bounds the remaining singular
+contribution by $C\eps^p$. Inside $K$ the first net bounds the
+normalized distance power by $R_\eps=C'\eps^{-a}\sup_K W$.
+Thus \eqref{trunc} applies with this fixed truncation to the main
+sequence, and for all large $j$ the total normalized distortion is
+at most $S I^{1+a}+C(\eps+\eps^p)$.
+
+For $\eps=1/2,1/3,\ldots$ choose successively larger starting stages
+from which the respective estimates hold, switching at those stages.
+Only the current nets are used in the estimates. The extra counts
+through stage $j$ are $o(2^j)$ by summing the geometric weights
+against a sequence tending to zero. During an insertion block the
+previous distortion bound persists by monotonicity, and the ratio of
+the actual to the main count tends to one. Repeated points can be
+replaced upon arrival by any unused point: inductively all scheduled
+locations remain present. This proves the reverse inequality in
+\eqref{main-eq}, attainment, and the assertion about logarithmic
+averages by \eqref{avg}.
+
+\section{Evaluation on the line}
+
+It suffices to use absolute value and the unit interval. Put
+$r=p+1$, $C=1/\log2$, $K=(1-2^{-p})C^r$ and $c_p=1/(2^p r)$.
+The classical constant is $Q=c_p$, by splitting into nearest-point
+intervals and minimizing on each at its midpoint, then applying
+Jensen's inequality. For sequential lower bounds add both endpoints
+and project exterior points onto the interval. This only helps and
+changes the count by a constant. With endpoints present, distortion
+is exactly $c_p\sum g_i^r$ for the gap lengths $g_i$, allowing zeros.
+
+For $0\le u\le1$ let $H(u)=-u\log u-(1-u)\log(1-u)$ with the usual
+endpoint convention. We use
+\begin{equation}\label{split}
+ 1-u^r-(1-u)^r\ge K H(u)^r .
+\end{equation}
+For $0<u<1/2$ set $s=1/H(u)$, $y=us$, $z=(1-u)s$. The density
+\[
+ D_{y,z}(v)=v^{-2}\big(y\,\mathbf1_{[y,s)}(v)
+                   +z\,\mathbf1_{[z,s)}(v)\big)
+\]
+has mass one, mean one, and $r$-th moment $(s^r-y^r-z^r)/p$ by
+integration. Compare it with $D_{C/2,C/2}$, defined using $s=C$.
+Strict concavity of $H$ and its maximum at $1/2$ give
+$y<C/2<z$ and $s>C$. The density difference thus has successive
+signs $+,-,+$ with cuts $C/2$ and $\min(C,z)$, ignoring zero regions.
+Subtract the secant through those cuts from $v^r$: its integral
+against the difference is unchanged and nonnegative. This proves
+\eqref{split}; symmetry and the endpoints finish the proof.
+
+Write $B_n=n^p\sum g_i^r$ and $D_n=\sum g_i\log(ng_i)$ when there
+are $n$ gaps, starting with a single interval. Jensen gives
+$0\le D_n\le p^{-1}\log B_n$. If the split producing $k$ gaps is
+in proportions $u,1-u$ of a gap $g$, put $x=kg$, $h=xH(u)$,
+$b=x^r(1-u^r-(1-u)^r)$. Then $b-rKh+pK\ge0$ by \eqref{split}
+and $h^r-rh+p\ge0$. Directly,
+\[
+ B_k=\left(\frac{k}{k-1}\right)^p B_{k-1}-b/k,\qquad
+ D_k-D_{k-1}=\log(k/(k-1))-h/k .
+\]
+If $B_n$ is bounded, $L_n=B_n-rK D_n$ is bounded and
+\[
+ L_k-L_{k-1}\le \frac{pB_{k-1}-K}{k}+O(k^{-2}).
+\]
+Consequently $\limsup B_n\ge K/p$, since otherwise summation forces
+$L_n\to-\infty$. The unbounded case is immediate.
+
+For the matching upper bound use the de Bruijn--Erd\H{o}s sequence
+\cite[Section 2]{de} $\{\log_2(2j-1)\}$, where braces mean fractional
+part, and add the right endpoint. The first $n$ terms coincide as a set
+with $\{\log_2 k\}$ for $n\le k<2n$, by multiplying each odd integer
+by the unique power of two placing it in this range. Sorting around
+the circle, with zero already present, gives the gaps
+$\log_2(1+1/k)$ for those $k$. Hence
+\[
+ B_n\longrightarrow C^r\int_1^2 t^{-r}\,dt=K/p
+\]
+by Riemann sums. This computes $S/Q$ from \eqref{main-eq} and
+completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{bbss} A. Brancolini, G. Buttazzo, F. Santambrogio and
+E. Stepanov, \emph{Long-term planning versus short-term planning
+in the asymptotical location problem},
+\href{https://arxiv.org/abs/math/0612718}{arXiv:math/0612718}.
+\bibitem{de} N. G. de Bruijn and P. Erd\H{o}s,
+\href{https://www.renyi.hu/~p_erdos/1949-13.pdf}{\emph{Sequences of points on a circle}} (1949).
+\bibitem{kallenberg} O. Kallenberg, \emph{Random Measures, Theory and
+Applications}, Springer, 2017.
+\bibitem{lp} H. Luschgy and G. Pag\`es, \emph{Greedy vector quantization},
+\href{https://arxiv.org/abs/1409.0732}{arXiv:1409.0732}.
+\end{thebibliography}
+
+\bigskip
+\noindent AI tools used: ChatGPT
+\end{document}
+

@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\title{Rational cogrowth without finite generation\\[3pt]\large One rational series for every Turing degree}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct, for each Turing degree, an infinitely generated subgroup of the rank-two free group with that membership degree. All these subgroups have the same explicit rational cogrowth series. The construction disproves the rational-cogrowth characterization of finite generation proposed by Darbinyan, Grigorchuk and Shaikh. A constant-composition embedding gives the same conclusion for the commutative series that counts the four signed letters separately.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Let \(F_2=\langle a,b\rangle\), with reduced-word length. For every binary sequence \(x\) there is a subgroup \(H_x\le F_2\) of infinite rank whose membership problem has Turing degree \(\deg_T(x)\). The map \(x\mapsto H_x\) is injective. For every \(x\), writing \(t=z^2\), its cogrowth series is
+\[
+ C(z)=\sum_{g\in H_x}z^{|g|}
+     =1+\frac{t^{1000}(20000+12360t)}
+          {1-t-t^2-t^{1001}(20000+12360t)}.
+\]
+There are also subgroups with all the same membership properties and a common rational commutative series recording each signed letter separately.
+\end{theorem}
+
+A finitely generated subgroup has a rational cogrowth series; the question is its converse \cite[Introduction, (1.1)]{dgs}. The theorem concerns general subgroups, not normal subgroups or rationality of the noncommutative formal language. The rank of the ambient free group is minimal, since every subgroup of \(F_1\) is cyclic. The multivariate claim concerns the commutative signed-letter series and is relevant to the version discussed in \cite[Section 9]{gqs}.
+
+\section{A recurrence for based nonbacktracking walks}
+Start with an infinite binary tree. Attach to each vertex an auxiliary finite tree by a single edge. Some leaves of the auxiliary tree will carry one simple even cycle. For a vertex \(v\) of the binary tree, let \(R_v\) count nonempty based nonbacktracking closed walks in the descendant graph, with \(t\) marking half the length. Backtracking is prohibited between consecutive edges, but the final and initial edges are not tested against one another.
+
+A closed walk is a sequence of first-return excursions. Consecutive excursions must use different branches, since every branch attaches by a single bridge. If \(E_i\) counts excursions via branch \(i\), the walks starting via that branch have series \(A_i=E_i(1+R_v-A_i)\). Thus
+\[
+ \frac{R_v}{1+R_v}=\sum_i\frac{E_i}{1+E_i}.
+\]
+For a child \(w\) we have \(E_i=tR_w\). Write \(V_v\) for the excursion series via the auxiliary tree and set
+\[
+ M_v=\frac{R_v}{1+tR_v},\qquad S_v=\frac{V_v}{1+V_v},
+ \qquad P(M)=\frac{M}{1+(1-t)M}.
+\]
+The recurrence is
+\begin{equation}\label{rec}
+ P(M_v)=S_v+t(M_{v0}+M_{v1}).
+\end{equation}
+For fixed auxiliary graphs this equation has a unique formal solution with zero constant terms: the coefficient of degree \(j\) depends on child coefficients only up to degree \(j-1\) and on coefficients at the vertex of lower degree. This induction is simultaneous over all vertices.
+
+\section{An invariant family of target series}
+Put \(r=4/5\), and let \(\|U\|_r=\sum_j|[t^j]U|r^j\), allowing Laurent series on \(|t|=r\) when specified. This norm is submultiplicative. We prescribe series with even integer coefficients of the form
+\begin{equation}\label{family}
+ M=t^N\left(\frac{L}{1-kt}+E\right),\qquad
+ \substack{N\ge1000,\quad 1.61\le k\le1.62,\\ 10000\le L\le21000,\quad \|E\|_r\le100},
+\end{equation}
+where \(E\) is a power series. Every coefficient at degree \(N+j\), \(j\ge0\), is positive since \(kr>1\).
+
+\begin{lemma}\label{shift}
+For a series in \eqref{family}, \(P(M)/t^N=\widetilde L/(1-\widetilde k t)+\widetilde E\), where
+\[
+ 0<k-\widetilde k\le10^5 r^N,\qquad
+ |\widetilde L-L|\le10^{12}Nr^N<1,\qquad
+ \|\widetilde E-E\|_r<1.
+\]
+In particular \(\widetilde k\ge1.60\).
+\end{lemma}
+\begin{proof}
+Write \(A=L+(1-kt)E\), \(D=1-kt+(1-t)t^NA\). Then \(P(M)/t^N=A/D\), with \(|A|\le21300\) on the disk. On its boundary \(|1-kt|\ge0.288\), while the perturbation has modulus at most \(40000r^N\). Rouché's theorem gives exactly one simple zero, applying first on circles just inside the boundary if needed. It is real by conjugation and lies between \(0.61\) and \(0.63\) by the bound on \(|1-kt|\) at that zero. Call it \(\tau\). As \(A(\tau)>0\), the equation \(D(\tau)=0\) gives \(k\tau>1\). With \(\widetilde k=1/\tau\) we get the displayed shift bound.
+
+Cauchy's inequality on a disk of radius \(0.1\) about \(\tau\) gives \(|A'(\tau)|\le213000\). Differentiation of \(D\) gives \(|D'(\tau)+k|\le 10^6Nr^N\). Thus \(|1+\tau D'(\tau)|\le2\cdot10^6Nr^N\). Also \(|A(\tau)-L|\le4\cdot10^6r^N\), using \(|E(\tau)|\le100\). The pole part has amplitude \(\widetilde L=-A(\tau)/(\tau D'(\tau))\), yielding the claimed amplitude bound.
+
+For the norm claim, \((1-\kappa t)^{-1}\) has Laurent norm \(1/(\kappa r-1)<4\) for \(\kappa=k,\widetilde k\). With \(W=M/t^N\), \(\|W\|_r\le85000\). In the Laurent norm the geometric series gives
+\[
+ \left\|\frac{W}{1+(1-t)t^NW}-W\right\|_r
+   \le 3\cdot10^{10}r^N .
+\]
+Subtracting the two pole parts costs at most \(4|\widetilde L-L|+16rL|k-\widetilde k|\le10^{13}Nr^N\), by the resolvent identity. The difference of pole-subtracted remainders is analytic inside the disk and continuous on the circle, so its Laurent coefficients there are precisely its Taylor coefficients. The summed bounds are less than \(1\) for \(N\ge1000\).
+\end{proof}
+
+\section{Removing initial coefficients and splitting the remainder}
+Let \(a_j=[t^{N+j}]P(M)\). For \(j=0,1\) these equal the coefficients of \(M\), since \(P(M)-M\) begins at degree \(2N\). Both are positive even integers; \(a_0\le21100\) and \(a_1\le34145\). Choose \(\ell=1\) if \(a_0>14000\), and \(\ell=2\) otherwise.
+
+The auxiliary tree has \(Q=2^{16}\) leaves at distance \(d=17\) from \(v\). For each \(0\le j<\ell\), pick \(a_j/2\) distinct unused leaves and put a simple cycle of length \(2(N+j-d)\) at each of them. There are enough leaves. Excursions using one lap have series \(V_1=\sum_{j<\ell}a_jt^{N+j}\). Every excursion is specified by its sequence of oriented cycle laps: between two laps the unique connecting tree path is forced, with length zero allowed for successive laps of the same cycle. Some sequences fail the nonbacktracking rule, which does not affect the upper bound. With \(u=2Qr^{N-d}\), we get
+\[
+ \|V\|_r\le\frac{u}{1-u},\qquad
+ \|V-V_1\|_r\le\frac{u^2}{1-u}.
+\]
+Every excursion using at least two laps has half-length at least \(2(N-d)>N+1\). Reversal pairs the excursions without a fixed point, because a nonempty reduced walk equal to its reverse would have an immediate reversal in the middle. Hence \(V\) and \(S=V/(1+V)\) have even coefficients. In particular \(S\) matches the first \(\ell\) coefficients of \(P(M)\) beginning at \(N\), and
+\[
+ \|(S-V_1)/t^N\|_r\le 10(2Q)^2 r^{N-2d}<1.
+\]
+Indeed \(\|S-V\|_r\le \|V\|_r^2/(1-\|V\|_r)\), and the remainder bound then follows by the triangle inequality.
+
+Put \(N'=N+\ell-1\). By Lemma~\ref{shift}, removing the first \(\ell\) coefficients and dividing by \(t\) gives
+\[
+ J=\frac{P(M)-S}{t}
+ =t^{N'}\left(\frac{\widetilde L\widetilde k^\ell}{1-\widetilde k t}+F\right),
+ \qquad \|F\|_r\le r^{-\ell}(101+1)<160.
+\]
+Here truncation of the remainder is contractive before rescaling, and the truncated pole part has the stated amplitude. The coefficients of \(J\) from degree \(N'\) on are positive and even. Split each such coefficient \(b\) as \(2\lfloor b/4\rfloor\) and \(b-2\lfloor b/4\rfloor\), to obtain the two child series. Each has pole parameter \(\widetilde k\), amplitude \(L'=\widetilde L\widetilde k^\ell/2\), and remainder norm at most \(80+(1-r)^{-1}<100\). If \(\ell=1\), \(L>13900\) by the bound on \(E(0)\), and \(11119<L'<17012\). If \(\ell=2\), \(L\le14100\), and \(12798<L'<18505\). These estimates use only \(1.60\le \widetilde k\le1.62\).
+
+When \(\ell=1\), we have \(L'\le0.82L\). Three consecutive such steps reduce the amplitude below \(11600\), forcing the next choice \(\ell=2\). Consequently along a downward path any one value of \(N\) is used for at most four steps. Start with \(k=\varphi=(1+\sqrt5)/2\). Before and including a first putative step below \(1.61\), the total shift is bounded by \(4\cdot10^5\sum_{N\ge1000}r^N<10^{-88}\); this is smaller than \(\varphi-1.61\). The step estimates valid at \(\widetilde k\ge1.60\) ensure this argument is not circular. Thus \eqref{family} persists at every vertex.
+
+\section{The series and the subgroup}
+At the root prescribe
+\[
+ M_*=\frac{t^{1000}(20000+12360t)}{1-t-t^2}.
+\]
+The denominator factors as \((1-\varphi t)(1+t/\varphi)\), and \(L=(12360+20000\varphi)/\sqrt5\) lies between \(19999\) and \(20000\). The remainder is \((20000-L)/(1+t/\varphi)\) and has norm less than \(2\). All coefficients are even integers. The preceding construction recursively realizes \eqref{rec}; uniqueness identifies the target \(M_*\) with the actual walk series after transformation. Using \(R_*=M_* /(1-tM_*)\) proves the displayed formula.
+
+The maximum vertex degree is four. Label directed edges by \(a,a^{-1},b,b^{-1}\), with opposite orientations inverse and distinct outgoing labels at every vertex. For tree edges proceed from the root, assigning unused labels. At a cycle attachment choose distinct available labels for its two outgoing edges. To complete the cycle word with fixed first and last letters, fill the intermediate letters successively, avoiding the inverse of the preceding letter and, at the last free position, the inverse of the final letter. At most two letters are forbidden. This works also if a legal second letter has been fixed in advance, since every cycle here has many free positions.
+
+The based closed walks label a subgroup. Nonbacktracking walks read reduced words and a word determines at most one walk from the root. Hence the root fundamental group injects, and the cogrowth counts equal the nonbacktracking counts. Deleting one edge of every attached cycle gives a spanning tree: there are infinitely many independently attached cycles, so the fundamental group is free of infinite rank.
+
+The unlabelled graph is computable. At each vertex the decisions use just the required finite truncations of the parent's series, the integer \(a_0\), a fixed order on the leaves, and integer rounding. Auxiliary excursion coefficients of any requested degree can be computed by finite walk enumeration in the known auxiliary graph. No real pole parameters have to be computed to construct the graph.
+
+On the leftmost ray of the binary tree, use one designated cycle per vertex. In a fixed orientation of the cycle at vertex \(j\), choose between two possible second letters according to \(x_j\); keep its other choices computable from this bit, with the initial and final letters independent of it. All tree labels are fixed. Using \(x\) as oracle, membership is decidable by following the reduced word. Conversely take the word that follows the tree to the designated cycle, traverses it once using the zero-bit convention, and returns along the tree. The word is computable from \(j\) and is reduced. In the one-bit case, its second cycle letter cannot be followed at the intermediate degree-two vertex: one outgoing edge reverses the first letter and the other has the alternative label. The word thus tests \(x_j=0\). This proves the degree and injectivity assertions.
+
+\section{The signed-letter series}
+Write \(A=a^{-1}\), \(B=b^{-1}\). Map \(a\) to \(abAbABBa\) and map \(b\) to the same word with \(a,b\) and \(A,B\) interchanged. Inverses map to the inverse words. These reduced blocks begin and end with the original letter, so concatenating a reduced input causes no cancellation. Each block uses each signed letter twice. The map is injective, and a reduced output is in its image precisely when it parses into these blocks with a reduced input. Membership degrees and infinite rank are therefore preserved. With
+\[
+ Y=(X_aX_AX_bX_B)^2 ,
+\]
+the common signed-letter cogrowth is \(C(Y)\). Identifying the two variables of each generator recovers the corresponding unsigned commutative series.
+
+For completeness, full support of asymptotic letter-frequency directions can also be imposed. Work in \(F_m=\langle a_1,\ldots,a_m\rangle\), \(m\ge2\), and first choose the original root's three outgoing labels to avoid \(a_1\). Subdivide the graph by the substitution above. Add a new root, joining it to the old root by an edge labelled \(a_1^{-1}\) from the new root. The old root has the needed free \(a_1\) label. For each \(i\) add a separate vertex reached by an edge labelled \(a_{i+1}\), with indices modulo \(m\); give that vertex a loop labelled \(a_i\). At every vertex all outgoing labels are still distinct. The excursion series from the new root are
+\[
+ E_0=X_{a_1}X_{a_1^{-1}}(C(Y)-1),\qquad
+ E_i=X_{a_{i+1}}X_{a_{i+1}^{-1}}
+       \left(\frac{X_{a_i}}{1-X_{a_i}}
+              +\frac{X_{a_i^{-1}}}{1-X_{a_i^{-1}}}\right).
+\]
+The full series is \(\bigl(1-\sum_{i=0}^m E_i/(1+E_i)\bigr)^{-1}\), still rational and independent of \(x\). Long runs on these loops with either sign approximate any prescribed frequency vector; inserting bounded-length excursions via another branch between successive runs using the same branch ensures nonbacktracking. A word testing a bit can still be conjugated by the new root edge, so the same membership-degree statement holds.
+
+\begin{thebibliography}{9}
+\bibitem{dgs}
+A.~Darbinyan, R.~Grigorchuk and A.~Shaikh,
+\emph{Finitely generated subgroups of free groups as formal languages and their cogrowth},
+\href{https://arxiv.org/abs/2106.11552}{arXiv:2106.11552}, 2021; journal version \href{https://gcc.episciences.org/8708}{episciences:8708}.
+\bibitem{gqs}
+R.~Grigorchuk, J.-F.~Quint and A.~Shaikh,
+\emph{Multivariate growth and cogrowth},
+\href{https://journals.pnu.edu.ua/index.php/cmp/article/download/8360/9083/28913}{published version}, Section~9.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

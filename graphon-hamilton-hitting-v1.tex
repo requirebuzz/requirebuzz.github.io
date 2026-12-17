@@ -1,0 +1,296 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.07in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\title{Hamilton cycle packings at minimum-degree\\hitting times in graphon processes}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Sample a graph from a fixed graphon and expose its edges in uniformly random order. Under the three static conditions for asymptotic Hamiltonicity, at the first occurrence of minimum degree $k$ there are, with high probability, $\lfloor k/2\rfloor$ edge-disjoint Hamilton cycles and, for odd $k$, an additional edge-disjoint matching of size $\lfloor n/2\rfloor$. Here $k$ is fixed. In particular the first Hamilton cycle arrives at minimum degree two, as predicted in Conjecture 5.2 of Gacit\'ua Fuentes, Kiwi and Pavez-Sign\'e. For essential minimum degree zero we reserve edges in order of host degree and sample a contracted digraph. For positive essential minimum degree we instead balance dense pairs and rotate paths while retaining a perfect matching on their complements.
+\end{abstract}
+
+\section{Model and result}
+Let $W:[0,1]^2\to[0,1]$ be symmetric and measurable. Put
+\[
+ d(x)=\int_0^1 W(x,y)\,\dd y,\qquad g(t)=|\{x:d(x)\le t\}|,\qquad
+ d_*=\operatorname*{ess\,inf}_x d(x).
+\]
+Here $|\cdot|$ denotes Lebesgue measure or cardinality as appropriate. Assume:
+\begin{enumerate}
+\item $W$ is connected: there is no measurable cut into two positive parts with zero integral across it.
+\item $g(t)=o(t)$ as $t\downarrow0$.
+\item There are no disjoint measurable $A,B$ of measures $a,1-2a$, respectively, with $0<a\le1/2$ and $W=0$ almost everywhere on $A\times(A\cup B)$.
+\end{enumerate}
+These are the conditions in the static characterization of Garbe, Hladk\'y and Piga \cite{ghp}. For independent uniform $x_1,\ldots,x_n$, sample a host $F$ using conditionally independent edges of probabilities $W(x_i,x_j)$ for $i<j$. Give each present edge an independent uniform clock in $[0,1]$ and absent pairs clock infinity. Write $F_t$ for the graph revealed by time $t$, and $T_k$ for the first time $\delta(F_t)\ge k$, or infinity if none. Clock order is uniform given the host.
+
+\begin{theorem}\label{main}
+Under assumptions 1--3, for every fixed integer $k\ge1$, with probability tending to one $T_k$ is finite and $F_{T_k}$ contains $\lfloor k/2\rfloor$ edge-disjoint Hamilton cycles and, if $k$ is odd, a matching of size $\lfloor n/2\rfloor$ disjoint in edges from all these cycles.
+\end{theorem}
+Since a Hamilton cycle requires minimum degree two, the case $k=2$ proves Conjecture 5.2 of \cite{gkp}. For odd $n$ and odd $k$ we do not assert a converse hitting-time equality for the packing. Related work includes a split-graphon case reported in \cite{split} and the pseudorandom host setting in \cite{chen}. We assume neither regularity, a uniform lower bound on the positive values of $W$, nor a finite partition of its support into rectangles.
+
+Write $T=T_k$. Each of the $r=\lfloor k/2\rfloor$ cycles gets one color and the possible matching gets its own color, for $z=\lceil k/2\rceil$ colors in all. All constants may depend on $W,k$. In a choice $a\ll b$, $a$ is sufficiently small given $b$. Logarithms are natural. With high probability means with probability $1-o(1)$. Edge counts between sets count ordered pairs, including both directions when applicable.
+
+\section{A cut estimate}
+\begin{lemma}\label{cut}
+For every fixed $a>0$ there is $\rho>0$ such that for measurable $A,B$, possibly overlapping,
+\[
+ |A|,|B|\ge a,\quad |A|+|B|\ge1-\rho
+ \quad\Longrightarrow\quad \int_{A\times B}W\ge\rho.
+\]
+\end{lemma}
+\begin{proof}
+Otherwise take counterexamples for $\rho\downarrow0$ and weak $L^2$ limits $f,g_0$ of their indicators along a common subsequence. The limits lie in $[0,1]$, have integrals at least $a$ each and sum of integrals at least one. Compactness of the Hilbert--Schmidt operator with kernel $W$ gives $\int f(x)W(x,y)g_0(y)\,\dd x\,\dd y=0$. Thus $W$ vanishes almost everywhere between their positive sets $A',B'$, whose measures sum to at least one. If $I=A'\cap B'$ is null this contradicts connectedness. Otherwise $W$ vanishes from $I$ to $A'\cup B'$ by symmetry. If $|I|\le1/2$, the rest of this union has measure at least $1-2|I|$, violating assumption 3; for larger $I$ take a subset of measure $1/2$.
+\end{proof}
+
+We record the sampling argument used throughout. For a bounded kernel satisfying the lemma at $a/2$, the analogous estimate at $a$ holds with high probability on the latent sample, decreasing $\rho$ by a constant factor. We can take subsets of two fixed positive-proportion random classes independent of the latent variables, using proportions relative to each class and normalizing the sum by the product of the class sizes. The classes may coincide. Approximate the kernel in $L^1$ by a step function on a finite measurable partition to error much smaller than the original margin. The average absolute error over sampled ordered distinct pairs converges to its integral, since disjoint index pairs are independent and the variance is $O(1/n)$. Within each class all partition proportions converge. For any two subsets reproduce their within-cell proportions by measurable subsets of each partition cell. Both relative sizes and the step-function cut sums then differ by $o(1)$ uniformly. Omitting diagonal pairs costs $o(1)$. This proves the assertion with margins independent of the fixed positive class proportions. It applies simultaneously to finitely many chosen parameters and classes. For $F$ itself, conditional independent edge sampling changes every normalized cut by arbitrarily small fixed error with high probability, by a tail bound $\exp(-\Omega(n^2))$ per cut and at most $4^n$ cuts; multiplicity at most two is harmless.
+
+\section{Essential minimum degree zero}\label{zero}
+Assume $d_*=0$. We condition first on the whole host and only later expose its clocks.
+
+\subsection{The host and a lower time}
+Order the vertices by nondecreasing host degree $d_i$, breaking ties arbitrarily, and write $\Delta=\min_i d_i$. For any sufficiently large fixed $M$, there is $u>0$ such that
+\begin{equation}\label{rank}
+ \Delta\to\infty\text{ in probability},\qquad i\le d_i/M\quad\text{when } d_i\le un
+ \ \text{with high probability}.
+\end{equation}
+Indeed before reordering, conditional on one latent value $x$, its degree is binomial with parameters $n-1,d(x)$. For each fixed $c>0$,
+\[
+ n\int_0^1 e^{-cn d(x)}\,\dd x=o(1)
+\]
+by integration by parts using $g(t)=o(t)$. Thus all degrees simultaneously lie between half and twice their expectations with high probability, by Chernoff bounds; the minimum expectation tends to infinity by $ng(C/n)=o(1)$ for every fixed $C$. For the $i$th smallest latent degree the probability of a value at most $3Mi/n$ is at most $(en g(3Mi/n)/i)^i$, which tends to zero for each fixed $i$ and is bounded by $2^{-i}$ for $i/n$ sufficiently small. Summing and using the lower degree estimate proves \eqref{rank}, on reducing $u$ so that all relevant ranks are in this range. Also for every fixed $a>0$ a positive fraction of host degrees are at most $an$ with high probability, by $d_*=0$ and the upper estimate.
+
+Let $L=\Delta^{.01}$ and define $w>0$ and $p$ by
+\[
+ \sum_i e^{-wd_i}=L,\qquad p=1-e^{-w}.
+\]
+On these typical hosts $w=o(1)$: for fixed positive $w$ the low-degree sum is bounded by a geometric sum by \eqref{rank}, and the rest decays exponentially. Moreover $wn/\log n\to\infty$, since for each fixed $a>0$ we have $L\ge c_a n e^{-wan}$ and $L\le n^{.01}$. These asymptotics hold in probability and one may restrict to host events tending to probability one by a diagonal choice. In particular $p\sim w$. At time $p$ the number of isolates has mean $L$ and variance at most $L+pL^2/(1-p)$ since two vertices share at most one clock. Hence $T\ge p$ with high probability. We will intersect with this event at the end, not condition on it.
+
+\subsection{Reserving edges at slow vertices}
+Choose $\eta=e^{-50000}/(k+1)$, $M\ge1000/\eta$ in \eqref{rank}. Fix $a=u/100$, take the sampled cut margin at $a$, and choose $\delta>0$ sufficiently small compared with both. Put $U=\{i:d_i\le\delta n\}$. Each edge belongs to its lower-ranked endpoint, from which it is called upward. The upward clocks of distinct vertices are independent. For $i\in U$ let
+\[
+ \mu_i=pd_i,\quad b_i=100+10k+\lceil .001\mu_i\rceil,\qquad
+ x_i'=\exp(-.95\mu_i).
+\]
+Call $i$ dangerous if fewer than $2b_i$ upward clocks have rung by $p$; write $D$ for this set. Even after discarding any fixed number $h$ of edges before testing, the probability is at most $C_{h,k}\exp(-.98\mu_i)$. Indeed for the remaining count $X$ bound it by $e^{10b_i}\ex e^{-5X}$; the coefficient of $\mu_i$ is at most $.01-(1-e^{-5})(1-\eta)<-.98$. For every set $S$ of vertices in $U$ we have, eventually,
+\begin{equation}\label{holder}
+ \sum_{i\in S}x_i'\le L^{.94}|S|^{.06},
+\end{equation}
+by $.95p\ge .94w$ and H\"older's inequality.
+
+Every dangerous vertex reserves its first $k$ incident edges in either direction. For a fixed number of distinct centers $i\in U$, require that all be dangerous, and for some of them specify one incident edge each that must be reserved, these specified edges all distinct. The probability is at most
+\begin{equation}\label{prod}
+ C\prod_{i\text{ center}} x_i'\ \prod_{i\text{ specifying}}d_i^{-1}.
+\end{equation}
+Remove all edges between centers and all specified edges. The remaining clock sets at the centers are independent. Write $E_i$ for the relaxed danger test and $Z_i$ for the remaining $k$th clock in all directions. The specified clock must be at most $Z_i$. Since each such clock is used once, the estimate follows from
+\[
+ \ex[\ind_{E_i} Z_i]\le \pr(E_i)^{49/50}(\ex Z_i^{50})^{1/50}
+ \le C x_i'/d_i.
+\]
+Here $.98\cdot49/50>.95$ and the moment for $m=d_i-O(1)$ clocks is $\prod_{j=0}^{49}(k+j)/(m+1+j)$.
+
+The expected number of reservations into $D$ is at most $CL^{.94}\sum_{i\in U}x_i'd_i^{-.94}$ by \eqref{prod} and \eqref{holder} on the neighborhood of $i$. The expected number of collisions at a common target is bounded by
+\[
+ C\sum_{j\in U}\frac{x_j'}{d_j}\sum_{i<j}x_i',
+\]
+since for $i<j$ there are at most $d_i$ choices. This has the same upper bound. Both are $O(L^{1.88}\Delta^{-.88})=o(1)$, summing \eqref{holder} on $i\le\Delta$ and subsequent doubling ranges with $d_i\ge\max(\Delta,i)$.
+
+With high probability every neighborhood of $i\in U$ contains at most $d_i^{1/2}$ dangerous vertices and at most $k d_i^{1/2}$ reservation targets. For the latter count centers reserving into the neighborhood. On the event of no reservation into $D$, the ten specified edges for ten distinct such centers are distinct. Thus the tenth falling factorial moments, restricted to that event, are bounded respectively by
+\[
+ C\Big(\sum_{j\in U\cap N_F(i)}x_j'\Big)^{10},\qquad
+ C\Big(\sum_{j\in U}x_j'\min(1,d_i/d_j)\Big)^{10}.
+\]
+Each is at most $C(L^{.94}d_i^{.06})^{10}$ by \eqref{holder}, splitting the latter sum at rank $d_i$ and then into doubling ranges. The total failure bound, apart from the excluded event, is $O(L^{9.4}\sum_{i\in U}d_i^{-4.4})=o(1)$.
+
+\subsection{Completing the slow part}
+Expose first only the upward counts at $p$ in $U$, determining $D$. The first $2b_i$ upward edges at each nondangerous $i\in U$ are then a uniform sample without replacement. When its dangerous-neighbor bound holds, the chance of losing at least $b_i$ of these edges to dangerous endpoints is at most $4^{b_i}(2d_i^{-1/2})^{b_i}$, summable with sum $o(1)$ by \eqref{rank}. This estimate is made \emph{before} exposing the reservations. Now expose all clocks incident to $D$. Conditional on this information and the counts, each remaining set of upward edges present by $p$ at a nondangerous vertex of $U$ is uniform of its determined size on upward nondangerous neighbors, independently across these vertices. We can abort if any size is below $b_i$, or the reservation or local bounds fail. All these abort tests use only the exposed data and have total probability $o(1)$.
+
+Assign two reserved edges per dangerous vertex to each cycle color and the possible last edge to the matching. In every cycle color these are vertex-disjoint two-edge paths. Process the rest of $U$ in increasing order. Fill the remaining degree requirements (two per cycle color and one for a matching) using at most $k$ upward edges present by $p$ to distinct vertices not yet used in \emph{any} color. Each vertex has so far received at most one edge in total. Every addition attaches a fresh vertex and no cycle is created. In the upward nondangerous pool the forbidden fraction is at most
+\[
+ q_i=2\big((k+1)i/d_i+k d_i^{-1/2}\big),
+\]
+by the reservation bound and at most $(k+1)i$ vertices used in earlier greedy steps. The conditional failure probability is at most $2^{b_i}q_i^{b_i-k}$ by sampling $b_i$ candidates. For $i\ge L^2$, $wd_i\ge\log(i/L)$ by the ordered sum defining $w$, so $\mu_i\ge .49\log i$ eventually. As $q_i\le e^{-40000}$ eventually, the bounds sum to $o(1)$ on this range. For $i<L^2$ use $q_i=O_k(\Delta^{-1/2})$ to obtain the same conclusion.
+
+Every cycle color now has a path forest with all vertices of $U$ internal and endpoints outside $U$. The matching color, when present, covers $U$. All edges constructed are present by $T$ on $T\ge p$, and clocks on pairs outside $U$ are still fresh.
+
+\subsection{The contracted core}
+For one cycle color orient the paths arbitrarily and contract each to a vertex. Other vertices become singleton paths. Put an arc from one vertex to another if the exit of its path is joined in $F$ to the entrance of the other. Omit loops. For the matching color instead remove all covered vertices and, if needed, one more vertex to leave even order, taking both arcs on each remaining host edge. In either case the order $N$ is at least $n-2|U|-1$; the entrance and exit representatives each omit at most $2|U|+1\le 2\eta\delta n+1$ original vertices. All representatives are outside $U$, so the minimum in- and outdegrees are at least $\delta n/2$.
+
+For any sufficiently small fixed $\theta\ll\delta$ there is $\rho\ll\theta$ such that these digraphs satisfy
+\begin{equation}\label{directed}
+ |S|,|B|\ge\theta N,\quad |S|+|B|\ge(1-\rho)N
+ \quad\Longrightarrow\quad e(S,B)\ge\rho N^2.
+\end{equation}
+When both sizes are at least $an$, use the sampled cut estimate on exits and entrances, since the size losses are smaller than the margin and at most $N$ loops are lost. If the smaller size $s$ lies in $[\delta N/20,an)$, at least half its representatives have degree at least $10s$ by \eqref{rank} and $10s\le un$. At most $s+\rho N+2|U|+1$ vertices are absent from the opposite representatives. Even subtracting loops gives at least $s^2$ arcs. Use indegrees if the smaller set is the receiving side. Below $\delta N/20$ use the minimum semidegree directly, as the opposite set omits at most $s+\rho N$ vertices. These arguments are uniform in the chosen paths and orientations.
+
+\begin{lemma}\label{local}
+In each such digraph, for any sufficiently large fixed $s$ and $N$ sufficiently large in terms of $s$, a uniform $s$-set $Y$ containing any three prescribed vertices induces a Hamilton-connected digraph with probability at least $1-s^{-2}$. This means there is a spanning directed path for every ordered pair of distinct endpoints.
+\end{lemma}
+\begin{proof}
+The minimum semidegree in $Y$ is at least $\delta s/3$ except with exponentially small probability by hypergeometric concentration. We claim that for some fixed $\eps>0$ the sample also satisfies
+\begin{equation}\label{sample}
+ |A|,|B|\ge2\theta s,\quad |A|+|B|\ge(1-\eps)s
+ \quad\Longrightarrow\quad e_Y(A,B)\ge\eps s^2
+\end{equation}
+with total failure probability, including the degree test, at most $s^{-2}$.
+
+Set $\xi=\rho/20$, choose a large fixed integer $m$, then $\eps$ sufficiently small. For any list $R$ of $m$ sampled positions, repetitions allowed, let $C=C(R)$ be the full set of vertices receiving no arc from the list and let $D$ be those sending at most $\rho N/2$ arcs into $C$. The proportions of both sets in $Y$ differ from their population proportions by at most $\xi$, and each $v\in Y$ satisfies
+\[
+ \left|\frac{e(\{v\},C\cap Y)}s-\frac{e(\{v\},C)}N\right|\le\xi,
+\]
+simultaneously except with probability $O(s^{m+1}e^{-\Omega_\xi(s)})$. Indeed condition on the vertices in the listed positions, the three forced positions and the position of $v$. The rest is uniform without replacement and the fixed-position error is $O((m+4)/s)$.
+
+If \eqref{sample} fails, choose $R$ with replacement from $A$. The expected size of $B\setminus C$ is at most $m\eps s/(2\theta)$. Also $\ex e(A,C\cap Y)\le s^2/(m+1)$, since a recipient with incoming fraction $x$ from $A$ contributes $|A|x(1-x)^m$. By the order of choices, there is a list with these quantities at most $\xi s$ and $\xi\rho s^2/4$ respectively. Each sampled vertex outside $D$ sends at least $\rho s/4$ arcs into $C\cap Y$. Thus $|A\setminus D|\le\xi s$. Concentration now gives population sizes for $D,C$ at least $\theta N$ each and sum at least $(1-\rho)N$, contrary to \eqref{directed} since $e(D,C)\le\rho N^2/2$.
+
+For distinct $x,y$ identify them into one vertex, keeping outgoing arcs of $x$ and incoming arcs of $y$ and omitting loops. The new order is $s'=s-1$ and minimum semidegree is at least $\delta s'/4$. The cut estimate \eqref{sample} persists with minimum side $(5\theta/2)s'$ and margin $\eps/2$: simply discard the merged vertex from both sets, losing at most two in the size sum, and apply \eqref{sample} to the old vertices. For large $s$ the slack in both hypotheses suffices.
+
+Choose $0<\nu\ll\eps,\theta$. For $3\theta s'\le |A|\le(1-3\theta)s'$, at least $|A|+\nu s'$ vertices receive at least $\nu s'$ arcs from $A$. Otherwise the complement $B$ of these recipients has size greater than $(3\theta-\nu)s'>(5\theta/2)s'$, and the size sum exceeds $(1-\nu)s'$, while $e(A,B)\le\nu(s')^2$. This contradicts the preceding cut bound. The slack between $5\theta/2$ and $3\theta$ is needed here. Hence the merged digraph is a robust $(\nu,3\theta)$-outexpander. With $1/s'\ll\nu\le3\theta\ll\delta/4$, the directed Hamiltonicity theorem of K\"uhn, Osthus and Treglown, in the form \cite[Theorem 6.7]{klos}, gives a directed Hamilton cycle. Splitting the vertex yields the required $x$-to-$y$ path. The argument works for all $x,y$ on the same event.
+\end{proof}
+
+Apply \cite[Theorem 3.5(i)]{jls} to the single directed edge link with parameters $(2,1,1)$, every singleton allowed and $q=3$. Closed chains are directed cycles, balanced with $(d,\lambda)=(1,1)$: a nonempty edge subgraph has $e\le v$, and $e\le v-1$ for $v\le N/4$. The divisibility condition is void. Choose a sufficiently large constant $s_1\ge10$. For every $s_1\le s\le4s_1$, Lemma~\ref{local} gives minimum triple degree at least $(1-s^{-2})\binom{N-3}{s-3}$ in the hypergraph of Hamilton-connected samples. Thus independent arc sampling at probability at least $C\log N/N$ gives a directed Hamilton cycle with high probability.
+
+For each host edge outside $U$ whose clock rings by $p$, assign one of the $z$ colors uniformly and independently. In a given color this gives independent edge probabilities $p/z$. At most two arcs in that color use any such edge, so independent arc trials of probability $p/(2z)$ can be coupled below the edge indicators: the probability of at least one positive trial for an edge is at most $p/z$, and coupling is separate per edge. Since $pn/\log n\to\infty$ the theorem applies. Dependence between colors causes no problem by a finite union bound. Expand each cycle's contracted paths. In the even matching core take alternate edges of the resulting cycle. This proves Theorem~\ref{main} for $d_*=0$ after intersecting with $T\ge p$.
+
+\section{Positive essential minimum degree: preparation}
+Now let $d=d_*>0$. The time available no longer permits arbitrary constant factors in $\log n/n$. We expose the latent variables but not the full host. Conditional on them the clocks are independent over unordered pairs and
+\[
+ \pr(\text{clock of }ij\le t\mid x_1,\ldots,x_n)=t W(x_i,x_j),\qquad 0\le t\le1 .
+\]
+All constants in this part are chosen anew.
+
+\subsection{Admissible pairs and the base graph}
+Put $\gamma=d/4$. Choose a fixed small $h>0$ so that $H=\ind_{\{W\ge h\}}$ has degree at least $2\gamma$ almost everywhere and satisfies Lemma~\ref{cut} at every fixed positive threshold, with possibly different margins. Indeed take $h<d/2$ smaller than half the margin for $W$ at $\gamma/100$, using $W\le H+h$. For smaller sides below $\gamma/100$ the other side omits at most $\gamma/100$ plus the new margin, so the degree bound suffices. Write $H$ also for the graph of admissible distinct sampled pairs. In any fixed finite collection of positive-proportion random classes independent of the latent variables, each vertex has admissible degree at least a $\gamma$ fraction of each class with high probability by concentration conditional on its own latent value. We also have the relative cut bounds of Section 2.
+
+Set $p_0=\log n/(4n)$ and call $F_{p_0}$ the base graph. For every fixed $\kappa>0$, all cuts with at least $\kappa n^2$ admissible arcs contain $\Omega_{\kappa,h}(n\log n)$ base edges with high probability. There are at least $\kappa n^2/2$ distinct eligible trials of probabilities at least $hp_0$; apply Chernoff and sum over $4^n$ choices. We use this for only finitely many fixed constants. This property survives deletions of bounded maximum degree.
+
+\begin{lemma}\label{small}
+Fix $c>0$ and an integer $D_0\ge10$. There is $\eta_0>0$ independent of the fixed scale factor $0<\beta\le1$ such that for $m=\beta n$ the following holds with high probability. In any subgraph of the base graph, if $1\le |S|=s\le\eta_0 m$ and each vertex of $S$ sends at least $cm\log n/n$ edges to a set $B$, then $|N(S)\cap B|\ge D_0s$. The sets can overlap.
+\end{lemma}
+\begin{proof}
+A violation puts at least $cms\log n/(2n)$ distinct edges between $S$ and at most $D_0s$ vertices. Conditional edge probabilities are at most $p_0$. A binomial upper bound including the choices of sets gives at most
+\[
+ (en/s)^{(D_0+2)s}
+ \left(\frac{C D_0s}{cm}\right)^{cms\log n/(2n)}
+\]
+for each $s$. Take $\eta_0$ small enough that $\log(cm/(C D_0s))\ge \frac12\log(em/s)$ throughout this range. Since $\log(en/s)=\log(em/s)+\log(1/\beta)$, for fixed $\beta$ the bounds are at most $\exp(-\Omega_{c,\beta}(s\log n))$ eventually. Sum over $s$.
+\end{proof}
+
+\subsection{A collection of dense pairs}
+Let $\rho$ be a sampled relative cut margin at $\gamma/100$ for $H$. Choose constants in order
+\[
+ 0<\lambda\ll\gamma,\rho,\qquad b=h\lambda/100,\quad
+ 0<\eta<\min(10^{-3},\eta_0(b/2,20)/10),
+\]
+\[
+ 0<\alpha\ll\eta,\rho,\gamma,\qquad
+ 0<\xi\ll\alpha\rho,\alpha\eta,\alpha\gamma .
+\]
+Independently assign vertices to $R,T_0,P$ with probabilities $\alpha,\alpha,1-2\alpha$. Subdivide $T_0$ into a fixed number of equiprobable layers, specified below, and split $P$ equiprobably into left and right. All choices are independent of the latent sample.
+
+Partition $[0,1]$ into $q$ equal dyadic intervals for a sufficiently large power of two $q$. Join an interval on the left to one on the right if their rectangle has average $H$ at least $1-\xi^5$. This bipartite graph has a matching of size $l\ge(1-\xi)q$. Indeed dyadic step averages converge to $H$ in $L^1$. On a cell of mean $x$ the mean absolute error is $2x(1-x)$, so the integral of $H$ on the union of bad cells tends to zero. A larger matching deficiency would by Hall's theorem give two unions of intervals of measures at least $\xi$ each and sum greater than one with all pairs bad. This contradicts the cut bound for $H$ at $\xi$.
+
+For each matched pair take the corresponding left and right sampled vertices in $P$. Write $m_0=n/(2q)$. With high probability each side has size $(1-2\alpha+o(1))m_0$, and at most a $2\xi^5$ fraction of cross pairs are inadmissible by the sampling argument. Simultaneously discard on both sides vertices with inadmissible fraction greater than $\xi$ to the opposite side. The remaining cores are denoted $C_i,C_{\bar i}$ with $i\mapsto\bar i$ the involution on the $2l$ sides. Each has size $(1-2\alpha+O(\xi)+o(1))m_0$, and every core vertex misses at most $2\xi m_0$ admissible neighbors in the opposite core. Here and below the constants in these size errors are absolute. All other vertices constitute the movable set $M$, differing from $R\cup T_0$ by $O(\xi n)+o(n)$ vertices. A movable vertex $v$ is eligible for side $i$ if $\deg_H(v,C_{\bar i})\ge\lambda m_0$.
+
+\subsection{Dangerous vertices and reservations}
+Declare a vertex dangerous, in a set $D$, if its base degree to $R$ is below $h\gamma\alpha\log n/20$ or if one of the following holds:
+\begin{itemize}
+\item it belongs to a core and has base degree below $2b m_0\log n/n$ to the opposite core;
+\item it is movable and has base degree below that same threshold to the opposite core of \emph{some} eligible side.
+\end{itemize}
+Condition on the latent variables and partitions, on their typical properties above. The admissible neighbor bounds and Chernoff's inequality give probability at most $n^{-a}$ per vertex for some fixed $0<a<1/4$, even after ignoring any fixed number of incident edges in the test. Indeed each required mean is a fixed positive multiple of $\log n$ exceeding twice its threshold, and the number of tests is fixed. With high probability $|D|\le n^{1-a/2}$.
+
+Choose $0<\eps\ll a$ and set $p_\pm=(1\pm\eps)\log n/(dn)$. With high probability $p_-<T\le p_+$. For the upper bound, before conditioning, the degree given $x_i$ at $p_+$ is binomial of mean at least $(1+\eps-o(1))\log n$, and $k$ is fixed. For the lower bound the latent sample has a positive fraction of rows with $d(x_i)\le (1+\eps/4)d$ and all empirical row sums divided by $n$ equal $d(x_i)+o(1)$ uniformly by conditional concentration. At $p_-$ these small rows have isolation probability at least $n^{-1+\eps/2}$ eventually, by expanding the logarithm of the product of absence probabilities. The joint isolation probability ratio for two vertices is at most $(1-p_-)^{-1}$, so a second moment bound suffices.
+
+Fix an integer $K$ with $Ka>4$. With high probability every vertex of $F_{p_+}$ has at most $K$ dangerous vertices within distance two. Otherwise a rooted tree of at most $2K$ edges reaches $K$ distinct dangerous vertices. For each fixed shape its expected count is $O(n(\log n)^{2K}n^{-aK})$: ignore all pairs inside the tree vertex set in the danger tests, making them independent of each other and of the tree edges. Call a dangerous vertex critical if its total degree at $p_-$ is at most $B=10(k+1)(K+1)$. Every critical vertex is at distance greater than three from every other dangerous vertex in $F_{p_+}$ with high probability. Indeed even after ignoring any fixed number of pairs the small total degree probability is at most $n^{-1+3\eps}$. The sum of edge probabilities is at least $(1-\eps-o(1))\log n$ by the uniform empirical row estimate, each is $O(p_-)$, and the zero-degree probability need only be multiplied by $O_B((1+\log n)^B)$ to include degrees up to $B$. Counting paths of lengths one to three with pairs among the path vertices ignored in both tests gives $O(n^{3\eps-a}\log^3 n)=o(1)$.
+
+Expose the base graph and then only the remaining clocks incident to $D$. Reserve the first $k$ edges at each critical vertex, aborting if not enough by $p_+$. Next at each other dangerous vertex reserve $k$ edges present by $p_-$ with distinct nondangerous targets unused by any reservation. This is possible greedily: the critical reservations are disjoint with safe targets by separation, and for each subsequent center at most $K$ dangerous neighbors and at most $kK$ earlier targets are forbidden by the distance-two bound. Assign two edges per center to each cycle color and possibly one to the matching. All reservations are present by $T$ on the time event above. Each vertex loses at most $(k+1)K$ base neighbors by excluding $D$ and all targets, since each lost neighbor is a center or the target of a center within distance two. We use the full-graph local and time events to bound failure, \emph{not} as conditioning information when exposing clocks.
+
+\section{Positive essential minimum degree: constructing each color}
+Process the colors sequentially, deleting from the base graph all previously used edges, a deletion of bounded maximum degree. For a cycle color keep the disjoint two-edge paths reserved at dangerous vertices. For the matching color remove the dangerous vertices and their reserved matching partners, and if the remainder is odd remove one additional nondangerous, nontarget movable vertex. There are linearly many such choices. We construct a cycle on this remainder and later take alternate edges. In either case choose one nondangerous nontarget representative in each core and place a placeholder path between opposite representatives. Arrange these placeholders and the present color's dangerous paths, if any, in any cyclic order with orientations. We must connect each end to the next start. Let $Z$ consist of all these endpoints; they are nondangerous.
+
+\subsection{Connecting endpoints with prescribed parities}
+For internal vertices use only $R,T_0$, excluding dangerous vertices, all reservation targets, the possible extra deletion and representatives. Write $R'$ for the remaining part of $R$. We shall connect the prescribed endpoint pairs by vertex-disjoint paths of length $O(\log n)$ with either prescribed parity for each. Choose one parity last so that after removing dangerous paths (including endpoints) and connector interiors, \emph{retaining} the representatives, the remaining number of vertices to fill the placeholders is even. For the matching color this count already takes account of the initial deletions.
+
+Put $X=Z\cup R'$. Every vertex of $X$ has at least $c_R\log n$ base neighbors in $R'$, where $c_R=h\gamma\alpha/40$. Only a bounded number were lost by the local bounds, previous colors and the fixed number of representatives. Use Lemma~\ref{small} at scale $n$ with $c_R,40$. For sufficiently small fixed $\chi\ll\alpha$, putting $m=\lfloor\chi n\rfloor$, we have
+\[
+ |\Gamma(S)|\ge40|S|\quad(S\subseteq X,\ |S|\le2m),\qquad
+ \Gamma(S)=N(S)\cap R'
+\]
+in the remaining base graph.
+
+First, any two disjoint $m$-sets in $R'$ can be connected through $T_0$ by a path of either parity and bounded length, avoiding any already forbidden $o(n)$ vertices of $T_0$. Choose $a_0\ll\chi/\alpha$, a relative cut margin $\rho_0\ll a_0$ for $H$ at $a_0$, then an integer $L>10/\rho_0$. Use $L+1$ layers of $T_0$. This order is consistent since the sampled relative margins do not depend on the fixed positive layer proportions. Starting in the first $m$-set, take vertices reachable successively through the layers. From a reached relative size $x\ge a_0$ in the current class we reach at least
+\[
+ \min(1-2a_0,x+\rho_0/2)
+\]
+of the next class. Otherwise the allowed unreached portion has relative size at least $a_0$ and the two sizes sum to at least $1-\rho_0$, even allowing the forbidden $o(n)$ losses. The relative cut bound and the large-cut base-edge property give an edge, a contradiction. Use $R$ as the first class. After either $L$ or $L+1$ layers the reached fraction is at least $1-2a_0$, and the same estimate gives an edge to the other $m$-set, of relative size greater than $2a_0$ in $R$. The distinct layers ensure simplicity and the two lengths differ by one.
+
+It remains to reach such large leaf sets repeatedly without blocking later endpoints. Start a forest $J$ on the isolated vertices $Z$ and maintain maximum degree at most four and
+\begin{equation}\label{extend}
+ |\Gamma(S)\setminus V(J)|\ge
+ 3|S|-\sum_{v\in S\cap V(J)}(\deg_J v-1)
+ \qquad(S\subseteq X,\ |S|\le2m).
+\end{equation}
+This holds initially since $R'$ avoids $Z$. While $|V(J)|\le10m$, equality implies $|S|<m$ by the expansion bound and the right side being at most $4|S|$. Fix $v\in V(J)$ of degree below four. Tight sets avoiding $v$ are closed under union: the union of two has size at most $2m$, the left side is submodular, the right side modular, and the inequality applies also to their intersection. Thus there is a largest such set $S_*$. Comparing \eqref{extend} on $S_*$ and $S_*\cup\{v\}$ gives at least $4-\deg_J v$ neighbors of $v$ in $R'$ outside $V(J)\cup\Gamma(S_*)$. Add any one as a leaf. For sets containing $v$ the right side drops by one; for sets avoiding $v$ which lose a neighbor, the old inequality was strict by the choice of $S_*$. Removing such a leaf later, when it is a leaf, also preserves the inequality: for sets containing the parent the left side increases by one, and the removed degree-one vertex had zero contribution in the sum.
+
+For each endpoint pair grow two full binary trees of height $\lceil\log_2 m\rceil$ rooted at the two still isolated endpoints. Connect a pair of leaves through the layers as above, choosing parity after accounting for the two equal stems. Keep only the stems in $J$, pruning all unused branches by leaf deletions. The layer path itself is not put in $J$; forbid its interior at subsequent layer connections. There are $O(n^{1-a/2}+q)$ pairs, so all retained stems and all used layer vertices total $o(n)$, while the two temporary trees have together fewer than $8m$ vertices. This verifies the size condition and proves the connection claim.
+
+\subsection{Balancing the pairs}
+The vertices still to be placed in the placeholders include the representatives. Keep all remaining core vertices on their original sides. Divide half the remaining total as evenly as possible among the $l$ pairs, assigning equal size to both sides of each pair. Each target size is $(1+O(\xi)+o(1))m_0$, since $1-\xi\le l/q\le1$ and all removed sets have size $o(n)$. Each side thus has $(2\alpha+O(\xi)+o(1))m_0$ vacancies. The unused movable vertices $M'$ number exactly the total vacancies, and differ from $R\cup T_0$ in $O(\xi n)+o(n)$ vertices. Use original eligibility throughout.
+
+Consider the bipartite graph joining $M'$ to individual vacancies on eligible sides. Each movable vertex is eligible for at least a $\gamma/3$ fraction of vacancies. Indeed its admissible degree across all vertices is at least $\gamma n$; the noncores cost at most $(2\alpha+O(\xi)+o(1))n$ and the ineligible opposite cores together cost at most $2l\lambda m_0\le\lambda n$. Each eligible opposite core contributes at most $m_0$ and vacancy counts per side have relative variation $O(\xi/\alpha)+o(1)$. Conversely at least a $\gamma/3$ fraction of $M'$ is eligible for each vacancy. Sum the admissible degrees of the opposite core into $R\cup T_0$, each at least $\gamma|R\cup T_0|$; passing to $M'$ costs a relative $O(\xi/\alpha)+o(1)$. Ineligible points contribute less than $\lambda m_0$ each, eligible points at most the core size.
+
+If Hall fails, there are $U'\subseteq M'$ and a vacancy set $V$ with no edges between them, both relative sizes at least $\gamma/3$ and sum greater than one. We can take all vacancies on any side represented in $V$. Replace $U'$ by its intersection with $R\cup T_0$ and $V$ by the union $B$ of the corresponding \emph{opposite} original cores in $P$. The relative sizes in $R\cup T_0$ and $P$ differ from the old ones by at most $O(\xi/\alpha)+o(1)$: for $V$ this follows by comparing each side's fraction of all vacancies with $1/(2l)$ and each core's fraction of $P$ with $1/(2q)$, with $l/q\ge1-\xi$. The sampled cut bound at $\gamma/100$ now requires at least $\rho|R\cup T_0||P|$ admissible arcs. Ineligibility gives fewer than $|M'|\cdot 2l\lambda m_0$, a contradiction. Make a Hall assignment, using only information already available. On each resulting side the movable fraction is less than $4\alpha$.
+
+\subsection{A spanning path in each balanced pair}
+Write $A,B$ for two resulting opposite sides of size $m$, with representatives $x,y$. All vertices have base degree across the pair at least $b m_0\log n/n$. Indeed nondanger and eligibility give twice this before the bounded losses: only dangerous vertices and reservation targets can have been lost from the original cores, and the connectors use only movable interiors. Previous colors also cost only bounded degree. By Lemma~\ref{small} at scale $m_0$ with $b/2,20$, every subset of either side of size at most $\eta m$ has at least twenty times as many neighbors on the other side. Every two opposite sets of sizes at least $\eta m$ have an edge between them: each retains at least $\eta m/2$ original core points, each missing at most $2\xi m_0$ admissible neighbors in the opposite core. Apply the large-cut base-edge property.
+
+The pair graph is connected. A component small on both sides violates expansion on its larger side. One large on just one side violates expansion on a subset of $\lfloor\eta m\rfloor$ vertices of that side. Two components large on both sides contradict the large-set property. Also after deleting $x,y$ the graph has a perfect matching. A Hall obstruction would give opposite sets with no edge and sizes summing to more than $m-1$. If the smaller has size $s\le\eta m$ its neighbors originally number at least $20s$, whereas at most $s$ vertices on the opposite side are available including the removed representative. Otherwise use the large-set property.
+
+Add an artificial edge $f=xy$, whether or not the actual edge is present. Among paths using $f$ whose complement has a perfect matching choose a longest $P_0$. The edge $f$ alone is feasible. The complement condition forces endpoints on opposite sides. Fix one end, and let $E$ be the set of possible other ends under repeated P\'osa rotations not breaking $f$. All such paths use the same vertex set. No endpoint can have a neighbor outside the path, since it could then be extended by that neighbor and its matching partner. In the current pair graph,
+\begin{equation}\label{posa}
+ |N(E)|\le2|E|+3 .
+\end{equation}
+Indeed, exclude the predecessors and successors of $E$ along $P_0$, the fixed end and the ends of $f$. A remaining $v\in N(E)$ lies on the opposite side to $E$, so it is never a moving end. The first change to its incident path edges would have to use it as pivot, turning an original neighbor into a moving end, impossible. Its two path neighbors thus stay unchanged. Realize an end adjacent to $v$ and rotate at $v$; this gives the same contradiction, or the end was already an original neighbor. This proves \eqref{posa}.
+
+Expansion implies $|E|>\eta m$. The large-set property gives $|N(E)|\ge(1-\eta)m-O(1)$, hence $|E|\ge m/3$ for large $m$. For each core point in $E$ choose a witnessing path, fix that endpoint and repeat the argument from the other end. In each direction at least $m/4$ options are core points, each missing at most $2\xi m_0$ admissible partners. We obtain at least $m^2/100$ distinct admissible pairs that close some such path into a cycle. The path cannot consist only of $f$ by expansion.
+
+If the cycle spans the pair, delete $f$ to obtain the required $x$-to-$y$ path. Otherwise connectedness gives an edge from the cycle to its complement. Break a cycle edge other than $f$ at its incident cycle vertex, then add the crossing edge and the matching edge at the outside vertex. This makes a path two vertices longer retaining $f$ and the complement condition. Hence unless already successful all these closing pairs are absent from the current graph and each is a valid improvement.
+
+\subsection{Fresh clock intervals and completion}
+Partition $(p_0,p_-]$ into $z$ equal consecutive intervals, one per color. Conditional on the latent sample, base graph, clocks incident to $D$ and the information from earlier intervals, each still unseen pair not incident to $D$ has an independent clock truncated below at the current interval start. Here unseen means known absent through all previous intervals; expose all outstanding outcomes in a color's interval at its end. The paths and assignments for the current color depend only on past data. We may abort if the number of edges already present exceeds $C\kern.04em n\log n$ for sufficiently large fixed $C$, an event of probability $o(1)$ by domination at $p_+$; we do not condition on that bound in advance.
+
+Within a pair, repeatedly query a fresh admissible closing pair, excluding all previously present edges and all pairs tested in the present interval. Each conditional success probability is at least
+\[
+ h(p_--p_0)/z\ \ge\ \frac{h\log n}{2zn}.
+\]
+Indeed conditioning a surviving clock to be later than the start only increases its probability of landing in the interval. Unqueried clocks retain independence under this adaptive exposure. Distinct balanced pairs of the same color have disjoint vertex sets. Each success adds an edge; recompute a longest feasible path, whose length increases unless the desired spanning path has been obtained. At most $m+1$ successes suffice. For $\lfloor m^2/300\rfloor$ queries we cannot run out of candidates, since $m$ is a fixed positive fraction of $n$ up to fixed bounds, and $O(n\log n)=o(m^2)$. Coupling below by a binomial count with the displayed probability gives failure probability $o(1)$, as its mean is $\Omega(m\log n)$. There are only a fixed number of pairs and colors.
+
+Replace every placeholder by its spanning path. The prescribed cyclic order gives a Hamilton cycle in each cycle color. In the matching color take alternate edges on the even remainder and add the reserved matching edges. If one vertex was omitted it stays unmatched. Earlier colors are not reused: their base edges were deleted, the time intervals are disjoint, and all edges incident to dangerous vertices used here are the separately assigned reservations. Edges outside those reservations appeared by $p_-$ and the reservations by $T$ on the high-probability events established above. This proves Theorem~\ref{main} in the remaining case.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.5pt}
+\bibitem{chen} Y. Chen, Y. Chen, S. Im and Y. Wang, \emph{Hitting time for Hamilton cycles in pseudorandom graphs}, \href{https://arxiv.org/abs/2603.05269}{\mbox{arXiv:2603.05269}}.
+\bibitem{gkp} C. Gacit\'ua Fuentes, M. Kiwi and M. Pavez-Sign\'e, \emph{Graphon hitting times: connectivity and minimum degree}, \href{https://arxiv.org/abs/2611.33540}{\mbox{arXiv:2611.33540}}, Conjecture 5.2.
+\bibitem{ghp} F. Garbe, J. Hladk\'y and S. Piga, \emph{Hamiltonicity of inhomogeneous random graphs}, \href{https://arxiv.org/abs/2604.00899}{\mbox{arXiv:2604.00899}}.
+\bibitem{jls} F. Joos, R. Lang and N. Sanhueza-Matamala, \emph{Robust Hamiltonicity}, \href{https://arxiv.org/abs/2312.15262}{\mbox{arXiv:2312.15262}}, Theorem 3.5(i).
+\bibitem{klos} D. K\"uhn, A. Lo, D. Osthus and K. Staden, \emph{The robust component structure of dense regular graphs and applications}, \href{https://arxiv.org/abs/1401.0424}{\mbox{arXiv:1401.0424}}, Theorem 6.7.
+\bibitem{split} longtail-lemma, \emph{Hamiltonicity at minimum degree two for split graphons with arbitrarily slow vertices}, \href{https://isitsolved.com/journal/2611.00042/hamiltonicity-at-minimum-degree-two-for-split-graphons-with}{iis:2611.00042}.
+\end{thebibliography}
+\normalsize
+\noindent AI tools used: ChatGPT
+\end{document}
+

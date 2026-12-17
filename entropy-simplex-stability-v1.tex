@@ -1,0 +1,433 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\bOne}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\N}{\mathcal N}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Hs}{H^1(\gamma_m)}
+\title{Stability of the sharp entropy bound\\and the simplex inequality\\[4pt]\large Dimension-free local estimates and sharp fixed-dimensional rates}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For isotropic log-concave densities, a small total excess over the sharp entropy bound controls the squared Wasserstein distance to a rotated product of centered exponentials. We prove a stronger Gaussian Sobolev coupling estimate and transfer it to uniform laws on convex bodies, with constants independent of dimension. The proof extracts derivative control from an existing entropy remainder and uses a quantitative orthogonal decomposition of symmetric cubic tensors. A separate geometric argument yields optimal rates for the simplex inequality in fixed dimension, including a logarithmic factor in the plane.
+\end{abstract}
+
+\section{Results}
+
+We call a law isotropic if it has mean zero and identity covariance. All norms of tensors, including matrices, are Euclidean (Frobenius) unless otherwise marked. Neither they nor the quadratic Wasserstein distance $W_2$ are normalized by dimension. Logs are natural. Constants $c,C>0$ may change and are absolute unless subscripted. Let $\gamma_m$ be standard Gaussian measure on $\R^m$, $\Phi$ the standard normal distribution function, and put
+\[
+ t(s)=-\log\Phi(-s),\qquad Z_O(x)=O(t(O^Tx)-\bOne),\quad O\in O(m).
+\]
+Here $t$ acts coordinatewise. Thus $Z_O$ maps $\gamma_m$ to the law of $O(E-\bOne)$ for a vector $E$ of independent standard exponentials.
+
+\begin{theorem}\label{entr}
+Let $\mu$ be an isotropic log-concave probability density on $\R^m$, $m\ge1$. Write $\delta=h(\mu)-m$, where $h(\mu)=-\int \mu\log\mu$. If $\delta\le c$, some $O\in O(m)$ and $F$ with law $\mu$ under $\gamma_m$ satisfy
+\begin{equation}\label{coupl}
+ \E\big[|F-Z_O|^2+\|DF-DZ_O\|^2\big]\le C\delta.
+\end{equation}
+Derivatives may be weak. In particular $W_2^2(\mu,\Law(O(E-\bOne)))\le C\delta$.
+\end{theorem}
+
+For a convex body $K\subset\R^n$ write $\nu_K$ for its uniform probability law, $\Sigma_K$ for the covariance and $\widehat K$ for its translate to mean zero followed by multiplication by $\Sigma_K^{-1/2}$. Fix a regular simplex $\Delta_n$ with $\nu_{\Delta_n}$ isotropic. Set
+\[
+ L_K=\left(\frac{\det\Sigma_K}{|K|^2}\right)^{1/(2n)},\qquad
+ d_K=n\log\frac{L_{\Delta_n}}{L_K},\qquad
+ D_K=\min_{R\in O(n)}W_2^2(\nu_{\widehat K},\nu_{R\Delta_n}).
+\]
+The two deficits $d_K,D_K$ are affine invariant. In isotropic position $d_K=\log(|K|/|\Delta_n|)$.
+
+\begin{theorem}\label{body}
+In all dimensions, $d_K\le c$ implies $D_K\le C d_K$. No larger power of $d_K$ works uniformly in the dimension.
+\end{theorem}
+
+The hypothesis is on the \emph{total} deficit: it is not enough for the proof that $L_K/L_{\Delta_n}$ be close to one by a fixed amount. Nor is the conclusion about measures on cones; it concerns the uniform measures themselves.
+
+Write $\rho_K=1-|K|/|S|$ where $S$ is a least-volume simplex containing $K$. Define $d_{\rm BM}(K,\Delta_n)$ as the infimum of the dilation factors $\lambda\ge1$ such that $T\subset K\subset z+\lambda(T-z)$ for a simplex $T$ and some $z$.
+
+\begin{theorem}\label{fixed}
+For each fixed $n\ge2$ one has
+\[
+ c_n\rho_K\le d_K\le C_n\rho_K,\qquad
+ d_{\rm BM}(K,\Delta_n)-1\le C_n d_K^{1/n}.
+\]
+For $0<d_K\le c_n$,
+\[
+ D_K\le C_n
+ \begin{cases}
+ d_K^2\log(e/d_K),& n=2,\\
+ d_K^{1+2/n},&n\ge3.
+ \end{cases}
+\]
+Both distance estimates have optimal order, including the planar logarithm.
+\end{theorem}
+
+\paragraph{Inputs and method.}
+The sharp entropy and simplex inequalities and their equality cases are taken from \cite[Theorems 1.1 and 1.2]{OA}. We use the transport estimates of that manuscript as external results, including a nonnegative term in its proof; we do not rederive its scalar estimates or certify its computations. Two quantitative steps then matter. First we test the symmetry of a Jacobian derivative at opposite Gaussian arguments. This produces nearly commuting matrix slices without a loss in dimension. Second, we split off tensor axes so the accumulated error is paid for by a decreasing defect. For comparison, the exact relation between associativity and orthogonal decomposability of symmetric cubic tensors appears in \cite[Lemma 11 and Proposition 12]{BDHR}.
+
+To pass from the cone to the body, we recover its axis by a third moment and correct a change in the marginal on a simplex. The fixed-dimensional proof is independent of these arguments. It uses a weighted convexity inequality on facets to control the volume lost from an enclosing simplex. For related variational conditions on polytopal maximizers see \cite{Kipp}.
+
+\section{From entropy to a nearly symmetric tensor}
+
+\subsection{A derivative remainder}
+First suppose $\mu=e^{-V}$ with $V\in C^\infty(\R^m)$ and $0<c_- I\le D^2V\le c_+I$ for finite positive bounds. Apply the affine normalization of \cite[Proposition 2.3]{OA}; the value of $h-\frac12\log\det\Cov-m$ stays $\delta$. Let $T$ be the Brenier transport from $\gamma_m$ to this affine image. With $q=t'$ we have in spectral calculus
+\[
+ J=DT=q(A),\quad \E A=0,\quad
+ X_r=\E[x_r A(x)],\quad G=\sum_r x_r X_r,\quad Y=A-G,\quad B=\sum_r X_r^2.
+\]
+All these matrices are symmetric. In the smooth setting $A\in\Hs$ as used in \cite[Section 3]{OA}. Write $Y_k$ for its residual $Y$ in Gaussian chaos of degree $k\ge2$. We claim that for sufficiently small $\delta$,
+\begin{equation}\label{surp}
+ \|B-I\|^2+\E\big[\|Y\|^2+\|\nabla Y\|^2\big]\le C\delta.
+\end{equation}
+Indeed, \cite[Theorem 3.1, (3.1)--(3.2)]{OA} gives
+\[
+ 2\delta\ \ge\ \tfrac1{500}\E\|Y\|^2+
+ \tfrac1{1000}\sum_i\omega(\lambda_i(B)).
+\]
+The continuous weight $\omega$ on $[0,\infty)$ has a quadratic zero at $1$, is strictly positive elsewhere and diverges at infinity. This gives the matrix bound and $\|B\|_{\op}\le2$.
+
+For the derivative term, use the bound (3.27) of \cite{OA} on the last five terms in its (3.28), with the same cancellation of the separation term. In its (3.29), the difference between $1-u$ and the quadratic expression $Q(1,u-1/2)+7u/50$ is $(1-2u)(1+68u)/50$. Thus at $u=1/k$, before dropping the nonnegative differences, the right side of the preceding lower bound can be increased by
+\[
+ \tfrac1{50}\sum_{k\ge2}(1-2/k)(1+68/k)\,k\,\E\|Y_k\|^2 .
+\]
+Here $k\E\|Y_k\|^2=\E\|\nabla Y_k\|^2$, with different degrees orthogonal also after differentiation. The coefficient multiplying this energy is at least $1/150$ for $k\ge3$; the $L^2$ term suffices at $k=2$. This proves \eqref{surp}.
+
+\subsection{Functional calculus}
+We need $0<q'<1$, $q''>0$ and $\widehat{q''}\in L^1(\R)$. Normalize the integrand in
+\[
+ \frac1{q(a)}=\int_0^\infty e^{-as-s^2/2}\dd s
+\]
+to a probability density and let $U$ have that law. Differentiation and integration by parts give
+\[
+ q'=q\E U,\qquad 1-q'=\Var U,\qquad
+ q''=q\big(2(\E U)^2-\E U^2\big).
+\]
+The hazard rate is $q(a+s)$, strictly increasing. Thus the survival function satisfies $S(r+s)<S(r)S(s)$ for $r,s>0$. Integrating in both variables gives $q''>0$. At $-\infty$ the derivatives decay at Gaussian speed up to polynomial factors. At $+\infty$, write
+\[
+ a/q(a)=\int_0^\infty e^{-u}\exp(-u^2/(2a^2))\dd u.
+\]
+The integral as a function of $a^{-2}$ is smooth up to zero from the right. This gives $q(a)=a+a^{-1}+O(a^{-3})$ with termwise differentiation through four orders. Hence $q''$ and $q^{(4)}$ are integrable, giving the Fourier assertion.
+
+For symmetric $M,N$ we have the dimension-free estimate
+\begin{equation}\label{frechet}
+ \sum_r\|(Dq(M)-Dq(N))[X_r]\|^2
+ \le C\|B\|_{\op}\|M-N\|^2 .
+\end{equation}
+Integrate the second derivative on the segment. In an eigenbasis with eigenvalues $a_i$, its value on $H,X_r$ has entries
+\[
+ \sum_j q[a_i,a_j,a_l]\big(H_{ij}(X_r)_{jl}+(X_r)_{ij}H_{jl}\big).
+\]
+Brackets denote divided differences with continuous extension. This formula and the first derivative formula $q[a_i,a_j]H_{ij}$ follow by differentiating powers; Hermite interpolation up to order two at the finite spectrum suffices for general $q$, since the remaining function of the perturbed matrix has norm $o(\|H\|^2)$ for perturbation $H$. Now
+\[
+ q[a,b,c]=\int_{s,t\ge0,\ s+t\le1}q''(sa+tb+(1-s-t)c)\dd s\dd t.
+\]
+Fourier inversion therefore expresses the second derivative as a bounded total variation integral of $UHVX_rW$ and $UX_rVHW$ for unitary $U,V,W$ independent of $r$. The sum over $r$ of squared norms for each family is at most $\|B\|_{\op}\|H\|^2$ by taking traces. Minkowski's inequality proves \eqref{frechet}.
+
+As $\nabla J$ is fully symmetric and $Dq$ contracts Frobenius norm, \eqref{surp} and \eqref{frechet} imply, for $U_{ijr}=(Dq(G)[X_r])_{ij}$,
+\begin{equation}\label{tests}
+ \E\sum_{ijr}|U_{ijr}-U_{irj}|^2\le C\delta .
+\end{equation}
+Indeed $\partial_rJ=Dq(A)[X_r+\partial_rY]$. The same test holds at $-G$ by Gaussian symmetry.
+
+\subsection{Two tests and the spectral tails}
+Put $X_{ijr}=(X_r)_{ij}$, $D_{ijr}=X_{ijr}-X_{irj}$ and $H_{ijr}=[G,X_r]_{ij}$. At each $x$ rotate all three slots by the same eigenbasis of $G$, using $a_i$ for its eigenvalues and the same letters for the transformed tensors. On indices with $|a_i|,|a_j|,|a_r|\le R$, the two test errors are
+\[
+ q[a_i,a_j]X_{ijr}-q[a_i,a_r]X_{irj},\qquad
+ q[-a_i,-a_j]X_{ijr}-q[-a_i,-a_r]X_{irj}.
+\]
+The ratio $q[a,b]/q[-a,-b]$ has derivative in $b$ bounded below by a positive constant on this compact range. Indeed the numerator has derivative $\int_0^1s q''((1-s)a+sb)\dd s>0$ and the denominator has negative derivative. Divide each error by the absolute coefficient of $X_{irj}$ and subtract. It follows that $|(a_j-a_r)X_{ijr}|$ is bounded by $C_R$ times the sum of the two absolute errors. Substitution back into the first equation gives the same bound for $|D_{ijr}|$. Exchanging $i,j$ and using $X_{jir}=X_{ijr}$ controls $|H_{ijr}|=|(a_i-a_j)X_{ijr}|$ by the combined tests.
+
+No bound on $\E\|G\|_{\op}$ is needed. For a constant or homogeneous linear tensor field $F$ in the original coordinates, acting on any one slot,
+\[
+ \E\|G_{\rm slot}F\|^2\le3\|B\|_{\op}\E\|F\|^2.
+\]
+The constant case follows directly. If $F=\sum_i x_iF_i$, Wick's formula gives, suppressing the slot in the notation,
+\[
+ \Big\|\sum_i X_iF_i\Big\|^2+
+ \sum_{ij}\|X_iF_j\|^2+
+ \sum_{ij}\langle X_iF_j,X_jF_i\rangle .
+\]
+The first term uses the block row operator $[X_1\ \dots\ X_m]$ of squared norm $\|B\|_{\op}$; the second uses $B$ directly and the third is bounded by the second. Thus the expected squared mass with any of three indices outside the spectral cutoff is at most $18/R^2$ times the full expected squared mass. Apply this to $D,H$ separately and absorb with $R=8$. By \eqref{tests} and Gaussian orthogonality,
+\[
+ \|D\|^2+\sum_{ir}\|[X_i,X_r]\|^2\le C\delta .
+\]
+Let $T_0$ be the full symmetrization of $X$, with slices $L_i$. Then $\|T_0-X\|^2\le C\delta$ by the two transpositions generating the permutation group. Also
+\begin{equation}\label{defect}
+ \cE(T_0):=\Big\|\sum_iL_i^2-I\Big\|^2+\sum_{ij}\|[L_i,L_j]\|^2\le C\delta .
+\end{equation}
+Indeed, for $R_i=L_i-X_i$, both $\|\sum_iX_iR_i\|^2$ and $\sum_{ij}\|X_iR_j\|^2$ are at most $\|B\|_{\op}\sum_i\|R_i\|^2$; terms quadratic in the errors are bounded using submultiplicativity.
+
+\section{Rounding a symmetric cubic tensor}
+
+\begin{lemma}\label{round}
+For any real symmetric cubic tensor with $\cE(T_0)\le10^{-24}$, there is an orthonormal basis $(v_i)$ such that
+\[
+ \Big\|T_0-\sum_i v_i^{\otimes3}\Big\|^2\le5\cE(T_0).
+\]
+\end{lemma}
+\begin{proof}
+Set $\ep=\sqrt{\cE(T_0)}$, $L_u=\sum_i u_iL_i$, $u*v=L_uv$ and $A(u)=\sum_j\|[L_u,L_j]\|^2$. By symmetry and \eqref{defect}'s definition,
+\begin{align}
+ |\langle L_u,L_v\rangle-\langle u,v\rangle|&\le\ep |u||v|,\nonumber\\
+ \|L_u^2-L_{u*u}\|^2&=\sum_j|[L_u,L_j]u|^2\le A(u)|u|^2.\label{alg}
+\end{align}
+Indeed the Gram matrix of the slices is $\sum_i L_i^2$, and the $j$th column of the difference in the second line is $[L_u,L_j]u$.
+
+\paragraph{Finding a large axis.}
+Start with the whole space. For a nonzero remaining subspace $S$, put
+\[
+ a(S)=\max_{u\in S,\ |u|=1}|u*u|,\qquad \kappa=10^{-5}.
+\]
+If some unit $v\in S$ satisfies $A(v)>\kappa^2 a(S)^2$, remove it by passing to $S\cap v^\perp$. For the removed vectors $v_j$ and the spaces $S_j$ just before removal, $\sum_j a(S_j)^2\le\ep^2/\kappa^2$: the nonnegative quadratic form $A$ has trace at most $\ep^2$.
+
+At every stage, writing $P=P_S$ for orthogonal projection, we have for every $b$
+\begin{equation}\label{throw}
+ \|L_b-PL_bP\|\le\tau|b|,\qquad\tau=\sqrt2\,\ep/\kappa.
+\end{equation}
+In the removal basis completed by a basis of $S$, row $j$ of $L_b$ from its diagonal to the right has norm at most $\|P_{S_j}L_bP_{S_j}\|_{\op}\le |b|a(S_j)$ by the quadratic form $\langle b,w*w\rangle$. Count both triangles. By \eqref{alg} and \eqref{throw}, not all vectors can be removed. At termination $a=a(S)>0$ (otherwise every compression vanishes), and $A(u)\le\kappa^2a^2$ for every unit $u\in S$.
+
+With $M=PL_uP$, $Q=I-P$ and $b=u*u$,
+\begin{equation}\label{sq}
+ \|M^2-L_b\|\le(2\kappa+2\tau)a .
+\end{equation}
+In fact $\|PL_u^2P-L_b\|\le(\kappa+\tau)a$ by \eqref{alg} and \eqref{throw}. The correction $PL_uQL_uP$ has the same nonzero eigenvalues as $QL_uPL_uQ$, which is bounded in positive semidefinite order by $QL_u^2Q$. The latter has norm at most $(\kappa+\tau)a$ by the same comparison with $L_b$.
+
+Choose $u$ giving $|b|=a$. By \eqref{sq},
+\[
+ \|M\|_{\op}\sqrt{1+\ep}\ge\|M^2\|\ge(\sqrt{1-\ep}-2\kappa-2\tau)a.
+\]
+Hence $\|M\|_{\op}\ge0.99a$. Let $\sigma$ maximize $T_0(w,w,w)$ over the unit sphere of $S$. Polarization gives $\sigma\ge(2/9)\|M\|_{\op}>a/5$: evaluate the cubic on all eight signed sums of three unit vectors and divide the signed sum by $2^3\,3!$.
+
+Now use a maximizer $u$ of this cubic, redefining $M,b$ accordingly. First and second variation on $\cos s\,u+\sin s\,w$ for unit $w\in S\cap u^\perp$ give $Mu=\sigma u$ and every other eigenvalue at most $\sigma/2$. Comparing $\langle M,M^2\rangle$ with $\langle L_u,L_b\rangle$ and then $\langle u,b\rangle$, we get
+\[
+ |\tr M^3-\sigma|
+ \le (2\kappa+3\tau)a\sqrt{1+\ep}+\ep a<0.001\sigma.
+\]
+But $\tr M^3\le\sigma^3/2+\sigma(1+\ep)/2$, by bounding each remaining cube by $\sigma/2$ times its square. Thus $\sigma^2>0.99$. In particular the maximum $\lambda$ on the \emph{whole} unit sphere has $\lambda^2>0.99$.
+
+\paragraph{Splitting without error amplification.}
+Return to the original space, choosing a maximizer for $\lambda$ as first axis. Write $T'$ for the restriction to its orthogonal complement. In block form,
+\[
+ L_1=\begin{pmatrix}\lambda&0\\0&M\end{pmatrix},\qquad
+ L_j=\begin{pmatrix}0&m_j^T\\m_j&N_j\end{pmatrix},\qquad
+ m_j=Me_j\quad(j>1),
+\]
+where $N_j$ are the slices of $T'$ and the complement is indexed from $2$. Now $M\le(\lambda/2)I$, $z=\|M\|^2\le1+\ep-\lambda^2<0.011$ and $r=\lambda^2+z-1$.
+
+The ordered commutators involving slice $1$ contribute at least
+$4\sum_{j>1}|(\lambda I-M)m_j|^2\ge\lambda^2 z$ just from the off-diagonal blocks. The lower blocks of the rest are $[N_j,N_k]+m_jm_k^T-m_km_j^T$. The collection of corrections has norm at most $2z$. Therefore the new commutator sum of squares is at most the old one minus $\lambda^2z$ plus $4\ep z+4z^2$. The lower block of $\sum L_i^2$ is $\sum N_j^2+2M^2$ and the top diagonal error is $r$. By the same triangle estimate the normalization defect decreases by at least $r^2-4\ep z-4z^2$. Together,
+\[
+ \cE(T')\le\cE(T_0)-r^2-0.8z .
+\]
+The squared approximation error in all entries touching this axis is
+$(\lambda-1)^2+3z\le2r^2+4z$ since $|\lambda-1|\le |r-z|$. The defect stays small, so iteration down to the zero-dimensional complement proves the lemma by telescoping.
+\end{proof}
+
+\section{Recovery of the log-concave law}
+With $O$ having the columns from Lemma~\ref{round}, \eqref{surp} and \eqref{defect} yield
+\[
+ \E\|A-O\operatorname{diag}(O^Tx)O^T\|^2\le C\delta
+\]
+by orthogonality of first-chaos coordinates. Since $q$ is $1$-Lipschitz, the same estimate holds for $J-DZ_O$: take matrix entries between the left eigenbasis of one argument and the right eigenbasis of the other. Center $T$ by translation. Gaussian Poincar\'e gives $\E|T-Z_O|^2\le C\delta$.
+
+Let $C_T$ be the covariance of $T$. Comparing coordinate standard deviations in its eigenbasis gives $\|C_T^{1/2}-I\|^2\le\E|T-Z_O|^2$, hence $\|C_T^{-1/2}-I\|^2\le C\delta$. As $\E DZ_O DZ_O^T=(\E q(x_1)^2)I$, the same function and derivative bounds hold for $C_T^{-1/2}T-Z_O$ by splitting at $C_T^{-1/2}Z_O$. This standardized affine image of the original isotropic law differs only by a rotation or reflection. Undo it on both outputs and contragrediently on the input, using $RZ_O(R^Tx)=Z_{RO}(x)$. This proves Theorem~\ref{entr} in the smooth case.
+
+For general log-concave densities take the smooth approximations in \cite[Lemma 5.2]{OA} and standardize them. Entropy and first and second moments converge, so we may halve the final deficit threshold. In each fixed dimension extract a convergent subsequence of orthogonal matrices and a weakly converging subsequence of the maps in $\Hs$. The latter converge strongly in $L^2$: the squared tail above Hermite degree $k$ is bounded by the derivative energy divided by $k+1$, and the lower degrees are finite dimensional. The limit map has the desired law; $Z_O$ is continuous in $O$ in $\Hs$ by the linear growth of $q$. Weak lower semicontinuity proves \eqref{coupl}.
+
+\paragraph{R\'enyi orders.}
+For $p>1$ put $h_p(f)=(1-p)^{-1}\log\int f^p$. If $f=e^{-V}$ is log-concave, the perspective of $V$ and Pr\'ekopa's theorem give log-concavity in $p$ of $p^m\int f^p=\int e^{-pV(y/p)}\dd y$. Its logarithm lies below its tangent at $1$, giving
+\[
+ h_p(f)-m\log p/(p-1)\ge h(f)-m.
+\]
+Differentiation at $1$ follows from boundedness and exponential tails of integrable log-concave densities. Thus the larger deficit also works in Theorem~\ref{entr}, uniformly in $p$, including $p=\infty$ by passage to the limit.
+
+\section{From a cone to its base}
+Assume $K$ isotropic and set $d=n+1$, $s_0=\sqrt{d(d+1)}$. For $U\sim\nu_K$ and independent $S\sim\Gamma(d,1)$ (unit rate), put
+\[
+ F=(SU/s_0,(S-d)/\sqrt d).
+\]
+This is isotropic. The Jacobian cancels the factor $S^n$ in the gamma density, giving a log-concave law proportional to $e^{-S}$ on a translated convex cone. For the regular simplex the law is orthogonally equivalent to a centered product of standard exponentials: dividing the exponentials by their sum gives a uniform simplex point independent of that sum, by the same Jacobian. The entropy difference comes only from the ratio of normalization constants and equals $d_K$. Hence we can realize $F,Z=Z_O$ as in Theorem~\ref{entr} with $\delta=d_K$ and recover $S,U$ from $F$.
+
+\subsection{Aligning the axis}
+Let $e$ be the last coordinate vector. Independence and the gamma moments $\E S^k=d(d+1)\cdots(d+k-1)$ give
+\[
+ \E[FF^T\langle e,F\rangle]=(2/\sqrt d)I .
+\]
+In the basis of columns of $O$, write $h=O^Te$ and $F_i,Z_i$ for coordinates. Then $\E[Z_i^2\langle e,Z\rangle]=2h_i$. Test the difference of the two diagonals against any unit vector $b$. The first term
+\[
+ \E\sum_i b_i(F_i-Z_i)(F_i+Z_i)\langle e,F\rangle
+\]
+has magnitude at most $C\sqrt\delta$ by Cauchy--Schwarz, \eqref{coupl}, and uniform fourth moments of one-dimensional isotropic log-concave laws. For the latter, the survival function is log-concave by Pr\'ekopa; its bounds at $-2$ and $2$ from Chebyshev give exponential decay by extrapolation of the log slope, also for the reflected variable. The remaining term
+$\E\sum_i b_i(Z_i^2-1)\langle e,F-Z\rangle$ has the same bound by independence of the $Z_i$ and bounded fourth moments. Centering eliminated the constants. Consequently
+\[
+ |h-\bOne/\sqrt d|^2\le C\delta .
+\]
+Rotate the output of $Z$ to send $O\bOne/\sqrt d$ to $e$ by a planar rotation. Its squared Frobenius distance to the identity is at most $2|h-\bOne/\sqrt d|^2$. Isotropy and the bound on $\E DZ DZ^T$ preserve \eqref{coupl} up to a constant. After this change we can write
+\[
+ Z=(S'V/s_0,(S'-d)/\sqrt d)
+\]
+with $V$ uniform on a horizontal isotropic regular simplex, independent of $S'\sim\Gamma(d,1)$. No independence between $S$ and $S'$ is assumed.
+
+\subsection{Two estimates for the simplex}
+Set $A=(S-S')/\sqrt d$, so $\E(A^2+|\nabla A|^2)\le C\delta$. Identify the horizontal space isometrically with $\bOne^\perp$ so that $V=s_0(P-\bOne/d)$ where $P=E/S'$ and $S'=\sum E_i$. We claim
+\begin{equation}\label{expo}
+ \E\exp(c_0 |V|^2/d)\le C_0 .
+\end{equation}
+Indeed $|V|\le s_0\le2d$. The product exponential law has Poincar\'e constant at most $4$: in one dimension integrate $(f-f(0))^2$ against $e^{-x}\dd x$ by parts and apply Cauchy--Schwarz, then tensorize. A $1$-Lipschitz function $g$ of this vector satisfies $\PP(g-\E g>t)\le C e^{-ct}$. To see this, apply the inequality to $e^{\lambda g/2}$ for bounded truncations. Then
+$(1-\lambda^2)\E e^{\lambda g}\le(\E e^{\lambda g/2})^2$; centering and halving $\lambda$ repeatedly from $1/2$ bounds the centered exponential moment by a convergent product. Remove truncation by Fatou's lemma.
+
+For $g=|E|$ we have $\E g\le\sqrt{2d}$. On $S'\ge d/2$, an event independent of $V$ with probability bounded below by Paley--Zygmund, $|V|\le4|E|$. Thus $\PP(|V|>t)\le Ce^{-ct}$ for $t\ge12\sqrt d$. Up to the cutoff $2d$, $c_0t^2/d\le 2c_0t$, proving \eqref{expo} for small $c_0$. Jensen under density $A^2/\E A^2$ and the Gaussian logarithmic Sobolev inequality now imply
+\begin{equation}\label{cross}
+ \E[A^2|V|^2/d]\le c_0^{-1}\big(\operatorname{Ent}_{\gamma_d}(A^2)
+ +\log C_0\,\E A^2\big)\le C\delta ,
+\end{equation}
+where $\operatorname{Ent}(f)=\E(f\log f)-\E f\log\E f$. This uses the common Gaussian realization, not independence of $A,V$.
+
+Second, for $\nu=\Law(V)$ we have $C_P(\nu)\le C d$, with $C_P$ the Poincar\'e constant. For $d\ge3$ the derivative of $E\mapsto V$ has operator norm at most $s_0(1+\sqrt d)/S'$. Apply the exponential product estimate to a smooth test function of $V$, using independence and $\E(S')^{-2}=1/((d-1)(d-2))$. A cutoff vanishing for $S'\le\eta$ and equal to one for $S'\ge2\eta$ has energy cost $O_d(\eta^{d-2})$ for each bounded test function. For $d=2$ use the interval inequality directly.
+
+\subsection{Correcting one marginal}
+We record a standard consequence of the dynamic formulation of $W_2$. For compactly supported $\nu$ and $h\ge0$ of mean one, suppose
+\[
+ \left|\int f(h-1)\dd\nu\right|\le M\|\nabla f\|_{L^2(\nu)}
+\]
+on smooth tests. By Riesz representation on the closure of their gradients, take $v$ of $L^2(\nu)$ norm at most $M$ representing this functional against $\nabla f$. Use density $1+s(t)(h-1)$ and flux $s'(t)v$ with respect to $\nu$, where $s(t)=1-(1-t)^2$ on $[0,1]$. The weak continuity equation holds on the ambient space by construction, with no boundary correction. Since $s'^2/(1-s)=4$ for $t<1$, the Benamou--Brenier bound gives
+\begin{equation}\label{bb}
+ W_2^2(h\nu,\nu)\le4M^2.
+\end{equation}
+In particular one may take $M^2=C_P(\nu)\int(h-1)^2\dd\nu$ if finite.
+
+Put $w(s)=\min(1,s^2/d^2)$ on $s\ge0$ and $b=\E w(S)\ge c$ by Paley--Zygmund. Reweight the coupling by $w(S)/b$. The $U$ law is unchanged, while the $V$ law becomes $h\nu$ for $h(V)=\E[w(S)\mid V]/b$. Because $\E[w(S')\mid V]=b$ and $w$ is $2/d$-Lipschitz, $\int(h-1)^2\dd\nu\le C\delta/d$. Furthermore $S(U-V)=SU-S'V+(S'-S)V$, so by \eqref{cross}
+\[
+ W_2^2(\nu_K,h\nu)
+ \le b^{-1}\E[w(S)|U-V|^2]
+ \le C\E\big[|F-Z|^2+A^2|V|^2/d\big]\le C\delta.
+\]
+Together with \eqref{bb} and $C_P(\nu)\le Cd$ this gives Theorem~\ref{body}'s upper bound.
+
+\section{A coercive inequality on a simplex facet}
+
+In this and the remaining sections constants may depend on $n\ge2$. Consider $F=\{y\in[0,1]^n:\sum_i y_i=1\}$ with uniform probability $\sigma$ and center $o=\bOne/n$.
+\begin{lemma}\label{facet}
+For every continuous convex $f\ge0$ on $F$ with $f(o)=0$,
+\[
+ I(f):=\int_F\left(\sum_i y_i^2-\frac2{n+1}\right) f\dd\sigma
+ \ge b_n\int_F f\dd\sigma,\qquad b_n>0 .
+\]
+\end{lemma}
+\begin{proof}
+For smooth functions use $D_{ij}$ for differentiation along $e_i-e_j$. Integration by parts twice on the parallel chords gives
+\begin{equation}\label{hess}
+ 2(n+1)I(f)=\sum_{i<j}\int_F y_i^2y_j^2D_{ij}^2 f\dd\sigma.
+\end{equation}
+The weight and its first derivative vanish at both ends and its second derivative is $2(y_i^2+y_j^2-4y_i y_j)$. For convex functions the right side is nonnegative and dominates
+$c_n\int_F(\min_i y_i)^2\tr D_F^2f\dd\sigma$: use directions joining a largest coordinate, at least $1/n$, to all the others, a basis of the tangent space. For continuous convex functions approximate uniformly by shrinking towards $o$ and mollifying. The lower bound by the interior Hessian measure persists by testing on compact subsets and taking limits. The approximants need not vanish at the center for \eqref{hess}.
+
+If the lemma fails, take a sequence with integral one and $I(f)\to0$. Nonnegativity and the ball mean bound for convex functions bound the sequence on compact subsets of the relative interior. Interior local Lipschitz bounds yield a locally uniformly converging subsequence. The limit has zero Hessian, and being nonnegative affine with value zero at $o$, vanishes.
+
+To exclude mass escaping to the boundary, write $y=o+tR(\theta)\theta$, with $\theta$ a unit tangent direction, $R(\theta)$ the distance to the boundary, $0\le t\le1$. Then $R$ is bounded above and below by positive constants depending on $n$ and $\min_i y_i=(1-t)/n$. For smooth convex $f$, set $g(t)=f(y)$. Taylor's integral formula yields
+\[
+ \int_{1/2}^1 g(t)\dd t\le C\sup_{[1/4,3/4]}|g|
+ +\tfrac12\int_{1/2}^1(1-t)^2g''(t)\dd t.
+\]
+The tangent at $1/2$ is controlled by the indicated supremum by convexity. On $t\ge1/2$ the volume element is comparable to $\dd t\dd\theta$, also for the two directions in dimension one. Since $g''\le R^2\tr D_F^2 f$, integration in $\theta$ and \eqref{hess} bound the outer half's mass by a dimensional constant times the sum of the middle compact supremum and $I(f)$. This integrated estimate passes by uniform approximation to the original functions. Both terms tend to zero, contradicting integral one.
+\end{proof}
+
+\section{Sharp fixed-dimensional stability}
+
+\subsection{The deficit and the least enclosing simplex}
+A least-volume enclosing simplex exists: a fixed inner ball of $K$ and an upper volume bound control the distance to every vertex by the volume of the cone from that vertex to a central disk of the ball. Use compactness. Every facet centroid of a minimizer belongs to $K$. In fact each facet must touch $K$ by translation. If its centroid is outside the convex contact set, choose an affine $g$ positive on the contact set and negative at the centroid. Perturb the facet inequality $\ell\ge0$ to $\ell+t g\ge0$. By compactness this still contains $K$ for all small positive $t$, but the volume derivative is $\int_F g/|\nabla\ell|\dd\mathcal H^{n-1}<0$. Indeed the face moves by this normal speed, with an $O(t^2)$ volume correction at its edges. This is a contradiction.
+
+Affinely transform the minimizer $S$ to $\Delta_n$. Write $\rho=\rho_K$. For small positive $\rho$, $(1-\eta)S\subset K$ with $\eta=C_n\rho^{1/n}$: every point in the smaller simplex has a ball of radius $c_n\eta$ about it in $S$, and if outside $K$ at least half this ball is lost. Taking $C_n$ large proves inclusion and hence $d_{\rm BM}-1\le C_n\rho^{1/n}$.
+
+On each facet write $f_F(y)=p_K(y)-1$ with $p_K$ the gauge about zero. This is convex, nonnegative, zero at the facet centroid, and bounded by $C_n\eta$. On the ray through $y$ the lost part is $sy$ for $(1+f_F(y))^{-1}<s\le1$. The uniform measure on each facet cone is $(n+1)^{-1}n s^{n-1}\dd s\dd\sigma_F(y)$ as a restriction of $\nu_S$, where $\sigma_F$ is uniform probability on the facet. Thus $\rho\asymp_n\sum_F\int f_F\dd\sigma_F$.
+
+Put $M=\int_{S\setminus K}xx^T\dd\nu_S$. The mean correction is second order, so
+$\Sigma_K=I+\rho I-M+O_n(\rho^2)$. Expand the log determinant and the volume term to get
+\[
+ 2d_K=\int_{S\setminus K}(|x|^2-(n+2))\dd\nu_S(x)+O_n(\rho^2).
+\]
+The regular isotropic simplex has vertex inner products $(n+2)((n+1)\delta_{ij}-1)$, as follows from the representation by normalized exponentials. Thus on the facet, in its $n$ barycentric coordinates,
+$|y|^2-(n+2)=(n+1)(n+2)(\sum y_i^2-2/(n+1))$.
+Integration over the lost radial interval gives
+\[
+ 2d_K=n(n+2)\sum_F I(f_F)+O_n(\eta\rho+\rho^2),
+\]
+identifying each facet affinely with the reference facet in Lemma~\ref{facet}. The error uses $\int f_F^2\le C_n\eta\int f_F$. The lemma and boundedness of the weight yield the two-sided estimate when $\rho$ is small.
+
+To extend it, put bodies in John position, a compact family up to taking the closed class between the unit ball and its $n$-fold dilation. Both deficits $\rho_K,d_K$ are continuous: Hausdorff proximity gives mutual inclusion up to dilations tending to one via the common inner ball, hence also controls the least enclosing volumes. By \cite[Theorem 1.1]{OA} the zero set of $d_K$ consists precisely of simplices. Compactness away from that set proves the comparison everywhere; boundedness of $d_{\rm BM}$ there also extends its estimate.
+
+\subsection{The transport upper bound}
+Return to the enclosing simplex position and write $\nu=\nu_S$, $g=(1-\rho)^{-1}\bOne_K-1$ on $S$. Then $\int g\dd\nu=0$, $\|g\|_1=2\rho$ and $\|g\|_2\le C\sqrt\rho$ for small $\rho$. For smooth $\phi$,
+\[
+ |\phi(x)-\E_\nu\phi|
+ \le C_n\int_S|x-y|^{1-n}|\nabla\phi(y)|\dd y.
+\]
+Integrate on segments to $z\in S$, average in $z$ and substitute $y=x+t(z-x)$, using $t\ge |y-x|/\operatorname{diam}S$. Hence the constant $M$ in \eqref{bb} for $h=1+g$ is bounded by $C_n$ times the Lebesgue $L^2$ norm of $|g|$, extended by zero, convolved with $|y|^{1-n}$ cut at the diameter. Inside radius $r=\rho^{1/n}$ the kernel has $L^1$ norm at most $C_n r$; outside, its $L^2$ norm is at most $C_nr^{1-n/2}$ for $n\ge3$ and $C\sqrt{\log(e/r)}$ in dimension two. Young's inequality and \eqref{bb} give
+\[
+ W_2^2(\nu_K,\nu_S)\le C_n
+ \begin{cases}
+ \rho^2\log(e/\rho),& n=2,\\
+ \rho^{1+2/n},& n\ge3 .
+ \end{cases}
+\]
+Center and covariance of $K$ differ from $0,I$ by $O_n(\rho)$, so standardizing costs $O_n(\rho^2)$ in squared distance. This proves the upper bound in Theorem~\ref{fixed} by affine invariance and the deficit comparison.
+
+\subsection{Truncations and the planar logarithm}
+Cut all vertices of $S=\Delta_n$ by imposing $\lambda_i\le1-\epsilon$ on its barycentric coordinates and call the result $K_\epsilon$. For small $\epsilon>0$ the lost fraction is $a=(n+1)\epsilon^n$. Thus $\rho_{K_\epsilon}\le a$ and $d_{K_\epsilon}\le C_n\epsilon^n$. Any inscribed simplex has volume relative to $S$ equal to the absolute determinant of the barycentric matrix of its vertices. Each row has squared norm at most $1-\epsilon$, so by Hadamard
+\[
+ d_{\rm BM}(K_\epsilon,\Delta_n)
+ \ge\left(\frac{1-a}{(1-\epsilon)^{(n+1)/2}}\right)^{1/n}
+ \ge1+c_n\epsilon .
+\]
+This proves sharpness of the dilation exponent and gives $d_{K_\epsilon}\asymp_n\epsilon^n$ by the upper bound just proved.
+
+Let $R$ be the vertex radius and $\max\lambda_i=1-s$. Then
+\[
+ R^2-|x|^2=(n+1)(n+2)\Big(1-\sum_i\lambda_i^2\Big),
+ \qquad s\le1-\sum_i\lambda_i^2\le2s .
+\]
+By permutation symmetry the cut body is centered with scalar covariance (the permutation-invariant matrix on $\bOne^\perp$ is scalar). Standardization multiplies by $1+O_n(a)$. Hence every standardized point has radius at most $R-c_n\epsilon$, whereas $S$ has mass at least $c'_n\epsilon^n$ beyond radius $R-c_n\epsilon/2$, by a smaller vertex cap. This works in every orientation and proves $D_{K_\epsilon}\ge c''_n\epsilon^{n+2}$. For $n\ge3$ it proves the asserted optimal order. Taking any fixed $n>2/\alpha$ with $n\ge3$ also rules out power $1+\alpha$ in Theorem~\ref{body} for every $\alpha>0$.
+
+For $n=2$ let $F$ be the distribution function of $r=R-|x|$ under $\nu_S$. For small $r>0$, $cr\le F'(r)\le Cr$. Indeed near a vertex the other coordinates are $st,s(1-t)$, $0<t<1$, with measure proportional to $s\dd s\dd t$. The radius formula gives $r=0$ at $s=0$ and $\partial r/\partial s$ bounded above and away from zero uniformly in $t$ for small $s$. Only these vertex regions contribute.
+
+Let $G$ denote the distribution function for the standardized cut triangle, with multiplier $b=1+O(a)$. Set $r'=R-(R-r)/b=r+O(a)$. Every deleted point had radius loss at most $C\epsilon$. For a large fixed $M$ and small fixed $r_0$, on $M\epsilon\le r\le r_0$ we therefore have
+\[
+ G(r)=\frac{F(r')-a}{1-a},\qquad F(r)-G(r)\ge a/2 .
+\]
+In fact $F(r')-F(r)=O(ar)$ and $F(r)=O(r^2)$. Also $G'(r)\le Cr$ on this range. For $M\epsilon\le r\le r_0/2$, choosing $c>0$ small gives $G^{-1}(F(r))\ge r+ca/r$, since $a/r=O(r)$ and the increment of $G$ over that interval is less than $a/2$. Radius loss is $1$-Lipschitz and invariant under rotations. The monotone coupling formula in one dimension now gives
+\[
+ D_{K_\epsilon}\ge\int_{M\epsilon}^{r_0/2}(ca/r)^2F'(r)\dd r
+ \ge c'a^2\log(1/\epsilon).
+\]
+This completes Theorem~\ref{fixed}. The examples exclude a uniform improvement of the power in Theorem~\ref{body}; they do not settle possible uniform logarithmic improvements.
+
+\begin{thebibliography}{9}
+\bibitem{BDHR}
+A. Boralevi, J. Draisma, E. Horobe\c{t} and E. Robeva,
+\emph{Orthogonal and unitary tensor decomposition from an algebraic perspective},
+\href{https://arxiv.org/abs/1512.08031}{arXiv:1512.08031}.
+\bibitem{Kipp}
+C. Kipp, \emph{Isotropic constants and regular polytopes},
+Adv. Math. \textbf{476} (2025), 110361.
+\href{https://arxiv.org/abs/2407.01353}{arXiv:2407.01353}.
+\bibitem{OA}
+OpenAI, \emph{A sharp entropy bound and the simplex inequality for isotropic constants},
+\href{https://github.com/openai/math/blob/main/preprints/A-sharp-entropy-bound-and-the-simplex-inequality-for-isotropic-constants-October-5-2026/isotropic-simplex.pdf}{manuscript of October 5, 2026}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

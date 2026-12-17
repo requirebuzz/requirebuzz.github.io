@@ -1,0 +1,253 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\hg}{\operatorname{hg}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\K}{\overline{\mathbb Q}}
+\newcommand{\fr}[1]{\{#1\}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\hypersetup{pdftitle={Finite Hadamard grade is not closed under addition},pdfauthor={requirebuzz}}
+\title{Finite Hadamard grade is not closed under addition\\[4pt]\large A decision procedure for hypergeometric coefficients}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two rational-coefficient series of Hadamard grade two can have a sum of infinite grade, even when all three series are diagonals of rational functions in three variables. We give an algorithm for the grade of any eventually nonzero sequence of algebraic numbers with algebraic rational-function shift quotient. An interlacing criterion on arithmetic sections becomes finite by a Fourier bound on the period. We also obtain infinite grade for two hypergeometric examples of Christol without a conjecture on gamma values.
+\end{abstract}
+
+\section{Statements}
+Write $\star$ for coefficientwise multiplication of formal power series. Following Harder and Kramer-Miller \cite[Definition 1.2]{HK}, set $\hg(F)=0$ for rational functions regular at the origin. Otherwise $\hg(F)$ is the least number of algebraic series whose Hadamard product is $F$, or $\infty$ if no such factorization exists. We allow factors over $\mathbb C$. Write $(a)_n=a(a+1)\cdots(a+n-1)$, with $(a)_0=1$.
+
+\begin{theorem}\label{sum}
+Put $a=1/8$, $b=5/8$ and
+\[
+ u_n=\frac{(a)_n(b)_n}{(n!)^2},\qquad
+ F_e(x)=\sum_{n\ge0}\frac{u_n}{n+e}x^n .
+\]
+Then $\hg(F_{1/4})=\hg(F_{1/2})=2$, whereas for every $\lambda\in\Q^\times$,
+\[
+ \hg(F_{1/4}+\lambda F_{1/2})=\infty .
+\]
+All three series are diagonals of rational functions over $\Q$ in three variables and not in two.
+\end{theorem}
+
+Thus neither the series of finite grade nor the series of grade at most $k$, for any $k\ge2$, form a vector space. This answers the question raised after Definition 1.2 of \cite{HK}. The example also separates finite grade from rational diagonals without needing a diagonal formula for either of the series below.
+
+\begin{theorem}\label{algo}
+Let $A(x)=\sum a_nx^n\in\K[[x]]$, with $a_n\ne0$ eventually and $a_{n+1}/a_n=r(n)$ eventually, where $r\in\K(z)^\times$. From $r$ alone one can compute $\hg(A)$. If finite it equals
+\[
+ h=-\sum_{\ell\in\Z}\ord_{z=-\ell}r(z).
+\]
+For $A\in\Q[[x]]$ and $r$ split into linear factors over $\Q$ up to a rational scalar, the same answer holds with factors required over $\Q$.
+\end{theorem}
+
+An algorithm here uses exact algebraic numbers; there is no efficiency claim. A terminating hypergeometric series is separately rational. Both shifts to a tail and changes at finitely many positions preserve the grade: shift every factor, inserting any needed initial coefficients, or adjust finitely many coefficients of the factors to give the desired products. Rationality is likewise unchanged.
+
+\begin{theorem}\label{christol}
+Both of the following series have infinite Hadamard grade:
+\[
+ {}_3F_2\left(\tfrac19,\tfrac49,\tfrac59;\tfrac13,1;x\right),\qquad
+ {}_3F_2\left(\tfrac17,\tfrac27,\tfrac47;\tfrac12,1;x\right).
+\]
+\end{theorem}
+
+For context on these examples and previous obstructions via special values of the gamma function see Rivoal and Roques \cite[Section 10]{RR}. Our obstruction applies to arbitrary algebraic factors, not just hypergeometric ones. It does not decide the general rational-diagonal conjecture.
+
+\section{Why arithmetic sections suffice}
+First suppose a series with algebraic coefficients has a factorization over $\mathbb C$. For each algebraic factor $g$, choose $P(x,g)=0$ with $P_y(x,g)$ of initial term $c x^\nu$, $c\ne0$. Put the coefficients of $P$, the reciprocal of one nonzero coefficient of $P$, the coefficients of $g$ through index $\nu$, and $1/c$ in a common finitely generated $\K$-algebra inside $\mathbb C$. For $n>\nu$, the coefficient at degree $n+\nu$ in the equation is $c g_n$ plus a polynomial in earlier data: Taylor expansion at the truncation through $n-1$ gives this, since $2n>n+\nu$. All coefficients thus lie in this algebra. Specializing modulo a maximal ideal has residue field $\K$ by the Nullstellensatz. It preserves the product coefficientwise and the nonzero polynomial relations. We may work over $\K$.
+
+Call a sequence P-recursive over $\K$ if, apart from finitely many terms, it satisfies a nonzero homogeneous linear recurrence with polynomial coefficients in $n$. We give the details of the reciprocal-sequence principle of van der Put and Singer \cite[Chapter 4]{PS}; see also \cite[Section 1.2]{G}.
+
+\begin{lemma}\label{units}
+If $b$ is eventually nonzero and both $b$ and its termwise inverse are P-recursive over $\K$, there exists $m\ge1$ such that each sequence $b_{mq+t}$, $0\le t<m$, has successive quotient rational in $q$ over $\K$ for all sufficiently large $q$.
+\end{lemma}
+
+\begin{proof}
+Take sequences in $\K$ modulo eventual equality, with the invertible forward shift $\sigma$. This reduced ring contains $k=\K(n)$, with $\sigma(n)=n+1$. The two-sided shifts of $b,b^{-1}$ span a finite-dimensional $k$-space: solve each recurrence both forwards and backwards, ignoring finitely many zeros of its end coefficients. The $k$-algebra $R$ generated by these shifts is reduced, of finite type and stable under $\sigma^{\pm1}$. Choose $p$ so $\sigma^p$ fixes each minimal prime.
+
+For a minimal prime $I$, put $E=\operatorname{Frac}(R/I)$. The relative algebraic closure $k'$ of $k$ in $E$ is finite over $k$: adjoining a transcendence basis to both fields bounds the degree by the remaining finite degree of $E$. It is stable under $\sigma^p$. The branch locus of $k'/\K(n)$ is therefore a finite subset of the projective line invariant by translation by $p$, so can contain only infinity. If the degree is $d$, total ramification is at most $d-1$ in characteristic zero. Riemann--Hurwitz gives $2g-2\le-d-1$, forcing $d=1$.
+
+Normalize the projective closure of $\operatorname{Spec}(R/I)$ over $k$. On this normal projective variety the images of $\sigma^{pj}b$, $j\ge0$, are units on the inverse image of the affine chart. Their divisors are supported on finitely many boundary prime divisors. At each, the orders are bounded below by the minimum order of a basis of the image of the finite-dimensional shift space (valuations are trivial on $k^\times$). Applying this to the inverses bounds them above as well. Two divisors therefore agree. Their quotient is an everywhere regular unit by normality, algebraic over $k$ by projectivity, hence in $k^\times$. Shifting back gives $\sigma^{m_I}b/b\in k^\times$ modulo $I$ for a positive multiple $m_I$ of $p$. The same holds for any multiple of $m_I$ by multiplying translates. Take a common multiple $m$ for all components.
+
+For clarity, the passage back to indices does not require a domain hypothesis on the sequence ring. Choose finitely many generators for each $I$ in $R$. Mark an index for $I$ when all its generators vanish there, using fixed sequence representatives. The product of the minimal primes is zero, so every sufficiently large index is marked for at least one $I$: all products choosing one generator per ideal vanish eventually. Expressing the $\sigma^{\pm p}$ shifts of each generator as combinations of the same generators shows that membership in each marked set is eventually periodic modulo $p$. Each class modulo $m$ can thus use a single $I$. The relation modulo that $I$ holds at all sufficiently large indices of the class, by writing its difference in terms of the generators. Substituting $n=mq+t$ proves the claim.
+\end{proof}
+
+Algebraic series are D-finite, by finite dimension of their derivative span, so their coefficients are P-recursive by comparing coefficients. P-recursiveness is closed under termwise products by multiplying finite shift spaces. In a factorization of $A$ from Theorem~\ref{algo}, each inverse factor sequence equals the product of the other sequences times $1/a_n$ on the tail; the latter is itself hypergeometric there. Lemma~\ref{units} therefore applies to all factors with a common period $m$. The sections of an algebraic series are algebraic by the roots-of-unity filter and substitution of an $m$th root. Conversely, if every section has a factorization with the same number of factors, interleave corresponding factors as $\sum_{t=0}^{m-1}x^tg_t(x^m)$. These are algebraic and give a factorization of the full series.
+
+\section{Divisors and alternating signs}
+For a shift quotient $r(z)$ let $D(a)=\ord_{z=-a}r(z)$. Represent each class in $\K/\Z$ by $\theta$ with real part in $[0,1)$. Put
+\[
+ w(\theta)=\sum_{\ell\in\Z}D(\theta+\ell),\qquad
+ P_\theta(L)=\sum_{\ell\le L}D(\theta+\ell),\qquad h=-w(0).
+\]
+The divisor has finite support. Call a sign pattern \emph{admissible} if its support consists of finitely many rational phases, its nonzero values are $\pm1$, its value at $0$ is $-1$, and the signs alternate strictly around the circle after multiplication of phases by any unit modulo their common denominator. A phase with sign $+1$ will be called positive.
+
+\begin{lemma}\label{signs}
+For the quotient of an eventually nonzero hypergeometric tail with algebraic generating series, either $w=0$ and $P_\theta(L)\le0$ everywhere, or $w$ is admissible and
+\[
+ P_\theta(L)\le {\bf1}_{w(\theta)=1}.
+\]
+Conversely, suppose $w$ is a sum of $h>0$ admissible patterns $w_i$ and
+\begin{equation}\label{budget}
+ P_\theta(L)\le \#\{i:w_i(\theta)=1\}\qquad\text{for all }\theta,L .
+\end{equation}
+Then the tail is a product of $h$ algebraic coefficient sequences.
+\end{lemma}
+
+\begin{proof}
+Shift to a sufficiently late tail so no numerator or denominator parameter is a nonpositive integer. Normalize the initial value and remove the scalar in the quotient by rescaling the variable. The shift translates the partial-sum indices but changes no phases. Use the coefficient-ratio convention of F\"urnsinn and Yurkevich \cite[Definitions 2.4, 3.4, Theorem 3.5 and Remark 3.6]{FY}, including the factorial denominator in the parameter lists; a cancelling pair of ones may be inserted to convert to standard hypergeometric notation. The criterion applies to nonpolynomial tails with algebraic coefficients. Cancel equal parameters and contract upper/lower pairs of positive integral difference in order of smallest available difference. Such pairs have zero weight and nonpositive partial sums. The remaining lists are empty or rational, equally long and strictly interlaced for every unit multiplier, starting upper and ending lower with integer phases counted at $1$. In the nonempty case an integer lower parameter is necessary: otherwise reversing the order by the multiplier $-1$ contradicts the required starting sign. Strictness gives exactly one integer lower parameter and no integer upper one. This proves necessity.
+
+For sufficiency, for each positive occurrence at $\theta$ put an upper parameter sufficiently far to the left in $\theta+\Z$, and for each negative occurrence a lower one sufficiently far to the right. Take all upper placements before the original support in the class and all lower placements after it, also for classes with cancellation only. Let $r_0$ be the resulting quotient with the same scalar as $r$. Its partial sums $P^0$ dominate $P$: on the original support they attain the right side of \eqref{budget}, and on the two outer tails they dominate $0$ on the left and $w$ on the right. Then
+\[
+ r(z)=r_0(z)\frac{Q(z+1)}{Q(z)},\qquad
+ Q(z)=\prod_{\theta,L}(z+\theta+L)^{P^0_\theta(L)-P_\theta(L)}.
+\]
+The exponents are nonnegative of finite support, and taking orders verifies the formula. For each pattern, translate all its parameters by the same integer to make its unique integral lower parameter $1$. The rest are nonintegral, with no upper/lower congruences. The interlacing criterion \cite[Theorem 2.6]{FY} (equivalently \cite[Theorem 4.8]{BH} with the hypergeometric monodromy criterion) gives algebraicity; for one pair this is the binomial series. Undoing a translation on a tail is harmless. Apply $Q(x\,d/dx)$ to one algebraic factor to multiply its coefficients by $Q(n)$ and adjust constants and the scalar exponential. The resulting quotient agrees with $r$, so one nonzero initial value fixes the full tail.
+\end{proof}
+
+For $w=0$ with all $P\le0$, the same polynomial formula with constant $r_0$ gives a polynomial times an exponential, hence a rational series. Conversely, a rational series with eventually nonzero hypergeometric coefficients is eventually an exponential polynomial. Inserting it in the first-order recurrence and clearing denominators separates the distinct nonzero bases by linear independence over polynomials (apply powers of the shift minus each unwanted base). Thus $r(z)=cQ(z+1)/Q(z)$ for some nonzero polynomial $Q$ and $c\ne0$, in particular $w=0$.
+
+\section{An effective bound on the period}
+On the section $mq+t$ the quotient is $\prod_{s=0}^{m-1}r(mq+t+s)$. For $y=(\theta+j)/m$, $0\le j<m$, one has
+\begin{equation}\label{lift}
+ w_{m,t}(y)=w(\theta),\qquad
+ P^{m,t}_{y}(L)=P_\theta(mL+j-t).
+\end{equation}
+Indeed each parameter $\theta+\ell$ contributes once for each $j$, choosing $s$ with $\ell+t+s\equiv j\pmod m$, and its translated integer index is $\lceil(\ell+t-j)/m\rceil$.
+
+Equal numerator and denominator degrees, rationality of all phases with nonzero weight, and $h\ge0$ are necessary by Lemmas~\ref{units} and \ref{signs}. For $h=0$ every section factor has zero weights, so one must have $w=0$ and $P\le0$ by \eqref{lift}; this is also sufficient for rationality. Suppose now $h>0$. Each section must use exactly $h$ factors of nonzero weight, by evaluating at phase zero. The other factors can only decrease the partial sums.
+
+Consequently finite grade is equivalent to the existence of an $m$ for which the section $t=0$ admits a splitting into $h$ admissible patterns satisfying \eqref{budget} for the section. Indeed all grid points $j/m$ must have sign $-1$ in every pattern. Rotating the patterns by $t/m$ therefore preserves the sign at zero and all interlacings. To test a unit after rotation, lift it to a unit modulo a common multiple of the denominators and $m$ by the Chinese remainder theorem. The rotation merely permutes grid points after this multiplication. Equation~\eqref{lift} gives the partial-sum bounds in every section (wraparound shifts $L$ by an integer). Lemma~\ref{signs} and interleaving give $h$ factors, and fewer are impossible. Call these patterns colors.
+
+\subsection{A finite alphabet of projected phases}
+Let $N$ be the least common denominator of phases of nonzero weight. Here $N\ge2$, since the total weight is zero and $w(0)<0$. In each interval $(j/m,(j+1)/m]$, after any common unit multiplier, each color starts with a plus and ends with a minus, so its running sum is zero or one. Before the first possible nonzero total jump, at distance at least $1/(Nm)$ from the left endpoint, the total running sum is zero. No color can jump in this open gap, since two opposite jumps cannot cancel when all sums are zero.
+
+For any colored point $y$, write $\theta=\fr{my}$ for its projected phase, where braces mean fractional part. If its denominator $d>N$, a unit multiplier taking $\theta$ to $1/d$ lifts to a unit for the full colored diagram, contradicting the gap. At any extra projected phase $\theta\ne0$ outside the support of $w$, cancellation requires some color to have running sum one and another zero immediately before the jump. Thus for every unit $k$ modulo $\operatorname{lcm}(N,d)$,
+\begin{equation}\label{extra}
+ 0<\sum_{0<\fr{ka}<\fr{k\theta}} w(a)<h .
+\end{equation}
+The sum is over the original support. Each lifted phase has one copy per interval even after multiplication, since the multiplier can be chosen coprime to $m$ as well. Let $S$ consist of the nonzero phases of nonzero weight together with the rationals in $(0,1)$ of denominator at most $N$ passing the extra-phase test.
+
+\subsection{Fourier compression}
+Write $M=|S|$. Choose $L$ a multiple of all denominators in $S$ and of every prime at most $M$. Set $a_\theta=L\theta$ and
+\[
+ B=\operatorname{lcm}_{\theta\ne\phi\in S}|a_\theta-a_\phi|
+ \quad(\text{empty lcm }=1).
+\]
+We claim that it is enough to test divisors of $B$ for $m$. In a valid splitting, fix a color and write $x_\theta(j)$ for its sign or zero at $(j+\theta)/m$, with $j\in\Z/m\Z$. Multiplication by $k=1+Ls$ coprime to $m$ preserves every projected phase. The sum in interval $kj$ excluding its right endpoint is one for this color, so
+\[
+ \sum_{\theta\in S}x_\theta(j-a_\theta t)=1,\qquad t=s/(1+Ls)\pmod m .
+\]
+These $t$ run over all residues with $1-Lt$ invertible modulo $m$, by the inverse $s=t/(1-Lt)$. Choose a unit $u$ modulo $m$ such that $t=vu$ is allowed for $0\le v<M$. For primes dividing $m$ and $L$ any nonzero residue works. For other primes dividing $m$, the prime exceeds $M$, and we avoid zero and at most $M-1$ other residues. Combine the choices by the Chinese remainder theorem.
+
+Taking Fourier coefficients in $j$ for a nontrivial character $\chi$ gives
+\[
+ \sum_{\theta\in S}\widehat x_\theta(\chi)\,\chi(-u a_\theta)^v=0
+ \qquad(0\le v<M).
+\]
+Grouping equal bases gives zero coefficient sum in every group by the Vandermonde determinant. Thus a nonzero coefficient requires a collision, so the order of $\chi$ divides some nonzero $a_\theta-a_\phi$. All the sign sequences have period $m'=\gcd(m,B)$.
+
+Use their first $m'$ entries to form a diagram on the smaller grid. The old diagram is its full inverse image under multiplication by $m/m'$ on the circle. Each unit for the smaller diagram lifts to a unit on the old one, so strict alternation descends by looking at one full repeat. For the budget at $m'L'+j'$ write this integer as $mL''+j$, $0\le j<m$. Then $j\equiv j'\pmod {m'}$, so \eqref{lift} gives exactly the required bound. This applies also at phases with no colored point, including irrational phases.
+
+Enumerate the divisors, all sign assignments, and the finitely many units of each common denominator. The budget need only be tested on the finitely many phases with divisor support or colored jumps, at the partial sums' changes and their tails. All operations are effective for algebraic numbers. In the split rational case the construction uses rational parameters, polynomial factors and initial constants, hence rational coefficients. This proves Theorem~\ref{algo}.
+
+\section{Three two-color obstructions}
+In the following examples $h=2$. For reproducibility the table gives the finite check of \eqref{extra}. The phase $0$ has weight $-2$, $U$ lists numerators with weight $1$ and $V$ those with weight $-1$, both over $N$. The fourth column counts tested phases, excluding existing ones.
+\[
+\begin{array}{c|c|c|r|c}
+N&U&V&\text{tested}&\text{extra phases}\\ \hline
+8&1,5&\varnothing&19&1/4,\ 1/2\\
+9&1,4,5&3&23&\varnothing\\
+14&2,4,8&7&59&\varnothing
+\end{array}
+\]
+Here is the full integer procedure (Python).
+\begin{verbatim}
+from math import gcd, lcm
+def extras(N,U,V):
+    seen,ans = 0,[]
+    for d in range(2,N+1):
+        for a in range(1,d):
+            if gcd(a,d)>1 or any(a*N==b*d for b in U+V):
+                continue
+            seen += 1
+            def count(W,k):
+                return sum((b*k%N)*d < (a*k%d)*N for b in W)
+            if all(count(U,k)-count(V,k)==1
+                   for k in range(1,lcm(N,d)+1) if gcd(k,N*d)==1):
+                ans.append((a,d))
+    return seen,ans
+for row in [(8,[1,5],[]),(9,[1,4,5],[3]),(14,[2,4,8],[7])]:
+    print(extras(*row))
+\end{verbatim}
+A point of projected phase $\theta$ in interval $j$ moves to interval $kj+\lfloor k\theta\rfloor$ modulo $m$ under a unit $k$. All modular fractions below have invertible denominators. The unit condition is relative to both $N$ and $m$.
+
+\subsection{The addition example}
+Set $c=1/4$ and $d=1/2$. Directly from the coefficients,
+\[
+ F_e=e^{-1}\,{}_2F_1(a,b;1+e;x)\star(1-x)^{-e}
+ \quad(e=c,d).
+\]
+For multipliers $1,3,5,7$ modulo $8$ the phase of $e$ lies strictly between the phases of $a,b$. Interlacing gives algebraicity of the first factor, and $h=2$ for $F_e$, so its grade is exactly two.
+
+For the sum the coefficient is $u_n R(n)$ where
+\[
+ R(z)=\frac1{z+c}+\frac{\lambda}{z+d}.
+\]
+Both poles survive and the sequence is eventually nonzero. The quotient contribution $R(z+1)/R(z)$ has zero weights and partial sums $-\ord_{z=-\theta-L}R(z)$. Thus the only nonzero weights are $+1$ at $a,b$ and $-2$ at zero, while $P_c(0)=P_d(0)=1$.
+
+In a putative splitting on the section $t=0$, each interval has one positive jump at each of $a,b$ in projected coordinates. Any extra jump exchanges the two colors with running sums one and zero. By \eqref{lift} and \eqref{budget}, both $c,d$ must have exchanges in interval zero. Their negative colors $C,D$ are opposite since the exchanges are consecutive. Whenever the order is two positive jumps with exchanges between them, the negative color of the last exchange must be the color of the second positive jump.
+
+For $k=1+8s$ the order is $a,c,d,b$. The $d$ of interval zero moves to interval $4s$, hence the color of the original $b$ at index $-s/k$ is $D$. For $k'=3+8t$ the order is $a,d,c,b$; the $c$ of interval zero moves to interval $2t$, so the color of $b$ at index $-(1+3t)/k'$ is $C$. These indices can be made equal. Modulo each prime power dividing $m$ take
+\[
+ (s,t)=
+ \begin{cases}
+ (0,-1/3)&\text{away from }3,\\
+ (-7/37,2)&\text{at }3 .
+ \end{cases}
+\]
+Indeed $1+5s+3t+16st=0$ and $(k,k')$ is $(1,1/3)$ or $(-19/37,19)$ respectively. The Chinese remainder theorem gives simultaneous choices. This forces $C=D$, a contradiction.
+
+Each $F_e$ is the two-variable diagonal of the product of its two algebraic factors in separate variables, so is a three-variable rational diagonal by \cite[Lemma 3.2]{HK}. Addition preserves a common number of diagonal variables. A two-variable rational diagonal is algebraic by the same lemma, impossible for these grades. This proves Theorem~\ref{sum}.
+
+\subsection{The two Christol examples}
+Use $f_i(j)$ for the color of a single positive jump at projected phase $i/N$ in interval $j$, and $f_B(j)$ for the color of the only nonintegral negative jump $B$. In the second example we index positive jumps by sevenths instead. There are no extra jumps. For the order $+,-,+,+$ the first plus matches the minus and the last two pluses have different colors. For $+,+,-,+$ the first two differ and the last plus matches the minus.
+
+For the ninths $B=1/3$ and the ordinary order $1,B,4,5$ gives $f_4(0)\ne f_5(0)$. For $k=2+9s$ the order is $5,1,B,4$, and for $k'=4+9t$ it is $5,B,1,4$. The interval-movement formula gives
+\[
+ f_4(0)=f_B(s/k),\qquad f_5(0)=f_B((1+2t)/k').
+\]
+Take $(s,t)=(0,-1/2)$ at odd prime powers, and $(-3/7,1)$ at powers of two. Then $(k,k')=(2,-1/2)$ or $(-13/7,13)$ respectively and the two arguments coincide modulo every relevant prime power. This contradicts the initial inequality.
+
+For the sevenths $B=1/2$, and the ordinary order $1,2,B,4$ gives $f_1(0)\ne f_2(0)$. For $k=3+14s$ the order is $1,B,4,2$, and for $k'=5+14t$ it is $2,B,1,4$. Thus
+\[
+ f_1(0)=f_B((-1-5s)/k),\qquad f_2(0)=f_B((-1-3t)/k').
+\]
+Take $(s,t)=(0,-2/5)$ away from $3,5$, $(-2/11,0)$ at $3$, and $(-7/39,1)$ at $5$. In order the pairs of multipliers are $(3,-3/5)$, $(5/11,5)$ and $(19/39,19)$, all units locally. The identity $2+11s+5t+28st=0$ makes the arguments coincide. The Chinese remainder theorem again gives the contradiction. When $m=1$ all indices already agree. This proves Theorem~\ref{christol}.
+
+\section{Further consequences}
+The examples answer related questions in \cite[Section 7]{AM}. Let $G(x)=F_c(x^2)+xF_d(x^2)$. Interleaving gives grade at most two, and taking the even section gives equality. The odd section of $(1+x)G$ is $F_c+F_d$, so $(1+x)G$ has infinite grade. Multiplication by a nonzero rational function can therefore change the grade in either direction, since the inverse operation uses $1/(1+x)$. Adding $-F_d$ to $F_c+F_d$ also takes infinite grade to finite grade.
+
+Finally, take $\lambda=1$. By Eisenstein's theorem we can clear the denominators of each algebraic factor by integer rescaling of both its amplitude and its variable. Taking common multiples of the resulting scales for the two products gives nonzero integers $A,B$ such that $A(F_c+F_d)(Bx)$ is integral and a sum of two Hadamard products of integral algebraic series. At each prime the factors reduce to algebraic series by primitive polynomial relations. Their coefficientwise products and sums are algebraic by Christol's automatic sequence theorem and closure under synchronous products and letter maps. This gives a D-finite integral series of positive radius and infinite grade with algebraic reduction at every prime. The grade is unchanged by the invertible scalings.
+
+\begin{thebibliography}{99}
+\bibitem{AM} J.-P. Allouche and M. Mend\`es France, \emph{Hadamard grade of power series}, J. Number Theory 131 (2011). \href{https://arxiv.org/abs/1101.0526}{arXiv:1101.0526}.
+\bibitem{BH} F. Beukers and G. Heckman, \emph{Monodromy for the hypergeometric function ${}_{n}F_{n-1}$}, Invent. Math. 95 (1989), 325--354.
+\bibitem{FY} F. F\"urnsinn and S. Yurkevich, \emph{Algebraicity of hypergeometric functions with arbitrary parameters}, Bull. Lond. Math. Soc. (2024). \href{https://doi.org/10.1112/blms.13103}{doi:10.1112/blms.13103}.
+\bibitem{G} S. Gerhold, \emph{Combinatorial Sequences: Non-Holonomicity and Inequalities}, doctoral thesis, RISC, 2005, Section 1.2.
+\bibitem{HK} A. Harder and J. Kramer-Miller, \emph{The diagonal and Hadamard grade of hypergeometric functions}, Int. Math. Res. Not. (2026). \href{https://arxiv.org/abs/2504.10354}{arXiv:2504.10354}.
+\bibitem{RR} T. Rivoal and J. Roques, \href{https://www-fourier.univ-grenoble-alpes.fr/~jroques/HPAF.pdf}{\emph{Hadamard products of algebraic functions}}.
+\bibitem{PS} M. van der Put and M. F. Singer, \emph{Galois Theory of Difference Equations}, Lecture Notes in Mathematics 1666, Springer, 1997.
+\end{thebibliography}
+\medskip
+\noindent AI tools used: ChatGPT
+\end{document}

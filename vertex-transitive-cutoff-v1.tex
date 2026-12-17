@@ -1,0 +1,502 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.1in]{geometry}
+\usepackage[hidelinks,pdfauthor={requirebuzz},pdftitle={Cutoff profiles on vertex-transitive graphs}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\ct}{\mathrm{ct}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\title{Cutoff profiles on vertex-transitive graphs\\[4pt]\large Two distances, one random walk}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every continuous total variation cutoff profile can occur on simple Cayley
+graphs of elementary abelian $2$-groups. This answers Teyssier's
+Question~5.5 affirmatively. On the same window we can prescribe any
+continuous separation profile above it, with all nontrivial eigenvalues
+of the walk tending to zero at any specified rate. A single random mark
+per step controls two families of blocks, and three extra coordinates
+remove the edge weights. At the square-root time scale the possible total
+variation limits under a uniform absolute spectral gap are precisely
+Gaussian mixtures of step profiles. On the macroscopic scale we give
+an exact criterion for symmetric conjugation-invariant walks satisfying
+a product condition, and realize every admissible curve at degrees
+arbitrarily close to logarithmic in the number of vertices.
+\end{abstract}
+
+\section{The profile theorem}
+
+Write $\pi$ for the uniform law on a finite group and $\mu_k$ for the
+law of a walk from the identity after $k$ independent steps. Put
+\[
+ d(k)=\|\mu_k-\pi\|_{\tv}
+      =\max_E(\mu_k(E)-\pi(E)),\qquad
+ s(k)=1-\min_y\frac{\mu_k(y)}{\pi(y)} .
+\]
+These are total variation and separation, respectively. Both are
+nonincreasing, and $d\le s$ since $\mu_k\ge(1-s(k))\pi$.
+A subscript $\ct$ means that the law, not the distance, is averaged at
+an independent Poisson time $N_t$ of mean $t$. This is unit-rate
+continuous time. On a transitive graph the distances do not depend
+on the starting vertex. For a symmetric walk let $\rho$ denote the
+largest absolute eigenvalue on the orthogonal complement of constants.
+
+Call a nonincreasing function on $\R$ with limits $1$ and $0$ at
+$-\infty$ and $+\infty$ a profile. Teyssier
+\cite[Theorem 1.6 and Question 5.5]{tey} realizes arbitrary continuous
+profiles on general chains and asks whether vertex-transitive simple
+random walks suffice.
+
+\begin{theorem}\label{thm:profile}
+Let $p\le q$ be profiles, $T_n\to\infty$, $0<w_n=o(T_n)$ and
+$\eps_n>0$. There are finite connected simple Cayley graphs on
+elementary abelian $2$-groups with $\rho_n\le\eps_n$ such that,
+uniformly over all integers $k\ge0$,
+\[
+ d_n(k)=p((k-T_n)/w_n)+o(1),\qquad
+ s_n(k)=q((k-T_n)/w_n)+o(1).
+\]
+If both profiles are continuous and $w_n/\sqrt{T_n}\to\infty$, the
+same graphs satisfy, for each $c\in\R$,
+\[
+ (d_{n,\ct},s_{n,\ct})(T_n+cw_n)\longrightarrow(p(c),q(c)).
+\]
+\end{theorem}
+
+In particular we can take $q=p$. We do not impose bounded degree.
+Throughout, a simple Cayley graph uses a symmetric generating set,
+with no identity, no multiplicities and equal probabilities.
+
+\section{A finite construction with common witnesses}
+
+\begin{lemma}\label{lem:program}
+Let $K\ge3$ be integral. Suppose $a_j,b_j$ are nonincreasing in
+$[0,1]$, equal to one at $j=0$, zero for $j\ge K$, and
+\[
+ a_j\le b_j,\qquad b_{2j}\le a_j .
+\]
+Set $A_k=a_k^k$, $B_k=b_k^k$ for $k\ge1$, and $A_0=B_0=1$.
+For each $\eta>0$ there is a graph as in Theorem~\ref{thm:profile}
+with $\rho\le\eta$ and two fixed events $E,F$, $\pi(F)>0$, such that
+\begin{align*}
+ \pi(E)&\le\eta,\quad \mu_k(E)\ge A_k-\eta,\quad
+ \mu_k(F)/\pi(F)\le1-B_k+\eta &&(k\ge0),\\
+ d(k)&\le A_k+\eta &&(k\ge2),\\
+ s(k)&\le B_k+\eta &&(k\ge3).
+\end{align*}
+If $A_1=B_1=B_2=1$, the upper bounds hold for all $k$.
+\end{lemma}
+
+\begin{proof}
+Rounding both sequences down to the same dyadic grid preserves the
+inequalities and changes their powers by at most $K$ times the mesh.
+We construct arbitrary accuracy for dyadic inputs, keeping $K$ fixed.
+
+\paragraph{The weighted walk.}
+Let $r=2^{-h}\downarrow0$. For each $0\le j<K$ introduce two blocks,
+each with $M_j=\lceil r^{-j-1/2}\rceil$ coordinates. Coordinates of
+type A are elementary abelian $2$-groups of order $Q_j$, chosen so that
+$\sum_j M_j/Q_j=o(1)$; those of type B are bits. Denote the entire
+product by $H$. A local step in a block adds independently in each
+coordinate zero with probability $r$ and a uniform element otherwise.
+
+At each step choose a fresh common uniform mark $U$ in $[0,1]$.
+For block A at level $j$, take a local step if $U\le a_j$, and
+otherwise add a uniform element of the entire block. For B use $b_j$.
+All draws apart from the common mark are independent. The increment
+law is dyadic since only comparisons with dyadic thresholds are used.
+
+Conditional on the marks, the blocks are independent. With $W_k$ the
+maximum mark by step $k$ ($W_0=0$), only blocks with threshold at
+least $W_k$ remain local. All others are uniform. In a local block
+the coordinate laws are $r^k\delta_0+(1-r^k)\pi_i$, where $\pi_i$
+is coordinate-uniform. Thus a point $y$ nonzero in every coordinate
+minimizes every conditional density with respect to uniform measure,
+with factor $(1-r^k)^{M_j}$ per local block. Every nontrivial
+character has conditional one-step expectation either zero or a
+positive power of $r$, so $\rho\le r$.
+
+\paragraph{Total variation.}
+Let $E$ mean that some A coordinate is zero. Its stationary probability
+is $o(1)$. For $k<K$, on $W_k\le a_k$ the A block at level $k$ has
+an unrefreshed coordinate with probability at least
+$1-\exp(-M_kr^k)\ge 1-\exp(-1/\sqrt r)$. The conditioning event has
+probability $A_k$. Conversely, on $W_k>a_k$, all local A levels satisfy
+$j<k$, so the chance of any unrefreshed A coordinate is at most
+$2K\sqrt r$. All local B levels satisfy $j<2k$ by $b_{2k}\le a_k$.
+Their conditional product law has chi-squared divergence from uniform
+\[
+ \prod_{j:\,\mathrm{B\ local}}(1+r^{2k})^{M_j}-1
+ \le \exp(2K\sqrt r)-1.
+\]
+Its total variation is at most half the square root of this bound.
+Conditioning on all marks and then averaging proves the upper bound
+$A_k+o(1)$, also for $k\ge K$. Here and below all errors are uniform
+over the indicated times.
+
+\paragraph{Separation.}
+For $k<K$, on $W_k\le b_k$ the B block at level $k$ makes the density
+at $y$ at most $\exp(-1/\sqrt r)$, and otherwise the density there is
+at most one. On $W_k>b_k$ all local levels of both types have $j<k$,
+so every density is at least $1-4K\sqrt r$ by the product bound.
+Averaging gives separation $B_k+o(1)$ with fixed witness $y$.
+
+\paragraph{Removing weights.}
+Represent the increment on $H$ as $h(u)$ for a uniform $u$ in a
+finite field $\F_L$ of sufficiently large power-of-two order. On
+$H\times\F_L^3$ use the generating set
+\[
+ \{(h(u),z,v,zv+u): u,v\in\F_L,\ z\in\F_L^\times\}.
+\]
+All elements are self-inverse and nonzero. The last three coordinates
+recover $u,z,v$, so the projection has the required law. Pull back $E$
+and set $F=\{y\}\times\F_L^3$ to retain both witnesses.
+
+Given the full list of $u_i$, the slopes $z_i$ are independent uniform
+nonzero elements and the $v_i$ are independent uniform field elements,
+independent of the slopes. Given the slopes, if two differ then
+the sums in the last two coordinates are uniform on $\F_L^2$ by rank
+two. For two steps the exceptional probability is $1/(L-1)$, while
+the slope sum has total variation at most $1/L$ from uniform by
+contraction under convolution. This gives an $O(1/L)$ extra error
+at two steps. For $k\ge3$, any specified slope sum occurs with unequal
+slopes present with probability at least
+\[
+ \frac{1-1/(L-1)}{L-1}-\frac1{(L-1)^2}.
+\]
+Indeed the sum of the first $k-1$ slopes has maximal atom at most
+$1/(L-1)$; solve for the last slope and subtract the probability that all
+coincide. Thus the extra coordinates have conditional density at least
+$1-O(1/L)$ everywhere. This gives both distance upper bounds by
+mixing over the $u_i$: the conditional law dominates this multiple of
+the uniform law, and the projected marginal is unchanged.
+
+For a character nontrivial on the added factor use the additive
+characters $w\mapsto(-1)^{\operatorname{Tr}(\alpha w)}$ of $\F_L$.
+Averaging over $v$ annihilates the character unless
+$\beta+\gamma z=0$, for the last two coefficients $\beta,\gamma$.
+If one is nonzero this costs at most $1/(L-1)$; otherwise averaging
+the nontrivial slope character gives the same absolute bound.
+Characters on $H$ alone retain their eigenvalues. Taking $r$ small
+and $L$ large also ensures connectedness and nonbipartiteness, since
+$\rho<1$.
+\end{proof}
+
+\section{The cutoff window}
+
+\begin{proof}[Proof of Theorem~\ref{thm:profile}]
+Suppress $n$. Choose $h\to\infty$ with $hw=o(T)$.
+For integers $|j-T|\le hw$ set
+\[
+ a_j=p((j-T)/w)^{1/T},\qquad b_j=q((j-T)/w)^{1/T}.
+\]
+Set both values to one on the left and zero on the right, taking
+$K>T+hw$. Even if the interval contains no integer the rules make
+sense. Since $2(T-hw)>T+hw$ eventually, $b_{2j}\le a_j$.
+On the interval $j/T\to1$ uniformly and
+$\sup_{0\le u\le1}|u^{j/T}-u|\to0$. Outside it the endpoint limits
+apply. Now use Lemma~\ref{lem:program} with $\eta_n\to0$ no larger
+than $\eps_n$. Finitely many initial graphs can be chosen arbitrarily
+subject to the spectral bound, for instance complete graphs of
+sufficiently large power-of-two order.
+
+For \emph{any} independent nonnegative integer clock $N$, the distances
+of the mixture equal
+\begin{equation}\label{eq:clock}
+ \E A_N+O(\eta),\qquad \E B_N+O(\eta),
+\end{equation}
+when $A_1=B_1=B_2=1$. Convexity gives the upper bounds and the fixed
+events $E,F$ give the lower ones, using that the minimum density is at
+most its average over $F$. At $t=T+cw$, $(N_t-T)/w\to c$ in probability
+if $w/\sqrt T\to\infty$. Continuity gives the assertion.
+\end{proof}
+
+\paragraph{Bounded discrete centers.}
+For total variation alone the integer centers in
+\cite[Theorem 1.7]{tey} need not diverge. For fixed $T\ge2$ and
+$w\to0$, use $a_j=b_j=1$ before $T$, $p(0)^{1/T}$ at $T$ and zero
+after it. The two-step total variation bound suffices. For $T=1$,
+include each nonidentity element of an elementary abelian $2$-group
+of order $N$ independently with probability
+$\delta=\max(1-p(0),N^{-1/4})$. Hoeffding's inequality and a union
+bound over the characters give a choice with degree $\sim N\delta$
+and $\rho=O(\sqrt{\log N}/(\delta\sqrt N))$. One-step total variation
+is one minus degree divided by $N$. At two steps it is at most half
+$\rho$ times the centered one-step density's $L^2(\pi)$ norm, hence
+$O(\sqrt{\log N}/(\delta^{3/2}\sqrt N))=o(1)$. For arbitrary integer
+centers, every subsequence contains a further subsequence with fixed
+or diverging centers; applying this to the infimum error over eligible
+graphs proves the assertion. Separation at one step is necessarily one
+without loops.
+
+\section{The square-root scale}
+
+For any walk the total variation distances at two continuous times
+differ by at most the total variation between the Poisson clocks.
+For $t>0$ and $h\ge0$ this is at most
+$h\max_j\Prob(N_t=j)=O(h/\sqrt{t})$: mix the telescoping bound for
+integer shifts against an independent $N_h$ and use unimodality.
+Thus a smaller window cannot have a nonconstant total variation limit.
+
+\begin{theorem}\label{thm:critical}
+Suppose the discrete chains are finite, reversible and transitive
+with $\rho_n\le\rho_*<1$. For $T_n\to\infty$, the possible pointwise
+limits of $d_{n,\ct}(T_n+c\sqrt{T_n})$ with endpoint values $1$ and
+$0$ at infinity are exactly
+\[
+ p(c)=\int_{\R}\Phi(x-c)\,d\nu(x),
+\]
+where $\Phi$ is the standard normal distribution function and $\nu$
+is a probability law. The law is unique and all these curves occur
+on simple elementary abelian Cayley graphs with $\rho_n\to0$.
+\end{theorem}
+
+\begin{proof}
+Write $T=T_n$. For the $k$-step density $f_k$ put
+$F_k=\{f_k>T^2\}$. Then $\pi(F_k)\le T^{-2}$.
+Choose $r=\lceil C\log T\rceil$ so that $\rho_*^rT=o(1)$.
+The density restricted to $F_k^c$ has $L^2(\pi)$ norm at most $T$.
+After $r$ further steps that part differs by $o(1)$ in total variation
+from its mass times $\pi$, by spectral contraction after centering.
+The other part contributes at most its mass. Hence
+$\mu_k(F_k)\ge d(k+r)-o(1)$ uniformly. Taking the union of the
+$F_k$ for $0\le k\le2T$ as a common witness costs $O(1/T)$ in
+stationary mass. With $t=T+c\sqrt T$ we obtain
+\[
+ \E d(N_t+r)-o(1)\le d_{\ct}(t)\le\E d(N_t).
+\]
+Here $\Prob(N_t>2T)=o(1)$, and the expectation bounds differ by at
+most $r\max_j\Prob(N_t=j)=o(1)$.
+
+By Helly selection pass to a subsequence on which
+$d(\max(0,\lfloor T+x\sqrt T\rfloor))$ converges at continuity
+points of a nonincreasing $D(x)$. The Poisson central limit theorem
+gives limit $\E D(c+Z)$ for $Z$ standard normal: couple the normalized
+clocks by quantiles and squeeze by monotonicity at each continuity
+point. The endpoint conditions force $D$ to equal, up to a null set,
+a survival function, giving the displayed formula. This is the survival
+function of $X-Z$ for $X\sim\nu$ independent of $Z$; the Gaussian
+characteristic function has no zeros, so $\nu$ is unique. Conversely
+use the discrete assertion of Theorem~\ref{thm:profile} with both
+profiles the survival function of $\nu$, $w=\sqrt T$, and apply
+\eqref{eq:clock} and the same normal convergence.
+\end{proof}
+
+\section{Macroscopic time}
+
+Let $\gamma$ be the spectral gap of the unit-rate continuous walk,
+i.e.\ the smallest positive eigenvalue of $I-P$ for an irreducible
+symmetric transition matrix $P$.
+
+\begin{theorem}\label{thm:macro}
+Consider symmetric conjugation-invariant increment laws on finite
+groups, with $T_n\to\infty$ and $\gamma_nT_n\to\infty$.
+The possible pointwise limits $D(t)$ of $d_{n,\ct}(tT_n)$ for
+$t>0$, subject to $D(0+)=1$, $D(\infty)=0$, are precisely the
+functions into $[0,1]$ for which
+\[
+ R(t)=D(t)^{1/t}\quad\text{is nonincreasing}.
+\]
+This includes the specified values at jumps. Every such $D$ is
+attained simultaneously for total variation and separation on simple
+elementary abelian Cayley graphs with $\rho_n\to0$.
+\end{theorem}
+
+\begin{proof}
+\emph{Necessity.} Fix $0<s<t$ with $D(t)>0$. Choose
+$s<u<v<t$ with $u/v=k/m$ rational, $1\le k<m$.
+Let $f$ be the density at time $vT_n$ and
+\[
+ L=\exp((t-v)\gamma_n T_n),\qquad A=\{f>L\}.
+\]
+The set $A$ is conjugation-invariant and $\pi(A)\le1/L$. The
+centered part of $f\mathbf1_{A^c}$ has $L^2$ norm at most $\sqrt L$,
+so after the remaining time its norm is at most $1/\sqrt L$. Thus the
+probability $p_n$ of being in $A$ at $vT_n$ is at least $D(t)-o(1)$.
+
+Split the time $vT_n$ into $m$ equal intervals, with independent
+identically distributed increments $Y_1,\ldots,Y_m$. Write $P_0$
+for their product law and $Q$ for the law conditional on the ordered
+product belonging to $A$. Cyclic shifts conjugate the product, hence
+preserve $Q$. For any cyclic interval $I$ of length $k$,
+\[
+ \KL(Q_I\Vert(P_0)_I)
+ \le \frac{k}{m}\KL(Q\Vert P_0)=\frac uv\log(1/p_n).
+\]
+Indeed, expand the relative entropies for all $m$ intervals in
+increasing order of the original indices. Each chain-rule term can
+only increase on conditioning on \emph{all} preceding indices,
+by convexity and the product reference law. Each index occurs $k$
+times and cyclic symmetry makes all the left sides equal.
+
+Let $g$ be the unconditional density of the product of the first $k$
+increments, and $B=\{g>\sqrt L\}$. The $P_0$-probability that this
+prefix product lies in $B^c$ and the full product in $A$ is at most
+$\sqrt L\,\pi(A)$, by fixing the suffix and using right invariance
+of $\pi$. The conditional probability $z_n$ of the prefix product
+lying in $B$ therefore tends to one. If $b_n$ is its unconditional
+probability, binary data processing gives
+\[
+ z_n\log(1/b_n)-h_2(z_n)\le (u/v)\log(1/p_n)
+\]
+where $h_2$ denotes binary entropy in nats. Since $\pi(B)\le1/\sqrt L$, monotonicity gives
+$D(s)\ge\liminf_n d_{n,\ct}(uT_n)\ge D(t)^{u/v}$.
+Take $u\downarrow s$, $v\uparrow t$ along admissible pairs.
+This proves $R(s)\ge R(t)$ without assuming continuity.
+
+\emph{Sufficiency.} Since $D(t)=R(t)^t$ is nonincreasing, enumerate
+all positive rationals and all its jumps. For the first $\ell$ points
+$x$ take disjoint small intervals about them with positive lower
+endpoints. Within each set $a_j=b_j=R(x)^{1/T_n}$ whenever $j/T_n$
+belongs to the interval. Fill the gaps monotonically, taking one to
+the left and zero to the right. Then $b_{2j}\le a_j$, and for fixed
+$\ell$ the first three values are one for large $n$. By Poisson
+concentration $N_{xT_n}/T_n$ lies in the designated interval with
+probability tending to one, and there the two powers tend in
+probability to $R(x)^x=D(x)$. Lemma~\ref{lem:program} and
+\eqref{eq:clock} give the result on this finite list. Let $\ell$
+increase sufficiently slowly by diagonalization. Monotonicity and
+rational approximation then give convergence at every remaining point.
+\end{proof}
+
+\section{Separation, degree and size}
+
+\paragraph{Neither cutoff implies the other.}
+Hermon, Lacoin and Peres \cite[Theorem 1.1 and Section 6]{hlp}
+established nonimplication in both directions, including for lazy
+walks on bounded-degree expanders. Here are transitive abelian examples,
+with growing degree, for both the discrete and unit-rate walks.
+By cutoff at time $T$ we mean convergence to one and zero at
+$(1-\eps)T$ and $(1+\eps)T$ for every $0<\eps<1$, with outward
+rounding in discrete time.
+
+For integer $T\to\infty$, let $L=\lfloor3T/2\rfloor$ and fix $0<c<1$.
+Put $u_j=\mathbf1_{\{j<T\}}$, $v_j=\mathbf1_{\{j<L\}}$, and
+$h_j=1$ before $T$, $c^{1/T}$ from $T$ to $L-1$, and zero thereafter.
+Apply Lemma~\ref{lem:program} with errors tending to zero, first to
+$(a,b)=(u,h)$ and then to $(h,v)$. Both satisfy $b_{2j}\le a_j$.
+In the first case total variation has cutoff at $T$; in the second
+separation has cutoff at $L$. In each case the other distance tends
+to $c^x$ at times $xT$, $1<x<3/2$, precluding cutoff at any center
+since two such times of fixed ratio both have limits strictly between
+zero and one. The continuous-time claims follow from \eqref{eq:clock}.
+
+\begin{proposition}\label{prop:degree}
+For any $c_m\to\infty$ with $\log c_m=o(m)$, every curve from
+Theorem~\ref{thm:macro} occurs in continuous time on elementary abelian
+Cayley graphs of order $2^m$ and degree asymptotic to $c_m\log(2^m)$,
+with $\gamma_m T'_m\to\infty$ for the resulting time scale $T'_m$.
+The two nonimplications above also hold at these degrees in continuous time.
+\end{proposition}
+
+\begin{proof}
+Use the $\ell$th realizing graph as a slow factor, of dimension $h_\ell$,
+degree $d_\ell$, gap at least $1/2$ and scale $T_\ell\to\infty$.
+Let $\ell=\ell(m)\to\infty$ so slowly that $h_\ell=o(m)$ and
+$d_\ell=o(c_m)$. For the fast factor of dimension $m-h_\ell$ draw
+$D_m=\lfloor c_m\log(2^m)\rfloor$ independent uniform generators.
+A repetition or zero has probability $O(D_m^2 2^{-(m-h_\ell)})=o(1)$.
+Hoeffding's inequality and a union bound over characters show that
+$\rho<1/2$ with high probability since $D_m/m\to\infty$.
+Fix such a simple graph.
+
+Use the disjoint union of the two generating sets, each acting on
+one factor. Poisson splitting gives independent walks with rates
+$\theta=d_\ell/(d_\ell+D_m)$ and $1-\theta$. Put $T'_m=T_\ell/\theta$.
+Then $T'_m/m\to\infty$. For each fixed $x>0$ at time $xT'_m$
+the maximal absolute deviation of the fast density from one is at most
+$2^{m-h_\ell}\exp(-(1-\theta)xT'_m/2)=o(1)$ by Fourier expansion.
+Thus both distances agree up to $o(1)$ with those on the slow factor
+at time $xT_\ell$. The smaller rate-weighted gap is at least
+$\theta/2$ eventually, proving the claim.
+\end{proof}
+
+This refines the range of possible curves rather than the existence
+of counterexamples above logarithmic degree. Blachar, Hermon and Salez
+\cite[Corollary 2 and Theorem 2]{bhs} prove cutoff under the product
+condition at degree $O(\log |G|)$ on abelian Cayley graphs and give
+counterexamples just above this scale. Under our endpoint assumptions
+the time to total variation $1/4$ is comparable to $T_n$, so their
+product condition holds. Cutoff then forces a step away from at most
+one point, by passing to a subsequence with converging ratio of mixing
+time to $T_n$. Proposition~\ref{prop:degree} does not assert a
+uniform gap.
+
+\begin{proposition}
+In Theorem~\ref{thm:profile}, independently of the degree refinement,
+one may also require
+\[
+ \frac{\log|G_n|}{T_n\log |S_n|}\longrightarrow1
+\]
+for the group $G_n$ and generating set $S_n$.
+\end{proposition}
+
+\begin{proof}
+The upper limit is at most one for any such family, since the support
+after $k$ steps has size at most $|S_n|^k$ and total variation tends to
+zero at $k=\lceil(1+\eps)T_n\rceil$ for each fixed $\eps>0$.
+
+Choose an integer $J\sim T$ strictly before the interval in the proof
+of Theorem~\ref{thm:profile}. For all $k<J$ the target powers are one.
+Choose $s\gg J^2$ (meaning $J^2/s\to0$), a power of two $p\ge s$,
+and then a much larger power of two $Q$. In $\F_Q$ take distinct
+$x_1,\ldots,x_s$, and in $\F_p$ take distinct $u_1,\ldots,u_s$.
+Put $V_i=(1,x_i,\ldots,x_i^{J-1})$. The added group is
+$\F_Q^J\times\F_p^3$ with generating set
+\[
+ \{(zV_i,t,v,tv+u_i):1\le i\le s,\ z\in\F_Q,\ v\in\F_p,\
+ t\in\F_p^\times\}.
+\]
+The tags recover $i$ and the first coordinate recovers $z$.
+With probability $1-O(J^2/s)$ the first $J$ indices are distinct.
+Conditional on such indices the body is exactly uniform by Vandermonde
+invertibility, independently of the tags, whose conditional density
+is at least $1-O(1/p)$ by the proof of Lemma~\ref{lem:program}.
+Thus separation is $o(1)$ from step $J$ onward. Nontrivial body-only
+characters average to at most $(J-1)/s$ by averaging over $z$ and
+counting roots of a nonzero polynomial of degree at most $J-1$.
+Characters nontrivial on the tags give at most $1/(p-1)$ in absolute
+value as before. Choose $s,p$ large enough for the requested spectral
+bound as well.
+
+Now take the product of the generating sets, moving both walks
+independently at each discrete step. Absolute spectral radii are
+bounded by their maximum, and projection retains the fixed witnesses
+for every time. Before $J$ the original lower bounds suffice. From
+$J$ on, the extra error in both upper bounds is at most the added
+factor's separation, so the clock argument still applies.
+The added order is $Q^Jp^3$ and the added degree is $Qsp(p-1)$.
+Choosing $\log Q$ to dominate the logarithms of the original order
+and degree and $\log(sp)$ by a diverging factor gives the stated ratio.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bhs} G. Blachar, J. Hermon and J. Salez,
+\emph{Cutoff on abelian groups},
+\href{https://arxiv.org/abs/2611.23180}{arXiv:2611.23180} (2026).
+\bibitem{hlp} J. Hermon, H. Lacoin and Y. Peres,
+\emph{Total variation and separation cutoffs are not equivalent and
+neither one implies the other}, Electron. J. Probab. \textbf{21}
+(2016), paper 44. \href{https://arxiv.org/abs/1508.03913}{arXiv:1508.03913}.
+\bibitem{tey} L. Teyssier,
+\href{https://doi.org/10.1214/26-EJP1541}{\emph{Every cutoff profile is possible}},
+Electron. J. Probab. \textbf{31} (2026), paper 83.
+\end{thebibliography}
+
+\bigskip
+\noindent AI tools used: ChatGPT
+\end{document}
+

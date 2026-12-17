@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\dr}{\mathrm d}
+\title{All-direction projections of planar\\Liouville quantum gravity\\[4pt]\large Absolute continuity and the sharp H\"older exponent}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a bounded rotund convex domain we prove that all orthogonal projections of subcritical Liouville area simultaneously have densities if $\gamma<\sqrt2$, and are all singular otherwise. Below $2-\sqrt2$ the supremal H\"older exponent in every direction is the smaller of $(1-\gamma^2)/2$ and $1-2\gamma+\gamma^2/2$. Every smaller positive exponent holds jointly in direction and position. The proof combines a boundary-adapted finite-range decomposition with independent interior perturbations chosen conditionally on the remaining field.
+\end{abstract}
+
+\section{The result}
+Let $D\subset\R^2$ be bounded, open and convex with $C^2$ boundary of radius of curvature bounded above and away from zero. Write $\Gamma$ for the zero-boundary Gaussian free field (GFF), normalized so its Green kernel $G_D$ has logarithmic coefficient one. Denote the conformal radius by $r_D$. For $0<\gamma<2$ let $M_\gamma^\Gamma$ be subcritical Gaussian multiplicative chaos (GMC) with variance subtracted in the exponential, and set
+\[
+ \mu_\gamma=r_D^{\gamma^2/2}M_\gamma^\Gamma,\qquad
+ \pi_\omega x=\omega\cdot x,\qquad \omega\in S^1.
+\]
+This is the circle-average normalization of Falconer and Jin \cite[(1.5)--(1.7)]{fj}: in the interior $\Var(\Gamma_s(x))=\log(1/s)+\log r_D(x)$ for circle radius $s$.
+
+\begin{theorem}\label{main}
+For each fixed $\gamma$ the following assertions hold almost surely, simultaneously for all directions.
+\begin{enumerate}
+\item If $\gamma<\sqrt2$, the measures $(\pi_\omega)_*\mu_\gamma$ have densities continuous in $\omega$ with values in $L^p(\R)$ for $1<p\le2$ and $p\gamma^2<2$. If $\sqrt2\le\gamma<2$, all the projections are singular.
+\item If $\gamma<2-\sqrt2$, write
+\[
+ H=\min\{(1-\gamma^2)/2,\ 1-2\gamma+\gamma^2/2\}.
+\]
+There is a jointly $\eta$-H\"older version of the densities on $S^1\times\R$ for every $0<\eta<H$. No single direction has an $\eta$-H\"older density with $\eta>H$.
+\item At $\gamma=2-\sqrt2$ no projection admits a density with a positive H\"older exponent. For $\gamma>2-\sqrt2$ no projection admits a bounded density.
+\end{enumerate}
+\end{theorem}
+
+Falconer and Jin \cite[Theorem 2.5 and preceding discussion]{fj} obtained simultaneous H\"older densities for $\gamma<0.28477489\ldots$ and discussed both thresholds above. We leave open attainment at $\eta=H$ and boundedness or continuity at $\gamma=2-\sqrt2$. We work with the entire domain, not just a smooth interior localization. The quantifier in $\gamma$ is not simultaneous. Countably many parameters $p,\eta$ suffice by nesting on compact support.
+
+\section{A finite-range representation up to smooth factors}
+Rescale to diameter at most one; the deterministic area factor under scaling is immaterial. Write $\delta(x)=\operatorname{dist}(x,\partial D)$ inside $D$. Then
+\[
+ \delta\le r_D\le4\delta,\qquad |\nabla^j r_D|\lesssim_j\delta^{1-j}.
+\]
+For the derivative estimate, on a pair of points in a sufficiently small ball of radius comparable to $a=\delta(x)$ around $x$, the regular part $G_D(z,y)+\log|z-y|$ is $\log a+O(1)$ by comparison with an interior disk and a supporting half-plane. It is separately harmonic, so interior estimates in both variables apply. Restrict to the diagonal and exponentiate. Throughout, constants may depend on the domain and fixed parameters.
+
+Choose a smooth radial positive definite $k$ supported in the unit disk with $k(0)=1$, for instance a normalized autocorrelation of a radial smooth bump in the half-unit disk. Take smooth $0\le\chi\le1$ vanishing on $[0,10]$ and equal to one on $[20,\infty)$. Extend $r_D$ by zero. Use a centered Gaussian process $X_s$, $0<s\le1$, with independent increments as $s$ decreases and covariance
+\[
+ K_s(x,y)=\int_s^1\chi(r_D(x)/t)\chi(r_D(y)/t)
+                         k((x-y)/t)\,\frac{\dr t}{t}.
+\]
+Such a process is obtained by independent Gaussian bands, since each integrand is positive semidefinite. We need only dyadic scales. Write $X$ for its distributional limit, $K=K_0$ off the diagonal and $V_s(x)=K_s(x,x)$. The limit exists on test functions by logarithmic domination. Increments $X_{s/2}-X_s$ on sets separated by more than $s$ are independent and vanish for $\delta\le c s$ and outside $D$. We have $V_s\le\log(1/s)$; for $j\ge1$, $s^j\nabla^j V_s$ is bounded and $s^j\nabla^j X_s$ has bounded variance. Indeed derivatives of order $j$ of the scale cutoffs cost $O(t^{-j})$, by the estimates on $r_D$ on their transition region.
+
+\begin{lemma}\label{completion}
+There exist Gaussian fields $Z,U$ smooth inside $D$, independent respectively of $X,\Gamma$, such that $X+Z$ and $\Gamma+U$ have the same law. For each $j\ge0$ the variances of $\delta^j\nabla^j Z$ and $\delta^j\nabla^j U$ are bounded.
+\end{lemma}
+\begin{proof}
+Choose Whitney squares of sides $a_i\asymp\delta$ with centers $c_i$, with the constants arranged so a fixed enlargement is still interior and the enlargements have bounded overlap. Put
+\[
+ R_{ij}=|c_i-c_j|+a_i+a_j,\qquad b_{ij}=a_i a_j/R_{ij}^2.
+\]
+On each enlarged pair the kernel $T=G_D-K$ has derivatives of every fixed order, in coordinates rescaled by the respective side lengths, bounded by $C_N b_{ij}$, including order zero. Here are details of that bound.
+
+Near the diagonal the sides are comparable. Below a sufficiently small constant times their size both cutoffs are one. The integral of the radial kernel up to this scale has the singular part $\log(a_i/|x-y|)$ and smooth rescaled remainder: integrate $(k(u)-1)/u$ in the radial variable near zero, using evenness. The rest of the range contributing to $K$ has comparable scale. Use the regular-part estimates for $G_D$. Away from this case, with $R=|x-y|$ at least a fixed fraction of the larger boundary distance, $K$ vanishes or the two distances and the active scales are comparable to $R$. Indeed $t\ge R$ and both boundary distances must exceed $10t/4$. We also have
+\[
+ G_D(x,y)\lesssim \delta(x)\delta(y)/R^2.
+\]
+Comparison with the supporting half-plane nearest $y$ bounds $G_D(z,y)$ by $C\delta(y)/R$ on $D\cap B(x,R/3)$, using $\delta(y)\lesssim R$. If $\delta(x)\ll R$, take a half-disk of radius $R/4$ at the nearest boundary point to $x$, on the inward side of its supporting line. The harmonic measure of its arc at $x$ is $O(\delta(x)/R)$ by odd reflection and the interior gradient estimate near its center. Apply the maximum principle on the intersection with $D$. Otherwise the first bound suffices. Small interior neighborhoods then give all the required derivative bounds by separate harmonicity.
+
+The matrix $(b_{ij})$ is bounded on $\ell^2$: use Schur weights $a_i^\sigma$ with $0<\sigma<1$. For $a_j\asymp b$, $R_{ij}\asymp R$ there are $O(R/b)$ squares, by the area of a width $O(b)$ boundary band in a ball of radius $O(R)$. Their weighted row sum is $O(a_i b^\sigma/R)$. Sum dyadically in $b\lesssim R$ and then $R\gtrsim a_i$.
+
+Multiply $T$ in each variable by the corresponding member of a smooth Whitney partition of unity. Expand each rescaled pair by real Fourier series on slightly larger periodic boxes after zero extension. Multiply the basis functions by auxiliary cutoffs supported in the enlarged squares and equal to one on the partition supports. The coefficients $t_{im,jl}$ satisfy
+\[
+ |t_{im,jl}|\le C_N b_{ij}(1+|m|+|l|)^{-N}\quad\text{for every }N.
+\]
+Let $e_j$ be the supremum of the coefficient-to-$b$ ratios over frequency sums at least $j$. Scale each basis function by $w_m=(e_{\lfloor |m|\rfloor}+e^{-|m|})^{1/4}$. These weights are rapidly decreasing and $w_m w_l$ is at least the square root of the corresponding ratio. Thus the divided coefficients $t_{im,jl}/(w_m w_l)$ still decay rapidly relative to $b_{ij}$. By Schur's estimate they define a bounded self-adjoint operator $A$ and $T(x,y)=\langle\Phi(x),A\Phi(y)\rangle$ for the vector of scaled functions $\Phi$.
+
+For $C>\|A\|$ take $Z,U$ from independent isonormal processes applied to $\sqrt C\,\Phi$ and $(CI-A)^{1/2}\Phi$, respectively. This gives the required covariance identity. Bounded overlap and rapid decay bound every rescaled derivative in $\ell^2$ and give smooth versions on compact subsets by local Sobolev embedding.
+\end{proof}
+
+\subsection*{Transferring bounds}
+For $0<\lambda<2$ define
+\[
+ \rho_s^\lambda=\exp\{\lambda X_s-\lambda^2 V_s/2\},\quad
+ \Delta_s^\lambda=\rho_{s/2}^\lambda-\rho_s^\lambda,\quad
+ w_\lambda=r_D^{\lambda^2/2}\exp\{\lambda Z-\lambda^2\Var(Z)/2\},
+\]
+with $w_\lambda=0$ outside. Superscripts on $\rho$ and $\Delta$ denote parameters. On a boundary band $\delta\asymp a$, for any fixed derivative order $j$, finite $q\ge1$ and $\ep>0$,
+\begin{equation}\label{wband}
+ \Big\|\sup_{\delta\asymp a} a^j |\nabla^j w_\lambda|\Big\|_{L^q(\PP)}
+        \lesssim_{\ep,q,j} a^{\lambda^2/2-\ep}.
+\end{equation}
+Indeed the scaled derivatives of $Z$ have bounded variances and, on charts of radius $c a$, bounded canonical Lipschitz constants in rescaled coordinates by the next derivative. On one chart their suprema have uniform Gaussian tails by the Gaussian entropy bound and concentration. A union bound over $O(a^{-2})$ charts costs $O(\sqrt{\log(2/a)})$ in the centering. The exponential and polynomial factors in the derivatives therefore cost at most $C_\ep a^{-\ep}$. In particular $w_\lambda$ extends continuously by zero and has supremum with all finite moments.
+
+The positive martingales $\rho_s^\lambda\,dx$ converge weakly on compact test functions to $M_\lambda^X$. For clarity, their uniform integrability on bounded sets follows by partitioning into squares of side $s$ with nine colors so squares of a color are separated by more than $s$. Given the past through scale $s$, increments integrated on the squares of one color are independent and centered. A single band exponential has bounded moments of every fixed order. For bounded deterministic $f$ supported on a fixed box and $1<p\le2$, the conditional moment inequality for independent centered sums and Jensen give
+\begin{align}
+ \E\left|\int f\Delta_s^\lambda\,dx\right|^p
+ &\lesssim \|f\|_\infty^p s^{2(p-1)}\int_{\rm box}\E(\rho_s^\lambda)^p dx \notag\\
+ &\lesssim \|f\|_\infty^p s^{(p-1)(2-p\lambda^2/2)}. \label{square}
+\end{align}
+Choose $p\lambda^2<4$; the increments are summable in $L^p$. A countable dense set of tests and positivity give the assertion. The same argument applies to the field without cutoffs on a bounded box.
+
+By Lemma~\ref{completion} and subcritical GMC uniqueness,
+\begin{equation}\label{transfer}
+ w_\lambda M_\lambda^X\ \stackrel{\rm law}{=}\
+ \exp\{\lambda U-\lambda^2\Var(U)/2\}\,\mu_\lambda .
+\end{equation}
+We give the approximation details. Work first on a compact subdomain. The scale martingale satisfies the hypotheses of \cite[Theorem 25]{sh}: the kernels converge off the diagonal, the masses are uniformly integrable by \eqref{square}, and convergence of Cameron--Martin shifts follows from orthogonal band truncation. More explicitly a vector on a band of unit logarithmic width produces a shift with $L^2(dx)$ norm at most $Cs$ times its Hilbert norm, by the bounded covariance integral on either variable over a ball of radius $s$. Sum by Cauchy--Schwarz. The same convergence for circle averages of the GFF follows from local $L^2$ convergence of circle convolutions of Dirichlet functions. Their normalized masses converge with their expectations by the subcritical circle construction \cite[(1.5)--(1.7), Theorem 2.1]{fj}, which yields uniform integrability against compact cutoffs. Both constructions thus give canonical chaos; smooth independent additions multiply it by their Wick factors, also seen by ordinary mollification \cite[Theorem 26]{sh}. Exhaust $D$; the expected mass near the boundary tends to zero on both sides.
+
+Conditioning the right side of \eqref{transfer} on $\Gamma$ recovers $\mu_\lambda$. Consequently integrable bounds for uniform norms of projected densities on the left pass to $\mu_\lambda$. For $C(S^1;L^p)$ one uses conditional expectation in this separable space. For H\"older estimates take conditional expectations on a countable dense parameter set and extend continuously using the conditional expectation of the bound. The versions are measurable functions of the measures, by mollifying the projections in the position variable and taking limits; identification follows by testing against a countable dense family of continuous functions. The same argument applies to suprema of smooth strip tests.
+
+\section{Uniform estimates for the scale increments}
+Write $w=w_\gamma$ and
+\[
+ \cR f(\omega,v)=\int_\R f(v\omega+u\omega^\perp)\,\dr u,\qquad
+ F_s=\cR(w\Delta_s^\gamma).
+\]
+Parameters are the angle of $\omega$ and the position $v$ in a fixed bounded interval containing all supports with room to spare. Condition on the past through $s$ and all of $Z$. On each fixed line split the integral into intervals of length $s$ and use three colors. Within a color the centered increments are independent. For any $B\ge2$ the conditional $L^B$ norm is at most $C_B$ times the square root of the sum of the squared conditional $L^B$ norms of the pieces, by Marcinkiewicz--Zygmund and Minkowski. On a piece integrate the pointwise conditional norms. The same argument works for derivatives: derivatives of the band Wick factor are centered after subtracting one, and their scaled moments are bounded.
+
+\paragraph{Passage from a grid to all parameters.}
+We spell this out because dimension loss in an ordinary moment estimate would change the thresholds. For mesh $s^N$ the grid has $O(s^{-2N})$ points. Divide each value by its past-measurable conditional norm bound, using zero if both vanish. The maximum ratio has conditional $L^B$ norm at most $C_Bs^{-2N/B}$. For each fixed derivative order and moment, spatial suprema of derivatives of the weighted band differences have at most polynomial moment growth in $1/s$: the differences are supported on $\delta\gtrsim s$, the variance of $X_s$ is logarithmic, and the derivative bounds of Lemma~\ref{completion} apply. Use the product rule and Sobolev embedding on a fixed box after extension by zero. The same holds for line integrals and each of their fixed derivatives, and for line integrals of fixed smooth cutoffs times powers of $\rho_s^\lambda$.
+
+Thus first choose $N$ to make interpolation errors in the required fixed moment $O(s^A)$ for any prescribed $A$. Only then choose $B$ so the ratio costs at most $s^{-\ep}$. No interpolation of the ratio itself is needed. Scaled positive-order derivatives of $X_s$, and scaled derivatives of $Z$ including order zero on $\delta\gtrsim s$, are bounded by $C_A\sqrt{\log(2/s)}$ outside a past-measurable event of probability $O(s^A)$, by the chart argument of \eqref{wband}. Products of these derivatives and exponentials of $Z$ cost $O_\ep(s^{-\ep})$ there. Discarded events are absorbed by Cauchy--Schwarz and the polynomial second moments, choosing $A$ large. Constants and arbitrarily small losses may change below.
+
+\subsection*{Absolute continuity}
+Fix $1<p\le2$ with $p\gamma^2<2$. Let $\psi$ be a nonnegative smooth compact cutoff equal to one on a neighborhood of $\overline D$. On a line the conditional norm of $F_s$ is bounded by $C_B\|w\|_\infty$ times the $\ell^2$ norm of the integrals of $\rho_s^\gamma$ over the pieces in $D$. Replace $\ell^2$ by $\ell^p$ and apply Jensen. The $p$th power of this bound is at most
+\[
+ C_B\|w\|_\infty^p s^{p-1}\cR\big(\psi(\rho_s^\gamma)^p\big)(\omega,v).
+\]
+On the grid take the maximum ratio as above. For each grid direction, summing the right side in $v$ with mesh weights replaces the last factor, up to a negligible Riemann error, by $\int\psi(\rho_s^\gamma)^p dx$, independent of direction. Interpolate the left side by the derivative bound. Taking the conditional expectation first, then using independence of $Z$ and $X$ and the Gaussian moment formula, gives
+\[
+ \E\sup_\omega\|F_s(\omega,\cdot)\|_p
+       \lesssim_\ep s^{(p-1)(1-p\gamma^2/2)/p-\ep}.
+\]
+This is summable. The initial term $\cR w$ is continuous. The telescoping series gives densities in $C(S^1;L^p)$ by weak convergence of the measures, and \eqref{transfer} gives the assertion for the original field.
+
+\subsection*{Singularity, including the critical parameter}
+It suffices to find a carrier of zero one-dimensional Hausdorff measure. On any fixed compact interior disk replace $\Gamma$ by the field $Y$ built as $X$ with both cutoffs identically one. This replacement is legitimate: on a slightly larger interior disk the covariance difference is smooth, so the Fourier-series completion of Lemma~\ref{completion} with one box gives equal laws after multiplication by strictly positive continuous factors. The carrier property is unchanged; it can be tested by finite rational ball covers of arbitrarily small total diameter missing arbitrarily little mass, followed by summable errors and a limsup.
+
+Under the rooted finite measure $\PP(dY)M_\gamma^Y(dx)$ restricted to the disk, $Y_s(x)$ at $s=2^{-j}$ is Brownian motion at times $j\log2$ plus $\gamma j\log2$, by martingale conditioning and Gaussian tilting. Thus for almost all roots
+\[
+ Y_s(x)\ge \gamma\log(1/s)+j^{5/12}
+\]
+infinitely often by the law of the iterated logarithm. On a grid of cell width $s j^{-2}$, moving to the cell center costs $o(1)$ almost surely since $s\|\nabla Y_s\|_\infty=O(\sqrt j)$ locally. By the Gaussian tail bound, the expected sum of diameters of cells whose centers exceed the drift by at least $j^{5/12}/2$ is at most
+\[
+ Cj^2s^{-1+\gamma^2/2}\exp(-c j^{5/12}).
+\]
+This is summable even at $\gamma=\sqrt2$. The limsup is a carrier of zero length. Countably many disks exhaust $D$; Lipschitz maps preserve zero length.
+
+\section{The lower bound on regularity}
+For $0<\lambda<2$ put $\alpha_\lambda=2-2\lambda+\lambda^2/2$ and
+\[
+ A_s=\sup_{\omega,v}\cR(\psi\rho_s^\lambda),\qquad
+ B_s=s\|\rho_s^\lambda\|_\infty.
+\]
+We claim
+\begin{equation}\label{coarse}
+ \E B_s\lesssim s^{\alpha_\lambda-1},\qquad
+ \E A_s\lesssim_\ep s^{\min(0,\alpha_\lambda-1)-\ep}.
+\end{equation}
+Indeed on a square of side $s$ the $p$th moment of the supremum of $\rho_s^\lambda$, with $p=2/\lambda>1$, is at most $C_p s^{-\lambda^2(p^2-p)/2}$. Tilt at its center by $p\lambda X_s$: the shift of the increments relative to the center is bounded since $|\nabla K_s|\lesssim s^{-1}$, the variance differences are bounded, and the centered oscillation has uniform Gaussian tails by the same chart argument as before. Sum over $O(s^{-2})$ squares and take the $p$th root, including the constant density outside $D$. This proves the first bound.
+
+For $\cR(\psi\Delta_s^\lambda)$ the individual conditional interval bounds have maximum $O_B(B_s)$ and sum $O_B(A_s)$. Apply the grid argument and Cauchy--Schwarz:
+\[
+ \E A_{s/2}\le\E A_s+C_\ep s^{-\ep}\sqrt{\E A_s\,\E B_s}+O(s^2).
+\]
+Take square roots, using $\sqrt{x+c\sqrt x}\le\sqrt x+c$, and sum the resulting geometric bounds. Allowing an arbitrarily small additional power at the transition gives \eqref{coarse}.
+
+Now let $\gamma<2-\sqrt2$. For $j=0,1$ consider $s^j\nabla^j F_s$ in the angle and position parameters. Differentiation inside the integral introduces bounded coefficients on the support. On the good past event, the pointwise conditional norms of the scaled integrands are at most $C_Bs^{-\ep}\rho_s^\gamma$. By Cauchy--Schwarz on each interval the sum of squared bounds is at most
+\[
+ C_Bs^{1-2\ep}\cR(\psi(\rho_s^\gamma)^2)
+ \le C_Bs^{1-2\ep-\gamma^2}\cR(\psi\rho_s^{2\gamma}).
+\]
+Apply the grid estimate and \eqref{coarse} at $\lambda=2\gamma$ to get
+\[
+ \E\|s^j\nabla^j F_s\|_\infty\lesssim_\ep s^{H-\ep},\qquad
+ 2H=1-\gamma^2+\min(0,\alpha_{2\gamma}-1).
+\]
+Interpolating the two estimates and using H\"older's inequality in expectation gives $\sum_s\E\|F_s\|_{C^\eta}<\infty$ for $\eta<H$.
+
+For the initial term split $w$ smoothly into dyadic bands $r_D\asymp a$ and an interior part. Every line intersects a boundary band in length $O(\sqrt a)$ uniformly. To see this, cover the boundary by finitely many small graph charts with curvature bounded below. A transverse line spends length $O(a)$ in the strip; otherwise write the line as a graph with bounded slope in the chart. Its difference from the boundary graph has second derivative bounded away from zero in absolute value. Where the first derivative has size at most $\sqrt a$ the interval has length $O(\sqrt a)$; on the other pieces use monotonicity. Apply \eqref{wband} to each band and its scaled first derivative, including the cutoff. Interpolation costs $a^{-\eta}$, hence these expectations are summable for $\eta<1/2+\gamma^2/2$. This proves the required lower bound via \eqref{transfer}.
+
+\section{Simultaneous obstructions in all directions}
+We first prove a weak tube bound to keep the number of distinct projection tests large even for very concentrated chaos.
+\begin{lemma}\label{tube}
+For each $0<b<2$ there exists $\kappa>0$ such that almost surely
+\[
+ \sup_{\omega,v}\mu_b\{|\pi_\omega x-v|\le r\}=O(r^\kappa).
+\]
+\end{lemma}
+\begin{proof}
+For dyadic $r$ dominate the strip by a fixed nonnegative smooth cutoff evaluated at $(\pi_\omega x-v)/r$. For $w_b\rho_r^b$ the expected maximum integral is $O_\ep(r^{\min(1,\alpha_b)-\ep})$ by \eqref{coarse} and independence. For an increment at $s\le r$ repeat the nine-color square argument for \eqref{square}, now using a conditional $B$th moment, then $\ell^2\le\ell^p$ in norm, where $1<p\le2$ and $pb^2<4$. The $p$th power of the conditional bound is at most
+\[
+ C_B\|w_b\|_\infty^p s^{2(p-1)}\int\psi(\rho_s^b)^p dx.
+\]
+This bound is independent of the strip. The grid argument still applies since parameter differentiation costs at most $C/r\le C/s$. Thus the expected supremum is $O_\ep(s^{(p-1)(2-pb^2/2)/p-\ep})$. Both exponents are positive for small $\ep$. Sum over $s\le r$, use \eqref{transfer}, and apply Markov's inequality and Borel--Cantelli with a strictly smaller exponent. Monotonicity gives the remaining scales.
+\end{proof}
+
+\subsection*{Dispersed heavy disks}
+Fix $0<b<2$. By Bertacco \cite[Proposition 3.4]{be}, almost surely at $\mu_b$-almost every point the respective local dimensions of $\mu_b,\mu_\gamma$ are
+\[
+ f=2-b^2/2>0,\qquad a=2+\gamma^2/2-\gamma b.
+\]
+Apply the proposition on interior subdomains with smooth regular part, first with parameter $b$ and $q=1$, then with $\gamma$ and $q=b/\gamma$; both squared parameters are strictly below four. The smooth positive conformal factors do not affect the dimensions. Decrease $\kappa$ from Lemma~\ref{tube} so $0<\kappa<f$. Fix $0<\ep<\kappa/12$.
+
+On a set of positive $\mu_b$ mass in a compact interior region the local dimension inequalities hold uniformly with error $\ep$ at all sufficiently small radii. One may use a countable exhaustion by compact sets and dyadic radii with a fixed finite set of constant multiples. At each small dyadic $r$ cover by disks of radius $r$ centered on a square grid of spacing $r$, colored periodically in finitely many colors so same-color centers are at least $10r$ apart. Retain only centers $x_i$ whose closed $3r$ disks are in $D$. For all sufficiently small $r$, one color contains at least $r^{-f+2\ep}$ disks meeting the set. Indeed each such disk has mass at most $C r^{f-\ep}$ for $\mu_b$. Their doubled disks have respective masses at least $r^{f+2\ep}$ and $r^{a+2\ep}$. No strip of width $10r$ contains more than $r^{-f+\kappa-3\ep}$ chosen centers, by disjointness of the doubled disks and Lemma~\ref{tube} on the enlarged strip. Constants are absorbed by the extra powers.
+
+\subsection*{Conditional selection}
+Treat each color separately. Take nonnegative smooth translates $h_i$ of a rescaled bump, constant positive on the doubled disk, supported in the $3r$ disk and normalized to unit Cameron--Martin norm for the GFF. Its height is independent of $r$ by two-dimensional Dirichlet scaling. The bumps are orthonormal by disjointness, so
+\[
+ \Gamma=\Gamma^0+\sum_i Z_i h_i,\qquad
+ \mu_\gamma=\exp\left(\gamma\sum_i Z_i h_i\right)\mu_\gamma^0 ,
+\]
+where the $Z_i$ are independent standard normal variables independent of $\Gamma^0$. The second formula uses the original circle-average power normalization for the remainder, not its own variance subtraction. It follows by subtracting the smooth finite sum at this fixed scale before passing to the limit. In particular $\mu_\gamma^0$ is measurable in the remainder. Almost surely, over all colors at each scale $\max_i |Z_i|=O(\sqrt{\log(1/r)})$ by a union bound. Hence the doubled disks above satisfy $\mu_\gamma^0(B(x_i,2r))\ge r^{a+3\ep}$ for small $r$.
+
+The preceding random family is only an existence witness. For each color, using \emph{only the remainder}, reselect the lexicographically first subset with this last mass lower bound, the stated cardinality lower bound and the stated strip-count upper bound, if one exists. The last constraint concerns only a finite configuration (equivalently check minimal projected ranges over compact directions for its subsets). Almost surely for every sufficiently small $r$ some color permits selection. We bound the probability of selection and failure separately for each color, never conditioning on the color that worked.
+
+\subsection*{Independent oscillations}
+For a fixed direction bin the selected centers by projected position in intervals of length $r$ with midpoints $v_j=(j+1/2)r$. Retain the residue class of $j$ modulo $100$ with the most centers. Put
+\[
+ W_j=\int\varphi((\pi_\omega x-v_j)/r)\,\dr\mu_\gamma(x),
+\]
+where $\varphi$ is smooth, equals one on $[-5,5]$, vanishes outside $[-15,15]$ and has integral zero. On all bumps belonging to a retained bin the test equals one; it misses all bumps from other retained bins. Condition on the remainder and the coefficients outside the retained bins (including every unselected coefficient). The $W_j$ for retained bins are conditionally independent. Given also the absolute values in a bin, $W_j$ is a constant plus a sum of independent fair signs with coefficients
+\[
+ \int \sinh(\gamma |Z_i| h_i)\,\dr\mu_\gamma^0
+       \ \ge c_\gamma r^{a+3\ep}\qquad\text{if }|Z_i|\ge1.
+\]
+If a bin contains $m_j>0$ centers, with probability bounded below a fixed positive fraction have $|Z_i|\ge1$, by the binomial second moment. For any constant shift the fourth moment of a sign sum is at most three times its second moment squared, by expansion. Paley--Zygmund applied to its square thus gives, with uniform positive probability,
+\[
+ |W_j|\ge c r^{a+3\ep}\sqrt{m_j}.
+\]
+
+Group retained bins by dyadic size of $m_j$ and use the group containing the most centers. There are $O(\log(1/r))$ size groups. For small $r$ this one contains at least $r^{-f+3\ep}$ centers and therefore at least $r^{-\kappa+6\ep}$ bins by the strip-count bound. Chernoff's inequality gives success on a fixed fraction except with probability at most $\exp(-c r^{-\kappa/2})$. Since the sizes are comparable, this implies
+\begin{equation}\label{osc}
+ \max_j |W_j|\gtrsim r^{a+3\ep},\qquad
+ \sum_j |W_j|^2\gtrsim r^{2a-f+9\ep},
+\end{equation}
+now using \emph{all} bins in a fixed enlarged projection range. The exception bound, with the event of feasible selection included, is summable even after a union bound over all colors and a direction grid of mesh $r^{20}$. Each test changes by at most $C r^{-1}\mu_\gamma(D)$ times the angle change, and there are $O(1/r)$ bins. Since $a<4$ and $\ep$ can be arbitrarily small, the grid errors in both the maximum and the $\ell^2$ norm are negligible. Thus \eqref{osc} holds for all directions almost surely, for all sufficiently small dyadic $r$.
+
+If any one direction has an $\eta$-H\"older density, $0<\eta\le1$, zero integral of the test bounds the maximum by $O(r^{1+\eta})$ and the sum of squares by $O(r^{1+2\eta})$. Letting $\ep$ decrease to zero along a sequence gives
+\[
+ \eta\le a-1,\qquad \eta\le (2a-f-1)/2.
+\]
+Take $b\uparrow2$ along a sequence in the first inequality, and $b=2\gamma$ in the second when $\gamma\le 2-\sqrt2$. These give the two terms of $H$ and exclude positive exponents at the boundary. Above it, choose $b<2$ with $a<1$: even the mass of a disk at such a point violates the $O(r)$ strip bound required by a bounded projected density in any direction. This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{be} F. Bertacco, \emph{Multifractal analysis of Gaussian multiplicative chaos and applications}, \href{https://arxiv.org/abs/2206.06982}{arXiv:2206.06982}.
+\bibitem{fj} K. Falconer and X. Jin, \emph{Exact dimensionality and projection properties of Gaussian multiplicative chaos measures}, \href{https://arxiv.org/abs/1601.00556}{arXiv:1601.00556}.
+\bibitem{sh} A. Shamov, \emph{On Gaussian multiplicative chaos}, \href{https://arxiv.org/abs/1407.4418}{arXiv:1407.4418}.
+\end{thebibliography}
+\medskip\noindent AI tools used: ChatGPT
+\end{document}
+
