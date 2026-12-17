@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Angle rigidity and unique completion for complex equiangular lines near the Gerzon bound},pdfauthor={requirebuzz}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\vct}[1]{\lvert #1\rangle}
+\newcommand{\ketbra}[1]{\lvert #1\rangle\langle #1\rvert}
+\newcommand{\cs}{c_*}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\title{Angle rigidity and unique completion for complex\\equiangular lines near the Gerzon bound}
+\author{\texttt{requirebuzz}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+More than $d^2-d+1$ equiangular lines in $\C^d$ must have common squared overlap $1/(d+1)$, without any tightness or optimality assumption. At this overlap, a system missing at most $\lfloor\sqrt d\rfloor+1$ lines from the Gerzon bound has a unique completion to a symmetric informationally complete system (SIC). We give a reconstruction by diagonalization. With up to $d-1$ lines missing, any completion, if it exists, is unique. The proof uses a Hermitian form with at most one negative direction and a symmetry of its four indices.
+\end{abstract}
+
+\section{Statements}
+
+Choose unit representatives $u_1,\ldots,u_N$ of distinct lines in $\C^d$, where $d\ge2$. They are \emph{equiangular} if $|u_i^*u_j|^2=c$ for all $i\ne j$. Write
+\[
+ P_i=u_i u_i^*,\qquad s=1-c,\qquad \cs=\frac1{d+1},\qquad k=d^2-N .
+\]
+The Gram matrix of these projectors for the trace inner product is $sI_N+c\mathbf 1\mathbf 1^*$, where $\mathbf 1$ is the all-ones column. It is positive definite, so $k\ge0$. A \emph{SIC} here means $d^2$ lines of common squared overlap $\cs$; their projectors scaled by $1/d$ form a symmetric informationally complete measurement \cite{renes}. Completion keeps the original lines fixed. Uniqueness is of the added set of lines, not of SICs in a given dimension.
+
+\begin{theorem}\label{main}
+For $N=d^2-k$ equiangular lines in $\C^d$ the following hold.
+\begin{enumerate}
+\item[(i)] If $0\le k\le d-2$, then $c=\cs$.
+\item[(ii)] If $c=\cs$ and $0\le k\le\lfloor\sqrt d\rfloor+1$, the lines extend to a unique SIC.
+\item[(iii)] If $k\le d-1$ and a SIC completion exists, it is unique.
+\end{enumerate}
+In particular, for $d\ge5$ and $k\le\lfloor\sqrt d\rfloor+1$ the completion in (ii) requires no hypothesis on the angle.
+\end{theorem}
+
+Fickus, Jasper and Mixon \cite[Theorem 1]{fjm} ruled out equiangular \emph{tight} frames for $d^2-d+1<N<d^2$. Indeed, (i) implies this since tightness forces $c=(N-d)/(d(N-1))$, strictly below $\cs$ for $N<d^2$. For $d\ge3$, van den Berg \cite{berg} reports that the maximum squared overlap is at least $\cs$ for \emph{arbitrary} configurations in the same range, including $N=d^2$. We make no claim to the lower bound as a new result. The additional point in (i) is to exclude $c>\cs$ under equiangularity. Singer difference sets attain $N=d^2-d+1$ with a tight frame when $d-1$ is a prime power \cite[discussion after Theorem 1]{fjm}; the strict threshold in (i) is sharp in those dimensions.
+
+The real completion problem was studied by Djaljapayan, Liao and Yu \cite{dly} using flat symmetric bilinear forms. Here the residual form is sesquilinear, and above the critical overlap its target has one negative direction. At the critical overlap the needed rank and separability conclusions are related to Cariello's realignment theorem \cite[Theorem 5.2]{car}. We give a direct argument in both signatures.
+
+\section{A residual tensor}
+
+Use the vectorization $\vct{X}=\sum_{a,b} X_{ab}e_a\otimes e_b$ with inner product $\tr(X^*Y)$. Denote by $I$ the identity on $\C^d$ and by $\mathbb I$ the one on its tensor square. Define
+\[
+ Z=\ketbra{I},\qquad L=s(\mathbb I+Z),\qquad
+ K=L-\sum_{i=1}^N\ketbra{P_i}.
+\]
+The entries of $K$ are invariant under realignment:
+\begin{equation}\label{swap}
+ K_{ab,cd}=K_{ac,bd}.
+\end{equation}
+Indeed $\mathbb I$ and $Z$ are exchanged, and each projector term is unchanged because it has entries $(u_i)_a\overline{(u_i)_b}\,\overline{(u_i)_c}(u_i)_d$.
+
+Since $Z^2=dZ$, we have $L^{-1}=s^{-1}(\mathbb I-Z/(d+1))$. Let $V$ have columns $L^{-1/2}\vct{P_i}$. Then
+\[
+ V^*V=I_N+\frac{c-\cs}{s}\mathbf 1\mathbf 1^*,
+ \qquad K=L^{1/2}(\mathbb I-VV^*)L^{1/2}.
+\]
+Thus the positive, negative and zero indices of $K$ are
+\[
+ \begin{array}{c|ccc}
+ &+&-&0\\ \hline
+ c<\cs & k+1&0&N-1\\
+ c=\cs & k&0&N\\
+ c>\cs & k&1&N-1 .
+ \end{array}
+\]
+This uses that $V$ has full column rank. When $c\ne\cs$, the kernel of $K$ consists exactly of $\sum_i a_i\vct{P_i}$ with $\sum_i a_i=0$: these vectors are annihilated by $Z$ and the projector sum acts on them by $s$. Dimension gives equality. In particular
+\begin{equation}\label{identity}
+ \vct{I}\in\im K\qquad(c\ne\cs).
+\end{equation}
+
+The operator $K$ is real symmetric in an orthonormal basis of the real space $\calH$ of Hermitian matrices. Absorbing the square roots of the nonzero absolute eigenvalues into an eigenbasis, write
+\begin{equation}\label{spectral}
+ K=\sum_{j=1}^h\epsilon_j\ketbra{B_j},\qquad h=\rk K,\qquad\epsilon_j=\pm1,
+\end{equation}
+where the $B_j$ are independent Hermitian matrices. On $\C^h$ put
+\[
+ [a,b]=\sum_j\epsilon_j a_j\overline{b_j},\qquad
+ b(x,y)=(x^*B_jy)_{j=1}^h,\qquad q(x,y)=[b(x,y),b(x,y)] .
+\]
+Thus $q(x,y)$ evaluates $K$ on $x\otimes\bar y$. By \eqref{swap} we can exchange $y$ and $z$ in $\sum_j\epsilon_j(x^*B_jy)(w^*B_jz)$. This gives the flatness identities
+\begin{equation}\label{flat}
+ [b(x,y),b(z,w)]=[b(x,z),b(y,w)],\qquad
+ q(x,y)=[b(x,x),b(y,y)].
+\end{equation}
+
+\begin{lemma}\label{regular}
+Let $x$ maximize the rank of $b(x,\cdot)$, and put $U=b(x,\C^d)$. For every $y\in\ker b(x,\cdot)$ one has $b(y,y)\in U\cap U^\perp$.
+\end{lemma}
+\begin{proof}
+For real $t$ near zero the rank of $b(x+ty,\cdot)$ stays maximal. In its kernel take a differentiable curve $y(t)$ through $y$: use a fixed invertible maximal minor to solve for the pivot coordinates, keeping the other coordinates constant. Differentiating gives
+\[
+ b(y,y)=-b(x,y'(0))\in U.
+\]
+On the other hand $[b(x,z),b(y,y)]=[b(x,y),b(z,y)]=0$ by \eqref{flat}.
+\end{proof}
+
+\section{Forcing the angle}
+
+Suppose $k\le d-2$ and $c\ne\cs$. Then $h=k+1<d$. By \eqref{identity} there is a linear functional $\ell$ with
+\begin{equation}\label{trace}
+ \ell(b(x,y))=x^*y,
+\end{equation}
+since $\vct I$ is in the span of the $\vct{B_j}$.
+
+We claim $q(x,y)\ge0$ for all $x,y$. Otherwise choose a pair with $q(x,y)<0$ and perturb $x$ to a point of maximal rank while preserving the strict inequality. Such points are dense since the nonvanishing of a maximal minor is a nonempty open polynomial condition in the conjugate coordinates. Then $U=b(x,\C^d)$ contains a negative vector. As the form has at most one negative direction, its restriction to $U$ is nondegenerate: the orthogonal complement of a negative vector is positive definite. But $h<d$, so some nonzero $v$ satisfies $b(x,v)=0$. Lemma~\ref{regular} gives $b(v,v)=0$, contradicting \eqref{trace}. This proves the claim, including the positive signature case where it is automatic.
+
+Let $S=\sum_i P_i$. For each $i$ the same Hermitian matrix $H$ represents $q(u_i,\cdot)$:
+\begin{align*}
+ q(u_i,y)
+ &=s\big(\|y\|^2+|u_i^*y|^2\big)-\sum_a |u_a^*u_i|^2 |u_a^*y|^2\\
+ &=y^*Hy,\qquad H=sI-cS .
+\end{align*}
+Indeed $|u_a^*u_i|^2=c+s\delta_{ai}$, so the correction cancels $s|u_i^*y|^2$. Since $b(u_i,\cdot)$ takes values in dimension $h$, we have $\rk H\le h<d$. Choose $0\ne y\in\ker H$. Now
+\[
+ q(x,y)=x^*\left(\sum_j\epsilon_j B_j yy^* B_j\right)x
+\]
+is a positive semidefinite form in $x$ vanishing at all $u_i$. These vectors span $\C^d$: otherwise the independent $P_i$ would lie in a Hermitian space of dimension at most $(d-1)^2<N$. The zero set of a positive semidefinite form is its kernel, so $q(x,y)=0$ for all $x$. By \eqref{flat} this says
+\[
+ x^*\left(\sum_j\epsilon_j (y^*B_j y)B_j\right)x=0
+ \quad\text{for every }x.
+\]
+The matrix is Hermitian and the $B_j$ are independent. Thus $b(y,y)=0$, again contradicting \eqref{trace}. This proves (i), including $k=0$ and the possible overlap $c=1/d$.
+
+\section{Completing a system at the critical overlap}
+
+Assume $c=\cs$ and $k>0$. Set $S=\sum_i P_i$ as before. Then $K$ is positive semidefinite of rank $k$ and all signs in \eqref{spectral} are positive. On $\calH$ use the inner product
+\[
+ g(X,Y)=\langle X|L^{-1}|Y\rangle
+ =\frac{\tr(XY)-\cs\tr(X)\tr(Y)}{1-\cs}.
+\]
+The $P_i$ are $g$-orthonormal. Write $\calB$ for their $g$-orthogonal complement. The $B_j$ form a $g$-orthonormal basis of $\calB$: after applying $L^{-1/2}$ to the columns $\vct{B_j}$, the sum of their outer products is the rank-$k$ orthogonal projector $\mathbb I-VV^*$, and there are exactly $k$ columns.
+
+The partial trace on the second factor gives
+\[
+ M=\tr_2 K=\sum_{j=1}^k B_j^2=dI-S.
+\]
+Indeed $\tr_2\ketbra{X}=XX^*$, and $(1-\cs)(d+1)=d$. Let $W=\im M$ and $r=\dim W$. The orthogonal complement of $W$ is the common kernel of the $B_j$, so we can restrict to $W$ without changing their independence or \eqref{flat}. Using $\tr S=N$ and $\tr S^2=N+N(N-1)\cs$ gives
+\begin{equation}\label{rank}
+ \tr M=k,\qquad \tr M^2=\frac{k(d+k)}{d+1},\qquad
+ r\ge\frac{k(d+1)}{d+k},
+\end{equation}
+where the last step is Cauchy--Schwarz.
+
+Choose $x\in W$ maximizing the rank of $b(x,\cdot)$ on $W$. If $y$ is in its kernel, Lemma~\ref{regular} on $W$ gives $b(y,y)=0$ by positivity of the target. Then \eqref{flat} gives $\|b(y,z)\|^2=0$ for every $z\in W$. Hence $y$ lies in the common kernel and is zero. Thus $r\le k$. When $k\le\lfloor\sqrt d\rfloor+1$ we have $d>k^2-2k$, so the last bound in \eqref{rank} exceeds $k-1$. Consequently $r=k$.
+
+\subsection*{The equality case}
+The map $b(x,\cdot):W\to\C^k$ is now an isomorphism. Let $T:\C^k\to W$ be its inverse. Put
+\[
+ C_i=T^*B_iT,\qquad
+ \beta(v,w)=b(Tv,Tw),\qquad u=T^{-1}x .
+\]
+Then $\beta(u,w)=w$ and $\beta(w,u)=\bar w$. These relations and \eqref{flat} force the tensor $A_{iab}=(C_i)_{ab}$ to be real and fully symmetric. Indeed
+\[
+ [\beta(v,w),\beta(u,z)]=[\beta(v,u),\beta(w,z)]
+\]
+compares the coefficients of $\bar z_i\bar v_a w_b$ to give $A_{iab}=A_{aib}$. Hermitian symmetry gives $A_{iab}=\overline{A_{iba}}$. Thus the adjacent transpositions $(12)$ and $(23)$ act by identity and conjugation respectively. The braid relation $(12)(23)(12)=(23)(12)(23)$ shows that each entry equals its own conjugate. This proves full symmetry.
+
+Applying \eqref{flat} to coordinate vectors and using this symmetry gives
+\[
+ (C_a C_d)_{bc}=\sum_i A_{iab}A_{idc}
+ =\sum_i A_{iac}A_{idb}=(C_a C_d)_{cb}.
+\]
+Here $a,b,c,d$ are coordinate indices. So $C_a C_d$ is symmetric for every pair and the $C_i$ commute. In a common real orthonormal eigenbasis $f_1,\ldots,f_k$ we have $\beta(f_a,f_b)=0$ for $a\ne b$. The real vectors $\beta(f_a,f_a)$ are pairwise orthogonal by \eqref{flat}; none vanishes because the $C_i$ have no common kernel. A real orthogonal change of the target therefore puts each component of $\beta$ on one diagonal position only. Undoing the congruence $T$ and extending by zero on $W^\perp$ gives a $g$-orthonormal basis of $\calB$ consisting of positive rank-one matrices (choose the signs positive).
+
+Each such matrix is a unit-trace projector, since $g(ww^*,ww^*)=\|w\|^4$. Denote the projectors by $Q_a=w_a w_a^*$. Their $g$-orthogonality to one another and to the existing $P_i$ gives precisely the required overlaps $\cs$. Moreover, in the coordinates just constructed the span of the $Q_a$ is the whole real diagonal space. Its only rank-one directions are the coordinate axes. Any other added line would have its projector in $\calB$, so the completion is unique. The case $k=0$ is immediate, proving (ii).
+
+\subsection*{Reconstruction}
+Our orthogonal change of target preserves \eqref{spectral}, so $M=\sum_a Q_a$. On $W$ the $k$ vectors $M^{-1/2}w_a$ form an orthonormal basis since their outer products sum to the identity and $r=k$. Thus $M^{-1/2}\calB M^{-1/2}$ is the full real diagonal space in this basis. Diagonalize any simple-spectrum member and apply $M^{1/2}$ to its eigenlines. This recovers the missing lines using only the original projectors.
+
+\section{Uniqueness with larger deficiency}
+
+Suppose a completion exists with $k\le d-1$. Its added projectors $Q_i=w_i w_i^*$ form a basis of $\calB$. Any new projector $Q$ in another completion is a real combination of them. Keeping just its $\ell$ nonzero coefficients gives $Q=Y\Lambda Y^*$, with $Y$ the matrix of the corresponding unit columns and $\Lambda$ invertible diagonal. We have
+\[
+ \rk Y\ge\frac{(\tr YY^*)^2}{\tr((YY^*)^2)}
+ =\frac{\ell(d+1)}{d+\ell}.
+\]
+By Sylvester's rank inequality,
+\[
+ 1=\rk Q\ge2\rk Y-\ell\ge 1+\frac{(\ell-1)(d-\ell)}{d+\ell}.
+\]
+As $\ell<d$, only $\ell=1$ is possible. Trace one then forces $Q$ to equal the original added projector in that direction. This proves (iii).
+
+\subsection*{Two boundary examples}
+For $d=2$, the three lines represented by $(1,e^{2\pi ij/3})$ for $j=0,1,2$ have common squared overlap $1/4$ instead of $1/3$. Thus even for three of four lines, the hypothesis on the angle in (ii) cannot simply be dropped in this dimension.
+
+For $d=3$ take $\omega=e^{2\pi i/3}$. Take the six lines represented by $(1,0,\omega^j)$ and $(0,1,\omega^j)$ for $j=0,1,2$. For any real $\theta$ add the three lines represented by $(1,e^{i\theta}\omega^j,0)$. After normalization all squared overlaps are $1/4$, since distinct triples share one nonzero coordinate and $|1+\omega|=|1+\omega^2|=1$. Different $\theta$ modulo $2\pi/3$ give different added sets. Thus uniqueness can fail at $k=d$. This example does not assert failure in every dimension, and the results above do not settle SIC existence.
+
+\clearpage
+\begin{thebibliography}{FJM}
+\bibitem[Car]{car} D. Cariello, \emph{A triality pattern in entanglement theory}, \href{https://arxiv.org/abs/2201.11083}{arXiv:2201.11083}.
+\bibitem[DLY]{dly} V. Djaljapayan, Z.-Q. Liao and W.-H. Yu, \emph{Completion of equiangular line systems near the Gerzon bound}, \href{https://arxiv.org/abs/2612.24102v1}{arXiv:2612.24102v1}.
+\bibitem[FJM]{fjm} M. Fickus, J. Jasper and D. G. Mixon, \emph{The Singer--Zauner gap for equiangular tight frames}, \href{https://arxiv.org/abs/2605.28738v1}{arXiv:2605.28738v1}.
+\bibitem[R]{renes} J. M. Renes, R. Blume-Kohout, A. J. Scott and C. M. Caves, \emph{Symmetric informationally complete quantum measurements}, \href{https://arxiv.org/abs/quant-ph/0310075}{arXiv:quant-ph/0310075}.
+\bibitem[V]{berg} F. G. A. van den Berg, \emph{Removing up to $d-2$ lines from a SIC is optimal (with a proof of Cohn's conjecture on 8 lines in $\C^3$)}, \href{https://doi.org/10.5281/zenodo.24655098}{Zenodo:24655098}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

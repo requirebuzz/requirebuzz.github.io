@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[letterpaper,left=1.07in,right=1.07in,top=1in,bottom=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathcal A}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\tran}{\mathsf T}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\vs}{$\vee$-system}
+\title{Which complex reflection arrangements\\admit logarithmic WDVV potentials?}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let one logarithmic term with nonzero complex coefficient be prescribed on every mirror of a finite complex reflection group. We prove that the resulting scalar potential can satisfy WDVV with nondegenerate canonical form if and only if each irreducible factor of the essential arrangement has rank at most two or is a complexified real Coxeter arrangement. The exclusion holds even if the constant symmetric form is chosen independently of the coefficients. We use linear equations on rank-two flats, allowing the inverse form to become singular on a subsystem. Some subsystems force the entire restriction to vanish, which gives an obstruction in higher rank. Two rank-three cases use small, reproducible modular rank certificates.
+\end{abstract}
+
+\section{The classification}
+
+Let $V$ be a complex vector space. Let $\A\subset V^*$ consist of one nonzero linear form for each hyperplane of a finite central arrangement. We work on its essential quotient, so $\A$ spans $V^*$. For $w_\alpha\in\C^\times$ set
+\[
+ F(x)=\frac12\sum_{\alpha\in\A} w_\alpha\alpha(x)^2\log\alpha(x),
+ \qquad G=\sum_{\alpha\in\A} w_\alpha\alpha^\tran\alpha.
+\]
+We use row covectors. Branches of logarithms affect only quadratic terms. Rescaling a normal is absorbed by changing its coefficient. Write $F_u$ for the matrix of third derivatives with one argument fixed at $u$. The ordinary \vs{} problem asks for weights making $G$ nondegenerate and
+\begin{equation}\label{wdvv}
+ [B F_u(x), B F_v(x)]=0 \qquad(u,v\in V),\qquad B=G^{-1}
+\end{equation}
+off the arrangement. In particular $F_x(x)=G$.
+
+\begin{theorem}\label{thm}
+For the mirrors of a finite complex reflection group, the following conditions are equivalent:
+\begin{enumerate}
+\item The ordinary \vs{} problem has a solution.
+\item There are nonzero weights on all mirrors and an invertible symmetric matrix $B$, not necessarily $G^{-1}$, satisfying the commutation equations in \eqref{wdvv}.
+\item Every irreducible factor has rank at most two or has the arrangement of a real Coxeter group after a complex linear change of coordinates.
+\end{enumerate}
+\end{theorem}
+
+The issue is not the existence of a flat logarithmic connection. Alkadhem and Feigin \cite[Proposition 8.1]{af} construct oriented $\vee$-systems on all finite complex reflection arrangements. They use Hermitian projections and a vector potential. For a scalar potential one needs a common \emph{complex bilinear} form. We impose no invariance of the weights or of that form. We also classify the oriented solutions on the Hesse, Klein and Wiman arrangements and on the monomial family of \cite[Theorem 8.2]{af} in the range below. We do not consider potentials with missing mirrors or other types of singularities.
+
+\section{Local equations and restriction}
+
+Put $R_\alpha=v_\alpha\alpha$ for columns $v_\alpha$. For a two-plane $\pi\subset V^*$ spanned by members of $\A$ let $S_\pi=\sum_{\beta\in\A\cap\pi}R_\beta$. The left equations are
+\begin{equation}\label{left}
+ \alpha S_\pi=\lambda_{\alpha,\pi}\alpha
+ \qquad(\alpha\in\A\cap\pi).
+\end{equation}
+These are linear in the columns and eigenvalues. The oriented conditions add $S_\pi v_\alpha=\lambda_{\alpha,\pi}v_\alpha$ with the same eigenvalue and require nonzero columns \cite[Definition 3.2]{af}. We allow zero columns when using only \eqref{left}. On a two-line plane \eqref{left} says $\alpha(v_\beta)=\beta(v_\alpha)=0$. On a plane with at least three lines, right multiplication by $S_\pi$ acts on the plane as a scalar: a nonscalar endomorphism in dimension two has at most two eigenlines.
+
+\begin{lemma}\label{restrict}
+For symmetric invertible $B$ and $v_\alpha=w_\alpha B\alpha^\tran$, \eqref{left} is equivalent to the commutation equations. On any subspace $U\subset V^*$, the columns restricted to $U^*$ satisfy the left equations for $\A\cap U$ and are represented by $w_\alpha B|_{U\times U}\alpha^\tran$ in coordinates on $U$.
+\end{lemma}
+\begin{proof}
+We have $BF_u(x)=\sum_\alpha \alpha(u)R_\alpha/\alpha(x)$. Multiply its commutator with $BF_v(x)$ by $\alpha(x)$ and restrict to $\ker\alpha$. For each plane $\pi$ through $\alpha$, choose $\beta\in\A\cap\pi$ independent of $\alpha$. The entire contribution of that plane is
+\[
+ \frac{\alpha(u)\beta(v)-\alpha(v)\beta(u)}{\beta(x)}
+ [R_\alpha,S_\pi].
+\]
+Indeed replacing $\beta$ by $a\alpha+b\beta$, $b\ne0$, leaves the fraction unchanged there. Different planes give nonproportional denominators on $\ker\alpha$, so vanishing for all $u,v$ forces each commutator to vanish, by taking the pole of each term separately. When $\dim V=2$ there is just one plane. Conversely, vanishing of all these plane commutators removes every pole of the original rational commutator, which is then zero by homogeneity of degree $-2$.
+
+Since $R_\alpha$ has rank one, commuting with $S_\pi$ implies \eqref{left}. Conversely $S_\pi B=B S_\pi^\tran$ gives $S_\pi v_\alpha=\lambda_{\alpha,\pi}v_\alpha$ from \eqref{left}, so the commutator vanishes. Finally a plane in $U$ retains every member it contained, and restricting a column to a functional on $U$ preserves all its pairings with these members. This proves the restriction assertion without requiring nonsingularity on $U$.
+\end{proof}
+
+For any finite reflection group choose an invariant positive Hermitian form by averaging. The projections $P_\alpha$ onto the orthogonal complements of the mirrors give a nonzero solution of both oriented conditions, as do their multiples constant on mirror orbits. Indeed a reflection in $\ker\alpha$ permutes the mirrors in the pencil through $\alpha$ and conjugates their projections accordingly. Their weighted sum commutes with this reflection and thus with $P_\alpha$, a linear polynomial in the reflection. This proves the assertion directly.
+
+\section{The monomial obstruction}
+
+Let $\mu_m$ be the group of $m$th roots of unity. Write $e^i$ for the coordinate rows and $e_i$ for the dual columns. Consider the arrangement
+\begin{equation}\label{mon}
+ \alpha_{ij}(z)=e^i-z e^j\quad(i<j,\ z\in\mu_m),\qquad
+ e^i\quad(i\in J)
+\end{equation}
+in rank $r\ge3$, where $J$ is arbitrary and $m\ge3$.
+
+\begin{proposition}\label{mono}
+All solutions of \eqref{left} on \eqref{mon} have the form
+\[
+ v_{ij}(z)=c_j e_i-z^{-1}c_i e_j,\qquad
+ v_i=(m c_i+h)e_i\quad(i\in J),\qquad m c_i+h=0\quad(i\notin J).
+\]
+They also satisfy the right equations. If $v_\alpha=w_\alpha B\alpha^\tran$ with all weights nonzero and $B$ symmetric, even singular, then $B=0$.
+\end{proposition}
+\begin{proof}
+First take a triple of indices, denoted $1,2,3$, and project the columns to these three coordinates. For $z,s\in\mu_m$, $w=zs$, the plane containing
+\[
+ \alpha=\alpha_{12}(z),\quad \beta=\alpha_{13}(w),\quad
+ \gamma=\alpha_{23}(s)=(\beta-\alpha)/z
+\]
+contains precisely those three lines. A row of support at most two in this plane must lose one of the three coordinates, giving exactly the displayed directions. Write the three columns as $(a,b,d)^\tran(z)$, $(c,e,f)^\tran(w)$, $(g,h_0,i_0)^\tran(s)$, with their arguments indicating functions on $\mu_m$. By \eqref{left}, the off-line coefficients vanish:
+\begin{align}
+ c(zs)-z e(zs)+z^{-1}g(s)-h_0(s)&=0,\label{first}\\
+ a(z)-zs d(z)-z^{-1}g(s)+s i_0(s)&=0,\label{second}\\
+ b(z)-s d(z)+e(zs)-s f(zs)&=0.\label{third}
+\end{align}
+
+Expand in the characters $z^p s^q$, with exponents modulo $m$. The first two terms of \eqref{first} are supported on $p=q$ and $p=q+1$, respectively. These disjoint lines must meet the remaining support $p=0,-1$. Thus
+\[
+ \begin{array}{ll}
+ c(w)=C_0+C_{-1}w^{-1}, &e(w)=E_{-1}w^{-1}+E_{-2}w^{-2},\\
+ g(s)=-C_{-1}s^{-1}+E_{-2}s^{-2}, &h_0(s)=C_0-E_{-1}s^{-1}.
+ \end{array}
+\]
+In the $p=-1$ row of \eqref{second} the other terms allow only $q=0,1$. Hence $C_{-1}=0$ and $E_{-2}=0$ unless $m=3$ for the latter. Write $E=E_{-2}$ in this exceptional case and $E=0$ otherwise. Separating the remaining coefficients gives
+\[
+ a(z)=A_0,\qquad d(z)=D z^{-1}-E z^{-2},\qquad i_0(s)=D-A_0s^{-1}.
+\]
+For $m=3$, the coefficient at $(1,1)$ in \eqref{third} is $2E$, so $E=0$ as well. The coefficients at $(-1,1)$ and $(-1,-1)$ now give $D=E_{-1}=0$. Finally $b(z)=s f(zs)$ implies $b(z)=F_{-1}z^{-1}$ and $f(w)=F_{-1}w^{-1}$. This proves the asserted edge formula on the triple, with $(c_1,c_2,c_3)=(-F_{-1},A_0,C_0)$.
+
+Every third coordinate is therefore zero outside the indicated pair. The parameters agree across triples: any two edges through a fixed index lie in one triple, and reversing the row $\alpha_{ij}(z)$ replaces the associated column by $-zv_{ij}(z)$, preserving the residue. Each axis and each edge missing that index span a two-line plane. Varying the gain on the edge forces the axis column to be $t_i e_i$. Set $t_i=0$ for absent axes. On the coordinate plane $ij$, summing the residues gives diagonal entries $mc_j+t_i$ and $mc_i+t_j$. They are equal, whence $t_i-mc_i=h$ is independent of $i$.
+
+Conversely on a triangle the sum on its three coordinates is
+\[
+ (c_i+c_j+c_k)I-
+ (1,z^{-1},w^{-1})^\tran(c_i,z c_j,w c_k).
+\]
+The second term is killed on the left by the three rows and on the right by their columns. Coordinate planes have scalar sums there, and on disjoint supports the cross pairings vanish. These cases exhaust all planes generated by two members. This proves both equations.
+
+For the last assertion, each coordinate plane is spanned by two different gains. Hence $B$ sends each such plane into the corresponding coordinate plane of columns. Intersecting pairs of planes shows $B=\diag(b_i)$. For all ordered distinct indices we must have
+\[
+ w_{ij}(z)b_i=c_j,\qquad w_{ij}(z)b_j z^2=c_i,
+\]
+where weights are adjusted for the chosen row representative. If $b_i\ne0$ then every $c_j$ with $j\ne i$ is nonzero. Choose two such indices $j,k$. On that pair both $b_j,b_k$ are nonzero, the first equation fixes the weight independently of the gain, and the second makes $z^2$ constant on $\mu_m$. This is impossible.
+\end{proof}
+
+\section{The Hesse arrangements}
+
+For $G_{25}$ take the three coordinate axes and the nine rows
+$D(u,v)=(1,u,v)$, $u,v\in\mu_3$. For $G_{26}$ adjoin the nine rows $\alpha_{ij}(z)$ with $z\in\mu_3$. These are the mirror sets of \cite[\S\S9.15--9.16]{al}; we use only the projective rows. We give an independent group check in Section~\ref{comp}.
+
+\begin{proposition}\label{hesse}
+On either set, \eqref{left} with $v_\alpha=w_\alpha B\alpha^\tran$ and all weights nonzero forces $B=0$, including for singular symmetric $B$.
+\end{proposition}
+\begin{proof}
+For $G_{25}$ each pair of axes spans a two-line plane. For $G_{26}$ an axis and a gain on the opposite pair span a two-line plane: the required ratio in those two coordinates is in $-\mu_3$, not $\mu_3$. Thus in either case $B$ is diagonal, using two distinct gains in the second case.
+
+For $G_{25}$ put $\omega=e^{2\pi i/3}$. The row $D=D(u,v)$ spans a two-line plane with each of $D'=D(\omega u,\omega^2v)$ and $D''=D(\omega^2u,\omega v)$. Indeed after diagonal rescaling to $u=v=1$ the first plane has equation $X+\omega Y+\omega^2 Z=0$. No axis lies there and three cube roots sum to zero only when all are distinct, leaving just $D,D'$. The other case swaps $\omega,\omega^2$. The common kernel of $D'$ and $D''$ gives
+\[
+ v_D\in\C(1,u^{-1},v^{-1})^\tran.
+\]
+For $G_{26}$ the same conclusion follows by pairing $D$ with $\alpha_{12}(u)$ and with $\alpha_{13}(v)$. After the same rescaling the first plane has equation $X+Y=2Z$. No axis lies there, and the triangle inequality gives only $(1,1,1)$ among the $D$-rows. The sole gain is $(1,-1,0)$, since the other supports would require a ratio of modulus two or one half. The second plane interchanges the last two coordinates.
+
+Writing $B=\diag(b_1,b_2,b_3)$ and using $w_D\ne0$, the displayed line condition gives $b_1=b_2 u^2=b_3 v^2$ for all $u,v$. Thus every $b_i$ vanishes.
+\end{proof}
+
+\begin{proposition}\label{hesseor}
+On the Hesse arrangements the complete left solution space is given by
+\[
+ v_{e^i}=3c e_i,\qquad
+ v_{D(u,v)}=c(1,u^{-1},v^{-1})^\tran,\qquad
+ v_{ij}(z)=t(e_i-z^{-1}e_j)
+\]
+with $c,t\in\C$, the last term present only on $G_{26}$. All these solutions satisfy the right equations as well.
+\end{proposition}
+\begin{proof}
+The two-line planes in the previous proof force the same column directions even without a form. In particular the axis columns lie on the corresponding axes. For $G_{26}$ the opposite axis forces each gain column to be supported on its pair, and pairing with $D$ as above gives its displayed direction. Denote the possibly varying axis, $D$ and gain multipliers by $s_i$, $c(u,v)$ and $t_{ij}(z)$, respectively, taking $s_i$ relative to $e_i$.
+
+Fix $v$ and put $q=(1,0,v)$. The plane through $e^2$ and $q$ contains just $e^2$ and the three rows $q+u e^2$. Indeed the only possible extra two-coordinate support would have ratio $v$, not in $-\mu_3$. Since the plane operator is scalar its off-diagonal entries in the basis $e^2,q$ vanish:
+\[
+ \sum_{u\in\mu_3}u^{-1}c(u,v)=0,\qquad
+ 2\sum_{u\in\mu_3}u c(u,v)=0 .
+\]
+Thus $c(u,v)$ is independent of $u$. Interchanging the last two coordinates shows it is constant, say $c$. The diagonal entries now give $s_2+3c=6c$ and similarly $s_3=3c$. On the plane through $e^1$ and $(0,1,v)$, the three $D$-rows are $e^1+u(0,1,v)$ and the same comparison gives $s_1=3c$.
+
+For $G_{26}$ each coordinate plane contains two axes and three gains. The two off-diagonal equations $\sum_z z^{\pm1}t_{ij}(z)=0$ show that $t_{ij}$ is independent of $z$. Take the plane $X+Y+Z=0$. It contains the three gains of parameter $1$ and precisely two other rows, $(1,\omega,\omega^2)$ and $(1,\omega^2,\omega)$. Their residues act together on the plane by $3c$ times the identity, since these rows are Hermitian orthogonal of squared length three. The three gain residues must therefore act by a scalar on this plane. Their sum is the symmetric matrix with off-diagonal entries $-t_{ij}$ and zero row sums. It must be a multiple of $I-\mathbf{1}\mathbf{1}^\tran/3$, where $\mathbf{1}=(1,1,1)^\tran$. Thus all $t_{ij}$ agree.
+
+Conversely the residues are $3c$ times the standard Hermitian projections for the axes and the $D$-rows, and $2t$ times those for the gains. These two sets are distinguished by pointwise stabilizer order, three and two respectively, in the unitary models verified below. The invariant projection argument gives both equations.
+\end{proof}
+
+\section{The Klein and Wiman arrangements}\label{comp}
+
+Here we determine the full linear solution space of \eqref{left} in the remaining two nonreal primitive cases of rank three. We give the input matrices, the rank certificates and their interpretation. The two accompanying Python scripts use exact integer or rational arithmetic and no external libraries.
+
+\subsection*{Mirror extraction}
+Let $a^2-a+2=0$, $b=1-a$, $\omega^2+\omega+1=0$, and $\tau=(1+\sqrt5)/2$. For $G_{24}$ and $G_{27}$ respectively use the matrices
+\[
+ C_{24}=\begin{pmatrix}2&1&b\\1&2&-a\\a&-b&2\end{pmatrix},
+ \qquad
+ C_{27}=\begin{pmatrix}
+ 2&-1&(1+\omega)\tau\\-1&2&-1\\-\omega\tau&-1&2
+ \end{pmatrix}.
+\]
+The generators acting on columns are $s_i=I-e_i C_{i,*}$, where $C_{i,*}$ is row $i$ of the chosen matrix. Compare Shi \cite[\S4.1]{shi} and Taylor \cite[p.~26]{tay}. The rows are independent and every off-diagonal entry is nonzero. Thus every nonzero invariant subspace contains some $e_i$ by applying $I-s_i$, and then all of them. Each generator is an involutory reflection.
+
+Starting at $I$, append unseen matrices $s_i g$ until the list is closed. For each $g$ for which $\rk(g-I)=1$, retain the first nonzero row of $g-I$. This is a defining equation of the fixed mirror itself, not just an eigenvector in the original space. The script \texttt{mirror-rank.py} checks that these rows are projectively distinct. For an independent check of the Hesse data, \texttt{hesse-mirrors.py} uses the three diagonal reflections with a single entry $\omega$ instead of $1$, and
+\[
+ I-\tfrac{1-\omega}{3}{\bf 1}{\bf 1}^{\tran},\qquad {\bf 1}=(1,1,1)^\tran,
+\]
+adding a swap of the first two coordinates for $G_{26}$. In these two cases the coordinate reflections and the last displayed generator imply irreducibility, since an invariant subspace must be a coordinate subspace preserved by the latter. The script compares every reflecting row with the list in Proposition~\ref{hesse} up to proportionality.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+& $G_{24}$ & $G_{25}$ & $G_{26}$ & $G_{27}$\\
+\midrule
+Group order &336&648&1296&2160\\
+Mirrors &21&12&21&45\\
+Reflections of order two &21&0&9&45\\
+Reflections of order three &0&24&24&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+These data also identify the groups without depending on conventions for root coordinates. In rank three the primitive orders are $120,336,648,1296,2160$ in Shephard--Todd order \cite{st,bcm}. Type $A_3$ has order $24$. For $G(m,p,3)$ the order is $6m^3/p$, $p\mid m$. Thus $m^2$ divides one sixth of the order and $m^3$ is at least that quotient. The only candidates are $G(6,2,3)$ at order $648$ and $G(6,1,3)$ at order $1296$. The former has $21$ mirrors, the latter has reflections of order six, excluding both.
+
+\subsection*{The linear certificates}
+Let $\alpha_1,\ldots,\alpha_N$ be the rows extracted for one of $G_{24},G_{27}$. For each pair of rows compute its plane, retaining only one copy of the set $D$ of all indices in that plane. Test membership by the vanishing of the three-row determinant in characteristic zero. For each $i\in D$ choose $j\in D\setminus\{i\}$ and coordinates $r,s$ with
+$\ell_i(\alpha_j)\ne0$, where $\ell_i(\beta)=\alpha_{i,r}\beta_s-\alpha_{i,s}\beta_r$.
+One row of the linear system in the $3N$ entries of the columns is
+\begin{equation}\label{cert}
+ \sum_{k\in D}\ell_i(\alpha_k)\,\alpha_i(v_k)=0.
+\end{equation}
+This is equivalent to \eqref{left} on this row, since $\ell_i$ annihilates precisely the line of $\alpha_i$ within that plane. The plane counts are as follows.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+& Size 3 & Size 4 & Size 5 & Equation matrix\\
+\midrule
+$G_{24}$ &28&21&0& $168\times63$\\
+$G_{27}$ &120&45&36& $720\times135$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Only now reduce the matrix modulo a prime. For $G_{24}$ work over $\Z[a]$ and for $G_{27}$ over $\Z[\omega,\tau]$, with respective bases $(1,a)$ and $(1,\omega,\tau,\omega\tau)$. The two quadratic fields in the second case are distinct, one imaginary and one real. The substitutions below respect their defining relations and give ring homomorphisms. The last column gives the determinant modulo the indicated prime of a minor of the indicated size, in pivot order.
+\begin{center}
+\begin{tabular}{lclrr}
+\toprule
+& Prime & Substitution & Rank & Minor\\
+\midrule
+$G_{24}$ & 11 & $a\mapsto7$ &62&8\\
+$G_{24}$ & 23 & $a\mapsto10$ &62&5\\
+$G_{27}$ & 31 & $(\omega,\tau)\mapsto(5,19)$ &134&20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To reproduce the minors, order group elements by the breadth-first list above, trying generators in order. Process pairs in lexicographic order of row indices. On first seeing a plane, process its indices increasingly. Take the least possible $j$, and the first coordinate pair from $(2,3),(3,1),(1,2)$ with nonzero minor. Order variables by mirror, then coordinate. Scan columns from left to right, swapping the first remaining row with a nonzero entry into the pivot position and eliminating below. The script outputs the original pivot-row indices and the pivot columns in that order, using zero-based indices. The pivot product is the determinant of the indicated minor, since each elimination subtracts a multiple of an earlier pivot row.
+
+\begin{proposition}\label{klein}
+For $G_{24}$ and $G_{27}$ the left solution space is the line of common multiples of the invariant Hermitian projections, expressed as residues. Neither admits the form in condition 2 of Theorem~\ref{thm}.
+\end{proposition}
+\begin{proof}
+The nonzero minors imply characteristic-zero rank at least $3N-1$. The Hermitian projections give a nonzero solution, so the kernel is exactly the claimed line. If $B$ exists then the residues are nonzero, and self-adjoint for the symmetric form $B^{-1}$. Hence each $P_\alpha$ is self-adjoint for this same form. The generating involutions $I-2P_\alpha$ are therefore orthogonal for it. Every product $g$ must obey $\tr(g)=\tr(g^{-1})$, since $g^{-1}$ is conjugate to $g^\tran$. But multiplying the displayed generators in order gives
+\[
+ \begin{array}{c|cc}
+ &\tr(s_1s_2s_3)&\tr(s_3s_2s_1)\\ \hline
+ G_{24} & a & 1-a\\
+ G_{27} & (1+\omega)\tau & -\omega\tau .
+ \end{array}
+\]
+The entries differ in each row, a contradiction.
+\end{proof}
+
+\section{Higher rank and the converse}
+
+Suppose $U\subset V^*$ is spanned by normals of mirrors containing a flat $X\subset V$, so $U=\Ann(X)$. The pointwise stabilizer of $X$ has exactly those reflecting hyperplanes: a reflection fixes $X$ pointwise precisely when its mirror contains $X$. On the essential quotient its normals therefore give all of $\A\cap U$. By Lemma~\ref{restrict} and Propositions~\ref{mono} and \ref{hesse}, any parabolic of one of the two obstructed types forces $B|_{U\times U}=0$. For an invertible $B$ this implies
+\[
+ U\subseteq U^{\perp_B},\qquad 2\dim U\le \dim V.
+\]
+The following entries in the parabolic tables of Krishnasamy and Taylor \cite{kt} violate this inequality. Their notation $L_3$ denotes the type of $G_{25}$, by their Table~4.
+\begin{center}
+\begin{tabular}{lclcr}
+\toprule
+Group & Rank & Parabolic & Rank of parabolic & Table in \cite{kt}\\
+\midrule
+$G_{29}$ &4&$G(4,4,3)$&3&6\\
+$G_{31}$ &4&$G(4,2,3)$&3&8\\
+$G_{32}$ &4&$G_{25}$&3&9\\
+$G_{33}$ &5&$G(3,3,3)$&3&10\\
+$G_{34}$ &6&$G(3,3,4)$&4&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Clearly 1 implies 2. For 2 implies 3, first consider an irreducible group of rank at least three. In the imprimitive family $G(m,p,r)$ the mirrors are \eqref{mon}, with all axes if $p<m$ and none if $p=m$. This follows by considering the underlying permutation of a reflection: it is either trivial, leaving one nonidentity diagonal entry, or a transposition with reciprocal phases on the swapped coordinates. For $m\ge3$ Proposition~\ref{mono} excludes the arrangement. For $m=2$ the groups are real, as are the essential permutation representations. The Shephard--Todd classification \cite{st,bcm} leaves the primitive exceptions. In rank three, $G_{23}$ is real and Propositions~\ref{hesse} and \ref{klein} exclude $G_{24}$ through $G_{27}$. In higher rank the table above excludes all but $G_{28},G_{30},G_{35},G_{36},G_{37}$, of real types $F_4,H_4,E_6,E_7,E_8$.
+
+For a direct sum, any two normals in different factors span a two-line plane, so \eqref{left} forces the factors to be $B$-orthogonal. Since the normals span each factor, the restriction to each is invertible. The same exclusions apply on each factor by Lemma~\ref{restrict}.
+
+Finally, in ranks one and two, assign weight one on a basis and then sufficiently small nonzero weights on the remaining lines. The canonical form remains nonsingular. In rank two the sole spanning plane has residue sum $G^{-1}G=I$, and in rank one there is nothing to verify. On an irreducible real reflection arrangement choose unit real normals, with weights one. Their canonical form is a positive scalar times the Euclidean form: it is invariant and its real eigenspaces are invariant. Thus the residues are common multiples of the orthogonal projections, which satisfy \eqref{left}. A change of coordinates preserves the equations, and the constructions combine by direct sum. This proves 3 implies 1.
+\end{proof}
+
+\paragraph{Reproducibility.}
+Run \texttt{python3 mirror-rank.py} and \texttt{python3 hesse-mirrors.py} with Python 3.8 or later and assertions enabled. The supplied text files contain the expected outputs, including the minor indices. No random choices or numerical tolerances are used.
+
+\begin{thebibliography}{9}
+\bibitem{af} M. Alkadhem and M. Feigin, \href{https://arxiv.org/abs/2611.08326v2}{Oriented V-systems}, arXiv:2611.08326v2 (2026).
+\bibitem{al} A. Arsie and P. Lorenzoni, \href{https://arxiv.org/abs/1604.04446v3}{Complex reflection groups, logarithmic connections and bi-flat F-manifolds}, arXiv:1604.04446v3 (2016).
+\bibitem{bcm} M. Brou\'e, R. Corran and J. Michel, \href{https://arxiv.org/abs/1704.03779v2}{Cyclotomic root systems and bad primes}, arXiv:1704.03779v2 (2017), \S2.3.
+\bibitem{kt} M. Krishnasamy and D. E. Taylor, \href{https://arxiv.org/abs/1712.09563}{Normalisers of parabolic subgroups in finite unitary reflection groups}, arXiv:1712.09563 (2017).
+\bibitem{st} G. C. Shephard and J. A. Todd, \href{https://doi.org/10.4153/CJM-1954-028-3}{Finite unitary reflection groups}, Canad. J. Math. \textbf{6} (1954), 274--304.
+\bibitem{shi} J.-Y. Shi, \href{https://doi.org/10.1081/AGB-200061479}{Simple root systems and presentations for certain complex reflection groups}, \S4.1.
+\bibitem{tay} D. E. Taylor, \href{https://www.math.auckland.ac.nz/~conder/SODO-2012/Taylor2-SODO2012.pdf}{Coxeter groups and complex reflection groups}, Symmetries of Discrete Objects, 2012, p.~26.
+\end{thebibliography}
+\medskip
+\noindent AI tools used: ChatGPT
+\end{document}

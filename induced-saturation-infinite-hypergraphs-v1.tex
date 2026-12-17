@@ -1,0 +1,397 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=26mm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Induced saturation under sparse recoloring of infinite uniform hypergraphs},
+  pdfauthor={requirebuzz},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Induced saturation under sparse recoloring of infinite uniform
+hypergraphs}
+\author{requirebuzz}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the H-free form of the conjecture of Bonamy, Groenland,
+Johnston, Morrison and Scott on infinite induced saturation for
+uniformity at least three. The construction works for every finite
+palette and every infinite cardinal. After any permitted recoloring,
+each changed set has an induced witness in which it is the only changed
+set. The proof uses free amalgamation and finite anchored gadgets; only
+the five-vertex three-uniform binary case uses a finite certificate.
+\end{abstract}
+
+\section{Main theorem}\label{main-theorem}
+
+Let \(k\ge 3\), C be a finite palette with at least two colors, and H a
+finite C-coloring of all k-subsets of its vertex set, of size \(m\), in which every
+color occurs. For every infinite cardinal \(\lambda\) there is a
+C-coloring G on \(\lambda\) vertices containing no induced H and such
+that whenever a recoloring gives a family \(\Delta\) of changed k-sets,
+with fewer than \(\lambda\) changed k-sets through each fixed (k-1)-set,
+then each S\ensuremath{\in}\(\Delta\) belongs to an induced copy of H after the
+recoloring in which S is the only changed k-set. In particular, the
+binary countable case yields the conjecture's vertex-locally-finite
+formulation. No regularity of \(\lambda\) is required.
+
+Throughout, \(\Gamma_c\) is the graph on V(H) in which a pair is
+adjacent when it lies in some k-set of H not colored c.~A pair is
+c-monochromatic when every k-set through it has color c; \(A_c\) denotes
+the set of all endpoints of such pairs. A color c is safe if \(A_c\) is
+empty.
+
+\section{I. The free-amalgamation
+case}\label{i.-the-free-amalgamation-case}
+
+For a safe c, two H-free colorings over a common induced part can be
+glued with every mixed k-set given color c; a spanning H would have a
+pair from the two exclusive sides with all incident k-sets colored c,
+contradiction. One may thus obtain a size-\(\lambda\) H-free coloring in
+which every H-free finite one-point extension is realized \(\lambda\)
+times: start monochromatic c on \(\lambda\) points, and at each of
+\(\omega\) stages, for every finite old set and every admissible
+one-point extension, put in \(\lambda\) new vertices carrying the
+prescribed old incidences. Give all other faces involving newly added
+points color c.~New pairs of points or pairs of a new point with an old
+point outside its prescribed set are globally c-monochromatic at that
+stage, so H stays excluded. There are at most \(\lambda\) requests per
+stage. Any finite set in the union appears in some finite stage.
+
+For an edited S of old color a and new color b, take a k-set e of color
+b in H and change it to a, obtaining F. The color counts differ, so this
+\textbar H\textbar-point coloring is H-free. Identify e with S and
+extend the induced embedding of F point by point in G. At each step
+there are \(\lambda\) choices, and every newly completed k-face is the
+new point plus a fixed old (k-1)-set in the partial image. Each of the
+finitely many such sets excludes fewer than \(\lambda\) candidates. Thus
+the image has no edit except S and becomes H. This reasoning works at
+singular cardinals too.
+
+For \(k\ge 4\), two monochromatic pairs of distinct colors cannot
+coexist: their union has at most four vertices and sits in some k-set,
+which would have both colors. At most one color is unsafe; hence every
+\(k\ge 4\) is settled. Below k=3. Monochromatic pairs of different
+colors are necessarily disjoint, so the sets \(A_c\) are pairwise
+disjoint.
+
+\section{II. Three-anchor gluing and robust
+gadgets}\label{ii.-three-anchor-gluing-and-robust-gadgets}
+
+When at least four vertices are outside \(A_c\), \(\Gamma_c\) has at
+least four universal vertices and stays connected upon deleting at most
+three vertices. Attach H-free gadgets to an old H-free host, each
+intersecting it only in its designated three anchors, with the new parts
+pairwise disjoint. Give all otherwise unspecified triples color c.~If a
+copy of H crosses between a gadget's new part and the outside of that
+gadget, delete at most three anchored vertices of the purported H. Its
+\(\Gamma_c\) then has two nonempty sides with no edges between them,
+contradiction. This proof works for a simultaneous batch with a common
+c.
+
+It suffices to find, for every \(a\ne b\), an H-free gadget whose anchor
+has color a and whose vertex choices after toggling that anchor to b
+realize H, with \(\lambda\) choices of each unfixed vertex within
+prescribed blocks. Several target vertices can use the same prescribed
+block if only distinctness is required. At each stage attach the gadget
+over every old triple of color a for every target \(b\ne a\) when the
+gluing rule applies. If different anchor colors require different
+default colors, process one anchor color per batch and all batches per
+stage. There are at most \(\lambda\) requests per stage and the union
+over \(\omega\) stages is size \(\lambda\). Start with a monochromatic
+H-free host. A finite H would be contained in a finite stage. Every
+specified edit S has an attached gadget, and choosing the witness
+vertices sequentially, as in I, avoids all additional edits.
+
+For a color d call x,y d-twins when their pair is d-monochromatic and
+their transposition preserves H. Including equality this is an
+equivalence relation: transpositions compose by conjugation to give the
+third transposition and carry the d-monochromatic property with them.
+Write \(T_d\) for vertices in nonsingleton d-classes, so
+\(T_d\)\ensuremath{\subseteq}\(A_d\). A triple with a repeated d-class is d, and all others
+depend only on their classes. The quotient J chosen by keeping one
+representative per d-class is an induced subgraph and has no d-twins.
+Indeed, a d-twin pair of representatives would mean that all triples
+through their two classes are d, including repeated-class triples.
+Exchanging one member of each class in H then preserves all colors: the
+quotient handles distinct-class triples, repeated classes give d, and if
+a repeated class becomes two different classes the resulting triple
+contains both distinguished classes and is d as well. This contradicts
+them being separate classes.
+
+\textbf{Twin-avoidance gadget.} If a target triple e of color b avoids
+\(T_d\) for some d, recolor e to \(a\ne b\), keep e as three single
+anchors, and blow up every other vertex to \(\lambda\) points. Use the
+flipped pattern on distinct roles and color d on repeated-role triples.
+All nonsingleton original d-classes are disjoint from e and can be
+merged into their respective blocks, combining finitely many
+size-\(\lambda\) blocks, because the colors agree with the quotient
+description. Any H in this gadget would contain its induced subgraph J.
+An induced J cannot use any block twice (that would create d-twins),
+hence it would be the whole quotient J with e recolored. This is
+impossible by color counts. The gadget permits the required selections,
+using distinct points if a class is used more than once.
+
+\section{III. Three-uniform, three or more
+colors}\label{iii.-three-uniform-three-or-more-colors}
+
+If there is a safe color, I applies. Otherwise \(A_c\) are pairwise
+disjoint of size at least two, for at least three colors. Take a
+smallest \(A_c\); its complement has at least four vertices because
+\(m\ge 2|C|\) and
+\(|A_c|\leq\lfloor m/|C|\rfloor\). Apply the gluing
+of II with c.~For any desired target color b, choose a b-monochromatic
+pair, a vertex of \(A_t\) for a color \(t\ne b\), and form e from that
+pair and vertex, so e has color b. Choose a third color d distinct from
+b,t; then e avoids \(A_d\), hence \(T_d\). The twin-avoidance gadget
+works for any prescribed old color \(a\ne b\). This settles all palettes
+of size at least three.
+
+\section{IV. Three-uniform, binary, order at least
+seven}\label{iv.-three-uniform-binary-order-at-least-seven}
+
+If a color is safe, use I. Otherwise, for \(m\ge 7\) the smaller of the
+two disjoint \(A_c\) has complement of size at least four, so II
+applies. We build gadgets for each target color b.
+
+If any \(T_d\) is empty then any triple of the desired color works in
+the twin-avoidance gadget. When both \(T_d\) are nonempty, for each b
+such that at least three vertices lie outside \(T_{1-b}\), take a b-twin
+pair together with a third vertex outside \(T_{1-b}\). This b-triple
+avoids \(T_{1-b}\) and gives the gadget. The only branch not handled
+this way is \(T_b\)=\{a,a'\} and \(T_{1-b}\)=D containing every other
+vertex. The opposite target color is handled already since
+\(|D|\ge 3\). If there is a b-triple wholly in D, it
+avoids \(T_b\) and gives the desired b-gadget. Otherwise every triple of
+D is 1-b. If every triple meeting exactly one of a,a' is also 1-b, H is
+a complete book (the b-triples are precisely those containing the root
+pair a,a'), handled below.
+
+In the other case take a b-triple \{a,u,v\} with u,v\ensuremath{\in}D. These points
+belong to distinct (1-b)-twin classes; otherwise their pair would force
+1-b. Each class ha\(s \ge 2\) points and a,a' are b-twins, so
+substitution gives a whole b-colored rectangle of pairs u',v' through
+either a or a'. After deleting any one point of D, this rectangle still
+gives a b-triple through either root. Use e=\{a,a',t\} for any t\ensuremath{\in}D, flip
+it to 1-b, keep its vertices single, and blow up all other roles with
+repeated-role color b. To embed H without repetition would require all
+roles and impossible color counts. Repetition produces a b-twin pair; H
+has exactly one such pair, so there is precisely one doubled role and
+one omitted role. The doubled pair is not anchored. If both a,a' were
+retained, both would represent points of D, so each requires a
+(1-b)-twin. For either one the only possible such twin is t, since every
+other role z gives an unflipped b-triple \{a,a',z\}. Both being
+(1-b)-twins of t would make them (1-b)-twins of each other,
+contradicting these b-triples. Therefore exactly one a or a' is omitted.
+The singly occurring vertices must represent D and therefore all their
+triples have color 1-b. But these vertices contain the retained root and
+one representative of each D-role except the doubled role, so the
+b-colored rectangle gives a b-triple among them, contradiction.
+
+\textbf{Book gadgets.} Complement if necessary and let b=1. Write n=m-2
+for the number of leaves, \(n\ge 3\). Both gadgets have roots R and n
+leaf types, with \(\lambda\) points per type unless made a singleton
+anchor. Two roots and a leaf give an edge except for a marked exception
+below; a root with two leaves or three roots give nonedges. A triple of
+leaves is an edge if a type repeats, plus a marked exception below.
+
+\begin{itemize}
+\tightlist
+\item
+  For an edit 0 to 1, let the two roots be single anchors and let t be a
+  marked singleton leaf type, the third anchor. Give their triple 0; all
+  other rules unchanged.
+\item
+  For an edit 1 to 0, let R have \(\lambda\) roots and mark three
+  singleton leaves from three distinct types. Give this anchored triple
+  1; all other rules unchanged.
+\end{itemize}
+
+After the change either gadget has the required clean book pattern on
+two roots and one leaf from each type. Before the change, suppose a book
+hub pair consists of two roots. Its n leaves must be distinct types
+(otherwise a repeated-type triple among the leaves, since \(n\ge 3\), is
+an edge). In the insertion gadget t's sole type is missing from the
+pair's neighborhood. In the deletion gadget using all types includes the
+forbidden marked leaf triangle. If precisely one hub is a root, its
+neighbor leaves for book purposes are only roots, and any two of those
+with the leaf hub create an extra edge (or no such neighbors exist when
+that leaf is t). Finally two leaf hubs have no root-neighbors. An outer
+leaf of either hub type is impossible because together with that hub and
+any other outer leaf it creates an extra edge. Two outer leaves of the
+same type are also impossible. Thus for same-type hubs there are at most
+n-1 usable types. For distinct-type hubs, once their types are excluded,
+only the unique third marked leaf in the deletion gadget could be a
+neighbor. This excludes an induced book in either gadget.
+
+\section{V. Three-uniform, binary, six
+vertices}\label{v.-three-uniform-binary-six-vertices}
+
+If some \(|A_c|\leq 2\), \(\Gamma_c\) has four
+universal vertices; the gluing II applies. The gadget proof in IV only
+used \(m\ge 5\) and so works here. Otherwise the two disjoint \(A_c\)
+both have size three and partition H. For a batch over old anchors of
+color c, use precisely c as the mixed default. Any spanning H in this
+amalgam must have every \(\Gamma_c\)-universal vertex (in particular the
+three vertices of \(A_{1-c}\)) among the anchor vertices: a universal
+vertex left on one exclusive side must have an edge to the other
+exclusive side, which the mixed coloring forbids. Therefore the entire
+anchor is the triple \(A_{1-c}\) from H. That triple contains a
+(1-c)-monochromatic pair and has color 1-c, whereas the actual anchor
+has color c.~This contradiction proves the gluing. Process the colors in
+separate batches. For the target b take e=\(A_b\), a b-colored triple,
+which avoids \(T_{1-b}\); the twin-avoidance gadget finishes both
+directions. No search on six-vertex targets is used.
+
+\section{VI. Three-uniform, binary, at most five
+vertices}\label{vi.-three-uniform-binary-at-most-five-vertices}
+
+Nonconstant H has at least four vertices. On four vertices the one-edge
+and three-edge types have a safe color. For the two-edge type, use a
+bit-labeled linear order of size \(\lambda\) with \(\lambda\) vertices
+of either bit in every open interval, and let a triple's bit be that of
+its first vertex. A four-set has 0,1,3 or 4 edges. Given a changed
+triple, insert a point between its first and second vertices of the
+opposite bit to its first vertex; the untouched edge count is 1 or 3 and
+the desired change makes it two. Among \(\lambda\) candidates fewer than
+\(\lambda\) spoil another triple through a fixed pair of the three
+anchors.
+
+For five vertices with no safe color, relabel an all-edge pair as
+\{0,1\} and an all-nonedge pair as \{2,3\}. Their stars are disjoint and
+leave four triples unspecified. Exhaust the 16 choices, reducing masks
+under all 120 permutations; the seven distinct canonical types are
+listed in the certificate below. For each choose an order-rule whose
+value depends only on the weak order of three rational tags in spatial
+order. Every open spatial interval contains \(\lambda\) vertices of
+every tag. Such an order can be built using eventually-(0,0) sequences
+in the lexicographically ordered alphabet \(\mathbb{Z}\times\lambda\),
+themselves ordered lexicographically. Assign tags by mapping the
+positive integer coordinate of the last nonzero entry onto
+\(\mathbb{Q}\); other cases can be assigned arbitrarily. For any \(u<v\), insert a positive last nonzero entry at an index after both
+supports and the first difference, with integer coordinate for the
+requested tag and second coordinate ranging over \(\lambda\); this gives
+\(\lambda\) points in the interval. There are no endpoints. Bit density
+for the four-vertex construction follows as well by mapping rational
+tags to the two bits surjectively.
+
+For each rule the certificate checks that no normalized weak order on
+five tags gives H before a flip. It also checks, for each of the 13 weak
+orders on the tags of a spatially ordered triple, that some
+five-position weak order extending it and containing the triple in
+designated positions produces H when that triple alone flips. Given an
+actually edited triple S, the prescribed five-tag weak order extends its
+tag values because \(\mathbb{Q}\) is dense without endpoints. Choose the
+other two points sequentially in their prescribed spatial slots with
+prescribed tags, avoiding any triple in \(\Delta\) through a previously
+fixed pair. Infinitely or transfinitely many candidates are available
+and fewer than \(\lambda\) are excluded, so this realizes the
+certificate witness in G'. The certificate below prints seven rows with
+coverage 8191=2¹³-1; no optimization/search is needed for verification.
+
+The separate file \texttt{verify-five.js} is the complete certificate
+verifier. Run \texttt{node\ verify-five.js} from the source directory;
+the expected output is seven rows, each with coverage 8191. Table 1
+gives the masks used by the verifier.
+
+\begin{longtable}[]{@{}cc@{}}
+\toprule\noalign{}
+Canonical target mask & Rule mask \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+7 & 4123 \\
+15 & 73 \\
+31 & 4283 \\
+79 & 302 \\
+87 & 111 \\
+95 & 67 \\
+223 & 3502 \\
+\end{longtable}
+
+\emph{Table 1. The seven five-vertex exceptions and their weak-order
+rules.}
+
+\section{Comparison with the source}\label{comparison-with-the-source}
+
+\href{https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/infinite-inducedsaturated-graphs/E056015406BEFB0C1AD3FCC9D1C03BA9}{Bonamy--Groenland--Johnston--Morrison--Scott,
+Infinite induced-saturated graphs}, published online 24 March 2026, DOI
+10.4153/S0008414X26102132, Theorem 1.1 settles binary graphs, Conjecture
+8.5 asks the hypergraph analogue, and the final paragraph of §8 asks
+analogous uncountable questions. Their §4 Lemma 4.1 and Observations
+4.3--4.4 supply the graph twin-blowup, separator gluing and clean
+selection ideas; this proof extends those techniques to triple anchors,
+with the arity-four overlap, asymmetric-twin and book constructions,
+anchored gluing on six vertices, and a small weak-order certificate on
+five. The free amalgamation language agrees with
+\href{https://arxiv.org/abs/1606.07979}{Hubička--Nesetril, All those
+Ramsey classes}, Definition 2.1, without applying a Ramsey theorem. The
+displayed Conjecture 8.5 omits the adjective H-free, which is required
+by the stated analogue of their main theorem and explicitly holds here.
+This is not a proof of the separate k=2 multicolor Conjecture 8.6, or of
+tournament Conjecture 8.4. The finite verification involves only targets
+on five vertices; the larger cases are constructive.
+
+\textbf{AI tools used:} ChatGPT
+
+\end{document}

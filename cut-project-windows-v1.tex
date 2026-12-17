@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={requirebuzz}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\author{requirebuzz}
+\date{}
+
+\title{Which cut-and-project schemes are rectifiable\\ for every regular window?}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a Euclidean cut-and-project scheme with physical dimension $d$ and
+internal dimension $k\ge 1$. All its regular windows give sets bi-Lipschitz
+equivalent to lattices if and only if the subgroup of physical periods
+has rank $d-1$. Otherwise every open ball in internal space contains a
+regular window producing a nonrectifiable set. Its boundary avoids the
+internal projection of the lattice and lies in a countable union of
+spheres together with one point. For $k\ge2$ its interior can be connected.
+The proof encodes finite tests for stretching by interpolating at finitely
+many internal coordinates, keeping the cut fixed throughout.
+\end{abstract}
+
+\section{A criterion for a fixed cut}
+
+Let $\Gamma$ be a full lattice in $E\times H=\R^d\times\R^k$, where
+$d,k\ge 1$. Write $\gamma=(x_\gamma,y_\gamma)$, assume that
+$\gamma\mapsto x_\gamma$ is injective on $\Gamma$, and suppose that
+$Y=\{y_\gamma:\gamma\in\Gamma\}$ is dense in $H$. Put
+\[
+ P=\{x:(x,0)\in\Gamma\},\qquad r=\rank P,\qquad h=d-r.
+\]
+A \emph{regular window} is a compact set $W\subset H$ with nonempty
+interior such that $W=\overline{\intr W}$ and $|\partial W|=0$.
+We use $|\cdot|$ for Euclidean volume or norm, as appropriate. Write
+\[
+ \Lambda(W)=\{x_\gamma:\gamma\in\Gamma,\ y_\gamma\in W\}.
+\]
+A set is \emph{rectifiable} if it is bi-Lipschitz equivalent to $\Z^d$,
+or equivalently to some full lattice in $E$. We say that a map is
+$L$-bi-Lipschitz if its distance ratios lie in $[1/L,L]$.
+
+\begin{theorem}\label{main}
+For the fixed scheme above, $h\ge1$. Every regular window gives a
+rectifiable set if and only if $h=1$. If $h\ge2$, then inside any
+prescribed open ball of $H$ there is a regular window $W$ with
+$\Lambda(W)$ nonrectifiable, $\partial W\cap Y=\varnothing$, and
+$\partial W$ contained in a countable union of $(k-1)$-spheres and one
+point. If $k\ge2$, the window can also have connected interior.
+\end{theorem}
+
+Haynes \cite[Theorems 1 and 3]{H} constructed a planar counterexample
+with one internal coordinate, choosing a totally irrational plane and a
+window with countable boundary. The example does not persist for all
+window shapes: in the planar graph model with slopes not both rational,
+finite unions of bounded intervals of positive total length give
+rectifiable sets \cite[Theorem 29]{HI}. Coronel \cite[Main Theorem]{C}
+treats nondegenerate compact intervals in codimension one in arbitrary
+physical dimension. Our quantifier is different: the scheme is given,
+and the window may vary. We make no claim of nonrectifiability for
+convex or smoothly bounded windows.
+
+We give the finite stretching argument in all physical dimensions,
+following the planar argument of \cite[Lemma 5 and Proposition 7]{H}.
+The test will use a pattern depending on only two physical coordinates.
+When $h\ge2$ these can be chosen so that the pattern is constant on
+each coset of $P$. This makes every finite labeling arising from the
+pattern consistent at repeated internal coordinates.
+
+\section{Counting and the case of one active direction}
+
+The subgroup $P$ is discrete, so $r=\dim\operatorname{span}_{\R} P\le d$.
+If $r=d$, the finitely generated torsion-free group $Y$, a quotient of
+$\Gamma$ with kernel of rank $d$, has rank $k$. Its $k$ generators must
+span $H$ by density and hence form a real basis. Their integer span is
+discrete, a contradiction.
+
+For any bounded internal set $A$, the set $\Lambda(A)$ is uniformly
+discrete: differences with physical length at most one have internal
+coordinate in $A-A$, leaving only finitely many lattice differences.
+Injectivity excludes zero physical length for every nonzero difference.
+In particular, unit physical boxes contain uniformly bounded counts.
+
+\begin{lemma}\label{equid}
+For bounded $A\subset H$ with null boundary and axis-parallel physical
+boxes $B$ whose shortest side tends to infinity,
+\[
+ \frac{\#(\Lambda(A)\cap B)}{|B|}
+       \longrightarrow \frac{|A|}{\covol\Gamma}
+\]
+uniformly in the position of $B$.
+\end{lemma}
+\begin{proof}
+Choose $\phi\in C_c(E)$ nonnegative with integral one, and
+$g\in C_c(H)$. Periodize $\phi\otimes g$ over $\Gamma$ to obtain a
+continuous function on the quotient torus with normalized integral
+$\int g/\covol\Gamma$. Its averages along $(-x,0)$ for $x\in B$
+converge to this value uniformly in the starting point. Indeed, a torus
+character trivial on $E$ would give an internal character trivial on
+the dense subgroup $Y$. Thus each nonconstant character averages to
+zero in the limit, by integrating in a coordinate with nonzero
+frequency. Uniform approximation by trigonometric polynomials suffices.
+
+Starting at the origin, the integral over $B$ is
+$\sum_{\gamma}g(y_\gamma)\int_B\phi(x_\gamma-x)\,dx$.
+Replacing the integral by $\ind_B(x_\gamma)$ costs $o(|B|)$: only
+a fixed-width boundary strip matters, covered by $O(|B|/\ell)$ unit
+boxes for shortest side $\ell$ large. Use the uniform count bound for
+$\supp g$. Sandwich $\ind_A$ between continuous compactly supported
+functions with arbitrarily small integral difference to finish.
+\end{proof}
+
+In particular every regular window yields a Delone set: relative
+denseness follows by applying Lemma~\ref{equid} to an interior ball.
+Physical invertible linear changes preserve all the hypotheses and
+rectifiability, and Lemma~\ref{equid} holds in the new coordinates with
+the corresponding covolume.
+
+Suppose $h=1$. Following the strip idea in \cite[Proposition 2.4]{C},
+choose physical coordinates with $P=\{0\}\times\Z^{d-1}$. Enumerate
+the representatives in $\R\times[0,1)^{d-1}$ as $u_j=(s_j,t_j)$,
+$j\in\Z$, in order of increasing $s_j$, breaking ties arbitrarily.
+There are finitely many representatives in every bounded strip segment.
+Relative denseness and periodicity give representatives in both directions
+with bounded successive gaps in $s$. Packing bounds give at most $C(T+1)$
+representatives over an interval of length $T$. Consequently for a
+fixed $C'$,
+\[
+ |s_i-s_j|\le C'|i-j|,\qquad |i-j|\le C'(|s_i-s_j|+1).
+\]
+The bijection $u_j+(0,n)\mapsto(j,n)$ is bi-Lipschitz: the bounded
+$t_j$ give distance comparisons up to additive constants, absorbed
+by uniform separation on each side. This includes $d=1$.
+
+\section{A finite stretching test}\label{stretch}
+
+For $d\ge2$, divide $[0,1]\times[0,1/N]^{d-1}$ into $N$ consecutive
+closed cubes $S_i$ of side $\sigma=1/N$, with disjoint interiors.
+Mark the points of mesh $\sigma/M$ in every coordinate. A row consists
+of the marks with given last $d-1$ coordinates.
+
+\begin{lemma}\label{row}
+Given $L\ge1$, $c>0$ and $d\ge2$, there exist an integer $M\ge2$,
+$\beta>0$ and $N_0$ such that for all $N\ge N_0$ the following holds.
+If an $L$-bi-Lipschitz homeomorphism $f:\R^d\to\R^d$ satisfies
+\[
+ \big|\,|f(S_{i+1})|-|f(S_i)|\,\big|\ge c\sigma^d\quad (1\le i<N),
+\]
+then some consecutive marks $a,b$ of one row satisfy
+\[
+ |f(b)-f(a)|/|b-a|\ge(1+\beta)|f(e_1)-f(0)|.
+\]
+\end{lemma}
+\begin{proof}
+Rotate the target so $f(e_1)-f(0)=z e_1$, $1/L\le z\le L$.
+Suppose the conclusion fails, so every segment between marks in a row
+stretches by at most $(1+\beta)z$, by subdivision. For a mark $x\in S_i$,
+$i<N$, put $v=f(x+\sigma e_1)-f(x)$ and call this step bad if
+$v_1\le(1-\lambda)z\sigma$, for $0<\lambda<1/2$ to be chosen.
+
+If every $S_i$, $i<N$, contains a bad step starting at a mark, take one
+per cube and group by row and parity of $i$. Some group contains
+$t\ge(N-1)/(2D)$ such steps, $D=(M+1)^{d-1}$. Their interiors are
+disjoint along the row. Summing first components there, and allowing
+$2L\sqrt{d-1}/N$ for the transverse endpoint displacements, gives
+\[
+ z\le z\big(1+\beta-(\lambda+\beta)t/N\big)+2L\sqrt{d-1}/N.
+\]
+This is impossible for $\beta=\lambda/(32D)$ and $N$ large:
+$(\lambda+\beta)t/N\ge\lambda/(4D)$ whereas
+$\beta+2L^2\sqrt{d-1}/N<\lambda/(4D)$.
+
+Thus all steps from the marks of some $S_i$ are good. Squaring the
+norm and using $|v|\le(1+\beta)z\sigma$ gives
+$|v-z\sigma e_1|\le 3L\sqrt{\lambda}\,\sigma$. By approximation at the
+nearest mark, for every $x\in S_i$,
+\[
+ |f(x+\sigma e_1)-f(x)-z\sigma e_1|
+ \le \theta\sigma,\qquad \theta=3L\sqrt{\lambda}+L\sqrt d/M.
+\]
+The sets $f(S_i)+z\sigma e_1$ and $f(S_{i+1})$ are within Hausdorff
+distance $\theta\sigma$. Each one-sided difference is within this
+distance of the other boundary, since a nearest point to an exterior
+point lies on the boundary. Pull each such neighborhood back by the
+respective global homeomorphism. The inverse is $L$-Lipschitz and the
+forward map increases volume by at most $L^d$, so the volume of their
+symmetric difference is at most
+\[
+ 2L^d\sigma^d\big[(1+2L\theta)^d-(1-2L\theta)_+^d\big].
+\]
+Choose $\lambda$ sufficiently small, then $M$ sufficiently large that
+this is less than $c\sigma^d$, and then choose $\beta,N_0$ as above.
+This contradicts the volume gap.
+\end{proof}
+
+Choose even $N\ge\max(N_0,1000)$ and $J$ with $(1+\beta)^J>L^2$.
+Starting with the unit segment from $0$ to $e_1$, build the marked
+array just described. At every step take \emph{all} consecutive pairs
+in all rows as base segments for copies of the next array. Use positive
+transverse directions, rescaling by the base length. Stop after $J$
+levels. There is no global $L$-bi-Lipschitz homeomorphism satisfying
+the indicated volume gaps at all levels, with each gap scaled by
+the cube volume. Otherwise Lemma~\ref{row} selects a branch whose
+stretch starts at least at $1/L$ and is multiplied by at least
+$1+\beta$ in each of $J$ steps, exceeding $L$.
+
+\begin{lemma}\label{discrete}
+Given also $b>0$, there is $s_*>0$ such that the following holds.
+Scale the entire finite array by $s\ge s_*$. If a locally finite
+$\Lambda\subset\R^d$ has covering radius at most $b$ and
+\[
+ \big|\#(\Lambda\cap S)-\#(\Lambda\cap S')\big|\ge c |S|
+\]
+for all consecutive cubes in each resulting array, then there is no
+$L$-bi-Lipschitz bijection $\Lambda\to\Z^d$.
+\end{lemma}
+\begin{proof}
+Otherwise take examples at $s_n\to\infty$ and normalize the bijections
+by a target lattice translation to send a point of norm at most $b$
+to zero. Rescale both sides by $1/s_n$. The new domains
+$X_n=s_n^{-1}\Lambda_n$ and targets $Z_n=s_n^{-1}\Z^d$ have covering
+radii tending to zero. Extend each coordinate of each map and inverse
+separately by the formula $\inf_v(u(v)+L|x-v|)$ for a scalar function
+$u$. The resulting maps have Lipschitz constant at most $\sqrt d L$
+and are locally uniformly bounded by normalization. A common subsequence
+converges locally uniformly in both directions. Approximate any pair
+of points by domain points to recover the original Lipschitz bound
+$L$ for each limit. Approximating a point and then passing to the limit
+in both compositions shows that the limits are mutual inverses $f,f^{-1}$.
+
+For an unscaled closed cube $S$, let $S^{-\eta}$ be its closed inner
+cube with faces inset by $\eta>0$. For large $n$, every point of
+$Z_n\cap f(S^{-\eta})$ has inverse in $S$, by convergence of the inverse
+maps. All images of $X_n\cap S$ lie within $\eta$ of $f(S)$.
+The images under $f$ of cube boundaries have measure zero by
+Lipschitz continuity. Thus the lower bound by grid counting tends,
+after multiplication by $s_n^{-d}$, to $|f(S^{-\eta})|$. For the upper
+bound, attach disjoint half-open grid cells of side $1/s_n$ to the image
+points. Their union lies in the $2\eta$-neighborhood of $f(S)$ for large
+$n$. Letting $\eta\downarrow0$ yields
+$s_n^{-d}\#(\Lambda_n\cap s_n S)\to |f(S)|$.
+This forces all the forbidden volume gaps for $f$.
+\end{proof}
+
+\section{A pattern invariant under physical periods}
+
+Suppose $h\ge2$. Change physical coordinates so that $P$ is contained
+in the last $r$ directions. The first two coordinates will encode the
+whole test. For scale $s$ write
+\[
+ \ell_j=s(NM)^{1-j},\qquad \sigma_j=\ell_j/N
+\]
+for the base and cube side at level $j$. Every base starts in
+$\ell_j\Z^d$, by induction on the mesh. In particular, as $N$ is even,
+$\lfloor x_1/\sigma_j\rfloor$ is odd in the interior of the even-numbered
+cubes of every level-$j$ array, numbering from one. Define
+\[
+ \begin{split}
+ T_j&=\{x:\lfloor x_1/\sigma_j\rfloor\text{ is odd}\},\\
+ B_j&=\{x:\dist(x_2,\ell_{j+1}\Z)\le2\sigma_{j+1}\}\quad (j<J),
+ \qquad B_J=\varnothing,\\
+ E_*&=\bigcup_{j=1}^J\left[\left(\bigcap_{i<j}B_i\right)\cap
+                     (T_j\setminus B_j)\right].
+ \end{split}
+\]
+In particular $E_*+P=E_*$. Every level-$j$ cube lies in $B_i$ for
+$i<j$: its second coordinate differs from a level-$i$ marked row by at
+most $\sigma_{i+1}+\cdots+\sigma_j<2\sigma_{i+1}$. Off $B_j$ the
+pattern there is consequently $T_j$.
+
+On a level-$j$ cube $S$, the pattern differs from the constant
+even-cube label only inside a union of boxes whose volumes sum to at
+most $0.05|S|$. Indeed use the two end strips of width $0.02\sigma_j$
+in the first direction. If $j<J$, also cover $B_j\cap S$ by at most
+$M+1$ slabs centered at levels in $\ell_{j+1}\Z$, with half-width
+$3\sigma_{j+1}$ and clipped to $S$. The second-coordinate endpoints
+of $S$ are multiples of $\ell_{j+1}$, so the total relative volume
+of these slabs is at most $6(M+1)/(NM)\le9/N$.
+For this fixed finite test all the covering boxes have shortest side
+tending to infinity with $s$.
+
+\section{Interpolation and the final window}
+
+Let $U$ be the prescribed open internal ball. We specify disjoint
+regions $A_n$ tending to a single point $p$ and an optional background
+ball $B_0$. All lie in a fixed compact subset of $U$. The \emph{carrier}
+for stage $n$ is $C_n=A_n\setminus\overline{B_0}$. It has positive
+measure and null boundary. There are closed balls $I_{n+1}$ about $p$
+containing all later $\overline{A_m}$, $m>n$, such that
+\[
+ |I_{n+1}|\le |C_n|/100 .
+\]
+Take $I_1$ a sufficiently small closed ball about $p$ in $U$. Require
+$\overline{A_n}\subset\intr I_n\setminus\{p\}$ and choose $I_{n+1}$
+disjoint from $\overline{A_n}$, with radius at most half that of $I_n$.
+
+For $k=1$ take $B_0=\varnothing$, $p\notin Y$ and arbitrary nonempty
+open balls $A_n$ satisfying these containments. For $k\ge2$ take an
+open ball $B_0$ compactly contained in $U$, choosing its radius so
+$\partial B_0\cap Y=\varnothing$, possible by countability. Fix
+$p\in\partial B_0$. Center $A_n$ at a point of $\partial B_0$ different
+from $p$ and inside $\intr I_n$, with small enough positive radius.
+Such points exist since $k\ge2$. Now $A_n\cap B_0$ and $C_n$ are both
+nonempty open sets. In either construction we choose $I_{n+1}$ only
+after $C_n$ is known.
+
+\paragraph{One stage.}
+Suppose finite unions of open balls $U_m$, $\overline{U_m}\subset A_m$,
+are fixed for $m<n$. Let
+\[
+ U_{\rm old}=B_0\cup\bigcup_{m<n}U_m,\qquad
+ a=|C_n|/\covol\Gamma,\qquad c=a/2.
+\]
+Use the test with $L=b=n$ and this $c$. First fix the array parameters,
+then take $s\ge s_*$ large enough that the count errors in
+Lemma~\ref{equid} for $U_{\rm old},C_n,I_{n+1}$ are at most $0.01a$
+times the box volume on all test cubes and all covering boxes.
+All three internal sets are fixed before choosing the scale.
+
+Look at lattice points whose physical coordinates lie in the union of
+the test cubes and whose internal coordinates lie in $C_n$. There are
+only finitely many. Mark an internal coordinate as selected if its
+physical coordinate belongs to $E_*$, and rejected otherwise. This is
+well-defined: equal internal coordinates give a difference in $P$ in
+physical space. We now build $U_n$ within $A_n$ containing the selected
+points and avoiding the rejected ones even in its closure.
+
+When $k=1$, use a small open ball around each selected point. When
+$k\ge2$, join each selected point to one fixed point in $A_n\cap B_0$
+by a polygonal path inside $A_n$ avoiding all rejected points. This
+is possible since a ball minus finitely many points is polygonally
+connected in these dimensions: an intermediate vertex can avoid the
+finitely many lines through an endpoint and a rejected point. Cover
+the compact paths by finitely many open balls centered on them with
+closures in $A_n$ missing all rejected points. In both cases choose
+radii with spheres avoiding $Y$, using countability before taking a
+finite subcover. The union of these balls is $U_n$; each component in
+the path construction meets $B_0$. The interpolation concerns only a
+finite set, not the volume of $U_n$.
+
+\paragraph{Simultaneous validity.}
+Set $O=B_0\cup\bigcup_{n\ge1}U_n$ and $W=\overline O$. Away from $p$
+the union is locally finite, so $\overline O\setminus O$ lies in
+the countable union of the constituent spheres and $\{p\}$, disjoint
+from $Y$. Thus $\Lambda(W)=\Lambda(O)$ and the boundary is null.
+For a test cube $S$ at stage $n$, the count from $U_{\rm old}$ is
+$|S|(|U_{\rm old}|/\covol\Gamma\pm0.01a)$, while the additional count
+from all later stages is between zero and $0.02a|S|$ by $I_{n+1}$.
+The new contribution at stage $n$, excluding $U_{\rm old}$, is
+exactly the count from $C_n$ with physical label one: outside $B_0$
+the earlier stages are disjoint from $A_n$, and no internal coordinate
+lies on $\partial B_0$. Thus for $\delta_S$ the even-cube indicator
+the discrepancy from $\delta_S a|S|$ is bounded by
+\[
+  (0.01+1.01\cdot0.05)a|S|<0.065a|S|.
+\]
+In particular there are selected points at every stage. The final
+difference on consecutive cubes is at least
+$(1-2\cdot0.065-2\cdot0.01-0.02)a|S|>c|S|$.
+
+The window is regular since $O$ is open and nonempty and
+$\overline{\intr W}=W$. When $k\ge2$, $O$ is connected and dense in
+$\intr W$, hence the latter is connected. If there were a bi-Lipschitz
+bijection to $\Z^d$, choose $n$ above both its bi-Lipschitz constant
+and the finite covering radius of $\Lambda(W)$. Stage $n$ contradicts
+Lemma~\ref{discrete}, proving Theorem~\ref{main}. The uniform density
+in Lemma~\ref{equid} still holds for this window: the scale-specific
+gaps used in the construction need not stay bounded away from zero.
+
+\begin{thebibliography}{9}
+\bibitem{H} A. Haynes, \emph{A cut-and-project set which is not
+bi-Lipschitz equivalent to a lattice}, \ax{2610.27640v1}.
+\bibitem{HI} A. Haynes, \emph{Planar cut-and-project sets with interval
+windows are bi-Lipschitz equivalent to lattices}, \ax{2611.26707v1}.
+\bibitem{C} D. Coronel, \emph{Bi-Lipschitz rectifiability of codimension-one
+cut-and-project sets with interval windows}, \ax{2612.23231v1}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

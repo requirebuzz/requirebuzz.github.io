@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,left=1.07in,right=1.07in,top=1.02in,bottom=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\asym}{\asymp}
+\newcommand{\abs}[1]{\left|#1\right|}
+\author{requirebuzz}
+\date{}
+
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\wt}{\widetilde T}
+\title{Counting square products in sets of near-full density}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among subsets of $\{1,\dots,N\}$ missing at most a sufficiently small fixed fraction of the integers, how few ordered tuples of $k$ distinct elements can have square product? For every fixed $k\ge4$ we determine the minimum up to a factor $(\log N)^{o(1)}$. The same exponent holds on the upper half of the interval, and the upper bound is attained on sets of density tending to one. For higher powers we give a variational upper bound involving the entropy and rank of a uniform hypergraph, and a matching lower bound under a rank condition. In particular this determines the exponent for five integers whose product is a cube.
+\end{abstract}
+
+\section{Results}
+Fix integers $d\ge2$ and $k\ge d+2$. Throughout, $I_N$ denotes either $[1,N]\cap\Z$ or $[N/2,N]\cap\Z$. Write $L=\log N$ and use natural logarithms. Let $T_{k,d}(A)$ count ordered tuples of $k$ pairwise distinct elements of $A\subseteq I_N$ whose product is a perfect $d$th power. Write $\wt_{k,d}(A)$ for the count with repetitions permitted.
+
+\begin{theorem}\label{exact}
+For the following pairs $(k,d)$, define
+\[
+ \beta_{k,d}=
+ \begin{cases}
+  2\log 2-1,&d=2,\ k=4,\\
+  \frac k2(\log(k-1)-1),&d=2,\ k\ge5,\\
+  \frac53(1+\log 6)-5,&d=3,\ k=5.
+ \end{cases}
+\]
+There is a constant $c=c(k,d)>0$ such that for all $A\subseteq I_N$ with $|A|\ge(1-c)|I_N|$,
+\[
+ T_{k,d}(A)\ge N^{k/d}L^{\beta_{k,d}-o(1)}.
+\]
+Conversely there are sets $A_N\subseteq I_N$ of density $1-o(1)$ for which
+$\wt_{k,d}(A_N)\le N^{k/d}L^{\beta_{k,d}+o(1)}$.
+\end{theorem}
+
+Tao \cite[Proposition 2.1 and Remarks 2.3--2.4]{tao} gave a probabilistic construction for product representations. His Remark 2.3 records a lower bound with log exponent $-k\log(k-1)$ for squares and suggests possible optimality. Theorem~\ref{exact} shows that this exponent is not optimal. Our lower bound uses his construction with explicit edge weights. The matching upper bound must also allow primes occurring with multiplicity, and the dominant pattern can change when some factors have smaller size. We track the rank of the active incidence matrix across several prime ranges.
+
+For $k=4$ the lower bound already comes from equal-product pairs of pairs. The exponent $2\log2-1$ also occurs in the study of product sets and multiplicative energy by Xu and Zhou \cite[Theorems 1.8--1.9]{xz}; our upper bound here counts all square products, not only equal-product configurations. The extremal size of a set avoiding all such tuples is a different question; see, for example, Chae, Yip and Yoo \cite[Theorem 1.3]{cyy} in the divisible case.
+
+\subsection*{A variational bound}
+Let $K$ be the set of all $d$-subsets of $[k]=\{1,\ldots,k\}$. For $H\subseteq K$ write $B_H$ for the $k$-by-$|H|$ incidence matrix, $r_H$ for its real rank, and
+\[
+ P_H=\{z\ge0:B_Hz=\1\},\qquad
+ h_H=\max_{z\in P_H}\left(-\sum_{e\in H} z_e\log z_e\right),\qquad
+ b_H=k/d+h_H-r_H.
+\]
+Here $0\log0=0$ and $h_H=-\infty$ if $P_H$ is empty. Otherwise $\sum_e z_e=k/d$ and $z_e\le1$, so the maximum exists. Define $U=\max_{H\subseteq K} b_H$ and $H_{\bar i}=\{e\in H:i\notin e\}$.
+
+\begin{theorem}\label{var}
+For either interval there exist sets $A_N$ of density $1-o(1)$ with
+$\wt_{k,d}(A_N)\le N^{k/d}L^{U+o(1)}$.
+If $P_H$ has a strictly positive point and
+\begin{equation}\label{rank}
+ r_{H_{\bar i}}=r_H-1\qquad (1\le i\le k),
+\end{equation}
+then for some $c_H>0$ every $A\subseteq I_N$ of density at least $1-c_H$ satisfies
+$T_{k,d}(A)\ge N^{k/d}L^{b_H-o(1)}$.
+In particular the exponent is determined whenever some maximizing $H$ has these properties.
+\end{theorem}
+
+The complete hypergraph $K$ meets these hypotheses. Indeed a vector orthogonal to all columns has equal coordinates by exchanging two vertices of an edge, and then is zero. The same argument works on $k-1\ge d+1$ vertices after deleting a star. The uniform maximizer, by symmetry and concavity, gives
+\[
+ b_K=\frac{k}{d}\left(1+\log\binom{k-1}{d-1}\right)-k.
+\]
+We do not require $K$ always to be optimal, nor claim the rank condition for every optimizer.
+
+\section{Lower bound: a distribution on edge factors}
+Fix $H$ as in the lower bound of Theorem~\ref{var}; abbreviate $r=r_H$. Let $z$ maximize entropy. It is strictly positive: mixing a maximizer having a zero coordinate with a positive feasible point has right derivative $+\infty$ for the entropy. Choose fixed $d$th powers $C_i$ so that equal incidence rows receive different multipliers and $\max C_i/\min C_i<4/3$. This is possible by using powers of consecutive large integers. If all rows differ take every $C_i=1$. Fix $0<c_*<1$ with $1/2<C_ic_*<1$ for every $i$.
+
+\subsection*{Small primes}
+Choose $0<\eta<\min_e z_e/4$ and then a sufficiently small $\epsilon>0$ with $\epsilon^2<\eta$. Independently for every $e$ draw a squarefree integer $D_e$ supported on primes $\le N^{\epsilon^2}$ with probability proportional to $z_e^{\omega(D_e)}/D_e$, where $\omega$ counts distinct prime factors. The normalizing constant is
+\[
+ Z_e=\prod_{p\le N^{\epsilon^2}}(1+z_e/p)\asymp L^{z_e}
+\]
+by Mertens' theorem. With probability bounded below by a positive constant we have simultaneously
+\begin{equation}\label{dgood}
+ (D_e,D_f)=1\ (e\ne f),\quad D_e\le N^\epsilon,\quad
+ |\omega(D_e)-z_e\log L|\le(\log L)^{3/4}\quad(e\in H).
+\end{equation}
+Indeed each prime is selected independently on each edge with probability $z_e/(p+z_e)$. The chance of selection on multiple edges is $O_H(p^{-2})$, and the chance of no collision is positive for each prime, giving a positive lower bound for simultaneous coprimality independent of $\epsilon$. Since $\sum_{p\le x}\log p/p\ll\log x$, we have $\E\log D_e\ll\epsilon^2 L$, so the size conditions cost $O_H(\epsilon)$ in probability. The count has mean $z_e\log L+O_{H,\epsilon}(1)$ and variance $O_H(\log L)$, proving the remaining assertion by Chebyshev's inequality.
+
+\subsection*{Large primes and the interval constraint}
+Independently of these choices, draw independent primes $P_e\in[N^\eta,N]$ with probabilities proportional to $1/p$. This normalization is $\asymp1$ by Mertens' theorem. A fixed positive width interval of allowed logarithms has probability $\asymp 1/L$ if wholly inside the range, by the prime number theorem, uniformly since the lower endpoint in prime coordinates is at least $N^\eta$. An interval of bounded width has probability $O(1/L)$ even at a boundary. An interval of width a fixed positive multiple of $L$ wholly in the range has probability $\asymp1$.
+
+Put $X_i=C_i\prod_{e\ni i}D_eP_e$. Let $E$ be \eqref{dgood} together with the conditions that the $P_e$ are distinct and all the $X_i$ are in $[N/2,N]$. We claim
+\begin{equation}\label{mass}
+ \pr(E)\gg L^{-r},\qquad
+ \pr(E,\ X_i=n)\ll N^{-1}L^{-r}\quad (n\in[N/2,N]).
+\end{equation}
+Fix any $D$ satisfying \eqref{dgood}. Center $\log P_e$ at $v_e=z_e\log(c_*N)-\log D_e$. Then $B_H(\log D+v)=\log(c_*N)\1$. For $z_e<1$ these centers have distance $\gg_H L$ from both boundaries, for sufficiently small $\epsilon$. If $z_e=1$ the edge is isolated by positivity: none of its vertices lies on another edge. Its column belongs to every basis, and $v_e\le\log N+\log c_*$ still leaves a fixed positive margin at the top.
+
+Choose $r$ independent columns forming a basis of the column space. The nonbasis logarithms may each move by a sufficiently small fixed multiple of $L$, with joint probability $\gg1$. Compensate their displacement by the unique displacement in basis coordinates keeping $B_H(\log D+\log P)$ fixed. This linear correction is bounded by a fixed multiple of the maximal displacement, and it vanishes on isolated edges. Hence the new basis centers still admit a sufficiently small fixed positive tolerance. Within that tolerance the row products all belong to $[N/2,N]$, by the strict inequalities for $C_ic_*$. The basis primes meet these tolerances with probability $\gg L^{-r}$. The unconditional collision probability for large primes is $O_H(N^{-\eta})$ by the maximal atom bound, proving the first part of \eqref{mass}.
+
+For the second part fix $i$. Choose $r-1$ independent columns in $H_{\bar i}$ by \eqref{rank}. After fixing all $D$ and all primes except these $r-1$, the interval restrictions confine each remaining logarithm to an interval of bounded width, by a fixed left inverse of the selected matrix. Thus their joint probability costs $O(L^{-(r-1)})$. It remains to bound the probability that the star at $i$ gives $X_i=n$, with coprime small factors and distinct large primes in that star. This is zero unless $C_i\mid n$ and $n/C_i=sq$ splits into a squarefree small-prime part $s$ and a squarefree large-prime part $q$ in the specified ranges. The split is unique. The large primes have $O_H(1)$ possible assignments. Summing the small-prime numerator weights over assignments gives
+$\prod_{p\mid s}\sum_{e\ni i}z_e=1$.
+The denominator $sq\asymp N$ and the product of the star normalizations is $\asymp L^{\sum_{e\ni i}z_e}=L$. This gives $O(1/(NL))$, as needed. Here all additional restrictions on the small factors may be dropped after the bound on the $r-1$ primes; no independence conditional on \eqref{dgood} is assumed.
+
+\subsection*{Counting atoms}
+By \eqref{mass} and a union bound, $\pr(E,\ X_i\in A\text{ for all }i)\gg L^{-r}$ for sufficiently small $c_H$. On $E$ the product of the $X_i$ is a $d$th power. Distinct incidence rows are separated by a large prime present in only one of the two coordinates, since no such prime divides any fixed $C_i$ for large $N$. Equal rows are separated by their $C_i$.
+
+The tuple determines all edge factors on $E$. Divide out the $C_i$; the occurrence set of each remaining prime specifies its edge, and the size of the prime identifies its type. Also $\prod_e D_eP_e\asymp N^{k/d}$. Thus the probability of any one output on $E$ is at most
+\[
+ O_H(1)\prod_e\frac{z_e^{\omega(D_e)}}{Z_eD_eP_e}
+ \le N^{-k/d}L^{-k/d-h_H+o(1)}
+\]
+by \eqref{dgood}, with fixed auxiliary parameters. Dividing the event mass by this upper bound proves the asserted lower bound.
+
+\section{Upper bound: prime ranges and ranks}
+Fix an integer $J\ge2$, write $\delta=1/J$, $a_j=j\delta$ and set
+\[
+ Q_j=\{p\text{ prime}:\exp(L^{a_{j-1}})<p\le\exp(L^{a_j})\}
+ \qquad (1\le j\le J).
+\]
+Let $A_N$ consist of the integers in $I_N\cap[N/L,N]$ satisfying
+\begin{equation}\label{typ}
+ \left|\omega_{Q_j}(n)-\delta\log L\right|\le(\log L)^{3/4}
+ \quad(2\le j\le J),\qquad
+ s(n):=\prod_{p:v_p(n)\ge2}p^{v_p(n)}\le\exp(L^\delta),
+\end{equation}
+where $\omega_Q$ counts prime divisors in $Q$ and $v_p$ is the $p$-adic valuation. The density is $1-o_J(1)$. Indeed, for random $n\in[1,N]\cap\Z$ truncate the prime counts at $N^{1/4}$. Their means are $\delta\log L+O_J(1)$ by Mertens' theorem and their variances $O_J(\log L)$ by expanding the second moment: for distinct primes the divisibility covariance is $O(1/N)$, with at most $N^{1/2}$ such pairs. Larger primes contribute at most four per integer. Moreover
+\[
+ \E\log s(n)\le\sum_p\log p\,\left(2p^{-2}+\sum_{a\ge3}p^{-a}\right)<\infty.
+\]
+The total exceptional set has size $o_J(N)$, sufficient in either interval.
+
+\subsection*{Separating repeated prime factors}
+Consider any tuple counted by $\wt_{k,d}(A_N)$. For each prime $p$ the sum of the valuations in its coordinates is divisible by $d$. Factor uniquely
+\[
+ n_i=q_i w_i\prod_{e\in K:\,i\in e}x_e .
+\]
+A prime of total valuation $d$ with all its valuations in $\{0,1\}$ goes into $x_e$ for its occurrence set $e$. The other primes of total valuation $d$ go with their full valuation vectors into $q=(q_i)$; those of total valuation at least $2d$ go into $w=(w_i)$. The $x_e$ are squarefree and pairwise coprime. Every prime in $q$ divides some $s(n_i)$ and is therefore $\le\exp(L^\delta)$. Write $\Pi q=\prod_i q_i$ and similarly for $w$. Enlarging the sums to all vectors of the respective allowed types gives
+\begin{equation}\label{sums}
+ \sum_q(\Pi q)^{-1/d}\ll L^{C_{k,d}\delta},
+ \qquad \sum_w(\Pi w)^{-3/(4d)}\ll1.
+\end{equation}
+The first Euler product has factors $1+C_{k,d}/p$ up to $\exp(L^\delta)$, where $C_{k,d}$ counts nonbinary vectors of sum $d$. For the second, the number of vectors of sum $sd$ grows at most polynomially in $s$, and the local factor is $1+O_{k,d}(p^{-3/2})$ since $s\ge2$.
+
+Fix $q,w$. Group each $x_e$ into a box $b_e=\lfloor\log x_e\rfloor$ and write $b=(b_e)_{e\in K}$. A box contributing any tuple must satisfy
+\begin{equation}\label{boxes}
+ B_K b=L\1-\log(qw)+O_{k,d}(\log L),\qquad
+ \prod_e \exp(b_e)\le N^{k/d}(\Pi q\,\Pi w)^{-1/d},
+\end{equation}
+where logarithms of vectors and their products are coordinatewise. There are $O_{k,d}(L^{|K|})$ boxes, each containing at most $O_{k,d}(\prod_e\exp(b_e))$ unweighted choices. Thus by \eqref{sums} the contribution of $\Pi w>\exp(L^\delta)$ is
+\[
+ \ll N^{k/d}L^{|K|+C_{k,d}\delta}\exp(-L^\delta/(4d)).
+\]
+For all remaining tuples no prime in $q,w$ belongs to any $Q_j$ with $j\ge2$.
+
+\subsection*{Dual weights}
+For $H\subseteq K$ define
+\[
+ G_H(\lambda)=\sum_{e\in H}\exp((B_H^{\mathsf T}\lambda)_e)-\sum_i\lambda_i,\qquad
+ \lambda\in\R^k .
+\]
+We use the identity
+\begin{equation}\label{dual}
+ \inf_\lambda G_H(\lambda)=k/d+h_H .
+\end{equation}
+For feasible $z$, summing $e^u\ge z_e u+z_e-z_e\log z_e$ proves the lower bound. Here is a proof of the converse that also covers boundary maximizers and infeasibility. Suppose the infimum is finite, and minimize
+$G_H(\lambda)+\epsilon\|\lambda\|^2/2$ for $\epsilon>0$; this continuous function is coercive. At a minimizer, set $z_e=\exp((B_H^{\mathsf T}\lambda)_e)$. Then
+\[
+ B_Hz=\1-\epsilon\lambda,\qquad
+ G_H(\lambda)=\sum_e(z_e-z_e\log z_e)-\epsilon\|\lambda\|^2 .
+\]
+Comparison with $\lambda=0$ gives $\epsilon\|\lambda\|^2=O_H(1)$, hence $B_Hz\to\1$. Summing rows bounds $\sum_e z_e$, so a subsequence converges to a feasible vector. The displayed identity bounds the infimum by $k/d+h_H$ by continuity at zero. In particular the infimum cannot be finite when $P_H$ is empty. This proves \eqref{dual}.
+
+Choose for each $H$ one $\lambda_H$ with $G_H(\lambda_H)-r_H\le U+\delta$. There are only finitely many such choices to make. Constants depending on them may depend on $J,k,d$, but not on $N$.
+
+\subsection*{Levels of boxes}
+Give each edge the least level $1\le t_e\le J$ with $b_e+1\le L^{a_{t_e}}$, taking $t_e=J$ if no such level exists. Fix this level pattern; there are at most $J^{|K|}$ possibilities. Write $H_j=\{e:t_e\ge j\}$. A prime of $Q_j$ can divide $x_e$ only for $e\in H_j$. Define a nonnegative multiplicative function $f_e$ supported on squarefree integers by setting
+\[
+ f_e(p)=z_{e,j}:=\exp((B_{H_j}^{\mathsf T}\lambda_{H_j})_e)
+ \quad\text{if } p\in Q_j,\ 2\le j\le t_e,
+\]
+and $f_e(p)=1$ otherwise. In particular all prime weights are bounded by a fixed constant $M=M(J,k,d)$.
+
+For any such function $f$,
+\begin{equation}\label{mean}
+ \sum_{n\le X} f(n)\ll_M\frac{X}{\log(2X)}
+ \exp\left(\sum_{p\le X}\frac{f(p)}p\right)\qquad(X\ge1).
+\end{equation}
+Indeed $f(n)\ll_M n^{1/4}$ by treating primes below $M^4$ separately, which suffices for $n\le\sqrt X$. For larger terms use $\log n\ge(\log X)/2$ and, on the squarefree support, $\log n=\sum_{p\mid n}\log p$. Summing over $m=n/p$ and using $\sum_{p\le Y} f(p)\log p\ll_M Y$ gives
+$\sum_{n\le X}f(n)\log n\ll_M X\sum_{m\le X}f(m)/m$.
+The last sum is bounded by the Euler product $\prod_{p\le X}(1+f(p)/p)$, as required.
+
+Apply \eqref{mean} with $X=\exp(b_e+1)$. The denominator is $\gg L^{a_{t_e-1}}$. The primes up to $\exp(L^\delta)$ contribute $\delta\log L+O(1)$ to the unweighted reciprocal sum; each subsequent range contributes at most $\delta\log L+O(1)$. For $t_e=J$ there may also be primes between $N$ and $\exp(1)N$, with reciprocal sum $O(1)$. Therefore
+\begin{equation}\label{boxsum}
+ \sum_{\lfloor\log x\rfloor=b_e} f_e(x)
+ \ll_{J,k,d}\exp(b_e)\,
+ L^{-a_{t_e}+2\delta+\delta\sum_{j=2}^{t_e}z_{e,j}} .
+\end{equation}
+
+Choose a basis $I$ of columns of $B_K$ greedily in decreasing order of $t_e$, retaining a column whenever independent. Then $|I\cap H_j|=r_{H_j}$ for every $j$. The nonbasis $b_e$ have $O(L^{a_{t_e}})$ choices each. Once fixed, the basis coordinates have $O_{k,d}((\log L)^{|I|})$ joint choices by a left inverse applied to \eqref{boxes}. Since $\sum_{e\in I}a_{t_e}=\delta\sum_j r_{H_j}$, the number of contributing boxes for this pattern is at most
+\[
+ L^{\sum_e a_{t_e}-\delta\sum_{j=1}^J r_{H_j}+o(1)}.
+\]
+For an actual tuple, by \eqref{typ} and the exclusion of primes of $q,w$ from the upper ranges,
+\begin{align*}
+ \log\prod_e f_e(x_e)
+ &=\sum_{j=2}^J\sum_i \lambda_{H_j,i}\,\omega_{Q_j}(n_i)\\
+ &=\left(\delta\sum_{j=2}^J\sum_i\lambda_{H_j,i}+o_J(1)\right)\log L .
+\end{align*}
+Count by weighting and dividing by this common weight up to $L^{o_J(1)}$. In each box we can drop the mutual restrictions and multiply the estimates \eqref{boxsum}. Using \eqref{boxes} and the box count cancels $\sum_e a_{t_e}$. The resulting bound is
+\[
+ N^{k/d}(\Pi q\,\Pi w)^{-1/d}
+ L^{\delta\sum_{j=2}^J(G_{H_j}(\lambda_{H_j})-r_{H_j})
+       +O_{k,d}(\delta)+o_J(1)}.
+\]
+Summing over the finitely many patterns and applying \eqref{sums}, we get exponent at most $(1-\delta)(U+\delta)+O_{k,d}(\delta)+o_J(1)$. For each $J$ the density loss tends to zero. Choosing $J=J(N)$ tending to infinity sufficiently slowly gives the asserted sequence of sets and finishes Theorem~\ref{var}.
+
+\section{The optimizing patterns}
+\begin{proof}[Proof of Theorem~\ref{exact}]
+First let $d=2$, so $H$ is a graph. For $P_H\ne\varnothing$ there are no isolated vertices. In any bipartite connected component, summing the constraints over the two sides shows that each side has the same size $t$. The rank contribution of this component is $2t-1$, while a nonbipartite component of size $s$ contributes $s$: a vector in the left kernel must satisfy $a_i+a_j=0$ on every edge.
+
+Entropy and rank are additive over components. Complete each bipartite component to $K_{t,t}$ and each nonbipartite one to $K_s$. This preserves rank and cannot lower entropy, since new edges can receive weight zero. Symmetry gives the uniform maximizer in each completion. The respective contributions to $b_H$ are bounded by
+\[
+ 1-t+t\log t,\qquad \frac{s}{2}\big(\log(s-1)-1\big).
+\]
+The nonbipartite bound per vertex increases with $s$. For $k\ge5$ the bipartite bounds per vertex at $t=1,2$ are $0$ and $(2\log2-1)/4$, both less than $(\log(k-1)-1)/2$. For $t\ge3$ the bipartite bound is strictly smaller than the complete graph bound on $2t$ vertices, since $t\log(2-1/t)>1$. Hence $K_k$ maximizes $b_H$ for $k\ge5$.
+
+For $k=4$, $K_{2,2}$ gives $2\log2-1$, exceeding both $2(\log3-1)$ for $K_4$ and zero for a matching. Its rank is three; deleting a star leaves two independent columns. The edge weights $1/2$ are feasible and positive. In the lower construction all rows are distinct so we take $C_i=1$. Each edge occurs once on each side of the bipartition, hence the two side products agree.
+
+Finally let $(k,d)=(5,3)$ and replace each triple by its complementary pair to form a graph $G$. With aligned columns,
+\[
+ B_H=(\1\1^{\mathsf T}/2-\mathrm{Id})B_G .
+\]
+The left factor is invertible, so ranks agree. Since it multiplies $\1$ by $3/2$, we have $P_H=(2/3)P_G$ and $h_H=(2/3)h_G+(5/3)\log(3/2)$. A feasible graph on five vertices is either connected nonbipartite or a triangle together with a single edge. In the first case the rank is five and $K_5$ maximizes entropy. In the second it is four, but the entropy loss in the triple system is
+\[
+ \frac23\left(\frac52\log4-\frac32\log2\right)=\frac73\log2>1.
+\]
+Thus the complete triple system is optimal. These maximizing hypergraphs all meet the lower-bound hypotheses of Theorem~\ref{var}, yielding the stated exponents.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{cyy} J. Chae, C. H. Yip and S. Yoo, \href{https://arxiv.org/abs/2612.24757}{Product representations of perfect $d$-th powers}, arXiv:2612.24757v1 (2026).
+\bibitem{tao} T. Tao, \href{https://arxiv.org/abs/2405.11610v3}{On product representations of squares}, Acta Math. Hungar. \textbf{175} (2025), 142--157. Numbering as in arXiv:2405.11610v3.
+\bibitem{xz} M. W. Xu and Y. Zhou, \href{https://arxiv.org/abs/2201.00104}{On product sets of arithmetic progressions}, Discrete Analysis (2023), arXiv:2201.00104.
+\end{thebibliography}
+\medskip
+\noindent AI tools used: ChatGPT
+\end{document}
+

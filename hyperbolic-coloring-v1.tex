@@ -1,0 +1,471 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm,top=26mm,bottom=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={requirebuzz}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\intr}{\operatorname{int}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\setlength{\emergencystretch}{1em}
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\raggedbottom
+\author{requirebuzz}
+\date{}
+
+\newcommand{\HH}{\mathbb H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\boldsymbol d}
+\newcommand{\Fo}{F_{>0}}
+\title{Measurable colorings of distance graphs\\ on products of real hyperbolic spaces}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite product of real hyperbolic spaces of dimensions at least
+two, we transfer finite colorings on a countable subgroup to measurable
+colorings of the full distance graph without increasing the palette.
+This works for arbitrary forbidden positive distances in any $\ell^p$
+product metric, and for more general sets of distance profiles. We also
+identify the maximum upper density of a Borel independent set along
+right F{\o}lner sequences in affine coordinates. The proof applies
+one-dimensional spectral averaging to successive horizontal coordinates,
+keeping the remaining coordinates fixed.
+\end{abstract}
+
+\section{Two transfer statements}
+
+Write $G=\prod_{i=1}^k\HH^{m_i+1}$ with $k,m_i\ge1$, using upper
+half-space coordinates $(w,y)\in\R^{m_i}\times(0,\infty)$ in factor $i$.
+Let $\dd(x,x')$ be the vector of distances in the individual factors.
+For $D\subset[0,\infty)^k\setminus\{0\}$ join $x$ to $x'$ precisely when
+$\dd(x,x')\in D$. Assume that
+\[
+ D\subset\overline{D\cap(0,\infty)^k}.
+\]
+Choose a countable $D_0\subset D\cap(0,\infty)^k$ with
+$D\subset\overline{D_0}$, possible by second countability. No
+measurability of $D$ is needed. Let $F$ be the field of real numbers
+algebraic over
+$\Q(\cosh d_i:(d_1,\ldots,d_k)\in D_0,\ 1\le i\le k)$.
+It is countable, dense in $\R$, and closed under positive square roots.
+
+Use the affine group law $(w,y)(v,z)=(w+yv,yz)$ in each factor of
+$G$. Left translation preserves distances, by the formula
+\[
+ \cosh d((w,y),(v,z))=\frac{|w-v|^2+y^2+z^2}{2yz}.
+\]
+Write $e$ for the identity and $\Gamma=\prod_i(F^{m_i}\rtimes\Fo)$.
+The measure $\rho$ given by the product of $dw\,dy/y$ is right Haar
+by change of variables. It has the same null sets as product hyperbolic
+volume, but the two measures are not proportional.
+
+\begin{theorem}\label{color}
+For every positive integer $q$, the following are equivalent:
+\begin{enumerate}
+\item $\Gamma$ has a proper $q$-coloring for the profiles in $D_0$.
+\item $G$ has a proper $q$-coloring for $D$.
+\item $G$ has such a coloring with classes measurable for completed
+product hyperbolic volume.
+\end{enumerate}
+\end{theorem}
+
+Thus ordinary and measurable chromatic numbers agree, writing infinity
+when there is no finite palette. For one factor this applies to every
+set of positive forbidden distances. For an $\ell^p$ product metric,
+$1\le p\le\infty$, any profile of positive norm is a limit of strictly
+positive profiles of the same norm: perturb all components upward and
+rescale. Thus the hypothesis holds for arbitrary positive forbidden
+distances in each such metric.
+
+Let $\beta$ be the largest probability of occupying $e$ under a
+$\Gamma$-invariant law on $\{0,1\}^{\Gamma}$ supported on configurations
+independent for $D_0$. The left action is
+$(g\omega)(x)=\omega(g^{-1}x)$. The maximum exists by weak compactness:
+independence is closed, invariance is a closed condition, and the empty
+configuration is admissible.
+
+\begin{theorem}\label{mass}
+Let $K_n\subset G$ be compact with $\rho(K_n)>0$. Suppose that
+$\rho(K_n a\triangle K_n)/\rho(K_n)\to0$ for every $a\in G$. Then
+\[
+ \beta=\max_{\substack{A\subset G\ {\rm Borel}\\
+                   A\ {\rm independent\ for}\ D}}
+        \limsup_{n\to\infty}\frac{\rho(A\cap K_n)}{\rho(K_n)} .
+\]
+\end{theorem}
+
+One choice takes the product of boxes $|w|_\infty\le e^{3n}$,
+$|\log y|\le n$. Right multiplication by a fixed element shifts
+$\log y$ by a constant and changes $w$ by $O(e^n)$ on each box,
+so the proportion lost tends to zero. The theorem concerns this side
+of the group law and this Haar measure, not densities in hyperbolic
+metric balls.
+
+Voronov \cite[Theorem 5]{V} proved the color transfer on $\HH^2$ for
+one distance. We use his continuous-vector and singular-spectrum
+arguments \cite[Lemmas 6 and 7]{V} and adapt his Proposition 8.
+A scalar dilation cannot move a horizontal vector between nearby
+directions when $m_i>1$. We instead average in one horizontal coordinate
+at a time. This introduces a degeneracy in the mixed derivative, which
+we remove without continuity in the frozen directions. The final
+density-point argument follows the idea of Davies \cite[Lemma B.1]{D}
+in the Euclidean setting and its hyperbolic use in \cite{V}.
+
+\section{The countable model and the spectral input}
+
+Suppose first that item 1 of Theorem~\ref{color} holds. The proper
+colorings of $\Gamma$ for $D_0$ form a nonempty compact metrizable
+shift space $\Omega$, since each edge excludes a clopen cylinder.
+The countable group $\Gamma$ is solvable, hence amenable as a discrete
+group. Averaging one orbit therefore gives an invariant probability
+$\PP$ on $\Omega$. For Theorem~\ref{mass} use instead the space of
+independent configurations and a maximizing invariant probability.
+
+In either case put $\pi_g u(\omega)=u(g^{-1}\omega)$ on
+$\cH=L^2(\Omega,\PP;\mathbb C)$, taking inner products linear in the
+first entry. For a color let $u$ indicate its occurrence at $e$, or
+for independence let $u$ indicate occupancy there. Define
+\[
+ S_*=\{s\in\Gamma:\dd(e,s)\in D_0,\ 
+       \text{every horizontal coordinate of }s\text{ is nonzero}\}.
+\]
+Since $\pi_s u$ is the corresponding indicator at $s$, we have
+\begin{equation}\label{edge}
+ 0\le u\le1,\qquad \ip{u}{\pi_s u}=0\quad(s\in S_*).
+\end{equation}
+The transfer will preserve these conditions even after $u$ ceases
+to be an indicator.
+
+\paragraph{Local convex averages.}
+For a unitary representation $T$ of a metrizable group, possibly
+discontinuous, let $P_T$ project onto the closed subspace of vectors
+whose orbit maps are norm-continuous. We recall \cite[Lemma 6]{V}:
+for every identity neighborhood $B$,
+\begin{equation}\label{hull}
+ P_T v\in\overline{\operatorname{conv}}\{T_bv:b\in B\}.
+\end{equation}
+Indeed, intersect these nested closed convex hulls along a decreasing
+neighborhood base. The intersection is nonempty by weak compactness.
+Let $v_0$ be its unique point of least norm. Every weak cluster point
+of $T_b v_0$ as $b\to e$ lies in the intersection (multiply a sufficiently
+small neighborhood by $b$) and has norm at most $\norm{v_0}$. Uniqueness
+and constancy of orbit norms imply strong convergence to $v_0$.
+Pairing with continuous vectors in the shrinking hulls shows
+$v_0=P_Tv$. For the shift representation these projections preserve
+expectations, constants and the interval $[0,1]$ of functions.
+
+\paragraph{One horizontal coordinate.}
+Fix one factor and one horizontal coordinate in it. Let $N_x$ denote
+the unitary for translation in that coordinate by $x\in F$, and $V_y$
+the unitary for dilation by $y\in\Fo$ in the factor. Then
+$V_yN_xV_y^{-1}=N_{yx}$. Continuity for $N,V$ means continuity for
+the usual subspace topologies of $F,\Fo$ in $\R$.
+
+Let $K$ be the compact character group of the \emph{discrete} additive
+group $F$, with Haar probability $m$. The spectral theorem gives a
+projection measure $E$ with $N_x=\int_K\eta(x)\,dE(\eta)$;
+write $\mu_v(B)=\norm{E(B)v}^2$. The set
+\[
+ C=\{x\mapsto\exp(i\xi x):\xi\in\R\}\subset K
+\]
+is a countable union of compact sets and has $m$-measure zero.
+Indeed, along distinct $x_j\in F$ tending to zero in $\R$, the integrals
+of $\eta(x_j)$ over $C$ tend both to $m(C)$ by dominated convergence
+and to zero by Riemann--Lebesgue on $K$.
+
+We have $P_N=E(C)$. One inclusion follows by dominated convergence.
+Conversely, for an $N$-continuous vector $v$ its coefficient
+$\ip{N_x v}{v}$ is uniformly continuous on $F$ by unitarity and
+extends to a continuous positive-definite function on $\R$.
+Bochner's theorem gives a finite measure on $\R$ whose pushforward
+to $C$ has precisely the Fourier coefficients of $\mu_v$. Uniqueness
+on $K$ proves the assertion. Dilation pushes $\mu_v$ forward by the
+automorphism $(D_y\eta)(x)=\eta(x/y)$ of $K$, which preserves $C$ and
+$m$. In particular the $N$-continuous subspace reduces $V$.
+
+Write $u=p+b+a$, where $p=P_Nu$, the spectral measure of $b$ is
+singular to $m$ and gives no mass to $C$, and that of $a$ is absolutely
+continuous. These are orthogonal pieces obtained by splitting
+$\mu_u$ outside $C$ at a null support for its singular part and
+applying $E$.
+
+\begin{lemma}[One-coordinate version of {\cite[Lemma 7]{V}}]\label{sing}
+If $b\ne0$, there are a unitary representation $W$ of $\Fo$ with no
+nonzero continuous vector and a vector $\psi$ such that, for finite
+families $\alpha_j\ge0$, $y_j\in\Fo$, $x_j\in F$,
+\[
+ \norm{\sum_j\alpha_jN_{x_j}V_{y_j}b}
+   \le \norm{\sum_j\alpha_jW_{y_j}\psi}.
+\]
+\end{lemma}
+\begin{proof}
+We give the argument to make clear its dependence on the dimension.
+Enumerate $\Fo=\{s_j:j\ge1\}$. Set
+$\nu=\sum_{j\ge1}2^{-j}(D_{s_j})_*\mu_b$. This measure is quasi-invariant
+under the $D_y$, singular to $m$ and null on $C$. On $L^2(\nu)$ put
+\[
+ W_yv=\left(\frac{d(D_y)_*\nu}{d\nu}\right)^{1/2}(v\circ D_y^{-1}),
+ \qquad \psi=(d\mu_b/d\nu)^{1/2}.
+\]
+Change of variables and the chain rule give a unitary representation.
+For $W$-continuous $v$, the measure $\tau=|v|^2\nu$ satisfies
+$\norm{(D_y)_*\tau-\tau}_{\rm TV}\le
+2\norm{v}\norm{W_yv-v}\to0$ as $y\to1$. Its Fourier transform
+$\varphi(x)=\int\eta(x)\,d\tau(\eta)$ is continuous at any $x\in F$
+other than zero: all nearby $x'$ have the form $x/y$ with $y$ near one.
+This is exactly where a single horizontal coordinate is essential.
+
+For $M_t v(\eta)=\eta(t)v(\eta)$ the continuous subspace is zero,
+since $\nu(C)=0$. Pair local convex averages of $M_tv$ tending to zero
+by \eqref{hull} with $M_xv$. As $t\to0$, the pairings
+$\ip{M_xv}{M_tv}=\varphi(x-t)$ tend to $\varphi(x)$ for $x\ne0$.
+It follows that $\tau=\norm{v}^2m$, so singularity forces $v=0$.
+Finally, the spectral density of $N_{x_j}V_{y_j}b$ relative to $\nu$
+is $(W_{y_j}\psi)^2$. The corresponding matrix of mixed spectral
+densities is positive semidefinite almost everywhere: test its
+quadratic form on a countable dense set of coefficients. Each entry
+in absolute value is thus bounded by the geometric mean of its two
+diagonal entries. Summation with weights $\alpha_i\alpha_j$ and
+integration prove the estimate.
+\end{proof}
+
+\section{Transferring one coordinate at a time}
+
+\begin{lemma}\label{transfer}
+For any $u$ satisfying \eqref{edge}, $h=P_VP_Nu$ also satisfies
+\eqref{edge}, is $N$- and $V$-continuous, and has the same expectation.
+\end{lemma}
+\begin{proof}
+Only the zero pairings require proof, since $V$ preserves the
+$N$-continuous subspace and \eqref{hull} applies. Fix $s\in S_*$.
+Write its chosen factor as $(w,t)$, where $w=w_\perp+r_0 e_\ell$,
+$r_0\ne0$, and $e_\ell$ is the chosen coordinate. Put
+$M=|w_\perp|^2$, and let $c>1$ be the hyperbolic cosine of the
+distance in this factor. Let $T$ translate by $-w_\perp$ and $U$
+implement the other factors of $s$. Thus $U$ commutes with $N,V$,
+and $T$ commutes with $N$. Near $(1,t)$ put
+\[
+ R(y,z)=\operatorname{sgn}(r_0)
+  \sqrt{2cyz-y^2-z^2-M}.
+\]
+The radicand at $(1,t)$ is $r_0^2$. At nearby positive $F$-arguments
+we have $R\in F\setminus\{0\}$. Consider the two points with selected
+factors $(-w_\perp-R e_\ell,y)$ and $(0,z)$ and other factors respectively
+the identity and those of $s$. Their relative displacement has selected
+factor $((w_\perp+R e_\ell)/y,z/y)$ and belongs to $S_*$. Thus
+\begin{equation}\label{pair}
+ \ip{T N_{-R(y,z)}V_yu}{V_zUu}=0 .
+\end{equation}
+
+Direct differentiation, using $R_y=(cz-y)/R$, gives
+\[
+ R_{yz}=\frac{(c^2-1)yz-cM}{R^3}.
+\]
+First assume $(c^2-1)t\ne cM$. Fix $\eps>0$ and choose an open
+rectangle $Y\times Z$ around $(1,t)$ where this derivative has fixed
+nonzero sign, shrinking so that for all positive $F$-arguments there
+\[
+ \norm{(N_{-R(y,z)}-N_{-r_0})V_y p}
+   =\norm{(N_{(r_0-R(y,z))/y}-I)p}<\eps .
+\]
+Only $N$-continuity of $p$ is used.
+
+Apply \eqref{hull} to the direct sum of $V$, the representation $W$
+from Lemma~\ref{sing} (omitted if $b=0$), and the regular
+representation of the discrete group $\Fo$, on the vector
+$(p,\psi,\delta_1)$. The last representation has no nonzero continuous
+vectors, since along any distinct sequence tending to one its matrix
+coefficients tend to zero, first for finite supports and then by
+approximation. After merging repetitions this gives distinct
+$y_j\in Y\cap\Fo$ and convex weights $\alpha_j$ with
+\[
+ \norm{\sum_j\alpha_jV_{y_j}p-h}<\eps,\qquad
+ \norm{\sum_j\alpha_jW_{y_j}\psi}<\eps,\qquad
+ \sum_j\alpha_j^2<\eps^2 .
+\]
+For $B_v(z)=\sum_j\alpha_j N_{-R(y_j,z)}V_{y_j}v$ we obtain uniformly
+in $z\in Z\cap\Fo$
+\[
+ \norm{B_p(z)-N_{-r_0}h}<2\eps,\qquad \norm{B_b(z)}<\eps .
+\]
+
+In $\norm{B_a(z)}^2$ the diagonal terms sum to at most $\eps^2$.
+For $j\ne l$, the unweighted inner product is a Fourier coefficient
+of the mixed measure for $V_{y_j}a,V_{y_l}a$ at frequency
+$R(y_l,z)-R(y_j,z)$. This measure is independent of $z$ and has
+an $L^1(m)$ density by absolute continuity of the two diagonal measures.
+Its coefficient has modulus below $\eps^2$ outside finitely many
+frequencies. Each exceptional frequency arises at most once since
+$R_z(y_l,z)-R_z(y_j,z)$ has constant nonzero sign by the mixed
+derivative test. Taking the finite union over pairs gives a finite
+exceptional set $S$ of heights. Elsewhere
+$\norm{B_a(z)}\le\sqrt2\,\eps$.
+
+Average \eqref{pair} in $y$ and use $\norm{u}\le1$. The vector
+$TN_{-r_0}h$ is $N$-continuous and $V_zU$ preserves its continuous
+subspace and the orthogonal complement. Therefore
+\[
+ \big|\ip{TN_{-r_0}h}{V_zUp}\big|\le (3+\sqrt2)\eps
+ \quad (z\in(Z\cap\Fo)\setminus S).
+\]
+For any allowed $z_0$, the closed convex hull of these right-hand
+vectors contains $V_{z_0}Uh$: apply \eqref{hull} to $Up$ in a small
+neighborhood of one whose $z_0$-translate stays allowed, and use
+$P_V U=UP_V$. By $V$-continuity of $h$, let $z_0\to t$. Letting
+$\eps\downarrow0$ gives $\ip{TN_{-r_0}h}{V_tUh}=\ip{h}{\pi_s h}=0$.
+
+If $(c^2-1)t=cM$, take $t_j\in\Fo$ approaching $t$ with $t_j\ne t$,
+and replace $r_0$ by $R(1,t_j)$ simultaneously. These displacements
+remain in $S_*$ and are nondegenerate. The just-proved vanishing
+passes to the limit by $N$- and $V$-continuity of $h$, with $T,U$
+unchanged.
+\end{proof}
+
+Iterate Lemma~\ref{transfer} over all horizontal coordinates.
+Earlier horizontal continuities survive: translations commute and
+dilations merely rescale the corresponding parameters. Dilations of
+other factors commute with both operators of a step. Within the same
+factor the last projection of the step always restores dilation
+continuity. Here preservation under projection follows from invariance
+of the old closed subspace under the given group and \eqref{hull}.
+The resulting vector $h$ is continuous under $\Gamma$ in its real
+topology by telescoping the finite product of translations and
+dilations near $e$. For colors apply exactly the same linear maps to
+each color indicator; the resulting $h_i$ are nonnegative and still
+sum to one.
+
+\section{Passing to the manifold}
+
+Let $\Sigma=\{s\in G:\dd(e,s)\in D\}$. We claim $\Sigma\subset
+\overline{S_*}$. Approximate the profile of $s$ by profiles in $D_0$.
+In each factor $(w,t)$ with limiting distance $d$, let $d_j>0$ be
+the corresponding approximating distances. Since $t\in[e^{-d},e^d]$,
+we can choose $t_j\in\Fo\cap(e^{-d_j},e^{d_j})$ tending to $t$.
+The radii
+\[
+ r_j=(2t_j\cosh d_j-1-t_j^2)^{1/2}\in\Fo
+\]
+tend to $|w|$. If $w\ne0$, approximate $w/|w|$ by unit vectors in
+$F^{m_i}$ with no zero components, by normalizing dense vectors.
+If $w=0$, any fixed such direction suffices. Multiplying the directions
+by $r_j$ gives the required approximations, including when $d=0$.
+
+For each resulting vector $h$, the map $g\mapsto\pi_g h$ extends
+continuously from $\Gamma$ to $H:G\to\cH$, since
+$\norm{\pi_g h-\pi_{g'}h}=\norm{h-\pi_{g^{-1}g'}h}$.
+In particular all approximating sequences for a point have the
+same limit. Order bounds, sums and expectations pass to the limit,
+as does
+\[
+ \ip{H(g)}{H(gs)}=0 \qquad(g\in G,\ s\in\Sigma)
+\]
+by approximating $g$ in $\Gamma$ and $s$ in $S_*$.
+
+Use jointly Borel representatives $H(g,\omega)\in[0,1]$:
+the $[0,1]$-valued part of $\cH$ is separable, so choose a countable
+dense list with Borel representatives. At step $j$, use the first
+entry within $2^{-j}$ in $L^2$ of $H(g)$; this choice is Borel in $g$.
+For every fixed $g$ the successive differences have summable $L^1$
+norms. The pointwise limit, set to zero where absent, thus represents
+the desired class for each $g$.
+
+For a sample $\omega$, assign to each $g$ the first color whose
+$H_i(g,\omega)$ is positive, defaulting to color one if none is.
+For independence take the positive set of the single field $H$.
+In either case each resulting set $A$ (a color class or the positive
+set) is Borel. For fixed $g,s$, $s\in\Sigma$, the probability of both
+$g$ and $gs$ belonging to the same such set is zero by nonnegativity,
+orthogonality and, in the coloring case, the sum identity. Tonelli
+for the countable set $S_*$ gives a common full-probability collection
+of samples for which
+\[
+ \rho\{g:g,gs\in A\}=0\qquad(s\in S_*).
+\]
+For any one of these samples the same holds on $\Sigma$. Indeed, for
+each compact box $B$ the integral
+$\int_B\ind_A(g)\ind_A(gs)\,d\rho(g)$ is continuous in $s$. Locally
+restrict the second indicator to a compact set containing the relevant
+translates of $B$ and use strong continuity on $L^2(\rho)$ of right
+translations (first for continuous compactly supported functions).
+Use $\Sigma\subset\overline{S_*}$ and exhaust $G$ by boxes. The null
+set of $g$ may depend on $s$.
+
+\paragraph{Repairing colors.}
+Fix a good sample and prescribe each label at the density-one points
+of its own class belonging to that class. Such points cover a conull
+set by the Lebesgue density theorem in affine coordinates. For any
+finite set of vertices $X$, almost every common left shift $g$ makes
+the sample labels at $gx$, $x\in X$, a proper assignment on $X$.
+For each edge $x,x'$ use the null-overlap conclusion with $s=x^{-1}x'$
+and substitute $gx$ for $g$ using right invariance. Moreover, for every
+prescribed $x\in X$, the proportion of $g$ in shrinking balls about
+$e$ retaining its label tends to one: right multiplication by $x$
+is a smooth local diffeomorphism with volume distortion bounded above
+and below near $e$. Thus some shift meets all finite requirements.
+Compactness of $\{1,\ldots,q\}^{G}$ gives an everywhere proper coloring
+respecting the prescriptions. The classes are measurable for the
+completed volume since they agree with Borel classes off a null set.
+This proves $1\Rightarrow3$ in Theorem~\ref{color}; the reverse chain
+$3\Rightarrow2\Rightarrow1$ is immediate. We do not assert a Borel
+proper coloring.
+
+\paragraph{Repairing independence.}
+For a good sample replace the positive set $A$ by its density-one
+points. This is a Borel set: density one can be tested by Borel ball
+averages along dyadic radii, which suffice by bounded successive volume
+ratios. It is independent everywhere since two density-one points on
+an edge would be shifted simultaneously into $A$ by a positive measure
+of common left shifts near $e$, contradicting the same null-overlap
+conclusion. The replacement changes no box integral, nor the integral
+on any $K_n$.
+
+The original random set has $\PP(g\in A)\ge\E H(g,\cdot)=\beta$ for
+each $g$, since $0\le H\le1$. By joint measurability the random
+variables $\rho(A\cap K_n)/\rho(K_n)$ have means at least $\beta$.
+They lie in $[0,1]$, so the expectation of their limsup is at least
+$\beta$ by reverse Fatou. Some good sample therefore yields, after
+repair, an independent set of upper density at least $\beta$.
+
+Conversely, take any Borel independent set $B$ for $D$. Choose $g$
+uniformly from $K_n$ in right Haar measure and form the configuration
+$x\mapsto\ind_B(gx)$ on $\Gamma$. This is a Borel sampling map into
+the closed space of independent configurations for $D_0$. Acting by
+$a\in\Gamma$ replaces $g$ by $ga^{-1}$, so the change of laws in
+total variation is bounded by
+$\rho(K_na^{-1}\triangle K_n)/\rho(K_n)\to0$.
+Along a subsequence realizing the limsup density, pass to a further
+weakly convergent subsequence of the laws. The limiting law is invariant
+and its occupancy at $e$ equals that limsup by continuity of the
+coordinate function. This gives the upper bound $\beta$ and proves
+Theorem~\ref{mass}.
+
+\begin{thebibliography}{9}
+\bibitem{V} V. Voronov, \emph{On the chromatic number of the hyperbolic
+plane}, \ax{2612.23347v1}.
+\bibitem{D} J. Davies, \emph{Measurable obstructions for unmeasurable
+colourings}, \ax{2610.12301v1}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+
