@@ -1,0 +1,329 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\sgn}{sgn}
+\title{Strict vertex-count monotonicity for random polytopes}
+\author{requirebuzz}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The expected number of vertices of the convex hull of independent uniform points in an arbitrary convex body of dimension at least two is strictly increasing in the sample size. In dimensions at least three, we give a uniform lower bound for the increase and a positive moment representation for the normalized increments. The proof uses a lift-zonotope volume formula and a directionwise inequality for the barycentres of caps, without restricting cap mass to one half. For full-support log-concave sampling in dimensions at least seven, the same inequalities hold for a sequence built from the expected Lebesgue-volume deficit, including its projected and intrinsic-volume variants.
+\end{abstract}
+
+\section{Statements}
+Let $K\subset\R^d$ be a convex body with nonempty interior, let $X_i$ be independent samples from a law $\mu$ supported on $K$, and set
+\[
+ P_n=\conv(X_1,\ldots,X_n),\quad a_n=\E f_0(P_n),
+ \quad V_n=\E|P_n|/|K|,\quad b_n=n(1-V_{n-1}).
+\]
+Here $f_0$ counts vertices, $|\cdot|$ denotes Lebesgue volume, and $V_0=0$. Define $C_n=(d+1)\binom n{d+1}$ and $\Delta c_n=c_{n+1}-c_n$.
+
+\begin{theorem}[Uniform sampling]\label{thm:uniform}
+If $\mu$ is uniform and $d\ge2$, then $a_{n+1}>a_n$ for all $n\ge1$. For $d\ge3$ and $n\ge d+1$,
+\begin{align}
+ a_{n+1}-a_n &\ge 10^{-4}\left(\frac{a_{n+1}}{n+1}\right)^2,
+ \label{eq:quant}\\
+ (-1)^j\Delta^j\!\left(\frac{a_{n+1}-a_n}{C_n}\right)&>0
+ \qquad (j\ge0).
+ \label{eq:cm}
+\end{align}
+For $1\le n\le d$ the increment is one.
+\end{theorem}
+
+\begin{theorem}[Log-concave sampling]\label{thm:lc}
+Suppose $d\ge7$ and $\mu$ has a log-concave density whose support is all of $K$. Then \eqref{eq:quant} and \eqref{eq:cm} hold with $b$ in place of $a$. Here $b$ uses a Lebesgue-volume deficit, not the deficit in mass measured by $\mu$, and need not equal the expected vertex count.
+\end{theorem}
+
+\begin{corollary}\label{thm:proj}
+In ambient dimension $D\ge k\ge7$, the conclusion of Theorem~\ref{thm:lc} holds with the coefficients for dimension $k$ when $V_n$ is the ratio of the expected $k$th intrinsic volume of $P_n$ to the $k$th intrinsic volume of $K$. It also holds if $V_n$ is any fixed probability average of the normalized $k$-dimensional projection ratios.
+\end{corollary}
+
+Theorem~\ref{thm:uniform} addresses the expected-vertex question of Vu \cite[\S8.1]{vu}. Devillers et al.\ proved the planar result \cite[Theorem~1]{devillers}. Aiger established the three-dimensional case and, in that dimension, strict monotonicity for every face number \cite[Theorem~1.1]{aiger}. The lift-zonotope and cap-comparison arguments below start from \cite[Proposition~4.2 and Lemmas~5.2, 6.1--6.2]{aiger}; we give the details needed in the stated dimensions and for log-concave sampling. The new dimensions in the vertex statement are $d\ge4$. We do not claim monotonicity of the other face numbers in those dimensions.
+
+\section{A beta integral for the expected volume}\label{sec:beta}
+By affine normalization assume $|K|=1$ and $\int x\,d\mu(x)=0$. For $0<w<1$ define
+\[
+ B_w=\left\{\frac1w\int xg(x)\,d\mu(x):
+ 0\le g\le1,\ \int g\,d\mu=w\right\},\qquad v(w)=|B_w|.
+\]
+Weak-* compactness gives a compact convex set. For a unit direction $u$ the supporting point of $B_w$ is the barycentre of the unique upper cap of mass $w$, cut by $\langle u,x\rangle=t(u,w)$. Indeed, multiplying the difference of its indicator and a competing $g$ by $\langle u,x\rangle-t(u,w)$ gives a nonnegative integral, with equality only for the cap indicator almost everywhere. The resulting support height is strictly positive because the projection is nonconstant with mean zero. Consequently $0\in\operatorname{int}B_w$. Also $B_w\subset K$, and the complementary weights give $wB_w=-(1-w)B_{1-w}$, so $v(1-)=0$.
+
+\begin{lemma}\label{lem:beta}
+For $n\ge d+1$,
+\begin{equation}
+ V_n=C_n\int_0^1 w^d(1-w)^{n-d-1}v(w)\,dw.
+ \label{eq:beta}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the hyperplane through $X_1,\ldots,X_d$ use each of its two unit normals $u$, put $t=\langle u,X_1\rangle$, let $W=\mu(\langle u,X\rangle>t)$, and put $J=|\det(X_1,\ldots,X_d)|$. The signed cones over the facets of $P_n$, with apex at the origin, give
+\[
+ V_n=\frac{\binom nd}{d!}\,
+ \E\sum_{u=\pm}\sgn(t)J(1-W)^{n-d}.
+\]
+This signed-volume formula follows from the divergence theorem even when the origin lies outside the polytope. General position holds almost surely by absolute continuity.
+
+Form the zonotope $Z_N=\sum_{i=1}^N[0,(1,X_i)/N]$ and denote its slice at height $w$ by $S_N(w)$ in the spatial coordinates. The divergence theorem applied to the field with height component $-(1-w)^{n-d}$ and all other components zero gives the divergence integral
+\[
+ (n-d)\int_0^1(1-w)^{n-d-1}|S_N(w)|\,dw.
+\]
+A facet is generated by exactly $d$ free segments. For a fixed free set the two normals are proportional to $(-t,u)$, with $u$ running through the two orientations above. Nonfree segments are fixed at their upper endpoints exactly when $\langle u,X_i\rangle>t$. Write $B$ for their number. On the facet parameterized by $s\in[0,1]^d$, the height is $(B+\sum s_i)/N$ and the absolute spatial projection Jacobian is $J/N^d$. The signed height component of the outward normal has sign $-\sgn(t)$, so its flux is
+\[
+ \frac{\sgn(t)J}{N^d}\int_{[0,1]^d}
+ \left(1-\frac{B+\sum s_i}{N}\right)^{n-d}ds.
+\]
+With probability one the case $t=0$ does not occur. Conditional on the free points, $B$ has law $\operatorname{Bin}(N-d,W)$. Thus by bounded convergence and $\binom Nd/N^d\to1/d!$ the expected flux tends to $V_n/\binom nd$.
+
+For fixed $w$ the support function of $S_N(w)$ converges almost surely to that of $wB_w$. To see this, take the weights given by the empirical upper cap for the population cutoff. Correct their total weight to exactly $Nw$ (fractional weights allowed), changing the normalized first moment by at most $\sup_{x\in K}|x|$ times the mass error. Conversely, subtract the population cutoff from the objective and bound it by the empirical sum of the positive parts. The law of large numbers in a countable dense set of directions and the uniform Lipschitz bound on support functions then give Hausdorff convergence, hence volume convergence. Bounded convergence for the expected slice integral yields \eqref{eq:beta}, since $(n-d)\binom nd=C_n$.
+\end{proof}
+
+\section{Reduction to a cap inequality}\label{sec:cap}
+For a unit vector $e$, let $\rho$ and $\rho_K$ be the radial functions of $B_w$ and $K$ at $e$, and set $x=\rho/\rho_K$. The point $b=\rho e$ has a unique supporting unit normal $u$: if two supporting caps had barycentre $b$, they would attain each other's support objectives, hence have equal indicators almost everywhere. Positivity of the density in $\operatorname{int}K$ and the fact that the cutting hyperplanes meet this interior then give the same oriented hyperplane. The barycentre and cap thresholds depend continuously on $(u,w)$, by dominated convergence and strict increase of projected distribution functions on the support interior. Compactness and uniqueness give continuity of the normal in $(e,w)$.
+
+Write $h=\langle u,b\rangle$. The support height in direction $u$ equals $w^{-1}\int_0^w t(u,r)\,dr$, and its $w$ derivative is $(t-h)/w$. The radial function is the minimum of this support height divided by $\langle u,e\rangle$ over $\langle u,e\rangle>0$. Comparing the respective minimizing normals at two nearby values of $w$ gives
+\[
+ w\partial_w\rho=\frac{\rho(t-h)}{h}.
+\]
+On compact subintervals of $(0,1)$ the minimizing denominators are bounded away from zero by the positive uniform lower bound on the support height and boundedness of $K$.
+
+Let $z=b/x\in\partial K$ and take a supporting outer unit normal $\nu$ of $K$ at $z$. With $X\sim\mu$, define
+\[
+ U=\frac{\langle z-X,u\rangle}{\langle z,u\rangle},
+ \qquad T=\frac{\langle z-X,\nu\rangle}{\langle z,\nu\rangle}\ge0.
+\]
+Both denominators are positive. The cap is $U\le\tau:=1-xt/h$. Both variables have overall mean one, cap mean $\delta=1-x$, and complementary mean $\gamma=\delta+x/s$, where $s=1-w$. Put $\eta=\tau-\delta>0$; then $\gamma>\tau$. For the probability measure $d\sigma=\rho_K^d\,dS/d$ on directions, polar integration yields
+\begin{equation}
+ v=\int x^d\,d\sigma,\qquad
+ 1-v+wv'=\int D\,d\sigma,\qquad
+ D=1-x^d-d\eta x^{d-1}.
+ \label{eq:radial}
+\end{equation}
+Every cap barycentre lies strictly inside $K$, since the cap has positive mass in the interior, and a boundary point would force all that mass to lie on a supporting hyperplane. Thus $0<x<1$. We will prove $D\ge 10^{-4}(1-x^d)^2$.
+
+\section{Slice moments and differential comparison}
+Write $[a,b_*]$ for the support of $U$, $A(r)$ for its density, $m(r)=\E[T\mid U=r]$ in the interior, and $M(r)=A(r)m(r)$. These functions are continuous there and $A>0$. For uniform sampling put $f=A^{1/(d-1)}$. For any two interior slice coordinates $r_0,r_1$, write $r_\lambda=(1-\lambda)r_0+\lambda r_1$, $A_i=A(r_i)$ and $m_i=m(r_i)$. The slice inequalities are
+\begin{align}
+ M(r_\lambda)&\ge
+ ((1-\lambda)f(r_0)+\lambda f(r_1))^{d-1}
+ ((1-\lambda)m_0+\lambda m_1) &&\text{(uniform)},\label{eq:sluni}\\
+ M(r_\lambda)&\ge
+ A_0^{1-\lambda}A_1^\lambda((1-\lambda)m_0+\lambda m_1)
+ &&\text{(log-concave)}.\label{eq:sllog}
+\end{align}
+To prove them when the two linear coordinates are independent, let $H(r,t)$ be their joint density. The Brunn--Minkowski inequality on $(d-2)$-dimensional fibers gives concavity of $H^{1/(d-2)}$ on its positivity set in the uniform case. In the log-concave case $H$ is log-concave by the Pr\'ekopa theorem (integration preserves log-concavity). Let $t_i(p)$ be the conditional quantile at slice $r_i$, $0<p<1$, and write $H_i=H(r_i,t_i(p))$. Then $t_i'=A_i/H_i$ in the interior. Use $t_\lambda=\sum_i\lambda_i t_i$ with $\lambda_0=1-\lambda$ and $\lambda_1=\lambda$. In the uniform case weighted H\"older gives
+\[
+ H(r_\lambda,t_\lambda)t_\lambda'\ge
+ \left(\sum_i\lambda_i H_i^{1/(d-2)}\right)^{d-2}
+ \left(\sum_i\lambda_i A_i/H_i\right)
+ \ge\left(\sum_i\lambda_i A_i^{1/(d-1)}\right)^{d-1}.
+\]
+In the log-concave case the same product is at least
+$A_0^{1-\lambda}A_1^\lambda$ by the arithmetic--geometric mean inequality. Multiply by the nonnegative $t_\lambda$ and integrate in $p$, using a change of variables into the slice at $r_\lambda$. Dropping the factor $t_\lambda$ also yields the corresponding inequality for $A$. The change of variables can first be made on compact subintervals of $(0,1)$ and then passed to the limit. In the dependent case the normalization gives $T=U$, and the same conclusion follows from the usual marginal concavity of $A^{1/(d-1)}$ or log-concavity of $A$. For the requisite continuity, interior fibers meet the support interior, and relative fiber boundaries have zero measure; apply dominated convergence. A log-concave density on a bounded convex body is bounded above by bounding its logarithm with an affine supergradient at an interior point.
+
+Set $F(r)=\int_a^r A$, $H_1(r)=\int_a^r F$ and $\theta=H_1/F$; then $F(\tau)=w$ and $\theta(\tau)=\eta$. In the uniform case $F^{1/d}$ and $(1-F)^{1/d}$ are concave by Brunn--Minkowski on the sublevel and superlevel sections of $K$. For $g=F^{1/d}$, the tangent line at $r$ bounds $F$ above on the past, so
+$H_1(r)\le g(r)^{d+1}/((d+1)g'(r))$. Substituting into
+$\theta'=1-H_1 A/F^2$ gives $\theta'\ge1/(d+1)$. On the future of $\tau$ the positive integral of $1-(g(\tau)+g'(\tau)(r-\tau))^d$ up to where the tangent reaches one gives
+\[
+ s(\gamma-\tau)=\int_\tau^{b_*}(1-F(r))\,dr
+ \ge\frac{d-(d+1)p+p^{d+1}}{(d+1)g'(\tau)},\quad p=w^{1/d}.
+\]
+Together with $\eta\le p/((d+1)g'(\tau))$ and
+$x=s(\gamma-\tau)+s\eta$, this implies $x/\eta\ge d(1-p)/p$.
+
+In the log-concave case both $F$ and $1-F$ are log-concave by Pr\'ekopa, applied to the sublevel and superlevel half-planes in the parameter and integration variable. Tangency of $\log F$ at $r$ gives
+$F(v)\le F(r)\exp[(v-r)A(r)/F(r)]$.
+Integrating on the past gives $\theta'\ge0$ and $\eta\le w/A(\tau)$. Integrating the complementary lower bound on the future, up to where the tangent exponential reaches one, gives
+\[
+ s(\gamma-\tau)\ge \frac{w}{A(\tau)}(\log(1/w)-s),
+ \qquad x/\eta\ge\log(1/w).
+\]
+
+For $r\le \tau<u_*$, expand \eqref{eq:sluni} or \eqref{eq:sllog} as $\lambda\downarrow0$. In the uniform case the right-hand derivative is
+\[
+ A(r)m(u_*)+\big((d-1)f(u_*)/f(r)-d\big)M(r);
+\]
+in the log-concave case the parenthesis is $\log(A(u_*)/A(r))-1$.
+We use this inequality in integral form without assuming differentiability of $M$. On $[l,v]\subset(a,\tau]$ integrate the left difference quotient. Substitution $r\mapsto (1-\lambda)r+\lambda u_*$ and continuity give the limit
+\[
+ (u_*-v)M(v)-(u_*-l)M(l)+\int_l^v M.
+\]
+Drop the nonpositive endpoint term and bound the denominators $f(r)$ or $A(r)$ by their cap suprema before taking $l\downarrow a$.
+
+For the uniform law, the derivative of $-(1-F)^{1/d}$ is nondecreasing.
+For $r\le\tau<u_*$ this gives $A(u_*)/(1-F(u_*))^{(d-1)/d}\ge A(r)$, and hence
+\[
+ f(u_*)\ge (1-F(u_*))^{1/d}\sup_{r\le\tau} f(r).
+\]
+Similarly, log-concavity of $1-F$ gives
+\[
+ A(u_*)\ge(1-F(u_*))\sup_{r\le\tau} A(r).
+\]
+Conditional on $U>\tau$, the variable $1-F(U)$ is uniform on $(0,s)$.
+The mean ratio or logarithmic ratio is thus at least $ds^{1/d}/(d+1)$
+or $\log s-1$, respectively. Now average over the complementary slice
+using its $T$-mean $\gamma$. For $N(v)=\int_a^v M$ and $Y_v=\gamma-v>0$,
+we obtain
+\begin{equation}
+ Y_v N'(v)+\alpha N(v)\ge\gamma F(v),\qquad
+ \alpha=\begin{cases}
+ d+1-\dfrac{d(d-1)}{d+1}s^{1/d},&\text{uniform},\\[3pt]
+ 3-\log s,&\text{log-concave}.
+ \end{cases}
+ \label{eq:ode}
+\end{equation}
+
+Let $\beta=1/(d+1)$ in the uniform case and zero in the log-concave case, so $\theta'\ge\beta$. Put $c=(1+\alpha)/(1+\beta)>\alpha$, $L=Y_v+c\theta$, and $N_0=\gamma H_1/L$. Direct differentiation gives
+\[
+ \frac{L^2}{\gamma}
+ (Y_vN_0'+\alpha N_0-\gamma F)
+ =H_1\{Y_v(1+\alpha-c-c\theta')+c(\alpha-c)\theta\}<0.
+\]
+It follows from \eqref{eq:ode} that $Y_v^{-\alpha}(N-N_0)$ has positive derivative and tends to zero at the left endpoint. At $\tau$ this gives
+$w\delta>\gamma w\eta/(\gamma-\tau+c\eta)$. Equivalently,
+\begin{equation}
+ \frac{x}{1-x}-\frac{x}{\eta}<R(s),\quad
+ R(s)=\begin{cases}
+ (d-1)s(1-\dfrac d{d+2}s^{1/d}),&\text{uniform},\\[3pt]
+ s(2-\log s),&\text{log-concave}.
+ \end{cases}
+ \label{eq:scalar}
+\end{equation}
+Both versions of $R$ are increasing on $(0,1)$.
+
+\section{One-variable separation}\label{sec:separate}
+For $d\ge3$ and $0<z<1$ let
+\[
+ \Psi_d(z)=\frac{z}{1-z}-\frac{dz^d}{1-z^d}
+          =\frac{\sum_{j=0}^{d-1}jz^j}{\sum_{j=0}^{d-1}z^j}.
+\]
+It increases in $z$ (its derivative in $\log z$ is the corresponding variance) and in $d$ (adding a larger index increases the weighted mean). In particular $\Psi_d(z)\ge\Psi_3(z)\ge z$.
+
+\begin{lemma}\label{lem:num}
+In either of the following cases, $\Psi_d(z)\ge (503/500)R(s)$:
+\begin{enumerate}
+\item $3\le d\le6$, with the uniform $R$ and $s\le S_d(z):=1-(1-z^d)^d$;
+\item $d\ge7$, with the log-concave $R$ and $z^d\ge y/(d+y)$, where $y=-\log(1-s)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first case, $R(S_d(z))\le d(d-1)z^d$. Up to the first left endpoint $a$ for each $d$ in the table, this bound suffices since
+$(503/500)d(d-1)a^{d-1}<1$. On each table interval $[a,b]$ we use
+\[
+ q_0^d\le S_d(b),\quad
+ (d-1)S_d(b)(1-dq_0/(d+2))\le U_0,\quad
+ \Psi_d(a)\ge L_0,\quad L_0\ge(503/500)U_0 .
+\]
+The following decimals are exact rationals. The accompanying Python checker verifies all four inequalities, the initial inequalities, and the interval coverage without floating-point arithmetic.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$d$&$a$&$b$&$q_0$&$L_0$&$U_0$\\
+\midrule
+3&.40&.52&.71&.461&.420\\
+3&.52&.62&.82&.592&.568\\
+3&.62&.70&.89&.692&.668\\
+3&.70&.80&.95&.767&.761\\
+3&.80&1.00&1.00&.852&.800\\
+4&.42&.58&.78&.595&.550\\
+4&.58&.70&.90&.870&.800\\
+4&.70&1.00&1.00&1.069&1.000\\
+5&.47&.65&.85&.769&.724\\
+5&.65&1.00&1.00&1.200&1.143\\
+6&.50&.68&.88&.904&.790\\
+6&.68&1.00&1.00&1.466&1.250\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the second case $(y/(d+y))^{1/d}$ increases in $d$: $\log(1+d/y)/d$ decreases. Thus $\Psi_d(z)$ is bounded below by
+\[
+ H(y)=\Psi_7((y/(7+y))^{1/7})
+     =\frac1{(1+7/y)^{1/7}-1}-y ,
+\]
+an increasing function. If $s\ge4/5$, then $y\ge\log5>3/2$ and
+$H(y)>2.02$ by $(1+1/3.52)^7>17/3$. This suffices since $R(s)\le2$.
+If $s\le4/5$, then $y\ge s$; set $\ell=\log(1/s)\ge\log(5/4)$. It suffices to show
+\[
+ J(\ell):=\frac{e^\ell}{(1+7e^\ell)^{1/7}-1}
+       \ \ge\ 1+\frac{503}{500}(2+\ell).
+\]
+At the starting point the left side is greater than $(5/4)(13/5)=3.25$ by
+$(18/13)^7>39/4$; the right side is smaller than $3.25$ since
+$\log(5/4)<0.225$. The logarithmic derivative of the left side is at least
+$1-[7(1-8^{-1/7})]^{-1}>0.4$, using $8^{1/7}>4/3$; that of the right side is less than $0.34$. This proves the inequality on the rest of the half-line.
+\end{proof}
+
+\section{The quadratic lower bound and the moment sequence}
+In the directionwise notation of Section~\ref{sec:cap}, let $Y_0=1-x^d$. Suppose $D\le10^{-4}Y_0^2$ and define $z=x/(1-D)^{1/d}$. Since $1-D=x^d+d\eta x^{d-1}>x^d$, we have $0<z<1$ and
+\[
+ x/\eta=\frac{dz^d}{1-z^d}.
+\]
+For uniform sampling in dimensions $3$ through $6$, the cone estimate gives $z^d\ge 1-w^{1/d}$, equivalently $s\le S_d(z)$. For log-concave sampling in dimensions $d\ge7$ (also applicable to a uniform law), it gives $z^d\ge y/(d+y)$. Thus Lemma~\ref{lem:num} and \eqref{eq:scalar} show
+\begin{equation}
+ \frac1{200}\Psi_d(z)<\Psi_d(z)-R(s)
+ <\frac{z-x}{(1-z)(1-x)}.
+ \label{eq:contra}
+\end{equation}
+In particular $D>0$. We have $1-z^d=(Y_0-D)/(1-D)\ge Y_0/2$,
+$1-x\ge Y_0/d$, and $z-x=z[1-(1-D)^{1/d}]\le2zD/d$ by the mean value theorem.
+
+For clarity, the elementary estimate
+\[
+ \Psi_d(z)\ge
+ \frac{d-1}{2d}\frac{z(1-z^d)}{1-z}
+ \ge \frac{z(1-z^d)}{3(1-z)}
+\]
+follows by writing $B(z)=\sum_{j=0}^{d-1}z^j$ and
+$\Psi_d(z)=z\sum_{i=0}^{d-2}(i+1)z^i/B(z)$. The numerator sum after factoring out $z$ is the part of $B(z)^2$ through degree $d-2$. Its fractional share is at least its share at $z=1$, since the weights $z^i$ decrease with degree for $z<1$. Dividing the last term of \eqref{eq:contra} by $\Psi_d(z)$ now gives an upper bound $12D/Y_0^2\le0.0012<1/200$, a contradiction. This gives the desired quadratic inequality in every direction and for every $0<w<1$.
+
+Average in \eqref{eq:radial} and apply Jensen's inequality:
+\[
+ G(w):=1-v(w)+wv'(w)\ge10^{-4}(1-v(w))^2>0 .
+\]
+The function $F_n(w)=C_n w^d(1-w)^{n-d-1}$ is a probability density. For $n\ge d+2$ it satisfies
+\[
+ (n+1)F_n-nF_{n-1}=F_n+(wF_n)'.
+\]
+The same holds at $n=d+1$ if the missing term $nF_{n-1}$ is set to zero. In that case $V_{n-1}=0$. Since $B_w$ decreases by scaling down admissible weights and $v(1-)=0$, the integration by parts below is valid as an improper integral; at $w=0$, the factor $wF_n(w)$ vanishes and $v$ is bounded. Equation \eqref{eq:beta} yields
+\begin{align*}
+ b_{n+1}-b_n &= 1-(n+1)V_n+nV_{n-1}\\
+ &=\int_0^1 F_n(w)G(w)\,dw
+ \ \ge\ 10^{-4}(1-V_n)^2 .
+\end{align*}
+Dividing by $C_n$ provides a moment representation on $(0,1)$:
+\[
+ \frac{b_{n+1}-b_n}{C_n}
+ =\int_0^1 (1-w)^{n-d-1}w^d G(w)\,dw.
+\]
+Applying $(-1)^j\Delta^j$ simply multiplies the integrand by $w^j$, proving strictness. This proves Theorem~\ref{thm:lc}, and for uniform sampling the leave-one-out identity $a_n=n(1-V_{n-1})$ gives the claims for $a_n$ in dimensions $d\ge3$. Indeed, almost surely a sampled point is a vertex exactly when it is not in the hull of the others. For $1\le n\le d$ all the points in each sample are affinely independent, and the planar strictness for larger sample sizes is the result of Devillers et al.\ \cite[Theorem~1]{devillers}.
+
+For Corollary~\ref{thm:proj}, orthogonal projections commute with convex hull, and projected marginals are log-concave with support the projected convex body by Pr\'ekopa. A fixed probability average of the individual inequalities preserves strict complete monotonicity by linearity and the quadratic lower bound by Jensen. Kubota's formula expresses the intrinsic-volume ratio as precisely such an average, weighted by the projected volume of $K$ relative to its integral over the Grassmannian. The stated constants are not asserted to be optimal, nor is dimension seven asserted to be the threshold for the log-concave extension.
+
+\begin{thebibliography}{9}
+\bibitem{aiger}
+D. Aiger, \emph{Monotonicity of Expected Face Numbers of Random Polytopes in $\R^3$}, preprint, December 2026, \href{https://arxiv.org/abs/2612.05819}{arXiv:2612.05819}.
+\bibitem{devillers}
+O. Devillers, M. Glisse, X. Goaoc, G. Moroz and M. Reitzner,
+\emph{The monotonicity of $f$-vectors of random polytopes},
+Electron.\ Commun.\ Probab.\ \textbf{18} (2013), paper no.\ 23, 1--8,
+\href{https://doi.org/10.1214/ECP.v18-2469}{doi:10.1214/ECP.v18-2469}.
+\bibitem{vu}
+V. H. Vu, \emph{Sharp concentration of random polytopes},
+Geom.\ Funct.\ Anal.\ \textbf{15} (2005), 1284--1318,
+\href{https://doi.org/10.1007/S00039-005-0541-8}{doi:10.1007/S00039-005-0541-8}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

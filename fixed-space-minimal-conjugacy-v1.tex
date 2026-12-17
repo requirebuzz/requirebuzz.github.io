@@ -1,0 +1,314 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\title{Universal minimal conjugacy on one compact space with one invariant measure}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct one perfect compact metric space and one fixed full-support
+nonatomic probability on it for which conjugacy and flip conjugacy of
+minimal, uniquely ergodic homeomorphisms of zero topological entropy are
+universal Polish orbit equivalence relations. The lower-bound family
+consists of models of the same measure-preserving system. The space is a
+cantoroid and every nontrivial connected component is a Hilbert cube.
+\end{abstract}
+
+\begin{theorem}
+Let \(Q=[0,1]^{\mathbb N}\). There exist one perfect compact metric space
+\(W\), a nonatomic full-support Borel probability \(m\) on \(W\), and a
+Borel map from the nonempty compact subsets \(K\) of \(Q\) to
+\(H_K\in\operatorname{Homeo}(W)\) such that:
+\begin{enumerate}
+\item Each \(H_K\) is minimal, uniquely ergodic with invariant measure
+\(m\), and of zero topological entropy. All \((W,m,H_K)\) are isomorphic
+as measure-preserving systems.
+\item \(K\) and \(L\) are homeomorphic if and only if \(H_K\) and \(H_L\)
+are conjugate, and also if and only if they are flip conjugate.
+\item Singleton components are dense in \(W\); there are uncountably
+many other components and all are homeomorphic to \(Q\).
+\end{enumerate}
+Consequently both equivalence relations, even restricted to minimal
+zero-entropy homeomorphisms with unique measure \(m\), have the universal
+Polish orbit Borel degree.
+\end{theorem}
+
+This addresses the fixed-space existence question in Section 7 of
+\href{https://arxiv.org/abs/2612.11836}{Dai--Deng--Shi--Wu--Yang}
+and is not a result for a prescribed infinite-dimensional torus.
+
+\section{Encoding by two copies of the cube}
+Use on \(Q\) the product Lebesgue measure \(\lambda\) and the product
+metric with weights \(2^{-i}\). Fix a copy \(e(Q)\) with infinitely
+many zero coordinates and put \(C_K=e(K)\). With a fixed reindexing of
+coordinates, define \(E_0^K=\mathrm{id}\) and
+\[
+ E_1^K(x)=(x,0,0^\infty),\qquad
+ E_2^K(x)=(x,d(x,C_K),0^\infty).
+\]
+Write \(A_i^K=E_i^K(Q)\). The intersection \(A_1^K\cap A_2^K\) is
+homeomorphic to \(K\). The embeddings depend continuously on \(K\),
+and \(e(Q)\) and \(A_1^K\cup A_2^K\) are null \(Z\)-sets: altering
+one of the arbitrarily far fixed zero coordinates gives maps close
+to the identity that miss the sets. Here a \(Z\)-set is a closed
+subset that can be avoided by arbitrarily small perturbations of
+the identity map of the cube.
+
+If \(K\cong L\), the homeomorphism of \(C_K\) and \(C_L\) extends to a
+\(\lambda\)-preserving homeomorphism \(R\) of \(Q\), by the null
+\(Z\)-set extension theorem of
+\href{https://msp.org/pjm/1978/77-2/pjm-v77-n2-p13-s.pdf}
+{Oxtoby--Prasad, Theorem 4}. The assignments
+\(E_i^K(x)\mapsto E_i^L(Rx)\), \(i=1,2\), agree on the intersection
+and glue to a homeomorphism of the unions. Extend it once more to a
+\(\lambda\)-preserving \(U\) of \(Q\). Thus \(UE_i^K=E_i^L R_i\)
+for \(R_0=U\) and \(R_1=R_2=R\).
+
+\section{A strictly ergodic zero-entropy base}
+For each \(j\ge0\), partition the first \(j+2\) cube coordinates into
+\(2^{j+2}\) equal intervals each, using half-open cells except at the
+outer endpoint. The equal-mass cells have representatives \(a_{j,k}\),
+centers in these coordinates and zero beyond, and maximal diameter
+\(\eta_j\to0\). Write \(N_j\) for the number of cells, set
+\(\Gamma_j=\operatorname{Alt}(N_j)\), \(G=\prod_{j\ge0}\Gamma_j\),
+and \(G_n=\prod_{j<n}\Gamma_j\). Every \(\lambda\)-preserving
+homeomorphism \(R'\) admits approximations by these permutations:
+match a source cell with a target cell that intersects its image
+in positive measure. The equal masses give Hall's condition, and the
+distance between the permuted representative and its image is at most
+\(\omega_{R'}(\eta_j)+\eta_j\). If the permutation is odd, swap two
+adjacent target cells, increasing the error by at most \(2\eta_j\).
+In particular the maximal representative error tends to zero.
+
+Construct an ordered Bratteli diagram with vertices \(G_n\) and
+one common tower height \(L_n\), \(L_0=1\), at each level \(n\).
+For \(w\in G_{n+1}\), its ordered incoming edges have sources given by
+a word in \(G_n\), with product the projection \(q\) of \(w\). The
+word must begin and end at the identity (as a letter), each letter
+must occur equally often, and its length \(m_n\) must be the same for
+all \(w\). To construct it, use perfectness of \(G_n\) and choose
+commutator words for every possible \(q\). Concatenate their blocks
+in a fixed order and activate just the desired block, replacing each
+inactive commutator \(aba^{-1}b^{-1}\) by \(aa^{-1}bb^{-1}\).
+Letter counts do not depend on \(q\), each letter has the same count
+as its inverse, and self-inverse letters have even count. Add the
+identity at both ends and pad inside by inverse pairs to obtain equal
+counts for all letters. The trivial one-vertex level works by using
+only identity letters.
+
+Insert at the start of the interior many copies of a fixed Euler
+tour of the directed graph with edges \(p\to pv\) labeled \(v\), for all
+\(p,v\in G_n\), including loops. The tour starts and ends at identity.
+It has product identity and each pair (partial product before a
+letter, that letter) occurs exactly once. Each letter is used the
+same number of times per tour. Require the tours to occupy at least
+\(1-2^{-n-2}\) of the word, \(m_n\ge2\), and
+\(L_{n+1}=m_n L_n\ge(n+1)^2(1+\log |G_{n+1}|)\).
+
+Let \(B\) be the infinite path space and \(S\) its Vershik successor.
+The initial and final identity letters give unique infinite minimal
+and maximal paths; incrementing the first nonmaximal edge and resetting
+the prefix extends continuously from the maximal path to the minimal
+one, as does its inverse. All vertices occur repeatedly in every
+incoming word, so \(B\) is Cantor. Its position maps
+\(\beta_n:B\to\Z/L_n\Z\) are compatible and \(\beta_n S=\beta_n+1\).
+The common zero of the positions is just the minimal path \(b_*\).
+
+Define \(c:B\to G\) coordinatewise: coordinate \(n\) equals the
+\(n\)-th coordinate of \(w\) at the first level of the \(w\) tower at
+level \(n+1\), and is identity elsewhere. Each coordinate is clopen
+measurable and continuous. The ordered cocycle product projected to
+\(G_n\) over a level-\(n\) tower labeled \(v\) is \(v\): by induction
+the old coordinates multiply according to the prescribed word and
+the new coordinate is inserted at its first step.
+On \(X=B\times G\) put \(T(b,g)=(Sb,gc(b))\), which commutes with
+all left translations \(L_h(b,g)=(b,hg)\).
+
+The clopen partitions \(\mathcal P_n\) record the tower and position
+at level \(n\) and the initial tower coordinate in \(G_n\);
+they refine and separate points. In each lifted level-\(n+1\) tower,
+the Euler portion gives every pair (visited level-\(n\) tower label,
+its initial \(G_n\) coordinate) equally often. Hence \(T\) is
+minimal, and under any invariant probability the distribution on
+\(\mathcal P_n\) is within \(2^{-n-2}\) in total variation of uniform.
+This follows by mixing the level-\(n+1\) towers, whose levels have
+equal masses within each tower. Projecting to any fixed
+coordinate partition \(\mathcal P_r\) proves uniqueness. The
+measure \(\nu\) is the product of the base invariant measure with
+Haar; the base assigns mass \(1/(L_n |G_n|)\) to each level of each
+level-\(n\) tower, by balanced letter counts. All clopen sets thus
+have rational masses, and any rational portion of a clopen set can
+be cut out by refining with a sufficiently large unused alternating
+factor, whose order is divisible by the needed denominator.
+A length-\(L_n\) name in \(\mathcal P_r\) for \(n\ge r\) is determined
+by the start level and at most two lifted level-\(n\) towers. There
+are at most \(L_n|G_n|^4\) such names; dividing their log by \(L_n\)
+gives zero in the limit. These partitions generate, so entropy is zero.
+
+\section{Graph closures and decoding}
+Let \(F=\{b_*\}\times G\), \(D_t=T^{-t}F\), \(D=\bigcup_{t\in\Z}D_t\),
+and \(X^\circ=X\setminus D\). The \(D_t\) are pairwise disjoint,
+closed, nowhere dense and null. They are disjoint by the compatible
+tower positions and have equal measures. The shells
+\(B_j=\{\beta_j=0\}\setminus\{\beta_{j+1}=0\}\) are nonempty
+clopen sets approaching \(F\) and have unrestricted group coordinate.
+Define on \(B_j\)
+\[
+ u_K(b,g)=E_{j\bmod3}^K(a_{j,g_j(1)}).
+\]
+Let \(Y_K\subset X\times Q^\Z\) be the closure of the graph on
+\(X^\circ\) of \(x\mapsto(u_K(T^t x))_{t\in\Z}\). The map \(H\)
+induced by the product of \(T\) and the left shift is a homeomorphism.
+Write \(\pi:Y_K\to X\) for projection.
+
+For each point of \(F\), the cluster set from type \(i\) shells of
+\(X^\circ\) is \(A_i^K\). Indeed the dense grids approximate any
+preimage in \(Q\); transitivity of \(\Gamma_j\) allows a change in
+just the \(j\)-th group coordinate to select its representative.
+The \(B\)-coordinate can avoid the countable orbit of \(b_*\).
+Therefore the fiber above \(X^\circ\) is singleton, and above \(D_t\)
+it is \(Q\), only coordinate \(t\) being free (the type zero shells
+already give the whole cube). These are exactly the connected
+components because \(X\) is zero-dimensional. Singletons are dense
+by construction, and the nontrivial components are uncountably
+many. The space is perfect because the graph portion has no isolated
+points. A closed nonempty invariant subset projects onto \(X\) by
+minimality and thus contains the dense singleton graph. Every invariant
+measure projects to \(\nu\), which ignores \(D\). Thus \(H\) has a
+unique invariant probability \(\mu_K\), measurably isomorphic to
+\((X,\nu,T)\). It has full support by minimality. The variational
+principle gives zero topological entropy.
+
+If \(K\cong L\), choose \(h_j\in\Gamma_j\) approximating \(R_i\) for
+\(i=j\bmod3\) as above, and let \(h=(h_j)_j\). Then
+\[
+ \sup_{x\in B_j}d\big(u_L(L_hx),Uu_K(x)\big)\longrightarrow0
+\]
+by uniform continuity of \(E_i^L\) and the identity \(UE_i^K=E_i^L R_i\).
+The map on the graph induced by \(L_h\) extends over the fibers by
+\(U\) on the free coordinate. The displayed uniform error gives
+continuity on the free coordinate; the remaining coordinates are
+continuous there because they avoid \(F\). It is a bijection and
+intertwines the shifts. Conversely, a conjugacy or flip conjugacy
+induces on the component quotient \(X\) a homeomorphism \(h\)
+satisfying \(hT=T^\epsilon h\) and \(h(D)=D\), \(\epsilon=\pm1\).
+Compose by a shift so \(h(x_*)\in F\) for \(x_*=(b_*,1)\).
+Then \(\beta_j h=\epsilon\beta_j\) on the dense orbit of \(x_*\)
+and hence everywhere. Every shell, and hence its type, is preserved
+even for \(\epsilon=-1\). The map of fibers over \(x_*\) and \(h(x_*)\)
+takes each \(A_i^K\) onto \(A_i^L\) by the cluster-set description
+and its application to the inverse. The intersection for \(i=1,2\)
+gives \(K\cong L\).
+
+\section{Putting the models on a common measured space}
+We construct a measure-preserving homeomorphism between any two
+\((Y_K,\mu_K)\) and \((Y_L,\mu_L)\), without regard to dynamics.
+Their clopen sets descend to \(X\), being unions of whole components,
+and have the rational cutting property proved above.
+
+For matched nonempty equal-mass clopen sets \(P,P'\), fix an
+enumeration of \(\Z\) and choose the first exceptional layer meeting
+each. The exceptional portions within \(P,P'\) are respectively
+\(C\times Q,C'\times Q\) with \(C,C'\) nonempty clopen subsets of
+\(G\); the cube uses the free coordinate, which can differ between
+the two sides. Fix a Cantor homeomorphism \(\gamma:C\to C'\) and
+match points there by \((g,q)\mapsto(\gamma g,q)\). We partition
+the complements into matching clopen pairs with the following
+property: arbitrary bijections inside the pairs agree continuously
+with the prescribed exceptional-layer map at its boundary.
+
+Choose nested finite clopen partitions of \(C,C'\) matched by \(\gamma\),
+with shrinking diameters. At depth \(n\), choose a common equal-cell
+rectangular grid of \(M_n\) cells in \(Q\) of mesh \(\delta_n\to0\).
+For every corresponding patch \(U,U'\), choose nested clopen
+neighborhoods of the layers within \(P,P'\) of a common positive
+rational mass \(a_U\) on that patch. Choose them so that base
+coordinates approach the patch and every grid cell has free-coordinate
+mass within \(a_U/(10M_n^2)\) of \(a_U/M_n\) on each side.
+To achieve this, use the type-zero cluster property to find clopen
+reservoirs of singleton graph coordinates in each open grid cell
+inside the desired region and off the designated layer. The free
+coordinate is locally constant there (the relevant observation on
+\(X\) is locally constant off its singular layer). Reservoirs may
+be chosen disjoint. Choose \(a_U\) small enough that each reservoir
+has mass above \(a_U/M_n\). The compact null layer patch has a
+clopen neighborhood disjoint from reservoirs, inside the chosen
+region, of mass \(b<a_U/(10M_n^2)\). Add exactly
+\((a_U-b)/M_n\) from each reservoir using the cutting property.
+At each new stage the neighborhood over each patch is inside its
+parent patch's neighborhood and the total new mass can be taken
+below every previous \(a_U/(10M_n^2)\). The nonfree coordinates
+become uniformly close to their target patch values: on each
+bounded set of other coordinates the observation is continuous
+near the layer, and the remaining product-metric tail is small.
+
+In the annulus between consecutive neighborhoods, and within each
+old patch, the total masses still agree on the two sides. Both
+cell masses differ from the old \(a_U/M_n\) by less than
+\(a_U/(5M_n^2)\). The annulus is clopen off the singular layer, so
+the cell classes are clopen by local constancy. Join grid cells
+if their closures touch, including self-pairs. This graph is
+connected, and the neighbors of every nonempty proper collection
+have at least one additional cell. The resulting slack
+\(a_U/M_n\) exceeds the sum of all errors on both sides, so the
+weighted Hall inequalities follow (for the whole collection use
+equal total mass). Clear rational denominators and apply Hall;
+cut the clopen sets accordingly. These matched annulus pieces
+have free-coordinate discrepancy at most \(2\delta_n\), and their
+nonfree coordinates approach the assigned patch. The complements
+of the first neighborhoods may be paired directly if nonempty.
+This proves the boundary property.
+
+Repeat on all matched clopen pairs. At depth \(d\), remaining
+clopens avoid the first \(d\) layers on each side because the
+earliest layer is removed at every step. Before recursing, cut
+each pair further into clopen sets of equal masses and diameter
+tending uniformly to zero on both sides: impose base mesh \(2^{-d}\)
+and fix the observation coordinates for the first \(d\) layers,
+using local constancy on each compact clopen away from those layers.
+Then refine both finite partitions to the same mass subdivisions
+using rational cutting. Infinite branches now specify one point
+on each side; finite branches ending in a designated layer use
+the prescribed layer map. The boundary property and shrinking
+diameters give a homeomorphism. It preserves the measures, since
+the designated layers are null, remaining pieces have equal masses,
+and integrals of continuous functions are approximated by their
+values on the shrinking pieces.
+
+For a Borel choice of this homeomorphism, embed the common ambient
+compact space in a null \(Z\)-set of \(Q\) by the same zero-coordinate
+procedure. The maps \(K\mapsto Y_K\) and \(K\mapsto\mu_K\) are
+Borel: for the first use a fixed countable dense set of \(X^\circ\)
+and graph closure, and for the second integrate the joint Borel
+graph map against \(\nu\). Fix \(K_0\), and set \(W=Y_{K_0}\),
+\(m=\mu_{K_0}\). The homeomorphisms just constructed extend to
+ambient homeomorphisms by the \(Z\)-set extension theorem. Hence all
+pairs \((Y_K,\mu_K)\) are in one orbit of \(\operatorname{Homeo}(Q)\).
+The closed stabilizer of \((W,m)\) gives a Polish quotient, with
+Borel inverse to the induced injective orbit map by Lusin--Souslin.
+The quotient map has a Borel section by closed-fiber selection,
+since it is open. Thus we can choose the ambient transporting
+homeomorphism Borel in \(K\). Pulling the fixed ambient dynamics
+back to \(W\) yields a Borel \(K\mapsto H_K\), as checked by
+evaluation on a countable dense set for the homeomorphisms and
+their inverses.
+
+Finally \href{https://arxiv.org/abs/1409.5523}{Zielinski, Theorem 1}
+gives the universal lower bound for homeomorphism of compacta.
+The upper bound is the conjugation action of the Polish group
+\(\operatorname{Homeo}(W,m)\), augmented with inversion for flip
+conjugacy. The subclass in question is invariant and Borel:
+minimality can be checked by finite orbit covers for basic open
+sets, unique invariant measure by the compact invariant-measure
+fiber being the singleton \(\{m\}\), and zero entropy by finite
+open-cover growth on a countable base. Forgetting the measure
+constraint gives the same conjugacies within this family because
+the invariant probability is unique.
+
+\par\medskip
+\noindent AI tools used: ChatGPT
+\end{document}

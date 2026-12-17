@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.15in}
+\setlength{\oddsidemargin}{.17in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Hitting capacities and critical logarithmic windows\\for one-sided fractional Brownian slow points}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a two-sided capacity estimate for hitting an arbitrary deterministic compact time set with one-sided fractional Brownian slow points, uniformly down to an untruncated constraint. On Ahlfors regular targets this yields an exact finite iterated-logarithm hierarchy at the critical width: equality at every level gives nonexistence, despite the existence of uncountably many points attaining the critical normalized limsup. A differentiability estimate for stationary Gaussian ball exponents enables the logarithmic analysis.
+\end{abstract}
+
+\section{Statements}
+Let $X$ be a vector of $d$ independent standard two-sided fractional Brownian motions of Hurst index $H\in(0,1)$, and fix a norm $\|\cdot\|$. Let $a:(0,1]\to[m,M]$ be nondecreasing and Lipschitz as a function of $\log h$, and put $b(h)=h^Ha(h)$, where $m>0$. Write
+\[
+ A_\delta(t)=\{\|X(t)-X(t-h)\|\le b(h)\text{ for all }h\in[\delta,1]\},
+ \qquad p(r)=\Pp(A_r(0)).
+\]
+At $\delta=0$ the constraints are for $0<h\le1$; set $p(0)=0$.
+For a finite positive measure $\mu$ on a compact $K\subset[0,1]$, define
+\[
+ k_\delta(u)=p(\max\{u,\delta\})^{-1},\quad
+ I_\delta(\mu)=\iint k_\delta(|t-u|)\,d\mu(t)d\mu(u),\quad
+ C_\delta(K)=\big[\inf_{\mu\in\mathcal P(K)}I_\delta(\mu)\big]^{-1}.
+\]
+An infinite energy has reciprocal zero, and the empty target has capacity zero.
+
+\begin{theorem}\label{thm:cap}
+Uniformly in $0\le\delta\le1$ and deterministic compact $K\subset[0,1]$,
+\[
+ \Pp\{\exists t\in K:A_\delta(t)\}\asymp C_\delta(K).
+\]
+Constants depend only on $H,d,\|\cdot\|,m,M$ and the log-Lipschitz bound on $a$. If $C_0(K)>0$, then almost surely uncountably many $t\in K$ meet the band for all sufficiently small $h$. If $C_0(K)=0$, almost surely there are no such $t$. The same statements hold separately for right increments by time reversal.
+\end{theorem}
+
+With constant band $a\equiv c$, let $\lambda(c)$ be the ball exponent of the stationary Lamperti process $e^{Ht}X(e^{-t})$. It is continuously differentiable and decreases strictly from infinity to zero. Set $c_s=\lambda^{-1}(s)$ and $D_s=-\lambda'(c_s)>0$.
+
+\begin{theorem}\label{thm:crit}
+Let $K$ be an $s$-Ahlfors regular compact target of positive diameter, $0<s\le1$. For all sufficiently small $h$, set $t=\log(1/h)$ and
+\[
+ a(h)=c_s+\sum_{i=1}^m\frac{\beta_i}{t\log t\cdots\log^{(i-1)}t},
+\]
+with denominator $t$ for $i=1$ and $\log^{(j)}$ the $j$-fold iterated logarithm.
+There are almost surely uncountably many eventual band points precisely when $(D_s\beta_i)_{i=1}^m$ is lexicographically larger than $(1,\ldots,1)$; otherwise there are none. At equality, the truncated hit probability is of order $[\log^{(m)}(\log(1/\delta))]^{-1}$ as $\delta\downarrow0$; at the constant critical band it is of order $1/\log(1/\delta)$. The truncation statements use any extension satisfying the band assumptions of Theorem~\ref{thm:cap}. Almost surely the normalized one-sided limsup equals $c_s$ at uncountably many points of $K$. For any nonempty compact $K$, its infimum over $K$ is $\lambda^{-1}(\dim_{\rm H}K)$ almost surely, with $\lambda^{-1}(0)=\infty$.
+\end{theorem}
+
+\section{Gaussian separation and single-point bands}
+We use Gaussian correlation \cite{Royen} for centrally symmetric convex constraints, Anderson's inequality for shifts, and Gaussian log concavity. They extend from finite observations to the continuous bands below by decreasing intersections on dense time sets.
+
+For two Gaussian observation spaces, let $R$ be their cross-covariance after whitening each space. If $\|R\|_{\rm HS}\le1/2$, an arbitrary event in the first space and a symmetric convex event in the second have joint probability at most $e^{C\|R\|_{\rm HS}^2}$ times the product. In finite dimensions the second conditional covariance is $I-R^*R$. Anderson removes the conditional mean, and the density ratio is bounded by $\det(I-R^*R)^{-1/2}$. For up to three spaces with sufficiently small pairwise Hilbert--Schmidt norms the same product bound follows sequentially: the already joined covariance is bounded below by $I/2$, so whitening changes cross-norms by at most a fixed factor. Pass to countably many observations by limits.
+
+Here are the needed separation estimates in one coordinate. The harmonizable formula (obtained by scaling $|e^{ix\xi}-1|^2|\xi|^{-1-2H}$ and polarizing) shows that the Cameron--Martin norm of $f(x)-f(0)$ is at most
+\[
+ C_H\left(\int|\widehat f(\xi)|^2|\xi|^{1+2H}\,d\xi\right)^{1/2}.
+\]
+A smooth annular template enlarged by $R_0$ thus has norm at most $C R_0^{-H}$ times a bound for its first two derivatives and its value on the unit annulus. Restrictions do not increase this norm. On $0\le x\le\epsilon$ the function $x^q$ ($q=2H$ or a positive integer) has norm at most $C^{1+q}\epsilon^{q-H}$. On $y\ge1$ the functions $1,y^{2H-n}$ have bounds $C,C^{1+n}$ for integer $n\ge1$. Indeed, cut into smooth dyadic annuli and sum the respective contributions proportional to $R_0^{q-H}$ near zero and to $R_0^{-H}$ or $R_0^{H-n}$ at infinity. The same near-zero bound holds on the negative half using reflected templates vanishing on the positive half. A separable covariance term has cross-operator norm in the Hilbert--Schmidt class at most the product of its two Cameron--Martin norms.
+
+For increments at a common origin with signed short coordinate $|x|\le\epsilon$ and long coordinate $y\ge1$, twice their covariance is $|x|^{2H}+y^{2H}-(y-x)^{2H}$. Expand the last term on each short half; the signed monomials satisfy the previous bounds. The norm of the cross-operator is $O(\epsilon^H+\epsilon^{1-H})$. For short increments $x,y\le\epsilon$ based at points a unit apart, the covariance is an analytic mixed difference of the power at distances near one. Its Taylor series involves only powers $x^ny^j$ with $n,j\ge1$ and coefficients bounded exponentially in $n+j$. Hence its norm is $O(\epsilon^{2-2H})$. Finally a long family at the first point with lengths at least $1/\epsilon$ can be separated from both fine families: their increments lie in the signed common-origin span of lengths at most two. Scaling the preceding bounds proves the requisite three-family estimate. In $d$ dimensions direct sums only change the constants.
+
+Let $P[u,v]$ be the probability of meeting the band on $[u,v]$ at one point. It is comparable to the product at any split into contiguous subintervals, uniformly in the split. The lower bound is correlation. For the upper bound discard a fixed logarithmic neighborhood of the split and use separation; the discarded constraints cost a bounded factor to restore by correlation, since $a\ge m$ and self-similarity gives a positive ball probability on a fixed-length logarithmic interval. Iteration gives the same conclusion for a bounded number of splits. These arguments do not require monotonicity or Lipschitz regularity of the band.
+
+When $a=c$, bounded additive error and stationarity in log time give
+\[
+ -\log P[e^{-T},1]=T\lambda(c)+O(1);
+\]
+indeed repeat a block of length $T$ arbitrarily many times and divide by the number of repetitions, using subadditivity for existence of the rate. The error is uniform on compact positive ranges of $c$. The Lamperti covariance at separation $u$ is $O(e^{-\min(H,1-H)u})$, by expanding $(1-e^{-u})^{2H}$. Sufficiently sparse samples have covariance bounded below by $I/2$ by the row sum bound, so Anderson's inequality compares their ball probability to that of independent Gaussians of variance $1/2$. This proves $\lambda(c)>0$ and $\lambda(0+)=\infty$. Correlation in unit log-time intervals gives $\lambda(+\infty)=0$. Log concavity gives convexity; a nonpositive derivative cannot reach zero at finite $c$ once differentiability is known, because that would force the positive convex nonincreasing function to be constant thereafter. For general $a$, split at $v$ and compare the isolated band to constant $m,M$ to obtain
+\begin{equation}\label{eq:ratio}
+ c_0(u/v)^J\le p(u)/p(v)\le C_0(u/v)^\kappa\qquad(0<u\le v\le1)
+\end{equation}
+for constants $0<\kappa\le J$.
+
+We also need a band-perturbation observation. In any unit-length log interval, vary the normalized width by a uniform scalar $x$ while keeping the other constraints fixed. The log of the total probability is concave in $x$. Decreasing the width by a fixed small multiple of $m$ costs at most a fixed amount in log probability by correlation and a positive fixed-interval ball probability. Thus the positive-side slopes are uniformly bounded, as are both slopes on small neighborhoods of zero by starting at a slightly narrower band. Enclosing arbitrary changes between uniform changes proves a log-probability error at most $C$ times the uniform size of a small normalized perturbation on that band. Finite larger enlargements obey the same estimate in the enlarging direction by concavity. Constants are uniform in the outside band when the widths are bounded below.
+
+\section{Pair and cell estimates}
+For $r=t-s\ge\delta$, keep the fine bands $[\delta,\epsilon r]$ at $s,t$ and the coarse band $[r/\epsilon,1]$ at $s$ (omit empty bands). By separation and the uniform cost of restoring fixed log-length bands, their product is at most $Cp(\delta)^2/p(r)$. For $r<\delta$ use the single-point bound. Consequently
+\begin{equation}\label{eq:pair}
+ \Pp(A_\delta(s)\cap A_\delta(t))\le C p(\delta)^2 k_\delta(|s-t|).
+\end{equation}
+For any probability measure on $K$, the mass obtained by integrating $1_{A_\delta(t)}/p(\delta)$ has mean one and second moment bounded by $CI_\delta$. Cauchy--Schwarz proves the lower capacity bound.
+
+Suppose a deterministic cell of length $l\ge\delta$ contains a successful point $t$. Let $y$ be one cell length to the left of its left endpoint. Then $l\le t-y\le2l$, and
+\[
+ E_l(y)=\{\|X(y)-X(y-h)\|\le b(h)+C_1 l^H:\ l\le h\le1-2l\}
+\]
+must hold. Indeed use the bounds from $t$ at $t-y$ and $h+t-y$, and use $|b(h+t-y)-b(h)|\le Cl^H$, which follows from the log-Lipschitz hypothesis and $h\ge l$. For large $l$ the estimate below is trivial. The perturbation observation and the summability of $(l/h)^H$ over log bands show $\Pp(E_l)\le C p(l)$; the uppermost omitted interval costs a constant to restore. In particular any law of a selected successful point gives such a cell mass at most $C p(l)$.
+
+\section{Bad-scale estimate and weighted counting}
+Let $r_k=2^{-k}$, $k\ge4$, and consider only $k$ with $\delta\le q r_k$, where $\eta>0$ is small and $q>0$ is dyadic with $q^H\le\eta/100$. Define the first bad condition at $t$ by
+\[
+ B_k(t)=\{\exists h\in[r_k,1-r_k]:
+ \|X(t)-X(t-h)\|\ge b(h)-\eta r_k^H\}.
+\]
+For any fixed $\rho>0$, choosing $\eta$ sufficiently small gives the following bound. For every ordered deterministic list $k_1<\cdots<k_n$, the probability that a cell of length $8r_{k_n}$ contains a successful point bad at at least $\rho n$ listed scales is at most
+\begin{equation}\label{eq:bad}
+ C_\eta \exp(-c_\rho n)p(r_{k_n}).
+\end{equation}
+To prove it, subdivide the cell into length $l=q r_{k_n}$ and use the preceding reference point $y$ in each subcell. A witness $h$ to a bad scale translates to $h'=h-(t-y)\in[l,1-2l]$ with $h'\ge h/2$. If $2^{-j-1}\le h\le2^{-j}$, then $0\le j\le k$ and $h'\in[2^{-j}/4,2^{-j}]$. The margin in $E_l$ at that point is at most $C\eta r_k^H$. This follows from monotonicity of $b$ and $\|X(t)-X(y)\|\le M(2l)^H$.
+
+For any list of integers $j$ separated by at least five, the probability, together with $E_l$, of margins at most $w_j2^{-jH}$ at points of all these plateaux is at most $\Pp(E_l)\prod_j C w_j$. To see this, use Cameron--Martin functions $2^{-jH}\phi(2^j h)$ in each coordinate, with $\phi=1$ on $[1/4,1]$ and supported in $(1/8,2)$. Their supports are disjoint and their norms uniformly bounded. Condition on the independent orthogonal Gaussian remainder. In these (not necessarily orthogonal) directions the joint coefficient density is bounded by a constant to the power of the number of plateaux, by Hadamard's determinant inequality on the Gram matrix. On each plateau the box of permissible coefficients is an intersection of norm balls of uniformly bounded radii (after rescaling; restrict to plateau times in $E_l$). A margin $\le w_j$ places the coefficient in the inner Euclidean boundary layer of thickness $Cw_j$: moving radially in the active ball exits it within this distance. The layer has volume at most $C w_j$, by the coarea formula applied to distance from the boundary and the uniform surface area bound for convex subsets of a fixed-radius ball. Zero-volume intersections cause no problem. Conditions away from the supports depend only on the remainder. Erasing the bands on all the supports costs at most another constant per support by correlation and the lower width bound. Integrating proves the estimate.
+
+For each bad $k$ select a witness interval of integers $[j,k]$. A greedy longest-first disjoint selection has total length at least $\rho n/3$, because triple enlargements of the selected intervals cover the union, which contains the bad endpoints. The selected $j$ are distinct; choose the residue class modulo five carrying at least one fifth of the total negative log cost. Applying the plateau bound costs at most a factor
+\[
+ \prod_{[j,k]} (C\eta)^{1/5}2^{-H(k-j)/5}.
+\]
+Sum over all endpoint selections and differences $b=k-j\ge0$, dropping disjointness, and insert the exponential tilt $z=H\log(2)/10$. The resulting factor is at most
+\[
+ e^{-z\rho n/3}\left(1+(C\eta)^{1/5}
+     \sum_{b\ge0} e^{z(1+b)}2^{-Hb/5}\right)^n.
+\]
+Choose $\eta$ so it decays exponentially. Each cell is covered by a constant number, depending on $q$, of subcells and $p(l)\le p(r_{k_n})$; this proves \eqref{eq:bad}.
+
+Let $\tau$ be the first successful point in $K$ or infinity, $\mu$ its finite law and $\alpha=\mu(K)$. For each level use two nested interval grids of length $8r_k$, one based at 0 and the other shifted by $1/3$. Their boundaries are separated by at least $8r_k/3$, so points at distance in $[r_k,2r_k)$ share a cell in one grid. In either grid write $Q_k(t)$ for the cell of $t$ and $w_k(t)=\mu(Q_k(t))/p(r_k)$. The cell bound and \eqref{eq:ratio} give a uniform bound $w_k\le W$ (independent of $\eta$). Also
+\[
+ \sum_k\int w_k\,d\mu\le CI_\delta(\mu)
+\]
+by summing over pairs: only levels with $8r_k\ge|t-u|$ contribute, and by \eqref{eq:ratio} the sum is controlled by its finest term.
+
+In a weight class $x<w_k\le2x$, write $N$ for the number of visits at the chosen point and $Z$ for those that are bad. The cells of the $n$th visit in this weight class are pairwise disjoint by nesting and the preceding $n$ indices on each are deterministic. Their individual masses exceed $x p(r_{k_n})$. By \eqref{eq:bad}, the chance that the selected point has at least $\rho n$ bad visits by its $n$th visit is at most $C_\eta\alpha x^{-1}e^{-c_\rho n}$. Thus $\Pp(Z-\rho N>m')$ is bounded both by $\alpha$ and by the sum of these bounds over $n>m'$. Integrating yields $\E[(Z-\rho N)_+]\le C_{\eta,\rho}\alpha(1+\log^+(1/x))$. Multiply by $2x$ and sum over $x=W2^{-i}$, $i\ge1$, to obtain
+\begin{equation}\label{eq:weighted}
+ \int\sum_k w_k(t)1_{B_k(t)}\,d\mu(t)
+ \le 2\rho\sum_k\int w_k\,d\mu+C_{\eta,\rho}\alpha .
+\end{equation}
+
+\section{Prediction from the first hit}
+There are two more bad conditions for a scale $r=r_k$. Put $\gamma=H/2$. The second is the existence of $0<h<\delta$ with
+\[
+ \|X(t)-X(t-h)\|>\eta r^{H-\gamma}h^\gamma .
+\]
+The chance of a successful point with this condition in a cell of length $8r$ is at most\[Cp(r)\exp(-c_\eta(r/\delta)^{2(H-\gamma)}).\]Subdivide into length $r$ cells and use $E_r$. For $s/2<h\le s$ with $s=\delta2^{-i}$, cover a cell and its immediate left neighborhood by $O(1+r/s)$ overlapping intervals of length $O(s)$ so each relevant pair lies in one. Self-similarity and Gaussian concentration bound the chance of a norm oscillation in one such interval greater than $\eta r^{H-\gamma}(s/2)^\gamma$ by\[C\exp(-c_\eta(r/s)^{2(H-\gamma)}).\]The small-oscillation event is symmetric convex, so correlation implies its failure is no more likely conditional on $E_r$. Sum over intervals and $i$, absorbing polynomial factors in the exponential. Multiplying each cell probability by its weight and summing over $k$ gives $O_\eta(\alpha)$.
+
+The third condition is $r^{1/2}L_t>1$, where
+\[
+ L_t=\sup_{s\ge1}s^{-H-1/4}\|X(t-s)-X(t)\|.
+\]
+The supremum $L_*$ over $0\le t\le1$ has all finite moments by covering the distant times with dyadic intervals and applying self-similarity and Gaussian concentration. Indeed on $s\in[2^j,2^{j+1}]$ the normalized oscillation is bounded by $C2^{-j/4}$ times a random variable with a uniform Gaussian upper tail; Minkowski's inequality gives the moments. Since $w_k\le C\alpha r_k^{-J}$ by \eqref{eq:ratio}, the bad weight on every sample is at most $C\alpha(1+L_*^{2J})$ by a geometric sum over $r_k>L_*^{-2}$. Thus its expectation is $O(\alpha)$.
+
+In each coordinate use the moving average representation, with $\theta=H-1/2$:
+\[
+ X(t)=c_H\int_{\mathbb R}[(t-v)_+^\theta-(-v)_+^\theta]\,dW(v).
+\]
+The kernel is zero at nonpositive arguments and at $\theta=0$ is interpreted as the half-line indicator. Scaling and translation of increment kernels verify the covariance. Relative to the white-noise past at $t\ge0$, the future increment has mean
+\begin{equation}\label{eq:pred}
+ M_t(h)=-\frac{\sin(\pi\theta)}{\pi}\,h^{1+\theta}
+   \int_0^\infty\frac{X(t-s)-X(t)}{s^{1+\theta}(s+h)}\,ds
+\end{equation}
+and independent innovation $R(h)=c_H\int_0^h(h-v)^\theta\,d\widetilde W(v)$. For $x=t-v>0$ the integral of $[(x-s)_+^\theta-x^\theta]s^{-1-\theta}/(s+h)$ times $h^{1+\theta}$ is $-\pi/\sin(\pi\theta)$ times $[(x+h)^\theta-x^\theta]$. For $\theta<0$, substitute $s=xu$ in the first term: its integral is $h^{-1}(1+x/h)^\theta\Gamma(-\theta)\Gamma(1+\theta)$; the second follows by ordinary beta integration. Analytic continuation of the difference, multiplied by the sine, gives the identity for $0<\theta<1/2$, and $\theta=0$ has zero mean. The continuation is valid on $-1<\Re\theta<1$ for the difference (subtracting at zero, with the integrable singularity at $s=x$). Stochastic Fubini holds because the $L^2$ norm of the increment is $s^H$, integrable against the weight at both ends.
+
+For $\delta>0$, $\tau$ is a stopping time for the past filtration: on $K\cap[0,t]$ the maximum constraint violation is continuous in the candidate point, attains its minimum on this deterministic compact set, and is measurable from the past. Formula \eqref{eq:pred} also gives the conditional future law at $\tau$ on $\{\tau<\infty\}$. Its right side is continuous in the base time for any fixed $h>0$, using sample-path local H\"older order between $\max(0,\theta)$ and $H$ and polynomial growth at infinity of order $H+1/4$. Approximate $\tau$ from above by finite-valued dyadic stopping times (on the finite event). White-noise independence at their values gives the asserted conditional law there. Test against bounded past variables and bounded continuous cylinder functions of the future increments; continuity of $X$ and \eqref{eq:pred}, and bounded convergence, pass the equality to $\tau$. Countably many time evaluations determine the continuous-path law.
+
+\paragraph{Restart at a good scale.}
+On $\{\tau<\infty\}$, if none of the three conditions is bad at scale $r=r_k$, then for every $v\in[1,2]$,
+\begin{equation}\label{eq:restart}
+ \Pp(A_\delta(\tau+rv)\mid\mathcal F_\tau)\ge c_\eta\,p(\delta)/p(r),
+\end{equation}
+where this expression is evaluated using the same conditional path-law kernel for all $v$. To prove it, rescale the future increment by $r^{-H}$ in space and $r$ in time. Its conditional law on $[0,2]$ is $R+f$ where $f(w)=r^{-H}M_\tau(rw)$. In \eqref{eq:pred} substitute $s=rz$: the magnitude of the rescaled past is at most $C z^\gamma$ for $z\le1$ and $M z^H$ for $1\le z\le1/r$. The remaining integral is at most $Cw^{1+\theta}r^{1/2}L_\tau$. Splitting at $z=w$ proves $|f(w)|\le C w^\gamma$ because $\gamma>\theta$ and $\gamma<1+\theta$. Differentiating the kernel twice gives bounded derivatives on each fixed $[\ell,2]$ with $\ell>0$, by the same integrable bounds.
+
+Choose $\xi$ sufficiently small compared to $\eta$, $m(2^H-1)$ and $m4^{-H}$, and choose $\eta$ initially sufficiently small compared to $m$. Smoothly cut $f$ off near zero to obtain $g=f$ on $[1/2,2]$ and $\|g-f\|_\infty\le\xi/2$. Its Cameron--Martin norm for $R$ is uniformly bounded: the innovation operator is a constant times the fractional integral of order $1+\theta$, and the fractional integral of order $1-\theta$ of $g''$ is an $L^2([0,2])$ preimage up to the normalization constant, by the beta integral and $g(0)=g'(0)=0$.
+
+Require $R+g$ to have full path norm at most $\xi/2$ and its increments backwards from $v$ at all original lengths $\delta\le h\le r/4$ to have norms at most $b(h)/r^H$. The Cameron--Martin formula for a symmetric event, averaging the two shift signs in the density, gives a constant times the unshifted probability. Correlation separates the two constraints, and Anderson bounds the unshifted fine-band probability from below by that for full fBm: restore the independent past Gaussian term to $R$. Thus the probability is at least $c_\eta P[\delta,r/4]\ge c'_\eta p(\delta)/p(r)$ by single-point splitting.
+
+On this event $R+f$ has path norm at most $\xi$, and the cutting error is zero at the fine-band evaluation points. For $r/4<h\le rv$, the increment bound $2\xi r^H$ suffices. For $h=rv+s>rv$ there are three cases. If $s<\delta$, the past increment is at most $\eta r^H$ by the second good condition. If $\delta\le s<r$, use the original hit and $b(rv+s)-b(s)\ge m(2^H-1)r^H$ (by monotonicity and $v\ge1$). If $r\le s\le1-r$, use the first good condition, which supplies margin $\eta r^H$. These exhaust $h\le1$. The choice of $\xi$ establishes \eqref{eq:restart}.
+
+\section{Closing the capacity estimate}
+For fixed $u\in K$, use \eqref{eq:restart} on $\{\tau<\infty,\ u-\tau\in[r_k,2r_k),\ k\text{ good}\}$, then take expectations. This is legitimate for the past-measurable random parameter $v=(u-\tau)/r_k$ using the conditional path-law kernel and its deterministic estimates. Sum over $k$, divide by $p(\delta)=\Pp(A_\delta(u))$ and integrate $d\mu(u)$ to bound the good one-sided energy by $C_\eta\alpha$. In each distance band $k_\delta$ is at most a constant times $1/p(r_k)$, so the bad one-sided energy is bounded by the two grids' bad weights. Distances at least $1/8$ have bounded kernel, giving $O(\alpha^2)$. Excluded fine distances at most $2\delta/q$, including the diagonal, contribute $O_q(\alpha)$ by the cell bound at length comparable to $\delta/q$ and \eqref{eq:ratio} (if $\delta/q$ is large the kernel is bounded by a $q$-dependent constant). Combining \eqref{eq:weighted} with the two other bad weights and symmetry yields
+\[
+ I_\delta(\mu)\le C_{\eta,\rho}\alpha+C\rho I_\delta(\mu).
+\]
+The last $C$ is independent of $\eta,\rho$; fix $\rho$ small to absorb it, and then choose $\eta$ for \eqref{eq:bad}. If $\alpha>0$, normalize $\mu/\alpha$ to obtain the required upper bound.
+
+As $\delta\downarrow0$, the decreasing family of closed successful sets in $K$ proves convergence of hit probabilities by compactness. The truncated kernels are continuous: a change in the deterministic left endpoint is continuous except possibly when the endpoint increment lies exactly at the boundary, an event of probability zero since the increment has a nondegenerate Gaussian density. For increasing endpoints use compactness of decreasing or extending constraint intervals, and at a newly restored endpoint use the strictly positive margin almost surely whenever that endpoint was permitted. The full kernel is the increasing limit of these truncated kernels. Near-minimizing probability measures for $\delta\downarrow0$ have a weakly convergent subsequence; testing each fixed continuous truncated kernel on this subsequence proves convergence of the capacities to $C_0$.
+
+For the eventual assertion, shortening the terminal scale from 1 to $1/n$ preserves the zero/nonzero capacity property locally, by the single-point split estimate. More explicitly, in each cell of length $1/n$ use self-similarity to scale the terminal width to 1 and integrate only over that cell. The new kernel for close pairs is comparable up to a factor depending on $n$ to the original one, and a finite union of cells has zero capacity precisely when all its intersections do: positive finite energy restricts to some cell with positive mass. The truncated assertion at zero now proves nonexistence for eventual hits on zero-capacity targets.
+
+When $C_0>0$, take a finite $I_0$-energy probability measure $\nu$, fix $0<\omega<1-H$ and narrow the width to $b(h)-c h^{H+\omega}$ with $0<c<m/4$. The perturbation estimate by log bands and $\sum_j 2^{-j\omega}<\infty$ compare its singleton probability uniformly to $p(\delta)$. The pair bound for the original band still upper bounds its pair probability. Choose a continuous nonincreasing weight $g$ on positive distances, tending to infinity at zero so slowly that $\iint g(|t-u|)k_0(|t-u|)\,d\nu(t)d\nu(u)<\infty$. Such $g$ follows by choosing nested distance thresholds with summable energy tails and taking smooth cutoffs there. The random measures formed by multiplying $\nu$ by the narrowed hit indicator divided by its singleton probability have mean mass one, bounded second mass moment, and bounded expected $g$-energy by \eqref{eq:pair}. Paley--Zygmund and Markov imply that with probability bounded away from zero the mass is bounded above and away from zero and the $g$-energy bounded. The limsup of these events along dyadic cutoffs has positive probability. On it, a weak limit along a subsequence is nonzero, is nonatomic by lower semicontinuity of energy, and is supported on the closed successful set by the decreasing constraints. Thus that set is uncountable.
+
+Finally the event that uncountably many points meet some narrowed band with rational $c>0$ and common terminal cutoff $1/n$ is unchanged by adding any $C^1$ function on the relevant compact time interval. Indeed its incremental contribution is $O(h)$ and is absorbed by halving $c$ and shrinking the cutoff, since $H+\omega<1$; reversing the perturbation gives equivalence. The event is universally measurable by the perfect-set characterization of uncountable compact sets (existence of an embedded Cantor space can be expressed as an analytic condition). In the harmonizable representation choose an orthonormal basis from smooth functions of frequency compactly supported away from zero (in the real, conjugate-symmetric subspace). Changing finitely many independent Gaussian coefficients adds a smooth function of time. The event consequently has probability zero or one by the Gaussian coordinate tail zero--one law, and the preceding positive probability gives one. This completes Theorem~\ref{thm:cap}.
+
+\section{Smooth ball exponents and critical windows}
+\begin{theorem}
+Let $Z$ be a centered, continuous stationary Gaussian process taking values
+in $\mathbb R^d$, with a fixed norm $\|\cdot\|$ on $\mathbb R^d$. Suppose
+$(\E\|Z(t)-Z(u)\|_2^2)^{1/2}\le L|t-u|^\nu$ for $|t-u|\le1$, where
+$0<\nu\le1$. Then
+\[
+ \psi(c)=-\lim_{T\to\infty}\frac1T
+ \log\Pp\left\{\sup_{0\le t\le T}\|Z(t)\|\le c\right\}
+\]
+exists for every $c>0$ and belongs to $C^{1,\sigma}_{\rm loc}(0,\infty)$
+for every $0<\sigma<\nu/(1+\nu)$.
+\end{theorem}
+
+Write $F_T(c)$ for the negative logarithm of the probability in the
+theorem. It is finite by positivity of every neighborhood of zero under
+the centered Gaussian measure on $C([0,T],\mathbb R^d)$. By Gaussian log
+concavity, $F_T$ is convex in $c$: the convex combination of path balls
+of radii $a,b$ lies in the path ball of the corresponding interpolated
+radius. The Gaussian correlation inequality and stationarity give
+$F_{T+S}(c)\le F_T(c)+F_S(c)$. Monotonicity in $T$ extends the
+subadditive limit on the integers to real $T$. For any compact interval
+of positive radii, including a fixed neighborhood thereof, we have
+$0\le F_T(c)\le C T$ for $T\ge1$, by covering with unit intervals
+and iterating the correlation inequality. Thus on the original compact
+interval the Lipschitz constant of $F_T$ is at most $C T$, by convexity.
+Correlation and log concavity for path constraints follow from their
+finite-dimensional versions by testing a countable dense set of times
+and taking decreasing intersections.
+
+Fix a compact radius interval in $(0,\infty)$ and an admissible $\sigma$.
+Take $s>0$ small and put $\ell=s^{1/(1+\nu)}$. Partition $[0,T]$ into
+at most $T/\ell+1$ intervals of length at most $\ell$. Project the
+Gaussian coordinates of $Z(t)$ onto the Gaussian linear span of the
+values at the partition points. This gives $Z=U+V$, where $U$ is a
+linear image of a standard Gaussian vector $z\in\mathbb R^N$,
+$N\le C T/\ell$, and $V$ is independent of $z$. Both components have
+continuous paths: the deterministic coefficient functions of the
+projection are continuous in $t$. The residual vanishes at partition
+points, and orthogonal projection does not increase the mean-square
+increment bound.
+
+On each partition interval,
+\[
+ \Pp\left\{\sup\|V\|>s^\sigma\right\}
+ \le C_1 \exp(-c_1 s^{2\sigma}\ell^{-2\nu})=:e_s.
+\]
+Indeed, on the dyadic meshes of that interval use Gaussian tail bounds
+for increments connecting successive approximating grids. At level
+$j\ge0$, there are at most $C2^j$ increments of length at most
+$C\ell 2^{-j}$; assign each a threshold
+$A_\nu s^\sigma 2^{-j\nu/2}$, with the sum of the thresholds at most
+$s^\sigma$. A union bound and continuity give the displayed estimate,
+since the tail exponent at level $j$ is at least
+$c\,s^{2\sigma}\ell^{-2\nu}2^{j\nu}$. Thus $e_s$ is smaller than every
+power of $s$ as $s\downarrow0$.
+
+Define the centrally symmetric convex event
+\[
+ A=\{\sup\|U+V\|\le c,\ \sup\|V\|\le s^\sigma\},
+\]
+where both suprema are over $[0,T]$. Iterating correlation over the
+residual constraints on the partition intervals gives
+\[
+ \Pp(A)\ge \exp\{-F_T(c)-C T e_s/\ell\}.
+\]
+For each sign, the image of $A$ under $(z,V)\mapsto((1\pm s)z,V)$
+lies in the ball event with radius $c_\pm=c(1\pm s)+s^{1+\sigma}$:
+indeed $(1\pm s)U+V=(1\pm s)(U+V)\mp sV$. The probability of
+this image is the integral over $A$ of
+\[
+ J_\pm(z)=(1\pm s)^N
+ \exp\{-((1\pm s)^2-1)|z|^2/2\}
+\]
+against the original joint law. Cauchy--Schwarz gives
+\[
+ \exp\{-(F_T(c_+)+F_T(c_-))/2\}
+ \ge (1-s^2)^{N/2}\Pp(A)
+     \E\big[e^{-s^2|z|^2/2}\mid A\big].
+\]
+For each $r$, the correlation inequality applied to $A$ and
+$\{|z|\le r\}$ gives
+$\Pp(|z|\le r\mid A)\ge\Pp(|z|\le r)$. Integrating the tail yields
+$\E(|z|^2\mid A)\le N$. Thus Jensen's inequality bounds the last
+conditional expectation from below by $e^{-s^2 N/2}$. Taking logarithms,
+and then removing the extra $s^{1+\sigma}$ in each radius using the
+local Lipschitz estimate, proves
+\[
+ 0\le F_T(c+cs)+F_T(c-cs)-2F_T(c)
+    \le C T\big(s^{1+\sigma}+s^2/\ell+e_s/\ell\big)
+    \le C' T s^{1+\sigma}.
+\]
+The last step uses $\sigma<\nu/(1+\nu)$. Divide by $T$ and pass to
+the limit; since $c$ is bounded away from zero, for $h>0$ small
+we obtain
+\[
+ 0\le\psi(c+h)+\psi(c-h)-2\psi(c)\le C h^{1+\sigma}.
+\]
+For a convex function, the left side divided by $h$ converges to
+the jump between the right and left derivatives. That jump is therefore
+zero everywhere. For $x<y$ in a fixed compact interval set $h=y-x$.
+Convexity gives
+\[
+ 0\le\psi'(y)-\psi'(x)
+ \le\frac{\psi(y+h)-\psi(y)}h-\frac{\psi(x)-\psi(x-h)}h
+ \le C h^\sigma .
+\]
+The numerator is the sum of the centered second differences at $y$
+and $x$ with step $h$. This completes the proof.
+
+
+The Lamperti process satisfies the increment assumption of the preceding theorem with $\nu=H$. For a short time $v$, decompose the difference in the defining expression into the fBm increment between $1$ and $e^{-v}$ and the change in the factor $e^{Hv}$; their mean-square norms are $O(|v|^H)$ and $O(|v|)$ by stationarity of the transformed process and self-similarity. This proves the differentiability of $\lambda$ and completes the strict derivative argument.
+
+Suppose $a(e^{-t})=c+u(t)$, with $|u(t)|\le C/(1+t)$ and $|u'(t)|\le C/(1+t)^2$ for large $t$. Then
+\begin{equation}\label{eq:variable}
+ -\log p(e^{-T})=\lambda(c)T+\lambda'(c)\int_0^Tu(t)\,dt+O(1).
+\end{equation}
+To see this, keep the outside band fixed and set the normalized width on a log-time block of length $R$ to a constant $x$. Denote the resulting negative log probability by $F(x)$. The two split comparisons give $F(x)=C_{\rm out}+R\lambda(x)+O(1)$ uniformly over compact positive ranges for $x$ and independently of both the outside widths (bounded below) and $R$. Convexity of $F$ gives bounds on all its subgradients by the two secants at displacement $R^{-1/(1+\sigma)}$. Using the preceding theorem on $\lambda$ shows each subgradient equals $R\lambda'(x)+O(R^{1/(1+\sigma)})$ uniformly on smaller compact ranges, for $R$ sufficiently large. A change from $c$ to $c+v$ therefore costs
+\[
+ R\lambda'(c)v+O\left(R|v|^{1+\sigma}
+                   +(1+R^{1/(1+\sigma)})|v|\right).
+\]
+Bounded $R$ is covered by the perturbation estimate. Partition each dyadic log range $[D,2D]$ into blocks of length comparable to $\sqrt D$ and at most one shorter remainder. Freeze $u$ at its initial value $v$ on each block. The normalized error there is at most $C\sqrt D/D^2$, and the perturbation estimate summed over $O(D)$ unit log intervals gives $O(D^{-1/2})$ (also for a range truncated at $T$). Change the frozen blocks from $c$ to $c+v$ sequentially; the displayed error is at most $C(D^{-\sigma}+D^{-\sigma/(2(1+\sigma))})$ for the whole dyadic range since $|v|\le C/D$. These errors sum. The frozen integrals differ from the original by a bounded amount by the same derivative estimate. Finally the original constant band contributes $\lambda(c)T+O(1)$, establishing \eqref{eq:variable}.
+
+Now let $K$ be $s$-Ahlfors regular. Then
+\begin{equation}\label{eq:ahl}
+ C_\delta(K)\asymp \left(1+\int_\delta^1 \frac{r^{s-1}}{p(r)}\,dr\right)^{-1}.
+\end{equation}
+Indeed the regular probability measure has pair mass of distances $\le r$ at most $Cr^s$. Conversely, cover $K$ by $O(r^{-s})$ sets of diameter at most $r$, partition into disjoint parts dominated by these sets, and apply Cauchy--Schwarz to the masses to get pair mass at least $cr^s$ for any probability measure. The kernel is comparable by \eqref{eq:ratio} to one plus the sum of $1_{\{|t-u|\le r\}}/p(r)$ over dyadic scales down to $\delta$; the dyadic sum of $r^s/p(r)$ is comparable to the integral plus one. This proves \eqref{eq:ahl} including the infinite case.
+
+For the window of Theorem~\ref{thm:crit}, if the first nonzero coefficient is positive the band is nondecreasing in $h$ for small $h$ and can be extended with bounded positive widths and bounded log-Lipschitz constant. If that coefficient is negative the eventual band is narrower than constant critical width, and nonexistence follows from that case. In the other cases, \eqref{eq:variable}, \eqref{eq:ahl}, and $\lambda(c_s)=s$ reduce convergence to that of
+\[
+ \int^\infty
+ \frac{dt}{t^{D_s\beta_1}(\log t)^{D_s\beta_2}\cdots
+                 (\log^{(m-1)}t)^{D_s\beta_m}}.
+\]
+The integral test under successive changes of variable to $\log t$ gives precisely the lexicographic condition. At all ones the divergent primitive is $\log^{(m)}t$, giving the claimed truncated order by Theorem~\ref{thm:cap}; for the constant band it is $t$. At uncountably many points a band with $\beta_1D_s>1$ eventually holds and thus the normalized limsup is at most $c_s$. At no point can it be less than $c_s$: an eventual constant band of some rational $c<c_s$ would hold, and its capacity is zero by \eqref{eq:ahl}. For an arbitrary compact set, at fixed constant width the kernel is comparable to the Riesz kernel of exponent $\lambda(c)$. Frostman's energy criterion gives positive capacity when $\lambda(c)<\dim_{\rm H}K$ and zero capacity when $\lambda(c)>\dim_{\rm H}K$. Apply the eventual assertion to countably many rational $c$ to get the infimum. Attainment for arbitrary targets is not asserted. For $s=1$ the regular-target results apply in every nontrivial open interval simultaneously by using a countable rational interval base.
+
+\paragraph{Relation to earlier work.}
+The scalar slow-point estimates in Khoshnevisan--Lee \cite{KL} give dimensional bounds and do not distinguish emptiness from uncountability at critical dimension zero. Their curved-boundary work \cite{KL2} addresses one-origin exponents. Bass--Burdzy \cite{BB} treat a fixed critical-band nonexistence case for ordinary Brownian motion. Norros--Saksman \cite{NS} and Gripenberg--Norros \cite{GN} develop the relevant local independence and prediction theory; we derived the exact estimates used here. Feldheim--Feldheim--Mukherjee \cite[Theorem~4(I), Remark~5]{FFM} treat local Lipschitz regularity and convexity of scalar stationary Gaussian ball exponents. The additional conclusions here concern arbitrary compact-target hitting capacities, the critical iterated-logarithm hierarchy, and derivative regularity of symmetric norm-ball exponents. This paper does not analyze simultaneous left and right constraints or differentiability of nonsymmetric survival exponents.
+
+\begin{thebibliography}{9}
+\bibitem{BB} R. F. Bass and K. Burdzy, A critical case for Brownian slow points, 1996.
+\bibitem{FFM} N. D. Feldheim, O. N. Feldheim, and S. Mukherjee, Persistence and ball exponents for Gaussian stationary processes, arXiv:2112.04820v3.
+\bibitem{GN} G. Gripenberg and I. Norros, On the prediction of fractional Brownian motion, J. Appl. Probab. 33 (1996), 400--410.
+\bibitem{KL} D. Khoshnevisan and C. Y. Lee, On the slow points of fractional Brownian motion, arXiv:2603.07483v4.
+\bibitem{KL2} D. Khoshnevisan and C. Y. Lee, On the passage times of self-similar Gaussian processes on curved boundaries, arXiv:2506.15949.
+\bibitem{NS} I. Norros and E. Saksman, Local independence of fractional Brownian motion, arXiv:0711.4809.
+\bibitem{Royen} T. Royen, A simple proof of the Gaussian correlation conjecture extended to multivariate gamma distributions, Far East J. Theor. Stat. 48 (2014), 139--145.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

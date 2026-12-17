@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\Law}{\mathcal L}
+\title{A Poisson-like point process recoverable after thinning and contamination}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct stationary isotropic simple point processes that are exactly Poisson on any prescribed finite number of bounded test windows, and whose bounded-window statistics of each fixed order become exactly independent at sufficiently large separation. Nevertheless their entire configurations can be recovered almost surely from observations in deterministic annuli after independent thinning with any positive retention probability and independent homogeneous Poisson contamination of any finite intensity. The decoder need not know either parameter. Local likelihood ratios relative to Poisson are bounded on both sides; their maximum log ratio per volume can grow arbitrarily slowly. Conversely finite specific relative entropy with respect to Poisson prevents even one deleted point from being predicted from a nontrivial independent thinning.
+\end{abstract}
+
+Write \(\Pi_\lambda\) for the homogeneous Poisson process of intensity \(\lambda\) on \(\mathbb R^d\), and \(Q_L\) for a cube of side \(L\). All logarithms are natural.
+
+\begin{theorem}\label{thm:main}
+Let \(d\ge1,\rho>0,k\ge1,R>0\), and let \(g(L)\to\infty\). There exists a stationary isotropic simple process \(X\) of intensity \(\rho\) such that:
+\begin{enumerate}
+\item Its restriction to any union of at most \(k\) radius-\(R\) balls has the law of \(\Pi_\rho\) on that union; and \(\operatorname{Var}X(D)=\rho|D|\) for every bounded Borel set \(D\).
+\item Given \(r,b<\infty\), sufficiently separating two groups of at most \(r\) windows of diameter at most \(b\) makes the restrictions to the groups independent. Every fixed-order reduced factorial cumulant measure of order at least two has bounded density and compact support.
+\item On every bounded window the law has a positive density bounded above and away from zero with respect to \(\Pi_\rho\). For all sufficiently large \(L\),
+\[
+ \left\|\log\frac{d\Law(X|_{Q_L})}{d\Law(\Pi_\rho|_{Q_L})}\right\|_\infty\le L^d g(L).
+\]
+\item From the independently \(p\)-thinned configuration plus independent \(\Pi_\beta\), for every \(0<p\le1\) and \(0\le\beta<\infty\), a common decoder recovers \(X\) almost surely using only pairwise disjoint deterministic annuli tending to infinity.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:entropy}
+Let \(Y\) be stationary simple of intensity \(\rho\), and independently split it into retained \(U\) and deleted \(V\) with retention probability \(0<p<1\). Put
+\[
+ h=\liminf_{L\to\infty} L^{-d}H(\Law(Y|_{Q_L})\mid\Law(\Pi_\rho|_{Q_L})).
+\]
+For every cube \(D\), the average relative entropy of \(\Law(V|_D\mid U)\) with respect to \(\Law(\Pi_{(1-p)\rho}|_D)\) is at most \(|D|h\). If \(h<\infty\), no countable set of locations predicted measurably from \(U\) and independent auxiliary randomness contains a deleted point almost surely.
+\end{theorem}
+\begin{proof}
+Colouring the points in a finite window with the same independent kernel under both laws preserves relative entropy by the chain rule: projecting away the colours recovers the original configuration. The coloured Poisson reference is a product. Thus the finite-window entropy bounds the expected conditional entropy of the deleted process given the retained process there. Tile the window by translates of \(D\), retaining those whose \(t\)-neighbourhood lies inside. Superadditivity relative to product reference bounds the sum of the marginal conditional entropies on the tiles; reducing the conditioning to the retained configuration in each tile's \(t\)-neighbourhood reduces each term by convexity. Divide by volume and take the lower limit; stationarity gives the bound with each fixed \(t\). Let \(t\to\infty\): relative entropy increases to the full value on increasing sigma fields, by its variational characterization. Finite entropy implies conditional absolute continuity. A Poisson random measure almost surely misses any deterministic countable set. Condition also on the independent auxiliary randomness and exhaust space by cubes to conclude.
+\end{proof}
+
+\section{Construction}
+Increase \(k\) to at least four. Take an independent base \(X_0=\Pi_{\rho/2}\). At stage \(n\ge1\), let \(\lambda_n=\rho2^{-n-1}\), \(b=\lambda_n^{-1/d}\), \(a=\max(3,d+1)\), \(m=2(k+n+1)\), and \(q=a+m\). Use an independent raw \(\Pi_{\lambda_n}\), Poisson centres of intensity \(s^{-d}\), and independent centre marks consisting of a Haar orthogonal matrix \(O\), a fair coin and a uniform vector used below. Here \(s=s_n\) is a sufficiently large integer multiple of \(b\). Keep only centres \(c\) with no other centre within \(4qs\). At each kept centre place the \(q\) half-open boxes
+\[
+ c+O(js e_1+b[0,1)^d),\qquad j=1,\ldots,q.
+\]
+Choose \(s>10(\sqrt d b+R+1)\); boxes in a group are separated by more than \(s/2\), and distinct groups are disjoint. Activate a group only if every box contains one raw point and the coin is heads. The first \(a\) points are markers, \(A_1,\ldots,A_a\). Use \(A_1\) as origin and Gram--Schmidt on \(A_{i+1}-A_1\), \(1\le i\le d\), as its frame; degeneracy has probability zero. The ordering comes from the marker boxes, and will be recovered by distances.
+
+For each active group assign a finite message a real code \(z\), described below. Let \(U_i\) be the box coordinates of the \(m\) code points and fix signs \(\sigma_i\in\{\pm1\}\) with equally many of each and \(\sigma_m=1\). Keep the first \(m-1\) code points and replace the last by the point with box coordinate
+\[
+ U_m=ze_1+W-\sum_{i<m}\sigma_iU_i\pmod{\mathbb Z^d},\qquad
+ W\sim\operatorname{Unif}[-\varepsilon,\varepsilon]^d.
+\]
+Even with \(W\), the message, centres, boxes, counts, markers and coins fixed, any proper subset of the code coordinates is jointly independent uniform. When the subset contains \(U_m\), integrate over any missing uniform coordinate with coefficient \(\pm1\). The message depends only on the lower layers and the markers, not on other code coordinates or other groups at the current stage. Thus if a window union misses a code box in every group, its conditional law given the lower layers and boxes is raw Poisson, after integrating counts and the other marks. The layer outputs \(X_n\) form a locally finite superposition \(X=\sum_{n\ge0}X_n\): each layer is stationary, intensity is preserved by relocating within disjoint boxes, and the intensities sum to \(\rho\). Local absolute continuity proved below gives simplicity. The rule is covariant under translations and all orthogonal transformations.
+
+\section{Messages and admissible lengths}
+Fix \(T=t_ns\) with \(t_n>100q\) to be chosen independently of \(s\). Observe the annulus \(T<|x|<2T\), and require each \(s_n\) to be at least 100 times the previous outer radius. Pack a deterministic finite family of disjoint balls of radius \(6qs\) into the middle of the annulus. In each, the event of exactly one centre within \(s/10\) of its centre and no other raw centre in the ball has constant positive probability by scaling. This ensures that the centre is kept and its boxes lie inside the ball. Requiring exactly one point in each box, heads, and all \(q\) independent uniform retention marks at most \(1/n\) multiplies that probability by \(e^{-q}n^{-q}/2\). The events across balls are independent, since they depend only on raw disjoint Poisson inputs and marks; assigning independent marks to raw labels and transporting their labels under relocation is equivalent to independent thinning of the output. Choose \(t_n\) so failure of all balls has probability at most \(2^{-n}\). A group with a code point in the annulus has all its boxes in \(B(0,4T)\).
+
+A message records all marker-pair distances indexed by their labels rounded down in bins of width \(\delta=e^{-s}\), and the vector of counts of \(X_{<n}\) in the marker frame on a cube of half-width \(5T\) (rounded up to a multiple of \(1/n\)), with cells of side \(1/n\). Use an overflow symbol if the total count exceeds \(B_ns^d\). The census regions of all groups that can be read at this stage lie in \(B(0,20\sqrt d\,T)\). Markov's inequality, using intensity at most \(\rho\), bounds the probability of any overflow in those groups by \(2^{-n}\) on choosing \(B_n\) sufficiently large. There are \(O_n(s^d)\) cells and stars and bars bounds the number of count vectors by \(2^{O_n(s^d)}\), including their total. The logarithm of the number of marker-distance tables is \(O_n(s+\log s)\). Therefore the message count \(N\) satisfies \(\log N\le C_ns^d\), with \(C_n\) independent of \(s\).
+
+The decoder examines all distinct sets of \(m\) observed points in the annulus and all balanced assignments of signs. Divide their signed sum by \(b\) and take its Euclidean length. The correct sign assignment (or its negative) on an active group's code points gives a length
+\[
+ |h+ze_1+W|,\qquad h\in\mathbb Z^d,\quad |h|_\infty\le H_s,
+\]
+where \(H_s=\lceil10m(qs/b+d+1)\rceil\). The centre drops out because the signs sum to zero, the box offsets are integral multiples of \(s/b\), and wrapping the code adds integers in the orthogonal frame.
+
+Put \(u=1/(100H_s)\). Assign the \(N\) codes as equally spaced interior points of \([u,u+u/(10H_s)]\). Distinct codes yield lengths \(|h+ze_1|\) separated by at least \(c_d/(H_s^4(N+1))\). To see this, square the length: \(|h|^2+2h_1z+z^2\). The perturbation is smaller than \(1/4\); for equal \(|h|^2\) but different \(h_1\), the difference of the linear terms at \(u\) is at least \(2u\), whereas the variation is less than \(u/3\) for each. For equal \(h_1\) the derivative in \(z\) has fixed sign and absolute value at least \(2u\). Divide the resulting squared-length separation by the sum of the lengths, at most \(O_d(H_s)\). Accept lengths within \(\sqrt d\varepsilon\) of a legal length and recover its unique code, choosing
+\[
+ \varepsilon=\exp[-(C_n+10)s^d]
+\]
+and taking \(s\) sufficiently large. Check the ordered marker-distance table against tuples of observed points; reject overflow messages or failed marker checks.
+
+\section{Error bounds}
+At stage \(n\), dominate every relevant observation by the full configuration plus independent noise of intensity \(n\). Use a single Poisson process on space times positive heights for nested noise. Since \(m>k\) in every layer and each small test ball meets fewer than two boxes per group, this dominating process has exactly the first four Poisson factorial moment measures. This follows first on products of small test balls, then globally by a countable cover. The probability that two different unordered pairs in \(B(0,4T)\) have distances within \(\delta\) is \(O_n((1+s)^{4d}\delta)\): use the third factorial measure for pairs sharing an endpoint and the fourth for disjoint pairs and integrate the final point over a shell of thickness \(2\delta\) and radius \(O_n(s)\). Away from this event each marker pair is unique; each marker is recovered as the common endpoint of two specified edges, since \(a\ge3\). A missing marker prevents acceptance.
+
+The following fixed-order density observation will also control false codes. Given the boxes and lower layers, each group has density between \(1/2\) and \(1+(2\varepsilon)^{-d}\) relative to its raw Poisson restriction. Only the heads case with all counts one changes anything, and the density of the new last coordinate is at most \((2\varepsilon)^{-d}\). Groups are conditionally independent. The \(j\)-point factorial density of finitely many earlier layers is therefore uniformly bounded: at most \(j\) groups arise per layer in a specified tuple, and conditioning from highest to lowest layer gives the bound after summing assignments. Higher layers with more than \(j\) code boxes have factorial densities of orders up to \(j\) exactly Poisson. For an entire fixed annulus, all layers above its stage have independent Poisson restrictions there, since their box separations exceed its diameter. These facts also give the corresponding fixed-order moment bounds on the total process.
+
+The set of admissible lengths lies in the union of \(N(2H_s+1)^d\) intervals of length \(2\sqrt d\varepsilon\). In any ball of radius \(O_n(s)\), the volume of vectors with such lengths is at most \(O_n((1+s)^{2d}N\varepsilon)\). If a bounded vector is uniform only modulo \(\mathbb Z^d\), its probability to lie in a set is bounded by that set's volume: project mod integers and use the union bound on the translated fundamental cubes. In particular no independence of the integer part is required.
+
+There are three types of incorrect candidates.
+\begin{enumerate}
+\item If no code point from an active stage-\(n\) group is used, the candidates are included among raw current points, lower layers, higher-layer annular points and noise. The uniform \(m\)-point factorial density bound and integration of the last signed coordinate over the preceding shells give expected count \(O_n((1+s)^{c_n}N\varepsilon)\).
+\item If a nonempty proper subset of some active group's code points is used, enumerate labelled candidates before determining their actual annulus membership. Include all potentially relevant group boxes and other points in a fixed enlargement (say \(B(0,5T)\)); current-layer raw counts in this enlargement bound the number of labels relevant to the annulus. Given lower layers, all boxes and counts, the markers, activation and all other groups and noise, the chosen proper subset of the designated group's code coordinates consists of independent uniforms. The signed sum is therefore Haar-uniform on the torus in that group's coordinates. The shell bound applies without conditioning on the locations being in the annulus. Counts of available labels have \(m\)-th moment polynomial in \(s\), by the factorial bounds for lower layers and raw Poisson bounds for other inputs. This gives the same form of estimate.
+\item If all \(m\) code points from one active group are used but the signs \(\tau_i\) are neither \(\sigma_i\) nor \(-\sigma_i\), substitute the defining equation for the last coordinate. Modulo integers the coefficient of some uniform input is \(\tau_i-\tau_m\sigma_i=\pm2\). Multiplication by \(2\) preserves Haar measure, even after fixing \(W\). The same estimate applies.
+\end{enumerate}
+Because \(N\varepsilon\le e^{-10s^d}\), the chance of any false code and that of any marker ambiguity can each be made at most \(2^{-n}\).
+
+\section{Recovery and distributional claims}
+For any observation, use one accepted census and convert the listed cell counts to a counting measure at the cell centres in the recovered marker frame; use zero if none exists. Break ties by any measurable lexicographic ordering. The four failure bounds (missing group, overflow, false code, ambiguous markers) are summable. By the nested marking coupling, the same good events work for every observation with \(p\ge1/n\), \(\beta\le n\) at stage \(n\). In particular, each allowed fixed \((p,\beta)\) succeeds eventually. For each compact set, every valid census cube eventually contains its unit neighbourhood; cell-centre error is at most \(\sqrt d/n\). Local finiteness implies that \(X_{<n}=X\) on that neighbourhood eventually. Therefore the counting measures converge vaguely to \(X\). Taking the vague limit when it exists, zero otherwise, is a measurable decoder and does not depend on boundedly many annuli. This also proves exact reconstruction from outside any bounded region without thinning or noise.
+
+The preceding conditional Poisson argument proves the asserted exact law for \(k\) test balls. Exact second factorial measure implies the variance formula. For fixed \(r,b\), all sufficiently high layers have more than \(r\) code boxes and separations greater than \(b\). Thus their restrictions to a union of \(r\) windows are fresh independent Poisson given all lower layers. The finitely many remaining layers are functions of independent inputs within a deterministic finite distance: locating the affecting centres, checking isolation, reading all boxes, and obtaining earlier censuses each uses a bounded enlargement, and a finite recursion stays bounded. This implies the exact group-independence assertion. If a fixed tuple splits into two distant groups, its mixed factorial cumulant vanishes by independence applied to small windows around the tuple; a partition with such a separation exists whenever the graph joining near pairs is disconnected. Otherwise the tuple's diameter is bounded by \((r-1)\) times the independence distance. Fixed-order density bounds and the cumulant partition formula give bounded reduced densities. In particular these conclusions concern fixed-order group independence, not independence of arbitrarily large regions at one common separation.
+
+For a cube of side \(L<s/(2\sqrt d)\) the current layer's restriction is conditionally Poisson. For larger \(L\), deterministic separation of the kept centres bounds the number of groups meeting it by \(K_{n,d}(L/s)^d\): pack disjoint radius-\(qs\) balls around such centres into a fixed enlargement. The preceding group density bound yields an absolute log-density bound \(A_nK_{n,d}L^d\) at stage \(n\) where \(A_n\) is independent of \(s_n\). Bounds hold conditionally on the entire lower layers, hence after reducing conditioning to their restrictions. Multiply the likelihood bounds first on the layer-marked configuration; they survive pushing forward by forgetting layer labels. Stages with \(s_j/(2\sqrt d)>L\) are conditionally Poisson on the cube. Besides the previous requirements, enlarge \(s_n\) to ensure
+\[
+ g(L)\ge\sum_{j\le n}A_jK_{j,d}\qquad(L\ge s_n/(2\sqrt d)).
+\]
+This is possible for any \(g(L)\to\infty\), without monotonicity. All choices are sequential: \(t_n,B_n,C_n\) come first; the errors then decay as \(s_n\) increases. This proves the claimed bound and local equivalence. Theorem~\ref{thm:entropy} forces infinite specific relative entropy for these examples, so the slow upper envelope is an actual distinction rather than a finite-entropy example.
+
+\section{Two consequences}
+The compact support and bounded density of each fixed-order reduced factorial cumulant imply \(O_r(|D|)\) ordinary cumulants of order \(r\) for counts on any bounded Borel set \(D\). This follows by the finite factorial-to-ordinary cumulant transform, which substitutes \(e^u-1\) for the factorial generating argument. For any sequence with volume tending to infinity the centered counts normalized by \(\sqrt{\rho|D|}\) converge in distribution to the standard Gaussian by the method of moments. Meanwhile white covariance makes a nontrivial centered local count orthogonal to every linear statistic outside that local region. The analogous statement for fixed-degree local polynomial statistics supported sufficiently far outside follows by expanding into factorial integrals and applying exact group independence with at most that many exterior small windows (and finitely many interior windows). Hence recovery here is not a fixed-degree prediction.
+
+One may also encode any independent stationary simple process of finite intensity \(S\) by appending its counts to each census and introducing a separate count cap. Markov's inequality still gives a summable overflow bound. Conditional on \(S\), the coding and all forgery and density bounds hold with the enlarged message constant; \(S\) does not enter the candidate observations. This gives simultaneous reconstruction of \((S,X)\), and exact Poisson law on the prescribed finite window unions independently of the entire \(S\). Isotropy persists when \(S\) is isotropic. The fixed-order group-independence assertion for the resulting \(X\) extends when \(S\) is finite-range dependent; it is not claimed for a general stationary \(S\).
+
+\section*{Context and scope}
+Exact geometric recovery and marked-process rigidity have earlier examples, including Klatt and Last's reconstruction of hyperplane intersection processes \cite{KL}. Bj\"orklund's work on linear maximal rigidity includes nonhyperuniform examples \cite{Bj}; the white covariance in our construction instead rules out linear recovery of local counts. The process recovered here is the original process, not the independently thinned process itself; earlier nonrigidity statements for a thinning do not rule this out. Recovery alone can also occur for structured lattices. The distinction of Theorem~\ref{thm:main} is the simultaneous combination with exact Poisson bounded-window laws, white covariance, fixed-order independence at large distances, and the entropy envelope. The argument above is analytic, not a formal or machine-checked proof.
+
+\begin{thebibliography}{9}
+\bibitem{KL} M. A. Klatt and G. Last, \emph{On strongly rigid hyperfluctuating random measures}, \href{https://arxiv.org/abs/2008.10907}{arXiv:2008.10907}.
+\bibitem{Bj} M. Bj\"orklund, \emph{Generic point processes are intermittently hyperuniform and maximally rigid}, \href{https://arxiv.org/abs/2611.01975}{arXiv:2611.01975}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+
+\end{document}

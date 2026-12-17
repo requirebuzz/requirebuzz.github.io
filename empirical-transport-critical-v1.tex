@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,geometry,hyperref}
+\geometry{margin=1.05in}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title{Empirical transport at and above the critical exponent\\
+Local matching and Gaussian fluctuations on arbitrary compact supports}
+\author{requirebuzz}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give critical and supercritical limit laws for both empirical-to-population and two-sample optimal transport from an arbitrary compactly supported probability measure on Euclidean space. At the critical exponent \(2p=d>2\), the rescaled cost is the sum of a deterministic local matching term, depending on the absolutely continuous part of the law, and a Gaussian supremum determined by the geometry of its support. Above the critical exponent only the second term remains. A multiscale estimate using the gap between two dual potentials removes the critical logarithm uniformly over compactly supported laws. We also give sharp uniform rates at the critical exponent under a moment bound.
+\end{abstract}
+
+\section{Statement}
+Let \(\mu=a(x)\,dx+\mu_s\) be a probability measure on \([0,1]^d\) with closed support \(S\). Fix \(s_0\in S\) and set
+\[
+ \cF=\{g\in C(S):g(s_0)=0,\ |g(x)-g(y)|\le |x-y|^p
+ \ \text{for all }x,y\in S\}.
+\]
+Equivalently, these are the normalized 1-Lipschitz functions for the pseudometric obtained by taking the infimum of \(\sum_i |z_i-z_{i-1}|^p\) over finite chains in \(S\). Denote by \(T(\alpha,\beta)\) the transport cost with cost function \(|x-y|^p\) for finite measures of equal mass, which equals \(W_p^p(\alpha,\beta)\) for probabilities. Let \(\hat\mu_n,\hat\mu_n'\) be empirical measures from independent samples of size \(n\) from \(\mu\). Define
+\[
+ V_n=\sup_{g\in\cF}\sqrt n\,(\hat\mu_n-\mu)g,\qquad
+ V_n'=\sup_{g\in\cF}\sqrt n\,(\hat\mu_n-\hat\mu_n')g .
+\]
+
+\begin{theorem}\label{th:main}
+Let \(p>1\) and \(2p\ge d\). At equality write \(\beta\) and \(\beta'\) for the uniform-cube one-sample and bipartite matching constants, respectively, defined by the limiting mean unnormalized cost divided by \(\sqrt n\). Set \(A=\beta\int\sqrt a\) and \(A'=\beta'\int\sqrt a\) at equality, and \(A=A'=0\) when \(2p>d\). Then
+\[
+ \sqrt n\,T(\hat\mu_n,\mu)=A+V_n+o_{L^1}(1),\qquad
+ \sqrt n\,T(\hat\mu_n,\hat\mu_n')=A'+V_n'+o_{L^1}(1).
+\]
+If \(G_\mu\) is the centered Gaussian bridge on \(\cF\), with covariance
+\(\mu(gh)-\mu(g)\mu(h)\), then \(V_n\) converges to
+\(\sup_{g\in\cF}G_\mu(g)\) in law and in mean. For \(V_n'\) the limiting law and mean are multiplied by \(\sqrt2\). Both \(\sqrt n\,\EE T(\hat\mu_n,\mu)\) and \(\sqrt n\,\EE T(\hat\mu_n,\hat\mu_n')\) are bounded by constants depending only on \(p,d\), uniformly in \(\mu,n\). Their uniform order cannot be improved, even for a law on two distinct points.
+\end{theorem}
+The restriction \(d=2p>2\) in the critical case excludes \(p=1\). No assertion at that endpoint is made. The theorem extends by translation and scaling to any bounded Euclidean support. For a cube as support, subdivision of each line segment into finer equal steps gives chain distance zero, so only the local term remains; it too vanishes if the law is singular. For a disjoint union of two closed cubes, the chain cost vanishes within each cube and equals the \(p\)-th power of their separation \(b\) between cubes: a chain must cross once, and one can approach, or use, a closest pair at no additional chain cost. If their masses are \(u\) and \(1-u\), the one-sample Gaussian term is
+\(b^p\sqrt{u(1-u)}\,|N(0,1)|\); for two samples multiply it by \(\sqrt2\). The two-point example follows also directly from the binomial central limit theorem and uniform integrability.
+
+The only matching-constant inputs are the equality of ordinary and boundary constants for the uniform cube, proved in Corollary 8.1 and Theorem 8.3 of \cite{GHTW}. In contrast, their general-law Corollaries 8.2 and 8.7 do not yield our claims at the critical exponent for arbitrary compact supports. General empirical transport bounds such as \cite[Theorem 1]{FG} can incur a logarithmic loss there. The bipartite limit of \cite[Theorem 2]{BB} concerns \(2p<d\). We use the convention that boundary cost is the cost of optimally matching submeasures, paying \(\dist(x,\partial Q)^p\) at each unmatched endpoint in the cube \(Q\). This agrees with the uniform-cube boundary convention in \cite{GHTW}.
+
+\section{A bound from the two dual potentials}\label{sec:dual}
+Let \(\alpha,\beta\) have equal mass on \(S\), and take normalized optimal dual potentials \(\phi,\psi\) with \(\phi(x)-\psi(y)\le |x-y|^p\), normalized by \(\phi(s_0)=0\). Consecutive cost transforms allow both potentials to be chosen with uniformly bounded sup and Lipschitz norms; this follows from the uniform Lipschitz bound of the cost on \(S\times S\). Fix \(B>2^{p-1}\) and define on \(\R^d\)
+\[
+ L(z)=\sup_{x\in S}(\phi(x)-B|x-z|^p),\quad
+ U(z)=\inf_{y\in S}(\psi(y)+B|y-z|^p),\quad
+ h=(U-L)^{1/p},\quad f=(U+L)/2.
+\]
+Indeed \(U-L\) is the minimum over \(x,y\) of
+\(\psi(y)-\phi(x)+B(|x-z|^p+|z-y|^p)\). Each such expression is at least \((B-2^{p-1})(|x-z|^p+|z-y|^p)\); its gradient is bounded by a constant times its \((p-1)/p\) power. Hence its \(p\)-th root is Lipschitz uniformly in \(x,y\) (extend through any zero by continuity), and so is the minimum \(h\). At joint optimizing points both distances are \(O(h)\). Bounding envelope difference quotients using maximizing or minimizing points at the two endpoints gives, almost everywhere, \(|\nabla f|\le C h^{p-1}\). On any fixed bounded neighborhood of the cube, \(f,h\) are uniformly bounded. On \(S\), \(\phi\le L\le U\le\psi\), giving
+\begin{equation}\label{eq:dual}
+ T(\alpha,\beta)\le \int f\,d(\alpha-\beta)-\tfrac12\int h^p\,d(\alpha+\beta).
+\end{equation}
+Applying the same construction to \(\phi=\psi=g\in\cF\) extends \(g\) to a uniformly bounded Lipschitz function locally, with \(|\nabla f|\le C\dist(\cdot,S)^{p-1}\).
+
+Fix a smooth even probability kernel \(\eta\) supported on the unit ball. Write \(\eta_R(z)=R^{-d}\eta(z/R)\) and \(f_R=f*\eta_R\). Integrating \(\partial_r\eta_r=-\operatorname{div}((z/r)\eta_r)\) over \(r\in[R/2,R]\) produces a fixed bounded vector kernel \(K\), supported on the unit ball, such that for signed measures \(\sigma\) on \(S\)
+\begin{equation}\label{eq:moll}
+ \int (f_{R/2}-f_R)\,d\sigma
+ =R\int_D \nabla f\cdot(K_R*\sigma),\qquad D=[-2,3]^d .
+\end{equation}
+The direction of \(K\) absorbs the convolution-reflection sign. Scales \(R\) are dyadic and at most one. Let \(\nu\) be either \(\hat\mu_n\) or the histogram that replaces each point by \(\mu\) conditioned on its cell of a deterministic grid. In the latter case let \(P\) be conditional expectation onto the grid; in the former \(P\) is the identity. Define
+\[
+ Y_R=nR^d(K_R*(\nu-\mu)),\qquad a_R(x)=n\mu(B(x,R)).
+\]
+At each \(x\), apply \(P\) to the kernel integrand in \(n\) independent centered terms. \(L^1\) and \(L^2\) contraction give
+\begin{equation}\label{eq:kernelmom}
+ \EE|Y_R|\le C\min(a_R,\sqrt{a_R}),\qquad
+ \EE|Y_R|^2\le C a_R .
+\end{equation}
+These bounds hold also for the difference of two independent such measures, about the same law \(\mu\). The potentials need not be independent of the data.
+
+\section{Critical multiscale estimates}\label{sec:scales}
+Assume \(d=2p>2\). Suppose \(\alpha-\beta=\nu-\mu\) and
+\(\alpha+\beta\ge\epsilon(\nu+\mu)\) for a fixed \(\epsilon>0\).
+In the telescoping sum of \eqref{eq:moll}, first consider \(R\le c_\epsilon h(x)\). On \(|x-y|\le R\), \(h(x)\) and \(h(y)\) are comparable by uniform Lipschitz continuity. Bounding the kernel absolutely by \(CR^{-d}\) and integrating in \(x\) for fixed \(y\), these scales contribute at most
+\(C\int h(y)^{p-1}\sum_{R\le Cc_\epsilon h(y)}R\,d(\nu+\mu)(y)\).
+Choose \(c_\epsilon\) small to absorb this with half the negative term of \eqref{eq:dual}. For sufficiently small fixed \(\gamma>0\),
+\begin{equation}\label{eq:neg}
+ \int_{D\cap\{h>0\}} h(x)^{p-d}\mu(B(x,\gamma h(x)))\,dx\le C\int h^p\,d\mu .
+\end{equation}
+This follows by exchanging integrals: when \(|x-y|\le\gamma h(x)\), \(h(x)\asymp h(y)\) and \(x\) ranges over a ball of radius \(C\gamma h(y)\) about \(y\).
+
+For the remaining scales with \(h(x)>0\), let \(m\ge0\) satisfy
+\(2^{-m-1}R<c_\epsilon h(x)\le 2^{-m}R\). For given \(x,m\) there is at most one such \(R\). Allocate the remaining negative term using \eqref{eq:neg} in proportions \(2^{-m(p-1)}\); the sum of these weights is finite. On the indicated range the scaled positive coefficient is at most \(C_\epsilon 2^{-m(p-1)}/\sqrt{nR^d}\). The scaled negative coefficient arising from \eqref{eq:neg}, before the mass of the ball, is bounded below by a fixed multiple of \(\sqrt n\,2^{-m(p-1)} R^{-p}\), using \(h^{p-d}=h^{-p}\) and \(h\le 2^{-m}R/c_\epsilon\). Restricting the ball to radius \(b2^{-m}R\) for small fixed \(b>0\), and extending each resulting positive part to all \(x,R\), gives, for dyadic \(t\le1\),
+\begin{align}
+ \sqrt n\,T(\alpha,\beta)&\le \sqrt n\int f_t\,d(\nu-\mu)+B_{n,t},\label{eq:tp}\\
+ B_{n,t}&=C_\epsilon\sum_{m\ge0}2^{-m(p-1)}
+ \sum_{R\le t}\int_D
+ \frac{(|Y_R|-b_\epsilon n\mu(B(x,b2^{-m}R)))_+}{\sqrt{nR^d}}\,dx .
+ \label{eq:B}
+\end{align}
+Here and below constants can vary, and \(b_\epsilon>0\).
+For two histograms \(\nu^X,\nu^Y\) and
+\(\alpha-\beta=\nu^X-\nu^Y\), \(\alpha+\beta\ge\epsilon(\nu^X+\nu^Y)\), the proof is the same with the kernel for their difference and with the penalty in \eqref{eq:B} using \(\nu^Y\) in place of \(\mu\).
+
+\paragraph{Summing the bound.}
+In each coordinate choose grid shift from \(0,1/3,2/3\), and use that same shift at all dyadic levels. These give \(3^d\) nested grids. At side \(16R\le1\) the three sets of boundaries are spaced by \(16R/3\) modulo the side, since the side is dyadic. In each coordinate one of the choices puts the interval of radius \(R\) about the coordinate of \(x\) strictly within a cell. Thus \(B(x,R)\) lies in a cell \(Q\) of one of these grids. In the same grid its descendant \(Q'(x)\) of \(m+J\) additional generations containing \(x\) lies wholly in \(B(x,b2^{-m}R)\) for a fixed sufficiently large \(J\), by the cell diameter. Ties on boundaries can be resolved by half-open cells and do not affect the \(dx\) estimates. The finitely many \(R>1/16\) are controlled directly by \eqref{eq:kernelmom}.
+
+Put \(\rho_Q=\mu(Q)/|Q|\). On the bad part \(\rho_{Q'}<\rho_Q/2\), the expectation of the integrand in \eqref{eq:B} is bounded by \(C\sqrt{\rho_Q}\); sum over the finitely many grids rather than track a chosen grid pointwise. On each \(Q\) with positive density,
+\[
+ \int_Q\frac{(\sqrt{\rho_Q}-\sqrt{\rho_{Q'(x)}})^2}{\sqrt{\rho_Q}}\,dx
+ =2\int_Q(\sqrt{\rho_Q}-\sqrt{\rho_{Q'(x)}})\,dx.
+\]
+The integrand on the left is bounded below by a fixed multiple of \(\sqrt{\rho_Q}\) on the bad set. Zero density cells contribute zero. At level \(k\) the integrals on the right sum to \(2(I_k-I_{k+m+J})\) with \(I_k=\int\sqrt{\rho_k}\), a nonincreasing uniformly bounded sequence by Jensen and bounded support. Summing \(R\le t\) yields at most \(C(m+J)(I_{k(t)}-I_\infty)\) where \(2^{-k(t)}=16t\), for small dyadic \(t\). This tends to zero for each fixed \(m\); the weighted sum is dominated uniformly.
+
+On the good part \(n\mu(B(x,b2^{-m}R))\ge c2^{-md}n\mu(Q)\). For \(s=nR^d\) the expected integral at scale \(R\) is bounded by
+\(C_\epsilon\min(\sqrt{s},1,2^{md}/\sqrt{s})\).
+The first two bounds use \eqref{eq:kernelmom}, \(\int_D a_R\le Cs\), and Cauchy--Schwarz. The third uses \((u-v)_+\le u^2/v\) when \(v>0\), with zero contribution for \(\mu(Q)=0\).
+For two histograms the penalty mass of \(E=B(x,b2^{-m}R)\) is a sum of independent variables in \([0,1]\) with mean \(n\mu(E)\) and variance at most \(n\mu(E)\). Where it is below half its mean, the expected contribution of \(|Y_R|\) is at most \(C\sqrt{n\mu(Q)}(n\mu(E))^{-1/2}\), by Cauchy--Schwarz and Chebyshev even though the penalty and field are dependent. This is at most \(C2^{md/2}\) and gives the same third bound after division by \(\sqrt{s}\). Where the penalty is at least half its mean use the deterministic bound. Since \(s\) changes geometrically, the good-part sum is \(O_\epsilon(1+m)\). Thus \(\EE B_{n,1}\) is uniformly bounded. For the coarse term in \eqref{eq:tp}, the bounded sup norm of \(f\) and the kernel variance bound at fixed scale imply a uniform \(L^1\) bound. This proves the critical one-sample uniform estimate by \(\alpha=\hat\mu_n,\ \beta=\mu,\ \epsilon=1\). The two-sample uniform estimate follows from the ordinary transport triangle inequality. The supercritical uniform estimate is proved in Section~\ref{sec:macro}.
+
+\paragraph{Small scales for histograms.}
+Use half-open cells \(H\) of side \(\delta=L n^{-1/d}\) for fixed \(L\ge1\); zero-mass cells can be ignored. For the histogram the standard deviation of \(Y_R(x)\) is at most
+\[
+ C\sqrt n\left(\sum_H\frac{\mu(B(x,R)\cap H)^2}{\mu(H)}\right)^{1/2}.
+\]
+Bound the square root by the sum, then integrate in \(x\) by Fubini. After division by \(\sqrt{nR^d}\), the bound is
+\(CR^{d/2}\sum_H\sqrt{\mu(H)}\le C(R/\delta)^p\) for all sufficiently large \(n\) at fixed \(L\), by Cauchy--Schwarz and the number of occupied cells. The same bound, with a constant factor, holds for two histograms. When \(R\le \delta/\sqrt L\) this sums to \(O(L^{-p/2})\). Above that scale \(s\ge L^{d/2}\); the good-part sum for fixed \(m\) is \(O_\epsilon(2^{md}L^{-d/4})\) and always \(O_\epsilon(1+m)\). The bad part was treated by the density identity. Consequently for either histogram bound,
+\begin{equation}\label{eq:hist}
+ \lim_{L\to\infty}\lim_{t\downarrow0}\limsup_{n\to\infty}\EE B_{n,t}=0.
+\end{equation}
+
+\section{The macroscopic component}\label{sec:macro}
+Consider the class \(\mathcal A\) of locally uniformly bounded Lipschitz extensions on \(D\) whose restrictions are in \(\cF\) and whose gradients satisfy
+\(|\nabla f(x)|\le C\dist(x,S)^{p-1}\) almost everywhere, with uniform constants chosen to include the extensions from Section~\ref{sec:dual}. Let \(\mathcal Z_n=\sqrt n(\hat\mu_n-\mu)\) or \(\sqrt n(\hat\mu_n-\hat\mu_n')\). The kernel estimates imply
+\begin{equation}\label{eq:approx}
+ \EE \sup_{f\in\mathcal A}|\mathcal Z_n(f-f_t)|
+ \le C\int_{\{0<\dist(x,S)\le t\}\cap D}\sqrt{M\mu(x)}\,dx
+ \xrightarrow[t\downarrow0]{}0,
+\end{equation}
+where \(M\mu(x)=\sup_{r>0}\mu(B(x,r))/r^d\).
+Indeed the normalized integrand at scale \(R\) is bounded by
+\(C R^{p-d/2}(\dist(x,S)/R)^{p-1}\sqrt{M\mu(x)}\), and vanishes at distances greater than \(R\) or zero. Sum the geometric series using \(2p\ge d\); the square root of \(M\mu\) is integrable on \(D\) by its weak-\(L^1\) estimate.
+For each \(t>0\), the normalized smoothed empirical measure, as a random element of the Hilbert space \(L^2(D)\), satisfies the central limit theorem for independent bounded Hilbert-space variables. Evaluating its scalar products against \(f\in\mathcal A\) is a bounded linear map into the supremum-norm space of processes. Its Gaussian limit has the law of the centered Gaussian isonormal process on \(L^2(\mu)\) evaluated at \(f_t-\mu(f_t)\) (and \(\sqrt2\) times this for two samples). These smoothed Gaussian processes converge, as \(t\downarrow0\), in mean supremum norm to evaluation at \(f-\mu(f)\): one can use the same isonormal process for all dyadic \(t\), and the bound in \eqref{eq:approx} on differences follows by applying the finite-scale central limit theorem and Fatou, then the Cauchy criterion. The restriction map to \(\cF\) is surjective by the extension construction. Approximation of the maximum by its smoothed version proves the stated weak and mean convergence. For mean convergence, the smoothed supremum has uniformly bounded second moment at fixed \(t\); then use \eqref{eq:approx}. Supremum measurability follows by separability of the uniformly Lipschitz bounded function classes in the uniform norm.
+
+For histogram adjustment let \(\alpha-\beta=\nu-\mu\), \(\alpha\ge\epsilon\nu\), \(\beta\ge\epsilon\mu\), or for two histograms let \(\alpha-\beta=\nu^X-\nu^Y\), \(\alpha\ge\epsilon\nu^X\), \(\beta\ge\epsilon\nu^Y\). For each fixed \(L\), the empirical and histogram measures converge weakly almost surely to \(\mu\), since moving each sample by at most the cell diameter does not affect the weak limit. In \eqref{eq:dual}, nonnegativity of transport, along with uniform boundedness and equicontinuity of \(f\), then yields \(\int h^p\,d\mu\to0\); for a random lower marginal replace its integral by the integral against \(\mu\) using uniform Lipschitz and boundedness of \(h^p\). Compactness and full support of \(\mu\) on \(S\) give \(h\to0\) uniformly on \(S\). Similarly the original dual equality gives
+\[
+ 0\le\int(\psi-\phi)\,d\beta
+ =\int\phi\,d(\alpha-\beta)-T(\alpha,\beta)\longrightarrow0 .
+\]
+Since \(\psi-\phi\ge0\) on \(S\), using the lower bound on \(\beta\) implies \(\psi-\phi\to0\) uniformly on \(S\). Every subsequential uniform limit of \(f\) thus agrees on \(S\) with a common limit \(g=\phi=\psi\) satisfying \(g\in\cF\). It obeys \(|\nabla f|\le C\dist(\cdot,S)^{p-1}\): for each prelimit, \(h(x)\le \sup_S h + C\dist(x,S)\) and local Lipschitz bounds pass to the limit. Hence the distance of the actual random dual midpoint to \(\mathcal A\) in uniform norm tends to zero (otherwise extract a convergent subsequence). For fixed \(t\), replacing the midpoint by a nearby member of \(\mathcal A\) makes an \(o_{L^1}(1)\) error in \eqref{eq:tp}, since the smoothed normalized field has bounded second moment in \(L^2(D)\). In addition, replacing the histogram by the empirical measure in this field makes \(o_{L^2}(1)\) error: the difference of each kernel from its conditional expectation is \(O_t(\delta)\) and the i.i.d.\ terms are centered. Apply \eqref{eq:approx} to replace \(f_t\) by \(f|_S\). Together with \eqref{eq:hist}, this shows that the positive part of \(\sqrt n\,T(\alpha,\beta)-V\) has mean tending to zero in the successive limits \(n\to\infty,L\to\infty\), where \(V=V_n\) or \(V_n'\), respectively.
+
+For \(2p>d\), take \((\alpha,\beta)\) to be the original pair of measures, with no histogram. The absorption of scales \(R\le c_\epsilon h(x)\) by the negative term \(\int h^p\,d(\alpha+\beta)/2\) in Section~\ref{sec:scales} is independent of dimension; use \(\epsilon=1\). For remaining scales \(h(x)\le R/c_\epsilon\), \eqref{eq:kernelmom} bounds their normalized expectations by \(CR^{p-d/2}\). Their sum at \(R\le t\) tends to zero uniformly as \(t\downarrow0\). Unused penalty may be dropped. The coarse compactness argument just given applies also to these pairs. The dual lower bound \(\sqrt n\,T\ge V\) follows by testing \(\phi=\psi=g\), so the proof above the critical exponent is complete, including the uniform estimate by taking \(t=1\) in the coarse bound.
+
+The Gaussian term agrees with the dual-function limits already known in discrete settings; see \cite[Theorems 2.1 and 2.4]{TSM} for countable supports under their summability condition and \cite[Theorem 2.2]{HKSM} for the general Donsker method. The proof here uses only the diagonal class \(\cF\) and does not assume the full Kantorovich function class is Donsker, which would not account for the critical deterministic term.
+
+\section{Local matching at \(d=2p>2\)}\label{sec:local}
+Fix \(L\) and the grid of side \(\delta=L n^{-1/d}\). In cell \(H\), rescale to the unit cube, let \(P_H\) be the conditional law, \(\lambda_H=n\mu(H)\), and let \(\xi_H\) denote its empirical counting measure of mass \(N_H\). Set \(U_H=T(\xi_H,N_HP_H)\), and let \(B_H\) be the boundary cost between \(\xi_H\) and \(\lambda_H P_H\). For each type of unit-cube cost define \(\mathcal E_U(\lambda)\), \(\mathcal E_B(\lambda)\) as the expectations under uniform data with Poisson count of mean \(\lambda\), matched to \(N\,dx\) and \(\lambda\,dx\), respectively. Set \(U_n=(\delta^p/n)\sum_H U_H\), and \(D_n=(\delta^p/n)\sum_{H\ {\rm reg}} B_H\), where a deterministic selection of regular cells is allowed as long as almost every point with \(a(x)>0\) eventually belongs to a selected cell.
+
+For fixed \(L\), the normalized sums \(\sqrt n U_n,\sqrt n D_n\) converge in \(L^1\) to
+\begin{equation}\label{eq:local}
+ L^{-p}\int_{\R^d}\mathcal E_U(L^d a(x))\,dx,
+ \qquad
+ L^{-p}\int_{\R^d}\mathcal E_B(L^d a(x))\,dx ,
+\end{equation}
+respectively. To see this for the mean, write the sums as \(L^{-p}\) times the spatial integral of the expected unit-cell cost. At almost every \(x\), differentiation of the absolutely continuous and singular parts gives \(\lambda_{H(x)}\to L^d a(x)\) and, when \(a(x)>0\), the rescaled conditional law tends in total variation to the uniform law. Indeed each cube containing \(x\) is inside the ball of radius \(\sqrt d\,\delta\) and has volume \(\delta^d\), so the mean absolute deviation of \(a\) from \(a(x)\) and the singular mass per unit volume both tend to zero. Locally bounded cell means give bounded second moments of the corresponding binomial counts, which converge to Poisson. At fixed counts the cost is continuous under total variation changes of either input: thin couplings to the common marginals and restore unmatched mass at bounded diameter cost, or pay the boundary penalty. Conditional samples can first be coupled to coincide with probability tending to one. When \(a(x)=0\), the expected cost is \(O(\lambda_{H(x)})\) from the diameter bound and goes to zero. For uniform integrability as functions of \(x\), the uniform estimate of Section~\ref{sec:scales} gives
+\(\EE U_H\le C\EE\sqrt{N_H}\le C\sqrt{\lambda_H}\), and
+\(\EE B_H\le \EE U_H+C\EE|N_H-\lambda_H|\le C\sqrt{\lambda_H}\).
+The \(L^2(dx)\) norm of this dominating function is bounded for fixed \(L\), since \(\int \lambda_{H(x)}dx=L^d\), and all occupied cells lie in a fixed region for large \(n\).
+
+For concentration, changing one point changes the unit-cell costs by \(O(1)\) in at most two cells. For deletion in \(U_H\), remove the mass-one row of the transport plan at that point, and then thin the remaining target marginal to lie below \((N_H-1)P_H\). The second step removes at most one further unit of mass. The two resulting marginal deficits agree in total mass, at most one, so couple them at a cost bounded by the unit-cube diameter to the \(p\)-th power. In the reverse direction simply add a coupling from the added point to \(P_H\). For \(B_H\), deleting a point can leave its prior partner unmatched, at bounded penalty; adding a point admits the option of leaving it unmatched. These arguments also apply to replacement. Thus the sum in \eqref{eq:local} after normalization changes by at most \(C\delta^p/\sqrt n\); the Efron--Stein inequality bounds the variance by \(C\delta^{2p}\to0\).
+
+Both \(\mathcal E_U(\lambda)/\sqrt\lambda\) and \(\mathcal E_B(\lambda)/\sqrt\lambda\) tend to \(\beta\) as \(\lambda\to\infty\). For the ordinary cost, and for the boundary cost with comparison to \(N\,dx\), this follows by conditioning on \(N\) and applying \cite[Corollary 8.1]{GHTW}. The normalized variables are uniformly integrable by the preceding uniform mean bounds and bounded second moments for \(N/\lambda\). To replace \(N\,dx\) by \(\lambda\,dx\), let \(M=\max(N,\lambda), m=\min(N,\lambda)\). Compress mass \(m\) by a homothety with factor \((m/M)^{1/d}\) centered at the cube center, then supply the missing outer layer from the boundary, giving boundary cost at most
+\[
+ C M(1-(m/M)^{1/d})^p\le C|N-\lambda|^p M^{1-p}.
+\]
+Here the boundary distance of the outer layer is \(O(1-(m/M)^{1/d})\). The expected cost is \(O(\lambda^{1-p/2})=o(\sqrt\lambda)\) for \(\lambda\ge1\), by the Poisson centered moment estimate \(\EE|N-\lambda|^p=O_p(\lambda^{p/2})\). This estimate follows by expanding a sufficiently high even centered moment and applying the \(L^p\) moment inequality. The \(p\)-th root of boundary cost obeys the triangle inequality: glue transport through the interior mass of the common intermediate measure, keep paths ending at the boundary and discard boundary-to-boundary paths; the pointwise length bounds and Minkowski give the claim. Equivalently, one may add a cemetery point with a sufficiently large mass to each measure, and use the metric obtained by identifying the boundary to that point (the minimum of the direct length and the sum of the two boundary distances). The ordinary \(p\)-cost in this metric with dummy mass allowed is precisely the boundary cost. The triangle inequality in \(L^p\) over the sampling randomness now gives equality of the two limiting constants. By dominated convergence in \eqref{eq:local},
+\begin{equation}\label{eq:localA}
+ \lim_{L\to\infty}\limsup_{n\to\infty}
+ \EE\big(|\sqrt n U_n-A|+|\sqrt n D_n-A|\big)=0.
+\end{equation}
+
+\section{Adding the two scales: one sample}
+For the upper bound take the histogram \(\nu\), and partial common mass
+\(\chi=(1-\epsilon)(\nu\wedge\mu)\), where \(\nu\wedge\mu\) is their maximal common submeasure. Write \(\alpha=\nu-\chi\) and \(\beta_0=\mu-\chi\). Couple \(\hat\mu_n\) to \(\nu\) by local plans of total cost \(U_n\), then hold \(\chi\) fixed and optimally transport only \(\alpha\) to \(\beta_0\). Both \(\alpha\ge\epsilon\nu\) and \(\beta_0\ge\epsilon\mu\). Within each cell the remobilized part of the first coupling can be chosen in constant proportion, since \(\nu\) and \(\mu\) both have the conditional law \(P_H\) there. Its cost equals
+\[
+ U_n^r=\frac{\delta^p}{n}\sum_{N_H>0} U_H
+ \left[1-(1-\epsilon)\min(1,\lambda_H/N_H)\right].
+\]
+The bracket is bounded by \(\epsilon+(N_H-\lambda_H)_+/N_H\). The second term contributes \(o(1)\) in normalized expected cost as \(n\to\infty\), then \(L\to\infty\): the proof of the mean in \eqref{eq:local} applies, since the multiplicative bracket is bounded and continuous in \(\lambda>0\) for fixed \(N>0\). For Poisson cells the relevant expected cost is bounded by
+\(C\EE[(N-\lambda)_+/\sqrt N]\), interpreting the integrand as zero at \(N=0\). This is \(O(1)\) for large \(\lambda\) since it is at most \(C\EE|N-\lambda|/\sqrt\lambda\), and it is always \(O(\sqrt\lambda)\) from the original local-cost bound. Thus
+\(\limsup_{L\to\infty}\limsup_n\sqrt n\,\EE U_n^r\le\epsilon A\).
+Applying the elementary inequality \(|u+v|^p\le (1+\vartheta)|v|^p+C_{p,\vartheta}|u|^p\) on the remobilized part alone gives
+\[
+ T(\hat\mu_n,\mu)\le U_n+(1+\vartheta)T(\alpha,\beta_0)+ C_{p,\vartheta}U_n^r .
+\]
+Use Section~\ref{sec:macro}, \eqref{eq:localA}, and the bounded mean of \(V_n\); send \(n,L\) to infinity in that order, then \(\epsilon,\vartheta\) to zero in that order. The normalized positive excess over \(A+V_n\) tends to zero in expectation.
+
+For the lower bound fix \(\epsilon,\tau\in(0,1)\) and \(M>\sqrt d\) with \(\epsilon M^p\ge2\). Select a cell as regular if every point within \(M\delta\) of it lies within \(\tau\delta\) of \(S\). A Lebesgue density point of \(S\) eventually belongs to a regular cell: otherwise a disjoint ball of radius comparable to \(\tau\delta\) would be within \(O_M(\delta)\) of the point along infinitely many scales. This applies almost everywhere on \(\{a>0\}\). For \(g\in\cF\) subtract \((1-\epsilon)(g(x)-g(y))\) from each edge cost; the residual is nonnegative and at least \(\epsilon |x-y|^p\). If the edge has a regular endpoint cell and length at most \(M\delta\), subdivide the line segment into steps at most \(\tau\delta\), then move subdivision points to nearby points of \(S\). Each step in the resulting chain is at most \(3\tau\delta\) and there are at most \(M/\tau+1\) steps. Thus \(|g(x)-g(y)|\le C_{M,p}\tau^{p-1}\delta^p\). For such edges, the same-cell cost or the sum of two boundary penalties on cutting a cross-cell edge is bounded by its original cost (the sum of endpoint distances to the respective cell boundaries is at most the length). If the edge is longer than \(M\delta\), it is cross-cell and the at most two penalties are bounded by \(2\delta^p\), covered by the residual. Discard all parts in nonregular cells and take the supremum over \(g\). We obtain
+\[
+ \sqrt n\,T(\hat\mu_n,\mu)\ge (1-\epsilon)V_n+
+ \sqrt n D_n-C_{M,p}\tau^{p-1}L^p .
+\]
+For fixed \(L\) the limit of \(\sqrt n D_n\) is independent of \(\tau\), by \eqref{eq:local}. Let \(n\to\infty\), \(\tau\downarrow0\), \(L\to\infty\), and finally \(\epsilon\downarrow0\). This controls the other positive part in \(L^1\) and proves the one-sample result at criticality.
+
+\section{Two independent samples at criticality}\label{sec:two}
+Let \(\xi_H^X,\xi_H^Y\) be the two counting measures in a cell, of counts \(N_H,M_H\). Use the same regular cells as for the lower bound above, but now use the boundary cost of the two counts in each cell. Its fixed-\(L\) mean and \(L^1\) limit follow by the argument for \eqref{eq:local}. In particular the two counts converge to independent Poisson variables in a single cell, and
+\[
+ \EE B_H^{XY}\le C\EE(\sqrt{N_H}+\sqrt{M_H}+|N_H-M_H|)
+ \le C\sqrt{\lambda_H}.
+\]
+This follows by connecting each sample to its conditional law, disposing of the unequal mass through the boundary, and applying the boundary triangle inequality. Bounded differences again follows by treating at most one removed or added endpoint per cell.
+
+We need to show that the expected unit-cube boundary cost of independent Poisson samples with common mean \(\lambda\) is asymptotic to \(\beta'\sqrt\lambda\). The cost of unequal sample sizes cannot here be treated by an \(O(\EE |N-M|)\) deletion bound. Instead couple the sample of count \(M\) to a comparison sample of count \(N\) by taking the two initial segments of the same infinite sequence of uniform points, independent of the first sample and of \(N,M\). On \(N,M\in[\lambda/2,2\lambda]\), keep all common points fixed except for \(k=\lfloor\eta\lambda\rfloor\) of them with \(0<\eta<1/4\). Let \(\ell=|N-M|\). Couple the \(k\) and \(k+\ell\) remaining points on their respective sides to their matching masses of Lebesgue measure. Conditional on the counts, the expected total cost is \(O(\sqrt k+\sqrt{k+\ell})\) by the uniform critical upper bound. The mutual boundary cost of those two Lebesgue masses is at most \(C\ell^p/k^{p-1}\), by the homothety estimate. Combining costs at a fixed multiplicative constant at this intermediate step, dividing by \(\sqrt\lambda\), and using \(\EE\ell^p=O_p(\lambda^{p/2})\), we get \(\limsup_{\lambda\to\infty}\) at most \(C\sqrt\eta\). The exceptional counts have exponentially small probability and the cost is bounded by \(C(N+M)\). Hence \(\eta\downarrow0\) proves the desired coupling cost is \(o(\sqrt\lambda)\) in expectation. At equal counts Theorem~8.3 of \cite{GHTW} gives the normalized bipartite constant. The \(L^p\) triangle inequality for the random \(p\)-th roots of the boundary costs ensures the small coupling changes no limiting constant. The lower-bound proof of the previous section now applies without alteration to both empirical endpoints, with \(D_n\) defined by the two-sample cost. The normalized limit from the regular cells is \(A'\).
+
+For the two-sample upper bound, set
+\(K_H=\lfloor(1-\epsilon)\min(N_H,M_H)\rfloor\), and match the first \(K_H\) points in each cell on each side, choosing them by sample label order. Given the counts these are conditionally independent samples of the same size from \(P_H\). The corresponding local cost in the unit cube has mean at most \(C\EE\sqrt{K_H}\) (the ordinary triangle inequality through \(K_H P_H\) and the one-sample bound). Replacing one point in the original samples changes the chosen subsets by only a bounded number of points. The cost difference from a change at equal matched counts is bounded by reassigning the affected endpoints, and adding or deleting a pair costs at most a constant by reconnecting the partners of the removed endpoints. The cell integral and variance argument for \eqref{eq:local} applies. Theorem~8.3 and \(K/\lambda\to1-\epsilon\) in probability in Poisson cells imply that the normalized selected-part cost converges in \(L^1\), in the order \(n\to\infty,L\to\infty\), to \(\sqrt{1-\epsilon}\,A'\). For this last passage use the uniform integrable bound \(\EE\sqrt K\le\sqrt\lambda\).
+
+Now send the remaining points to their two respective histogram measures \(\alpha,\beta_0\), of cell masses \((N_H-K_H)/n,(M_H-K_H)/n\); their difference is \(\nu^X-\nu^Y\), and they dominate \(\epsilon\nu^X,\epsilon\nu^Y\) respectively. Each side's normalized local residual mean is at most \(C L^{-p}\int \EE\sqrt{N_{H(x)}-K_{H(x)}}\,dx\), or the symmetric expression. The elementary bound \(N_H-K_H\le\epsilon N_H+|N_H-M_H|+1\) and Cauchy--Schwarz imply that the sum of these means is at most \(C\sqrt\epsilon+o(1)\) in the successive limits, since
+\(\int \lambda_{H(x)}dx=L^d\), the spatial domain is bounded,
+and \(\EE|N_H-M_H|\le C\sqrt{\lambda_H}\). The residual samples are i.i.d.\ conditional on the counts, because selection used the label order only. Use Section~\ref{sec:macro} for the intermediate transport from \(\alpha\) to \(\beta_0\). The inequality
+\(|u+v+w|^p\le(1+\vartheta)|v|^p+C_{p,\vartheta}(|u|^p+|w|^p)\)
+applied only on the residual part shows that the normalized positive excess over \(A'+V_n'\) has upper limiting mean at most \(C\vartheta+C_{p,\vartheta}\sqrt\epsilon\). Send \(\epsilon\downarrow0\), then \(\vartheta\downarrow0\). This completes the proof of Theorem~\ref{th:main}.
+
+\section{A sharp uniform moment-bound extension}
+\begin{corollary}
+Let \(d=2p>2\) and \(q>p\). Over laws on \(\R^d\) with \(\int |x|^q\,d\mu\le1\), the supremum of \(\EE T(\hat\mu_n,\mu)\) has order \(n^{-1/2}\) for \(q>2p\), order \((\log(1+n)/n)^{1/2}\) for \(q=2p\), and order \(n^{p/q-1}\) for \(p<q<2p\). The constants can depend on \(p,q\).
+\end{corollary}
+\begin{proof}
+Use the unit ball and shells \(2^{j-1}<|x|\le2^j\), \(j\ge1\), with masses \(u_j\). Within each shell send its sample points to the conditional law with its empirical mass; handle count discrepancies by moving excess between shells. By the uniform bounded-support estimate after scaling, the diameter bound, and the binomial discrepancy bound, the expected total is at most
+\[
+ C\sum_{j\ge0}2^{jp}\min(u_j,\sqrt{u_j/n}).
+\]
+More explicitly, retain only the smaller shell mass in the local coupling, and match the unmatched sample points directly to missing mass in other shells; its cost is bounded by \(C(|x|^p+|y|^p)\), giving the same bound. The local cost before retaining a fraction is bounded by the smaller of the diameter bound and the conditional estimate given the shell count. Summing through \(2^{jq}\le n\), use Cauchy--Schwarz and \(\sum_j2^{jq}u_j\le C\); use the first term beyond that index. This yields the three stated upper bounds, with the square root of the number of shells at \(q=2p\).
+
+For \(q>2p\) use a two-point law of equal masses with distance one. For \(q=2p\) let \(J=\lfloor(\log_2 n)/(4p)\rfloor\) for all sufficiently large \(n\); place mass \(u_j=2^{-2pj}/(2J)\), \(j=1,\ldots,J\), at \(2^j e_1\) and the rest at zero. The moment bound is immediate. A binomial random variable with parameters \(n,u_j\) has mean absolute deviation at least \(c\sqrt{nu_j}\) when \(nu_j\ge1\) and \(u_j\le 1/2\), by its second and fourth centered moments and interpolation. These conditions hold for large \(n\). In any coupling, the sum of scaled absolute discrepancies \(2^{jp}|\hat u_j-u_j|\) is bounded by a constant multiple of its total cost: a transported edge is counted at most at its two endpoints and each endpoint scale is bounded by a constant times its nonzero edge length. Thus the expected cost is at least \(c\sqrt{J/n}\). For \(p<q<2p\), put mass \(1/n\) at distance \(n^{1/q}\) and the rest at zero. With probability bounded away from zero for \(n\ge2\) the distant point is unobserved, which costs \(n^{p/q-1}\). A fixed two-point law handles bounded values of \(n\) in all regimes.
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{BB} F. Barthe and C. Bordenave, Combinatorial optimization over two random point sets, \href{https://arxiv.org/abs/1103.2734}{arXiv:1103.2734}.
+\bibitem{FG} N. Fournier and A. Guillin, On the rate of convergence in Wasserstein distance of the empirical measure, \href{https://arxiv.org/abs/1312.2128}{arXiv:1312.2128}.
+\bibitem{GHTW} M. Goldman, M. Huesmann, D. Trevisan and A. Wachtel, Ordinary and boundary costs in random matching, \href{https://hexagonmath.org/pdf/2611.01214v1}{Hexagon:2611.01214v1}.
+\bibitem{HKSM} S. Hundrieser, M. Klatt, T. Staudt and A. Munk, A unifying approach to distributional limits for empirical optimal transport, \href{https://arxiv.org/abs/2202.12790}{arXiv:2202.12790}.
+\bibitem{TSM} C. Tameling, M. Sommerfeld and A. Munk, Empirical optimal transport on countable metric spaces: Distributional limits and statistical applications, \href{https://arxiv.org/abs/1707.00973}{arXiv:1707.00973}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

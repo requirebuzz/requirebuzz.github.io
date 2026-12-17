@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\DeclareMathOperator{\Div}{div}
+\title{Truncated square functions for transport and a planar Coulomb counterexample}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the $p$-Wasserstein distance from a bounded, uniformly positive density to an arbitrary positive measure by a truncated square function for every dimension and $1<p<\infty$. The result holds on the torus and in a jointly stationary setting. Planar stationary ergodic simple point processes can have finite quadratic transport and infinite regularized Coulomb energy even under arbitrarily slowly divergent eventual bounds on local density in expanding windows.
+\end{abstract}
+\section{Transport characterization}
+Work on the unit flat torus with probability measures $m\,dx,\mu$, or on $\R^d$ with a prescribed jointly stationary law of such measures of intensity one. For a jointly stationary coupling with that law, write $[F]_\pi$ for its expected cost per unit volume; it is unchanged if anchored at either endpoint, by subdivision into integer translates and Tonelli. On the torus it denotes ordinary integration, and plans are lifted periodically with shortest displacements. The brackets $\av{g}$ denote spatial integration or expectation at the origin, respectively. The infimum of $[|y-x|^p]_\pi$ is denoted by $W_p^p$ in either setting. Auxiliary covariant randomness is permitted.
+\begin{theorem}
+If $0<a\le m\le b$ and $\phi$ is a nonnegative Schwartz probability density positive near zero, then
+\[
+ W_p(m\,dx,\mu)^p\asymp
+ \av{\left(\sum_{r\in 2^{\Z}}r^2\min\{1,|\phi_r*(\mu-m\,dx)|\}^2\right)^{p/2}},
+ \qquad \phi_r=r^{-d}\phi(\cdot/r),
+\]
+with periodic convolution on the torus and constants depending only on $d,p,a,b,\phi$. The equivalence includes infinite values.
+\end{theorem}
+Write $S_p$ for the $p$th root of the right side. It is subadditive by truncation and the two norm triangle inequalities. The bounded-density linear comparison for $p=2$ is classical; see \href{https://arxiv.org/abs/1104.4631}{Peyr\'e, Theorems 1 and 5}. Clipping is essential: for $\mu=\delta_0$ on the torus, $m=1$, the clipped small-scale sum is bounded whereas for $d\ge2$ the unclipped version diverges in $L^p$ for $p\ge d/(d-1)$. Indeed for $|x|=s$ near zero a dyadic $r\asymp s$ with $\phi(x/r)>c$ gives $r|\phi_r*(\delta_0-1)|\gtrsim s^{1-d}$. Large scales are integrable by rapid Fourier decay.
+\paragraph{Linear estimate.}
+Write $L_p$ for the square-function norm without clipping. For bounded $h$,
+\[
+ L_p(h)\asymp \inf_{\Div J=h}\|J\|_p,\qquad \|J\|_p=\av{|J|^p}^{1/p}.
+\]
+Use distributional divergence and jointly stationary fields when applicable. For a mean-zero Schwartz kernel $K$ the finite dyadic square function has norm bounded on $L^p$: the $\ell^2$ kernel and gradient satisfy $C|x|^{-d}$ and $C|x|^{-d-1}$ by summing on either side of $|x|$, and the $L^2$ bound follows from $\sup_\xi\sum_r|\widehat K(r\xi)|^2<\infty$. Vector-valued Calder\'on--Zygmund and duality give analysis and synthesis bounds. Transfer to stationarity by first truncating the spatial tails of finitely many kernels in $L^1$, applying the Euclidean estimate in a ball enlarged by the tail cutoff, averaging over the inner ball and letting its radius grow. Then restore the tails and vary the scale set. The same argument transfers the maximal inequality, first restricting the radii.
+The bound from a given $J$ follows from $r\phi_r*\Div J=(\nabla\phi)_r*J$. Conversely choose smooth $\chi=1$ near zero supported where $\widehat\phi\ne0$, set $\psi(\xi)=\chi(\xi)-\chi(2\xi)$ and let $\widehat K=-i\xi\psi(\xi)/(|\xi|^2\widehat\phi(\xi))$, extended by zero. The synthesis bound gives $J=\sum_r K_r*(r\phi_r*h)$ in $L^p$ when $L_p(h)<\infty$. Its divergence telescopes: the small scale endpoint tends to $h$, and the large scale endpoint tends to zero because the inverse transform of $\chi/\widehat\phi$ is integrable and $\|\phi_r*h\|_p\le L_p(h)/r$. In a stationary environment local distributional convergence also follows along a subsequence.
+\paragraph{Transport bounds the clipped norm.}
+Only a bound $0\le g\le b'$ on the starting density is needed. Disintegrate as $g(x)\pi_x(dy)\,dx$, set $u=y-x$, $L=|u|$, $B=g\int u\,d\pi_x$ and $H=(M(g\int L^q\,d\pi_x))^{1/q}$ with $1<q<\min(p,2)$, where $M$ is the maximal operator. Jensen and the maximal inequality give $\|B\|_p^p+\|H\|_p^p\lesssim[L^p]_\pi$. At $z$, the scales $r<H(z)$ contribute $O(H(z)^2)$ to the clipped square sum. For $r\ge H(z)$ subtract the full first-order term $-\nabla\phi_r*B$. On $L\le r$ Taylor's formula bounds the remainder by
+\[
+ Cr^{-d}(1+|z-x|/r)^{-d-2}(L/r)^q.
+\]
+This also controls the starting-point term and the returned linear term on $L>r$. Annular subdivision bounds the integral of this kernel by $C(H(z)/r)^q$, whose weighted square sum is $O(H(z)^2)$. The linear term satisfies the preceding analysis bound.
+The remaining inflow is $A_r(z)=\int_{L>r}\phi_r(z-y)d\pi$. For dyadic $0\le c_r\le1$,
+\[
+ \left(\sum_r r^2 c_r^2\right)^{p/2}\lesssim\sum_r r^pc_r.
+\]
+Split at $R=(\sum_r r^pc_r)^{1/p}$, controlling by $1$ below and $(R/r)^p$ above. Taking $c_r=\min(1,A_r)$, normalization and mass transport give $\sum_r r^p\av{c_r}\le[\sum_{r<L}r^p]_\pi\lesssim[L^p]_\pi$. Subadditivity proves the desired direction.
+\paragraph{Removing singular concentration.}
+Suppose $S_p(\mu-m)<\infty$. Take maximal dyadic cubes $Q$ with $\mu(Q)>B_0|Q|$ for large fixed $B_0$. In the stationary case take an independent nested grid with shift at scale $2^j$ equal to $\sum_{k<j}2^k\omega_k$ for independent uniform $\{0,1\}^d$ digits. Finite scale sets are determined by the uniform shift at their largest scale; boundaries are almost surely null. If $\ell$ is the side length of an overfull cube, positivity of $\phi$ near zero gives $\phi_r*(\mu-m)>1$ throughout it at $r=C_\phi\ell$ for a fixed large dyadic $C_\phi$. Arbitrarily large overfull ancestors would make the square function infinite on a whole cube, excluded by local integrability. Maximal cubes are disjoint and $\mu(Q)\le2^dB_0|Q|$ by their parents. Outside them the density of the measure is bounded by dyadic differentiation.
+Replace each cube's mass by uniform density, obtaining bounded $f$. Pair $f$ to $\mu$ inside each cube using the product plan and elsewhere the identity. Its cost is $\lesssim\av{\sum_Q1_Q\ell(Q)^p}\lesssim S_p(\mu-m)^p$. The direction just proved and subadditivity give $S_p(f-m)\lesssim S_p(\mu-m)$. For these bounded densities unclipping costs a fixed factor. The linear estimate supplies $J$ with $\Div J=m-f$ and $\|J\|_p\lesssim S_p(\mu-m)$.
+\paragraph{Stationary finite-action flow.}
+Smooth $m,f,J$ by a compactly supported probability kernel of radius $\epsilon$; the densities move by at most $\epsilon$ and the norm of $J$ does not increase. For $\lambda(t)=1-(1-t)^p$, set $\rho_t=(1-\lambda)m+\lambda f$, $v_t=\lambda'J/\rho_t$. These solve the continuity equation and
+\[
+ \int_0^1\av{\rho_t |v_t|^p}\,dt\le p^pa^{1-p}\|J\|_p^p.
+\]
+Indeed $\rho_t\ge a(1-t)^p$. Before explosion, Jacobian transport under the smooth local flow gives pushforward bounded by $\rho_tdx$. Mass transport and Tonelli bound the expected stopped-path action per unit starting volume by the display. Almost every initial point thus follows a finite-length path, which cannot explode before time one and has an endpoint at one. Fatou applied to compactly supported nonnegative tests bounds the endpoint pushforward by $f\,dx$. Its intensity is one by stationarity and mass transport, so the difference is zero; on the torus use equality of total mass. H\"older bounds the endpoint cost by the action. Compose the covariant plans and let $\epsilon\downarrow0$.
+\section{Sparse compression and Coulomb energy}
+For intensity-one planar stationary $\mu$ and a smooth nonnegative radial probability density $\zeta$ supported in the unit ball, set
+\[
+ C_1=\inf_{\Div J=\zeta*\mu-1}\av{|J|^2}.
+\]
+This expresses finiteness of the regularized Coulomb energy in \href{https://arxiv.org/abs/2404.18588}{Huesmann--Lebl\'e}, by the radial smoothing convention (the normalization factor in divergence is immaterial). Fix now a compact radial $\phi$ bounded below on the unit ball and write $n_r=\phi_r*\mu$. Finite energy implies
+\begin{equation}\label{nec}
+ \sum_{r\in2^{\Z},\,r\ge1}r^2\av{(n_r-1)^2}<\infty.
+\end{equation}
+Indeed test $\Div J=\zeta*\mu-1$ against a nonnegative smooth bump equal to one on $B_2$. Its smoothed mass dominates $\mu(B_1)$, and Cauchy--Schwarz bounds the field term in $L^2$. Thus $V=\av{\mu(B_1)^2}<\infty$. The analysis estimate controls the large-scale sum for $\zeta*\mu$; radiality and the vanishing first moment bound the smoothing error by $Cr^{-4}\mu(B_{Cr})$. Cover $B_{Cr}$ by $O(r^2)$ unit balls and apply Minkowski, giving $L^2$ error $O(r^{-2}V^{1/2})$, summable after weighted squaring.
+\begin{theorem}
+Given nondecreasing $b(R)\to\infty$ and nonnegative nondecreasing $h(s)=o(\log s)$, there is a planar stationary ergodic simple point process with intensity one and a stationary plan from Lebesgue measure such that
+\[
+ [|y-x|^2(1+h(\mu(B_1(y))))]_\pi<\infty,\qquad C_1=\infty .
+\]
+Almost surely $\sup_{x\in[-R,R]^2}\mu(B_1(x))\le b(R)$ for all sufficiently large $R$, with sample-dependent onset.
+\end{theorem}
+Start from a uniformly shifted integer lattice. Choose large $M_k$ with $\log M_k\ge k^2$ and $h(CM_k)\le k^{-2}\log M_k$, where $C$ is a sufficiently large absolute density constant. Choose $N_k$ with $b(N_k)\ge CM_k$ and strictly increasing $R_k\ge\max(10,N_k,\sqrt{M_k},2^k)$. Independent of the shift, take independent Poisson candidate centers of disk radii $R_k$ and intensities $\lambda_k=\epsilon R_k^{-4}/\log M_k$. Keep a disk only if no other candidate of equal or greater radius meets it. Kept disks are disjoint and the kept intensity of type $k$ equals
+\[
+ \lambda_k\exp\left(-\sum_{j\ge k}\pi(R_k+R_j)^2\lambda_j\right)\asymp\lambda_k.
+\]
+Candidates meeting a compact set are almost surely finite by the intensity bound. Contract the lattice points of each kept disk by $M_k^{-1/2}$ about its center. This yields a simple stationary process, ergodic because the independent Poisson environment is mixing and the shifted lattice is ergodic. Pair each original unit cell to its displaced point; this stationary plan preserves intensity.
+Compressed cores are separated from one another by more than two. A unit ball meets at most one core, whose local count is $O(M_k)$ by transformed lattice spacing; the other points contribute a uniformly bounded count. The probability a type-$k$ core affects $[-N_k,N_k]^2$ is $O(\lambda_kR_k^2)$, summable. Borel--Cantelli, then eventual absorption of finitely many exceptional types by $b$, gives the asserted density bound. A type-$k$ disk moves $O(R_k^2)$ points at distance $O(R_k)$, with destination count at most $CM_k$. The weighted cost is at most a constant plus $C'\sum_k\lambda_kR_k^4(1+h(CM_k))<\infty$.
+For every kept disk and dyadic $C'R_k/\sqrt{M_k}\le r\le cR_k$, the core's $\gtrsim R_k^2$ points give $n_r\gtrsim R_k^2/r^2>2$ within $r/4$ of the disk center. Each such region contributes $\gtrsim R_k^4$ to the integral of $r^2(n_r-1)^2$, and at a fixed scale these regions are disjoint. There are $\gtrsim\log M_k$ allowed scales. By stationarity and Tonelli the left side of \eqref{nec} is bounded below by a constant times $\sum_k\lambda_kR_k^4\log M_k=\infty$. This answers the growing-window question for an almost-sure eventual bound; it does not impose a deterministic uniform onset on every sample.
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}
+

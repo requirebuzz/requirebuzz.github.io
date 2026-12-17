@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Long avoidance blocks and a modulus dichotomy for contracting orbits}
+\author{requirebuzz}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every prescribed error sequence tending to zero, a single compact subset of the unit interval of arbitrarily large measure has arbitrarily late, arbitrarily long consecutive gaps along every geometric progression, even allowing relative perturbations controlled by that error sequence. In all Euclidean dimensions we classify the families of moduli of derivative continuity for which contracting orbits occur in every positive-measure set: precisely the families whose inverse scales are eventually dominating. In the positive direction the orbit is realized by a globally bi-Lipschitz \(C^1\) contraction with any prescribed scalar derivative at a specified density point.
+\end{abstract}
+
+\section{The modulus dichotomy}
+A modulus is a nonnegative nondecreasing function \(\omega:[0,1]\to\R\) with \(\omega(0)=\lim_{s\downarrow0}\omega(s)=0\); neither continuity nor subadditivity is required. Put
+\[
+ g_\omega(j)=\min\{n\ge1:\omega(2^{-n})\le 1/j\}.
+\]
+For functions on positive integers, \(f\le^* g\) means \(f(j)\le g(j)\) for all sufficiently large \(j\). A family of functions is dominating when every \(f:\N\to\N\) satisfies \(f\le^* g\) for some member \(g\). Fix a nonempty family \(\Omega\) of moduli. A sequence \(x+u_i\) in \(\R^D\) is admissible if \(0<\|u_i\|\to0\) and for some invertible real \(D\times D\) matrix \(A\) of spectral radius less than one, some \(C<\infty\) and some \(\omega\in\Omega\), one has eventually
+\begin{equation}\label{eq:allowed}
+ \|u_{i+1}-Au_i\|\le C\|u_i\|\omega(\|u_i\|).
+\end{equation}
+All norms on vectors are Euclidean.
+
+\begin{theorem}\label{main}
+Let \(D\ge1\).
+If \(\{g_\omega:\omega\in\Omega\}\) is not dominating, then for each \(\eta>0\) there is one compact \(K\subset[0,1]^D\) of measure greater than \(1-\eta\) such that every admissible sequence has blocks of consecutive terms outside \(K\) of arbitrary length arbitrarily late.
+If the family is dominating, every measurable positive-measure set \(E\subset\R^D\) contains an entire admissible sequence. More precisely, for any \(x\in E\) which is a density point and any \(0<q<1\), the sequence can be chosen as an orbit of a globally bi-Lipschitz \(C^1\) contraction fixing \(x\) and with derivative \(qI\) at \(x\). Its derivative has modulus bounded by \(2\omega\) at sufficiently small distances, for some \(\omega\in\Omega\).
+\end{theorem}
+
+In particular the same equivalence holds for unions of \(C^{1,\omega}\) contraction classes with invertible derivative at the limiting fixed point and excluding orbits that reach that point in finitely many steps. Integration along line segments shows that such orbits satisfy \eqref{eq:allowed}. The theorem concerns the geometric-progression variant of the Erd\H{o}s similarity problem, not the general conjecture for infinite sets. For fixed \(q\), avoidance of full geometric progressions follows from \cite[Theorem 1.1]{openai}. Simultaneous avoidance of full geometric progressions for all \(q\) is already covered by \cite{lupini}, whose primary repository lists October 18, 2026 for v1. Our claims concern consecutive avoidance blocks, prescribed relative errors, and the modulus-family dichotomy, not priority for simultaneous avoidance alone. The finite randomized routing below develops the tree constructions of \cite{openai,lupini}. See \cite{jiangxi} for the separate setting of prescribed null sequences and countable families.
+
+\section{A finite block lemma}
+\begin{lemma}\label{finite}
+Fix \(0<a<b<1\), an integer \(k\ge1\), and \(0<\tau<1\).
+There are \(N\in\N\) and \(\delta>0\) such that for every integer \(T\ge4\) there is an open set \(H_T\) in the unit torus \(\R^D/\mathbb Z^D\), of measure less than \(\tau\), with the following property. Suppose
+\[
+ a\|z\|\le\|Az\|\le b\|z\|,\qquad
+ a\|z\|\le\|Sz\|\le \|z\|,\qquad
+ a\le\|v\|\le1 .
+\]
+For every \(x\notin H_T\), and all \(w_j\) with
+\(\max_{0\le j\le N}\|w_j-SA^jv\|\le\delta\),
+there are \(k\) consecutive indices \(j\) for which \(x+2^{-T}w_j\in H_T\), interpreting \(H_T\) periodically.
+\end{lemma}
+
+\paragraph{Windows and dyadic grids.}
+Let \(\lambda=-\log_2 b,\ L=-\log_2 a\). Then \(s_j=-\log_2\|A^jv\|\) starts in \([0,L]\) and its increments lie in \([\lambda,L]\). Choose a positive integer \(c\) with \(\sqrt D\,2^{-c}<a(1-b)/2\). Use a complete ordered \(M\)-ary tree of depth \(d\), with \(J\) edges. Assign integer windows \([u_e,v_e)\) to the edges in depth-first preorder: after each edge come all its descendant edges, before the next sibling. Start at \(\lceil L\rceil+1\) and separate consecutive windows by \(g\) integer units. For edges from a subtree root of height \(h\), use length \(r_h\). The total width \(\sigma_h\) of that subtree's windows is obtained from
+\begin{align*}
+ r_1&=r_0, & \sigma_1&=Mr_1+(M-1)g,\\
+ r_h&=\max(r_0,g+\sigma_{h-1}), &
+ \sigma_h&=M(r_h+g+\sigma_{h-1})+(M-1)g\quad(h\ge2).
+\end{align*}
+Writing \(v_e^*\) for the last endpoint under \(e\), including its own window, gives \(v_e^*-u_e\le 2r_h\). Let \(V\) be the last endpoint of the tree. Use a periodic dyadic grid of side \(2^{-T-v_e-c}\) for edge \(e\). Successive grids are nested because their exponents increase. Before each noninitial window, discard centers at torus distance at most \(2^{-T-u_e}\) from the preceding grid boundaries. By the union bound over coordinates and edges the discarded measure is at most \(2DJ\,2^{c-g}\). All other centers are called stable.
+
+For stable \(x\), points \(x+2^{-T}SA^jv\) with \(s_j\in[u_e,v_e)\) lie in the same cells as \(x\) in all earlier grids, since their displacement is at most \(2^{-T-u_e}\). Within the grid for \(e\), they have distinct cells from one another and from \(x\). Indeed the difference of any two unsheared norms is at least \((1-b)2^{-v_e}\) for two distinct selected indices (take the smaller index), and their distance after applying \(S\) is at least \(a(1-b)2^{-v_e}\). The distance to the center has the same lower bound. Each point's offset has norm at most \(2^{-T}\), so the pairwise distances agree with torus distances by \(T\ge4\); the cell diagonal is strictly smaller. Separation persists in finer grids. With \(N=\lceil V/\lambda\rceil+1\), every window contains at least \(r_h/L-1\) consecutive indices from \(0,\ldots,N\). Thus for \(r_0\ge4(k+1)L\) each can be split to obtain at least \(r_h/(2kL)\) disjoint \(k\)-blocks.
+
+\paragraph{Finite encoding at the scale of a subtree.}
+We first record a sign count. At most \((4s\ell+1)^m\) distinct sign vectors (including zeros) can be realized by \(s\) real polynomials in \(m\) real variables of degree at most \(\ell\), for \(s,\ell\ge1\).
+To see this, choose one point realizing each vector, then perturb each polynomial by adding and subtracting a common small positive constant. Choose it smaller than every nonzero absolute sampled value. The \(2s\) strict signs now distinguish all original vectors. Let \(P\) be the product of these polynomials, and \(d_0=2s\ell\). For a sufficiently small \(\epsilon>0\), the polynomial
+\[
+ W(z)=P(z)^2-\epsilon\sum_{\nu=1}^m z_\nu^{\,2d_0+2}
+\]
+is positive at all sampled points, nonpositive on the boundary of every strict sign region, and negative at infinity. Hence each represented strict sign region contains a positive interior maximum and provides a different stationary point. At any stationary point each \(z_\nu^{\,2d_0+1}\) is equal to a polynomial of lower total degree obtained from differentiating \(P^2\). By induction on total degree, restrictions of all polynomials to the stationary set are spanned by monomials whose individual exponents are at most \(2d_0\). On any finite collection of distinct points polynomial interpolation is surjective (for each point multiply affine functions that separately vanish at the other points). The number of distinct stationary points is therefore at most \((2d_0+1)^m\), proving the count.
+
+At a given node, for each of its \(M-1\) nonlast outgoing edges, record all dates with \(2^{-2v_e}<\|A^jv\|^2\le2^{-2u_e}\). For each such date round each coordinate of \(SA^jv\) in the interval \([-2^{-u_e},2^{-u_e}]\) on a half-open grid of spacing \(2^{-v_e^*-c-3}\). Recording signs of both window inequalities and of every relevant coordinate-threshold comparison distinguishes these records. The comparisons may be made for every date of each edge, ignoring coordinate results outside the window. There are at most \(C_{D,c}M(N+1)2^{2r}\) tests, where \(r=r_h\) is the length for those edges, since \(v_e^*-u_e\le2r\). The tests have degrees at most \(2N+4\) in \(2D^2+D\) variables. Taking one admissible model for every realized record gives representatives of logarithmic cardinality at most \(C_1r+C_2\log(M(N+1))+C_3\), where \(C_i\) depend only on \(D,a,b,c\), not \(M,d,g,r_0\). The \(C_i\) follow directly by taking logs of the sign count. Once \(M,d,g\) are fixed, the recursive widths give \(N=O_{a,b,M,d,g}(r_0)\), so enlarging \(r_0\) makes the cardinality at most \(\exp((C_1+1)r)\) at every node. In particular the coefficient of \(r\) in this bound is independent of the eventual branching number. Every model is represented with identical window membership and per-coordinate error at most \(2^{-v_e^*-c-3}\) for the dates in the window.
+
+\paragraph{Random routing and disjoint terminal cells.}
+For each nonlast outgoing edge, place an independent fair bit in each of its grid cells. At each leaf place independent Bernoulli-\(p\) terminal bits on its incoming grid. All bits are independent. A point follows the first outgoing edge whose bit is one, and the last child if all tests are zero. At its leaf it is put in \(B\) if the terminal bit is one. Thus \(\EE|B|=p\). Reaching a leaf only queries its ancestor edges and their earlier siblings (and its incoming edge if not last). All such grids are as coarse as or coarser than the leaf's incoming grid by preorder. Each selected leaf cell therefore belongs wholly to \(B\); different selected cells are disjoint because the route of any point is unique. Let \(B^+\) be the union of their concentric open cubes of three times the side, interpreted on the torus. Then \(\EE|B^+|\le3^Dp\).
+
+For a stable center \(x\), expose all selection-table bits at cells containing \(x\), but no terminal bits. The probability of no last-child step is \((1-2^{1-M})^d\): the first step and each conditional successive step use independent fresh bits along the path. Otherwise let \(U\) be its first node at which the last child is taken, which is fixed by the exposed bits. For a representative at \(U\), any date in the window of a nonlast outgoing edge \(e\) reaches \(U\) and rejects all predecessors of \(e\), by stability and preorder. Thus it belongs to \(B\) if its bit for \(e\) is one and its terminal bit under \(e\) is one. For rigor, even if its bit for \(e\) is zero, assign a hypothetical terminal address by forcing the step along \(e\) and then following the selection tables in that subtree. Conditional on \emph{all} selection tables, the hypothetical addresses are fixed and distinct: different edges lead to different subtrees; within one edge, different dates have distinct cells in that grid, and hence have different terminal cells even when the leaf is the same. The terminal bits at these addresses are consequently independent Bernoulli-\(p\). This conditional joint law does not depend on any of the selection tables. Integrating the still-unexposed local selection bits therefore gives independent Bernoulli-\(p/2\) indicators of success, conditional only on the center's exposed bits. Here the local bits for different dates are distinct from the exposed ones by separation, and distinct from one another by separation within an edge and separate tables across edges.
+
+There are at least \((M-1)r/(2kL)\) disjoint consecutive \(k\)-blocks tested for a representative. The probability that none has all its points in \(B\) is at most
+\(\exp(-(M-1)r(p/2)^k/(2kL))\). If a representative succeeds on a block, all models of its record hit \(B^+\) on the same block even allowing the error in the lemma with \(\delta=2^{-V-c-3}\). In fact each component of the displacement from the representative, including model error, is at most \(2^{-T}\big(2^{-v_e^*-c-3}+\delta\big)\le 2^{-T-v_e^*-c}/4\), whereas the corresponding leaf cell side is at least \(2^{-T-v_e^*-c}\). This componentwise margin suffices regardless of the position within the original cell.
+
+Choose \(3^Dp<\tau/5\), then \(M\) with \((M-1)(p/2)^k/(2kL)>C_1+2\), then \(d\) with \((1-2^{1-M})^d<\tau/5\), then \(g\) with \(2DJ2^{c-g}<\tau/5\), and finally \(r_0\) large enough for the representative bound and \(e^{-r_0}<\tau/5\). Conditional on the exposed bits only the representatives for the selected node \(U\) need be checked; the union bound makes their total failure probability at most \(e^{-r_0}\). Declare unstable centers, centers without a last-child step, and centers with any representative failure to be bad. Their set is measurable, all tests being finite. Fubini implies the expected sum of its measure and \(|B^+|\) is less than \(4\tau/5\). Fix a realization with sum less than \(\tau\). By outer regularity enlarge the bad set to open measure less than \(\tau-|B^+|\), and take the union with \(B^+\) as \(H_T\). All constants except the grids' common shift in precision were independent of \(T\). This proves Lemma~\ref{finite}.
+
+\section{From finite blocks to arbitrary admissible orbits}
+For \(k=3,4,\ldots\), use Lemma~\ref{finite} with \(a=1/k\), \(b=1-1/k\), block length \(k\), and \(\tau_k=\min(\eta,1)2^{-k}\). Call the resulting parameters \(N_k,\delta_k\). Select strictly increasing integers \(j_k>k^3(N_k+1)/\delta_k\). Non-domination gives a single \(f:\N\to\N\) such that for each \(\omega\in\Omega\), \(f(j)>g_\omega(j)\) for infinitely many \(j\). Choose strictly increasing integers \(T_k\ge4\) with \(T_k\ge\max_{1\le j\le j_{k+1}}f(j)\). For each fixed \(\omega\), infinitely many \(k\) have a witnessing \(j\in[j_k,j_{k+1})\), and therefore \(g_\omega(j_k)\le g_\omega(j)<f(j)\le T_k\). In particular on those \(k\), \(\omega(2^{-T_k})\le1/j_k\). Set \(K=[0,1]^D\setminus\bigcup_{k\ge3}H_{T_k}\), using periodic extensions. This is compact and has the asserted measure.
+
+Take an admissible orbit converging to \(x\). If \(x\notin K\) then its tail is already outside. Otherwise conjugate \(A=SBS^{-1}\) with \(\|S\|\le1\) and \(\|B\|<1\): take \(P=\sum_{n\ge0}(A^n)^\mathsf{T}A^n\) and \(S=P^{-1/2}\). Indeed \(P\ge I\) and \(A^\mathsf{T}PA=P-I\). With \(z_i=S^{-1}u_i\) the errors satisfy
+\(\|z_{i+1}-Bz_i\|\le C'\|z_i\|\omega(\|z_i\|)\) eventually, since \(\|u_i\|\le\|z_i\|\).
+For sufficiently late \(i\), the norm ratio \(\|z_{i+1}\|/\|z_i\|\) is bounded above by a constant less than one and below by a strictly positive constant (use the largest and smallest singular values of \(B\) and errors tending relatively to zero). For each sufficiently large good \(k\), all these lower bounds and the smallest singular value of \(S\) are at least \(1/k\), \(\|B\|\le1-1/k\), and \(C'\le k\). Let \(i_k\) be the first crossing of \(2^{-T_k}\) in this eventually decreasing tail. For all large \(k\) the crossing and its predecessor are in the tail. The vector \(v=2^{T_k}z_{i_k}\) then satisfies \(1/k\le\|v\|\le1\). Every later error after scaling by \(2^{T_k}\) is at most \(C'/j_k\). Iterating the recurrence with \(\|B\|\le1\) gives
+\[
+ \max_{0\le j\le N_k}\|2^{T_k}u_{i_k+j}-SB^jv\|
+ \le N_k C'/j_k<\delta_k .
+\]
+Because \(x\notin H_{T_k}\), the lemma yields a consecutive \(k\)-block outside \(K\) at each good \(k\). Crossings tend to infinity as \(T_k\to\infty\), proving the first half of Theorem~\ref{main}.
+
+\section{Dominating moduli and interpolation}
+If the inverse-scale family dominates, then any modulus \(\mu\) satisfies \(\mu(s)\le2\omega(s)\) for some \(\omega\in\Omega\) and all sufficiently small \(s\). Indeed choose \(\omega\) with \(g_\omega(j)\ge g_\mu(j)+1\) eventually. For \(1/(j+1)<\mu(s)\le1/j\), the definition forces \(s>2^{-g_\mu(j+1)}\). At \(2^{-g_\mu(j+1)}\) the modulus \(\omega\) is still strictly above \(1/(j+1)\). Monotonicity yields the result, also when \(\mu(s)=0\).
+
+Let \(x\in E\) be a density point and fix \(0<q<1\) and a unit vector \(e\). Put \(c_n=x+q^ne\). For every fixed \(\epsilon>0\), \(B(c_n,\epsilon q^n)\) meets \(E\) eventually: otherwise the density at \(x\) would fail since this ball occupies a fixed relative volume in \(B(x,(1+\epsilon)q^n)\). Choose \(y_n\in E\) with \(y_n-c_n=o(q^n)\) by taking a sequence of relative radii tending sufficiently slowly to zero. Write \(\kappa=(1-q)/10\); for sufficiently large \(n\) the balls \(B(y_n,\kappa q^n)\) are pairwise disjoint and avoid \(x\). For \(m>n\) the centers \(c_n,c_m\) are separated by at least \((1-q)q^n\), and both the combined radii and the combined \(o(q^n),o(q^m)\) errors are smaller. For a smooth bump \(\psi\) compactly supported in the open unit ball with \(\psi(0)=1\), set
+\[
+ F(z)=x+q(z-x)+\sum_{n\ge n_0}
+ \big[y_{n+1}-x-q(y_n-x)\big]\psi\!\left(\frac{z-y_n}{\kappa q^n}\right).
+\]
+Only one summand can be nonzero. The coefficients are \(o(q^n)\), and on their supports the gradients have norm \(o(1)\) and the distance to \(x\) is comparable to \(q^n\). Thus the correction is differentiable at \(x\) with derivative zero there, and its gradient is continuous at \(x\); away from \(x\) the sum is locally finite. It has compact support. Choose \(n_0\) with derivative norm of the correction below \(\min(q,1-q)/2\). The map is then bi-Lipschitz onto \(\R^D\) and contracting: the two-sided Lipschitz inequalities follow by subtracting the affine term, and a preimage of any target is obtained by the contraction mapping theorem applied after division by \(q\). By construction \(F(y_n)=y_{n+1}\) and \(DF(x)=qI\). Uniform continuity of the correction's derivative gives an actual modulus \(\mu\), for example its supremum of differences at distances at most \(s\). The domination argument bounds it by \(2\omega(s)\). Now integrate the derivative along \([x,y_n]\) to see \eqref{eq:allowed}. This completes the theorem.
+
+\section{Consequences}
+A single modulus, or any countable family of moduli, is not dominating (take a function eventually strictly above each member by diagonalization). For any fixed decreasing \(\epsilon_n\to0\), a sequence \(u_n=tq^n(1+O(\epsilon_n))\) with nonzero \(t\) satisfies \(u_{n+1}-qu_n=O(|u_n|\epsilon_n)\). For large \(n\), \(\log_2(1/|u_n|)\le C_{q,t}n\), so
+\(\omega(s)=\epsilon_{\max(1,\lfloor\sqrt{\log_2(1/s)}\rfloor)}\), \(\omega(0)=0\), is one modulus that works for all ratios and scales. This gives the assertion in the abstract, including exact progressions, with one \(K\) for all \(q,t,x\). In contrast, in any positive-measure set the density-point selection used above gives \(x+q^ne+o(q^n)\) for any \(q\), so one cannot replace controlled errors by unrestricted \(o(1)\) relative errors.
+
+More generally, for a fixed modulus \(\nu\), an expansion
+\(h(t)=x+v t^m+O(|t|^m\nu(|t|))\), \(m\ge1\), \(v\ne0\), gives \eqref{eq:allowed} for \(h(q^n)\) with \(A=q^m I\) and the common modulus \(\omega(s)=\nu(2^{-\sqrt{\log_2(1/s)}})\) for \(s>0\), \(\omega(0)=0\). Indeed the difference of successive errors is \(O(q^{mn}\nu(q^n))\) and \(q^n\le2^{-\sqrt{\log_2(1/\|u_n\|)}}\) eventually for each fixed \(q,m,v\). This applies to all nonconstant real-analytic germs by taking \(\nu(t)=t\). It also follows directly that one avoidance set works for contraction classes of every positive H\"older exponent, since \(s^\alpha\le2^{-\sqrt{\log_2(1/s)}}\) eventually for every \(\alpha>0\).
+
+Let \(\mathfrak d\) be the least size of a dominating family of functions \(\N\to\N\), and \(\mathfrak b\) the least size of a family without a common eventual upper bound. By Theorem~\ref{main}, \(\mathfrak d\) is exactly the least number of moduli whose admissible classes together occur in every positive-measure set. For the upper bound, an arbitrary \(f\) is eventually exceeded by some \(g_\omega\): choose strictly increasing \(n_j>f(j)\), prescribe \(\omega(2^{-n_j})=2/j\), interpolate linearly down to zero and extend constantly to the right. Then \(g_\omega(j)>n_j\).
+
+Likewise \(\mathfrak b\) is the least number of positive-measure sets needed so that each modulus's entire class is avoided by at least one set. The same minimum holds using compact sets of measure greater than \(1-\eta\) in the unit cube, for fixed \(\eta>0\). Indeed each set's excluded moduli have a non-dominating inverse-scale family by the positive implication of Theorem~\ref{main}. With fewer than \(\mathfrak b\) sets, their witness functions admit a common eventual upper bound. A modulus whose inverse scale exceeds that bound eventually is not excluded by any of the sets. Conversely, for an unbounded family of size \(\mathfrak b\), associate to each member \(f\) the moduli satisfying \(f\not\le^*g_\omega\). That subfamily is non-dominating, so one near-full-measure compact set avoids every orbit in it, even in the long-block sense. Unboundedness ensures every modulus is covered by a subfamily. Nothing in these statements treats singular limiting derivatives or arbitrary rates of contraction.
+
+\begin{thebibliography}{9}
+\bibitem{openai} OpenAI, The geometric case of the Erd\H{o}s similarity conjecture, manuscript in the October 5, 2026 release; \href{https://mathcommunity.github.io/oai-math-revised/papers/The-geometric-case-of-the-Erdos-similarity-conjecture-October-5-2026/}{manuscript and scope notes}.
+\bibitem{lupini} M. Lupini, Simultaneous avoidance of power families of null sequences, \href{https://zenodo.org/records/23451718}{Zenodo 23451718}, v1, October 18, 2026.
+\bibitem{jiangxi} Jiang and Xi, \href{https://arxiv.org/abs/2610.11449}{arXiv:2610.11449}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

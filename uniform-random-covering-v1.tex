@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\TT}{\mathbb T}
+\title{Exact dimensions and critical integral tests for uniform random multiple covering}
+\author{requirebuzz}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study points covered at every sufficiently late step by at least $k$ of the first $N$ independent uniform points, all with the radius used at step $N$. For a fixed Ahlfors-regular target in a flat torus and any norm, we determine the Hausdorff and packing dimensions, as well as the critical criterion for emptiness versus an uncountable set of dimension zero. The exponent comes from a killed immigration--death chain; a two-arrival estimate and a one-sided spatial filtration are used at the critical boundary. On the full torus, the first correction for double covering has threshold $e-1$.
+\end{abstract}
+
+\section{Statements}
+Let $\TT^d$ have volume one and distance induced by a norm, with unit ball of volume $v$. Write $D_{k,N}(x)$ for the distance to the $k$th nearest of $N$ independent uniform points, with $k\ge1$ fixed. Put
+\[
+ r_N=\left(\frac{\lambda(\log N)}{vN}\right)^{1/d},
+ \qquad
+ U_k=\{x:D_{k,N}(x)<r_N\text{ for all sufficiently large }N\}.
+\]
+We require $\lambda>0$ eventually, $\lambda\in C^1$ there,
+$\lambda(t)=\lambda_*+O(t^{-1})$ with $\lambda_*>0$, $\lambda'(t)\to0$, and $\int^\infty|\lambda'(t)|\,dt<\infty$. Replacing strict inequalities in $U_k$ by weak ones gives the same conclusions. The case $\lambda_*=0$ is not covered.
+
+Set $a=k-1$. For $\ell>a$ let $\theta_k(\ell)$ be the unique root $z\in(0,1)$ of
+\begin{equation}\label{eq:root}
+ \int_0^1\big((1-u)^a e^{\ell u}-1\big)u^{-1-z}\,du=1/z.
+\end{equation}
+It decreases analytically from 1 to 0. When $a>0$ it extends analytically across $\theta_k(a)=1$. For $0<s\le d$, write $\ell_c$ for the endpoint-inclusive solution of $\theta_k(\ell_c)=s/d$, so $\ell_c=a$ if $s=d$. For a sufficiently large starting time $t_0$ set
+\[
+ Q(t)=\exp\left(\int_{t_0}^t\theta_k(\lambda(u))\,du\right),
+ \qquad W(t)=e^{-st/d}Q(t).
+\]
+
+\begin{theorem}\label{thm:main}
+Let $F$ be a fixed nonempty compact $s$-Ahlfors-regular set. Almost surely:
+\begin{enumerate}
+\item If $\lambda_*>\ell_c$, then both the Hausdorff and packing dimensions of $F\cap U_k$ are $s-d\theta_k(\lambda_*)$. The same dimensions hold after restricting to points with $\limsup_N vND_{k,N}(x)^d=\lambda_*$.
+\item If $\lambda_*<\ell_c$, then $F\cap U_k$ is empty.
+\item If $\lambda_*=\ell_c>0$, the intersection is empty when $\int_{t_0}^\infty W(t)\,dt=\infty$, and is uncountable with both dimensions zero when this integral is finite.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:any}
+If $\lambda_*>a$ and $F$ is any fixed nonempty compact set, then almost surely
+\[
+ \dim_H(F\cap U_k)=\max\{0,\dim_H F-d\theta_k(\lambda_*)\}.
+\]
+The intersection is empty when $\dim_H F<d\theta_k(\lambda_*)$. No equality-case hitting test for arbitrary compact $F$ is asserted.
+\end{theorem}
+
+For the circle, $k=1$ and $r_N=c/N$, the dimension is $1-z$, where
+\[
+ 1=2c\int_0^1(1-x)^{-z}e^{-2cx}\,dx.
+\]
+It lies strictly between zero and one for every $c>0$. On the full torus with the maximum norm and $r_N=cN^{-1/d}$ the analogous dimension is $d(1-\theta_1((2c)^d))$. These constant-$c$ dimension identities hold simultaneously for all $c>0$ by monotonicity and continuity.
+
+At a positive critical $\ell_c$ let $D=-1/\theta_k'(\ell_c)$. If
+\[
+ \lambda(t)=\ell_c+\frac A t+\frac B{t\log t}
+             +O\big(t^{-1}(\log t)^{-2}\big),
+\]
+under the stated regularity, then $W(t)\asymp t^{-A/D}(\log t)^{-B/D}$. Thus the critical intersection is nonempty precisely when $A>D$, or when $A=D$ and $B>D$. On the full torus with $k\ge2$,
+\[
+ D=a\int_0^1(1-u)^{a-1}e^{au}\,du .
+\]
+In particular, double covering with $\lambda(\log N)=1+A/\log N$ has cutoff $A=e-1$, and equality is empty. Whenever $\ell_c>0$, the infimum over $x\in F$ of $\limsup_N vND_{k,N}(x)^d$ is $\ell_c$ and is attained at uncountably many points: use emptiness at a countable sequence of constant means below $\ell_c$ and the convergent critical test for a correction $A>D$. This is compatible with emptiness for the uncorrected radius at the critical constant.
+
+\section{Poissonization and the one-point chain}
+Use a unit-intensity Poisson process on $(0,\infty)\times\TT^d$, reading positions in arrival order. In logarithmic time $t=\log w$, the ball radius is
+$r(t)=(e^{-t}\lambda(t)/v)^{1/d}$. Increase $t_0$ so the ball is in a local norm chart and the radius is decreasing. For fixed $x$ let $N_x(t)$ count arrivals up to $e^t$ still in its ball. A point present at time $u$ has, conditional on the count history, a uniform location in that ball: conditioning on its presence and earlier count-history events only requires its radius to lie below the current radius, as balls shrink. The current locations of survivors are independent uniform given their identities and count history. New points enter at rate $\lambda(t)$; the independent per-particle death rate is $b(t)=1-\lambda'(t)/\lambda(t)$. Naturally $N_x(t_0)$ is Poisson of mean $\lambda(t_0)$. Write $A_x[u,t]$ for survival at level $k$ throughout $[u,t]$.
+
+For a constant $\ell$, the generator is
+$L_\ell f(n)=\ell(f(n+1)-f(n))+n(f(n-1)-f(n))$.
+Define the analytically regularized Mellin transform
+\[
+ H(n,z,\ell)=\frac1{\Gamma(-z)}
+ \left(\int_0^1\frac{(1-u)^n e^{\ell u}-1-(\ell-n)u}{u^{1+z}}\,du
+       -\frac1z+\frac{\ell-n}{1-z}\right).
+\]
+At $z=1$ the singularity is removable. For $\Re z<0$ the formula equals the uncorrected Mellin integral divided by $\Gamma(-z)$. With $g_n=(1-u)^ne^{\ell u}$ we have $L_\ell g_n=-ug_n'$. Integration by parts, using $g_n(1)=0$ for $n\ge k$, gives $L_\ell H=-zH$, and continuation gives the identity at the desired values. The killed boundary is $H(a,z,\ell)=0$.
+
+To justify the root description, extend $g_a-1$ by $-1$ on $u\ge1$. For $\ell>a$ the extended function is positive near zero and changes sign just once, allowing a jump at 1. Its Mellin integral tends to $-\infty$ at $z=0$ and $+\infty$ at $z=1$. At any root, replace the differentiated weight $-\log u$ by $\log(u_0/u)$, where $u_0$ is the sign change; the derivative is strictly positive. This proves uniqueness and simplicity. The integral derivative in $\ell$ is positive. Signs at fixed $z$ give endpoint limits $\theta_k(a+)=1$, $\theta_k(\infty)=0$. The circle formula follows by integration by parts at $a=0$.
+
+Direct evaluation gives $H(n,1,\ell)=n-\ell$. For $\ell=a>0$,
+\[
+ H(a,z,a)=D(1-z)+O((1-z)^2),\qquad
+ D=1+\int_0^1\frac{1-(1-u)^a e^{au}}{u^2}\,du .
+\]
+Integration by parts gives the displayed formula for $D$ on the full torus. The implicit function theorem gives $\theta'_k(a)=-1/D$ and the local continuation. Define $f_\ell(n)=H(n,\theta_k(\ell),\ell)$. This is positive for $n\ge k$: at $0<\theta_k(\ell)<1$ consecutive differences of $H$ are positive directly in the Mellin formula, and at $\ell=a$ it equals $n-a$. The expansion
+\[
+ H(n,z,\ell)=\frac{\Gamma(n+1)}{\Gamma(n+1-z)}
+     \sum_{j\ge0}\frac{(-z)_j\ell^j}{(n+1-z)_j j!}
+\]
+follows from the beta integral and continuation. The tail from $j=1$ is $O(1/n)$ uniformly on compact parameter neighborhoods, by bounding the first rising-factorial quotient by $O(1/n)$ and the remaining ratios uniformly by one for large $n$. The gamma-ratio asymptotics and Cauchy estimates give $f_\ell(n)\asymp n^{\theta_k(\ell)}$ and $|\partial_\ell f_\ell(n)|\le C(1+n)^3$ uniformly on the needed compact intervals; at the lower endpoint use a small continuation interval, with positivity at small $n$ by continuity.
+
+\section{Uniform survival estimates}
+Suppose $\lambda_*\ge a$ and $\lambda_*>0$. We may take $0<\theta_k(\lambda(t))<3/2$ throughout. Let $p(u,t)=Q(u)/Q(t)$ and $V(n)=e^n$. Functions are zero after killing. Then
+\begin{equation}\label{eq:survival}
+ \PP(A_x[u,t])\asymp p(u,t),\qquad
+ \EE_n[V(N_x(t));A_x[u,t]]\le C V(n)p(u,t).
+\end{equation}
+The first bound applies to the natural Poisson initial law or to exactly $k$ independent uniform initial points; the second applies to any fixed count $n$ and uniform locations.
+
+Indeed let $m=\EE[f_{\lambda(t)}(N_x(t));A_x[u,t]]$ and $h=\EE[V(N_x(t));A_x[u,t]]$. The eigenfunction, derivative estimate, and $b-1=O(|\lambda'|)$ give
+\[
+ |m'+\theta_k(\lambda)m|\le C|\lambda'|h,\qquad h'\le -4h+Cm.
+\]
+The second inequality follows from the negative linear drift of the exponential test at large $n$, and positivity of $f_\ell$ at the remaining states. Truncating the chain and using the finite exponential moments of arrivals on bounded intervals justifies the differentiation. The ratio $h/m$ starts bounded for both stated initial laws and satisfies $R'\le -2R+C+C|\lambda'|R^2$. With $\sup|\lambda'|$ small this has a uniform upper barrier. Integration gives $m\asymp p$ by finite total variation. The ratio $f/V$ tends to zero uniformly, so bounded counts carry a fixed positive fraction of $m$, proving the lower estimate. For arbitrary $n$ the differential inequalities for $M=m/p$, $H=h/p$ are $M'\le C|\lambda'|H$ and $H'\le-2H+CM$. Integrate the second and use the first and Gronwall on the running supremum of $M$ to get the weighted upper bound.
+
+For a mesh at terminal time $T$, we also use $r(t)+\epsilon e^{-T/d}$ on $[t_0,T]$ with fixed small $\epsilon>0$. The modified mean is
+$(\lambda(t)^{1/d}+v^{1/d}\epsilon e^{(t-T)/d})^d$.
+Its difference and derivative difference are $O(\epsilon e^{(t-T)/d})$; the derivative stays small, total variation stays bounded, and the exponent integral changes by a bounded amount. Thus \eqref{eq:survival} remains valid with the original $p$ up to fixed constants.
+
+\section{Two-point estimate at the endpoint}
+For $\rho=\|x-y\|>0$ put $u=\min(T,\max(t_0,d\log(C_0/\rho)))$ with $C_0$ large enough for the balls at $u<T$ to be disjoint. Then
+\begin{equation}\label{eq:two}
+ \PP(A_x[t_0,T]\cap A_y[t_0,T])\le C Q(u)Q(T)^{-2}.
+\end{equation}
+If $u=T$ this follows from \eqref{eq:survival}. Otherwise condition on the count $n$ of points at $u$ in the two balls, their birth times, and the ball of each point; do not condition on their precise locations. Their uniform positions and subsequent Poisson arrivals give a conditional future bound $CV(n)p(u,T)^2$, since the two balls remain disjoint. One cannot multiply this directly by a past survival probability conditional only on $n$.
+
+For a bound with the required independence, in the past only, promote every one of those $n$ old points to a permanent occupant of the $x$ ball from birth up to $u$. Independently fill the missing Poisson regions within the two balls at $u$ to obtain an additional unrestricted past Poisson process. This modified past dominates the actual $x$ history and uses no old point coordinates or future arrivals. Let $b_1,b_2$ be the first two birth times of the $n$ old points, clipped to $[t_0,u]$, with missing times set to $u$. The new unrestricted process must survive at level $k$ until $b_1$ and at level $k-1$ from $b_1$ to $b_2$. For $k\ge2$ the latter chain is dominated by a constant-immigration chain with death rate $1/2$ per particle; a time change and \eqref{eq:survival} at level $k-1$ bound its survival by $CV(j)e^{-\kappa(t-w)}$ from count $j$. Take $0<\kappa<1$ small; for $k=1$ use $\kappa=0$. Applying the weighted first-stage estimate gives past cost at most $C p(t_0,b_1)e^{-\kappa(b_2-b_1)}$.
+
+Take $t_0$ sufficiently large so the exponent is bounded above by some $z_0\ge\kappa$ with $z_0<1+\kappa$. This is possible even when the exponent tends to 1, by choosing the positive $\kappa$ first. The ratio to $p(t_0,u)$ is at most
+\[
+ C\exp\big((z_0-\kappa)(u-b_1)+\kappa(u-b_2)\big).
+\]
+Before clipping, the ages of the old points are independent rate-one exponentials. Summing over distinct ordered pairs bounds the expected displayed factor by $C(1+n)^2$, since both exponents are strictly below one; for zero or one point the same bound follows directly. The initial total $n$ is Poisson of bounded mean, so its $V(n)$-weighted average is finite. This proves \eqref{eq:two}. Using only the first birth would generally lose exponential integrability at the critical endpoint $z_0=1$.
+
+
+\section{Dimension bounds and the convergent critical test}
+For fixed $t_0$ and $T$ let $E_T=\{x:A_x[t_0,T]\}$, using closed balls, and let $E_\infty=\bigcap_T E_T$ over integer $T$. These are compact. With the end time included, rational times suffice to test survival because a failure away from the endpoint persists on a short interval to its right. We use completed probability spaces; compact intersection events can also be tested via finite intersections, and existence of a measure with prescribed energy bounds is universally measurable by projection.
+
+Cover $F$ by a net of mesh $\epsilon e^{-T/d}$. If a net cell meets $E_\infty$ then its center survives to $T$ with the enlarged radius. For an $s$-regular target the expected number of such candidate cells is $O(e^{sT/d}/Q(T))$. Since $\log Q(T)=\theta_k(\lambda_*)T+o(T)$, this proves emptiness below the threshold whenever the exponent applies. Markov and Borel--Cantelli give upper box dimension at most $s-d\theta_k(\lambda_*)$ for a fixed starting time whenever this is nonnegative. A countable union over integer $t_0$ gives the packing upper bound. If $\lambda_*<a$ with $a>0$, dominate the radii eventually by a constant mean slightly below $a$, whose continued exponent is greater than one. For arbitrary compact $F$, use each deterministic covering element of diameter $h$ with $h=\epsilon e^{-T/d}$. It meets $E_\infty$ with probability $O_\eta(h^{d\theta_k(\lambda_*)-\eta})$ for any $\eta>0$. Taking expectations of the Hausdorff covering sums proves the upper bound for any exponent $\beta\ge0$ with $\beta+d\theta_k(\lambda_*)-\eta>\dim_H F$; $\beta=0$ gives strict-subcritical emptiness.
+
+Let $\nu$ be an Ahlfors-regular probability on $F$, or a Frostman probability when proving the lower bound for arbitrary $F$. Use
+\[
+ \mu_T(dx)=Q(T)\mathbf1_{A_x[t_0,T]}\nu(dx).
+\]
+Its expected mass is bounded above and below by positive constants. By \eqref{eq:two}, its second moment is bounded by the integral, against $\nu(dx)\nu(dy)$ off the diagonal, of
+\[
+ C Q\big(\max(t_0,d\log(C_0/\|x-y\|))\big).
+\]
+For critical regular $F$ this is finite when $\int W<\infty$, by summing annuli of radii $e^{-m/d}$ and comparing the sum with the integral. In the supercritical regime we may insert $\|x-y\|^{-\beta}$ for any $\beta<s-d\theta_k(\lambda_*)$; for Frostman targets replace $s$ by any Frostman exponent below $\dim_H F$.
+
+To see the limiting measure statement simultaneously for a sequence of $\beta$ tending to the target dimension, sum those kernels with small positive coefficients so the expected total energy is bounded uniformly. In the convergent critical case use the lower semicontinuous kernel $1+\sum_j\mathbf1_{\|x-y\|<\delta_j}$ where the unweighted integral above on $\|x-y\|<\delta_j$ is at most $2^{-j}$. Both choices give infinite diagonal values. Paley--Zygmund and Markov show uniform positive probability of positive mass bounded away from zero and bounded energy. With positive probability this occurs for infinitely many integer $T$. Compactness, decreasing supports and lower semicontinuity then give a nonzero atomless limit on $F\cap E_\infty$. In the supercritical case, every set of positive mass has dimension at least the claimed target by the energy criterion. Removing the eventual sets for every smaller positive rational constant mean loses no mass by their strict smaller dimension or emptiness. The points retained have the exact limiting upper normalized $k$th-neighbor distance. The lower bounds become almost sure when the starting time is unrestricted: eventual properties are invariant under finite permutations of the iid unit-real-time Poisson blocks, since only finitely many arrivals change order and their positions eventually all enter the same lists. Hewitt--Savage applies. Later we transfer the exact-limsup conclusion to the discrete model.
+
+\section{Every eventual survivor has many buffered scales}
+Now assume $\theta_k(\lambda_*)=s/d$ and $\lambda_*>0$. Fix a large integer $L$. Call integer $m$ good for $x$ if on $[t_0,m-L]$ the ball of radius $r(t)-4e^{-m/d}$ contains at least $k$ points at every time. Almost surely, in all sufficiently large dyadic blocks $[M,2M)$, every $x\in F\cap E_\infty$ has at least $M/2$ good scales.
+
+For the proof take $T=3M$ and the terminal net as above. Its point $z$ nearest to a survivor lives under $\tilde r(t)=r(t)+\epsilon e^{-T/d}$ up to $T$. A bad scale for $x$ implies a violation by $z$ for the smaller radius $\tilde r(t)-6e^{-m/d}$ at some $v_0\le m-L$, since $\epsilon$ is small and $m\le2M$. At $v_0$ the $k$th point for $z$ is within $6e^{-m/d}$ of the boundary. Let $w$ be the first subsequent arrival into the enlarged ball or $m-L$, whichever comes first. Before $w$ there are no replacements; the $k$th radial order statistic is fixed and its point cannot leave without killing. Hence just before $w$ it is still within $6e^{-m/d}$ of the enlarged boundary. The shrink rate $-\tilde r'/\tilde r$ is bounded below and $\tilde r(w)\asymp e^{-j/d}$ with $j=\lfloor w\rfloor\le m-L$. Thus an already present point leaves within $C e^{-(m-j)/d}$ of $w$. At $w$ there is either an arrival or the integer end $m-L$. Simultaneous ties can be omitted on the countably many deterministic net chains.
+
+Write $\delta=C e^{-(m-j)/d}\le1$. In the interval $[j,j+2]$ we therefore need a departure within $\delta$ of $j$ or of one of the arrivals in $[j,j+1)$. The transition of this event, with killing and with terminal test $V$, has norm at most $C\delta V(n)$ from count $n$. To check this, ignore killing and condition on the arrival times of the next two units. Their count $J'$ is Poisson with bounded mean. Each required departure has conditional density bounded, and there are at most $(1+J')(n+J')$ possible choices. For a designated initial departure, the other initial points independently survive to the terminal time with probability at most $p_0<1$. The terminal $V$ factor is then at most $e^{J'}(1+p_0(e-1))^{n-1}$ in conditional expectation. If a new arrival is the designated departure, use exponent $n$ instead. Integrate over $J'$ and absorb the factor polynomial in $n$ by the strict exponential gap from $e^n$.
+
+Given at least $M/2$ bad scales, greedily keep disjoint witnesses $[j,m]$ in decreasing order of length. Every deleted witness lies in a threefold enlargement of a kept interval; the distinct endpoints $m$ give total kept length at least $M/12$. Their number $b$ is at most $2M/L$. The short witness intervals $[j,j+2]$ are disjoint also. Combine their weighted bounds, weakened to $C\sqrt\delta$, with \eqref{eq:survival} on the intervening intervals. Multiplicativity of $p$ and a bounded factor for each missing interval of length two give for any one witness family the bound
+\[
+ C^{b+1}Q(3M)^{-1}e^{-M/(24d)}.
+\]
+At most $\sum_{b\le 2M/L}\binom{2M+1}{2b}$ endpoint selections are needed, whose exponential growth rate tends to zero as $L\to\infty$ (allowing a fixed integer convention for disjoint endpoints). Choose $L$ large so that the sum retains exponential decay. There are $O(e^{3Ms/d})$ net points, and $e^{3Ms/d}/Q(3M)=M^{O(1)}$ at criticality. Borel--Cantelli proves the assertion.
+
+\section{One-sided revelation and the divergent critical test}
+Use small spatial patches with enlarged norm coordinates, and choose a finite collection of linear functionals $l$ on the dual unit sphere such that every small vector $h$ satisfies $l(h)\ge\|h\|/2$ for some $l$. For fixed terminal time $T$, reveal, in increasing parameter $q$, only the arrivals $(b,z)$ with $b\le T$ and
+\[
+ l(z)\le q+r(\max(b,t_0)).
+\]
+Restricting to each chart suffices. Call the filtration $\mathcal F_q^l$. In particular the $x$ survival history is visible at $q=l(x)$, since every point useful for $x$ must have entered its ball at birth (or at the starting time). The unrevealed space--time is still Poisson and independent.
+
+Let $m\le T/2$ be large and suppose $x$ survives with margin $2e^{-m/d}$ until $m-L$. Fix a large integer $H$ and take $y$ with
+\[
+ e^{-(m+H)/d}<\rho=\|y-x\|\le e^{-m/d},\qquad
+ l(y-x)\ge\rho/2 .
+\]
+The past until $m-L$ is secured for $y$ by the margin, so we claim
+\begin{equation}\label{eq:one}
+ \PP(A_y[t_0,T]\mid\mathcal F^l_{l(x)})\ge c Q(m)/Q(T).
+\end{equation}
+Here is the bridge using only unrevealed arrivals. Let $w_0=m-L$, $w_i=w_0+ih$ for a small fixed $h>0$, ending at the first $w_J\ge m+H+C_1$. Choose $C_1$ large enough that $2r(w_J-h)<\rho/2$. For $0\le i<J$, in each distinct time band $(w_i-h,w_i]$, ask for $k$ points inside the $y$ ball for time $w_i+h$ and beyond the revealed boundary $l(x)+r(b)$. Such points cover $[w_i,w_i+h]$. Since $r(w_0)/\rho$ is bounded by a constant depending on $H,L$, take $h$ small enough that $r(w_i-h)-r(w_i+h)<\rho/4$ at all these scales. A cap of support height $\rho/4$ at the forward tip of the $y$ ball is then entirely unrevealed. For a norm ball of radius $R$, it contains a ball of radius $\eta R$ centered at displacement $(1-\eta)Re$, where $\|e\|=l(e)=1$ and $2\eta R<\rho/4$. We can choose $\eta>0$ uniformly. The mean count available in each band is therefore uniformly bounded below: its spatial volume is at least a fixed times $r(w_i+h)^d$, while the real-time band length is a fixed times $e^{w_i}$. The number of bands is bounded. Their independent success has fixed positive probability.
+
+The entire $y$ ball at $w_J$ is unrevealed for births in $(w_J-h,w_J]$. Ask for exactly $k$ points there, giving independent uniform initial locations at a fixed positive cost. Every later point entering $y$ is also unrevealed, since twice its birth radius is less than $l(y-x)$. Ignore other points. Estimate \eqref{eq:survival} gives probability at least $c p(w_J,T)\asymp Q(m)/Q(T)$ from these $k$ points. The bridge covers the history through $w_J$, and this last band is disjoint from all previous ones. This proves \eqref{eq:one} on the margin event.
+
+Apply this estimate to
+$Z_T=Q(T)\int_F\mathbf1_{A_y[t_0,T]}\nu(dy)$,
+which has bounded expectation. For each patch use a deterministic finite net on $F$ with mesh $e^{-T/d}$. A survivor's nearest net point inherits the margin $2e^{-m/d}$ on every good scale $m\le T/2$ by the geometry just proved, with no need to survive until $T$ itself. Take $H$ large enough that the entire annulus for the displayed distances has mass at least $c e^{-sm/d}$ by Ahlfors regularity. It is covered by the finitely many directional choices, and any $y$ belongs to at most $H+1$ of the distance annuli. Integrate \eqref{eq:one} and sum to obtain at each net point $x$
+\[
+ \sum_l\EE[Z_T\mid\mathcal F^l_{l(x)}]
+ \ge c\sum_{\substack{m\le T/2\\x\ \mathrm{has\ margin}}}
+                   Q(m)e^{-sm/d}.
+\]
+Only finitely many deterministic conditioning arguments are used for each $T$. In each dyadic block the maximum and minimum of $W$ are comparable, since $|(\log W)'|=O(1/t)$, so if there is a survivor with half the scales good in each block after $M_0$, the right side is bounded below by $c\int_{M_0}^{T/2} W(t)\,dt$ along dyadic $T$. For each fixed $l$ the conditioning levels at net points form a discrete nonnegative martingale when sorted. Doob's inequality bounds the probability that any value exceeds $R$ by $C/R$, uniformly in $T$, and the sum over patches and directions changes only the constant. If the integral diverges, letting $T$ grow proves there is no survivor on the event that all blocks after $M_0$ satisfy the good-scale property. Countable union over $M_0$ and over starting times proves the divergent test.
+
+\section{Returning to a fixed sample size}
+Let $P(w)$ count Poisson arrivals by real time $w$. Poisson concentration, integer-time Borel--Cantelli, and monotonicity give $|P(w)-w|\le 2w^{3/4}$ for all sufficiently large $w$, almost surely. Since $\lambda'$ is bounded eventually,
+\[
+ \left|\frac{w}{P(w)}\lambda(\log P(w))-\lambda(\log w)\right|
+ \le Cw^{-1/4}.
+\]
+Set $\lambda_\pm(t)=\lambda(t)\pm e^{-t/5}$. Eventually their radii strictly sandwich the discrete radius at sample count $P(w)$. The count visits every integer, so the lower continuous eventual set is contained even in the strict discrete set and the weak discrete set is contained in the upper continuous one. The perturbations have finite total variation and their integrals change the exponent integrals only by bounded amounts. Hence all emptiness and dimension assertions transfer. For the exact limsup statement use the energy measure from the lower continuous set and remove all discrete eventual sets with strictly smaller positive rational mean, which have smaller dimension or are empty. This completes the proofs.
+
+\section{Relation to previous work}
+Theorems 4--5 of \href{https://academic.oup.com/imrn/article/2023/1/455/6378801}{Koivusalo--Liao--Persson} give separate dimension bounds on the circle; Theorem 6.5 and Remark 6.6 of \href{https://arxiv.org/abs/2603.00499}{Hu--Li--Wang} give complementary bounds in torus regimes for the maximum norm. Our result gives the equality for all positive constant parameters in the circle example, extends to multiplicity, and treats the critical integral condition under the stated target regularity. The one-point stationary exponent at $k=1$ agrees with Theorem 1.1 of \href{https://alea.impa.br/articles/v21/21-06.pdf}{Cerf}; the new uses here are the spatial estimates and the separating integral test. This is not the Dvoretzky limsup problem of falling inside infinitely many single-center balls.
+
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}
+

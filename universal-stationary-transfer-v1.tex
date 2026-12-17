@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dlt}{\Delta}
+\title{Universal stationary-window transfer and functional limits}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every aperiodic probability-preserving transformation, every stationary
+vector-valued sequence and every divergent scale, one integer-valued
+observable reproduces the partial-sum windows up to a negligible error in
+window-dependent couplings. We use this transfer to characterize the nonzero
+Skorohod limits at prescribed normalization and prescribed centering.
+\end{abstract}
+\section{Window transfer}
+\begin{theorem}\label{win}
+Let \(T\) be an aperiodic probability-preserving map of a standard probability
+space. Let \(X_1,X_2,\ldots\) be a strictly stationary \(\R^d\)-valued sequence and
+\(Z_i=\sum_{u=1}^iX_u\), \(Z_0=0\). If \(a_n\to\infty\) is positive, there is
+one measurable \(f:\Omega\to\Z^d\) such that for each \(n\) a coupling can be
+chosen with
+\[
+ a_n^{-1}\max_{0\le i\le n}\|S_if-Z_i\|_\infty\ \longrightarrow 0
+ \quad\text{in probability},\qquad S_if=\sum_{u=0}^{i-1}f\circ T^u .
+\]
+Neither invertibility nor ergodicity is required.
+\end{theorem}
+
+\begin{proof}
+We use inverse towers \(B,T^{-1}B,\ldots,T^{-(R-1)}B\) of prescribed height
+\(R\) and arbitrarily small missing mass. To see this, take \(M\) very large.
+Distinctness of the first \(M\) iterates a.e. and a countable separating
+algebra give a countable cover by measurable sets with no return in
+\(1,\ldots,M-1\). The forward-hit sets of these cover pieces are invariant
+modulo null sets, by measure preservation. Partition into their successive
+differences, and in each invariant piece keep the corresponding cover piece.
+The union \(E\) has no such returns and is eventually hit a.e.; its measure is
+at most \(1/M\). The set \(B\) of points whose first hitting time of \(E\) is
+a positive multiple of \(R\) gives the desired disjoint tower. The only loss
+comes from hitting times \(<R\), of measure at most \(R/M\). The space is
+nonatomic: a positive atom has forward images of at least its own mass, so
+its orbit is eventually periodic, contrary to aperiodicity.
+
+For positive integer \(A\), use coordinatewise
+\(Q_A^U(z)=A\lfloor z/A+U\rfloor\) with uniform independent phases
+\(U\in[0,1)^d\). Its error is at most \(A\) in the maximum norm. Conditional on
+a finite collection of points whose total coordinate ranges are \(w\), the
+probability that their quantizations are not all equal is at most
+\(\min(1,w/A)\). Thus for a stationary-increment path, a window of fixed
+length is nearly always constant after quantization of sufficiently large
+width, uniformly over its offset.
+
+Choose increasing integers \(N_1=1<N_2<\cdots\) and integer widths \(A_j\)
+successively. After choosing \(N_j\), choose \(A_j\ge 2A_{j-1}\) (for \(j>1\))
+so the change probability in a window of length \(N_j\) is at most \(2^{-j}\).
+Choose \(N_{j+1}\) so \(a_n\ge j^2 A_j\) for all \(n\ge N_{j+1}\).
+Partition the indices consecutively into blocks \(I_k\) of length \(k\);
+write \(b(k)=\max I_k\). Choose inverse towers of increasing heights \(R_k\)
+with missing mass at most \(2^{-k}\) and \(N_{b(k+1)+1}/R_k<2^{-k}\).
+Make uniform labels \(J_k\) in \(I_k\), constant simultaneously along
+the first \(R_k+1\) iterates of a random point except on a set of measure
+at most \(2^{-k}\): use a much higher tower with equally labeled portions
+on its top and copy labels down the tower; partition the complement evenly.
+No independence across labels is needed.
+
+On the top \(B_k\), in each positive-mass joint cell of \(J_k,J_{k+1}\), realize
+a fresh copy of the length-\(R_k\) path and the independent phases \(U,V\) with
+their product law. For \(x\in T^{-i}B_k\), put \(y=T^ix\), \(r=R_k-1-i\),
+\(\ell=J_k(y)\), \(u=J_{k+1}(y)\), and set
+\[
+ h_k(x)=Q_{A_\ell}^U(Z_r(y))-Q_{A_u}^V(Z_r(y)).
+\]
+Set \(h_k=0\) outside the tower. The common \(Z_r\) cancels in the difference,
+so \(\|h_k\|_\infty\le 2A_{b(k+1)}\). On a window within a tower the top point
+stays fixed, and \(r\) increases by one per iterate. Conditional on any
+level, that top point has the normalized measure on \(B_k\). The probability
+of a nonzero step of \(h_k\) is bounded by the missing mass and boundary
+probability plus the two quantizer change probabilities. Their sum over
+\(k\) is finite, so \(f=\sum_k(h_k\circ T-h_k)\) is an a.e. finite integer
+sum. This also holds along every finite forward window on a conull set.
+
+For \(N_j\le n<N_{j+1}\) and \(j\in I_r\), discard \(J_r(x)=j\), of
+probability \(1/r\). Choose the central layer \(k=r\) if \(J_r(x)<j\),
+and \(k=r-1\) otherwise. Its two labels straddle \(j\). The window fits
+the central tower except with probability \(O(2^{-r})\), and the same
+bound covers loss of label synchronization. There the upper quantizer
+is constant except with probability \(O(2^{-r})\); the lower quantizer
+reproduces every path increment with error at most \(2A_{j-1}\). The
+layers \(i\le r-2\) contribute \(O(A_{j-1})\) by geometric summation and
+the uniform bound on \(h_i\). If \(k=r\), layer \(r-1\) also has both labels
+below \(j\) on the synchronized window, giving the same bound. In layers
+\(i\ge r+1\), both labels exceed \(j\); if \(k=r-1\), this also holds for
+layer \(r\). Summing their tower, label and quantizer failure probabilities
+gives \(O(2^{-r})\); outside that failure all these layers are constant.
+
+The central sample has almost the correct marginal law even though its
+layer is selected from \(x\). In each branch, replace the branch event
+within the relevant tower levels by the same inequality on the top
+label \(J_r(y)\). The symmetric difference has probability \(O(2^{-r})\).
+This substituted event depends only on level and top labels and leaves
+the original stationary marginal for the sampled increments.
+Consequently the selected sample, completed arbitrarily on the discarded
+set, differs in total variation from the desired law by \(O(1/r+2^{-r})\).
+A maximal coupling corrects its marginal. On the remaining good event
+the path error is \(O(A_{j-1})=o(a_n)\).
+\end{proof}
+
+\section{Prescribed normalization and centering}
+For a sequence or function \(b\) write
+\(\dlt b(s,t)=b(s+t)-b(s)-b(t)\).
+\begin{theorem}\label{cl}
+Fix \(a_n>0\), \(a_n\to\infty\), and \(b_n\in\R^d\), \(b_0=0\).
+A nonzero random element \(Y\) of \(D([0,\infty),\R^d)\) can arise as
+\[
+ W_n(t)=\big(S_{\lfloor nt\rfloor}f-b_{\lfloor nt\rfloor}\big)/a_n
+ \ \Rightarrow\ Y(t)
+\]
+in local \(J_1\) if and only if:
+\begin{enumerate}
+\item For some \(H>0\), \(a_m/a_n\to u^H\) whenever \(m/n\to u>0\).
+Also \(Y(0)=0\) and \(Y(u\,\cdot)\stackrel{d}=u^HY\).
+\item \(Z=Y+\phi\) has stationary increments for a deterministic
+\(\phi(t)=ct^H\) if \(H\ne 1\), or \(\phi(t)=ct\log t\) if \(H=1\),
+with \(\phi(0)=0\).
+\item For every finite \(R\),
+\[
+ \max_{0\le i,l\le Rn}
+ \|\dlt b(i,l)/a_n-\dlt\phi(i/n,l/n)\|\ \longrightarrow\ 0.
+\]
+\end{enumerate}
+Necessity holds for any strictly stationary increment sequence. Sufficiency
+holds for an integer observable of every system in Theorem~\ref{win}.
+\end{theorem}
+
+\begin{proof}[Necessity]
+The exact identity \(W_n((m/n)t)=(a_m/a_n)W_m(t)\) and continuity of
+deterministic time dilation in local \(J_1\) give convergence of types.
+Nonzeroness rules out zero or infinite limits of the ratios, and two
+different positive limits would give a nontrivial scale invariance of the
+law of a nonzero finite random variable. The limiting ratio is
+multiplicative and continuous (by continuity of dilation and the same
+uniqueness argument), hence \(u^H\). Right continuity at zero forces
+\(H>0\). Self-similarity also rules out a fixed jump at any positive
+time: one such jump would give the same positive probability of a jump
+at every positive time, contrary to Fubini and the countability of jumps.
+
+For \(i/n\to s\), \(l/n\to t\), stationarity gives
+\[
+ W_n((i+l)/n)-W_n(i/n)
+ \stackrel d= W_n(l/n)-\dlt b(i,l)/a_n.
+\]
+Convergence of evaluations at the indicated moving times gives a unique
+limiting deterministic translation \(g(s,t)\): tightness bounds the
+translation, and a probability law admits no nonzero translation
+period. The same holds jointly for several \(l\). The arbitrary moving
+indices imply continuity of \(g\) and uniform convergence on compact
+rectangles (by a diagonal argument). The defect is symmetric, normalized
+at zero, homogeneous of degree \(H\), and satisfies the cocycle identity
+\(g(s,t)+g(s+t,u)=g(s,t+u)+g(t,u)\).
+
+For \(A(s)=\int_0^1g(s,u)\,du\), the cocycle identity gives
+\(h=g+\dlt A=\int_t^{t+1}g(s,u)\,du-A(s)\).
+Differentiate its cocycle identity at \(u=0\) to obtain
+\(\partial_2h(s,t)=\partial_2h(s+t,0)-\partial_2h(t,0)\).
+Integrating shows \(g=\dlt\psi\) with
+\(\psi(t)=\int_0^t\partial_2h(x,0)\,dx-A(t)\); subtract a linear term to
+normalize \(\psi(1)=0\). Homogeneity implies that
+\(\psi(st)-s^H\psi(t)\) is additive and continuous in \(t\), hence equals
+\(t\psi(s)\). Swapping \(s,t\) yields
+\(\psi(t)=c(t^H-t)\) for \(H\ne1\); for \(H=1\), \(\psi(t)/t\) is
+continuous and additive on the multiplicative positive reals, hence
+\(c\log t\). Thus \(g=\dlt\phi\). The joint increment identity now
+gives stationarity of \(Y+\phi\).
+\end{proof}
+
+\begin{proof}[Sufficiency]
+Let \(M_j=2^j\), \(L_j=a_{M_j}/M_j^H\), \(d_j=b_{M_j}/M_j\) and
+\(c_j=\phi(M_j)/M_j\). By the defect condition and homogeneity of
+\(\dlt\phi\), \(e_i=b_i-L_j\phi(i)\) has defect \(o(a_{M_j})\)
+uniformly on each fixed multiple of \(M_j\). For \(0\le i<M=M_j\),
+average \(e_{(i+l)\bmod M}-e_l=e_i-\mathbf1_{i+l\ge M}e_M+o(a_M)\)
+over \(0\le l<M\). Since the left average is zero, this gives
+\(e_i=(i/M)e_M+o(a_M)\), extended to \(i\le RM\) by adding \(M\)
+a bounded number of times. Hence uniformly in that window,
+\begin{equation}\label{center}
+ b_i=id_j+L_j\big(\phi(i)-ic_j\big)+o(a_{M_j}),\quad
+ r_j:=d_{j+1}-d_j-L_j(c_{j+1}-c_j)=o(a_{M_j}/M_j).
+\end{equation}
+
+Choose independent uniform phases \(U_j,V_j\), independent of \(Z\), with
+\(U_j\) vector-valued. Set
+\[\begin{gathered}
+ P_j(i)=Q_{M_j^H}^{U_j}(Z(i)-ic_j),\qquad
+ R_j(i)=M_j\lfloor i/M_j+V_j\rfloor ,
+\\
+ D_i=id_0+\sum_{j\ge0}\{L_j(P_j(i)-P_{j+1}(i))+r_jR_j(i)\}.
+\end{gathered}\]
+Here the lattice widths may be real. For fixed \(i\) the tail is a.s.
+zero: conditional on \(Z\), the change probabilities from zero are bounded
+by a constant times \((\|Z(i)\|+i\|c_j\|)/M_j^H+i/M_j\), summable for
+both formulas for \(\phi\). The increments of \(D_i\) are strictly
+stationary. Indeed, on shifting by an integer \(l\), replace \(Z(i)\) by
+\(Z(l+i)-Z(l)\), and shift each \(U_j,V_j\) modulo one by
+\((Z(l)-lc_j)/M_j^H,l/M_j\), respectively. Conditional on the original
+path the phases still have product uniform law, and the shifted
+increment path has the same marginal.
+
+We claim \(\max_{i\le RM_j}\|D_i-id_j-L_j(Z(i)-ic_j)\|=o_P(a_{M_j})\).
+Write \(M=M_j\). For \(k=j+h\), \(h\ge0\), direct use of the formula
+for \(\phi\) gives
+\[
+ \frac{\max_{i\le RM}\|Z(i)-ic_k\|}{M_k^H}
+ \le C_R(1+K_j)(1+h)2^{-\min(H,1)h},\qquad
+ K_j=M^{-H}\max_{i\le RM}\|Y(i)\|.
+\]
+For \(H=1\) use \(\sup_{i\le RM}|i\log(i/M)|=O_R(M)\).
+The \(K_j\) are uniformly tight by self-similarity. Conditional union
+bounds for the phase shifts thus show that \(P_k,R_k\) all vanish
+throughout the window for \(k\ge j+B\), except on an event whose probability
+vanishes uniformly in \(j\) as \(B\to\infty\).
+For \(k<j-B\), the summand differs from \(i(d_{k+1}-d_k)\) by
+\(O(a_{M_k})\) uniformly in \(i\), by the quantization error and
+\eqref{center}. Since the successive \(a_{M_k}\) ratios tend to \(2^H\),
+these errors have normalized upper limit \(O(2^{-HB/2})\).
+
+Fix \(B\). Over \(j-B\le k<j+B\) replace \(L_k\) by \(L_j\), and
+discard \(r_kR_k\); the cost is \(o(a_M)\), since \(L_k/L_j\to1\)
+uniformly on this finite band,
+\(P_k-P_{k+1}=O_{R,B}(M^H)\), and \eqref{center} bounds \(r_k\).
+The sum telescopes to \(L_j(P_{j-B}-P_{j+B})\), which equals
+\(L_j(Z(i)-ic_{j-B})+O(2^{-HB}a_M)\) on the good tail event.
+Moreover \eqref{center} telescopes over finitely many terms to give
+\(i(d_{j-B}-d_j)=iL_j(c_{j-B}-c_j)+o(a_M)\).
+Let \(j\to\infty\) then \(B\to\infty\) to prove the claim. By
+\eqref{center}, \(D_i-b_i=L_jY(i)+o_P(a_M)\) uniformly on the window.
+
+For \(M_j\le n<2M_j\), regular variation gives \(L_jn^H/a_n\to1\).
+Self-similarity identifies the grid law of \(Y(i)/n^H\) with that of
+\(Y(i/n)\). The left-grid staircase of a c\`adl\`ag path converges in
+\(J_1\) on each compact interval with continuous endpoint: align the
+finitely many large jumps with their following grid times and use a
+finite oscillation partition for the remainder. For transfer, apply
+Theorem~\ref{win} to the stationary increments of \(D\) with scale
+\(a'_m=\inf_{r\ge \max(1,\lfloor\sqrt m\rfloor)}a_r\).
+The \(m=n^2\) coupling controls every fixed compact time interval with
+normalized error \(o_P(1)\) at scale \(a_n\). This proves the theorem.
+\end{proof}
+
+\paragraph{Scope.}
+If centering and normalization can be chosen, \(a_n=n^H\) and
+\(b_n=\phi(n)\) suffice. With zero centering the limits are precisely
+the nonzero self-similar stationary-increment processes of positive
+index. This revisits the deterministic simulation question in
+Z.~Kosloff and D.~Voln\'y, \emph{Stable functional CLT for deterministic
+systems}, Ergodic Theory Dynam. Systems 45 (2025), 3192--3222,
+\href{https://arxiv.org/abs/2309.05753}{arXiv:2309.05753}.
+The couplings here are selected separately for each window; this is
+not an almost-sure coupling of all windows or a factor realization.
+
+\par\medskip
+\noindent AI tools used: ChatGPT
+\end{document}

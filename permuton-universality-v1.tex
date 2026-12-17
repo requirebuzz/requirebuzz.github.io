@@ -1,0 +1,573 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Pmt}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\title{Almost-full finite forcing and universal minimizing sets for permutons}
+\author{requirebuzz}
+\date{December 17, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given any $\varepsilon>0$, one fixed family of order statistics of degree
+$O(\varepsilon^{-1/2}\log(1/\varepsilon))$ has fibers homeomorphic to
+every closed subset of the product of the Hilbert cube and the permuton
+space. Each point of the fiber carries the indicated permuton inside a
+single square of mass greater than $1-\varepsilon$. The construction
+gives rational forcing when the closed set is effectively specified.
+We also show that no fixed degree suffices for almost-full embeddings
+of a generic target.
+\end{abstract}
+\section{Statements}
+A permuton is a probability on the unit square with uniform marginals.
+We write $\Pmt$ for the compact space of permutons with the weak
+topology. The density $t_\pi$ is the probability that an iid sample,
+listed in increasing horizontal order, has vertical order $\pi$.
+A degree-$k$ statistic is a linear combination of the length-$k$
+densities. Finiteness of forcing means uniqueness from the degree-$k$
+density vector for some $k$. An induced subpermuton is obtained by
+normalizing the restriction and applying its marginal rank maps.
+
+\begin{theorem}\label{thm}
+For each $0<\varepsilon<1$ there are a degree $k$, rational degree-$k$
+statistics $P\ge0,U,V$, a fixed interval $J$, and $\alpha>1-\varepsilon$.
+For every closed $K\subset[0,1]^{\mathbb N}\times\Pmt$ there is a real
+$\tau$ such that
+\[
+ Z_\tau=\{\mu\in\Pmt:P(\mu)+(U(\mu)-\tau)^2=0\}
+\]
+is homeomorphic to $K$. Under this homeomorphism the point
+$(w,\nu)$ has $V(\mu)=w_0$, $\mu(J^2)=\alpha$, and induced
+subpermuton on $J^2$ equal to $\nu$. For effectively closed $K$ one
+can compute a rational $\tau$ from an index for its complement.
+The squared objective can also be taken to have degree $k$, where
+$k=O(\varepsilon^{-1/2}\log(1/\varepsilon))$ as $\varepsilon\downarrow0$.
+\end{theorem}
+
+In particular a singleton gives a finitely forcible extension of any
+permuton by a square of mass greater than $1-\varepsilon$. The objective
+can be rational for a computable target. Every nonempty compact
+metrizable space is a minimizing set in this single fixed-degree family,
+using its embedding into the Hilbert cube. Every closed subset of
+$[0,1]$ is a $V$-image of some such fiber. Empty fibers are allowed, but
+are not minimizing sets.
+
+\begin{theorem}\label{rev}
+For each fixed $k$, an open dense subset of $\Pmt$ consists of
+permutons lying on nonconstant local curves with a constant degree-$k$
+density vector. For a residual set of targets $\nu$, any sequence of
+finitely forcible extensions embedding $\nu$ with mass tending to one
+has forcing degree tending to infinity.
+\end{theorem}
+
+This is related to the finite forcing of special permutons by
+Glebov, Grzesik, Klimo\v{s}ov\'a and Kr\'al'
+(\href{https://arxiv.org/abs/1307.2444}{arXiv:1307.2444}, Theorems 2--5,7),
+and to the almost-full embedding theorem for graphons of
+Kr\'al', Lov\'asz, Noel and Sosnovec
+(\href{https://arxiv.org/abs/1809.05973}{arXiv:1809.05973}, Theorems 1,2,13).
+The graphon embedding operates on a different object and does not
+imply the statement above. The theorem concerns representability, not
+an intrinsic characterization of finitely forcible permutons; compare
+Borga, F\'eray and Winkler
+(\href{https://arxiv.org/abs/2611.12104}{arXiv:2611.12104}, Section 8.3).
+
+\section{The finite constraint language}
+Use finitely many independent permuton draws or their individual
+coordinates as pins. Integrate products of same-axis order indicators
+and rational coordinate polynomials. Each coordinate power is a
+product of comparisons to further independent uniform coordinates
+on that axis. Nested integrals and products use fresh draws inside
+each copy, retaining any shared outer pins. Conditioning on the two
+total coordinate orders yields a rational combination of pattern
+densities; unused draws give padding to a common degree. The same
+holds for a comparison of two coordinates on the same draw's axis
+with coordinates on other draws. We never compare different axes
+by a primitive order test.
+
+Use a square integrated against the specified nonnegative selector
+to require an equality. All selectors below are products of squares,
+ordinary order indicators, and nominal nonnegative constants;
+cumulative differences used as \emph{integrand factors inside a
+readout} are not claimed to be nonnegative outside the constrained
+set. Clear all unknown denominators in the error before squaring.
+Having imposed earlier constraints, each divided denominator is
+nonzero almost everywhere on pins where it is used. Each square rule
+has nonnegative cost also when earlier constraints fail. Thus one
+sum of finitely many such costs enforces the rules in the given order.
+
+\section{Rational cuts and completion}
+Choose a small rational $c\asymp\varepsilon$, with
+$c<\varepsilon/32$, and place four work intervals $I_a$ of lengths
+$4c,4c,2c,h$ with three intervening gaps of length $c/3$.
+Here $h=1-13c$. Their last endpoint is $B=1-2c$; a gap of
+length $c$ separates them from $C=[1-c,1]$. Write
+$I=\bigcup_a I_a$, $L=1-3c$, $J=I_4$, and $\lambda=1-c/(2L)$.
+
+Choose a rational polynomial $p$ of mean zero on each of $I,C$ with
+\[
+ \sigma=c^{-1}\int_C p^2,\qquad
+ \|p\|_{I,\infty}\|p\|_{C,\infty}/\sigma<c/8.
+\]
+Indeed let $q=T_d(2x/B-1)^2$ with Chebyshev degree
+$d=\lceil A c^{-1/2}\log(1/c)\rceil$. Then $0\le q\le1$ on $[0,B]$,
+whereas $M=q(1)\ge c^{-8}$ for large fixed $A$. On $C$ its logarithmic
+derivative is $O_A(c^{-1}\log(1/c))$ by the hyperbolic cosine formula;
+on a terminal interval of length
+$\delta\asymp_A c/\log(1/c)$ it is at least $M/2$.
+Set $p=(x-a)q+b$ and solve the two rational linear mean equations.
+The denominator is the difference of the two means of $q$, positive;
+the formula for $a$ is a difference of $xq$ means divided by that
+denominator, so $a,b=O(1)$. Thus $\|p\|_I=O(1)$ and
+$\|p\|_C=O(M)$. On at least half of the terminal interval
+$|x-a|\ge\delta/4$; since $M\delta\to\infty$, this gives
+$\sigma\gtrsim M^2\delta^3/c$.
+
+Let $m(x)=\int_{u\le x}p(v)\,d\mu(u,v)$, with target
+$m_0(x)=\int_0^x\ind_{\rm gaps}(u)p(u)\,du$. Its nine piece polynomials
+$l_i$ may be assumed distinct, by small rational perturbations
+preserving the two means. Distinct constant pieces require nonzero
+integrals over the corresponding intervening gap unions. Distinct
+antiderivative pieces require nonzero integrals over intervening
+nonempty proper subunions of $I$, none containing $I_1$. Neither type
+of indicator is in the span of $\ind_I,\ind_C$. Any nonzero
+nine-piece step function with these boundaries has at most eight
+sign changes and can be separated by a polynomial of degree at most
+eight, by placing a root at each change. Thus each excluded equality
+is a proper linear hyperplane even within the degree bound. Constant
+and antiderivative pieces cannot agree because $p$ is nonzero.
+
+Enforce $\prod_i(m-l_i)=0$ on a uniform pin, and
+$\int x^j(m-m_0)\,dx=0$ for $0\le j\le36(\deg p+1)$.
+The prescribed moments of $m_0$ are rational constants.
+Continuity ensures that away from intersections of the $l_i$ the
+branch is constant. The continuous difference $m-m_0$ cannot change
+sign more often than the number of intersections (a change across a
+zero interval is counted once at its boundary). A polynomial of the
+allowed degree with one root per change would have strictly positive
+integral against a nonzero difference after a choice of overall sign.
+This proves $m=m_0$. The analogous \emph{separate} transpose rule gives
+$m^\top(y)=\int_{v\le y}p(u)\,d\mu(u,v)=m_0(y)$.
+The gate $G_a(x)=\prod_{b\ne a}(m(x)-l_b(x))^2$ selects the
+corresponding interval off a finite set. Use the analogous vertical
+gate on that axis. On each gap the equation $x-y=0$ with its horizontal
+gate forces the whole gap marginal to be carried by the identity;
+the vertical marginal then precludes any other points above that gap.
+
+For an \emph{inner} integral that should restrict to a work or control
+interval, use the difference of the cumulative gates of its
+neighboring gaps after dividing by their known rational integrals;
+use the constants $0,1$ at the endpoints. These factors are exact
+indicators off the gaps. The remaining gap contributions are known
+rational polynomial integrals against the identity. In particular,
+for cumulative integrals with pins inside their required intervals,
+a gap's contribution is either complete or absent, on each axis.
+This implements unweighted and polynomially weighted rectangle
+cumulatives without fixed-coordinate comparisons. Outer pins are
+selected using the nonnegative gates, not the cumulative differences.
+
+For any measure $\rho$ on $I^2$ with both marginals $\ind_I\,dx$,
+put $\lambda\rho$ in $I^2$ and the identity on the gaps. Define
+$A(x)=E_\rho[p(Y)\mid X=x]$, $A'(y)=E_\rho[p(X)\mid Y=y]$, and
+$D=\int p(x)p(y)\,d\rho$. Complete on $I\times C,C\times I,C^2$
+respectively with densities
+\[
+ \frac{1-\lambda-\lambda A(x)p(y)/\sigma}{c},\qquad
+ \frac{1-\lambda-\lambda A'(y)p(x)/\sigma}{c},\qquad
+ \frac{1/2+\lambda Dp(x)p(y)/(c\sigma^2)}{c}.
+\]
+They are positive: the first two corrections are less than $c/8$
+vs.\ $1-\lambda\ge c/2$ and the third is at most $Lc/64$ in absolute
+value. Unweighted row mass equals one, using
+$(1-\lambda)L/c=1/2$ and the zero means. The weighted row moment
+is zero off the gaps: on $I$ the two terms $\lambda A$ cancel,
+and on $C$ the terms $\pm\lambda Dp(x)/(c\sigma)$ cancel.
+Columns are identical after transposition. This verifies the prescribed
+$m,m^\top$. To force the completion without evaluating conditional
+expectations pointwise, impose the three formulas integrated up to
+every rectangle pin, including the work-square marginal constraints.
+For example the integral of $A$ over an initial segment of $I_a$
+is exactly the weighted $\rho$ mass over that segment and all of $I$.
+Continuity of rectangle cumulative functions gives equality for all
+pins and hence a unique completion.
+\section{Routing, clocks, and a real-valued array}
+Use local affine coordinates in the four work intervals and prescribe
+the masses of $\rho$ by the array
+\[
+ \begin{pmatrix}c&c&c&c\\2c&c&c&0\\c&c&0&0\\0&c&0&h-c\end{pmatrix}.
+\]
+Row and column sums agree with interval lengths.
+All positive cells in the first three rows and first three columns
+have uniform local marginals after division by mass.
+Cells $11,22$ each contain the mixture of uniform parameters $s\in[0,1]$
+on the five lines
+\[
+ (s,s),\ (s,s/2),\ (s,(1+s)/2),\
+ (s/2,s),\ ((1+s)/2,s)
+\]
+with weights $1/3,1/6,1/6,1/6,1/6$. Both marginals are uniform.
+Force their line union by the product of line equations, and each
+line's weighted cumulative in its full-range $s$ coordinate by the
+known polynomial integral of the product of squared equations of
+the other four lines. The weight removes all competing lines and is
+positive away from their intersections, which have zero mass from
+the marginals. This proves uniqueness and supplies independent
+same-value, half-value, and upper-half axis transfers as actual pins.
+
+Cell $12$ contains a normalized uniform-marginal measure $D_0$;
+force $21$ to be its transpose by the two independent identity pins
+in $11,22$. With a half-value pin on either axis and an identity pin
+on the other, these cells permit joint reads at $(s,t)$ and
+$(s/2,t)$, or at $(s,t)$ and $(s,t/2)$: for example with
+$(s,s/2)$ in $11$, $(t,t)$ in $22$, read the half horizontally in
+$12$ via its transpose in $21$, using $t$ on the horizontal axis
+in $I_2$ and $s/2$ on the vertical axis in $I_1$.
+Cell $33$ is absent; normalized residual cells $13,23,31,32$
+carry clocks as follows.
+
+Put $b_n=2^{-n}$, $B_n=(b_n/2,b_n)$, $\phi(x)=(x-1/2)(1-x)$.
+On $B_n$ want $g(s)=b_n\phi(s/b_n)$, $d(s)=b_ng(s)$,
+$r(s)=r_ng(s)$, $u(s)=\tau g(s)$ and $v(s)=w_0g(s)$.
+These extend continuously by zero at boundaries and are
+1-Lipschitz for input ratios in $[0,1]$.
+For $13$ and $23$ use the normalized CDF
+\[
+ st+\eta\sum_a f_a(s)Q_a(t),\qquad f=(g,d,r,u,v).
+\]
+Here $Q_a(t)=\int_0^t q_a(z)\,dz$ for rational pairwise orthogonal
+zero-mean polynomials $q_a$ of degrees 1 through 5. For small fixed
+rational $\eta>0$ the density is at least $1/2$.
+The $a$th function is read from the $q_a$-weighted horizontal
+cumulative divided by $\eta\int q_a^2$ and the CDF equation itself
+is enforced at two independent uniform pins. Use the transpose
+in cells $31,32$, matching the functions with the identity pins.
+Use the halving line to prescribe $g(s/2)=g(s)/2$,
+$d(s/2)=d(s)/4$ and the upper-half line to prescribe $g=d=\phi$
+on $[1/2,1]$. This uniquely specifies $g,d$. The clock reading
+$b(s)=d(s)/g(s)$ therefore equals $b_n$ on $B_n$.
+The last three ratios are tied to registers below.
+
+For $a$ fixed real registers per cell choose
+\[
+ P_j(x)=\frac{d^a}{dx^a}[(x-1/2)^{a+j}(x-1)^a],
+ \quad 0\le j<a,\qquad Q=\phi'.
+\]
+Each $P_j$ has zero moments against all polynomials of degree
+less than $a$ on $[1/2,1]$, by integration by parts. Given registers
+$z_{nm,j}$ of absolute value at most two, define a density for $D_0$
+on $B_n\times B_m$ by
+\[
+ 1+\zeta Q(t/b_m)\sum_j z_{nm,j}P_j(s/b_n).
+\]
+Choose fixed rational $\zeta>0$ small enough for positivity.
+The zero moments give uniform marginals and cancel all finished
+bands in the following moment cumulatives:
+\[
+ \begin{aligned}
+ M_i&=\zeta^{-1}\left(\int_{x\le s,y\le t}x^i\,dD_0-\frac{s^{i+1}t}{i+1}\right)\\
+ &=b_n^{i+1}b_m\phi(t/b_m)\sum_j R_{ij}(s/b_n)z_{nm,j},
+ \qquad R_{ij}(x)=\int_{1/2}^x y^iP_j(y)\,dy .
+ \end{aligned}
+\]
+Changing row monomials to $(y-1/2)^i$ shows that the lowest coefficient
+of $\det R$ is the product of the nonzero leading local coefficients
+of the $P_j$ and the determinant of the positive definite Hilbert
+matrix $(1/(i+j+1))$. Thus $\det R$ vanishes at finitely many $x$,
+and the array is rationally readable almost everywhere.
+
+To force constancy within a band, pick two independent pins
+$(s,s/2),(s',s')$ from $11$, restricting to $s/2<s'<s$ by the two
+same-axis tests. At any independent vertical pin impose
+$(b(s)-2b(s'))(z(s,t)-z(s',t))=0$.
+Pairs from the same band are precisely the nontrivial constraints:
+otherwise $s'$ is in the next band. Almost every ordered pair in
+one band is tested. Use $22$ on the vertical axis similarly.
+Fubini yields a constant vector on each open band rectangle.
+The $M_0$ equation determines the CDF there and hence the density
+by mixed differentiation. Nonnegativity of that density, with
+$Q$ attaining both signs, bounds
+$\|\sum z_jP_j\|_\infty$ uniformly in the band. Finite-dimensional
+norm equivalence gives a uniform bound on every register even for
+an otherwise unconstrained solution. Boundary lines have zero mass.
+Pointwise polynomial rules and nearest-neighbor rules now use
+the identical and halving pins. The first row and column can be
+selected with the upper-half pins, whose appropriate coordinate
+ranges exactly over $B_0$.
+
+
+\section{An effective closed condition with unique history}
+Here is the compiler used in the array. Input is a sequence
+of a fixed finite number of real tracks in $[0,1]$ at each tape
+position. Consider a fixed effectively closed condition on this
+sequence, presented by an enumeration of rational open finite
+cylinders. The forbidden cylinders may be enumerated as rational
+Euclidean open balls on finitely many coordinates (an open box is
+a union of such balls). Normalize their tests to $G(x)>0$, where
+$G=(R^2-\sum_{i\in F}(x_i-c_i)^2)/H$ has total absolute
+coefficient sum at most one. The required condition is that all
+these tests have $G\le0$.
+
+A deterministic one-sided tape machine enumerates the balls and
+computes $G$ one term at a time; it never branches according to
+an input real. For each test it puts $1+G$ into a fresh register
+in a new tape position, thereafter squaring that register at every
+step. A positive test makes the register unbounded. Otherwise
+it stays in $[0,1]$. An analogous independent register at each
+position is initialized with $2x-1$ for each input coordinate and
+squared at every step, ruling out input outside $[0,1]$.
+An unused amplification register is set to one. These rules continue
+even when the enumeration has no further outputs.
+
+For precision about the finite machine: the cylinder description,
+coordinate indices, and integer numerators and denominators are
+kept in finite alphabets on the tape. A moving head reads any
+specified input location, with input tracks copied unaltered at each
+step, and carries finitely many real work registers for the running
+sum, its next product and temporary coefficients. A bounded rational
+coefficient $a/b$ may be created from its signed binary numerator
+and positive denominator by repeated halving and addition, with a common
+binary scaling giving $1/2\le b2^{-\ell}<1$. The division is the
+polynomial equation $y(b2^{-\ell})=a2^{-\ell}$ and has a single
+solution. On an allowed input the real register magnitudes remain
+at most two; the coefficient-sum normalization bounds all
+partial sums and products. Digital control selects from finitely
+many elementary operations (copy, addition, multiplication, rational
+constant update and the stated nonzero division). A monotone
+allocation pointer selects unused amplification slots, and every
+test writes exactly once to its designated slot. Digital tape
+movements and pointer searches are ordinary finite-state transitions.
+With time as the row index, require each next cell symbol and work
+register to be the prescribed local update from its current left,
+central and right neighbors, copying the neighboring registers into
+auxiliary slots on the current row and checking these copies by
+horizontal constraints. Finite alphabets and the head and boundary
+flags are imposed by one-hot polynomial equalities. Impose the left
+and bottom indicators at index zero and zero after a neighbor
+step from any preceding location; they are exactly the genuine
+boundary indicators. Absent-head work registers are zero.
+Each guarded update becomes a polynomial residual multiplied by
+the zero-one guard determined by the local digital states.
+The bottom row fixes the blank work tape and the single initial head.
+By induction in time the history is unique, including all auxiliary
+neighbor copies. Thus there is a finite list of point and nearest
+neighbor polynomial rules whose bounded solutions are precisely the
+unique histories of allowed inputs. No countable family of equations
+is being appended to the objective: each member of this finite list
+is tested over all its admissible pins simultaneously.
+
+\section{Reading the target in one large square}
+Fix a computable enumeration $(d_i)$ of the distinct dyadic
+rationals in $(0,1)$. At index $n=2^i$ declare $n$ special and let
+$e_n=d_i$; otherwise let $e_n=0$. Denote the desired target CDF by
+$F_\nu$. Two bottom-row input tracks encode its table with
+\[
+ Y_{nm}=F_\nu(e_m,e_n)=
+ \begin{cases}
+ x^+_{n+m}&n\le m\text{ and both special},\\
+ x^-_{n+m}&n>m\text{ and both special},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+The sum of two powers of two identifies their unordered pair
+uniquely: a single binary one arises only from a repeated index,
+and two ones identify the two distinct indices. Unused entries
+are fixed to zero. Record the computable special flags and $e_n$
+in further bottom-row tracks. Encoding any computable real as an
+input requirement is effective closed: enumerate rational cylinders
+separating unequal values with computable error bounds.
+
+Here are the finite routing rules for the array. Copy one bottom-row
+stream vertically unchanged, and shift a second copy one place left
+at each time, yielding position $m+n$ at $(n,m)$. The three-valued
+comparison between $n$ and $m$ is propagated from the bottom and
+left boundaries by copying the preceding row's left neighbor.
+Its diagonal reads position $n=m$ from the \emph{unchanged} copy;
+enforce that reading as a horizontally constant register along
+that row. All shifts are expressible by the previously described
+neighbor-copy rules. This supplies both indices' bottom input data,
+the sum-address data and the comparison flag everywhere.
+
+In the local coordinates of $J$ let
+\[
+ a_n=(c/h)2^{-n-1},\quad
+ l_n=(1-c/h)e_n+\sum_{(e_j,j)<(e_n,n)}a_j,\quad r_n=l_n+a_n/2 .
+\]
+The disjoint intervals $(l_n,l_n+a_n)$, ordered by $(e_n,n)$,
+have total length $c/h$. Their centers are uniformly computable
+because the index comparisons are decidable and the tails are
+geometric. To keep the machine itself fixed as $c$ varies, store
+the center track in the form of the two fixed computable sequences
+$e_n$ and $q_n=\sum_{(e_j,j)<(e_n,n)}2^{-j-1}+2^{-n-2}$,
+and use $r_n=(1-c/h)e_n+(c/h)q_n$ in the clock constraint.
+Thus the only change is in rational coefficients. The normalized Lebesgue rank of a point in the $n$th
+gap with respect to the complement $S$ is $e_n$.
+Use the computable center track to force the clock ratio
+$r(s)/g(s)=r_n$ on $B_n$ on both axes; at each point the array
+has both relevant indices' tracks, so identical pins suffice.
+Tie both $u/g$ and $v/g$ to the globally copied $\tau$ and $w_0$
+registers. The statistics $U,V$ read these constant ratios by
+integrating $u,v$ against the gate of a horizontal clock interval
+and dividing by the known corresponding integral of $g$.
+This denominator is positive and rational: on the interval the
+gate is a known polynomial, and every monomial integral against
+$g$ is a sum of geometrically scaled rational integrals. These
+statistic formulas are finite rational expressions with constant
+denominators; normalization is not being evaluated at an
+unfixed point.
+
+On $14$ enforce the graph
+\[
+ (s,R(s)),\qquad R(s)=r_n+(c/h)(s-3b_n/4),\quad s\in B_n,
+\]
+and fix its horizontal marginal to $c\,ds$. On $42$ use the
+transpose with vertical marginal $c\,dt$. These are polynomial
+equalities after clearing the clock denominators.
+Each band maps onto its gap with slope $c/h$; thus these two
+cells use up $h\,dy$ on the gaps on their respective $J$ axes.
+Cell $44$ is then supported on $S^2$ and has both marginals
+$h\ind_S\,dy$. In particular its mass is $h-c$.
+
+With independent pins $(s,R(s))$ in $14$ and $(R(t),t)$ in $42$,
+equate the normalized $44$ cumulative at $(R(t),R(s))$ to
+the $Y_{nm}$ register read in $12$ at $(s,t)$. On these gaps
+the cumulative is exactly the induced permuton's CDF at
+$(e_m,e_n)$. The full collection of dyadic pair values fixes the
+CDF by continuity, while any given permuton has a unique
+lift to cell $44$ using the quantiles of the normalized uniform
+measure on $S$. Those quantiles and the rank maps are mutually
+inverse almost surely for these two marginals. The final completed
+permuton has
+\[
+ \mu(J^2)=\lambda(h-c)>1-15c>1-\varepsilon.
+\]
+The gap graph routing is therefore paid for only in the missing
+mass, not by replacing the target with a finite approximation.
+
+\section{Uniformity in the closed input}
+The dyadic CDF coordinates realize $\Pmt$ as an effectively
+closed subset of a product of unit intervals. Indeed the
+boundary values and all nonnegative rectangle differences at
+dyadic arguments imply coordinatewise monotonicity and the
+one-coordinate Lipschitz bound from the uniform marginals.
+They give a unique continuous CDF on the whole square, and
+coordinate evaluations are continuous for the weak topology
+because the marginals have no atoms. All the previously stated
+track constants and equality or validity conditions are effective
+closed in the same product representation.
+
+We next give a \emph{single} effective closed relation containing
+all desired section types. For an effectively closed section,
+use $\tau=2^{-e-2}$ where the program of index $e$ enumerates
+the complement. Admit these values plus zero, putting no extra
+condition at zero. The code set is effectively closed and each
+nonzero code has a computable isolating open interval. Enumerate
+as forbidden each product of such an isolating interval with
+an open cylinder in the program's enumeration. For arbitrary
+closed sections, use the separate Cantor coding
+$\tau=1/2+\sum_{i\ge0}\beta_i3^{-i-1}$, $\beta_i\in\{0,1\}$.
+List all rational open cylinders; for the desired section put
+$\beta_i=1$ on a collection covering its relative complement and
+only there. The two finite prefixes for each selected bit are
+separated by rational open sets in the code space. Thus the
+condition that no cylinder with bit one contains the input is
+effectively closed jointly in code and input. The code space
+is itself effectively closed. The union of these two effectively
+closed relations, intersected with the common consistency conditions,
+is effectively closed and uses one fixed enumerator.
+
+Feed this relation into the compiler. A legal $(w,\nu,\tau)$
+fixes all bottom tracks, and therefore all array registers,
+all five clocks, every work cell, and the exterior completion.
+Conversely the forced measurements of any zero of the objective
+produce such a bounded array and therefore a legal input.
+The CDF table and all $w_j$ are readable continuously by evaluation
+at rational pins strictly inside suitable bands and outside the
+finite zero sets of $R$ (one can fix a pin pair per coordinate).
+Such evaluation is continuous even for singular permutons: the
+boundary lines have zero mass and the integrands are continuous
+weights off those lines. It is also computable from a computable
+permuton, by approximating the boundary indicator from either
+side with error uniformly controlled by the marginal lengths.
+Hence the bijection from $Z_\tau$ to $K$ is continuous;
+compactness proves it is a homeomorphism.
+
+All of the compiler, polynomial operations, number of registers,
+and readout depths are fixed independently of $c$ and $K$. The
+only growing ingredient is the cut polynomial of degree $O(d)$.
+Each gate uses a fixed number of factors; rationals are eliminated
+a fixed number of times along any formula. There are $O(d)$ cut
+moments but their errors are added, not multiplied. The degree
+of the coordinate powers and the number of sample draws
+in a summand are consequently $O(d)$, also after squaring
+$U-\tau$ and padding. This proves Theorem~\ref{thm}.
+
+\section{Degree limitations and computability}
+Reweight a permuton $\mu$ by a strictly positive weight
+$1+\sum_i a_i f_i$ with continuous $f_i$, normalize, and restore
+both marginals by their rank maps. The resulting permuton
+$\mu_a$ has analytic pattern densities in $a$: both ranks
+preserve order and the exact density integral is the product
+of the sample weights divided by their mean to the pattern
+length. The derivatives at zero are continuous in $\mu$
+and are polynomials on any mixture line of permutons.
+Fix $k$ and let $r$ be the maximum rank of the degree-$k$
+derivative over all permutons and finite weight lists.
+Choose one realizing minor. It is nonzero on an open dense
+set because on each line to a realizing permuton it is a
+nonidentically zero polynomial.
+
+All pattern statistics together admit arbitrarily high ranks:
+at the uniform square use the weights
+$(x^j-1/(j+1))(y-1/2)$ for $1\le j\le r+1$. They preserve
+marginals, and their corresponding moment derivatives form a
+positive definite Gram matrix. These moments are pattern statistics
+by the finite sampling rule. The analogous minor is again nonzero
+on an open dense set. At a point in both sets, choose $r$
+directions giving full degree-$k$ rank and one more direction
+increasing rank for the unrestricted statistics. In this local
+$(r+1)$-parameter family the degree-$k$ rank remains exactly
+$r$: lower semicontinuity gives the lower bound, and a derivative
+after reweighting remains a continuous reweighting direction
+after dividing by the positive initial weight and applying the
+inverse rank maps. The constant rank theorem supplies a
+positive-dimensional local fiber; the higher-degree minor
+renders its image locally injective in permuton space.
+For the second assertion of Theorem~\ref{rev}, intersect these
+open sets over degrees. A permuton with a subpermuton of mass
+$\alpha$ differs from that normalized rank-restored restriction
+by a weak error tending to zero as $\alpha\to1$, since deleted
+mass is $1-\alpha$ and coordinate rank displacements are at most
+$1-\alpha$. Thus it eventually belongs to the open set
+prohibiting each given bounded forcing degree.
+
+For clarity, the decision consequence is a fixed-degree
+$\Pi^0_1$ completeness statement about \emph{zero} minimum of
+the rational nonnegative objectives above. A program's nonhalting
+is equivalent to nonemptiness of an effective closed section
+that is a fixed singleton unless the program halts, then empty.
+For the converse complexity bound, the minimum of the
+without-replacement statistic over all length-$N$ permutations
+is at most the permuton minimum (sample $N$ points from the
+permuton). Conversely, turn a minimizing permutation into
+a block permuton of $N$ equal squares along its permutation.
+Except with probability at most $\binom{k}{2}/N$, a length-$k$
+sample hits distinct blocks and has exactly the without-replacement
+statistic distribution. This bounds the discrepancy in the
+two minima by $\binom{k}{2}\sum_\pi |a_\pi|/N$ for objective
+coefficients $a_\pi$. A positive minimum is thus semidecidable,
+with quantitative approximation still possible.
+
+Finally, there are rational instances whose minimizing set has
+no computable point: use the effectively closed set of binary
+sequences that disagree in coordinate $e$ with the output of
+program $e$ on its own index whenever the output is a bit.
+It is nonempty by choosing each available opposite bit, but no
+computable sequence satisfies the condition. Fix any computable
+target permuton and apply the effective fiber construction.
+The computable readouts transfer a putative computable minimizer
+to a computable binary sequence, a contradiction.
+
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}
+

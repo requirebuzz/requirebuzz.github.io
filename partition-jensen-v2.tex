@@ -1,0 +1,322 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[letterpaper,left=1.07in,right=1.07in,top=1.02in,bottom=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\asym}{\asymp}
+\newcommand{\abs}[1]{\left|#1\right|}
+\author{requirebuzz}
+\date{Version 2 (prepared 17 December 2026)}
+
+\title{The hyperbolicity threshold for Jensen polynomials\\of the partition function}
+\begin{document}
+\maketitle
+\begin{abstract}
+For ordinary partitions, let $N(d)$ be the smallest shift beyond which every degree-$d$ Jensen polynomial has only real zeros. We prove
+$N(d)\sim (6/\pi^2)d^2(\log d)^2$. The alternating second term in the Rademacher series forces nonreal zeros below this scale. For the converse, we keep just $d$ factors of the product for the first term and prove a quantitative sign bound for the resulting polynomial by tracking its logarithmic derivative. The remaining factors preserve real-rootedness.
+For $k$-regular partitions we also obtain a sufficient shift $Cd^6$ for simple negative zeros, uniformly in $k$.
+\end{abstract}
+
+\noindent\textbf{Revision note.} The
+\href{https://requirebuzz.github.io/partition-jensen-v1.pdf}{first version}
+proved the order $d^2(\log d)^2$, with distinct upper and lower constants.
+Here a quantitative sign lemma for a product of exactly $d$ elementary
+multipliers replaces the Hermite-block argument for ordinary partitions.
+The lower and upper leading constants now coincide.
+The result uniform over $k$ is unchanged.
+
+\section{The thresholds}
+For $k\ge2$ let $b_k(n)$ count the partitions of $n$ with no part divisible by $k$.
+Write $b_\infty(n)=p(n)$ for the ordinary partition function and put
+\[
+ J_k^{d,n}(X)=\sum_{j=0}^d\binom dj b_k(n+j)X^j
+ \qquad (d\ge1,\ n\ge0).
+\]
+A polynomial is hyperbolic if all its zeros are real, counted with multiplicity.
+Let $N_k(d)$ be the least nonnegative integer $s$ such that $J_k^{d,n}$ is hyperbolic for every $n\ge s$, and write $N(d)=N_\infty(d)$. All logarithms are natural.
+
+\begin{theorem}\label{main}
+With $a=\pi\sqrt{2/3}$, there is an absolute $C$ such that for all large $d$,
+\[
+ \log d+\tfrac32\log\log d-C
+ \ \le\ \frac{a\sqrt{N(d)}}{2d}\
+ \le\ \log d+2\log\log d+C.
+\]
+In particular $N(d)\sim (6/\pi^2)d^2(\log d)^2$. The sufficient bound in the proof gives distinct negative zeros.
+\end{theorem}
+\begin{theorem}\label{uniform}
+For an absolute $C_1$, all $k\in\{2,3,\ldots,\infty\}$ and every $d\ge1$, the zeros are distinct and negative whenever $n\ge C_1d^6$. For $k\ge\lceil C_1d^6\rceil+d$, the sets of nonhyperbolic shifts for $b_k$ and $p$ agree.
+\end{theorem}
+
+Griffin, Ono, Rolen and Zagier \cite[Theorem 5]{gorz} proved eventual hyperbolicity for ordinary partitions in each fixed degree. Their Remark 6 describes a fit of about $10d^2\log d$ to small-degree data, not an asymptotic theorem. Larson and Wagner \cite[Theorem 1.3]{lw} gave an explicit bound of order $\exp(O(d^2\log d))$. The first Rademacher term alone has hyperbolic Jensen polynomials by Iskander and Jain \cite[Corollary 1.4]{ij}. Here we need a lower bound on the size of its oscillations, not just the existence of its real zeros. The proof for $k$-regular partitions instead makes the fixed-degree saddle argument of Zheng \cite[\S3]{zheng} quantitative. We do not assert a sharp asymptotic uniform in $k$.
+
+\section{Two terms and an obstruction to hyperbolicity}
+Set $\mu(x)=a\sqrt{x-1/24}$ and for $h=1,2$ put
+\[
+ f_h(x)=\frac{\sqrt{12}}{(24x-1)\sqrt h}
+ \left[\left(1-\frac h{\mu(x)}\right)e^{\mu(x)/h}
+       +\left(1+\frac h{\mu(x)}\right)e^{-\mu(x)/h}\right].
+\]
+For positive integral $m$, the two-term Rademacher formula with Lehmer's remainder bound \cite[(4)--(5)]{dp}, with truncation parameter $2$, gives
+\begin{equation}\label{rad}
+ p(m)=f_1(m)+(-1)^m f_2(m)+O(m^{-3/2}e^{\mu(m)/2}).
+\end{equation}
+Indeed, the two arithmetic coefficients in that normalization are $1$ and $(-1)^m/\sqrt2$, and the remainder is $O(1+\mu^{-3}e^{\mu/2})$.
+For large real $x$, $f_h(x)\asymp x^{-1}e^{a\sqrt{x}/h}$.
+
+Write $\ell=\log f_1$. On $|z-n|\le n/3$, for large $n$, there is an analytic choice with
+\begin{equation}\label{analytic}
+ |\ell''(z)|\ll n^{-3/2},\qquad |\ell'(n)|\ll n^{-1/2}.
+\end{equation}
+In fact on the larger disc of radius $n/2$ the principal square root gives $\Re\mu(z)\gg\sqrt n$. Factoring out $e^\mu$ leaves $1+O(n^{-1/2})$ in the brackets. Cauchy's estimates on its logarithm, plus direct differentiation of $\mu(z)-\log(24z-1)$, give \eqref{analytic}.
+
+Suppose $d\ge2$ and $J_\infty^{d,n}$ is hyperbolic. Since its coefficients are positive, it has the form $p(n)\prod_{i=1}^d(1+\lambda_i X)$ with $\lambda_i>0$. Put $v=p(n+1)/p(n)$ and $q=p(n)p(n+2)/p(n+1)^2$. Comparing the first two coefficients gives
+\[
+ \frac1d\sum_i(\lambda_i/v-1)^2=(d-1)(1-q)\ll d n^{-3/2}.
+\]
+Here $\log v=\ell'(n)+O(n^{-3/2})$ and $q=1+O(n^{-3/2})$ by \eqref{rad}--\eqref{analytic}. Thus when $d=o(\sqrt n)$ there must be a zero $X=-e^{-\xi}$ in the window
+\begin{equation}\label{window}
+ |\xi-\ell'(n)|\le C_2\sqrt d\,n^{-3/4}.
+\end{equation}
+Indeed some squared deviation is at most the average and taking a logarithm costs only a bounded factor.
+
+For such real $\xi$ let $g(z)=f_1(n+z)e^{-\xi z}$ and $\rho=\sqrt d\,n^{3/4}$. Since $\rho+d=o(n)$, Taylor's formula and \eqref{analytic} give
+\[
+ \max_{|z|\le\rho+d}|g(z)|\le f_1(n)
+ \exp\!\left(O(n^{-3/2}(\rho+d)^2+\sqrt d\,n^{-3/4}(\rho+d))\right)
+ \le f_1(n)e^{O(d)}.
+\]
+The alternating binomial sum of $g(j)$ is $(-1)^d\Delta^d g(0)$, where $\Delta g(z)=g(z+1)-g(z)$. Integrate $g^{(d)}(t_1+\cdots+t_d)$ over $[0,1]^d$ and use Cauchy's estimate with radius $\rho$ about each such real point. The contribution of $f_1$ is at most
+\[
+ f_1(n)e^{O(d)}d!\rho^{-d}\le f_1(n)(C_3\sqrt d\,n^{-3/4})^d.
+\]
+In contrast the $f_2$ terms all have sign $(-1)^n$. Their absolute sum is $\gg 2^dn^{-1}e^{a\sqrt n/2}$ because $d=o(\sqrt n)$ and $\xi=O(n^{-1/2})$. The error in \eqref{rad} contributes at most $O(n^{-1/2})$ times this sum.
+
+Choose $n=\lfloor (2dL/a)^2\rfloor$ with $L=\log d+\tfrac32\log\log d-D$ for a sufficiently large fixed $D$. The logarithm of the ratio of the first-term bound to the second-term lower bound is at most
+\[
+ \frac{a\sqrt n}2+d\left(\tfrac12\log d-\tfrac34\log n+O(1)\right)
+ =d\left(L-\log d-\tfrac32\log L+O(1)\right).
+\]
+The implicit constant can be taken independent of $D$ once $\tfrac12\log d\le L\le 2\log d$. Hence the ratio tends to zero. On all of \eqref{window} the polynomial has sign $(-1)^n$, a contradiction. This one failing shift proves the lower bound in Theorem~\ref{main}.
+
+\section{A quantitative multiplier lemma}
+For $b>0$ write $T_b P=P+XP'/b$. It preserves negative real-rootedness: if the roots of $P$ lie on the negative real axis then
+\[
+ b+XP'(X)/P(X)=b+\sum_{\rho}\frac{X}{X-\rho}
+\]
+is strictly increasing off the poles, with roots between consecutive distinct poles and between the rightmost pole and zero. There is no root left of the first pole. A zero of multiplicity $s$ of $P$ retains multiplicity $s-1$ in $T_bP$, and all other zeros are simple. In particular $d$ such operators suffice to remove multiplicities in degree $d$.
+
+\begin{lemma}\label{barrier}
+Let $B\ge d\ge1$ and $0<b_1,\ldots,b_d\le B$. The polynomial
+$P_0=T_{b_d}\cdots T_{b_1}(1+X)^d$ has $d+1$ alternating sign points in $[-1,0]$, each with absolute value at least $(c d/B)^d$ for an absolute $c>0$.
+\end{lemma}
+
+\begin{proof}
+Write $P_d=(1+X)^d$ and for $m=d,\ldots,1$ set $P_{m-1}=T_{b_{d-m+1}}P_m$.
+After the translation $w=1+X$ put
+\[
+ P_m(w-1)=(-1)^{d-m}w^m R_m(w).
+\]
+The zero at $w=0$ has multiplicity $m$ and the $d-m$ zeros of $R_m$ are simple in $(0,1)$. By taking the lowest coefficient at each step,
+\begin{equation}\label{constant}
+ R_m(0)=\frac{d!}{m!}\prod_{j=1}^{d-m}b_j^{-1}.
+\end{equation}
+If $y$ ranges through the zeros of $R_m$, write
+\[
+ S_m(w)=-R'_m(w)/R_m(w)=\sum_y\frac1{y-w}.
+\]
+Before the first zero this is nonnegative, increasing and convex; for $m=d$ it vanishes identically. We claim for $1\le m\le d$ that
+\begin{equation}\label{bar}
+ w_m=\frac{m^3}{100 B d^2}<y\quad\text{for every such }y,\qquad
+ S_m(w_m)\le H_m=4B(d/m)^2 .
+\end{equation}
+This is true for $m=d$. At a step $m\ge2$, abbreviate $b=b_{d-m+1}$. Direct differentiation gives
+\[
+ R_{m-1}(w)=b^{-1}R_m(w)(1-w)D(w),\qquad
+ D(w)=m-w\left(S_m(w)+\frac b{1-w}\right).
+\]
+Since $w_m\le1/100$, $w_m H_m=0.04m$ and $w_m B\le0.01m$, the induction hypothesis gives $D(w)\ge0.94m$ on $[0,w_m]$. Hence $R_{m-1}$ has no zero there. At $u=w_{m-1}$ we have
+\[
+ S_{m-1}(u)=S_m(u)+\frac1{1-u}
+ +\frac{S_m(u)+uS'_m(u)+b/(1-u)^2}{D(u)} .
+\]
+The derivative term is absorbed by moving the evaluation point:
+$w_m-u\ge3u/m\ge u/D(u)$, so convexity gives
+$S_m(u)+uS_m'(u)/D(u)\le S_m(w_m)$.
+Using $H_m\ge4B\ge4m$,
+\[
+ S_{m-1}(u)\le H_m+2+\frac{H_m+1.03B}{0.94m}
+ \le H_m(1+2/m)\le H_{m-1}.
+\]
+This proves \eqref{bar}.
+
+For $1\le m\le d-1$ the interval from $w=0$ to the first positive zero therefore contains $w_m/2$, where $R_m(w_m/2)\ge 2^{-(d-m)}R_m(0)$ by its product over zeros. Consequently
+\begin{align*}
+ |P_m(w_m/2-1)|
+ &\ge 2^{-d}w_m^m\frac{d!}{m!B^{d-m}}\\
+ &\ge \left(\frac{d}{2eB}\right)^d 100^{-m}(m/d)^{2m}
+ \ge (c d/B)^d,
+\end{align*}
+where $d!\ge (d/e)^d$, $m!\le m^m$ and $t\log t\ge-1/e$ on $[0,1]$. Take $c=e^{-1-2/e}/200$.
+
+Choose the extrema at points of maximal absolute value inside the intervals. Consider all bounded intervals between consecutive distinct zeros of $P_m$ for $m\ge1$, including the interval immediately right of $-1$ when it exists. On each the maximum absolute value is at least $(cd/B)^d$. Indeed this is vacuous for $m=d$. In passing to $P_{m-1}$, each old interval supplies an interior extremum of $P_m$ at which its value is unchanged by $T_b$. At that point $P_{m-1}$ is nonzero and has the old sign. More precisely, $P_{m-1}$ has a single zero in that old interval, and it lies \emph{left} of the extremum: the strictly increasing function $b+XP'_m/P_m$ has value $b>0$ there. Thus these extrema lie in consecutive distinct new intervals. For $m\ge2$ the sole remaining bounded interval, at the left, has the required bound by the estimate at $w_{m-1}/2$.
+
+At the last step, $P_0$ retains the $d-1$ extrema values from $P_1$. The left endpoint has sign $(-1)^d$ and magnitude $\ge d!/B^d$ by \eqref{constant}; the right endpoint has value $P_0(0)=1$. Together these are the required alternating points.
+\end{proof}
+
+\section{The sharp upper bound}
+We explain the product underlying the first term \cite{ij}. Let
+$H(s)=\sinh(\sqrt s)/\sqrt s$, an entire function of $s$. Since
+$2sH'(s)=\cosh\sqrt s-H(s)$, the function $f_1(x)$ is a positive constant times $H'(a^2(x-1/24))$. Euler's product yields
+\[
+ H(s)=\prod_{j\ge1}(1+s/(\pi^2j^2)),\qquad
+ H'(s)/H(s)=\sum_{j\ge1}(s+\pi^2j^2)^{-1}.
+\]
+The sum has nonzero imaginary part off the real axis and is strictly decreasing between successive poles, with opposite infinite endpoint limits. It is positive to the right of the last pole. The poles are simple zeros of $H$, not of $H'$. Thus the zeros of $H'$ are $-r_j$ with $\pi^2j^2<r_j<\pi^2(j+1)^2$. Hadamard factorization, applicable since $H'$ has order at most $1/2$ by Cauchy's estimate, gives
+\[
+ \frac{f_1(n+s)}{f_1(n)}
+ =\prod_{j\ge1}\left(1+\frac{s}{n+\lambda_j}\right),
+ \qquad \lambda_j=r_j/a^2-1/24\asymp j^2,\quad\lambda_j>0.
+\]
+Fix $n$ in the range $n\ge n_0=\lceil(2dL/a)^2\rceil$, where now
+$L=\log d+2\log\log d+D$ for a sufficiently large absolute $D$.
+Split the product into the first $d$ factors $\gamma_0(s)$ and the remaining product $\gamma_1(s)$. For $0\le s\le d$ we have $\gamma_1(s)\ge1$. Define
+\[
+ \epsilon_j=\frac{p(n+j)-f_1(n+j)}{f_1(n)},\qquad
+ P(X)=\sum_{j=0}^d\binom dj\left(\gamma_0(j)+\frac{\epsilon_j}{\gamma_1(j)}\right)X^j.
+\]
+With $b_j=n+\lambda_j$ the unperturbed polynomial is $P_0$ of Lemma~\ref{barrier}, with $B=2n$ for large $d$. Since $d/\sqrt n=o(1)$, \eqref{rad} gives $\max_j|\epsilon_j|\ll e^{-a\sqrt n/2}$. On $[-1,0]$ the perturbation is $\ll2^d e^{-a\sqrt n/2}$.
+Relative to $(cd/(2n))^d$ the logarithm of this bound is at most
+\[
+ d\log(n/d)+O(d)-a\sqrt n/2.
+\]
+The $n$-dependent part decreases for $\sqrt n>4d/a$. At $n=n_0$ the bound is $d(\log d+2\log L-L+O(1))$, which tends to $-\infty$ for a sufficiently large fixed $D$. The signs persist and $P$ has $d$ simple negative zeros.
+
+Finally, multiplication of the $j$th coefficient by $\gamma_1(j)$ gives exactly $J_\infty^{d,n}/f_1(n)$. Finite subproducts preserve negative real-rootedness by the argument before Lemma~\ref{barrier}; the infinite product does likewise by coefficient convergence, since neither leading nor constant coefficient vanishes. Reserving $d$ of these factors to act last ensures simplicity. This proves the upper bound of Theorem~\ref{main}, enlarging its constant to absorb rounding.
+
+\section{Uniformity over regular partitions}
+For the separate uniform estimate we use the monic probabilists' Hermite polynomials $\He_d(x)=\E(x-iG)^d$, where $G$ has the standard normal law. We first record an estimate at their real critical points.
+
+\begin{lemma}\label{herm}
+Let $d\ge2$ and $\He_{d-1}(x)=0$. Then $|x|\le2\sqrt d$ and
+\[
+ |\He_d(x)|\ge(\sqrt d/(3e))^d,\qquad
+ |\E G^\ell(x-iG)^d|\le (4\sqrt d)^\ell|\He_d(x)|
+ \quad(0\le\ell\le d).
+\]
+For every sufficiently large fixed $K$, one can choose $R>K$ and $\varepsilon>0$ so that any analytic $W$ on $|u|\le R\sqrt d$ with $|W-1|\le\varepsilon$ satisfies
+\[
+ \left|\frac1{\sqrt{2\pi}}\int_{-K\sqrt d}^{K\sqrt d}
+ e^{-u^2/2}(x-iu)^d W(u)\dd u-\He_d(x)\right|<\tfrac13|\He_d(x)|.
+\]
+\end{lemma}
+\begin{proof}
+The Hermite recurrence is the characteristic polynomial recurrence of the symmetric tridiagonal matrix with zero diagonal and off-diagonal entries $\sqrt j$, $1\le j<d$. Its row sums in absolute value give the root bound. Successive polynomials interlace strictly, by interlacing and the recurrence excluding common roots. For $B_j=\He_d^{(j)}(x)/\He_d(x)$ the derivative identity $\He'_d=d\He_{d-1}$ and the recurrence give
+\[
+ B_0=1,\quad B_1=0,\quad B_{j+1}=xB_j-(d-j+1)B_{j-1}\quad(1\le j<d).
+\]
+Hence $|B_j|\le(3\sqrt d)^j$, and $B_d=d!/\He_d(x)$ gives the first estimate. Comparing coefficients in
+$\E e^{zG}(x-iG)^d=e^{z^2/2}\He_d(x-iz)$ bounds the moment ratio by
+\[
+ (3\sqrt d)^\ell\sum_{q\le\ell/2}
+ \frac{\ell!}{(\ell-2q)!\,q!(18d)^q}
+ \le (3\sqrt d)^\ell e^{\ell^2/(18d)}\le(4\sqrt d)^\ell.
+\]
+
+Truncate the Taylor series of $W-1$ at degree $d$; its coefficients of all orders satisfy $|a_j|\le\varepsilon(R\sqrt d)^{-j}$. On the full Gaussian line the truncated perturbation costs at most
+$\varepsilon\sum_{j=0}^d(4/R)^j$ relative to $|\He_d(x)|$. On the central interval the relative cost of the discarded series is at most
+\[
+ \varepsilon(3e(2+K))^d\frac{(K/R)^{d+1}}{1-K/R}.
+\]
+For $v=|u|/\sqrt d$, the absolute value of one plus the truncated perturbation is at most $1+\varepsilon(1+v)^d$ if $R\ge1$. With $\varepsilon\le1$ the exterior relative cost is bounded by
+\[
+ C\sqrt d\int_K^\infty [3e(2+v)(1+v)]^d e^{-dv^2/2}\dd v .
+\]
+This is uniformly small for large $K$ since the bracket is $\le e^{v^2/4}$ there. Choose $K$, then $R$ sufficiently large compared with $K$, then $\varepsilon$ sufficiently small.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+The case $d=1$ is immediate. For $d\ge2$ put
+\[
+ F_k(q)=\prod_{k\nmid j,\ j\ge1}(1-q^j)^{-1},\qquad
+ L(s)=\log F_k(e^{-s})=\sum_{k\nmid j}\sum_{\ell\ge1}\frac{e^{-sj\ell}}{\ell}
+\]
+where the restriction is empty for $k=\infty$ (all positive $j$ are used).
+Take $\mu=n+d/2$, $-L'(t)=\mu$ with $t>0$, $\sigma^2=L''(t)$ and
+$G_t(\theta)=\exp(L(t-i\theta)-L(t)-i\mu\theta)$. The saddle exists uniquely since $-L'$ decreases continuously from infinity to zero. For small $t$, uniformly in $k$,
+\[
+ \mu\asymp t^{-2},\qquad \sigma^2\asymp t^{-3},\qquad
+ \sup_{|s-t|\le t/2}|L'''(s)|\ll t^{-4}.
+\]
+For the upper bounds sum $j^r\ell^{r-1}e^{-tj\ell/2}$ over all positive $j,\ell$, using $\sum j^r e^{-vj}\ll_r v^{-1-r}$. For the lower bounds take $\ell=1$ and the $\gg1/t$ allowed integers in $[1/t,2/t]$. Thus on $|\theta|\le t/2$,
+\[
+ \log G_t(\theta)=-\sigma^2\theta^2/2+O(t^{-4}|\theta|^3).
+\]
+
+We give details of the real-axis decay used in \cite[Lemma 2.1]{zheng}. Keeping only $\ell=1$ in $-\log|G_t|$ gives a lower bound $S(t,\theta)-S(kt,k\theta)$, omitting the second term for $k=\infty$, where
+\[
+ S(v,u)=\sum_{j\ge1} e^{-vj}(1-\cos ju)
+ =\frac12\coth(v/2)\frac{\sin^2(u/2)}{\sinh^2(v/2)+\sin^2(u/2)}.
+\]
+Using $|\sin(kx)|\le k|\sin x|$, $\sinh(kx)\ge k\sinh x$ for $x>0$ and
+$\coth(kt/2)/\coth(t/2)\le1/k+t/2$, we see that the subtracted term is at most $(1/k+t/2)S(t,\theta)$. Consequently for $|\theta|\le\pi$,
+\begin{equation}\label{decay}
+ |G_t(\theta)|\le \exp(-c_1\min(\sigma^2\theta^2,t^{-1})).
+\end{equation}
+
+Following the centered Fourier inversion of \cite[\S3]{zheng}, let
+\[
+ Q(x)=\frac{\sigma}{\sqrt{2\pi}}\int_{-\pi}^{\pi}G_t(\theta)
+ [x\cos(\theta/2)-2i\sigma\sin(\theta/2)]^d\dd\theta .
+\]
+The bracket equals $(x/2-\sigma)e^{i\theta/2}+(x/2+\sigma)e^{-i\theta/2}$. The $j$th binomial summand therefore extracts the integer coefficient $n+j$ even for odd $d$. We get
+\[
+ Q(x)=\frac{\sqrt{2\pi}\sigma e^{-nt}}{F_k(e^{-t})}
+ (x/2-\sigma)^d J_k^{d,n}\!\left(e^{-t}\frac{x+2\sigma}{x-2\sigma}\right).
+\]
+In particular the endpoint signs at $-2\sigma,2\sigma$ are $(-1)^d,+1$.
+
+Set $u=2\sigma\tan(\theta/2)$, with inverse $\theta(u)=2\arctan(u/(2\sigma))$. Then $Q$ has the integral in Lemma~\ref{herm} over the entire real line, with weight
+\[
+ W(u)=e^{u^2/2}G_t(\theta(u))(1+u^2/(4\sigma^2))^{-d/2-1}.
+\]
+Choose $K,R,\varepsilon$ as in the lemma, taking $K$ large enough also for the tail estimate below. For $t\le c_0 d^{-3}$ with sufficiently small absolute $c_0$, the map satisfies $|\theta(u)|\le t/2$ on the complex disc $|u|\le R\sqrt d$. Using the analytic branches at zero and $\sigma\theta(u)=u+O(u^3/\sigma^2)$ gives
+\[
+ |\log W(u)|\ll \sqrt t\,|u|^3+\sigma^{-2}|u|^4+(d+1)\sigma^{-2}|u|^2.
+\]
+The right side is uniformly small enough for $|W-1|\le\varepsilon$ by shrinking $c_0$.
+
+On the part of the real axis with $|u|>K\sqrt d$, $|\theta|\le t$, one has $|u|\asymp\sigma|\theta|$. The combined Jacobian and cosine factor is at most one after normalization. By \eqref{decay} the absolute integrand is $\ll (2\sqrt d+|u|)^d e^{-c_2u^2}$ at each zero $x$ of $\He_{d-1}$. As in Lemma~\ref{herm} this tail is less than $|\He_d(x)|/6$ for sufficiently large $K$. For $|\theta|>t$, in the original variable the bound is
+\[
+ C\sigma(2\sqrt d+2\sigma)^d e^{-c_3/t}.
+\]
+After division by $(\sqrt d/(3e))^d$, its logarithm is at most
+$O((d+1)\log(1/t))-c_3/t$. As $d\le(c_0/t)^{1/3}$ this part is below $|\He_d(x)|/6$ for sufficiently small $c_0$.
+
+It follows that $Q$ has the signs of $\He_d$ at the $d-1$ zeros of $\He_{d-1}$. These lie between the two endpoints, and strict interlacing supplies $d$ sign changes including the endpoints. The fractional linear map above sends $(-2\sigma,2\sigma)$ injectively onto the negative real axis. This proves simplicity and negativity. The condition $t\le c_0d^{-3}$ follows from $n\ge C_1d^6$ with sufficiently large $C_1$ by the uniform saddle bound. For smaller shifts and $k\ge\lceil C_1d^6\rceil+d$, $n+d<k$, so all coefficients already agree with those of ordinary partitions.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{dp} S. DeSalvo and I. Pak, \href{https://arxiv.org/abs/1310.7982}{Log-concavity of the partition function}, arXiv:1310.7982v2 (2014).
+\bibitem{gorz} M. Griffin, K. Ono, L. Rolen and D. Zagier, \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC6561287/}{Jensen polynomials for the Riemann zeta function and other sequences}, Proc. Natl. Acad. Sci. USA \textbf{116} (2019), 11103--11110.
+\bibitem{ij} J. Iskander and V. Jain, \href{https://arxiv.org/abs/2002.09906}{Hyperbolicity of Appell polynomials of functions in the $\delta$-Laguerre--P\'olya class}, arXiv:2002.09906 (2020).
+\bibitem{lw} H. Larson and I. Wagner, \href{https://arxiv.org/abs/1904.12727}{Hyperbolicity of the partition Jensen polynomials}, arXiv:1904.12727 (2019).
+\bibitem{zheng} Q.-Y. Zheng, \href{https://arxiv.org/abs/2612.05761}{Sharp quadratic and cubic Tur\'an thresholds for regular partitions}, arXiv:2612.05761v1 (2026).
+\end{thebibliography}
+\medskip
+\noindent AI tools used: ChatGPT
+\end{document}
+
