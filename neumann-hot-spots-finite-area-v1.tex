@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1.05in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Om}{\Omega}
+\newcommand{\Rn}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\title{No interior critical points at an attained Neumann bottom on finite-area simply connected planar domains}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\Om$ be a simply connected planar domain of finite positive area. If the bottom of the Neumann Rayleigh quotient on mean-zero functions is attained, then every nonzero real minimizer has no interior critical point. Neither boundedness, compactness of the Neumann resolvent, nor boundary regularity is assumed. Every minimizer therefore has the same supremum and infimum on each boundary layer as on the domain. The proof combines a forced Neumann equation retaining a prescribed eigendirection through conformal exhaustion, a weighted Schur bound at the finite-area endpoint, and the reciprocal Green-kernel theorem for bounded subcritical potentials on auxiliary disks.
+\end{abstract}
+\section{Statement and scope}
+\begin{theorem}\label{thm:main}
+Let $\Om\subset\Rn^2$ be simply connected, open, and of finite positive area. Set
+\[
+\mu=\inf\left\{ \frac{\int_\Om|\nabla v|^2}{\int_\Om |v|^2}: 0\ne v\in H^1(\Om),\ \int_\Om v=0\right\}.
+\]
+If this infimum is attained, then every nonzero real minimizer $u$ satisfies $\nabla u(z)\ne0$ for every $z\in\Om$.
+\end{theorem}
+The assumption implies $\mu>0$, since an $H^1$ function with zero gradient on a connected open set is constant. Write $V$ for the real eigenspace of mean-zero weak solutions at $\mu$, equivalently the real minimizers together with zero. No assertion is made about attainment without a compact embedding. The infimum may be at the essential spectral threshold.
+
+For $h>0$, the complement in $\Om$ of the boundary layer $\{z:\dist(z,\partial\Om)<h\}$ is compact: if unbounded it would contain infinitely many disjoint balls of radius $h/2$ inside $\Om$, contradicting finite area. Since the extrema on this compact set cannot be global extrema in $\Om$, each boundary layer has the same supremum and infimum as $\Om$, in the extended reals. For $u$ continuous on a bounded $\overline\Om$, the extrema are attained only on the boundary. Thus the compact-embedding case answers Question 2 in \cite[Section 6]{Banuelos}. The first eigenspace need not be simple.
+
+The conclusion on smooth bounded domains is in \cite[Theorem 1.1]{OpenAI}; earlier nonsmooth results include the simple-eigenvalue case \cite{Burdzy,Banuelos}. In the Euclidean plane the conclusion on bounded simply connected Lipschitz domains is already \cite[Theorem 1.1]{Deng}; the strict boundary-extrema result of \cite{BanuelosLip} is also prior in this class. \cite{Li} proves it for bounded simply connected quasihyperbolic H\"older domains with a stronger geometric conclusion there. We extend the planar conclusion beyond such boundary classes, assuming only finite area and attainment. We do not claim an extension of the hyperbolic and spherical results of \cite{Deng} or the global geometric conclusions of \cite{Li}.
+
+Fix $z_0\in\Om$ and a Riemann map $F:\D\to\Om$ with $F(0)=z_0$. Write $S=\partial\D$, $\D_r=r\D$, $F_r(x)=F(rx)$, $\Om_r=F(\D_r)$, $m=|F'|^2$, and $m_r=|F'_r|^2$. Limits in $r$ are from below. All vector-field norms are physical Lebesgue norms on $\Om_r$ unless specified otherwise. Constants are uniform as $r\uparrow1$ unless a fixed $r$ is specified.
+
+\section{Nodal and spectral preliminaries}
+A nonzero $v\in V$ has exactly two nodal domains. Otherwise take two nodal pieces and combine them with coefficients giving zero mean. Each piece, extended by zero, belongs to $H^1$: on almost every coordinate line it is absolutely continuous with derivative restricted to the piece, since all transitions are through zeros of $v$. The global bounds follow by restriction of $v$ and $\nabla v$. Testing the weak equation against the pieces shows the combination is a minimizer. It vanishes on a third open nodal domain, contrary to unique continuation. A nodal zero cannot be critical. The first nonzero homogeneous Taylor term there would be harmonic of degree at least two, giving four alternating-sign radial segments. Connect the two segments of each sign inside the corresponding connected nodal domain. The two compact connections avoid a sufficiently small closed disk at the zero. Extending along the radial segments up to its circle gives disjoint connections of two alternating pairs in the exterior disk compactified by infinity, which is impossible. Consequently the first jet at any interior point is injective on $V$, and $\dim V\le3$.
+
+Let $\Lambda$ be the first Dirichlet eigenvalue on $\Om$. The zero extension and the $H^1(\Rn^2)$ bound in $L^4(\Rn^2)$ give uniformly small $L^2$ tails by vanishing tail area. Local Rellich gives compactness, and $\Lambda>0$ is attained; a zero-energy nonzero zero-extension is impossible. Let $\phi$ be a positive Dirichlet first eigenfunction. For a plane wave $w=e^{i\xi\cdot x}$ with $|\xi|^2=\Lambda$, the form $\int\nabla w\cdot\overline{\nabla\phi}-\Lambda\int w\overline\phi$ is zero by $H^1_0$ approximation. Both $w$ and $\phi$ have zero value for the quadratic form with spectral parameter $\Lambda$. Subtract a multiple of $\phi$ to make $w$ mean zero. Thus $\mu\le\Lambda$, and equality would put every corrected wave in the complexification of $V$. These corrected waves span an infinite-dimensional space: take distinct projected frequencies on an interior segment before the rank-one correction. Hence $\mu<\Lambda$. The first Dirichlet eigenvalue of $\Om_r$ is at least $\Lambda$.
+
+Conformal pullback takes $H^1(\Om)$ into $H^1(\D)$. The Dirichlet integral is invariant; the ordinary disk Poincar\'e inequality on $\D_r$, anchored on $\D_{1/2}$, gives the unweighted $L^2$ bound. Conversely, a bounded $H^1(\D)$ function maps to $H^1(\Om)$ and the physical Poincar\'e inequality controls its difference from its physical mean by the energy. Bound the mean via the $L^2$ norm on $F(\D_{1/2})$, then pass to general functions by truncation. Compact-support approximation gives the corresponding map on $H^1_0$. In particular every $v\in V$ has a pullback trace in $H^{1/2}(S)$, equal almost everywhere to radial limits by Sobolev slicing on an annulus. If either trace sign had zero measure, the opposite sign part would be a nonzero $H^1_0$ function of Rayleigh quotient $\mu<\Lambda$. Four radial limits of strictly alternating signs are impossible by connecting through the two sign domains and extending along the radii. Now suppose $v_1,v_2,v_3$ are independent. Choose finitely many common radial-limit points whose trace vectors see both signs of every nonzero linear functional, possible by compactness of the unit sphere of functionals. Discard zero vectors; two adjacent vectors in circular order are independent since all vectors span. A nonzero linear functional annihilating this pair sees both signs among the remainder. Perturb it on the pair to make four signs alternate, a contradiction. Thus
+\[
+\dim V\le2,\qquad T(v):=\partial_\theta\tr(v\circ F)\ne0\quad(0\ne v\in V).
+\]
+
+\section{Spectral convergence and forced exhaustion}
+Let $\mu_r$ be the first positive Neumann eigenvalue on $\Om_r$. Restricting a minimizer and subtracting its mean proves $\limsup\mu_r\le\mu$. Conversely, let $f\in L^2(\D_r,m\,dx)$ be real with $\int f m=0$, and let $\rho=fm$ be extended by zero onto $\D$. The squared dual norm of this source against the Dirichlet norm modulo constants on $\D_R$, for $R=r$ or $1$, is
+\[
+\iint L_R(x,y)\rho(x)\rho(y)\,dx\,dy,\qquad
+L_R(x,y)=-\frac{\log|x-y|+\log|1-x\bar y/R^2|}{2\pi}.
+\]
+Indeed the kernel has the point source and constant exterior normal derivative $-1/(2\pi R)$ in $x$ on the circle, which cancels against zero total mass. Integration by parts yields the squared dual norm, since $\rho\in L^2$ for fixed $r$. For $R=1$, Poincar\'e on $\Om$ gives the bound $\mu^{-1}\norm{f}_{L^2(m)}^2$.
+
+On $\D_r$ the two reflected denominators have modulus at least $|x-y|$; their moduli differ by $O(1-r)$. Hence the kernel difference is bounded by $C\log(1+Ch/|x-y|)$ for $h=1-r$. On $|x-y|<h$, the integral in $y$ against $m$ is bounded by $Ch^2\sup_{\D_r}m=o(1)$, by subharmonic submean on balls of radius $h/2$ and the absolute continuity of $m\,dx$. Between $h$ and $\eta$, the logarithm is bounded and the mass of $\eta$-balls tends uniformly to zero. Beyond $\eta$ the integrand tends uniformly to zero. Symmetry and Schur's test give
+\[
+\bigg|\iint (L_r-L_1)\rho(x)\rho(y)\,dx\,dy\bigg|\le o(1)\norm{f}_{L^2(m)}^2 .
+\]
+The supremum of the squared dual norm over unit mean-zero $f$ gives $\mu_r^{-1}\le\mu^{-1}+o(1)$, so $\mu_r\to\mu$. The same anchoring argument as above gives a uniform embedding $H^1(\D)\hookrightarrow L^2(\D,m_r\,dx)$.
+
+Fix the original minimizer $u$. On $\Om_r$ solve $-\Delta v_r=\mu(u-\bar u_r)$ with Neumann condition and mean zero, where $\bar u_r$ is the mean of $u$ there. These problems are smooth. Then
+\[
+\norm{\nabla v_r}\le\mu\mu_r^{-1/2}\norm{u-\bar u_r},\qquad
+\int_{\Om_r}\nabla v_r\cdot\nabla u=\mu\int_{\Om_r}|u-\bar u_r|^2.
+\]
+It follows that $v_r-u\to0$ in $H^1(\Om_r)$. By conformal invariance, anchoring, and continuity of dilations on $H^1(\D)$, $v_r\circ F_r\to u\circ F$ in $H^1(\D)$. Put $A_r=\nabla v_r$. For tangent fields define
+\[
+E(X,Y)=\int_{\Om_r}(\dv X\,\dv Y+\curl X\,\curl Y-\mu X\cdot Y),\qquad
+E(X)=E(X,X).
+\]
+An integration by parts using the forcing equation gives
+$E(A_r,Y)=\int_{\Om_r} f_r\cdot Y$ for every tangent $Y$, with
+$f_r=\mu(\nabla u-\nabla v_r)$ and $\norm{f_r}\to0$.
+
+\section{Trace estimates and closure}
+For a tangent field write $\tau(X)(\theta)=X(F_r(e^{i\theta}))\cdot\partial_\theta F_r(e^{i\theta})$ and put $\epsilon_r=|\mu-\mu_r|$. We claim
+\begin{align}
+E(X)&\ge (1-\mu/\Lambda)\norm{\curl X}^2-\epsilon_r\norm{X}^2,\label{eq:lower}\\
+\norm{X}^2&\le C\big(E(X)+\epsilon_r\norm{X}^2+
+                         \norm{\tau(X)}_{H^{-1/2}(S)}^2\big).\label{eq:trace}
+\end{align}
+Decompose $X=\nabla v+J\nabla w$, with $J$ positive quarter-turn, $\Delta w=\curl X$, $w$ of zero trace. The residual is curl-free, hence a gradient with Neumann condition for $v$, chosen mean zero. The summands are orthogonal and $\norm{\nabla w}^2\le\Lambda^{-1}\norm{\curl X}^2$, $\norm{\nabla v}^2\le\mu_r^{-1}\norm{\dv X}^2$, proving \eqref{eq:lower}. Test $\partial_\nu w\,ds$ by harmonic extensions of boundary data composed with $F_r^{-1}$. Green's identity, orthogonality of $\nabla w$ to harmonic gradients, and the uniform weighted embedding bound its pullback in $H^{-1/2}$ by $C\norm{\curl X}$. If $h$ is the harmonic extension of the trace of $v$, the disk Fourier formula and conformal invariance give
+\[
+\norm{\nabla h}^2\le C\big(\norm{\tau(X)}_{H^{-1/2}(S)}^2+\norm{\curl X}^2\big).
+\]
+Since $v-h$ is Dirichlet and $\Delta(v-h)=\dv X$, orthogonality implies
+$\norm{X}^2\le\Lambda^{-1}(\norm{\dv X}^2+\norm{\curl X}^2)+\norm{\nabla h}^2$.
+Insert \eqref{eq:lower} and absorb $\mu/\Lambda<1$ to obtain \eqref{eq:trace}. The estimates extend to Hilbert-valued families by summation.
+
+If $\norm{X_r}$ is bounded and $E(X_r)\to0$, then $\curl X_r\to0$. In the decomposition put $f=-\Delta v$. Testing the equation by $v$ and using Poincar\'e,
+\[
+\norm{f-\mu v}^2
+\le \norm{f}^2-\mu\norm{\nabla v}^2+
+  (\mu^2/\mu_r-\mu)\norm{\nabla v}^2=o(1).
+\]
+Extend the bounded $L^2$ objects $v,\nabla v$ separately by zero onto $\Om$ and take weak limits. Local distributional testing identifies the limits as $v_*,\nabla v_*$ with $v_*\in H^1(\Om)$. Testing the approximate Neumann equation on the restrictions of any $H^1(\Om)$ function gives $v_*\in V$. The pulled-back $v\circ F_r$ are bounded in $H^1(\D)$ by anchoring, and converge weakly along the subsequence to $v_*\circ F$ by testing on compact supports and changing variables. Taking traces, including the vanishing normal derivative contribution of $w$, shows that every subsequential distributional limit of $\tau(X_r)$ belongs to $T(V)$. No compactness of the physical embedding is required.
+\section{The mixed Green kernels}
+At fixed $r$ take the smooth, bounded nonnegative potential $q=\mu m_r$ in disk coordinates. For a Lipschitz tangent vector datum $g$ on the circle, let $X_g$ solve $(-\Delta-\mu)X_g=0$ componentwise on $\Om_r$ with datum $g$ read in physical vector coordinates. Set
+\begin{align*}
+\delta(x)&=1-|x|,\quad
+G(x,y)=\frac{1}{4\pi}\log\left(1+\frac{(1-|x|^2)(1-|y|^2)}{|x-y|^2}\right),\\
+P_s(x)&=\frac{1-|x|^2}{2\pi|x-s|^2},\quad
+T_q a(x)=\int_\D G(x,y)a(y)q(y)\,dy .
+\end{align*}
+Using $L^2(q\,dx)$ for the kernel contractions, put
+\begin{align*}
+M&=G+GqG+\cdots,\\
+K(x,s)&=\sum_{k\ge0}(T_q^k P_s)(x),\\
+N(s,t)&=\frac1{\pi|s-t|^2}+\sum_{k\ge0}\ip{P_s}{T_q^kP_t}_{L^2(q\,dx)} \quad(s\ne t).
+\end{align*}
+The pairings denote positive multiple integrals. In particular they do not require the individual Poisson sections to belong to $L^2(q\,dx)$. The Dirichlet estimate transported from $\Om_r$ gives $\|T_q\|_{L^2(q\,dx)}\le d:=\mu/\Lambda<1$. Section 4 of \cite{OpenAI} gives $X_g(F_r(x))=\int_S K(x,s)g(s)\,ds$. Its subcritical hypothesis is precisely the above bound for the Dirichlet form. For a Hilbert-valued Lipschitz multiplier $b$ and $B=|b|^2$, the polarized calculation in \cite[Lemmas 3.2 and 4.3]{OpenAI} gives
+\begin{multline}\label{eq:boundary}
+\sum_j E(X_{b_j g})-E(X_g,X_{Bg})\\
+=\frac12\iint_{S^2}N(s,t)\norm{b(s)-b(t)}^2\,g(s)\cdot g(t)\,ds\,dt .
+\end{multline}
+The local curvature term cancels; expanding the free Dirichlet difference form and the resolvent correction gives the displayed expression. This identity uses only the componentwise equation and tangency, not $\mu=\mu_r$, nonnegative $E$, or a lowest eigenfunction gradient. Finite projections of $b$ suffice, followed by convergence in the $H^{1/2}$ trace norm at fixed $r$ (or by dominated difference integrals).
+
+\subsection{Uniform estimates}
+We show, with constants independent of $r$ near 1,
+\begin{gather}
+c\le K(0,s)\le C,\qquad c|s-t|^{-2}\le N(s,t)\le C|s-t|^{-2},\label{eq:boundarybounds}\\
+M(0,x)\le
+\begin{cases}
+C\delta(x),& |x|\ge1/2,\\
+C(1+|\log|x||),&0<|x|<1/2.
+\end{cases}\label{eq:center}
+\end{gather}
+Bergman $A^2$ dilation continuity implies $q=\mu m_r\to\mu m$ in $L^1$, so the weights are uniformly integrable, their collar masses vanish uniformly with the width, and they are uniformly bounded on fixed compact subsets. For the weighted supremum norm $\sup |a|/\delta$, $T_q$ is uniformly bounded and its norm on input supported in the width-$\eta$ collar tends uniformly to zero. Indeed on $|x-y|\ge\delta(x)/2$ one bounds $G(x,y)\delta(y)/\delta(x)$ by a constant using $\delta(y)\le\delta(x)+|x-y|$ and $\log(1+t)\le t$. On the complementary ball this ratio is bounded by $C[1+\log(\delta(x)/|x-y|)]$. By subharmonicity, $q(y)$ there is at most
+$C\delta(x)^{-2}\int_{B(x,3\delta(x)/4)}q$. The logarithm integrates to $O(\delta(x)^2)$. If the complementary ball meets the width-$\eta$ collar then $\delta(x)<2\eta$, so the mass bound tends to zero.
+
+Choose $a>1$ with $ad<1$. The sums $H_L=\sum_{k=0}^L a^k T_q^k\delta$ are uniformly bounded in $L^2(q\,dx)$. On any fixed interior compact, $H_L$ is bounded pointwise by Cauchy--Schwarz in $H_L=\delta+aT_q H_{L-1}$, since the $L^2(q\,dx)$ norms of the local $G$ sections are uniformly bounded (local logarithmic singularity and bounded density local to it). Choose a collar on which the operator norm of $aT_q$ on collar inputs is less than $1/2$. The same recursion, estimating its complement by the interior bound, absorbs the collar contribution and proves $H_L\le C\delta$. Also $T_qG(0,\cdot)\le C\delta$. For $|y|\ge1/2$ this is the weighted estimate; for $|y|<1/2$ use bounded $q$ and integrability of the product of logarithms, or $G(x,y)\le C\delta(x)$ when $|x|\ge3/4$. Sum the series for $M$ to get \eqref{eq:center}. Then
+$K(0,s)=P_s(0)+\int_\D M(0,y)P_s(y)q(y)\,dy$ and $\delta P_s\le C$ give the uniform bounds for $K(0,s)$.
+
+For a chain contributing to $N(s,t)$ with $k\ge1$ interior nodes, one of its $k+1$ links has length at least $|s-t|/(k+1)$. Its kernel is at most $C(k+1)^2|s-t|^{-2}$ times the product of $\delta$ at any interior endpoints (a circle endpoint costs 1). Sum over possible cut positions and discard the large-length constraint after bounding the selected link. A side of the cut with $i\ge1$ remaining nodes integrates to at most
+$\int P_s T_q^{i-1}\delta\,q\le Ca^{-i}$ by the preceding estimate on $H_L$; an empty side costs 1. Therefore the chain is at most $C(k+1)^3 a^{-k}|s-t|^{-2}$. Summing and using the free kernels for lower bounds proves \eqref{eq:boundarybounds}.
+
+\subsection{Mixed reciprocal embedding}
+On two distinct arguments of $\D\cup S$ let $H$ equal $M$ for interior pairs, $K$ for mixed pairs, and $N$ for boundary pairs. On every finite set its entrywise reciprocal matrix with zero diagonal has at most one positive eigenvalue. To see this, first replace $q$ by its restriction $\rho$ to a compact subdisk. Proposition 5.5 of \cite{OpenAI} applies since $0\le\rho\le q$ and $\|T_\rho\|\le d$. Keep any finite number of interior evaluation points fixed, move boundary points to radius $t\uparrow1$, and multiply rows and columns of the reciprocal matrix for those moving points by $1-t$. The rescaled terminal Green factors converge uniformly on the compact integration set to the Poisson factors. With two moving points the direct Green term divided by $(1-t)^2$ converges to $1/(\pi|s-s'|^2)$ for distinct $s,s'$. Fixed interior Green sections are in $L^2(\rho\,dx)$ and the resolvent is bounded by $(1-d)^{-1}$. Thus the argument of \cite[Lemma 5.6]{OpenAI} works with several interior points fixed. Inertia cannot acquire another positive eigenvalue in the limit, and increasing the compact cutoff then gives the full kernels by monotone convergence of the positive chains.
+
+Border the reciprocal matrix by the point 0; scale its other rows and columns by $H(0,z)$. The border is then all ones off its corner, and the remaining block is
+\[
+D_r^*(z,w)=\frac{H(0,z)H(0,w)}{H(z,w)} \quad(z\ne w),\qquad D_r^*(z,z)=0.
+\]
+The block is conditionally negative semidefinite. Otherwise a vector $x$ of zero coefficient sum and strictly positive quadratic form is orthogonal in the bordered form to a second positive vector: choose a vector of nonzero sum, orthogonalize it against $x$ (preserving the sum), and choose its corner coordinate to make the quadratic form positive. This contradicts the inertia bound. Anchoring at $s_0\in S$ therefore gives a Hilbert embedding $b$ of $(\D\setminus\{0\})\cup S$ with squared distance $D_r^*$ and $b(s_0)=0$, by the positive Gram kernel
+$[D_r^*(z,s_0)+D_r^*(w,s_0)-D_r^*(z,w)]/2$.
+On $S$ the embeddings are uniformly bi-Lipschitz by \eqref{eq:boundarybounds}. For $x$ interior, $K(x,s_0)\ge P_{s_0}(x)\ge c\delta(x)$, hence
+\[
+\norm{b(x)}^2=\frac{M(0,x)K(0,s_0)}{K(x,s_0)}\le C(1+|\log|x||);
+\]
+it is uniformly bounded when $|x|\ge1/2$. Only coordinates in the separable span of the boundary image will be needed.
+
+Extract a subsequence along which $D_r^*$ converges uniformly on $S^2$ to a squared Hilbert distance, by the uniform Lipschitz bounds and closedness of the finite inequalities. Let $\beta$ be the corresponding anchored, bi-Lipschitz embedding. No three distinct $\beta(s_i)$ are collinear. Otherwise there exist real $c_i$, not all zero, with $\sum c_i=0$ and $\sum c_i\beta(s_i)=0$, so $\|\sum c_i b(s_i)\|\to0$. For $0<|x|<1/4$,
+\[
+\sum_i c_i\norm{b(s_i)}^2-2\ip{\sum_i c_i b(s_i)}{b(x)}
+ =M(0,x)\sum_i c_i\frac{K(0,s_i)}{K(x,s_i)}.
+\]
+The right side is $O(|x|(1+|\log|x||))$ uniformly: $K(\cdot,s)$ are positive local solutions of $-\Delta K=qK$ with $K(0,s)$ bounded above and below, so Harnack and the interior gradient bounds apply uniformly. Take first the subsequence limit, then $x\to0$, to obtain $\sum_i c_i\|\beta(s_i)\|^2=0$. Now $1$, a linear coordinate on a line, and squared norm form a nonsingular Vandermonde system on three distinct collinear points, a contradiction.
+\section{Energy and trace contradiction}
+Write $g=g_r=A_r\circ F_r|_S$, $X=X_g$, $Z=(X_{b_j g})_j$, and $W=X_{Bg}$ with $B=\norm{b}^2$. In disk variables the mixed distance identity gives
+\[
+K(x,s)\big(B(s)+\norm{b(x)}^2-2\ip{b(x)}{b(s)}\big)
+=M(0,x)K(0,s).
+\]
+Integrating against $g$ yields, for $x\ne0$,
+\[
+W(F_r(x))=M(0,x)X(z_0)-\norm{b(x)}^2 X(F_r(x))
+                 +2\ip{b(x)}{Z(F_r(x))}.
+\]
+The last pairing is in the Hilbert index, separately for the two physical components. In particular $\norm{W}\le C(\norm{X}+\norm{Z})$. Away from 0 the coefficients are bounded and the areas bounded, and $|X(z_0)|$ is controlled by its $L^2$ norm. Near 0 the logarithmic bounds are square-integrable against the uniformly bounded density, and local Helmholtz estimates bound the suprema of $X$ and each component of $Z$ on $F_r(\D_{1/2})$ by the physical $L^2$ norms, uniformly. These estimates can be summed in squared norms.
+
+Now $A_r-X$ has zero trace and solves $(-\Delta-\mu)(A_r-X)=f_r$, hence its $H^1(\Om_r)$ norm tends to zero by the strict Dirichlet gap. Thus $X(z_0)\to\nabla u(z_0)$ by local convergence in $L^2$ and the interior estimates for $X-\nabla u$. For every auxiliary homogeneous solution $X_h$, one has $E(A_r-X,X_h)=0$, since with a zero-trace argument the div--curl form is the componentwise gradient form. Consequently
+\[
+E(X,W)=\int_{\Om_r} f_r\cdot W,\qquad |E(X,W)|\le o(1)(1+\norm{Z}).
+\]
+The boundary difference in \eqref{eq:boundary} satisfies
+$N(s,t)\norm{b(s)-b(t)}^2=K(0,s)K(0,t)$, so
+$\sum_j E(Z_j)=E(X,W)+|X(z_0)|^2/2$.
+
+The pulled-back trace $\tau(Z)=b\,\partial_\theta\tr(v_r\circ F_r)$ is uniformly bounded in Hilbert-valued $H^{-1/2}(S)$. By duality, multiplication $\psi\mapsto\ip{b}{\psi}$ is bounded on $H^{1/2}$, as follows from the difference quotient integral and the uniform Lipschitz and sup bounds on $b$. Applying \eqref{eq:trace} componentwise gives
+\[
+\norm{Z}^2\le C\big(1+\epsilon_r\norm{Z}^2+o(1)\norm{Z}\big).
+\]
+Hence $\norm{Z}$ is bounded. If $\nabla u(z_0)=0$, the sum $\sum_j E(Z_j)$ tends to zero. Positivity of the form $E+\epsilon_r\|\cdot\|^2$ by \eqref{eq:lower} then shows $E(\ip{a_r}{Z})\to0$ for every sequence of uniformly bounded vectors $a_r$ in the multiplier Hilbert spaces.
+
+Assume $\nabla u(z_0)=0$. On the subsequence yielding $\beta$ set $T=T(u)$ and, for each fixed $t\in S$, take $a_r=b(t)$. Its projection of $\tau(Z)$ converges distributionally to $k_tT$, with $k_t(s)=\ip{\beta(t)}{\beta(s)}$. Indeed the scalar coefficients converge uniformly with a common Lipschitz bound, hence converge strongly in $H^{1/2}$ after multiplication by a smooth test function, and the differentiated traces converge strongly in $H^{-1/2}$. The trace closure proved above gives $k_tT\in T(V)$ for all $t$, as well as $T\in T(V)$.
+
+The support of $T$ contains at least three points: a derivative supported on a finite set has a primitive constant on each complementary arc. A jump is incompatible with the $H^{1/2}$ difference integral, and a globally constant trace is impossible. If a Lipschitz multiplier $\ell$ has $\ell T=0$, it vanishes at every point in $\operatorname{supp}T$, since on an arc where it is bounded away from zero a smooth test can be divided by it and paired using $H^{1/2}$ approximation. The values of $1$ and of the $k_t$ span all triples at any three distinct support points $s_1,s_2,s_3$: a nonzero annihilating triple $(c_i)$ would have $\sum_i c_i=0$ and $\sum_i c_i\beta(s_i)$ orthogonal to all $\beta(t)$, hence equal to zero. This contradicts the noncollinearity. The span of $T$ and the $k_tT$ therefore has dimension at least 3, contradicting $\dim V\le2$. Since $z_0$ was arbitrary, Theorem \ref{thm:main} follows.
+
+\begin{corollary}
+If $\dim V=2$ and $(v_1,v_2)$ is a real basis, the map $z\mapsto(v_1(z),v_2(z))$ is an everywhere local real-analytic diffeomorphism onto its image. Its orientation is constant, up to the choice of basis.
+\end{corollary}
+Linear dependence of the two gradients at any point gives a nonzero combination with a critical point, contrary to the theorem. Connectedness makes the nonzero continuous Jacobian of fixed sign. In this generality we do not assert global injectivity.
+
+\begin{thebibliography}{9}
+\bibitem{Banuelos} R. Ba\~nuelos, \emph{Hot Spots: From Smooth to Nonsmooth Simply Connected Planar Domains}, \href{https://arxiv.org/abs/2610.32920}{arXiv:2610.32920} (2026).
+\bibitem{BanuelosLip} R. Ba\~nuelos, \emph{Hot Spots on Simply Connected Lipschitz Domains}, \href{https://arxiv.org/abs/2611.41035}{arXiv:2611.41035} (2026).
+\bibitem{Burdzy} K. Burdzy, \emph{Removing Boundary Smoothness from the Hot-Spots Conclusion in the Simple-Eigenvalue Case}, \href{https://arxiv.org/abs/2610.12622}{arXiv:2610.12622} (2026).
+\bibitem{Deng} H. Deng, X. Jiang, X. Yang, and J. Zou, \emph{Strict hot spots of second Neumann eigenfunctions on simply connected Lipschitz domains in two-dimensional space forms}, \href{https://arxiv.org/abs/2611.38451}{arXiv:2611.38451} (2026).
+\bibitem{Li} Y. Li, \emph{Strict hot spots and absence of interior critical points on simply connected planar H\"older domains}, \href{https://arxiv.org/abs/2611.29324}{arXiv:2611.29324} (2026).
+\bibitem{OpenAI} OpenAI, \emph{Strict hot spots and absence of interior critical points on smooth simply connected planar domains}, \href{https://github.com/openai/math/tree/main/preprints/Strict-hot-spots-and-absence-of-interior-critical-points-on-smooth-simply-connected-planar-domains-September-24-2026}{preprint}, September 24, 2026.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+% Confirm the source-proof tool provenance and public author before release;
+% this line only lists the AI confirmed in the current preparation.
+\end{document}

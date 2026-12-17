@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\ncrk}{ncrk}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\title{Mixing profiles and inverse identification for heterogeneous Hamming products}
+\author{requirebuzz}
+\date{December 18, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}For products of independent heat-bath walks with varying alphabet sizes, we describe all finite limiting Hellinger profiles in windows with diverging center. The full Hellinger curve uniquely determines a finite measure on the compactified alphabet scale. At the coupon time, if every alphabet size is at least the number of coordinates, the ordinary total variation curve alone determines the limiting alphabet-size distribution. The latter conclusion also holds in discrete random-scan time.\end{abstract}
+
+\section{Likelihood-ratio limits}
+Consider independent coordinates, each refreshed at rate one, with $q_i\ge2$ equiprobable letters, starting at a deterministic word. The array index is suppressed. Let $t_n\to\infty$, $\epsilon=e^{-t_n}$, and
+\[
+ c_i=\epsilon q_i,\qquad w_i=\frac{\epsilon^2(q_i-1)}{1+c_i},\qquad
+ W_n=\sum_i w_i\delta_{c_i}.
+\]
+At time $t_n-\log r$, write $A_n(r)$ for the Hellinger affinity to stationarity, and $D_n(r)$ for total variation distance, with $r>0$ fixed. Define
+\[
+ k_r(c)=\frac{(1+c)(\sqrt{1+rc}-1)^2}{c^2},\quad
+ k_r(0)=r^2/4,\quad k_r(\infty)=r .
+\]
+\begin{theorem}
+If $W_n$ converges weakly on $[0,\infty]$ to a finite $W$, then
+$-2\log A_n(r)\to H_W(r)=\int k_r\,dW$ for every $r>0$.
+Conversely, convergence of all affinities with $A(1)>0$ implies such weak convergence, and $H_W$ determines $W$. Any finite nonnegative $W$ is attainable. The total variation limits are $1-\mathbb E[\min(1,e^{Y_r})]$, where the characteristic function of $Y_r$ is given below.
+\end{theorem}
+Under stationarity the one-coordinate likelihood ratio is $1+r\epsilon(q_i-1)$ with probability $1/q_i$ and $1-r\epsilon$ otherwise. For $z=1/2$ or $z=iu$, put $h_z(y)=(1+y)^z-1-zy$. Exactly,
+\[
+ \mathbb E L_i^z-1=q_i^{-1}h_z(r\epsilon(q_i-1))+
+                      (1-q_i^{-1})h_z(-r\epsilon).
+\]
+Dividing by $w_i$ gives, uniformly in $i$, $G_{r,z}(c_i)+o(1)$, where
+\[
+ G_{r,z}(c)=\frac{1+c}{c^2}\big((1+rc)^z-1-zrc\big).
+\]
+Indeed, at $c\to0$ Taylor's formula gives the weighted second moment $r^2\epsilon^2(q_i-1)$ and remainder $o(w_i)$; at $0<c<\infty$ the second summand is $o(w_i)$ and $q_i\epsilon\to c$; at $\infty$, $h_z(y)/y\to-z$ while the second summand divided by $w_i$ is $O((1+c_i)/q_i)=o(1)$. These three sequential limits prove uniformity on the compactification. They extend $G$ by $G(0)=z(z-1)r^2/2$ and $G(\infty)=-zr$. Since $\max_i w_i\le\epsilon$, bounded total mass implies $\sum_i w_i^2=o(1)$. Logarithms of products thus give
+\[
+ \mathbb E_\pi\left(\prod_i L_i\right)^z\longrightarrow
+ \exp\left(\int G_{r,z}\,dW\right).
+\]
+For $z=1/2$ this gives $H_W$, and for $z=iu$ it is a characteristic-function limit continuous at zero, by the uniform bounds for $u$ in compact sets and continuity of the integrand. Hence $\log\prod_i L_i$ converges in distribution to $Y_r$. Total variation is the expectation of the bounded continuous function $(1-e^{Y_r})_+$ in this limit. No moment convergence of the likelihood is needed.
+
+At $r=1$ the kernel is at least $1/4$, so the same uniform one-coordinate bounds give $A_n(1)\le \exp(-c\sum_i w_i)$ for some $c>0$ and all sufficiently large $n$. Thus $A(1)>0$ gives bounded mass and weak subsequential limits. To identify them,
+\[
+ 2H_W''(r)=\int_{[0,\infty)}(1+c)(1+rc)^{-3/2}\,dW(c).
+\]
+Derivatives at $r=1$, using dominated convergence for each order, give every moment of the pushforward of $(1+c)^{-1/2}\,dW(c)$ under $c\mapsto c/(1+c)$. Polynomials are dense on $[0,1]$, so these moments determine the finite part. The missing mass at infinity is determined by its linear contribution. For realization of a finite atomic measure, use $q_i=\max(2,\lfloor c/\epsilon\rfloor)$ at positive finite $c$, $q_i=2$ at zero, and $q_i=\lceil\epsilon^{-2}\rceil$ at infinity. Repeat each type a number of times obtained by rounding its target mass divided by its $w_i$. Every rounding error tends to zero. Approximate an arbitrary measure by finite atomic measures and choose a diagonal sequence.
+
+\section{Recovering the size distribution from total variation}
+\begin{theorem}
+There are now $n$ coordinates, $q_i\ge n$, and $t_n=\log n$. Convergence of $D_n(r)$ for every $r>0$ is equivalent to weak convergence of the empirical laws $F_n=n^{-1}\sum_i\delta_{q_i/n}$ on $[1,\infty]$. Moreover the limiting curve determines $F=\lim F_n$. The same result holds after $\lfloor n(\log n-\log r)\rfloor$ discrete random-scan updates.
+\end{theorem}
+If $F_n\Rightarrow F$, the matched-coordinate marks under stationarity converge to a Poisson point process with intensity $\nu(dc)=c^{-1}F(dc)$ on $[1,\infty)$: expand the Laplace functional, using that the largest match probability is at most $1/n$. Marks beyond $M$ occur with probability at most $1/M$. Factoring out $(1-r/n)^n$ shows that the limiting likelihood is $e^{-r}\prod_j(1+rC_j)$ for these marks. With $\lambda=\nu([1,\infty))$,
+\[
+ D(r)=e^{-\lambda}\sum_{k\ge0}\frac1{k!}\!
+ \int\left(1-e^{-r}\prod_{j=1}^k(1+rc_j)\right)_+\,d\nu^{\otimes k}.
+\]
+The formula uses bounded truncation of the likelihood and remains valid with mass at infinity. At small $r$ the terms $k\ge2$ vanish, while the $k=1$ term is $O(r^2)$. Consequently $\lambda$ is given by $D'(0+)=e^{-\lambda}$. Let $\theta=(e^r-1)/r$, which increases from one to infinity. The $k=1$ term inside the common factor equals $e^{-r}r\int(\theta-c)_+\,d\nu(c)$. In any nonzero $k\ge2$ term, each mark is smaller than
+\[
+ \frac{e^r/(1+r)-1}{r}
+ =\theta-\frac{e^r}{1+r}<\theta-1.
+\]
+For $1<\theta\le2$ the one-mark contribution is therefore known, and its right derivative after removing $e^{-r}r$ gives $\nu([1,\theta])$ on $[1,2)$. Inductively, knowledge of $\nu$ on $[1,j)$ computes every term with $k\ge2$ throughout $j\le\theta\le j+1$. Subtract them and recover the next interval, including its left endpoint. This gives $\nu$, then $F(dc)=c\,\nu(dc)$ at finite $c$ and the remaining mass at infinity. Compactness gives the converse convergence.
+
+Finally Poissonize the update count. At the coupon time its mean differs from the specified integer by less than one and its variance is $O(n\log n)$. With probability tending to one it lies within $n^{3/4}$ of the specified count. Couple both chains using the same sequence of selected coordinates and the same final uniform letter for each coordinate ever updated. The expected number of coordinates first selected in that interval is $O_r(n^{-1/4})$. The terminal laws are thus asymptotically identical in total variation.
+
+Hora's homogeneous profiles \cite{hora} and the forward cutoff criteria for product chains \cite{chen} do not by themselves imply the inverse conclusions here. For broader structured classes of limiting alphabet sizes, the next section recovers the inverse result using a different argument.
+% HPC5--6: optional replacement section after the TV Poisson-profile formula.
+% Requires amsmath and amssymb. Uses no custom theorem environments.
+\section{Inverse total-variation profiles with a positive left-end atom}
+\label{sec:tv-left-atom}
+Write $F_{\rm fin}$ for the restriction of $F$ to finite ratios. Suppose it
+is supported on $[a,\infty)$, $a>0$, and let
+$\nu(dc)=c^{-1}F_{\rm fin}(dc)$, $\lambda=\nu([a,\infty))$.
+The Poisson formula for the ordinary total-variation profile is
+\begin{equation}
+\label{eq:left-atom-poisson}
+D_F(r)=\sum_{\ell\geq 0}\int
+[1-e^{-r}P_{\mathbf c}(r)]_+\,d\omega_\ell(\mathbf c),\qquad
+P_{\mathbf c}(z)=\prod_{j=1}^{\ell}(1+zc_j),\quad
+\omega_\ell=\frac{e^{-\lambda}}{\ell!}\nu^{\otimes\ell}.
+\end{equation}
+The empty tuple has $P=1$ and mass $e^{-\lambda}$. Formula
+\eqref{eq:left-atom-poisson} is the same coupon-window formula as above
+with the lower bound $1$ replaced by any positive bound. If the limiting
+$F$ has this lower bound but the approximating empirical measures do not,
+the same formula follows from the likelihood exponent above:
+at $t_n=\log n$, $W=(c/(1+c))F$, with multiplier $0$ at zero and $1$ at
+infinity, and
+\[
+\int G_{r,z}\,dW
+=-zr+\int_{[a,\infty)}
+  \big((1+rc)^z-1\big)\,\nu(dc),\qquad z\in i\mathbb R.
+\]
+This is the characteristic exponent of the log-likelihood used in
+\eqref{eq:left-atom-poisson}. The bound needed for finite intensity is on
+the positive lower support of $F_{\rm fin}$, not on its first moment.
+
+\paragraph{Inverse theorem.}
+On each of the following classes the map $F\mapsto(D_F(r))_{r>0}$ is
+injective, with $\delta_\infty$ also allowed:
+\begin{enumerate}
+\item $F_{\rm fin}$ is concentrated on a packing-dimension-zero set and
+its positive leftmost point $a$ is an atom. This includes arbitrary
+countable atomic distributions with such a leftmost atom. The locations
+of the finite atoms may be dense and no finite upper endpoint is required.
+\item Fix $0<a_0\leq B<\infty$ and an integer $k$ with $ka_0>1$. If
+$t_0$ is the positive root of $(1+a_0t_0)^{k+1}=e^{t_0}$, assume
+$1+Bt_0<(1+a_0t_0)^2$. Let $F_{\rm fin}$ be supported in $[a_0,B]$,
+concentrated on a set of packing dimension strictly less than $1/(k+1)$,
+and have an atom at its leftmost point.
+\end{enumerate}
+The mass at infinity is included in the identification. In the second
+class one may take $a_0=1/2$, $B=2$ and $k=3$: the positive root is
+larger than $4$, since $(1+4/2)^4>e^4$, and the desired inequality then
+holds. For arrays with a common positive lower bound on ratios and a
+common bound on the number of distinct ratios in each empirical law,
+pointwise convergence of ordinary total-variation profiles is equivalent
+to weak convergence of the empirical laws. This last equivalence also
+holds for random scan in the discrete coupon window.
+
+\subsection{Singular derivative measures}
+For a tuple $\mathbf c$, let $\tau(\mathbf c)=0$ if $\sum_j c_j\leq1$
+(including the empty tuple); otherwise let $\tau$ be the unique positive
+root of $e^t=P_{\mathbf c}(t)$. The function
+$r-\log P_{\mathbf c}(r)$ is strictly convex for a nonempty tuple,
+starts at zero and eventually increases to infinity. Hence the summand
+in \eqref{eq:left-atom-poisson} is $\mathbf1_{\{r>\tau\}}g_{\mathbf c}(r)$,
+where $g_{\mathbf c}(r)=1-e^{-r}P_{\mathbf c}(r)$.
+If $\tau\leq R$, then $P_{\mathbf c}(R)\leq e^R$, so both $\ell$ and all
+$c_j$ are bounded respectively by
+$R/\log(1+Ra)$ and $(e^R-1)/R$. These bounds give uniform local bounds
+for each fixed derivative of $g_{\mathbf c}$ on all contributing tuples;
+the tuple measures have total mass one.
+
+We use the countable upper-box-cover characterization of packing
+dimension. At positive roots the threshold is locally Lipschitz in the
+marks: indeed the derivative in the time variable at the root $t$ is
+\[
+\frac{1}{t}\sum_j
+  \left(\log(1+tc_j)-\frac{tc_j}{1+tc_j}\right)>0.
+\]
+For any fixed length $\ell$, if the finite marks are concentrated on a
+countable union of bounded sets of upper box dimension less than some
+$\gamma<1/\ell$, their $\ell$-fold products are covered by countably many
+sets of upper box dimension at most $\ell\gamma<1$. Intersect with a
+countable cover by neighborhoods on which the positive threshold map is
+Lipschitz. Its images have Hausdorff dimension less than one and are
+Lebesgue null. Thus the positive threshold pushforward is singular.
+In the first class this works for every finite length; in the second
+it works for all lengths at most $k+1$. In particular no hypothesis of
+discrete or locally finite threshold locations is being made.
+
+On an open interval of positive times on which the entering tuples have
+singular threshold pushforwards, define $u_0=D_F$ and let $u_{m+1}$
+be the density of the absolutely continuous part of the distributional
+derivative $du_m$. Then
+\[
+\begin{aligned}
+u_m(r)&=\sum_\ell\int \mathbf1_{\{r>\tau(\mathbf c)\}}
+                 g_{\mathbf c}^{(m)}(r)\,d\omega_\ell(\mathbf c)
+                 \quad\text{for a.e.\ }r,\\
+du_m&=u_{m+1}(r)\,dr+\rho_m,\qquad
+\rho_m=\sum_\ell\tau_*\big(
+             g_{\mathbf c}^{(m)}(\tau(\mathbf c))\,\omega_\ell
+                           \big).
+\end{aligned}
+\]
+Here $\rho_m$ is restricted to the interval. The derivative formula
+follows by testing against smooth functions; the local bounds above
+justify interchanging differentiation and integration in this sense.
+Uniqueness of Lebesgue decomposition gives $\rho_m$ from the observed
+curve for every $m$. The formula remains local: tuples whose thresholds
+are below the interval contribute through the ordinary differentiable
+part, not through a threshold measure on the interval.
+
+Let $\Theta_j=\tau_*(F_{\rm fin}^{\otimes j})$. In any such interval
+where entering tuples have length at most $j$, the signed-measure identity
+\begin{equation}
+\label{eq:left-atom-extract}
+\sum_{i=0}^j\binom ji\rho_{i+1}(dt)
+       =e^{-t}e^{-\lambda}\Theta_j(dt)
+\end{equation}
+holds. To see this, write $\partial$ for polynomial differentiation.
+Since $g^{(i+1)}(t)=-e^{-t}(\partial-1)^{i+1}P(t)$, the binomial sum
+uses $-e^{-t}(\partial-1)\partial^jP(t)$. It annihilates shorter tuples
+and equals $e^{-t}j!\prod c_i$ for a tuple of length $j$. This cancels
+the factorial in $\omega_j$ and converts $\nu^{\otimes j}$ to
+$F_{\rm fin}^{\otimes j}$.
+
+\subsection{Locating the first threshold of each length}
+Let $p=F(\{a\})>0$. For $ja>1$, write $r_j(a)$ for the positive root
+of $(1+at)^j=e^t$. This is the first possible threshold among tuples of
+length at least $j$; only the all-$a$ tuple of length $j$ can occur
+there. Longer tuples have thresholds at least $r_{j+1}(a)>r_j(a)$.
+Thus near $r_j(a)$, whenever the singular extraction is available,
+the measure $e^{-\lambda}\Theta_j$ has an atom of mass $e^{-\lambda}p^j$
+exactly at its first possible time $r_j(a)$.
+
+For the first class compare any two nondegenerate candidates of left
+endpoints $a\leq b$ using $j$ large enough that $ja,jb>1$. For the
+second class use $j=k$. If $a<b$, a sufficiently small open
+neighborhood of $r_j(a)$ has no entering tuples of length greater
+than $j$ for either candidate, while the candidate with left
+endpoint $b$ has no length-$j$ entrance there. Equation
+\eqref{eq:left-atom-extract} then contradicts equality of the curves.
+The same argument distinguishes $\delta_\infty$, whose only term is
+the empty tuple, from every nondegenerate candidate. Once the
+common $a$ is known, extract the masses at $r_j(a)$ and
+$r_{j+1}(a)$ using \eqref{eq:left-atom-extract}. The ratios identify
+$p$ and then $\lambda$. In the second class the second neighborhood
+involves lengths at most $k+1$, as required by its dimension
+hypothesis.
+
+\subsection{Reconstructing the remaining marks}
+In the first class fix $M>a$, and choose $k$ sufficiently large that
+$ka>1$ and $1+M r_{k+1}(a)<(1+a r_{k+1}(a))^2$. Such a choice
+exists because $r_{k+1}(a)\to\infty$. In the second class set $M=B$
+and use the given $k$. Indeed $r_{k+1}(a)\geq r_{k+1}(a_0)$, and the
+last inequality is equivalent, for positive time, to
+$r_{k+1}(a)>(B-2a)/a^2$. The right side is nonincreasing for
+$a\in[a_0,B]$, so the assumed inequality at $a_0$ suffices.
+Put $h_k(c)=\tau(a,\ldots,a,c)$ with $k-1$ copies of $a$.
+It is continuous and strictly increasing on $[a,M]$, and the chosen
+inequality gives $h_k(M)<r_{k+1}(a)$. Thus \eqref{eq:left-atom-extract}
+recovers the entire measure $\Theta_k$ restricted to
+$[h_k(a),h_k(M)]$, since longer tuples cannot enter on this
+interval or a sufficiently small surrounding open interval.
+
+Let $F,G$ have the same curve, and write $\Delta=F_{\rm fin}-G_{\rm fin}$.
+Suppose they agree on $[a,x)$, initially with $x=a$. In the signed
+product difference telescope, each summand has one $\Delta$ coordinate
+and $k-1$ factors, each $F_{\rm fin}$ or $G_{\rm fin}$.
+Restrict the threshold to $[h_k(x),h_k(x+\delta)]$, with
+$x+\delta\leq M$. The $\Delta$ coordinate $c_1$ must belong to
+$[x,x+\delta]$. Every other coordinate $c_j$ is in $[a,a+\delta]$:
+at the threshold $t$,
+\[
+(1+tx)(1+tc_j)(1+ta)^{k-2}
+ \leq e^t\leq (1+t(x+\delta))(1+ta)^{k-1},
+\]
+so $c_j-a\leq \delta(1+ta)/(1+tx)\leq\delta$.
+The contribution when all the other coordinates equal $a$ is exactly
+$k p^{k-1}(h_k)_*(\Delta|_{[x,x+\delta]})$. Its total variation norm
+is $k p^{k-1}\|\Delta|_{[x,x+\delta]}\|_{\rm var}$ by injectivity of
+$h_k$. If
+$\eta=\max\{F((a,a+\delta]),G((a,a+\delta])\}$, the norm of everything
+else is at most
+\[
+ k\big((p+\eta)^{k-1}-p^{k-1}\big)
+                 \|\Delta|_{[x,x+\delta]}\|_{\rm var}.
+\]
+Choose $\delta>0$ so small that this coefficient is strictly less than
+$kp^{k-1}$; $\eta$ tends to zero, and the choice does not depend on
+$x$. Since the total pushed-forward difference is zero, both laws
+coincide on the interval. Repeat, shortening the final interval if
+necessary, to get equality up to $M$. The first class allows arbitrary
+$M$, and the second has no mass beyond $B$ in the finite part. The mass
+at infinity is determined by the remaining probability.
+
+\subsection{Stability on bounded-complexity atomic classes}
+For fixed $a_0>0$ and a fixed bound on the number of atoms, the probability
+laws on $[a_0,\infty]$ satisfying this atom bound form a weakly compact
+space. Formula \eqref{eq:left-atom-poisson}, or the likelihood exponent,
+is pointwise continuous there, and the inverse theorem separates each
+distinct pair. Thus convergent empirical laws give convergent profiles;
+conversely, if profiles converge pointwise, all subsequential empirical
+limits must be the same. More quantitatively, for any fixed weak-metric
+error $\varepsilon>0$, compactness of pairs at distance at least
+$\varepsilon$ gives finitely many times and a positive profile tolerance
+that guarantee weak distance less than $\varepsilon$. The earlier
+Poissonization coupling gives the same assertion at
+$\lfloor n(\log n-\log r)\rfloor$ random-scan steps, since the probability
+of a first update within an $O(n^{3/4})$ discrepancy interval is
+$O_r(n^{-1/4})$ after summing over coordinates. This estimate does
+not use the lower bound $1$ on the ratios. These results do not claim
+identification for generally absolutely continuous threshold
+pushforwards or for distributions charging ratios accumulating at
+zero.
+\begin{thebibliography}{9}
+\bibitem{hora} A. Hora, \emph{The cut-off phenomenon for random walks on Hamming graphs with variable growth conditions}, Publ. RIMS 33 (1997), 695--710, \url{https://doi.org/10.2977/prims/1195145152}.
+\bibitem{chen} G.-Y. Chen and T. Kumagai, \emph{Cutoffs for product chains}, Stochastic Process. Appl. 128 (2018), 3840--3879, \url{https://doi.org/10.1016/j.spa.2018.01.002}.
+\end{thebibliography}
+
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}

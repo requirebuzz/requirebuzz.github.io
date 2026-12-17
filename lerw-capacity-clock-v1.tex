@@ -1,0 +1,732 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{5}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={A one-point capacity-clock characterization of three-dimensional loop-erased Brownian motion},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{A one-point capacity-clock characterization of three-dimensional
+loop-erased Brownian motion}
+\author{requirebuzz}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Abstract}\label{abstract}
+
+We characterize the three-dimensional loop-erased random walk scaling
+limit in the unit ball and in full space by a capacity-clock rule at a
+single observation point at a time. The rule uses only the escape
+probability from the current slit and the diagonal loss of the killed
+Green kernel. Its diagonal identities force a rank-one evolution for the
+full Green operator. A one-point martingale then recovers the Brownian
+occupation Laplace functional after independent loop decoration, giving
+uniqueness through the published Brownian recovery characterization.
+Existence follows from the nearest-neighbor lattice equations:
+supermartingale crossing bounds provide strong time compactness and
+prevent a quadratic defect in the limit. In the ball, a Whitney-shell
+argument proves finite absorption, a Gaussian upper tail for the
+terminal capacity, and convergence of the entire discrete capacity
+clock.
+
+\section{Definitions and theorem}\label{definitions-and-theorem}
+
+Let \(D\) be the open unit ball in \(\mathbb R^3\) or all of
+\(\mathbb R^3\). Brownian motion has generator \(\Delta/2\), lifetime
+\(\zeta\) at exit from \(D\) (infinite in the second case), and Green
+function \(G=G_D\); free-space normalization is \(1/(2\pi |x-y|)\).
+Capacity is relative to this Green function, so that the equilibrium
+measure of an interior compactum has mass equal to its capacity. Use
+simple continuous oriented curves from 0 to a single first exit on the
+sphere, or proper simple curves from 0 to infinity. Assume zero volume
+and use the strict capacity clock \(t=\operatorname{cap}_D(K_t)\) for
+the trace so far, up to terminal time \(T\); freeze the curve and trace
+thereafter if \(T\) is finite. In the whole space require \(T=\infty\).
+In the ball the theorem holds even if the candidate class allows
+\(T=\infty\) with convergence to the endpoint; the unique law actually
+has \(T<\infty\) a.s. The boundary point is ignored as a killing set.
+Write \(K_\infty\) for the completed trace. Use the usual augmentation
+of the curve filtration.
+
+For \(x\) off the trace set
+
+\[
+h_t(x)=P_x(\zeta\le T_{K_t}),\quad G_t=G_{D\setminus K_t},\quad R_t(x,y)=G(x,y)-G_t(x,y),\quad R_t(x)=R_t(x,x).
+\]
+
+Here the event in the whole space is never hitting \(K_t\). The finite
+diagonal means the continuous extension of the difference, not
+subtraction of infinities:
+\(R_t(x,y)=E_x[1_{\{T_{K_t}<\zeta\}}G(B_{T_{K_t}},y)]\). Set
+\(r_t(x)=-\partial_t h_t(x)\) using backward differences where the
+derivative exists and zero otherwise. The initial singleton is polar.
+
+\textbf{Theorem.} The scaling limit of 3D LERW is the unique such curve
+law with the following two properties for Lebesgue-a.e. fixed \(x\),
+almost surely:
+
+\[
+h_t(x)=1-\int_0^t r_s(x)\,ds,\qquad R_t(x)=\int_0^t r_s(x)^2\,ds. \tag{A}
+\]
+
+\[
+Y_t(x)=R_t(x)+h_t(x)r_t(x)\quad\text{has a true martingale version starting at }G(0,x). \tag{B}
+\]
+
+In (A) the identities hold at all times. In (B) equality of the formula
+and the version is required only almost everywhere in time, but the
+martingale itself is defined at all times, including after absorption.
+At freeze the formula reduces to \(R_T\). No conditional law at infinity
+or initial tip convention is stipulated. Below, we also derive the
+rank-one Green equation, a normalized tip interpretation, and the
+Laplace functional of the future loop occupation. In the ball the
+lifetime has a Gaussian upper tail, \(\mathbb P(T>s)\le C e^{-cs^2}\)
+for large \(s\), and the discrete lifetimes converge jointly with the
+capacity-parametrized paths. The existence proof uses the cubic lattice;
+uniqueness has no lattice assumption.
+
+\section{Off-diagonal rigidity from one-point
+data}\label{off-diagonal-rigidity-from-one-point-data}
+
+Use the Dirichlet Hilbert space with energy
+\(\mathcal E(f,f)=\frac12\int|\nabla f|^2\) and Dirichlet boundary at
+the outer boundary or infinity. Write \(e_t=1-h_t\) before absorption.
+Its energy is \(t\). Denote by \(P_t\) the orthogonal projection onto
+functions vanishing quasi-everywhere on \(K_t\). The standard Dirichlet
+principle gives \(G_tf=P_tGf\) for smooth compactly supported \(f\), and
+\(e_t\) is orthogonal to this subspace. Thus \(e_b-e_a\) lies in the
+range of \(P_a-P_b\) for \(a<b<T\), with squared energy \(b-a\), by
+nesting and \(e_t=1\) quasi-everywhere on \(K_t\). Cauchy--Schwarz gives
+
+\[
+\left(\int f(h_a-h_b)\right)^2 \le (b-a)\langle f,(G_a-G_b)f\rangle.
+\]
+
+Take smooth approximations of any real linear combination of point
+masses at finitely many points off the completed trace, using continuity
+of the kernel difference there. For two points \(x,y\) satisfying (A),
+sum the resulting positive-semidefinite inequalities over a refining
+equal partition. The outer products of the increments divided by lengths
+sum to the integral of the outer products of \((r_s(x),r_s(y))\):
+conditional averages on refining time intervals converge strongly in
+\(L^2\). The resulting positive-semidefinite remainder has both
+diagonals zero by (A); its cross element is zero. Consequently
+
+\[
+R_t(x,y)=\int_0^t r_s(x)r_s(y)\,ds. \tag{C}
+\]
+
+The argument is pathwise on the good spatial set of full measure, not a
+choice of a separate random exception for each interval. At finite
+absorption take increasing limits. Indeed \(h_t,R_t\) are continuous at
+finite times off the whole trace, including first arrival at the outer
+boundary: a new piece of diameter tending to zero contributes at most
+the probability to hit a small ball, and for \(R\) multiply by a bound
+on \(G(\cdot,y)\) on that piece by the strong Markov property. At
+infinite terminal time the terminal limits instead follow by monotone
+convergence of the hitting events: any hit in \(D\) of the completed
+trace is a hit of some finite prefix. For positivity, Alexander duality
+shows that a compact arc does not separate \(\mathbb R^3\); the sphere
+joined to an arc at a single endpoint has the same degree-two cohomology
+as the sphere, so its inside slit complement is also connected. In the
+ball a boundary ball away from the sole boundary endpoint is accessible,
+with positive probability along a tube avoiding the slit. In the whole
+space at finite capacity time the arc is compact, and Brownian motion
+can first reach a sufficiently remote ball along such a tube and then
+avoid the compact set forever with positive probability. Thus
+\(h_t(x)>0\) at every finite time off the completed trace, including
+after a finite absorption.
+
+\section{Change of potential and normalization at the
+tip}\label{change-of-potential-and-normalization-at-the-tip}
+
+Fix \(0\le V\in C_c^\infty(D)\) and set
+
+\[
+h_t^V(x)=E_x[1_{\{\zeta\le T_{K_t}\}}\exp(-\int_0^\zeta V(B_s)ds)] .
+\]
+
+As \(t\) increases, \(h_t^V\) decreases, more slowly than \(h_t\) in the
+sense of increments. The Markov property and expansion of the
+exponential from its last end give \(h_t-h_t^V=G_t(Vh_t^V)\). On \(L^2\)
+of a fixed bounded region containing the support define
+
+\[
+U_t=\sqrt V G_t\sqrt V,\quad b_t=\sqrt V h_t,\quad u_t=\sqrt V r_t,\quad c_t=(I+U_t)^{-1}b_t=\sqrt V h_t^V.
+\]
+
+The operators \(U_t\) are bounded, nonnegative and Hilbert--Schmidt,
+since the square of the free Green singularity is locally integrable. By
+(A),(B) and Tonelli, \(\int_0^H\|u_s\|^2ds=\int V R_H<\infty\) almost
+surely for all finite \(H\): the expectation of the right side is
+bounded by \(\int VG(0,\cdot)\) using a deterministic later time where
+(B) holds. By (C), \(U_0-U_t\) is absolutely continuous in trace norm.
+Therefore a.e.
+
+\[
+\dot b_t=-u_t,\quad \dot U_t=-u_t\otimes u_t,\quad q_t=1-\langle c_t,u_t\rangle,\quad \dot c_t=-q_t(I+U_t)^{-1}u_t. \tag{D}
+\]
+
+Here \(q\) is intrinsic to the past. It is a normalized harmonic
+response, not a presumed ordinary boundary value. Indeed let \(\mu_b\)
+denote equilibrium measure of \(K_b\) for \(a<b<T\). Its restriction off
+\(K_a\) satisfies \(G_a\mu_b=h_a-h_b\) by stopping the equilibrium
+potential at \(K_a\) (polar exceptional sets are harmless). Symmetry
+gives \(\int h_a\,d\mu_b=b-a\). Hence
+
+\[
+1-\frac{\int V h_a^V(h_a-h_b)\,dx}{b-a}
+=\frac{\int h_a^V\,d\mu_b}{\int h_a\,d\mu_b}\in[0,1]. \tag{E}
+\]
+
+Values on \(K_a\) are zero quasi-everywhere. This is a weighted average
+of \(h_a^V/h_a\) on the added slit. Its difference from the interval
+mean of \(q\) is bounded by
+\(\int V(h_a-h_b)^2/(b-a)\le\int_a^b\|u_s\|^2ds\). Both forward and
+backward shrinking intervals thus give \(q_t\) at every Lebesgue point
+before termination, with no choice of ambient mollifier; after freeze
+\(q=1\). In particular \(0\le q\le 1\). At \(a=0\), \(\mu_b/b\) tends
+weakly to unit mass at 0, and \(h_0^V\) is continuous. Hence the time
+average of \(q\) near 0 tends to \(h_0^V(0)\).
+
+\section{All soft probes from the one-point
+martingales}\label{all-soft-probes-from-the-one-point-martingales}
+
+For one good \(x\), write \(M\) for the martingale in (B) and
+\(\rho=(M-R)/h\). This is a càdlàg nonnegative version in the time-a.e.
+sense of \(r\). Product differentiation using (A) gives \(d\rho=dM/h\):
+the terms \(-\rho^2/h\) and \(+\rho^2/h\) cancel. Localize where \(h\)
+is bounded away from zero. Thus
+
+\[
+N_t(x)=h_t^V(x)\rho_t(x)+\int_0^t (-\dot h_s^V(x))\rho_s(x)\,ds
+\]
+
+is a local martingale. Since \(0\le-\dot h^V\le r\) a.e.,
+\(0\le N\le h\rho+R=M\). Domination on each finite interval proves it is
+a true martingale. Versions may be selected jointly measurably by
+right-hand time averages of the original \(Y\) formula and limits, since
+a càdlàg version recovers these limits at every time. Accordingly one
+may integrate with weight \(V\) by conditional Fubini. By (D), the
+resulting true martingale equals a.e. in time
+
+\[
+1-q_t+\int_0^t q_s\,dL_s,\qquad L_t=\int_0^t\langle u_s,(I+U_s)^{-1}u_s\rangle\,ds.
+\]
+
+This identity supplies a càdlàg version of \(q\), in \([0,1]\) by right
+continuity, with initial value \(h_0^V(0)\) by (E). Integration by parts
+shows that \(e^{-L_t}q_t\) is a bounded martingale. Moreover
+\(\int_0^\infty(1-q_t)dt\le\int V(x)dx\), by (A) and \(h_t^V\le1\). The
+Cesàro average of \(e^{-L_t}q_t\) therefore tends to \(e^{-L_\infty}\);
+this is also its martingale limit. In particular
+
+\[
+E[e^{-L_\infty}\mid\mathcal F_t]=e^{-L_t}q_t,\qquad E e^{-L_\infty}=E_0 e^{-\int_0^\zeta V(B_s)ds}. \tag{F}
+\]
+
+\section{Recovering Brownian occupation and the curve
+law}\label{recovering-brownian-occupation-and-the-curve-law}
+
+Let \(m_D\) be standard unrooted Brownian loop measure, the projection
+of the duration-\(v\) rooted bridge measure \(p_v^D(x,x)\,dx\,dv/v\)
+times the normalized bridge law. A bridge is killed upon leaving \(D\).
+We claim
+
+\[
+L_t=\int 1_{\{\ell\cap K_t\ne\varnothing\}}(1-e^{-\int_\ell V})\,dm_D(\ell). \tag{G}
+\]
+
+Write \(1-e^{-w}=\int_0^1 w e^{-\lambda w}d\lambda\). By cyclic
+rerooting and Tonelli the right side becomes the integral in \(\lambda\)
+of \(\int V(x)(G^{\lambda V}-G_t^{\lambda V})(x,x)\,dx\), with the
+difference taken inside the heat integral. Superscripts indicate
+Feynman--Kac killing; strong Markov makes this kernel difference finite
+and continuous off the trace, including across the diagonal. It is the
+diagonal integral of the positive trace class operator
+
+\[
+U_0(I+\lambda U_0)^{-1}-U_t(I+\lambda U_t)^{-1}
+=\int_0^t w_s\otimes w_s\,ds,\quad w_s=(I+\lambda U_s)^{-1}u_s.
+\]
+
+Indeed the Green resolvent identity gives the left side and
+differentiating gives the right. Equality of trace and diagonal integral
+follows by compressing first to compact subsets off the trace (Mercer's
+trace identity, or piecewise constant orthogonal projections and
+continuity), then exhausting the full-measure complement. Finally
+\(\int_0^1(I+\lambda U_s)^{-2} d\lambda=(I+U_s)^{-1}\) by the spectral
+theorem, proving (G). Monotone convergence also gives (G) at infinity:
+loops lie inside the domain and cannot touch just the outer endpoint.
+
+For an independent Poisson soup of intensity \(m_D\), sum the occupation
+measures of loops meeting \(K_\infty\). By (F),(G) this random measure
+has the Brownian occupation law. Laplace functionals on smooth
+nonnegative compactly supported potentials determine the law; local
+finiteness follows as well by taking small multiples of functions equal
+to one on any fixed compact set.
+
+To justify recovery of the whole set, not just the loops, every open
+ball meeting the interior trace contains a compact subarc of positive
+capacity, by strict capacity increase and subadditivity. Such a
+compactum \(A\) is hit by infinite loop mass inside the ball. Here are
+details. Cover \(A\) by grid cubes of side \(r\) for small \(r\), and
+put \(A_j=A\cap Q_j\) with closed cubes. From any point of \(Q_j\), the
+probability of ever hitting \(A_j\) is at least
+\(c\operatorname{cap}_{\mathbb R^3}(A_j)/r\) by the free equilibrium
+potential. The part after time \(Mr^2\) is at most
+\(C\operatorname{cap}_{\mathbb R^3}(A_j)/(\sqrt M r)\) by Gaussian
+convolution; the part after exiting a concentric cube of side \(Nr\) is
+bounded by \(C\operatorname{cap}_{\mathbb R^3}(A_j)/(Nr)\). Fix \(M,N\)
+large in this order. For duration between \(2Mr^2\) and \(3Mr^2\), roots
+in \(Q_j\), the killed heat kernel back from a hit before \(Mr^2\) in
+the enlarged cube is at least \(c_{M,N}r^{-3}\) by scaling and
+compactness. Integrate \(dx\,dv/v\) to get loop mass at least
+\(c'\operatorname{cap}_{\mathbb R^3}(A_j)/r\). Roots overlap only
+boundedly, enlarged cubes are inside the given ball, and the capacities
+sum to at least \(\operatorname{cap}_{\mathbb R^3}(A)>0\) (relative and
+free polarity coincide in the interior). This proves divergence.
+
+A countable basis now shows that the closure of the support of the soup
+occupation contains all of the arc; it equals the closed decoration
+including the arc. Take closure also at the sphere or infinity, as
+appropriate. The Brownian occupation has closed support equal to the
+closed Brownian range by continuity. Thus
+\href{https://arxiv.org/pdf/2612.24071}{Cai--Croydon--Li--Shiraishi,
+Theorem B and Lemma 7.1} give equality with the LERW limit in law.
+Simplicity, orientation and capacity time fix the parametrization. This
+proves uniqueness.
+
+\section{Exact discrete equations}\label{exact-discrete-equations}
+
+On \(\delta\mathbb Z^3\), \(\delta=1/m\), consider the ordinary
+chronological LERW of simple random walk killed at the first exterior
+vertex, or the transient infinite LERW. Write \(v_i\) for retained
+vertices, \(\mathcal F_i\) for the revealed prefix through \(v_i\), and
+\(K_i=\{v_0,\ldots,v_{i-1}\}\) \textbf{excluding} the current tip. Set
+\(a=\delta^2/3\), \(\alpha=a/\delta^3\). Let \(g_i\) equal \(\alpha\)
+times the Green visit matrix killed on \(K_i\) and the exterior; \(h_i\)
+is the probability of exit/escape without hitting \(K_i\). Extend the
+killed Green matrix and \(h_i\) by zero on \(K_i\); the escape value on
+the exterior is one. Write \(C_i\) for discrete capacity of \(K_i\),
+i.e.~equilibrium mass for \(g_0\). Until the walk ends define
+
+\[
+r_i(x)=\frac{g_i(x,v_i)}{h_i(v_i)},\quad R_i(x)=g_0(x,x)-g_i(x,x),\quad d_i=C_{i+1}-C_i.
+\]
+
+The denominator is positive because an escaping continuation exists.
+Single point sweeping and the Schur complement give
+
+\[
+d_i=\frac{h_i(v_i)^2}{g_i(v_i,v_i)},\quad h_i(x)-h_{i+1}(x)=r_i(x)d_i,\quad g_i(x,y)-g_{i+1}(x,y)=r_i(x)r_i(y)d_i. \tag{H}
+\]
+
+Indeed the hitting probability of \(v_i\) before prior killing is
+\(g_i(x,v_i)/g_i(v_i,v_i)\), and the residual equilibrium charge needed
+at \(v_i\) is \(h_i(v_i)/g_i(v_i,v_i)\). Its pairing with \(h_i\) gives
+the mass change, as in (E). Thus \(d_i\le 1/\alpha=3\delta\). A finite
+walk freezes at exit with \(r=0\); for infinite walks capacity diverges
+since arbitrarily many mutually far apart retained vertices have
+capacity growing without bound by the energy test on their uniform
+measure.
+
+The next vertex has conditional distribution proportional to
+\(p(v_i,y)h_{i+1}(y)\) by last exit from \(v_i\). Its normalizer is
+\(h_i(v_i)\alpha/g_i(v_i,v_i)\): there are \(g_i(v_i,v_i)/\alpha\)
+expected trials before killing. For \(x\ne v_i\), last exit also gives
+\(\sum_y p(v_i,y)g_{i+1}(y,x)=\alpha g_i(v_i,x)/g_i(v_i,v_i)\). Hence
+
+\[
+E[r_{i+1}(x)\mid\mathcal F_i]=r_i(x)1_{\{x\ne v_i\}},\qquad Y_i(x)=R_i(x)+h_i(x)r_i(x)\text{ is a martingale}. \tag{I}
+\]
+
+The second assertion follows from (H), since \(h_{i+1}(v_i)=0\). In
+particular \(r_i(x)\) is itself a nonnegative supermartingale. For later
+uniform integrability, \(Y_i(x)\) is exactly the conditional expected
+occupation density \(\alpha E[\#\{k<\zeta:S_k=x\}\mid\mathcal F_i]\) of
+the underlying walk. To see this, each previously erased return stack at
+\(v_j\), \(j<i\), has law proportional to the path weights of all
+\(v_j\)-to-\(v_j\) walks avoiding \(K_j\), including length zero; the
+final departing step counts the retained visit. Counting visits
+including the endpoint of this stack, splitting there and dividing by
+its total weight gives density \(g_j(v_j,x)g_j(x,v_j)/g_j(v_j,v_j)\),
+summing to \(R_i\). The remaining future is walk from \(v_i\)
+conditioned on escape from \(K_i\), giving \(h_i r_i\). Factorization
+follows by concatenating stacks followed by the prescribed jumps and
+future, each stack avoiding earlier vertices exactly as required by
+chronological loop erasure.
+
+\section{Hitting convergence and the capacity
+clock}\label{hitting-convergence-and-the-capacity-clock}
+
+The finite and whole-space natural-parametrization limits of
+Hernández-Torres, Li and Shiraishi
+\href{https://arxiv.org/pdf/2403.07256}{Theorems 1.7--1.8} give a
+Skorokhod coupling with uniform convergence and lifetimes in the ball,
+and locally uniform convergence in the whole space. The last exit
+segment in the ball may be truncated at the sphere. Cai, Croydon, Li and
+Shiraishi \href{https://arxiv.org/pdf/2612.24071}{Theorem B, Lemmas 2.6
+and 7.1} give a simple, proper, locally nonpolar limit carried by a
+Brownian range; in particular it is Lebesgue-null and avoids each
+deterministic point other than zero almost surely. A compact subarc away
+from both endpoints contains a neighborhood in the relative curve
+topology. Consequently every nontrivial interior increment contains a
+nonpolar compact portion. The continuum capacity is strictly increasing:
+equality for nested prefixes would force equality of equilibrium
+potentials by the energy identity in Section 2, contradicting the
+strictly positive escape probability on that new nonpolar portion.
+Continuity before exit follows by subadditivity and the vanishing
+capacity of a ball around a small new piece. In the whole space dilation
+invariance (by the full lattice scaling limit) and positive capacity
+imply infinite total capacity.
+
+There are two further inputs for the full lattice trace. Cai, Croydon,
+Li and Shiraishi
+\href{https://arxiv.org/pdf/2612.24071\#page=38}{Theorem 5.11} gives the
+following uniform-in-start local hittability event for the unit ball:
+for each sufficiently small fixed \(\epsilon\), then for all
+sufficiently fine meshes, except on an event of probability
+\(O(\epsilon^p)\), every test-walk starting vertex within \(\epsilon^2\)
+of the path hits it before moving \(\sqrt\epsilon\) with conditional
+probability at least \(1-\epsilon^\chi\). Here \(p>0\) is fixed and
+\(\chi>0\) may depend on \(p\). Cai, Li, Shiraishi and Xia
+\href{https://arxiv.org/pdf/2610.32821\#page=12}{Theorem 3.4} gives
+tightness of \(\sup_{\delta\le s\le1}s^d N_s\) for each \(\beta<d<2\),
+where \(N_s\) counts boxes hitting the interpolated trace. The
+first-scale event transfers by dilation to larger balls. In the whole
+space these estimates transfer locally from a ball of radius \(A\) by
+the discrete finite/infinite comparison cited in the proof of CCLS Lemma
+7.1: couple the prefixes through scale \(S\) with error \(O(S/A)\), and
+pay \(O(L/S)\) to exclude either trace returning to the enlarged
+observation ball of radius \(L\) after that scale. The return bound
+applies using the first exit of the underlying walk, which occurs no
+later than the chronological time of the retained exit vertex. Send
+\(S\), then \(A\), to infinity for fixed \(L\). On the good comparison
+event, both the neighborhood test and the box counts are determined by
+the common full traces within the enlargement. These inputs are used in
+probability only.
+
+For clarity, fix a natural-time cut at an interior point of the limit
+path (use a fixed fraction of total natural lifetime in the ball), or
+use the full trace in the ball. For a deterministic \(x\ne0\) and any
+approximants \(x_\delta\to x\), couple an independent probe walk from
+\(x_\delta\) with a Brownian motion from \(x\). Couple the probe
+independently of the joint curve coupling. The walk time step is
+\(a=\delta^2/3\). For the ball its exit time converges by regularity of
+the sphere and immediate exterior crossing. In the whole space, the
+probability that the probe visits a fixed ball of radius \(L\) after
+walk time \(H\) is \(O((L+\delta)/\sqrt H)\), uniformly for fine meshes
+and fixed initial point: apply the Green upper bound for hitting the
+ball at the position at time \(H\), and split the Gaussian heat-kernel
+estimate into distances below and above \(\sqrt H\). The Brownian
+analogue is identical. Truncate at a large time and let the time tend to
+infinity after the small-mesh argument.
+
+On compact time intervals, no spurious lattice contact is possible a
+fixed positive time before the first Brownian contact, by uniform
+convergence of the probes and of the cut prefixes. The same argument
+excludes hits on the event of no Brownian contact, up to exit or the
+time cutoff. For a hit, the first Brownian contact is not an endpoint of
+the cut: conditional on the whole independent arc each such point is
+polar. It is thus an interior point of the prefix, separated by positive
+distance from the closed later trace. In the whole space, to transfer
+this separation to the lattice tails, choose a large scale \(S\) so that
+the probability of return to the test window from the first retained
+exit of \(S\) is small, and then a deterministic natural time by which
+the limiting path has crossed \(S\) with high probability. Uniform
+convergence up to that time controls the intervening suffix.
+
+Here is the stopping-time detail for no missed hits and for convergence
+of the hitting positions. Cover possible first contacts by a countable
+collection of rational inner and outer ball pairs and rational time
+windows. The contact is in the interior of the inner ball and in the
+interior of its time window. The larger ball is inside the domain,
+disjoint from the later trace, and can be chosen with arbitrarily small
+diameter; the rational window can be arbitrarily short. In the
+full-trace ball case no suffix exclusion is needed. First take a finite
+subcollection covering all but an arbitrarily small probability of
+contacts subject to the spatial and time cutoffs. For small fixed
+\(\epsilon\), then fine lattice, each associated Brownian contact forces
+the lattice probe to approach within \(\epsilon^2\) of the whole lattice
+path inside its inner ball during its time window. Conditional on the
+lattice path, stop the probe at its first such approach for the
+specified ball and window, whether or not the corresponding
+Brownian-contact event occurs. The stopping test is now purely discrete
+and adapted. On the high-probability hittability event, the probability
+of a failure to hit before leaving the ball of radius \(\sqrt\epsilon\)
+about the approach vertex is at most \(\epsilon^\chi\). For small
+\(\epsilon\) this testing ball remains in the outer ball, where any
+contacted vertex belongs to the desired prefix. The mean scaled exit
+time from the testing ball is \(O(\epsilon+\delta^2)\) by the martingale
+for squared displacement; thus the successful hit occurs within a
+vanishing additional time in probability. The finite union bound and
+then exhaustion of the contact cover prove convergence in probability of
+the hit indicator and, on the hit event, of the hit time and position.
+No Markov property at the limiting contact or at the curve's
+natural-time cut has been used.
+
+The convergence just proved implies convergence in probability of
+\(h^\delta\), and of \(R^\delta\) by the strong Markov representation.
+Use the classical free lattice Green asymptotic away from the pole; the
+killed version follows by subtracting the expectation of free Green at
+exit, using convergence of probe exit times. These estimates are uniform
+for starting points away from the pole, including convergence to zero at
+sphere points for the killed Green, by immediate boundary crossing;
+sequential compactness gives uniformity on bounded sets. Truncate on
+events where the complete trace stays at a positive distance from \(x\)
+so that all hit rewards are uniformly bounded, and then remove the
+truncation. Conditional averaging over the probe is justified by bounded
+convergence on these truncations. These statements hold for every
+sequence \(x_\delta\to x\) and also for the full ball trace (only
+interior vertices are killed).
+
+At a preterminal cut choose a smooth compactly supported test \(\phi\)
+identically one on a neighborhood of the limit prefix, by a countable
+deterministic cutoff exhaustion on events of compact containment. With
+high probability it is then one on the lattice prefix. Discrete
+summation by parts gives \[
+C^\delta=\sum_z\delta^3(1-h^\delta(z))\,\frac{(I-P_{\rm rw})\phi(z)}a
+\ \longrightarrow\ \int(1-h)(-\Delta\phi/2)=\operatorname{cap}_D(K).
+\] Here \(P_{\rm rw}\) is the un-killed nearest-neighbor averaging
+operator acting on the compactly supported test, not the energy
+projection of Section 2. The limit follows from Taylor expansion and
+bounded convergence in probability of the spatially piecewise-constant
+potentials. Countably many dense cuts, continuity and strict
+monotonicity of the continuum clock give convergence of inverse clocks
+and of the stopped step paths on bounded capacity intervals. For the
+ball, the next section gives convergence of the terminal times. This and
+the small diameter of the final natural-time tail justify the same
+assertion through and after absorption. Monotonicity of \(h^\delta\) and
+\(R^\delta\) and continuity of their limits at the fixed probe give
+uniform convergence over bounded capacity intervals; the full-trace
+probe yields the terminal values. Step interpolation errors of the
+latter two processes are bounded by their largest jumps, which tend to
+zero by the same monotone squeeze.
+
+\subsection{Finite absorption and convergence of the entire ball
+clock}\label{finite-absorption-and-convergence-of-the-entire-ball-clock}
+
+We prove estimates for the underlying Brownian or lattice walk stopped
+on exiting the ball, whose trace contains the loop-erased trace (for the
+continuum use Brownian recovery, or CCLS Proposition 3.3). Put
+\(d(x)=1-|x|\). For a dyadic shell \(r\le d(x)\le2r\), choose a
+bounded-overlap cover by balls of radius \(c r\) centered inside the
+shell, \(c\) a small fixed constant. A geometric packing ensures that
+each ball of radius \(M r\) meets at most a fixed number of covering
+balls, uniformly in \(r\). Track successive entrances of the test path
+to the widened shell \(r/2\le d\le3r\); from each entrance point \(y\),
+run until leaving \(B(y,M r)\) or exiting the unit ball, and then wait
+for the next entrance if necessary. Each running segment visits only a
+bounded number of covering balls, and there are no such visits between
+segments. At each entrance, the conditional probability of exiting the
+unit ball before leaving \(B(y,M r)\) is at least a fixed \(p>0\). For
+Brownian motion this follows by scaling and crossing the supporting
+tangent plane in a bounded ball. For lattice walks with \(r/\delta\)
+large, it follows by the invariance principle on the \(r\) scale: use
+one of the six signed coordinate directions with outward component at
+least \(1/\sqrt3\), and a fixed small tube reaching beyond the tangent
+plane while staying in \(B(y,Mr)\). For bounded \(r/\delta\), force a
+bounded number of consecutive steps in that same coordinate direction.
+This proves the uniform bound in all cases, with \(M\) fixed
+sufficiently large. By the strong Markov property the number \(N_r\) of
+covering balls visited has a uniform geometric upper tail.
+
+Each covering ball has relative capacity at most \(C r\) using a smooth
+cutoff in its double, in both settings when \(r\) is larger than a fixed
+multiple of \(\delta\): the continuum energy is \(O(r)\) and the
+discrete energy is bounded by a constant times \(\delta^3/a\) times
+\(O((r/\delta)^3)\) squared gradients of size \(O(\delta^2/r^2)\). The
+remaining lattice layer of thickness \(O(\delta)\) is treated at scale
+\(\delta\) with a fixed enlargement of \(M\); each running segment sees
+only \(O(1)\) vertices, each of capacity at most \(3\delta\). Thus the
+capacity of the part of the trace at depth at most \(\eta\) is bounded
+by \(C\) times a sum of \(rN_r\) over dyadic \(r=O(\eta)\), and a final
+\(O(\delta)N_\delta\) lattice term. In particular its expected capacity
+is \(O(\eta+\delta)\) (with \(\delta=0\) for Brownian motion). Here
+capacity of a noncompact interior subset means the supremum over compact
+subsets. Subadditivity bounds every finite prefix by the same countable
+covering sum.
+
+In the continuum the uniform exponential moment of \(N_r\) and Jensen's
+inequality give a uniform exponential moment for the boundary-layer
+capacity divided by \(\eta\). The interior is contained in
+\(\overline B(0,1-\eta)\), whose relative capacity is
+\(2\pi(1-\eta)/\eta\) by the radial equilibrium potential. Taking
+\(\eta\) dyadic comparable to a sufficiently large constant divided by
+\(s\) gives \(\mathbb P(T>s)\le C e^{-cs^2}\) for large \(s\). In
+particular absorption occurs at finite capacity time. For convergence of
+entire lattice lifetimes, first fix \(\eta\), then choose a natural-time
+fraction sufficiently near one that the limiting tail lies at depth less
+than \(\eta/2\) with probability arbitrarily close to one. The coupled
+lattice tail then lies in the \(\eta\) band. Subadditivity and the
+expectation estimate bound its contribution to the lifetime in
+probability, uniformly for fine lattices. The preterminal cut capacities
+converge as above. Let \(\eta\) tend to zero. Compactness of the natural
+path and uniqueness of the boundary endpoint ensure that the union of
+preterminal prefixes exhausts all compact interior subarcs, as required
+for this convergence. \# Why there is no rank defect in the lattice
+limit
+
+Fix \(x\ne0\), choose a nearest lattice vertex \(x_\delta\), and extend
+\(r_i(x_\delta)\) constantly on each capacity interval, zero after
+termination. The initial means \(g_0(0,x_\delta)\) are bounded. By (I),
+the maximum inequality and the upcrossing inequality for nonnegative
+supermartingales give tight suprema and tight numbers of crossings of
+each rational interval \([p,q]\), \(0<p<q\), uniformly in the mesh.
+These bounds survive increasing changes of clock. Thus the functions
+\(r^\delta\) are tight in the \textbf{strong} \(L^2[0,H]\) topology.
+Indeed first bound the supremum by \(A\) with large probability. At any
+fixed rational mesh \(\epsilon>0\), keep the previous value until a
+change of at least \(3\epsilon\). Each change crosses some whole
+rational grid interval; downcrossings differ from upcrossings by at most
+one for each such interval. With high probability this step
+approximation has a bounded number of changes and uniform error at most
+\(3\epsilon\). Bounded step functions with boundedly many pieces are
+precompact in \(L^2\). Apply this construction at all dyadic error
+scales with summable exceptional probabilities to obtain total
+boundedness on a single high-probability set.
+
+By (H) the linearly interpolated escape and diagonal functions are
+exactly \(1-\int r^\delta\) and \(\int (r^\delta)^2\). Strong \(L^2\)
+convergence passes both identities. Every joint subsequential limit with
+the curve and its potentials thus satisfies (A), with the \(L^2\)
+component uniquely specified by \(-\dot h\). In the coupling above this
+implies convergence in probability in \(L^2\) (apply joint tightness
+also to the prescribed limiting potentials; all cluster laws are on the
+graph with the same derivative). Fubini gives (A) on a pathwise
+full-measure spatial set. This is the step for which weak convergence of
+capacity increments alone would not suffice.
+
+\section{Passing the true martingales without a pointwise integrability
+assumption}\label{passing-the-true-martingales-without-a-pointwise-integrability-assumption}
+
+For a nonnegative continuous compactly supported spatial test \(f\), the
+variables \(\sum_x \delta^3 f(x)Y_i(x)\) are conditional expectations of
+\(a\sum_{k<\zeta}f(S_k)\) by (I). Their expected squared maxima are
+uniformly bounded by Doob and the uniform second moment of the
+occupation integral. The latter follows by ordering the two visit times
+and using twice the uniform bound on expected occupation from every
+starting point, from \(g_0(x,y)\le C/(|x-y|+\delta)\). Here and below
+the squared moment bound may be taken as twice the square of that
+uniform mean bound.
+
+In the coupling, the time-space integrals of these tested step processes
+converge in probability on compact time intervals to the integrals of
+\(fY\). For \(h r\) this follows from LEB8 and
+\(\int_0^H h^\delta r^\delta ds\le1\) pointwise, using piecewise
+constant extension on spatial lattice cells, Fubini and bounded
+convergence in probability. For \(R^\delta\), on a fixed compact window
+we have
+
+\[
+0\le R^\delta(x)\le C/(\operatorname{dist}(x,K^\delta_{\rm full})+\delta).
+\]
+
+This follows from the hitting representation and the full-space Green
+bound. The volume in the window within distance \(s\ge\delta\) of the
+trace is at most a tight random constant times \(s^{3-d}\) by LEB7.
+Summing dyadic layers below radius \(\epsilon\) therefore gives integral
+at most a tight constant times \(\epsilon^{2-d}\) (enlarge the window
+slightly). Truncation and pointwise convergence now suffice, including
+for the limit by Fatou. Thus the tested time integrals converge also in
+\(L^1\) by the squared maximal bound; no assertion of a uniform second
+moment at a single observation point is needed.
+
+For each deterministic capacity time \(t\) the index with
+\(C_i\le t<C_{i+1}\), or the exit index after termination, is a stopping
+time in the revealed-vertex filtration: the next capacity is known at
+index \(i\). Optional sampling is valid for the tested martingale by the
+maximal bound. Take a bounded continuous cylinder function of the
+revealed step path at finitely many deterministic times through \(b\);
+the expectation of its product with the tested process is constant for
+later times. Integrate against time functions supported after \(b\) and
+pass to the limit by the preceding convergence. For the constant
+cylinder the expectation is \(\int f(x)G(0,x)dx\) by lattice Green
+convergence, the integrable singularity at zero being harmless.
+
+Take countable determining spatial tests, rational \(b\) and observation
+times, a countable determining algebra of continuous bounded cylinders
+and rational time intervals. Disintegrating first in space and then in
+time shows for almost all fixed \(x\) that \(E Y_t(x)=G(0,x)\) for a
+full set of times, and \(E[\psi Y_t(x)]\) is constant there for \(t>b\)
+for every such cylinder \(\psi\). On this full set, \(Y\) is adapted by
+backward differentiation. For two good times \(s<t\), cylinders through
+rational times strictly below \(s\) generate the raw filtration at \(s\)
+by continuity of paths, proving the martingale relation on good times.
+On each bounded interval choose a later good time \(H'\): the
+right-continuous regularization is the conditional expectation of
+\(Y_{H'}\) given the usual augmented filtration. It agrees with the raw
+conditional expectations almost everywhere in time: for bounded
+truncations of \(Y_{H'}\), discrepancies with the right-limit filtration
+can occur only at jumps of the monotone expected squared conditional
+prediction, hence at most countably many times. Then pass in \(L^1\).
+These versions agree on overlaps. The right average at time zero equals
+\(G(0,x)\) pathwise: \(1-h_t(x)=G\mu_t(x)\), \(\mu_t\) has mass \(t\)
+carried near 0, and \(R_t(x)\to0\). Averaging \(h r\) gives the same
+limit since \(h_t\to1\). This proves (B) including its deterministic
+initial value, completing existence.
+
+\section{Scope and external inputs}\label{scope-and-external-inputs}
+
+The paper uses the lattice hittability, box-counting, path-convergence,
+and terminal Brownian recovery theorems cited above as established
+inputs, not as new results. It neither constructs loop erasure as a
+measurable pathwise map of a given Brownian trajectory nor assumes or
+proves a single tip ratio along arbitrary ambient approaches. The
+martingale condition in the ball includes the absorbing extension.
+General domains and non-unit loop intensities are not covered. Novelty
+outside the cited immediate antecedents has not been certified.
+
+AI tools used: ChatGPT
+
+\end{document}

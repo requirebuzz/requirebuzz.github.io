@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cof}{\mathsf{COF}}
+\title{The arithmetical complexity of equal-entropy covers of sofic shifts}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed $d\ge2$, deciding whether a given $\Z^d$ sofic shift admits any shift-of-finite-type cover of equal topological entropy is $\Sigma^0_3$-complete. The hardness holds for nonempty shifts over a fixed visible alphabet and with entropy exactly $\log 2$. In dimension two the positive instances of the reduction admit uniformly finite-to-one covers, whereas every SFT cover of a negative instance has strictly larger entropy. The obstruction is a finite-volume rank bound on conditional resampling across a thin collar.
+\end{abstract}
+
+\section{The decision problem}
+Fix $d\ge2$. The input is a finite forbidden list for an SFT $S$ and a one-block map whose image is $X$. A cover means a surjective sliding block code from an SFT to $X$. The question is whether some such cover has the same entropy as $X$, not whether the input cover does. This is the decision problem associated to the equal-entropy question recorded in \cite[Problem 9.4]{HM}. The approximate-cover theorem of Desai \cite{Desai} does not decide attainment of the infimum. Throughout, logarithms are natural.
+\begin{theorem}
+The set of inputs with nonempty image and an equal-entropy SFT cover is $\Sigma^0_3$-complete under computable many-one reductions. The hardness reduction has fixed visible alphabet and $h(X)=\log 2$. In $d=2$ each positive instance in the reduction also has a uniformly finite-to-one SFT cover.
+\end{theorem}
+
+\section{Upper bound and the source problem}
+Whether a specified finite pattern is absent from a sofic shift is uniformly semidecidable: test whether it has a locally admissible preimage on each successively larger box. If it has one on every box, compactness gives a global preimage. Thus equality of two sofic languages, by comparing their c.e.\ sets of absent patterns, is $\Pi^0_2$. Nonemptiness is $\Pi^0_1$. For a nonempty sofic shift, entropy is uniformly upper semicomputable: for each fixed box, approximate its number of patterns from above by locally admissible preimages on larger boxes, and take the infimum over boxes of the normalized log counts. The infimum equals the entropy by tiling large boxes with copies of a given box and a negligible remainder. This also follows from \cite[Section 3]{HM}. If $u_i\downarrow u$ and $v_j\downarrow v$ are effective rational approximants, $u\le v$ is equivalent to
+\[
+\forall j,k\ge1\ \exists i\quad u_i<v_j+1/k.
+\]
+Consequently entropy equality is $\Pi^0_2$. Existentially quantifying the finite forbidden list and local map of a candidate cover proves the $\Sigma^0_3$ upper bound. A higher-block presentation makes an arbitrary sliding block code one-block without changing entropy.
+
+For completeness let $\cof=\{e:\mathbb N\setminus W_e\text{ is finite}\}$, with $W_e$ the standard c.e.\ sets. The definition gives $\cof\in\Sigma^0_3$. To reduce a predicate $\exists a\,\forall b\,\exists t\,R(i,a,b,t)$ with decidable $R$, at stage $s$ compute, for every $a\le s$, the largest $\ell\le s$ for which all $b<\ell$ have witnesses $t\le s$. Introduce marker $s$. Whenever the progress of $a$ increases, move all present markers numbered at least $a$ to fresh unused numbers exceeding $s$ (assign distinct fresh numbers); enumerate their former positions. At the end of the stage enumerate every unmarked number at most $s$. Fresh positions are chosen above the stage and all previously used fresh or enumerated positions. If some $a$ succeeds, markers of index at least $a$ move infinitely often, leaving only finitely many permanent positions. If all $a$ fail, each marker moves finitely often, giving infinitely many permanent positions. Every other number is eventually enumerated. This is the required uniform reduction to $\cof$.
+
+\section{Tile clocks and data}
+In dimension two, put $K_e=\{n\ge2:n-2\notin W_e\}$. The column clock (constant along each column) ranges over
+\[
+(L_sL_m^{n-2}L_eR_sR_m^{n-2}R_e)^{\mathbb Z},\qquad n\in K_e,
+\]
+with every shift of each word, and also the following limit configurations: the constants $L_m,R_m$ and all shifts of the two one-junction configurations with middle junctions $L_eR_s$ and $R_eL_s$, between the corresponding constant tails. The row clock (constant along each row) ranges over the shifts of
+\[
+(TM^{m-1}B)^{\mathbb Z},\qquad m\in K_e,
+\]
+together with the constant $M$ and all shifts of the one-junction configuration with junction $BT$ between constant $M$ tails. Limit configurations are included even when $K_e$ is finite.
+
+These one-dimensional clock subshifts are uniformly effectively closed. For a word of length $j$, all patterns contributed by sizes above $j+2$ occur in the listed limit configurations. Among the remaining finitely many candidate sizes, a word outside the limit language is forbidden as soon as all those which could contain it are excluded by $W_e$.
+
+We use Durand--Romashchenko--Shen \cite[Theorem 1]{DRS}: the vertical constant extension of an effectively closed one-dimensional subshift is a one-block image of a two-dimensional SFT. For uniformity, combine the horizontal clocks with an extra visible track: take all pairs from clock $e$ and a shift of $(10^e)^{\mathbb Z}$; then add every pair whose extra track has at most one $1$, with no restriction on its clock track. This is one effectively closed subshift. Indeed a finite word containing two $1$'s has only finitely many compatible clock indices (each period divides their distance), and failure at each candidate index is semidecidable. Words with at most one $1$ are all allowed by the additional track. Apply the theorem once to this subshift, hard-code the resulting finite presentation, and for a specified $e$ constrain the extra track to the finite-period SFT given by $(10^e)^{\mathbb Z}$. Forgetting the extra track then gives exactly clock $e$. The same construction for the row clock is rotated. Thus the reduction does not require computing $K_e$ or extracting a uniform program from an existential version of the realization theorem.
+
+Each site carries a data bit and a mark bit. A mark $1$ is permitted only at column $L_s$ and row $T$. If either clock is a limit configuration, there is no other visible constraint. If both clocks are finite-period, require $n=m$. The clocks then partition the plane into tiles of width $2n$ and height $n+1$. For a tile let $x,y\in\{0,1\}^N$ be its left and right data, with $N=n(n+1)$. The corner mark $0$ requires $x\ne y$; mark $1$ requires $x=0^N$ and imposes no condition on $y$. Call the resulting visible system $X_e$.
+
+Here are finite rules for realizing $X_e$ as an SFT image. Take a disjoint union of three modes, encoded by a globally constant auxiliary symbol. In each limit mode enforce the appropriate limit clock through its finite directed graph (one may stay forever in either constant tail or cross the prescribed finite junction once), use the other clock's realization, and impose only mark placement. In the remaining mode superimpose the two clock SFTs. Adjacent clock symbols determine every tile boundary locally. Enforce the following constraints inside tiles only; at infinite clocks apply the same local constraints wherever their boundary instructions make sense. Such extra restrictions do not affect the union's image, since those images already occur in the limit modes.
+\begin{enumerate}
+\item On top and west tile edges, put a diagonal signal equal to one at the upper left corner and zero elsewhere. Away from these two edges copy from the north-west predecessor. A cell with signal one must satisfy \emph{row $B$ if and only if column $R_s$}. On a finite tile this forces equality of the numbers of steps to row $B$ and to column $R_s$, namely $m=n$. Conversely the diagonal from the corner to their meeting point satisfies the rules.
+\item Copy the corner mark through each finite tile with a locally constant auxiliary bit; when it is one require zero in its left half. When it is zero, attach a witness to a coordinate of inequality, as follows.
+\item Select exactly one row, and exactly one column in each half. A selection is a track with states before, selected and after, with allowed transitions before-to-before, before-to-selected, selected-to-after and after-to-after; prohibit after at the initial edge and before at the terminal edge. Row states are constant horizontally, and column states vertically, within each relevant tile or half. Copy the selected-column indicator of the upper left half diagonally: use those indicators on the upper left half, zeros on the upper right half and the rest of the west edge, and north-west copying elsewhere. At the bottom right half compare with the right selected-column indicator. The downward travel is $n$ steps, so this requires the same column coordinate in the two halves. A common auxiliary bit on the tile specifies the left selected bit, and the right selected bit is required to be its complement.
+\end{enumerate}
+All these conditions are finite-neighborhood conditions: in particular their edge tests use clock symbols, including $R_s$ as the first column of the right half. For both clocks finite the rules are equivalent to the visible conditions, and choices of witnesses in different tiles are independent. The two limit modes cover all remaining claimed visible points. This proves the uniform sofic presentation.
+
+\section{Entropy and finite-clock covers}
+Write $s=2^N$. A tile has exactly $s(s-1)+s=2^{2N}$ allowed words including its mark. Thus its full word count is the same as that of unconstrained data on its $2N$ sites. A square of side $j$ has $\exp(O(j))$ clock patterns, since there are only two one-dimensional clock words to specify. In a limit mode, marks have at most $O(j)$ candidate positions, because at least one clock contributes at most one eligible row or column. For both finite clocks of size $n\ge j$, there are only $O(1)$ candidate mark positions. For $2\le n<j$, count complete tiles by the exact rule; the bits of the remaining sites contribute at most two possibilities per site. The only excess above this per-site bound is one mark per cut tile, and at most $O(j/n+1)$ tiles are cut. Taking the union over the at most $j$ small sizes changes the log count by at most $\log j$. Hence $h(X_e)\le\log 2$, and the reverse inequality follows by using both constant limit clocks and arbitrary data.
+
+If $K_e$ is finite, each matched finite-clock component is itself an SFT: prescribe its finite periods and check the whole finite tile locally. The limit modes use only clocks from a finite union of periodic orbits and one-junction shifts. Each admits a finite graph presentation with uniformly finitely many lifts per visible word on the entire line: use separate finite cycles for the phases of each finite-period component and a deterministic path between two distinct constant-tail states for each junction. Constants have only finitely many extra lifts from duplicated tail states. Copy the hidden clock states in the perpendicular direction. Their number of square patterns is $\exp(O(j))$, so these auxiliary clock states add no entropy per site. The data and marks are carried unchanged. The finite union of these SFTs, distinguished by a global mode, is a uniformly finite-to-one cover of entropy $\log 2$.
+
+\section{Infinite clocks: an unavoidable entropy increase}
+Suppose $K_e$ is infinite. Let $Y\to X_e$ be any one-block SFT cover after recoding; its alphabet is $D$ and its forbidden supports have $\ell^\infty$ diameter at most $r$. Fix a large $n\in K_e$ and fix matched periodic clocks of size $n$. In boxes aligned with this grid put the independent uniform law on the $2^{2N}$ words in each full tile. Every such law extends to the full plane. For each sampled visible box pattern choose one global lift and let $Z$ be its restriction to the box. Its entropy is exactly the visible entropy, as the factor is one-block and the lift was chosen deterministically. Take square boxes with side a multiple of $6n(n+1)$.
+
+Inside these boxes select one tile in each $3$-by-$3$ block of tiles, keeping one tile between the selected tiles and the box boundary. Take the left half $L_i$ of each selected tile; its outside collar $T_i$ of width $r$ is disjoint from all left halves for sufficiently large $n$. Let $C$ be the box outside the selected left halves. Conditional on $Z_C$, retain it and resample each left half independently and uniformly from the finite set allowed by its collar. This produces a new random pattern $Z'$ in the language of $Y$: use a global extension of $Z_C$ and replace the interiors, which have no joint forbidden support. Write $U_{i,t}$ for the uniform permitted filling law at collar $t$. Conditional entropy and subadditivity give the lower bound
+\[
+H(Z')-H(Z)\ \ge\
+\sum_i\mathbf E\,D_{\rm KL}\!\left(
+ {\cal L}(Z_{L_i}\mid Z_C)\,\middle\|\,U_{i,Z_{T_i}}\right).
+\]
+Each summand is also the divergence of the two joint laws on $(Z_C,Z_{L_i})$, since their $C$ marginals agree.
+
+To bound a summand, classify the resulting visible outcomes by left and right data $(x,y)$ with corner mark zero and group all other outcomes into a single extra event. In the original law the matrix of the first events is $P=2^{-2N}(J_s-I_s)$. The new block matrix is a sum of at most $|D|^{|T_i|}$ rank-one terms: given the collar, the resampled left half, including its mark, depends on that collar alone and is independent of the rest. For fixed $r$ the collar has $O_r(n)$ sites, so take $n$ so large that the new matrix $P'$ has rank less than $s=2^N$. Its right null vector of Euclidean norm one then implies
+\[
+\sum_{x,y}|P_{xy}-P'_{xy}|\ \ge\ \sigma_{\min}(P)=2^{-2N}.
+\]
+Indeed the entrywise $\ell^1$ norm dominates the operator norm and the singular values of $J_s-I_s$ are $s-1,1,\ldots,1$. By monotonicity of relative entropy under grouping and Pinsker's inequality, each summand is at least $2^{-4N}/2$. The number of selected halves per unit area tends to $1/(18N)$. Thus $h(Y)\ge \log 2+2^{-4N}/(36N)$ and no equal-entropy cover exists.
+
+For $d>2$, take the independent product of layers over the extra coordinates; all rules remain finite and the entropy per site is unchanged. For the negative cases apply the same finite-box proof to the product of a chosen tile with a cube of side $n$ in the extra coordinates, selecting separated boxes of that shape and synchronizing the clocks for the test law. The left-data block matrix is now $2^{-2N n^{d-2}}(J_s-I_s)^{\otimes n^{d-2}}$; use corner mark zero in every layer in that event. Its least singular value is $2^{-2Nn^{d-2}}$, the collar contains $O_r(n^{d-1})$ sites, and the number of rows is $2^{Nn^{d-2}}$. This gives a positive entropy increase at fixed $n$. For positive cases take the layer product of the two-dimensional equal-entropy covers; no finite-to-one assertion for this product is needed. The map $e\mapsto X_e$ is thus the claimed reduction from $\cof$.
+\begin{thebibliography}{9}
+\bibitem{DRS} B. Durand, A. Romashchenko and A. Shen, \emph{Effective closed subshifts in 1D can be implemented in 2D}, arXiv:1003.3103 (2010), Theorem 1.
+\bibitem{HM} M. Hochman and T. Meyerovitch, \emph{A characterization of the entropies of multidimensional shifts of finite type}, Ann. of Math. 171 (2010), 2011--2038, Problem 9.4.
+\bibitem{Desai} A. Desai, \emph{Subsystem entropy for $\mathbb Z^d$ sofic shifts}, Indag. Math. (N.S.) 17 (2006), 353--369.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

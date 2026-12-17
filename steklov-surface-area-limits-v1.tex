@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\DeclareMathOperator{\dist}{dist}
+\title{Insertion and Persistence of Steklov Eigenvalues under Normal-Graph Convergence}
+\author{requirebuzz}
+\date{Private prepublication draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a smooth bounded connected Euclidean domain be approached by smooth normal graphs converging uniformly with convergence of surface area. We characterize all pointwise limits of the ordered Steklov eigenvalues: each old eigenvalue strictly below the accumulation ceiling must remain with its multiplicity, and there are no other restrictions. The construction combines thin outward protrusions and oscillating caps, and gives strong convergence of the height in every Sobolev space $W^{1,p}$ with $p<2(d-1)$. For a nonball the approximation can preserve both volume and surface area exactly.
+\end{abstract}
+
+\section{Statement and context}
+Write $S=(\sigma_0,\sigma_1,\ldots)$ for the ordinary Euclidean Steklov spectrum of a bounded connected smooth domain $\Om\subset\RR^d$, $d\ge2$, in increasing order with multiplicities and $\sigma_0=0$. A small normal graph means a boundary displaced by a smooth scalar height $f$ in a tubular neighborhood, bounding the domain $\Om_f$ with the same inner core. Put $D=d-1$.
+\begin{theorem}\label{main}
+Let $a_0\le a_1\le\cdots$ be a sequence of finite nonnegative real numbers and set $a_\infty=\sup_i a_i$, possibly infinite. The following are equivalent:
+\begin{enumerate}
+\item For some smooth heights $f_n\to0$ uniformly we have
+$|\partial\Om_{f_n}|\to|\partial\Om|$ and
+$\sigma_i(\Om_{f_n})\to a_i$ for every $i$.
+\item $a_0=0$ and each eigenvalue of $S$ strictly below $a_\infty$ occurs among the $a_i$ at least with its multiplicity in $S$.
+\item The approximation in (1) can also be achieved with $f_n\to0$ strongly in $W^{1,p}(\partial\Om)$ for each $1\le p<2D$.
+\end{enumerate}
+If $\Om$ is not a ball, the approximating domains in (3) can have exactly the same volume and boundary area as $\Om$. For a ball the two exact equalities force balls, by the isoperimetric inequality. In particular, for a divergent sequence the possible limits are exactly the ordered multiset unions of $S$ and any locally finite nonnegative multiset.
+\end{theorem}
+Prior work on stability includes \cite{BGT,FL}. The oscillating caps are related to the use of boundary homogenization to obtain weights \cite{BN,KL}, and the thin protrusions to effects of narrow necks \cite{BHM}. The construction here uses vanishing total extra surface area while allowing one prescribed additional eigenvalue per protrusion. The endpoint $p=2D$ is not considered in this paper.
+
+\section{Persistence without a graph assumption}
+\begin{lemma}
+Suppose bounded connected Lipschitz domains $\Om_n$ in a fixed ball satisfy
+$|\Om_n\triangle\Om|\to0$ and $|\partial\Om_n|\to|\partial\Om|$.
+For every eigenvalue $\lambda$ of $\Om$, each neighborhood of $\lambda$ contains at least its full multiplicity of eigenvalues of $\Om_n$ for all sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Take a smooth compactly supported vector field $N$ in the tubular neighborhood, of norm at most one, equal to the outward normal on $\partial\Om$. The divergence theorem gives
+\[
+\int_{\partial\Om_n}(1-N\cdot\nu_n)
+ =|\partial\Om_n|-\int_{\Om_n}\operatorname{div}N\longrightarrow0.
+\]
+Since $|\nu_n-N|^2\le 2(1-N\cdot\nu_n)$, the normals converge in this integrated sense. Multiplying by a fixed smooth scalar test function and applying the divergence theorem to its product with $N$ gives weak convergence of the boundary measures. For any $v\in H^1(\Om_n)$, integrate $\operatorname{div}(xv^2)$ and use Young's inequality and the common radius bound. This bounds its squared volume norm by a fixed constant times $\int_{\Om_n}|\nabla v|^2+\int_{\partial\Om_n}|v|^2$.
+   
+Extend an orthonormal boundary basis $u_j$ of the $\lambda$-eigenspace smoothly to the common ball. Its residual on $\Om_n$ against $v$ is
+\[
+-\int_{\Om_n}v\Delta u_j+
+\int_{\partial\Om_n}v(\nabla u_j\cdot\nu_n-\lambda u_j).
+\]
+It tends to zero in the dual of the energy-plus-boundary-mass norm. Indeed the volume factor vanishes on $\Om$ and is bounded elsewhere; for the boundary factor replace $\nu_n$ by $N$ using the preceding estimate and then use weak measure convergence for the squared continuous residual. The boundary Gram matrices of the restricted $u_j$ tend to the identity, and their energy-plus-mass Gram matrices tend to $(1+\lambda)I$.
+
+In the energy-plus-mass Hilbert space let $T_n$ represent the boundary mass by the Riesz theorem. Compactness of the trace on each fixed Lipschitz domain makes $T_n$ compact; its nonzero eigenvalues are $(1+\sigma_i(\Om_n))^{-1}$. The residual is $(I-(1+\lambda)T_n)u_j$ in this representation. If the spectral projection corresponding to a fixed neighborhood of $\lambda$ has rank below its multiplicity, choose a unit vector in the span of the restricted $u_j$ orthogonal to that spectral projection. Its residual is bounded below by a strictly positive constant from the spectral theorem (the eigenvalue zero of $T_n$ causes no difficulty), contradicting the residual estimate and convergence of the Gram matrices.
+\end{proof}
+
+Uniform normal-graph convergence gives convergence in symmetric difference. If $\lambda<a_\infty$, choose a fixed index $M$ with $a_M>\lambda$. The lemma forces the required number of approximating eigenvalues below index $M$ into each small interval around $\lambda$. Taking their finite-list limits proves (2); the limit at index zero is zero by connectedness.
+
+\section{A finite insertion}
+Fix positive targets $\lambda_1,\ldots,\lambda_m$, with repetitions allowed, and take disjoint normal charts centered at distinct boundary points. The metric at each chart center is Euclidean and differs in operator norm by $O(|x|+|s|)$, with $s$ signed normal distance and $x\in\RR^D$. For $t\downarrow0$ put
+\[
+r=t^2|\log t|,\quad \mu=r^D/t,\quad
+Y=\{(y,z):0<z<1,\ |y|<2-z\}.
+\]
+In each chart add $(x,s)=(ry,tz)$ for $(y,z)\in Y$ and join across the open base. Equivalently the height is $t$ for $|x|\le r$, decreases linearly to zero for $r\le |x|\le2r$, and vanishes elsewhere. Denote the resulting Lipschitz domain by $\Om_t$. Put
+\[
+S_D(z)=\omega_D(2-z)^D,\qquad
+c_D=\left(\int_0^1S_D(z)^{-1}\,dz\right)^{-1}.
+\]
+For a one-dimensional profile $v$ with $v(0)=0$, weighted Cauchy--Schwarz gives
+$\int_0^1 S_D|v'|^2\ge c_D|v(1)|^2$, with equality for
+$v(z)=v(1)c_D\int_0^z S_D^{-1}$.
+
+First put a boundary weight on each cap, with density $w_{j,t}$ in $y$ coordinates. Choose a nonnegative smooth function $\psi$ compactly supported in the unit ball and with integral one. Assume positive densities, bounded above and below at fixed $t$, with $w_{j,t}/\mu\to(c_D/\lambda_j)\psi$ uniformly; leave all other boundary mass ordinary. The weighted spectrum converges to the direct sum of $S$ and the inserted values, as we now prove.
+
+\paragraph{Compactness and lower bound.}
+For a sequence $U_t$ with bounded energy plus mass, Poincar\'e's inequality with trace on an unchanged open patch of $\partial\Om$ gives bounded restrictions in $H^1(\Om)$. After extraction these restrictions converge weakly there to $u$ and strongly in boundary $L^2$. The omitted apertures have vanishing measure, so the old mass converges to $\int_{\partial\Om}|u|^2$. On a protrusion put $v_t(y,z)=\sqrt{\mu}\,U_t(ry,tz)$. Its energy is comparable, with relative factors tending to one, to
+\[
+(t/r)^2\int_Y|\nabla_y v_t|^2+\int_Y|\partial_z v_t|^2.
+\]
+The squared bottom trace norm is bounded by the integral of $|U_t|^2$ over the old aperture times $C/t$. For $D\ge2$ the fixed trace bound in $L^{2D/(D-1)}$ makes that integral $O(r)$ by H\"older; for $D=1$ the $L^8$ trace bound makes it $O(r^{3/4})$. Both quotients by $t$ tend to zero. Poincar\'e with the bottom trace on the fixed Lipschitz $Y$ gives an $H^1(Y)$ bound. Thus $v_t$ converges subsequentially weakly in $H^1$ and strongly in boundary $L^2$ to a function only of $z$, as $r/t\to0$ and sections are connected. This function has zero bottom value; let its cap value be $b_j$. The cap mass tends to $(c_D/\lambda_j)b_j^2$. The side mass is at most $C(t^2/r)\|v_t\|^2_{L^2(\partial Y)}=o(1)$, since side area is $O(tr^{D-1})$ in the fixed coordinates. The limit inferior of protrusion energy is at least $c_Db_j^2$. Hence the limiting mass and lower energy form are
+\[
+M(u,b)=\int_{\partial\Om}|u|^2+\sum_j(c_D/\lambda_j)|b_j|^2,\qquad
+E(u,b)=\int_\Om|\nabla u|^2+\sum_jc_D|b_j|^2.
+\]
+
+\paragraph{Recovery and min--max.}
+For smooth $u$, extend it smoothly through the boundary, then in each protrusion add $\mu^{-1/2}b_j c_D\int_0^{s/t}S_D^{-1}$. This correction vanishes at the base and belongs to $H^1$ across the join. Its energy tends to $c_D|b_j|^2$ and its rescaled trace gives the desired mass; the smooth extension contributes a vanishing amount there. The construction is linear and suffices for old eigenfunctions. Min--max on the lifts of the first $k+1$ eigenvectors of the direct sum gives the upper bound at index $k$. For the lower bound, extract limits of the first $k+1$ mass-orthonormal eigenvectors along a subsequence realizing the lower limit. The upper bound controls energy; mass convergence and polarization give orthonormal limiting vectors. The lower energy inequality for their linear combinations and min--max prove the lower bound. Thus all collisions and multiplicities are included.
+
+\section{Ordinary surface area and smooth graphs}
+At fixed $t$ wrinkle each cap in its interior by replacing height $t$ by
+\[
+t+\frac{a_j}{tn}\psi(x/r)\sin(nx_1),\qquad a_j=\frac{\pi c_D}{2\lambda_j},
+\]
+where $n\to\infty$. Holding $t$ fixed, the $x$-gradient is
+$(a_j/t)\psi(x/r)\cos(nx_1)e_1+O_t(n^{-1})$. The rank-one determinant identity for the graph metric and periodic averaging give weak-* convergence of the cap density to
+\[
+r^D J(ry,t)\frac1{2\pi}\int_0^{2\pi}
+[1+(a_j/t)^2\psi(y)^2g^{11}(ry,t)\cos^2\theta]^{1/2}\,d\theta .
+\]
+Here $J$ is the tangential area factor and $g^{11}$ the inverse tangential metric component. Averaging holds first against continuous tests and then against $L^1$ tests by the uniform density bound at fixed $t$. The average absolute cosine is $2/\pi$; multiplying the integrand by $t$ and letting $t\to0$ gives uniform convergence, so these densities satisfy the required cap normalization.
+
+For fixed $t$, interpolate the oscillatory vertical displacement into a collar of depth $n^{-1/2}$ and make it zero beyond. Its vertical derivative perturbs one by $O_t(n^{-1/2})$, and tangential derivatives are bounded at fixed $t$; the maps are therefore uniformly bi-Lipschitz for $n$ large. Pulled-back energies converge on each fixed $H^1$ vector and agree with the original off shrinking collars. Compact trace gives norm convergence of the mass forms: products of traces of vectors in a bounded $H^1$ ball are precompact in $L^1$, and the densities are uniformly bounded and converge weak-*. For a bounded-energy sequence weakly convergent in $H^1$, the energy lower bound follows first away from any fixed collar and then from shrinking the collar. An unchanged boundary patch gives a uniform $H^1$ bound by energy plus mass. Min--max as above proves convergence at each fixed index to the weighted spectrum at fixed $t$.
+
+Smooth the Lipschitz heights at fixed $t,n$ by local convolution, enlarging their disjoint supports only slightly. They converge uniformly, with bounded gradients and almost everywhere gradient convergence. Pull these graphs to the original fixed Lipschitz domain by vertical interpolation on a fixed collar. The coefficients of the energies then converge boundedly almost everywhere and are uniformly elliptic. Dominated convergence gives convergence on fixed vectors; multiplication by their positive square roots sends weakly convergent gradients to weakly convergent gradients after transformation, by testing and dominated convergence. Compact trace treats the masses. Min--max again gives convergence at each fixed index. The support has area $O(r^D)$, heights $O(t)$ and slopes $O(t/r+1/t)=O(1/t)$ after sufficiently local smoothing. Thus $r^Dt^{-p}\to0$ for $p<2D$ proves strong convergence of the heights. The area formula supplies convergence of surface area. The geometry stays connected by the tubular graph construction.
+
+\section{Exact constraints and arbitrary lists}
+If $\Om$ is not a ball, its signed mean curvature is not constant on the full boundary. Indeed, each connected constant-mean-curvature component is a sphere by Alexandrov's theorem, and an inner sphere has the opposite sign from the outer sphere. Choose two disjoint small patches with different mean-curvature averages and nonnegative smooth bumps on them. The two vectors of first variations of volume and area, given by the integrals of the bumps and of mean curvature times the bumps up to a common sign convention, are linearly independent. Reserve these patches outside the protrusions. Their two displacement coefficients correct the two geometric errors exactly by the inverse function theorem, since the errors tend to zero and the changes on the reserved patches do not depend on the protrusions. The corresponding ambient maps are $C^1$-close to the identity, so energies and masses change by factors tending to one; min--max preserves all bounded spectral limits. This proves the finite insertion result with exact constraints.
+
+Finally, under (2), for each $N$ match as many entries of $a_0,\ldots,a_N$ as possible to equal entries of $S$ with their multiplicities. Keep the unmatched entries as targets. Every old entry strictly below $a_N$ has already been matched; surplus old ties at $a_N$ do not change the first $N+1$ entries. Replace unmatched zero targets by positive targets at most $1/(N+1)$; sorting perturbs each of those entries by at most that amount. Use the finite insertion construction with spectral error at most $1/(N+1)$ on this prefix and both the uniform height norm and the $W^{1,p_N}$ height norm at most $1/(N+1)$, where $p_N\uparrow2D$. This selection works also when the ceiling is finite or zero, and the reserved correction patches may be held fixed. H\"older's inequality gives the required convergence for each fixed $p<2D$. This proves (3) and completes the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{BGT} D. Bucur, A. Giacomini and P. Trebeschi, \emph{\(L^\infty\) bounds of Steklov eigenfunctions and spectrum stability under domain variation}, Theorem 4.1, \url{https://cvgmt.sns.it/paper/4268/}.
+\bibitem{FL} A. Ferrero and P. D. Lamberti, \emph{Spectral stability of the Steklov problem}, \url{https://arxiv.org/abs/2103.04991}.
+\bibitem{BN} D. Bucur and M. Nahon, \emph{Stability and instability issues of the Weinstock inequality}, \url{https://arxiv.org/abs/2004.07784}.
+\bibitem{KL} M. Karpukhin and J. Lagac\'e, \emph{Flexibility of Steklov eigenvalues via boundary homogenisation}, \url{https://arxiv.org/abs/2207.02816}.
+\bibitem{BHM} D. Bucur, A. Henrot and M. Michetti, \emph{Asymptotic behaviour of the Steklov problem on dumbbell domains}, \url{https://arxiv.org/abs/2007.04844}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

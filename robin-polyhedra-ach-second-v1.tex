@@ -1,0 +1,321 @@
+\documentclass[11pt]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{lmodern}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\aff}{aff}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\R}{\mathbb R}
+\title{Nonconvex superlevel sets for small Robin parameters on convex polyhedra}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the second conjecture of Andrews, Clutterbuck and Hauer:
+on a bounded convex polyhedron that is not an orthogonal product of
+circumsolids, the first Robin eigenfunction has a nonconvex superlevel set
+for every sufficiently small positive Robin parameter. The same assertion
+holds for Robin torsion. In the first-order Neumann problem, a subquadratic
+mode at a codimension-two face already gives nonconvexity. If no such mode
+occurs and the face normals are consistent, an integrated subharmonicity
+argument removes all higher-codimension boundary singularities and forces
+the Neumann solution to be quadratic.
+\end{abstract}
+
+\section{Statement and the first-order problem}
+A \emph{circumsolid} is a convex polytope with a ball, in its affine
+span, tangent to every facet. A product below is taken in mutually
+orthogonal subspaces, up to Euclidean isometry. Write $\nu$ for the outward
+unit normal on a facet. The Robin condition is
+$\partial_\nu z+\alpha z=0$.
+
+\begin{theorem}\label{thm:main}
+Let $\Omega\subset\R^d$, $d\ge2$, be a bounded open convex polyhedron with
+nonempty interior. If $\Omega$ is not an orthogonal product of
+circumsolids, there is $\alpha_0(\Omega)>0$ such that, for each
+$0<\alpha<\alpha_0(\Omega)$, the positive first Robin eigenfunction and the
+Robin torsion function each have a nonconvex superlevel set.
+Here the torsion function solves $-\Delta T_\alpha=1$ in $\Omega$
+with the Robin condition.
+\end{theorem}
+
+For the eigenfunction and $d\ge3$ this is Conjecture~2 in
+\cite[Section~10]{ACH}. Theorem~1.3 of that paper covered dimension two
+and the higher-dimensional case with inconsistent normals at a boundary
+point. We treat the remaining case by avoiding a sign analysis of all
+possible modes at faces of codimension three or higher.
+
+Set $\mu=|\partial\Omega|/|\Omega|$. The compatible Neumann problem
+\begin{equation}\label{eq:neumann}
+ \Delta v=-\mu\quad\text{in }\Omega,\qquad
+ \partial_\nu v=-1\quad\text{on }\partial\Omega
+\end{equation}
+has a weak $H^1$ solution, unique up to constants. We first show that if
+$v$ is quasiconcave, meaning all its superlevel sets in $\Omega$ are
+convex, then it is quadratic. By \cite[Corollary~8.3]{ACH}, quadraticity
+of a solution of \eqref{eq:neumann} characterizes exactly the stated
+products. For the nonproducts we obtain three interior points $x_-$,
+$x_+$ and their midpoint $x_0$ such that
+\begin{equation}\label{eq:witness}
+ v(x_0)<\min\{v(x_-),v(x_+)\}.
+\end{equation}
+
+\section{Tangent cones and codimension-two faces}
+At a boundary point $b$ the domain agrees, after translating by $b$,
+with its tangent cone $\Gamma_b$ inside a small ball. Say that the
+normals at $b$ are \emph{consistent} if there is a vector $p$ with
+$p\cdot\nu_i=-1$ for every facet through $b$. We use the homogeneous
+Neumann expansion in \cite[Proposition~4.4]{ACH} and the cone estimates
+in \cite[Theorem~9.1 and Lemma~9.2]{ACH}. In local coordinates, this gives
+\begin{equation}\label{eq:exp}
+ v(b+x)=c-\frac{\mu}{2d}|x|^2+\widehat w(x)+\sum_{\beta>1}w_\beta(x).
+\end{equation}
+Here $\widehat w$ is harmonic, homogeneous of degree one, and has
+normal derivative $-1$ on the cone faces; $w_\beta$ is harmonic,
+homogeneous of degree $\beta$ and has zero Neumann data. Terms of a
+given degree are grouped. The homogeneous spectrum is discrete, has
+no degrees in $(0,1)$, and degree-one homogeneous Neumann solutions
+are linear. In dimension two these statements follow directly from
+the angular Neumann spectrum on an interval of length at most $\pi$.
+The radial exponent of a spherical eigenvalue $\Lambda$ is the
+nonnegative root of $\beta(\beta+d-2)=\Lambda$. Orthogonality of the
+spherical modes controls tails in $L^2$ on smaller cone balls; interior
+harmonic estimates then also control their derivatives on compact sets
+in the open cone after rescaling.
+
+If the normals are inconsistent, $\widehat w$ is nonlinear. There is an
+interior point $z$ with $\widehat w(z)\ne0$ and $D^2\widehat w(z)\ne0$:
+otherwise analyticity makes the nonzero Hessian vanish identically.
+By harmonicity $D^2\widehat w(z)$ has a positive direction $\xi$.
+Homogeneity gives $D^2\widehat w(z)z=0$ and
+$\nabla\widehat w(z)\cdot z=\widehat w(z)$. Adding a multiple of $z$
+to $\xi$ makes it perpendicular to the gradient without changing the
+positive second derivative. A short segment with this direction has
+both endpoint values strictly larger than its midpoint value.
+Scaling the segment into $\Omega$ and using \eqref{eq:exp} yields
+\eqref{eq:witness}. Hence we may assume consistency at every point.
+Then subtracting a consistent linear function makes the degree-one
+term homogeneous Neumann, so $\widehat w(x)=p\cdot x$ for a
+consistent vector $p$.
+
+Fix a point in the relative interior of a codimension-two face. Its
+cone is a planar wedge of angle $\theta\in(0,\pi)$ times the full
+tangential space $\R^{d-2}$. A homogeneous Neumann mode of degree
+$\beta\in(1,2)$ is independent of the tangential variables:
+each tangential derivative is a homogeneous Neumann mode of degree
+$\beta-1\in(0,1)$. For the weak Neumann assertion, take tangential
+difference quotients on a smaller cone ball. Translation in these
+directions preserves the cone faces. The difference quotients are
+uniformly bounded in $L^2$ by the original $H^1$ norm, and radial
+Caccioppoli estimates bound their gradients on a still smaller ball.
+Their weak $H^1$ limits satisfy the homogeneous Neumann identity.
+Thus the spectral exclusion of degrees in $(0,1)$ applies.
+
+Use a complex coordinate $z$ in the normal plane, with the positive
+real axis along the interior bisector and
+$-\theta/2<\arg z<\theta/2$. If such a mode is nonzero then
+$\theta>\pi/2$, $\beta=\pi/\theta$ and
+$w_\beta(z)=C\,\operatorname{Im} z^\beta$, by the two angular Neumann
+conditions. The normal-plane projection of $p$ is a nonzero vector
+along the bisector: its two normal components on the wedge faces
+are equal to $-1$. Thus the imaginary-axis unit vector $e$
+is perpendicular to $p$. With $z=s e^{i\varphi}$,
+\[
+ D^2w_\beta(z)[e,e]
+  =-C\beta(\beta-1)s^{\beta-2}\sin((\beta-2)\varphi).
+\]
+If $C\ne0$, this has both signs in the wedge. Choose $z$ with positive
+value, interpreted in the full cone with tangential coordinate zero.
+As $r\downarrow0$, at $b+rz$ the gradient tends to $p$ and the Hessian,
+multiplied by $r^{2-\beta}$, tends to $D^2w_\beta(z)$.
+Projecting $e$ perpendicular to the actual gradient preserves the
+positive second derivative for small $r$. Again short segments give
+\eqref{eq:witness}. Consequently, if $v$ is quasiconcave, the
+$(1,2)$ modes vanish at every relative interior point of every
+codimension-two face.
+
+\section{Integrated control near each face}
+We use the following Euclidean Neumann estimate:
+\begin{equation}\label{eq:reilly}
+ \|D^2H\|_{L^2(U)}\le \|\Delta H\|_{L^2(U)}
+\end{equation}
+for a weak homogeneous Neumann solution on a bounded convex
+polyhedron $U$ with $\Delta H\in L^2(U)$. In a smooth convex domain,
+integration by parts writes the difference between the squared
+right and left sides as the integral of the second fundamental form
+on the tangential gradient, which is nonnegative. Approximate the
+polyhedron from inside by a smooth convex exhaustion. On each
+domain solve the Neumann problem with the restricted Laplacian
+right-hand side after subtracting its mean, and fix the solution's
+mean to zero. Smooth approximation of the datum gives the estimate
+for its $L^2$ value on each smooth domain. The convex Poincar\'e
+inequality with constant bounded by a multiple of the diameter,
+the energy estimate and the Hessian estimate give uniform $L^2$
+bounds for the functions and their first and second derivatives.
+Extend each of these fields by zero separately; in a weak limit
+interior tests identify the derivatives. Testing the weak
+Neumann identities with restrictions of smooth ambient functions
+identifies the limiting weak solution on $U$, by density on a
+Lipschitz polyhedron. The mean corrections tend to zero, since the
+original datum has mean zero. Uniqueness up to constants and weak
+lower semicontinuity give \eqref{eq:reilly}.
+
+Let $S$ be the relative interior of a face of codimension $k\ge2$,
+and fix a compact subset of $S$. The tangent cone and a positive
+lower bound on the cone-ball radius are common there. With all
+normals consistent, and all subquadratic modes absent on the
+codimension-two strata, define $\gamma=1$ if $k=2$ and otherwise
+choose $0<\gamma\le1$ such that the homogeneous spectrum has no
+exponents in $(1,1+\gamma)$. At $b$ in the compact subset, put
+\[
+ h(x)=v(b+x)-c+\frac{\mu}{2d}|x|^2-p\cdot x .
+\]
+Here $c$ and $p\cdot x$ are the constant and degree-one terms
+of \eqref{eq:exp}; $h$ is homogeneous-Neumann harmonic. The remainder
+satisfies, uniformly for such $b$,
+\[
+ \int_{\Gamma_b\cap B_{4r}}|h|^2\le C r^{d+2+2\gamma}.
+\]
+Indeed, subtract the quadratic part and one common consistent
+linear function on the fixed stratum and use a fixed-radius cone
+ball; the starting $L^2$ norms are uniformly bounded. Removing the
+constant and degree-one spherical projections leaves the displayed
+remainder. Integrating the orthogonal expansion radially, all
+remaining degrees are at least $1+\gamma$, giving the displayed
+scaling. Caccioppoli yields
+$\int_{\Gamma_b\cap B_{2r}}|\nabla h|^2\le C r^{d+2\gamma}$.
+Multiply by a radial cutoff equal to one on $B_r$ and zero
+outside $B_{2r}$. Its normal derivative vanishes on the cone
+faces. The product, extended by zero to the rest of $\Omega$ in
+the translated coordinates, is an admissible homogeneous Neumann
+function. Its Laplacian is $2\nabla\chi\cdot\nabla h+h\Delta\chi$,
+with squared $L^2$ norm bounded by $Cr^{d-2+2\gamma}$. Applying
+\eqref{eq:reilly} and restoring the quadratic term gives
+\begin{equation}\label{eq:ball}
+ \int_{\Omega\cap B_r(b)}|D^2v|^2\le Cr^{d-2+2\gamma}.
+\end{equation}
+
+Write $F=(1+|D^2v|^2)^{1/2}$ (Frobenius norm), and let
+$\rho=\operatorname{dist}(\,\cdot\,,\aff S)$. Covering a
+compact tangential portion of $S$ by $O(r^{-(d-k)})$ balls of
+radius comparable to $r$ and using Cauchy--Schwarz in
+\eqref{eq:ball} gives
+\begin{equation}\label{eq:tube}
+ \int_{\{\rho<r\}}F\le Cr^{k-1+\gamma}.
+\end{equation}
+The integral is over the tube projecting to that compact portion
+inside $\Omega$. It is $O(r^2)$ when $k=2$ and $o(r^2)$ when $k>2$.
+The local ball estimate at each boundary point, together with smoothness
+in the interior and local reflection at open facets, also gives
+$F\in L^1(\Omega)$ by a finite cover.
+
+\section{Removal of boundary strata and rigidity}
+All Hessian components are harmonic in the interior because
+$\Delta v$ is constant. The chain rule and Cauchy--Schwarz yield
+\begin{equation}\label{eq:subharmonic}
+ \Delta F\ge Q,\qquad
+ Q=\frac{|D^3v|^2}{(1+|D^2v|^2)^{3/2}}\ge0.
+\end{equation}
+Across an open facet, subtract an affine function with normal
+derivative $-1$ and extend evenly. The extended function satisfies
+the same constant-Laplacian equation and is smooth there. Its Hessian
+changes by orthogonal conjugation under reflection; thus $F$ is even
+and $\partial_\nu F=0$ on the facet. Green's identity proves
+\begin{equation}\label{eq:test}
+ \int_\Omega \phi Q\le\int_\Omega F\Delta\phi
+\end{equation}
+for smooth nonnegative tests on the closure avoiding the
+codimension-two and higher faces, with zero normal derivative
+on the facets.
+
+Inductively permit tests to meet faces of codimension $k$, but not
+higher. A test whose support avoids higher-codimension faces sees
+only disjoint sufficiently narrow $\rho$-tubes of the codimension-$k$
+faces, projecting to compact subsets of their relative interiors.
+Indeed $\aff S\cap\overline\Omega=\overline S$, and closures of these
+faces and nonincident facets can meet only on the excluded skeleton.
+On any facet incident to $S$, the gradient of the distance to
+$\aff S$ is tangent to the facet: it is proportional to the normal
+projection of $x-b$ onto $(\aff S-b)^\perp$, and the facet normal is
+in this perpendicular space and annihilates $x-b$. Thus cutoffs in
+$\rho$ preserve zero facet-normal derivatives on the support of
+the test. Use the product of one cutoff for each such face.
+
+For $k\ge3$, use a cutoff rising from zero to one on $r<\rho<2r$,
+with gradient $O(r^{-1})$ and Laplacian $O(r^{-2})$.
+The cross terms
+$\int F(2\nabla\chi\cdot\nabla\phi+\phi\Delta\chi)$
+are $o(1)$ by \eqref{eq:tube}. For $k=2$, $\log\rho$ is harmonic
+away from the affine plane. Let $L=|\log r|$ and set
+\[
+ \chi=\zeta\big((\log\rho+2L)/L\big),
+\]
+with a smooth $[0,1]$-valued transition $\zeta$, zero for arguments
+at most zero and one for arguments at least one. On $r^2<\rho<r$,
+$|\nabla\chi|\le C/(L\rho)$ and
+$|\Delta\chi|\le C/(L^2\rho^2)$. On each dyadic annulus
+$\rho\asymp s$, the mass of $F$ is $O(s^2)$ by \eqref{eq:tube}.
+Summing the errors gives $O(r/L)$ for the gradient and $O(1/L)$
+for the Laplacian. Derivatives of distinct cutoffs do not interact
+on the support of the test.
+
+Apply the induction hypothesis to the cut-off test.
+Nonnegativity gives Fatou's lemma on the left; the error estimates
+and $F\in L^1$ give convergence on the right. This proves
+\eqref{eq:test} on every successive stratum. At the final step
+take $\phi=1$. Then $\int_\Omega Q=0$; smoothness in the interior
+gives $D^3v=0$ throughout $\Omega$. Thus $v$ is quadratic.
+The rigidity theorem of Andrews--Clutterbuck--Hauer
+\cite[Corollary~8.3]{ACH} now gives the desired product
+characterization, completing the proof of \eqref{eq:witness}
+on a nonproduct.
+
+\section{Passage to positive Robin parameters}
+Normalize the first eigenfunction $u_\alpha$ to volume average one,
+and write $\lambda_\alpha$ for its eigenvalue. For torsion set
+$Z_\alpha=\mu\alpha T_\alpha$; for the eigenfunction set
+$Z_\alpha=u_\alpha$. In each case put
+$W_\alpha=(Z_\alpha-1)/\alpha$. The boundary condition becomes
+$\partial_\nu W_\alpha=-1-\alpha W_\alpha$.
+
+For the eigenfunction the volume average of $W_\alpha$ is zero,
+$-\Delta W_\alpha=(\lambda_\alpha/\alpha)(1+\alpha W_\alpha)$, and
+the constant Rayleigh test gives $0\le\lambda_\alpha\le\mu\alpha$.
+The weak energy identity is
+\[
+ \int_\Omega|\nabla W_\alpha|^2+\alpha\int_{\partial\Omega}W_\alpha^2
+ =\lambda_\alpha\int_\Omega W_\alpha^2-\int_{\partial\Omega}W_\alpha .
+\]
+By Poincar\'e and the trace bound this gives uniform $H^1$ control
+for sufficiently small $\alpha$. Testing the original eigenfunction
+equation with the constant gives
+$\lambda_\alpha/\alpha=|\Omega|^{-1}\int_{\partial\Omega}Z_\alpha
+\to\mu$.
+For torsion $-\Delta W_\alpha=\mu$, and testing with the constant
+gives zero boundary average. The same energy identity has right
+side $\mu\int_\Omega W_\alpha$ because the boundary average vanishes.
+The Poincar\'e inequality with boundary average fixed to zero yields
+uniform $H^1$ control in this case as well.
+
+Every weak limit in either case solves \eqref{eq:neumann}; its
+constant is fixed by the specified volume or boundary mean.
+Interior elliptic estimates applied on nested interior balls give
+local uniform convergence to that solution. The strict inequalities
+in \eqref{eq:witness} are unchanged by constants, and hence persist
+for $W_\alpha$ for all sufficiently small positive $\alpha$. Both
+normalizations are positive affine transformations of the original
+solutions. This proves Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{1}
+\bibitem{ACH}
+B.~Andrews, J.~Clutterbuck and D.~Hauer.
+\newblock Non-concavity of the Robin ground state.
+\newblock \emph{Cambridge Journal of Mathematics} \textbf{8} (2020),
+243--310. \href{https://arxiv.org/abs/1711.02779}{arXiv:1711.02779}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
