@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm{d}}
+\title{Uniqueness and the leakage threshold in the Swiss cheese variational problem}
+\author{requirebuzz}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify minimizers of the Swiss cheese variational problem for every normalized deviation parameter in $(0,1)$ and every dimension $d\ge 2$. In dimensions $d\ge 5$, the three thresholds of van den Berg, Bolthausen and den Hollander coincide: at and below a single critical parameter the original problem has a unique nonnegative minimizer modulo translations, whereas above it the infimum is not attained. Allowing mass to escape to infinity gives a single nonzero profile even there, with an explicit retained mass. The rate is continuously differentiable through the transition. In dimensions $d\ge 3$, the unique relaxed profile yields a tube conclusion for the low-range simple random walk, including the leakage regime.
+\end{abstract}
+
+\section{The variational problem}
+Write, for real $v$ on $\R^d$,
+\[
+ K(v)=\int|\nabla v|^2,\quad M(v)=\int v^2,\quad
+ X(v)=\int(1-e^{-v^2}),\quad D(v)=M(v)-X(v).
+\]
+In the last expression the integrand $v^2-1+e^{-v^2}$ is used if $M$ is not known to be finite. For $0<u<1$ put $\chi(u)=\inf\{K(v):M(v)=1,\ X(v)\le u\}$, over $H^1(\R^d)$. The relaxed constraints on a finite or countable family $(v_i)$ are $\sum_i M(v_i)\le1$, $\sum_i D(v_i)\ge1-u$; its energy is $\sum_i K(v_i)$. Families with infinite energy need not be considered, and zero members are omitted.
+
+\begin{theorem}\label{main}
+The relaxed and original infima agree. The relaxed optimum has exactly one nonzero component, unique among nonnegative profiles up to translation, and with $D=1-u$.
+For $2\le d\le4$ it always has unit mass. If $d\ge5$, there is a number $u_c\in(2/d,1)$ such that its mass is $1$ for $u\le u_c$, and $(1-u)/(1-u_c)$ for $u>u_c$. In the latter range the original infimum is not attained.
+
+In $d\ge5$ the constrained problem $D(v)=1$ in $\dot H^1(\R^d)$ has only one orbit of local energy minimizers, modulo translation and sign. The thresholds $u_d^*, u_d^-,u_d^+$ of \cite[Theorem~5, (1.17)]{BBH} all equal $u_c$. For $u\ge u_c$, $\chi(u)=\nu_d(1-u)^{(d-2)/d}$, where $\nu_d=\min_{D=1}K$. In every dimension $\chi$ is $C^1$ on $(0,1)$ and real analytic away from the possible interior transition.
+\end{theorem}
+
+\section{A dual variational parameter}
+For $d\ge3$, set $p=d/(d-2)$ and, for $0<a<1$, set
+\[
+ A(a)=\sup_{K(v)=1}\{D(v)-(1-a)M(v)\}
+     =\sup_{v\ne0}\frac{aM(v)-X(v)}{K(v)^p}.
+\]
+The equivalence follows by dilation of space. We include $a=1$ only when $d\ge5$ and then allow homogeneous Sobolev functions. The supremum is positive by testing a large multiple of a compactly supported function; it is finite by the Sobolev inequality, since the positive part of $a s^2-1+e^{-s^2}$ is bounded by $C_a |s|^{2p}$. At $a=1$, the bound uses $2p<4$. Approximation in $\dot H^1$ gives the same supremum if one starts with compactly supported smooth functions at $a=1$, by continuity of $D$ in $L^{2p}$.
+
+A maximizing sequence may be taken nonnegative and radial decreasing by rearrangement; after rearrangement one restores $K=1$ by spatial dilation, which cannot lower a positive quotient. For $a<1$ the mass is uniformly bounded, also locally uniformly in $a$, from $D(v)\le\epsilon M(v)+C_\epsilon \|v\|_{2p}^{2p}$ for every $\epsilon>0$. The radial bound $v(r)\le C r^{-(d-2)/2}$ follows from $K=1$ and Sobolev. On bounded sets local compactness gives strong $L^2$ convergence along a subsequence and hence convergence of the $D$ integrals there. Outside large balls $D$ is bounded by a constant times $v^4$; the radial bound makes this contribution uniformly small, using the mass bound when $a<1$ and the $L^{2p}$ bound when $a=1$. Thus $D$ converges, and the mass is lower semicontinuous when it enters the objective. The limit gives a positive numerator, and its energy is $1$: a smaller energy would give a larger quotient. This proves attainment.
+
+Differentiating the quotient at an extremal $w$ yields
+\[
+ -\Delta w=(pA(a))^{-1}g_a(w),\qquad
+ g_a(s)=s(a-e^{-s^2}).
+\]
+After dilation, $U(x)=w(\sqrt{pA(a)}\,x)$ solves $-\Delta U=g_a(U)$. Using $|g_a(s)|\le C|s|$, local elliptic estimates iterated from the Sobolev exponent give boundedness and continuity, and uniform decay at infinity follows from vanishing local $L^{2p}$ norms there. Sign is no restriction: the absolute value is also an extremal, so the strong maximum principle gives positivity of any nonnegative one and constant sign of any real one.
+
+\section{Uniqueness of the profiles}
+For $a<1$ the positive radial solution is unique and its radial linearization has no zero mode, by \cite[Theorem~1.1]{ASW}. In fact $g_a'(0)<0$, the sole positive zero $b=\sqrt{-\log a}$ is simple, and the primitive is positive for large $s$. The logarithmic derivative
+\[
+ \frac{s g_a'(s)}{g_a(s)}=1+\frac{2s^2}{a e^{s^2}-1}
+\]
+is below $1$ for $0<s<b$ and decreases strictly on $s>b$, since $a e^x(1-x)-1<0$ for $x=s^2>0$. This verifies the five hypotheses. The same verification applies in dimension two.
+
+For clarity, symmetry of arbitrary positive extremals follows by moving planes. In $d\ge3$ the positive part of the divided difference across the reflection plane, on the set where the difference is positive, is bounded by $V(U)=\sup_{0\le s\le U}(g_a'(s))_+$. For $a<1$ it vanishes where $U$ is small. At $a=1$ it is bounded by $3U^2$, which belongs to $L^{d/2}$ because $U$ is bounded and belongs to $L^{2p}$, and $d\ge5$. Testing with the positive part $h$ of the difference gives
+\[
+ \|\nabla h\|_2^2\le C\|V(U)\mathbf1_{\{h>0\}}\|_{d/2}\|\nabla h\|_2^2.
+\]
+This starts the plane in the far half-space. At a finite stopping plane a strict inequality between the reflected profiles would make $\{h>0\}$ small on each bounded set for nearby planes, while the tail of $V(U)$ is small; the same estimate would continue the plane. A plane cannot move indefinitely because $U$ tends to zero in both directions. In $d=2$, $a<1$, move the term $(1-a)h$ to the left; the residual coefficient is bounded by $3U^2\in L^2$ and one uses $H^1\hookrightarrow L^4$. This yields symmetry and strict radial monotonicity about a point.
+
+At the endpoint $a=1$, consider any real local minimizer of $K$ subject to $D=1$ in $\dot H^1$, $d\ge5$. The functional $D$ is $C^2$, since $|g_1'(s)|\le C|s|^{2p-2}$ and the associated continuous substitution map goes from $L^{2p}$ to $L^{d/2}$. Its derivative on the radial variation $v$ is positive. Lagrange multipliers therefore give $-\Delta v=c g_1(v)$ with $c>0$ by testing with $v$. If $v$ changes sign, the constrained second variation is strictly negative on the span of its positive and negative parts before imposing tangency: both diagonal terms are negative, with no cross term, since
+\[
+ s g_1'(s)-g_1(s)=2s^3e^{-s^2}.
+\]
+The two-dimensional span meets the codimension-one tangent space nontrivially, a contradiction. The preceding symmetry argument now applies after choosing the sign.
+
+The resulting radial solution, after dilating to $c=1$, is fast decaying. From $U(r)=O(r^{-(d-2)/2})$ and
+\[
+ -r^{d-1}U'(r)=\int_0^r t^{d-1}g_1(U(t))\dd t,\qquad 0\le g_1(U)\le U^3,
+\]
+one bootstraps an exponent $\gamma>1$ to $3\gamma-2$ when $3\gamma<d$. Equality gives $O(r^{2-d}\log r)$ and then integrability of the displayed integral; otherwise $3\gamma>d$ is reached after finitely many steps. The integral tends to a finite positive limit, so $r^{d-2}U(r)$ tends to a positive finite constant. In particular $U\in L^2$.
+
+To apply \cite[Theorem~4.1]{Tang}, $g_1$ is positive and increasing on $(0,\infty)$. Let $F(s)=\int_0^s g_1(t)\dd t$. The sign condition in that theorem is a single change from negative to positive of $(F/g_1)'-(d-2)/(2d)$. With $x=s^2$, multiplication by $2x(e^x-1)^2$ gives
+\[
+ (1+2x/d)(e^x-1)^2+x(e^x-1)-2x^2e^x.
+\]
+Its first possibly nonzero coefficients in the basis $x^k/k!$, for $k=3,4,5$, are $-3+12/d$, $-6+48/d$, $-5+140/d$. All coefficients from $k=6$ onward are positive, since they equal
+\[
+ 2^k-2 + (2k/d)(2^{k-1}-2)+k-2k(k-1).
+\]
+The first coefficient is negative for $d\ge5$, and there is only one transition of sign in the coefficient sequence (ignoring zeros). Dividing by the first positive power shows strict increase from a negative limit to a positive limit, with one zero. Tang's theorem therefore gives uniqueness among radial fast-decay profiles. Attainment gives existence, and the spatial dilation to $D=1$ is unique. This proves the assertion about all local minimizers, not only global minimizers.
+
+\section{Matching the parameter to the deviation}
+Let $w_a$ denote the nonnegative centered optimizer with $K=1$. Write $M_a=M(w_a)$ and $u(a)=X(w_a)/M_a=a-A(a)/M_a$. This lies in $(0,a)$. The compactness argument above, applied while $a_j\to a$ in the interior, gives continuity of $M_a$: the $D$ integrals converge and the values $A(a_j)$ converge by convexity, so the mass terms converge as well. Comparing optimizers at two parameters shows $A'(a)=M_a$ and
+\[
+ M_{a_1}(a_2-a_1)< A(a_2)-A(a_1)<M_{a_2}(a_2-a_1)
+ \quad (a_1<a_2).
+\]
+The inequalities are strict because a common optimizer would give the same two distinct coefficients of $s$ and $se^{-s^2}$ in its Euler--Lagrange equation, which is impossible. Thus $M_a$ and $u(a)$ are strictly increasing, and $u(a)\to0$ as $a\downarrow0$.
+
+In $d\ge5$, $A(a)\uparrow A(1)$ by testing with $w_1$. Since $D(w_a)\le A(1)$, comparison with $w_1$ gives $M_a\le M_1$. The same compactness and endpoint uniqueness yield $M_a\to M_1$ by Fatou, and $u_c=1-A(1)/M_1$. Testing the endpoint equation with $w_1$ gives $p A(1)=\int w_1^2(1-e^{-w_1^2})<M_1$, hence $u_c>2/d$. The unique local and global minimizer of the original $D=1$ problem has mass $M_1/A(1)=1/(1-u_c)$. Substitution into all three infimum/supremum definitions in \cite[(1.17)]{BBH} identifies the thresholds.
+
+In $d=3,4$, boundedness of $M_a$ as $a\uparrow1$ would give an endpoint maximizer in $H^1$ by the compactness argument (then $A(1)<\infty$, by testing each fixed $H^1$ profile before taking the supremum). But $v_t(x)=t v(t^{2/(d-2)}x)$ preserves $K$, and $D(v_t)$ decreases strictly with $t$ for any nonzero $v$ in these dimensions. This follows from $p\ge2$ and
+\[
+ (y-1+e^{-y})/y^2=\int_0^1 (1-s)e^{-sy}\dd s .
+\]
+So there is no endpoint maximizer, $M_a\to\infty$, and $u(a)\to1$ by the bound $D(w_a)\le\epsilon M_a+C_\epsilon$.
+
+For every admissible family, including countable ones by absolute convergence of the mass and $D$ sums, we have
+\[
+ a-u\le\sum_i[D(v_i)-(1-a)M(v_i)]
+ \le A(a)\sum_i K(v_i)^p
+ \le A(a)\Big(\sum_i K(v_i)\Big)^p.
+\]
+If $u=u(a)$, spatial dilation normalizing $M(w_a)$ to one attains equality. For $u>u_c$ take $a=1$ and dilate $w_1$ to $D=1-u$; this gives equality and the stated mass. Since $p>1$, equality forces exactly one profile. In the leakage regime, dilate the profile slightly to make $D>1-u$ while $M<1$, then approximate by a compactly supported function and adjoin a disjoint broad bump of the missing mass. The bump has energy tending to zero and nonnegative $D$. Sending the perturbation to zero proves equality of the two infima. A mass-one minimizer in this regime would contradict the equality characterization.
+
+\section{Two dimensions and regularity}
+For $d=2$ first minimize in the relaxed single-component problem. Rearrangement, the radial estimate $v(r)\le C/r$ from $M\le1$, and $D(v)\le v^4/2$ give uniform tail smallness for $D$ and local compactness. This gives a minimizer. Its constraint is saturated by amplitude reduction. If its mass were less than one, a slight amplitude reduction followed by spatial dilation to unit mass would still give $D/M>1-u$, by continuity, and decrease the energy, since in two dimensions spatial dilation preserves $K$. For any countable admissible family some component has $D/M\ge1-u$, by the weighted average and $\sum_iM(v_i)\le1$. Dilating this component to unit mass preserves its energy. Thus a single component suffices, and equality excludes multiple nonzero components. The constraint $uM-X=0$ (normalization of mass by dilation) has derivative on $v$ equal to $2\int [1-(1+v^2)e^{-v^2}]>0$ on the constraint. The multiplier is positive by testing with $v$. The equation is therefore reduced by dilation to the equation for $g_u$. The uniqueness and symmetry arguments above apply. For an arbitrary signed optimizer one can apply the argument to its absolute value and conclude constant sign; all displayed uniqueness claims concern the nonnegative representative.
+
+For $a<1$, the unique radial solution depends real analytically on $a$. On $H^2_{\rm rad}\cap W^{2,q}_{\rm rad}$, with $q>\max(d,2)$, the analytic implicit function theorem applies into $L^2_{\rm rad}\cap L^q_{\rm rad}$. The linearization is a decaying potential perturbation of $-\Delta+(1-a)$; elliptic regularity and compactness give Fredholm index zero, and radial nondegeneracy gives trivial kernel. The nearby branch remains nonnegative: its negative part is uniformly small, and the equation tested on that part forces it to vanish. Thus uniqueness identifies this analytic branch with the optimizer. In $d=2$, $\chi(u)=K(U_u)$ is analytic.
+
+For $d\ge3$ the normalization to $K=1$ gives analytic $A(a)$. In fact $A''(a)>0$: use $v_t$ above as a competitor based at $w_a$ and put $J(a,t)=D(v_t)-(1-a)M(v_t)$. At $t=1$, $J_t=0$ and $J_{at}=(2-2p)M_a\ne0$. Comparing $A(a+h)$ with $J(a+h,1+\gamma h)$ gives $A''(a)\ge 2\gamma J_{at}+\gamma^2J_{tt}>0$ for a sufficiently small $\gamma$ of suitable sign. Therefore $u'(a)=A A''/(A')^2>0$. Before the threshold,
+\[
+ \chi(u)=\left(\frac{a-u}{A(a)}\right)^{1/p},
+ \qquad
+ \chi'(u)=-\frac{\chi(u)}{p(a-u)},\qquad u=u(a).
+\]
+The formula beyond the threshold uses $a=1$. These formulas agree, together with their first derivatives, at $u_c$. This proves Theorem~\ref{main}.
+
+\section{The simple random walk}
+For $d\ge3$ let $\kappa$ be the escape probability and put $u=b/\kappa$. In the relaxed orbit space of \cite[(1.31)]{EP}, the rescaling $v(z)=\sqrt\kappa\,\varphi(\kappa^{1/d}z)$ preserves mass, multiplies Dirichlet energy by $\kappa^{2/d}$, and divides the range term by $\kappa$. Their missing-mass term gives exactly $\sum_i D(v_i)\ge 1-u$. Theorem~\ref{main} gives one minimizing orbit in the compactification for every $0<b<\kappa$. Compactness and lower semicontinuity give a strictly positive energy gap on the complement of any open neighborhood of that orbit. Applying \cite[Theorem~1.3 and Proposition~1.9]{EP} yields exponential conditional concentration at speed $n^{1-2/d}$ in that neighborhood for sufficiently small fixed skeleton spacing. Above the transition the orbit is a subprobability profile; the claim does not assert concentration of the missing mass near its center or give its temporal ordering.
+
+\paragraph{Preparation note.} AI tools assisted the discovery, checking and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{ASW} S.~Adachi, M.~Shibata and T.~Watanabe, A note on the uniqueness and the non-degeneracy of positive radial solutions for semilinear elliptic problems and its application, \href{https://arxiv.org/abs/1602.07086}{arXiv:1602.07086}.
+\bibitem{BBH} M.~van den Berg, E.~Bolthausen and F.~den Hollander, Moderate deviations for the volume of the Wiener sausage, \emph{Ann. of Math.} \textbf{153} (2001), 355--406. \href{https://arxiv.org/abs/math/0103238}{arXiv:math/0103238}.
+\bibitem{EP} D.~Erhard and J.~Poisat, Uniqueness and tube property for the Swiss cheese large deviations, \href{https://arxiv.org/abs/2309.02822}{arXiv:2309.02822}.
+\bibitem{Tang} M.~Tang, Existence and uniqueness of fast decay entire solutions of quasilinear elliptic equations, \emph{J. Differential Equations} \textbf{164} (2000), 155--179. \href{https://doi.org/10.1006/jdeq.1999.3752}{doi:10.1006/jdeq.1999.3752}.
+\end{thebibliography}
+\end{document}
+

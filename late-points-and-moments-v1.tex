@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\DeclareMathOperator{\caprw}{cap_{rw}}
+\emergencystretch=2em
+\title{Multitime large deviations and a delay-moment transition for late points}
+\author{requirebuzz}
+\date{December 2026}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a joint spatial large-deviation principle for unvisited points of a simple random walk on a discrete torus and vacant points of random interlacements in a growing box. At the relevant sublinear volume scale, a deterministic diffuse background remains at the first observation time and all excess is atomic. The rate is the sum of continuum capacity costs for the nested atomic masses, with each cost weighted by the preceding time increment. The argument recovers zero local times from thin windows in the Gaussian square, rather than equating late points with pointwise Gaussian extrema. We also determine the transition in delay moments between mesoscopic atomic condensation and finite configurations.
+\end{abstract}
+\section{Statement}
+Fix \(d\ge3\). Write \(D=N^d\), \(v=g_{\Z^d}(0,0)\) for the discrete-time Green function, and \(U=v\log D\). Consider either of the following:
+\begin{itemize}
+\item simple random walk on \((\Z/N\Z)^d\), started uniformly. Let \(V(t)\) be the sites not visited from step 0 up to \(\lfloor tUD\rfloor\) inclusive, and put \(K=\R^d/\Z^d\);
+\item random interlacements at level \(tU\), restricted to \([0,N)^d\cap\Z^d\). Let \(V(t)\) be this vacant set and \(K=[0,1]^d\). The convention is \(\Pp(A\subset V(t))=\exp[-tU\caprw(A)]\), where \(\caprw(A)\) is the infimum of \(E(f)/(2d)\) over finitely supported \(f\ge1\) on \(A\) and \(E(f)=\sum_{\{x,y\}}(f_x-f_y)^2\), each nearest-neighbor edge counted once.
+\end{itemize}
+Take fixed \(0=t_0<t_1<\cdots<t_k\), write \(\Delta_i=t_i-t_{i-1}\), and let \(N^\delta\le S\le N^{d-\delta}\) for some \(\delta>0\), with \(D^{1-t_1}/S\to b<\infty\). Write \(R=S^{1/d}\), \(\gamma=(d-2)/d\), and \(T=US^\gamma\). Denote by \(\lambda\) the uniform probability measure on \(K\), and by \(\kappa=\operatorname{Cap}(B)/(2d)\) the continuum capacity of a unit-volume ball divided by \(2d\), with Dirichlet energy \(\int |\nabla f|^2\).
+
+\begin{theorem}
+The measures \(Y_j=S^{-1}\sum_{x\in V(t_j)}\delta_{x/N}\), jointly in the product weak topology of finite nonnegative measures, obey a good large-deviation principle at speed \(T\). The rate is finite only for
+\[
+ \mu_1=b\lambda+\sigma_1,\qquad
+ \mu_j=\sigma_j\ (j>1),\qquad
+ \sigma_1\ge\cdots\ge\sigma_k\ge0,
+\]
+with all \(\sigma_i\) purely atomic. For such a tuple it is
+\[
+ I(\mu)=\kappa\sum_{i=1}^k\Delta_i
+          \sum_{z\in K}\sigma_i(\{z\})^\gamma ,
+\]
+allowing \(+\infty\). In particular, for \(0<\alpha<1\), \(S=D^{1-\alpha}\) and \(a>0\), in either model
+\[
+ \log\Pp(|V(\alpha)|\ge(1+a)S)
+ =-(\kappa\alpha a^\gamma+o(1))T.
+\]
+\end{theorem}
+
+\section{Square-field reduction}
+Put \(H_i=\sqrt{2U\Delta_i}\). In the interlacement model assign independent rate-one exponential holding times to all visits. Sznitman's isomorphism \cite[Theorem 0.1]{s} gives
+\[
+ W_i=L_i+\eta_i^2/2\ \overset{\mathrm{law}}=\ (\phi_i+H_i)^2/2 ,
+\]
+independently in the increments; \(L_i\) denotes increment local time and \(\eta_i,\phi_i\) are standard lattice Gaussian free fields in their respective representations.
+
+For the torus upper bound take independent uniformly started segments of \(n_i=\lfloor t_iUD\rfloor-\lfloor t_{i-1}UD\rfloor\) jumps. Restricting their endpoints and starts to match recovers the original probability with factor \(D^{k-1}\). Include both endpoints in each segment. Realize a segment by a rate-one walk killed at independent rate \(r=1/(UD)\). Conditional on exactly \(n_i\) jumps, an event of probability \(r(1+r)^{-n_i-1}\), the skeleton is the prescribed segment and all \(n_i+1\) holding times are independent exponentials of rate \(1+r\). Let \(G=(I-P+rI)^{-1}\) for the transition matrix \(P\) and \(\eta\) be a centered Gaussian with covariance \(G\). The signed identity is
+\[
+ \E F(L+(\eta+1)^2/2)=\E[(1+\bar\eta)F((\eta+1)^2/2)] .
+\]
+Indeed for \(F(w)=\exp(-\langle Q,w\rangle)\) and nonnegative diagonal \(Q\), the Gaussian tilt divided by its unweighted integral is \(D^{-1}{\bf1}^{\mathsf T}(I+GQ)^{-1}{\bf1}\). The same factor is the killed-walk occupation Laplace transform because \(G^{-1}{\bf1}=r{\bf1}\). Uniqueness of finite signed Laplace transforms gives the general identity. Write \(\eta=Z+\phi\) with spatial average \(Z\sim N(0,U)\) independent of \(\phi\). Use the product identity and take absolute values for upper bounds.
+
+In either model the centered field \(\phi\) has variance \(v_N=v+O(N^{2-d})\) and absolute covariance bounded by \(C(1+\operatorname{dist}(x,y))^{2-d}\). For the torus, integrate the heat kernel less \(1/D\) against \(e^{-rt}\): up to \(N^2\) the sum of nonnearest periodic images is bounded by \(O(N^{2-d})\) after integration, using the infinite-lattice heat-kernel bound \(C_m(1+t)^{-d/2}(1+|x|/\sqrt{1+t})^{-m}\) with \(m>d\). That bound follows from Fourier inversion and integration by parts in the symbol of \(I-P\). After \(N^2\) the centered Fourier sum is bounded by \(CD^{-1}e^{-ct/N^2}\). Killing changes the integral up to \(N^2\) by at most \(O(rN^2)\). The covariance matrix on any \(m\) sites has norm at most \(Cm^{2/d}\) by summing decreasing radial bounds in each row.
+
+Use \(q=U^{-2}\), \(w=q/U\). In the torus left representation, first impose \(|Z_i+1|\le w^2\) on each independent Gaussian added to the local times. This costs at most a power of \(U\) and leaves the centered fields unchanged. Uniformly in the skeletons of the fixed lengths,
+\[
+ |\overline W_i-\Delta_iU-v_N/2|\le w
+\]
+has conditional probability \(1-o(1)\). This follows from Gamma concentration, independence, and Gaussian quadratic concentration. In fact \(\Pp(|\overline{\phi_i^2}-v_N|>w)\le C e^{-c w^2 N^{d-2}}\): the maximal covariance eigenvalue is \(O(N^2)\) and the sum of their squares is \(O(DN^2)\), so the bound follows from the product of one-dimensional moment generating functions. This error is superexponential at speed \(T\). The same holds on the right after multiplying by the absolute signed weights, which depend only on independent \(Z_i\)'s. Thus in the right representation the total-time conditions allow either sign, with amplitude \(H_i+O(w/\sqrt U)\). The remaining weights integrate to a polynomial factor, and each sign can be absorbed in its centered field. We may use deterministic window centers \(H_i\) with changes of half-width at most \(w\).
+
+\section{Thin windows and shifted fields}
+For half-width \(h\) define the window measure \(Z_j(h)\) by giving mass \(1/[S(c_0 h)^j]\) to each site where \(2W_i\le h^2\) for all \(i\le j\), with \(c_0=\sqrt{2/(\pi v)}\). We use \(h=q\) and \(h_0=U^{-1}\). On an arbitrary set of \(m=O(S)\) sites unvisited in these increments, the number admitted is \((c_0 h)^j m+o(Sh^j)\), with probability \(1-o(1)\) uniformly in the fixed skeletons. Indeed the one-site probabilities have that asymptotic (the torus average is constrained as above). Smooth upper and lower indicators across width \(w\). For the count divided by \(S\), the Lipschitz constant is \(O(1/(w\sqrt S))\); Gaussian concentration and the covariance bound give an error \(h^j/U\) with failure probability \(C\exp[-c w^2 h^{2j}S^\gamma/U^2]\). The mean changes by \(O(h^{j-1}w)+o(h^j)\). This works with bounded continuous tests and simultaneously for polynomially many selected subsets.
+
+To control first-window contamination, let \(M\) be the conditional expected number of sites with \(0<L_1\le h_0^2/8\). If \(M>CS\), independence of holding times across sites makes at least \(CS/2\) such sites available with probability \(1-o(1)\). Choosing a fixed-size subset after the times are determined and imposing the Gaussian half-width \(h_0/2\) gives \(Z_1(h_0)(K)\ge c C\) with probability \(1-o(1)\) for an absolute \(c>0\). The same implication holds if \(|V(t_1)|>CS\). Otherwise Gamma densities for a site with \(l\ge1\) visits give
+\[
+ \Pp(0<L_1\le q^2/2\mid\text{skeleton})
+ \le 2(4q^2/h_0^2)^l\,
+     \Pp(0<L_1\le h_0^2/8\mid\text{skeleton}).
+\]
+With the independent Gaussian factor \(O(q)\), the expected contaminating count is at most
+\[O(CSq(q/h_0)^2)=o(Sq).\]
+ For fixed \(C\) the right tests for the first window may therefore use the first measure with vanishing error, and those for the later windows may use upper domination of the actual unvisited measures by the window measures, again with vanishing error. All these probability statements are conditional on the prescribed skeletons, not just in the unconditioned law.
+
+Consider now the right centered Gaussian fields. Signs are chosen so the windows are \(|\phi_i-H_i|\le h\) up to the specified tolerance. Divide the box or torus into lattice blocks with side lengths between \(\ell=\lfloor R^{1/2}\rfloor\) and \(2\ell\). A set of fields of probability \(1-o(1)\) has these properties, with uniform errors and allowing slack of at most \(5w\) in window half-widths:
+\begin{enumerate}
+\item The unshifted windows converge weakly to \(b\lambda\) for \(j=1\) and to zero for \(j>1\). Their one-site probabilities are \((1+o(1))(c_0h)^jD^{-t_j}\) by the one-dimensional densities. For the first window, close pairs within \(U^4\) contribute \(O(U^{4d}/(Sh))\) to its normalized variance, using \(D^{1-t_1}=O(S)\); other pairs have joint density within \(1+o(1)\) of the product on the window. The later windows follow by expectations.
+\item In every block and for every choice of center vector the empirical fraction in a window is bounded above by its probability under the product of \(j\) centered Gaussians of variance \(v_N\), with half-width enlarged by \(O(w)\), plus \(U^{-A}\) for any prescribed fixed \(A\). This is Gaussian concentration for smoothed counts with exponent at least \(cU^{-2A}w^2\ell^{d-2}\). After excluding sup norms exceeding \(C\sqrt{\log N}\) by a Gaussian union bound, use a center grid of mesh \(w\) and a union bound. The maximal fraction is \((1+o(1))(c_0h)^j\); it is \(O(U^{-A})\) if any center coordinate has modulus at least \(c U^{1/4}\).
+\end{enumerate}
+For the weak convergence in item 1, test against a finite portion of a countable dense family and let that portion grow sufficiently slowly. This also makes the error deterministic on the chosen typical set.
+
+A Cameron--Martin displacement \(f_i\) is taken mean-zero on the torus. For interlacements use its minimum-energy extension to the lattice from the observation box, by the Dirichlet principle for the Green matrix. Its total squared distance divided by two is
+\[
+ J=\sum_i E(f_i)/(4d)
+     +{\bf1}_{\rm torus}\,r\sum_i\|f_i\|_2^2/2 .
+\]
+Suppose \(J\le LT\) for fixed \(L\). With \(p_*=2d/(d-2)\), lattice Sobolev and block Poincar\'e give
+\[
+ \sum_x |f_i|^{p_*}\le C U^{p_*/2}S,qquad
+ \sum_Q\sum_{x\in Q}|f_i(x)-f_{i,Q}|^2\le C\ell^2T.
+\]
+Sobolev follows by multilinear interpolation on lattice cubes (with the mean-zero torus inequality in that case). On each unit cube Jensen bounds the integral of each partial derivative squared by the weighted average of its squared parallel edge differences, and summing the cubes gives the constant-one energy bound. The cell \(L^{p_*}\) norm is comparable to the vertex norm by finite-dimensional equivalence.
+
+The sites at which some displacement differs from its block mean by more than \(w\) have count \(O(\ell^2T/w^2)=o(Sq^k)\). Blocks where any mean has magnitude larger than \(w\) have total volume \(O(S U^{7p_*/2})\). On the other blocks the signal is squeezed between unshifted windows of half-width \(h\pm O(w)\). Removing the unshifted contribution of the large-mean blocks is negligible by item 2. Let \(\epsilon=U^{-1/4}\), and for each \(i\) let \(A_i\) be the union of blocks with \(f_{i,Q}\ge(1-\epsilon)H_i\). These have volume \(O(S)\). In large-mean blocks outside \(\cap_{i\le j}A_i\) item 2 again makes the contribution negligible, choosing \(A\) sufficiently large. Within the intersection the window count is at most \((1+o(1))(c_0h)^j\) times the volume, aside from the negligible exceptional sites. Consequently along a subsequence the first shifted window limit is \(b\lambda+\rho_1\) and later limits are \(\rho_j\), where \(0\le\rho_j\le\tau_i\) for \(i\le j\), and \(\tau_i\) is a limit of the empirical measure of \(A_i\) at scale \(S\). This follows first for nonnegative continuous tests, since block diameters are \(o(N)\).
+
+\section{The upper bound and lower bound}
+The capacity bound for the displacements is
+\[
+ \liminf_N \frac{E(f_i)}{4dT}
+    \ge \kappa\Delta_i\sum_z\tau_i(\{z\})^\gamma ,
+\]
+where a nonatomic part gives infinity. To see this, take finitely many positively separated compact test sets and smooth cutoffs \(\chi_m\) on disjoint support, equal to one on neighborhoods of the test sets, using small coordinate charts on the torus. Set \(F=(f_i-\epsilon H_i)_+\). The discrete product rule and quadratic Young inequality give
+\[
+ \sum_m E(\chi_m(\cdot/N)F)
+ \le (1+O(\epsilon))E(f_i)
+     +C\epsilon^{-1}N^{-2}\|F\|_2^2
+ =E(f_i)+o(T).
+\]
+Indeed the Sobolev bound gives \(\|F\|_2^2\le CUS\epsilon^{2-p_*}\), and \(R/N\) decays polynomially. Use cutoffs with separated supports so no edge joins two distinct supports for large \(N\). The interpolation of each product has a superlevel set above \((1-3\epsilon)H_i\) containing all the cells of \(A_i\) in the unit-cutoff region except \(o(S)\) points, by block interiors and the previous exception bound. Continuum isocapacity on each chart, and the constant-one interpolation estimate, give a contribution \(\kappa\Delta_i\tau_i(C_m)^\gamma\) per compact test set \(C_m\). To pass to the limit, count in an open neighborhood of \(C_m\) on which the cutoff is one. Sum over finite subsets of atoms. For any nonatomic mass, separated compact subsets each of comparable mass \(1/l\) can be chosen from a nonatomic partition of fixed positive mass; the sum blows up as \(l^{1-\gamma}\).
+
+For the first window with \(h=h_0\), bounded \(J/T\) implies bounded total mass by the block estimates. A Gaussian event with distance at least \(\sqrt{2LT}\) from a set of measure at least one half has probability at most \(e^{-LT+o(T)}\), by Gaussian isoperimetry. The exceptional skeleton classes \(M>CS\) and \(|V(t_1)|>CS\) therefore have logarithmic rate tending to minus infinity as \(C\to\infty\). For the remaining skeletons in a closed set of measure tuples, apply the window transfer and use compactness of bounded-mass measure tuples. Every bounded-cost shifted sequence has a subsequence limiting to a tuple \(\mu\) in the closed set, with \(\mu_1=b\lambda+\rho_1\) and \(\mu_j\le\rho_j\) for \(j>1\). By measure monotonicity of the unvisited sets and pure atomicity of \(\mu_2\), we have \(\rho_1\ge\mu_2\): the diffuse measure is zero on the atoms. The capacity inequalities dominate the claimed cost at each time. This proves the closed-set upper bound by isoperimetry and the polynomial prefactors in the transfer. The rate is good: the atomic cost with infinity for a nonatomic part equals the supremum over finite families of separated open sets of the sums of their masses to power \(\gamma\). The lower estimate follows by approximating atoms and partitioning nonatomic mass; the upper estimate for an atomic measure is subadditivity of \(s^\gamma\). This supremum is lower semicontinuous. Positivity after subtracting \(b\lambda\) and monotonicity are closed, and bounded costs bound the total masses.
+
+For the lower bound start with finitely many interior atoms. In interval \(i\) require avoidance of the union \(B_i\) of lattice balls centered at the prescribed sites, of volumes asymptotic to \(S\sigma_i(\{z\})\). Use nested balls, so their avoidance ensures all prescribed masses at the observation times. Truncated continuum radial capacity potentials for the balls on scale \(R\), with fixed outer radius \(L_0\), have disjoint supports. Sampling them on the lattice and taking Riemann sums gives the following upper bound on the capacity divided by \(S^\gamma\):
+\[\kappa\sum_{z:\sigma_i(\{z\})>0}\frac{\sigma_i(\{z\})^\gamma}{1-(r_z/L_0)^{d-2}},\]
+where \(r_z\) is the radius on scale \(R\). Let \(L_0\to\infty\). For interlacements use the void formula increment by increment. For the torus, let \(Q_i\) be \(P\) killed on \(B_i\). The trial vector one minus the sampled potential gives \(1-\lambda_i\le E(f)/(2dD(1-o(1)))\) for its largest eigenvalue. The nonnegative principal vector with uniform \(L^2\) norm one approaches the constant one by torus Poincar\'e, since \(N^2 S^\gamma/D=o(1)\). The operator \(Q_i^{n_i}/\lambda_i^{n_i}\) is a contraction fixing this vector, even if the walk is periodic. Thus the avoidance probability is \((1+o(1))\prod_i\lambda_i^{n_i}\). In both models its logarithmic lower rate is at least \(-I(\mu)\). Avoidance outside an open neighborhood of \(\mu\) has strictly larger rate by the already established upper bound: use closed constraints on small closed balls around the specified atoms, then shrink the balls, use goodness, and use strict increase of the cost when any prescribed mass is enlarged or any additional mass is added. Subtracting this event proves the open lower bound. Approximate countably many atoms by common finite truncations at all times, and move boundary atoms slightly into the interior in the interlacement box. The scalar formula follows since the least cost of fixed excess mass is attained by one atom, with a slightly larger excess for the open lower bound.
+
+\section{A delay-moment transition}
+We can also identify the exponential cost of an abnormally large moment of the residual waiting times. Fix \(0<\alpha<1\), put \(S=D^{1-\alpha}=N^\beta\), and let \(\tau_x\) be the first visit time in units \(DU\) for the walk and in units \(U\) for interlacements. For \(p\ge1\) write
+\[
+ A_{p,N}=S^{-1}\sum_x(\tau_x-\alpha)_+^p,
+ \qquad p_c=1/\gamma .
+\]
+\begin{theorem}
+For \(a>0\) and \(p<p_c\), set \(h_*=p\gamma\alpha/(1-p\gamma)\) and \(m_*=a/h_*^p\). Then
+\[
+ \lim\frac{\log\Pp(A_{p,N}\ge a)}{US^\gamma}
+ =-\kappa(\alpha+h_*)m_*^\gamma.
+\]
+Conditionally on the event, \(|V(\alpha)|/S\to1+m_*\); for fixed \(s>0\) with \(s\ne h_*\) the limit of \(|V(\alpha+s)|/S\) is \(m_*\) below \(h_*\) and zero above it. For \(p\ge p_c\), define
+\[
+ c_p=\min_{\varnothing\ne F\subset\Z^d,\,|F|<\infty}
+       \frac{\caprw(F)}{|F|^{1/p}} .
+\]
+The minimum has finitely many attaining shapes up to translation, with only singletons for sufficiently large \(p\). Then
+\[
+ \lim\frac{\log\Pp(A_{p,N}\ge a)}{US^{1/p}}
+ =-c_p a^{1/p}.
+\]
+Conditionally on the event, the normalized waiting-time vector, with coordinates \((\tau_x-\alpha)_+/S^{1/p}\), has distance tending to zero in \(\ell^p\) from the vectors \((a/|F|)^{1/p}{\bf1}_F\) on translates of attaining shapes (projected to the torus when applicable).
+\end{theorem}
+
+\paragraph{Uniform avoidance estimates.}
+For fixed \(\epsilon>0\), \(N^\epsilon\le m\le CS\), a segment of normalized duration two misses at least \(m\) points with probability \(\le\exp[-(2\kappa-o(1))Um^\gamma]\), uniformly in \(m\). This is the first theorem with \(S\) replaced by \(m\) and zero background, by passing to an arbitrary sequence of violating \(m\)'s if uniformity fails. For a fixed start the count law is the same by translation invariance. For duration \(l\ge4\), use the Markov property, or independent interlacement increments, on complete length-two segments to get the upper bound \(\exp[-(\kappa-o(1))(l-3)Um^\gamma]\). Integer rounding of segment lengths changes the constants by \(o(1)\) in relative terms. A cruder bound \(\exp(-clU)\) for one or more unvisited points and \(l\) sufficiently large follows from a length-four bound and the same iteration. In interlacements use the void formula and a union bound. For the walk use the small-set spectral estimate below for a single point, which gives the uniformly started length-four cost \((4/v-o(1))U\) for each point; a union bound and translation invariance finish the claim.
+
+\paragraph{Subcritical moments.}
+Use \(K_N(s)=|V(\alpha+s)|\) and the layer integral
+\[A_{p,N}=\int_0^\infty ps^{p-1}K_N(s)/S\,ds.\]
+ For a fixed \(\xi>0\), a tail contribution at \(s\ge B\) of at least \(\xi\) implies for some \(j\ge0\) at \(s_j=2^j B\) that
+\[
+ K_N(s_j)\ge m_j
+ =\left\lceil c'_p \xi S s_j^{-p}(1+j)^{-2}\right\rceil
+\]
+with a sufficiently small constant \(c'_p>0\), by monotonicity and summing the geometric intervals. If \(m_j\ge N^\epsilon\), the preceding estimate gives cost divided by \(US^\gamma\) at least \(c\xi^\gamma s_j^{1-p\gamma}(1+j)^{-2\gamma}\). Otherwise, for \(\epsilon\) sufficiently small, one necessarily has \(s_j\ge N^{\beta\gamma+c'}\) for some \(c'>0\): for smaller \(s_j\), \(j=O(\log N)\) and \(\beta-p(\beta\gamma+c')>\epsilon\). Use the one-site estimate in the latter range and sum the resulting geometric tails. Thus the tail is exponentially negligible as \(B\to\infty\) at speed \(US^\gamma\).
+
+On the countable time set consisting of \(\alpha\) and \(\alpha+s\) for positive rational \(s\), the finite-time principle gives the product-topology principle by the projective-limit large-deviation theorem. Its good rate is the supremum of the finite marginal rates. With the first diffuse part subtracted, the atomic measures \(\sigma(s)\) are nonincreasing and that rate is
+\[
+ \kappa\left[\alpha J(\sigma(0))+\int_0^\infty J(\sigma(s))\,ds\right],
+ \qquad J(\nu)=\sum_z\nu(\{z\})^\gamma.
+\]
+In fact the finite sums are right-end lower sums, and monotone functions have unique integrals regardless of their values at jumps. The moment is obtained jointly by contraction and exponential approximation: on \([0,B]\) right and left sums differ by at most the maximum mesh size in \(s^p\) times \(K_N(0)/S\); the first theorem makes this mass exponentially tight. On a rate sublevel, \(M(s)=\sigma(s)(K)\) is bounded above by \(C s^{-1/\gamma}\), so the limiting integral tails also vanish uniformly when \(p<p_c\). These approximations identify the joint rate on the graph of the layer integral and infinity off it.
+
+Put \(M=M(0)>0\), \(f(s)=(M(s)/M)^\gamma\), \(h=\int_0^\infty f(s)\,ds\). We have \(0\le f\le1\) and \(s f(s)\le\int_0^s f(t)dt\), so
+\[
+ A/M=\int_0^\infty p s^{p-1}f(s)^{1/\gamma}ds
+ \le \int_0^\infty p s^{p-1}f(s)^p ds\le h^p.
+\]
+The final inequality is integration of the derivative of \((\int_0^s f)^p\). The cost is at least \(\kappa M^\gamma(\alpha+h)\). Under \(A\ge a\), minimizing over \(h>0\) gives the stated unique \(h_*\) and \(M=m_*\). Equality requires \(f\in\{0,1\}\) almost everywhere and, by strict subadditivity of the atom costs, a single common atom. The step profile attains the rate; using a slightly greater mass proves the lower bound for the closed event. Goodness gives concentration at every fixed time strictly away from the limiting jump (arbitrary times follow by rational bracketing).
+
+\paragraph{Small sets and supercritical moments.}
+Uniformly along finite sets of size \(m\to\infty\),
+\(\liminf \caprw(F)/m^\gamma\ge\kappa\).
+For trial functions with \(E=O(m^\gamma)\), all but \(O(m^\gamma/\eta^2)\) of the forward unit cells based at \(F\) have every vertex at least \(1-O(\eta)\), by bounding vertex differences along finitely many edges and summing the squared gradients. The cells have disjoint interiors, and interpolation and continuum isocapacity give the bound by sending \(\eta\downarrow0\). The singleton ratio is \(1/v<1<\kappa\): the inscribed cube of side \(2/\sqrt d\) gives the strict lower bound \(2(d-2)/d\) for \(\kappa\) when \(d\ge4\), and \(d=3\) is direct. Hence near-minimal sets for \(p\ge p_c\) have bounded size. If their diameter diverges they split along a subsequence into bounded clusters at divergent distances. The identity \(\caprw(F)={\bf1}^{\mathsf T}G_F^{-1}{\bf1}\) shows asymptotic additivity across the clusters: the off-block Green entries vanish. Strict subadditivity of \(m^{1/p}\), since \(p>1\), rules out a minimizing sequence of this kind. Thus there is a fixed positive gap in the ratio off the attaining shapes. Candidate sizes for all \(p\ge p_c\) are bounded by the bound at \(p_c\). For every two distinct sites, the two-point capacity \(2/(v+g(x,y))\) is separated from \(1/v\), since \(g(x,y)\le v-1\) by harmonicity and the value at a neighbor. This proves the singleton assertion at large \(p\).
+
+Let \(A\) be any set of \(m\le N^\epsilon\) torus sites with \(\epsilon<\gamma\). The principal eigenvalue \(\lambda\) of the killed matrix satisfies \(D(1-\lambda)\le2m\) by testing with the complement indicator. For its nonnegative unit vector \(u\) in uniform \(L^2\), Poincar\'e gives \(\bar u^2=1-O(N^{2-d}m)\). The mean-zero function \(h=1-u/\bar u\) is one on \(A\); it has energy \(E(h)/(2d)=D(1-\lambda)/\bar u^2\). By Sobolev, the positive part \((h-\eta)_+\) is supported on \(O_\eta(m^{1/\gamma})=o(N)\) sites. Cut on an empty coordinate hyperplane in each direction; the finitely supported lift has the same energy. Divide by \(1-\eta\) and use this as a capacity trial function for the corresponding lift \(F\) of \(A\). Letting \(\eta\) tend to zero slowly proves \(D(1-\lambda)\ge(1-o(1))\caprw(F)\), uniformly. The uniformly started probability of avoidance for normalized time \(l\) is bounded by \(\lambda^{\lfloor lDU\rfloor-1}\), and any other start costs at most a factor \(D\). In interlacements the capacity exponent is exact. When \(l\ge cN^\theta\) and \(\theta>\epsilon(1-1/p)\), summing even over \(D^m\) possible sets costs \(o(lUm^{1/p})\) in the exponent. Consequently the cost is bounded below by \((c_p-o(1))lUm^{1/p}\), with a fixed additive increase in the coefficient if the set is not an attaining shape.
+
+Set \(b_0=S^{1/p}\). Except at arbitrarily high cost on speed \(Ub_0\), \(K_N(0)\le CS\) and the maximum delay is at most \(Bb_0\), for large fixed \(C,B\), by the first theorem and the one-site estimate. Fix small \(s_0,\eta>0\) and mesh \(s_j=s_0(1+\eta)^j\) up to the first \(s_J\ge Bb_0\). Write \(l_j=s_j-s_{j-1}\), \(m_j=K_N(s_j)\), \(Q=\sum_j l_j m_j^{1/p}\), and \(y=\sum_j l_j{\bf1}_{V(\alpha+s_j)}\). The delay vector \(b\) then satisfies \(y\le b\le(1+\eta)(y+s_0{\bf1}_{V(\alpha)})\) coordinatewise, also at mesh endpoints. In particular
+\[
+ \|b\|_p\le(1+\eta)(Q+s_0 C^{1/p}b_0).
+\]
+
+Specify the sizes \(m_j\) and whether each positive-size residual set is attaining. These specifications cost only \(O((\log N)^2)\) in logarithmic count. For long intervals \(l_j\ge L\) and \(m_j\ge N^\epsilon\), the long-segment estimate has cost at least \((\kappa-o(1))(1-3/L)Ul_jm_j^\gamma\). Take \(L\) large using \(\kappa>c_p\). For small \(m_j\) and \(s_j\ge N^\theta\), apply the small-set estimate since \(l_j\) is a fixed multiple of \(s_j\). For small \(m_j\) and \(s_j<N^\theta\) discard the contribution, at most \(O(N^{\theta+\epsilon/p})=o(b_0)\), choosing \(\epsilon(1-1/p)<\theta<(\beta-\epsilon)/p\). For short intervals, all a fixed initial portion of the mesh, use the finite-time theorem jointly, discarding the costs before \(s_0\). When \(p=p_c\), along any sequence extract limits of the finitely many \(m_j/S\); the rate is at least \(\kappa l_j\) times the \(\gamma\)-power of each limit. The atom cost dominates the power of total mass. This gives the desired finite sum up to \(o(Ub_0)\), uniformly by the same subsequence argument. When \(p>p_c\), nonzero limiting mass costs more than any bounded multiple of \(Ub_0\); for all limits zero the finite-mesh sum is negligible. The remaining estimates are uniform conditional on the past at the interval start. Multiplication by the Markov property, then summation over specifications, proves an exponent cost at least
+\[
+ U\big[(c_p-o(1))Q+\zeta Q_{\rm bad}-o(b_0)\big]
+\]
+for a fixed \(\zeta>0\), where \(Q_{\rm bad}\) includes the nonattaining times. Discarded mesh portions may be included in that sum since they give an \(o(b_0)\) error. For the lower bound, avoid one attaining shape until time \(\alpha+(a/|F|)^{1/p}b_0\), using the void probability or the same principal vector argument as in the first theorem with a finite-support capacity trial function. Let \(s_0,\eta\downarrow0\) in the upper estimate to match this lower cost.
+
+Finally any nearly optimal specifications satisfy \(Q/b_0\to a^{1/p}\), \(Q_{\rm bad}/b_0\to0\) and \(\|y\|_p/Q\to1\), on a diagonal mesh refinement. To interpret this last step for a fixed positive requested shape accuracy, argue by contradiction over meshes with \(s_0,\eta\to0\), using the uniform cost bounds at each fixed mesh to select a subsequence of arbitrarily large \(N\). The vector \(y/Q\) is a convex combination of \(m_j^{-1/p}{\bf1}_{V(\alpha+s_j)}\) with weights \(l_jm_j^{1/p}/Q\). Distinct attaining supports have bounded sizes and a uniform positive separation in \(\ell^p\). If no attaining support has weight tending to one, two independent draws from the convex combination have a probability bounded away from zero of choosing distinct attaining supports; uniform convexity would then keep the norm of the mean bounded away from one. Thus one support has weight tending to one. The coordinatewise mesh inequalities also give \(\|b-y\|_p/b_0\to0\). This is the claimed conditional convergence; a fixed shape error must have a strictly higher cost.
+
+\section*{Scope and attribution}
+The late-point coupling results of Pr\'evost, Rodriguez and Sousi \cite{prs} concern typical configurations and do not give the multitime exponential rate above. This manuscript does not claim a microscopic shape theorem in the mesoscopic regime. AI tools assisted discovery, verification and preparation.
+\begin{thebibliography}{9}
+\bibitem{s} A.-S. Sznitman, An isomorphism theorem for random interlacements, Electron. Commun. Probab. 17 (2012), no. 9, 1--9, \href{https://doi.org/10.1214/ECP.v17-1792}{doi:10.1214/ECP.v17-1792}.
+\bibitem{prs} A. Pr\'evost, P.-F. Rodriguez and P. Sousi, Phase transition for the late points of random walk, \href{https://arxiv.org/abs/2309.03192}{arXiv:2309.03192}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\,\mathrm{d}}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S^{n-1}}
+\title{Nonuniqueness for the capacitary logarithmic and sublinear Minkowski problems}
+\author{requirebuzz}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The origin-symmetric logarithmic and sublinear capacitary Minkowski maps need not be injective up to dilation. For $n\ge2$, $1<q<n$, and $0\le p<1$, we give one even probability measure with infinitely many nonhomothetic solutions and, for every finite $N$, smooth strictly positive even data with at least $N$ solutions. The usual unnormalized conclusion follows outside the scale-invariant exponent, which includes the entire logarithmic case in this range. We also disprove the capacitary Brunn--Minkowski inequality for ordinary $L_p$ interpolation throughout the same range. A final section proves the corresponding extension for Green capacities when $q\ge n$. The arguments use a thin-plate estimate and a local-degree construction in support-height coordinates.
+\end{abstract}
+
+\section{The map and its basic properties}
+Fix $n\ge2$ and $1<q<n$. Let $C(K)=\operatorname{Cap}_q(K)$ be the variational $q$-capacity, let $d=n-q$, and put $F(K)=C(K)^{1/d}$. For a full dimensional origin-symmetric compact convex body let $h_K$ be its support function and $\mu_q(K)$ its usual capacitary measure on $\Sph$. Write
+\[
+ M_p(K)=h_K^{1-p}\mu_q(K),\qquad
+ \Phi_p(K)=M_p(K)/M_p(K,\Sph).
+\]
+The cone-capacitary measure differs from $M_0$ by a constant depending only on $n,q$. The exponent of $M_p$ under dilation is $d-p$.
+
+\begin{theorem}\label{main}
+For every $0\le p<1$, one even probability measure supported on countably many points has infinitely many origin-symmetric solutions of $\Phi_p(K)=\nu$ modulo dilation. For every $N$ one may choose a smooth strictly positive even density with at least $N$ such solutions. If $p\ne d$, the assertions also hold for the unnormalized map $M_p$. At $p=d$, two different solutions for the same unnormalized data can be obtained, even for a smooth strictly positive density. The ordinary capacitary $L_p$ Brunn--Minkowski inequality fails on origin-symmetric smooth strictly convex bodies.
+\end{theorem}
+The existence theory for the cone-capacitary Minkowski problem and the open uniqueness question are discussed by Hu \cite[around (1.13)--(1.15)]{Hu}. Our assertion is about the usual $q$-capacitary measure and the standard Wulff interpolation of support functions, not an inequality for a modified mixed measure.
+
+We use the capacitary Brunn--Minkowski theorem with equality and the Minkowski problem for the ordinary measure \cite[Theorems A and B, Proposition 11.1]{Akman}. In particular, $F$ is monotone, homogeneous of degree one and Minkowski concave, with equality only for homothetic positive-capacity bodies. An even finite measure spanning $\R^n$ is proportional to the capacitary measure of exactly one origin-symmetric body up to dilation. The capacitary measures are weakly continuous on full dimensional convex bodies. For fixed finitely many normal directions, grouped in symmetric orbits, write $P(h)$ for the intersection of the supporting halfspaces at positive orbit heights $h_j$, and $G(h)=F(P(h))$. This is concave by the Minkowski inclusion for $P(h)$. Its continuous derivative $g_j$ is a common positive factor times the capacitary mass of orbit $j$, and $\sum h_jg_j=G$. For a direct justification, the first variation gives a supporting plane for $G$ at $h$ by $h_{P(k)}\le k_j$ in each of the given directions; the equality holds at $h$ since the measure is supported on actual facet normals. The candidate coefficients vary continuously by weak continuity and the fact that the normal list is finite. Applying the supporting-plane estimates in both directions gives differentiability. The coefficient is positive exactly when the facet has positive area, by the boundary gradient formula and the Hopf bound on a compact subset of its relative interior.
+
+\section{Thin plates}
+\begin{lemma}\label{thin}
+Let $D$ be a convex plate in a hyperplane $H=\{z=0\}$ with relative inradius bounded below and circumradius bounded above, both with center $0$. Uniformly as $r\downarrow0$,
+\[
+ 0\le C(D+[-r,r]e_n)-C(D)\le C_0 r\log(2/r).
+\]
+\end{lemma}
+\begin{proof}
+A relative disk has positive $q$-capacity by the trace inequality. Let $u$ be the equilibrium potential of $D$, normalized to be one on $D$ and zero at infinity, and set $w=1-u$. Let $T_r$ denote the Euclidean $r$-tube about the relative boundary of $D$, and $E(r)=\int_{T_r}|\nabla w|^q$. Write $v$ for the complementary potential for $D'=D+4rB_H$. Comparison gives $0\le v\le w$. Since $D'\subseteq (1+Cr)D$, the first variation in the admissible difference $w-v$ and the standard convexity inequality for $|\xi|^q$ give
+\[
+ \int (|\nabla w|+|\nabla v|)^{q-2}|\nabla(w-v)|^2
+ \le C_1\big(C(D')-C(D)\big)\le C_2 r.
+\]
+The integrand is zero where both gradients vanish. The linear term integrates to zero because the difference vanishes on $D$. All integrals in this step can be taken in the homogeneous Sobolev space of finite energy.
+
+We claim $E(r)=O(r)$. Cover the edge by a bounded-overlap $r$-net. At a net point $x$, the inball and convexity give a relative disk of radius comparable to $r$ in $D\cap B(x,Lr)$ for every fixed sufficiently large $L$. Trace-zero Poincar\'e on these balls, then summation, gives
+\[
+ \int_{T_{Lr}} |w|^q\le C_Lr^q E(C_Lr),
+ \qquad
+ \int_{T_{Lr}}|\nabla v|^q\le C_L E(C_Lr).
+\]
+For the second inequality apply Caccioppoli to $v$ and use $v\le w$. The trace-zero Poincar\'e inequality also holds for $w-v$ on the individual balls. These Caccioppoli estimates apply across the plate using the zero-trace functions as tests.
+
+Choose an outward unit support direction in $H$ at $x$ and put $A_x=x+r\theta$. The ball $B(A_x,r/2)$ misses $D$, but its central disk in $H$ is contained in $D'$. There $v=0$, and Harnack and the trace and Poincar\'e inequalities give
+\[
+ r^{n-q}|w(A_x)|^q \le C\int_{B(x,L_1r)}|\nabla(w-v)|^q .
+\]
+In $B(x,3r)\cap\{|z|\ge\epsilon r\}$, Harnack along a chain at distance comparable to $\epsilon r$ from $D$ gives $w\le C_\epsilon w(A_x)$. On $|z|<\epsilon r$, applying the one-dimensional Sobolev estimate along vertical lines gives the integral bound $C\epsilon\int_{B(x,6r)}(|w|^q+r^q|\nabla w|^q)$. Enlarging the containing ball by a fixed factor if necessary covers the vertical intervals. Caccioppoli for $w$ and summation over the net now give
+\[
+ E(r)\le C\epsilon E(L_0r)+C_\epsilon\int_{T_{L_1r}}|\nabla(w-v)|^q,
+\]
+where $L_0,L_1$ are independent of $\epsilon$. For $q\ge2$ the last integral is $O(r)$; for $q<2$ H\"older and the preceding gradient bounds give $O(r^{q/2}E(L_2 r)^{1-q/2})$. Fix a sufficiently small $\epsilon$, and then use Young's inequality so the coefficient of $E(Lr)$ for one fixed enlarged $L$ is at most $(2L)^{-1}$. Iterating $E(r)\le(2L)^{-1}E(Lr)+Cr$ up to a fixed scale proves the claim.
+
+Modify $u$ to $\tilde u=1$ on $T_r$ with a cutoff of $w$ between $T_r$ and $T_{2r}$. The additional energy is $O(r)$ by the claim and the trace Poincar\'e bound. The gradient of its trace on $H$ has $L^q$ integral $O(1+\log(1/r))$. In fact, on the exterior part of $H$ at distance between $s$ and $2s$ from the plate, the interior gradient estimate for $w$ gives, after integration in $H$, an upper bound $Cs^{-q-1}\int_{T_{Ls}}w^q\le C E(L's)/s$ for each dyadic scale $s$ up to a fixed size. The cutoff term on the first scale is estimated the same way. Far away, apply the gradient estimate to $u$ and use the bound $\int_{B(0,Cs)}u^q=O(s^q)$ from the homogeneous Sobolev inequality, yielding $O(s^{-1})$ per dyadic scale. The trace is constant inside the plate. Translate the two halves of $\tilde u$ outwards by $r$ and fill the slab between them by the constant vertical extension of that trace. This gives an admissible trial potential with extra energy at most $Cr+2r\int_H|\nabla_H\tilde u|^q$, proving the lemma.
+\end{proof}
+
+For $K_t=[-1,1]^{n-1}\times[-t,t]$, its Wulff $L_p$ interpolation changes only $t$ by the scalar $p$-mean (the geometric mean at $p=0$). The coordinate inequalities give one inclusion and superadditivity of the concave homogeneous scalar mean gives the reverse. The claimed Brunn--Minkowski inequality would force $x\mapsto F(K_{x^{1/p}})^p$ to be concave for $p>0$. By Lemma~\ref{thin} the right derivative at zero is zero, while strict monotonicity gives positive increase. At $p=0$ the required concavity is that of $x\mapsto\log F(K_{e^x})$ on $\R$, impossible with its finite left limit and strict increase. Strict capacity monotonicity in these cases follows from uniqueness of the minimizer and the strong maximum principle on the complement of the smaller set. Smoothing the support functions by rotations and adding a small ball preserves a strict failure by uniform convergence, continuity of Wulff bodies with uniformly positive supports, and continuity of capacity.
+
+\section{Separated regions of positive degree}
+We prove multiplicity by a system of polytope charts. For $n\ge3$ write coordinates $(x,z,y)\in\R^2\times\R^{n-2}$. The fixed base facets $|x|+\|y\|_\infty\le1$ form one orbit under independent signed permutations of $y$ and full central reflection; their unit height is $1/\sqrt2$. Take finitely many distinct numbers $\lambda_j\in[-1,1]$ and add the opposed normal pairs proportional to $(\lambda_j,1,0)$. In dimension two take the base opposed pair $\pm(1,0)$ instead. Only moving pair heights are counted as parameters after scale normalization.
+
+Select one moving pair $i$ to be thin, using $Z=\lambda_i x+z$ and $|Z|\le t$. The remaining moving pairs read $|x+m_jZ|\le b_j$ with $m_j=(\lambda_j-\lambda_i)^{-1}$ and unit heights $h_j=b_j|\lambda_j-\lambda_i|/\sqrt{1+\lambda_j^2}$. In dimension two include the base pair among these remaining constraints with $m_0=0$. In order of increasing $m_j$, partition $[-t,t]$ into intervals of fractions $s_j\ge0$ with sum one. The concave piecewise linear function $f$ of slopes $-m_j$ on the intervals and $f(0)=c$ is their lower envelope with intercepts $b_j$. The constraint is $-f(-Z)\le x\le f(Z)$. In $n\ge3$ let $c\in[1/2,2]$; in dimension two fix $c=1$ and divide all heights by the base height to normalize. The pair $i$ has actual facets for $t$ sufficiently small uniformly on the resulting compact parameter box, since $b_j=c+O(t\max_j|m_j|)$ and a fixed size central section is preserved. A pair $j$ with $s_j=0$ has zero mass. Where all pairs are actual facets, the chart is a local homeomorphism to normalized heights: $t$ and the lengths are recovered from the heights and the consecutive intersections of their lines, and $f(0)$ recovers scale in dimension two.
+
+Write $E_j$ for the orbit probabilities given by $\Phi_p$. Uniformly in the chart at $t\downarrow0$, $E_i\to0$. Keep other heights fixed and set $t=0$ to obtain a plate of uniformly bounded relative shape. The orthogonal projection of the thick body relaxes each remaining inequality by $O(t)$, so lies in a $1+O(t)$ dilation of that plate. Lemma~\ref{thin} and concavity in $t$ give $h_i^{1-p}g_i=O(t^{1-p}\log(2/t))$. The denominator satisfies $\sum h_j^{1-p}g_j\ge(\max h_j)^{-p}G(h)$ and is bounded away from zero. At a fixed small upper value of $t$ the probability $E_i$ is uniformly positive by compactness.
+
+For $n\ge3$ let $J$ denote the moving pairs other than $i$. At $c=2$ all pairs in $J$ are redundant. At $c=1/2$, for sufficiently small $t$, $\sum_{j\in J}E_j\ge\eta>0$ with $\eta$ independent of the finite direction list (the required smallness of $t$ can depend on that list). Indeed raising $c$ to $3/4$ increases the limiting plate strictly, by a uniform amount in $F$ as $|\lambda_i|\le1$: the added region has positive relative capacity, and strictness follows from the maximum principle for the smaller plate. Continuity of the family of limiting plates and compactness of the slopes give uniformity. The thick bodies approximate those plates uniformly in the simplex variables as $t\downarrow0$. Concavity in $c$ bounds $\sum_{j\in J}g_j|\lambda_j-\lambda_i|/\sqrt{1+\lambda_j^2}$ from below. Since $b_j\ge1/4$ and $|\lambda_j-\lambda_i|/\sqrt{1+\lambda_j^2}\le2$, the contribution $\sum_{j\in J}h_j^{1-p}g_j$ is bounded below. The base derivative is bounded by Euler's identity and the thin contribution tends to zero, giving $\eta$.
+
+Choose positive target weights $\alpha_j$ summing to one, with total nonbase weight less than $\eta/2$ for $n\ge3$. For every designated thin pair choose the upper thickness small enough for these signs and the different thin regions to be disjoint; then choose its target weight smaller than the uniform mass at that upper thickness. Next choose the lower thickness smaller so that $E_i<\alpha_i$ throughout its lower face. For $n=2$, $J$ includes the base. Set $D_j=E_j-\alpha_j$. The simultaneous map
+\[
+ D_i,\qquad \sum_{j\in J}D_j\quad(n\ge3\text{ only}),\qquad
+ \big(D_j-s_j\sum_{k\in J}D_k\big)_{j\in J}
+\]
+has opposite strict signs on the two interval faces (the second coordinate is reversed), and strictly negative $j$-th simplex component on $s_j=0$. The last vector lies in the hyperplane of component sum zero. Straight homotopy to the corresponding interval-midpoint and simplex-barycentre map avoids zero on the boundary, giving degree of absolute value one. Its zeros are exactly the desired weights (in $n=2$ use $\sum_JD_j=-D_i$). The displayed transformation of the mass difference is pointwise invertible on the sum-zero hyperplane, and homotopic there to the constant transformation with $s$ at its barycentre. At every zero the facets are genuine, so via the chart and excision this is a nonzero local degree in normalized support heights.
+
+\section{Stability and infinitely many solutions}
+For even spanning probability data $\rho$, let $R(\rho)$ be the normalized support function of the body whose ordinary capacitary measure is proportional to $\rho$. It is continuous from the weak topology to uniform convergence. Indeed after temporary normalization $\int h\dd\rho=1$ this body is the unique maximizer of $F$ by the supporting-plane inequality and the equality case of capacitary Brunn--Minkowski. The argument includes lower-dimensional competitors by approximating or interpolating with the full-dimensional solution; equality at a nonhomothetic competitor would give a strict improvement at an intermediate body. For weakly converging spanning probabilities the minimum of $\int |v\cdot u|\dd\rho(u)$ over unit $v$ stays positive; origin symmetry then bounds circumradii. Hausdorff compactness and upper semicontinuity of capacity pass maximality to the limit by comparison against every fixed normalized competitor. Thus the limit is the same unique full-dimensional maximizer, and the original normalization is continuous.
+
+On positive continuous invariant support-height data normalized at the base, consider the compact fixed-point map $T_\nu(h)=R(h^{p-1}\nu)$; the notation $R$ allows normalizing its measure to a probability. Fixed points are exactly the solutions. On norm-bounded functions with a uniform positive lower bound, compactness and joint continuity under uniform $h$ and weak $\nu$ follow from the preceding argument: weak limits of the weighted measures remain comparable to a spanning limiting $\nu$. For atomic data $T_\nu=BP$, where $P$ evaluates the heights and $B$ reconstructs the ordinary inverse body. The local fixed-point index equals the finite-dimensional degree of $I-PB$. This is the commutativity of the Leray--Schauder degree, or follows by eliminating the two variables in $(h,k)\mapsto(h-Bk,k-Ph)$: first substitute $k=Ph$ and then deform its graph to the product form, or substitute $h=Bk$ and do the same in the other order. The substitutions can be implemented by linear homotopies that leave zeros unchanged; excision localizes around the compact zero sets.
+
+To identify this degree, set the base height to one, write $k=PB(h)$, and use
+\[
+ \frac{g_j(k)}{g_0(k)}=\frac{\alpha_j}{\alpha_0}h_j^{p-1} \quad(j\ne0).
+\]
+The mass-difference degree becomes, up to nonzero orientation and positive factors, the degree of $g'(h)/g_0(h)-g'(k)/g_0(k)$, where prime means the vector of nonbase components. Indeed subtract $(\alpha_j/\alpha_0)D_0$ in each nonbase coordinate and use the positive multipliers $h_j^{p-1}$. Replace the denominators by $g_0(h)^s,g_0(k)^s$, continuously decreasing $s$ from one to zero. At any additional zero with $h\ne k$, exchanging the two points if necessary, we would have $g'(h)=\lambda g'(k)$ with $\lambda=(g_0(h)/g_0(k))^s\ge1$. The strict supporting inequality
+\[
+ g_0(h)+h'\!\cdot g'(h)=G(h)<g_0(k)+h'\!\cdot g'(k)
+\]
+forces $g_0(h)<g_0(k)$, a contradiction for $s>0$. For $s=0$ use the same argument in both directions. Finally the sum of the two strict support inequalities gives $(g'(h)-g'(k))\cdot(h'-k')<0$ for different heights. The resulting map is homotopic to $k'-h'$ without new zeros. Hence the required degree is nonzero. Here strictness uses the equality characterization for $F$ and the fact that actual different normalized heights do not describe dilates.
+
+The index survives small weak perturbations of data because the images are relatively compact and no boundary fixed point can appear under a sufficiently small perturbation. Sphere heat-kernel smoothing therefore gives strictly positive smooth even densities with arbitrarily many solutions. To obtain a single measure with infinitely many solutions, add moving normal pairs one at a time and transfer to each a sufficiently small positive mass from the base. Previously isolated regions have surviving nonzero index. A new thin chart is disjoint from all earlier regions by choosing its upper height smaller than their uniform lower support bounds. The lower-face sign in its simplex still holds, and for $n\ge3$ the uniform $\eta$ keeps the sign on its lower $c$-face without changing old weights. Thus the new chart gives another region of nonzero index. Choose each mass transfer so that all future transfers together remain within the weak stability neighborhoods already chosen, for example by geometrically summable total-variation budgets. The limit still spans, and the preserved regions are disjoint, so it has infinitely many different normalized solutions.
+
+If $p\ne d$, dilation turns any of these normalized equalities into identical unnormalized measures. In the exceptional exponent, choose two directions with slopes $\lambda$ and $-\lambda$ and equal small weights. Reflection $z\mapsto-z$ preserves the target and exchanges two disjoint thin regions. A reflected solution has exactly the same total mass, so the unnormalized measures coincide. The argument survives symmetric heat smoothing. This completes Theorem~\ref{main}.
+
+\section{Extension to the Green capacity when \texorpdfstring{$q\ge n$}{q >= n}}
+For $q\ge n$ the ordinary whole-space Sobolev capacity is not the appropriate functional. For a compact convex set $K$ containing a segment let $G_K$ be its exterior $q$-harmonic Green function with pole at infinity, zero on $K$, normalized to have outward flux one. Write $\beta=(q-n)/(q-1)$ and $\gamma=|\Sph|^{-1/(q-1)}$. With the convention of \cite{ALSV} rescaled to unit flux,
+\[
+ G_K(x)=\Gamma(|x|)-A_K+o(1),\qquad
+ \Gamma(R)=
+ \begin{cases}
+ \gamma\log R,&q=n,\\
+ \gamma R^\beta/\beta,&q>n.
+ \end{cases}
+\]
+The quantity $F$ normalized to be the radius on balls is $\exp(A_K/\gamma)$ for $q=n$ and $(\beta A_K/\gamma)^{1/\beta}$ for $q>n$. The theorems and first variation in \cite[Theorems A and B, Propositions 9.1 and 10.1]{ALSV} give Minkowski concavity, its strict equality characterization, ordinary Minkowski inversion, and measure continuity. Let $\mu_q(K)$ now denote the pushforward of $|\nabla G_K|^q\,d\mathcal H^{n-1}$ by the outer unit normal, and define $M_p,\Phi_p$ as before.
+
+\begin{theorem}
+For this Green-capacity convention and every $q\ge n$, the conclusions of Theorem~\ref{main} for $\Phi_p$ and failure of the $L_p$ inequality hold. For $M_p$ the same multiplicity holds when $p\ne\beta$ or $p=\beta=0$. When $p=\beta>0$, the reflected two-solution conclusion holds. Statements for unnormalized measures refer to the unit-flux normalization just specified.
+\end{theorem}
+
+Here are details allowing the plate proof to be reused despite the divergent individual energies. Inclusion $E\subseteq K$ implies $G_K\le G_E$ by comparison with $(1-\epsilon)G_K$ on large spheres and $\epsilon\downarrow0$. Hence $A_E\le A_K$. Continuity from outside follows by comparing $G_E$ on the boundary of $E+\delta B$ with a constant tending to zero, then exhausting by large spheres with the same multiplicative regularization. These comparisons also bound the Green functions by those of fixed inscribed and circumscribed convex sets.
+
+If $U=G_E$ and $V$ is a continuous locally Sobolev comparison function, zero on $E$ and with $V(x)=\Gamma(|x|)-B+o(1)$, integration by parts gives
+\[
+ \begin{split}
+ \int_{B_R}|\nabla U|^q&=\Gamma(R)-A_E+o(1),\\
+ \int_{B_R}|\nabla U|^{q-2}\nabla U\cdot\nabla(V-U)
+   &=A_E-B+o(1).
+ \end{split}
+\]
+Indeed only the outer sphere contributes, since the test traces vanish on $E$. The flux is one and its absolute integral stays bounded by the interior gradient bound on a fixed-ratio annulus about the large sphere. The oscillation there is $O(R^\beta)$, or $O(1)$ in the logarithmic case. Uniform $o(1)$ errors on the spheres therefore remain $o(1)$ after integration. For $V=G_K$, the $q\ge2$ convexity estimate now gives
+\[
+ c_q\int_{\R^n}|\nabla G_E-\nabla G_K|^q
+       \le(q-1)(A_K-A_E).
+\]
+Consequently a strict inclusion has strict inequality, since equal gradients would give the same continuous functions (both are zero on $E$), hence the same zero set.
+
+In Lemma~\ref{thin} use $w=G_D$ and $v=G_{D+4rB_H}$. Comparison, the dilation formula and the last estimate give the same $O(r)$ bound on the gradient difference, with a uniform bound on the original energy in a fixed edge tube from Caccioppoli. The identical local absorption gives $E(r)=O(r)$. Cut $w$ down to zero in the edge tube, shift the two halves outwards by $r$ and fill the slab by vertical continuation of the trace, obtaining a function $V$ zero on $K=D+[-r,r]e_n$. Its trace gradient is integrable to the $q$-th power as before: on a dyadic shell of large radius $s$, the estimate $|\nabla G_D|\le C s^{\beta-1}$ gives an integrable sum since $n-1+q(\beta-1)=-(n-1)/(q-1)$. The bounded shift does not change the constant $A_D$ at infinity, because $\beta<1$. The shifted half-ball energies are bounded by the original half-ball energies, and the new slab and edge cutoff contribute $O(r\log(2/r))$. Thus
+\[
+ \int_{B_R}|\nabla V|^q
+       \le \Gamma(R)-A_D+O(r\log(2/r))+o_R(1).
+\]
+By convexity and the second integration-by-parts identity with $U=G_K$, the left side is at least $\Gamma(R)-A_K+q(A_K-A_D)+o_R(1)$. It follows that $A_K-A_D=O(r\log(2/r))$ and hence the same bound holds for $F(K)-F(D)$ by the uniform relative shape bounds. This proves the needed replacement of Lemma~\ref{thin}. The strict comparison, supporting-plane inequality, and ordinary inverse in this range give the chart and degree proof with no further changes. In both ranges one can write the height derivative in the common Euler form
+\[
+ g_j=\frac{F(P)\mu_q(P,j)}{\int h_P\,d\mu_q(P)} .
+\]
+
+Finally $G_{\lambda K}(\lambda x)=\lambda^\beta G_K(x)$, so $M_p$ has dilation exponent $\beta-p$. For $\beta=p=0$, the logarithmic Green first variation and Euler's identity make $\int h_K\,d\mu_n(K)$ independent of $K$ (it equals $\gamma$ on the unit ball). Thus normalization removes only a universal constant there. For $\beta=p>0$ use reflection as before, completing the proof.
+
+\paragraph{Preparation note.} AI tools assisted the discovery, checking and preparation of this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{ALSV} M.~Akman, J.~Lewis, O.~Saari and A.~Vogel, The Brunn--Minkowski inequality and a Minkowski problem for $\mathcal{A}$-harmonic Green's function, \href{https://arxiv.org/abs/1810.03752}{arXiv:1810.03752}.
+
+\bibitem{Akman} M.~Akman, J.~Gong, J.~Hineman, J.~Lewis and A.~Vogel, The Brunn--Minkowski inequality and a Minkowski problem for nonlinear capacity, \href{https://arxiv.org/abs/1709.00447}{arXiv:1709.00447}.
+\bibitem{Hu} J.~Hu, The $L_p$-Brunn--Minkowski inequalities for variational functionals with $0\le p<1$, \href{https://arxiv.org/abs/2409.20269}{arXiv:2409.20269}.
+\end{thebibliography}
+\end{document}
+
