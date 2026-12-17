@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.4in}\setlength{\oddsidemargin}{0in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Simultaneous realization of equilibrium simplices on the binary full shift}
+\author{requirebuzz}
+\date{December 17, 2026}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any continuous admissible entropy spectrum in finite dimension, we give a local criterion for a prescribed compact graph to describe all entropy-maximizing measures on all rotation fibers of a single continuous vector potential on the binary full shift. The criterion specifies the equilibrium simplices in every parameter direction, including their affine relations on common contact faces. For polyhedral spectra it gives an incidence formula characterizing all possible counts of ergodic equilibrium states.
+\end{abstract}
+
+Let $M$ be the weakly compact Choquet simplex of invariant probability measures of the two-sided binary full shift, $h$ its entropy function, and $H=\log 2$. The function $h$ is upper semicontinuous and strongly affine (it integrates under ergodic decomposition). Its unique maximizer is the fair Bernoulli measure.
+\begin{theorem}
+Let $D\subset\mathbb R^d$ be compact convex and nonempty, and let $S:D\to[0,H]$ be continuous and concave, attaining $H$ only at $a_*$. Put
+\[
+ C=\{(a,s):a\in D,\ 0\le s\le S(a)\},\qquad
+ \Gamma=\{(a,S(a)):a\in D\}.
+\]
+Suppose $G\subset\Gamma\times[0,1]^{\mathbb N}$ is compact and projects onto $\Gamma$. Write $G[B]$ for the portion above $B\subset\Gamma$. There is a continuous vector potential $\Phi$ with $L(\mu)=\int\Phi\,d\mu$ of range $D$, maximum entropy $S(a)$ on $L^{-1}(a)$, and optimizer graph homeomorphic over $\Gamma$ to $G$, affinely on each $G[B]$ for a face $B$ of $C$ contained in $\Gamma$, if and only if:
+\begin{enumerate}
+\item the fiber of $G$ above $(a_*,H)$ is a singleton;
+\item $G[B]$ is convex in its given coordinates and is a Choquet simplex for every nonempty face $B$ of $C$ contained in $\Gamma$.
+\end{enumerate}
+One may arrange that each prescribed positive-entropy measure has full support. At parameter $t\in\mathbb R^d$, the equilibrium simplex is the optimizer graph over the face $B_t$ on which $(a,s)\mapsto s+t\cdot a$ is maximal.
+\end{theorem}
+Necessity follows since the inverse image of $B$ under the affine map $(L,h)$ is a face and is closed: upper semicontinuity of $h$ and continuity of $S$ give equality at a limit, and $B$ is closed. Here faces of finite-dimensional compact convex sets are closed. In fact, a relative interior point of a face can be extended slightly away from any point in its closure within the face, so the face property gives inclusion of that point. The unique entropy maximizer gives the singleton condition. For every $b\in\Gamma$, the smallest face of $C$ containing $b$ lies in $\Gamma$. Indeed $b$ lies in the relative interior of that face (otherwise pass to a supporting proper face), so every point of the face occurs in a two-term convex decomposition of $b$ with positive coefficients. Concavity implies that both terms are on the upper graph.
+
+\section{Entropy-preserving faces in the binary full shift}
+\begin{lemma}
+If $J$ is a nonempty metrizable Choquet simplex, $e:J\to[0,H]$ is continuous affine, and $e^{-1}(H)$ has at most one element, then $J$ embeds affinely homeomorphically as a closed face of $M$ with entropy equal to $e$. Points with $e>0$ can all have full support.
+\end{lemma}
+\begin{proof}
+The zero-entropy binary Toeplitz realization theorem of Gjerde and Johansen provides a binary subshift $Y$ of zero topological entropy with invariant simplex $J$. (For a singleton we may also take the fixed point.) Identify $J$ with that simplex. By the continuous affine representation theorem, $e(\rho)=\int w\,d\rho$ for a continuous $w$ on $Y$. We first find a Borel representative $v$ taking values in $[0,H]$, approximable by continuous functions in $\|f\|_u=\sup_{\rho\in J}\int|f|\,d\rho$.
+
+Starting with $v_0=0$, choose continuous $0\le v_n\le H$ with invariant integral error at most $\delta_n=H2^{-n}$. In every sufficiently long orbit block of one common length $m$, the averages $b$ of $w$ and $a$ of $v_n$ satisfy
+\[
+ -\delta_{n+1}\le b\le H+\delta_{n+1},\qquad
+ |b-a|\le\delta_n+\delta_{n+1}.
+\]
+Otherwise a weak limit of empirical measures of arbitrarily long counterexample blocks is invariant and violates the previous bound or the range of $e$. Clip $b$ to $r\in[0,H]$. Modify the $v_n$ values in the block by linear interpolation towards $H$ when $r>a$ and towards $0$ when $r<a$, using fractions $(r-a)/(H-a)$ and $(a-r)/a$, respectively. For $r=a$ keep them unchanged. The new mean is $r$ and the mean absolute change is $|r-a|$. The modification is continuous also at endpoints: each absolute change is bounded by $m|r-a|$. Average the modified origin values over the $m$ blocks containing the origin to obtain $v_{n+1}$. Invariance shows that its integral equals the integral of the clipped block mean, and bounds $\|v_{n+1}-v_n\|_u$ by $\delta_n+\delta_{n+1}$. The summable bounds give a common Borel limit $v$ (defined as $0$ where it fails to converge) almost everywhere for every invariant $\rho$, with uniform integrated convergence and the exact prescribed integrals. Replace it by $\sum_{j\in\mathbb Z}\alpha_j v\circ\sigma^j$ with $\alpha_j>0$ summing to $1$. This preserves the integrals and approximability. By ergodicity, the resulting $v$ is strictly positive almost everywhere on each ergodic measure of positive $e$ and strictly less than $H$ almost everywhere on each ergodic measure of $e<H$.
+
+Define $p(y)\in[0,1/2]$ by binary entropy $h_2(p(y))=v(y)$. Take $q(y)=p(y)$ for $y_0=0$ and $q(y)=1-p(y)$ for $y_0=1$. Conditionally on a sample $Y=y$ of law $\rho$, generate an output $O$ with conditionally independent bits of probabilities $q(\sigma^iy)$. Its law $U(\rho)$ is invariant, affine in $\rho$, and continuous. Indeed uniform continuity of $h_2^{-1}$ on the indicated branch and Markov's inequality give continuous approximants to $q$ in $\|\cdot\|_u$; each cylinder integral, a product of shifted factors $q$ or $1-q$, has error bounded by its length times the one-factor error. An ergodic input gives an ergodic output as a factor of its product with independent Bernoulli noise (which is mixing). All cylinders have positive probability if the ergodic input has positive $e$.
+
+For the entropy lower bound condition the block $O_{[1,n]}$ on the full input to obtain conditional entropy $n\int h_2(q)\,d\rho$. For the upper bound, for fixed $m$ use
+\[
+ H(O_{[1,n]})\le H(Y_{[1-m,n+m]})+nH(O_0\mid Y_{[-m,m]}).
+\]
+Here $H(\ \cdot\ )$ denotes Shannon entropy. Divide by $n$, let $n\to\infty$ using the zero entropy of $Y$, then let $m\to\infty$ by martingale convergence. It follows that $h(O)=e(\rho)$.
+
+If two ergodic inputs produce the same law of $O$, couple their stationary joinings with $O$ relatively independently over that output. The pair of inputs $(Y,Y')$ has zero entropy. The same upper bound and conditioning give
+\[
+ h(O)\le H(O_0\mid Y,Y')\le H(O_0\mid Y)=h(O).
+\]
+Analogously equality holds for $Y'$. Strict concavity of $h_2$ shows $q(Y)=q(Y')$ almost surely. If this entropy is $<H$ then $q$ is almost surely unequal to $1/2$, and its side of $1/2$ determines the input bit. By stationarity the inputs coincide in all coordinates. At entropy $H$ there is at most one input by hypothesis. Thus $U$ sends distinct extreme points injectively to ergodic measures. The inverse on its extreme image is Borel by Lusin--Souslin. Uniqueness of ergodic decomposition now gives injectivity on all of $J$, and shows that the image is the face of measures whose ergodic decompositions are supported on this image of the extreme boundary. The image is closed by continuity and compactness. For a nonergodic point with positive $e$, its decomposition gives positive mass to positive-entropy ergodic inputs, so again it has full support.
+\end{proof}
+
+\section{Joining the local simplices}
+Let $K$ be the closed convex hull of $G$ in its product ambient space and let $p$ be projection to $C$. Every element of $K$ is a barycenter of a probability supported on $G$, by compactness. If a probability on $C$ has barycenter in a closed face $B$, it is supported there: a point of its support outside $B$ has a neighborhood on one side of a separating affine functional, and conditioning on it decomposes the barycenter using a point outside $B$ (or puts the whole barycenter outside). Hence for each face $B\subset\Gamma$, $K\cap p^{-1}(B)=G[B]$. In particular each $g\in G$ belongs to a closed face of $K$ which is a Choquet simplex. By the converse to Krein--Milman, $E=\operatorname{ext}K$ is contained in $G$. Thus each $g\in G$ has a unique representing probability $\kappa_g$ supported on $E$: the probability must be supported on the indicated closed face and the extreme points of a face are precisely the extreme points of $K$ that it contains. The extreme boundary of a compact metrizable convex set is Borel, so the graph condition of having barycenter $g$ and full mass on $E$ is Borel. The singleton-section theorem yields a Borel kernel $\kappa_g$.
+
+For clarity, we give the simplicial-envelope step directly; it also follows from the theory of simplicial function spaces (Luke\v{s} et al., Theorem 14.4). For a finite signed measure $\tau$ on $G$ set $R\tau=\int\kappa_g\,d\tau(g)$. If $\eta$ is a probability on $G$ with barycenter $g\in G$ in the original ambient space then $R\eta=\kappa_g$ by uniqueness. The kernel $W=\ker R$ is weak-star closed in $C(G)^*$. By Krein--\v{S}mulian it suffices to check bounded sequences, since $G$ is compact metrizable. If $\tau_n$ is such a sequence in $W$ converging to $\tau$, consider the measures $\tau_n^\pm(dg)\kappa_g(dy)$ on $G^2$. Passing to joint subsequential weak limits, their second marginals still agree and the difference of their first marginals is $\tau$. The limits are barycentric kernels over their respective first marginals: this follows by integrating $(l(y)-l(g))\psi(g)$ for all continuous $\psi$ and each of a countable separating collection of affine coordinates $l$. Thus applying $R$ to either common second marginal gives $R$ applied to the corresponding first marginal, by uniqueness at $g$. This proves $R\tau=0$.
+
+Put $V=W_\perp\subset C(G)$ and take $J$ to be the weak-star closed convex hull of evaluations on $G$ in $V^*$. The evaluations embed $G$ because constants and original affine coordinates lie in $V$. Two measures on $G$ have the same barycenter in $J$ precisely when their images under $R$ agree, by $V^\perp=W$. Every point is therefore uniquely represented by a probability on $E$; all such probabilities are fixed by \(R\). This also shows its extreme points are exactly the evaluations of $E$, hence $J$ is a compact metrizable Choquet simplex. The evaluation embedding is affine on each $G[B]$ since a measure with original barycenter in $G$ gives that evaluation. The lift of $B$ in $J$ remains exactly $G[B]$ by the same concentration argument. Denote its base coordinates by $(L_0,e)$. In particular $0\le e\le S(L_0)$ and $e=H$ at a single point. Further, $e=S(L_0)$ holds precisely on the evaluation image of $G$, by applying the lift identity to the smallest face containing each point of $\Gamma$.
+
+\section{One vector potential}
+Embed $J$ as a closed face $F\subset M$ by the lemma, with $h=e$ on it. Define the multifunction
+\[
+ T(\mu)=\{a\in D : h(\mu)\le S(a)\}.
+\]
+It has compact nonempty values, convex graph (use the affinity of $h$), and is lower semicontinuous. In fact $a_*$ is always available and a permitted point $a\ne a_*$ can be moved arbitrarily slightly toward $a_*$ to make the inequality strict, which persists in a neighborhood by upper semicontinuity of entropy. Lazar's affine selection theorem extends $L_0$ from the closed face $F$ to a continuous affine selection $L$ on $M$ (see also Hou--Lin--Tian, Lemma 2.9).
+
+We need strict inequality outside $F$. For each ergodic $\nu\notin F$, the set $\operatorname{conv}(F\cup\{\nu\})$ is a closed face by uniqueness of ergodic decomposition. Prescribe $L_0$ on $F$ and the value $a_*$ at $\nu$; the resulting affine selection is well defined, is continuous by compactness of the parameter space of mixtures, and obeys $T$ by convexity of its graph. Extending it by Lazar gives strict inequality at $\nu$, since the unique entropy maximizer is in $F$. The strict inequalities give open neighborhoods covering the exterior ergodic measures. Take a countable subcover and a convex series of the corresponding selections with strictly positive weights. It converges uniformly (all values lie in compact $D$). The final selection is still valid and is strict at each exterior ergodic point by concavity. At every $\mu\notin F$, strictness follows by integrating against its ergodic decomposition, which gives positive mass to the complement of $F$, and applying Jensen's inequality for $S$. If there are no exterior ergodic points the first selection already suffices. Therefore the equality locus is exactly the prescribed image of $G$. Its base covers $D$, giving the range of $L$ and the exact maximum over each fiber. The affine representation theorem (Hou--Lin--Tian, Lemma 2.10) gives a continuous vector potential representing $L$. The variational principle gives the specified equilibrium simplices. This completes the proof of Theorem 1.
+
+\section{The polyhedral phase-count formula}
+\begin{theorem}
+If $C$ is a polytope, let $N(t)$ be a desired cardinality for the set of its ergodic equilibrium states at each $t$. It is realizable with $D,S$ as above if and only if numbers
+\[
+ m_F\in\{0,1,2,\ldots,\aleph_0,\mathfrak c\}
+\]
+can be assigned to nonempty faces $F$ of $C$ contained in $\Gamma$, with $m_F>0$ at each upper vertex, $m_{\{(a_*,H)\}}=1$, and $N(t)=\sum_{F\subseteq B_t}m_F$. The sum is cardinal addition over the indicated nonempty faces.
+\end{theorem}
+For necessity count the ergodic states over the relative interiors of faces, each state contributing to exactly one such face. These are Borel subsets of compact metrizable faces intersected with their Borel extreme boundaries, so an uncountable subset has cardinality $\mathfrak c$. At a vertex the lift is a nonempty face and has an extreme point; the entropy maximizer is unique. For sufficiency choose a point of the relative interior of each face with $m_F>0$ and label a compact metric space of size $m_F$ by this point. Use a finite space, a convergent sequence with its limit, or a Cantor space as appropriate. On the probability simplex of the finite disjoint union of label spaces take the affine map given by averaging the labels. Its range contains all upper faces because their vertices are present. Take its optimizer graph over $\Gamma$; it is compact, can be affinely represented in the countable cube via continuous evaluations, and its lifts of the upper faces are closed faces, since they correspond to probabilities supported on the labels in the respective faces. The fiber at the highest point is a singleton. Applying Theorem 1 proves the formula. For a singleton $D$, the formula gives only the fair Bernoulli phase, as it should.
+
+\paragraph{Scope and prior work.}
+Hou--Lin--Tian already realize the scalar values of vector entropy spectra and whole-space pressures, even permitting boundary discontinuities. Kucherenko--Quas prescribe phase counts in a differentiable strictly convex scalar regime, and Israel--Phelps characterize single equilibrium faces. We prescribe an entire compatible optimizer graph on a fixed binary shift, not just values or one equilibrium face. We do not classify graphs for discontinuous $S$, or give a finite incidence test for general nonpolyhedral hypographs.
+\begin{thebibliography}{9}
+\bibitem{gj} R. Gjerde and O. Johansen, Bratteli--Vershik models for Cantor minimal systems: applications to Toeplitz flows, \emph{Ergodic Theory Dynam. Systems} 20 (2000), 1687--1710.
+\bibitem{hlt} X. Hou, W. Lin and X. Tian, Complete realization of multifractal entropy spectra and pressure functions, arXiv:2605.20617v2, 2026.
+\bibitem{ip} R. B. Israel and R. R. Phelps, Some convexity questions arising in statistical mechanics, \emph{Math. Scand.} 54 (1984), 133--156.
+\bibitem{kq} T. Kucherenko and A. Quas, Flexibility of the pressure function, \emph{Comm. Math. Phys.} 395 (2022), 1431--1461.
+\bibitem{laz} A. J. Lazar, Spaces of affine continuous functions on simplexes, \emph{Trans. Amer. Math. Soc.} 134 (1968), 503--525.
+\bibitem{l} J. Luke\v{s}, T. Mocek, M. Smr\v{c}ka and J. Spurn\'y, Choquet like sets in function spaces, \emph{Bull. Sci. Math.} 127 (2003), 397--437.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

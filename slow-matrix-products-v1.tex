@@ -1,0 +1,86 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Effective Universality of Bounded Matrix Products under Arbitrarily Slow Growth}
+\author{requirebuzz}\date{}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}\maketitle
+\begin{abstract}
+For each fixed parameter dimension we construct an affine family of pairs of invertible nonnegative matrices of fixed size. Every product has spectral radius one and bounded powers. Nevertheless the parameter locus of uniformly bounded products can be any effectively presented $F_\sigma$ set, even with growth bounded above by a prescribed diverging computable function. In particular, boundedness under these constraints is $\Sigma^0_2$-complete for rational input.
+\end{abstract}
+
+Write $\mathcal M_n$ for the maximum of the norms of products of length exactly $n$; all norm estimates are unaffected by the choice of norm in fixed dimension. We will use an operator norm invariant under right multiplication by a permutation. An effective $F_\sigma$ set in the cube is a union of a uniform sequence of effectively closed sets, whose relative complements are unions of computably enumerated rational open balls intersected with the cube.
+
+\begin{theorem}\label{thm:main}
+Fix $p\ge1$. There are a fixed permutation matrix $P$ with $P^3=I$ and a dyadic-rational affine matrix family $V(s,t)$ for $(s,t)\in [0,1]\times[0,1]^p$ of the same fixed size, such that:
+\begin{enumerate}
+\item $V=(I+Q)/2$ for a nonnegative projection $Q$, so $P,V$ are invertible and nonnegative. All products have spectral radius one and individually bounded powers, and $\mathcal M_n=O(\sqrt{1+n})$ uniformly over the parameter cube.
+\item Given an effective $F_\sigma$ subset $K$ of $[0,1]^p$ and a nondecreasing computable function $h:\mathbb N\to\mathbb N_{\ge1}$ tending to infinity, one can effectively obtain $e\ge0$ so that, on the slice $s=2^{-e}$, the set of $t$ for which all products are uniformly bounded is exactly $K$. Uniformly in $t$ one has $\mathcal M_n=O(\sqrt{h(n)})=o(h(n))$. For $t\notin K$ the sequence $\mathcal M_n$ tends to infinity.
+\end{enumerate}
+\end{theorem}
+\begin{corollary}\label{cor}
+Global product boundedness for rational input is $\Sigma^0_2$-complete already on the dyadic family $(P,V(2^{-e},0))$. For each fixed $h$ as in Theorem~\ref{thm:main}, hardness holds by a computable reduction whose entire image has $\mathcal M_n=o(h(n))$.
+\end{corollary}
+
+Blondel and Tsitsiklis \cite{BT} proved undecidability of boundedness for rational pairs, via probabilistic automata; in their reduction an unbounded pair has joint spectral radius greater than one. The value-one problem for probabilistic automata \cite{GO,FGO} concerns arbitrarily high acceptance probability, not the classification here. Protasov and Jungers \cite{PJ} asked whether marginal instability can occur below a prescribed diverging bound at all times. Morris \cite{Morris} produced pairs with arbitrarily slow growth along subsequences and large growth along other subsequences. Theorem~\ref{thm:main} gives an all-times bound when the prescribed function is computable, with an effective universality statement. Neither a single pair beating every computable bound nor the version for arbitrary real sequences is asserted.
+
+\section{Encoding an effective open ball}
+Replace the closed exhaustion of $K$ by its finite cumulative unions so that the closed sets $K_k$ increase with $k$. Their complements can be enumerated as unions of rational open balls uniformly: finite intersections of such enumerations are enumerated by rational balls whose closures are contained in the intersections. Choose a program with index $e$ that enumerates for each $k$ the balls for the complement of $K_k$ and attaches an integer $M\ge1$ with $h(M)\ge4^k$. Encode a ball by nonnegative integers $u_i,v_i,d,b$, with $b\ge1$, through
+\[
+ L(t)=b^2-\sum_{i=1}^p((d+1)t_i-u_i+v_i)^2,\qquad L(t)>0.
+\]
+This includes all rational centers and positive rational radii by a common denominator. Use the DPRM theorem \cite{Jones} to give a fixed integer polynomial
+$D(n,k,u,v,d,b,M,z)$, where $z$ is a tuple of auxiliary nonnegative integers, for the computably enumerable predicate that $n=2^e-1$ for some $e$ whose program emits that record. Here the predicate refers to all program indices, not a polynomial that changes with $K$ or $h$. With two more nonnegative integer variables $r,a$, let $w$ denote the entire tuple of integer variables and $m$ their sum. Set
+\[
+ H(w;s,t)=D^2+(n+2)^2((n+1)s-1)^2+
+           ((r+1)L(t)-(a+1))^2 .
+\]
+On the slice $s=1/N$, $N=2^e$, the middle term is at least one unless $n=N-1$: for $j=n+1<N$ use $(j+1)(N-j)\ge N$, and for $j>N$ the same lower bound holds with $j-N$. The first term is at least one for a false Diophantine witness. The third term is at least one if $L(t)\le0$. For $L(t)>0$ the last term can be made arbitrarily small by approximating positive integer multiples of $L(t)$ by positive integers: use exact multiples for a rational value and Dirichlet's elementary approximation for an irrational value. Thus $H<1$ implies a correct record whose ball contains $t$, and each such record admits choices with $H$ arbitrarily small. Strictness distinguishes the boundary correctly.
+
+\section{Nonnegative block updates}
+Introduce one ordinary letter per integer variable and count its occurrences. We implement, between two delimiter operations, the update on scalars $x,c\ge0$
+\[
+ x\longmapsto P_w x+q_w c,\quad
+ P_w=1-\lambda 2^{-m}(H(w;s,t)+2^{-k}),\quad q_w=2^{-m},
+\]
+with $c$ unchanged. Write $H$ in the multivariate binomial basis:
+$H=\sum_j H_j(s,t)\prod_i\binom{w_i}{j_i}$. The $H_j$ are fixed polynomials with integer coefficients by finite differences. For each occurrence, toss an independent fair coin and store the number of successes for the corresponding variable up to its needed maximum degree; exceeding the cutoff enters an overflow state. Also keep a flag recording whether an independent fair coin has succeeded on every occurrence of the $k$ letter. In the bounded states these finite stochastic transitions are dyadic, and the initial row distribution $\eta$ is the all-zero, flag-true state. The probability of a particular success count $j$, with either flag, is $2^{-m}\prod_i\binom{w_i}{j_i}$. The probability of zero count and true flag is $2^{-m-k}$.
+
+For terminal success counts $j$ and flag $F$, read out
+$u_{j,F}=1-\lambda(H_j(s,t)+\mathbf1_{\{j=0,F=\mathrm{true}\}})$; on overflow read out one. Choose a fixed positive dyadic $\lambda\le1$ so small that all these readouts lie in $[1/2,3/2]$, even after the replacement by bit indicators described below. This is possible by bounding the coefficient absolute sums. Their expected value is $P_w$, so $1/2\le P_w<1$. In row-vector coordinates $(v,y,c)$, each ordinary letter sends $(v,y,c)$ to $(vT_i,y/2,c)$, where $T_i$ is the coin transition. The delimiter sends it to $((vu+y)\eta,c,c)$ with $u$ the readout column. Starting immediately after a delimiter from $(x\eta,c,c)$ realizes exactly the displayed update. An initial or terminal partial block acts with uniformly bounded norm. This includes arbitrary starting nonnegative coordinates, and bounds on the nonnegative cone bound the matrix norms on the full space.
+
+The update takes a convex combination of $x$ and $Z_w c$ where
+\[
+ Z_w=\frac{q_w}{1-P_w}=\frac1{\lambda(H+2^{-k})}.
+\]
+Consequently product boundedness is equivalent to $\sup_w Z_w<\infty$: for the reverse implication when this supremum is infinite, repeat a single fixed word and its delimiter with $c=1$, so the trajectory approaches $Z_w$. On the intended slice, $t\in K_{k_0}$ implies $H\ge1$ for $k\ge k_0$, hence $Z_w\le \lambda^{-1}\max(1,2^{k_0})$ over all blocks. If $t\notin K$, at every $k$ choose a correctly enumerated containing ball and a witness with $H\le2^{-k}$, giving $Z_w\ge2^{k-1}/\lambda$.
+
+Uniform growth follows in two ways. On the selected slice, whenever $H<1$ the record is correct, $m\ge M$, and $4^k\le h(M)$. For blocks of length at most $\ell$ this bounds $Z_w$ by $\sqrt{h(\ell)}/\lambda$ (and the case $H\ge1$ is bounded by $1/\lambda$). For a bound independently of the selected slice, over any product of length at most $\ell$, blocks with $2^m\le\sqrt{1+\ell}$ have $Z_w\le\sqrt{1+\ell}/\lambda$ because $k\le m$. Each other block increases $x$ by at most $c/\sqrt{1+\ell}$. There are at most $\ell$ delimiters. Starting and ending partial blocks contribute only fixed norm factors. These estimates prove the two bounds for complete sequences of updates.
+
+\section{Affine binary implementation and invertible generators}
+Each parameter has degree at most four in each $H_j$. Before a delimiter, use four independent Bernoulli tests of each parameter $s,t_1,\ldots,t_p$ and record all outcomes. For each monomial, the indicator that the first required number of bits of each parameter are all successful has expectation equal to that monomial. Replace monomials in the readouts by these indicators. The readouts remain nonnegative by the coefficient bound, while each bit transition is affine and leaves $y,c$ unchanged. The expected delimiter is unchanged.
+
+Use a finite state control to process a binary alphabet. With $l$ ordinary letters and $b_0=4(p+1)$ tests, a codeword starts with zero, then has $j$ ones, then ends with zero. At the ending zero, $1\le j\le l$ performs ordinary letter $j$. Above $l$ each extra one triggers the next test, and the ending zero is admissible only at $j=l+b_0$, at which point it performs the delimiter. All invalid transitions are zero. From an intermediate state any surviving prefix either completes that code in a bounded number of steps or ends in bounded time without completion. The same holds for the final incomplete code. On an arbitrary starting vector, bound the contributions of the finitely many initial stages and add them; one stage feeds a unique stage along any binary word, with all bit outcomes internal to its register. Thus the two nonnegative dyadic affine matrices $B_0,B_1$ have equivalent boundedness and retain the two growth estimates. Conversely every prescribed ordinary sequence with delimiters is represented by the codes, so repetition witnesses persist.
+
+Take three copies of this register and a permutation $P$ cycling them. Let $Q$ send register zero identically to register zero and apply $B_0,B_1$ from registers one and two, respectively, into register zero. All other output registers are zero; hence $Q^2=Q$. For a product of $P,Q$, any single starting register experiences a binary product of no more than the given length. Conversely any binary product is realized on register zero by combining $PQ$ and $P^2Q$, with the order of the two labels chosen according to the cycle. Set $V=(I+Q)/2$. Products of $P,V$ are convex combinations of products of $P,Q$ of no larger length; the two growth upper bounds persist. Conversely $V^j=Q+2^{-j}(I-Q)$ tends to $Q$, so every product of $P,Q$ lies in the closure of the products of $P,V$ and boundedness is equivalent. Add a common one-dimensional identity block to $P,Q$ and hence also to $V$.
+
+Every product now has an eigenvalue one. Its powers have norm $O(\sqrt{1+n})$ as a function of the power with a constant depending on that product through its length. Thus it has no eigenvalue of modulus greater than one and no nontrivial Jordan block on the unit circle. It follows that the individual powers are bounded. This proves the first assertion of Theorem~\ref{thm:main}, including the joint spectral radius one. The exact-length maxima are nondecreasing because one can append $P$ without changing the norm. Unboundedness therefore implies divergence of the maxima, proving the remaining assertions.
+
+For Corollary~\ref{cor}, boundedness is expressed by the existence of an integer bound on the absolute entries of every finite rational product, a $\Sigma^0_2$ condition. For hardness write an arbitrary $\Sigma^0_2$ predicate as $\exists j\,\forall i\,R(a,j,i)$ with computable $R$. Let the $j$th effective closed set in a sequence initially be the whole cube, and enumerate the whole cube into its complement if a violating $i$ is found. Its union is the whole cube exactly if the predicate holds, and empty otherwise. Applying the construction and putting $t=0$ gives the reduction with the chosen $h$. No complexity bound on this reduction is needed.
+
+\begin{thebibliography}{9}
+\bibitem{BT} V.~D.~Blondel and J.~N.~Tsitsiklis, \emph{The boundedness of all products of a pair of matrices is undecidable}, Systems Control Lett.~41 (2000), 135--140.
+\bibitem{GO} H.~Gimbert and Y.~Oualhadj, \emph{Probabilistic automata on finite words: Decidable and undecidable problems}, ICALP, 2010.
+\bibitem{FGO} N.~Fijalkow, H.~Gimbert and Y.~Oualhadj, \emph{Deciding the value 1 problem of probabilistic leaktight automata}, arXiv:1104.3055, 2011.
+\bibitem{Jones} J.~P.~Jones, \emph{Universal Diophantine equation}, J.~Symbolic Logic 47 (1982), 549--571.
+\bibitem{PJ} V.~Y.~Protasov and R.~M.~Jungers, \emph{Resonance and marginal instability of switching systems}, arXiv:1411.0497, 2014, Section~5.
+\bibitem{Morris} I.~D.~Morris, \emph{Marginally unstable discrete-time linear switched systems with highly irregular trajectory growth}, arXiv:2111.10225, 2021, Theorem~1.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

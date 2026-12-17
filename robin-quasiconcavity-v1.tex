@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Failure of quasiconcavity for large Robin parameters on uniformly convex \(C^2\) domains}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Andrews, Clutterbuck and Hauer conjectured that on each bounded convex domain the first Robin eigenfunction is log-concave once the positive Robin parameter is sufficiently large. We construct, in every dimension at least two, a single uniformly convex domain arbitrarily close to a ball in \(C^2\) on which every positive Robin parameter yields a first eigenfunction with a nonconvex superlevel set. The same domains work for Robin torsion. More generally, in the \(C^2\) radial topology a residual set of uniformly convex domains exhibits local failure of quasiconcavity near every boundary point, simultaneously for all positive parameters and all positive solutions with Lipschitz forcing.
+\end{abstract}
+\begin{theorem}\label{explicit}
+Let \(d\ge2\), and let \(\omega:[0,1]\to[0,1]\) be continuous, nondecreasing and concave, with \(\omega(0)=0\) and \(\int_0^1\omega(r)\,dr/r=\infty\). There are bounded uniformly convex \(C^{2,\omega}\) domains arbitrarily close to the unit ball in \(C^2\) on which, for every \(\beta>0\), both the first Robin eigenfunction and the Robin torsion function have a nonconvex superlevel set.
+\end{theorem}
+\begin{theorem}\label{residual}
+Among bounded uniformly convex \(C^2\) domains containing the origin, equipped with the \(C^2\) topology of their radial functions, a residual subset has the following property. For every \(\beta>0\) and every solution positive on the closure of
+\[
+ -\Delta u=f,\qquad \partial_\nu u+\beta u=0,
+\]
+with \(f\) Lipschitz on the closure, every neighbourhood of each boundary point contains three collinear interior points, the middle one having strictly lower value than the two endpoints. Interior Hessians in every such neighbourhood have positive and negative eigenvalues of arbitrarily large magnitude simultaneously. In particular no increasing \(C^2\) scalar change of variable with positive derivative makes the solution concave there.
+\end{theorem}
+Here \(\nu\) is the outward unit normal. The first eigenfunction and torsion have forcings \(\lambda_1(\beta)u\) and \(1\), respectively. On a \(C^2\) boundary the relevant solutions are \(C^{1,\gamma}\) up to the boundary for some \(\gamma>0\). One can locally multiply by \(e^{-\beta\delta}\), where \(\delta\) is inward distance, to reduce to homogeneous Neumann data; the equation has Laplacian principal part and bounded lower-order coefficients. The \(W^{2,p}\) estimates for homogeneous Neumann data on \(C^{1,1}\) domains and Sobolev embedding, iterated from the weak solution, give this regularity and hence Lipschitz eigenfunction forcing. The maximum principle and Hopf lemma give strict positivity on the closure for the eigenfunction and torsion.
+
+\section{Boundary formulas}
+Use orthonormal coordinates \(y=(s,y_d)\) at a boundary point with inward normal \(n=e_d\), and write the domain above \(y_d=g(s)\), where \(g(0)=0\), \(Dg(0)=0\). Write \(p=Du(0)\), \(p'\) for its tangential part, so \(p_d=\beta u(0)\). Let \(-\Delta\Gamma=\delta_0\) with \(D\Gamma(y)=-y/(a_d|y|^d)\), where \(a_d=|S^{d-1}|\).
+\begin{lemma}\label{hess}
+For fixed small \(R>0\),
+\[
+ D^2u(tn)=-2\int_{t<|s|<R}D^2\Gamma((s,0))\,[p'\cdot Dg(s)]\,ds+O(1).
+\]
+For a fixed solution and domain the error is uniform in the boundary point.
+\end{lemma}
+\begin{proof}
+Subtract \(u(0)+p\cdot y-f(0)y_d^2/2\), and multiply the remainder \(w\) by a smooth cutoff equal to one near the origin. Locally \(-\Delta w=f-f(0)=O(|y|)\), and on the graph
+\[
+ w=O(|s|^{1+\gamma}),\qquad
+ \partial_\nu w=-p'\cdot Dg(s)-\beta p'\cdot s+O(|s|^{1+\gamma}).
+\]
+These expansions follow from \(\nu=(Dg,-1)/\sqrt{1+|Dg|^2}\) and the Robin equation. For \(x\) near \(tn\) its reflection \(x^*\) is exterior; use \(G(x,y)=\Gamma(x-y)+\Gamma(x^*-y)\) in Green's formula:
+\[
+ w(x)=\int_\Omega G(-\Delta w)+
+ \int_{\partial\Omega}(G\partial_\nu w-w\partial_{\nu_y}G).
+\]
+The second derivative of the volume term is bounded. Within \(B(x,t/2)\), subtract the forcing at \(x\), use its Lipschitz bound and zero spherical mean of the classical Hessian kernel; the distributional point term is bounded. Outside the ball the size \(O(|y|)\) of the forcing gives an integrable bound (split at \(|y|=2t\)). The reflected pole and derivatives of the cutoff give bounded contributions as well. Put \(K=D_x^2G\). On the graph, \(|K|\lesssim(r+t)^{-d}\), \(r=|s|\). Since \(G(x,y)=\Gamma(x-y)+\Gamma(x-y^*)\) is even in \(y_d\), \(\partial_{y_d}K=0\) on the tangent plane. The slope \(O(r)\) and height \(O(r^2)\) imply \(|\partial_{\nu_y}K|\lesssim(r+t)^{-d}\). The remainder and double-layer term are thus integrable with bound \(O(\int_0^Rr^{\gamma-1}dr)\). In the remaining terms, replacing surface measure by \(ds\) and graph height by zero costs \(O(1)\) by the slope and height bounds. The part \(r<t\) is also bounded. On \(r>t\), replace \(K\) by \(2D^2\Gamma((s,0))\), with error \(O(tr^{-d-1})\) times the linear-size boundary datum. The term \(-\beta p'\cdot s\) is odd against the even kernel and cancels. Uniform graph radii and estimates follow by compactness of the boundary.
+\end{proof}
+
+\begin{lemma}\label{green}
+If \(v\) is Lipschitz in a graph neighbourhood up to the boundary and \(\Delta v\in L^\infty\) weakly there, then for fixed sufficiently small \(R\),
+\[
+ \sup_{0<t<R}\left|\int_{t<|s|<R}
+       \frac{v(s,g(s))-v(0)}{|s|^d}\,ds\right|<\infty.
+\]
+\end{lemma}
+\begin{proof}
+Apply the second Green identity to \(v-v(0)\) and the harmonic kernel \(y_d/|y|^d\) on the intersection of the graph domain and \(t<|y|<R\). The volume term is bounded by the integrability of \(|y|^{1-d}\). Spherical boundary contributions are bounded using \(|v-v(0)|\lesssim |y|\). On the graph the kernel is \(O(r^{2-d})\), and its outward normal derivative is \(-r^{-d}+O(r^{2-d})\). The term containing the normal derivative of \(v\) is therefore absolutely bounded. If necessary apply the identity first on interior parallel graphs \(g+\eta\) with smooth interior approximations; on fixed annuli the terms used only in bounds need not have a trace limit, while the term containing \(v-v(0)\) converges by continuity. Finally the radial cutoffs in \(r\) and \(|y|=r(1+O(r^2))\) differ by bounded integrals. All bounds are uniform when the local graph and Lipschitz and forcing bounds are uniform.
+\end{proof}
+
+\section{Explicit counterexamples}
+Let distinct \(a_j\) in \((-2,2)\) be dense, and assign signs \(\sigma_j\in\{-1,1\}\) so each signed subsequence is dense. Put
+\[
+ S(h)=\operatorname{sgn}(h)\omega(\min(1,|h|)),\quad
+ L(h)=\int_0^h S(v)\,dv,\quad
+ F''(z)=2+\epsilon\sum_{j\ge1}2^{-j}\sigma_jS(z-a_j)
+\]
+with \(F(0)=F'(0)=0\), \(0<\epsilon<1/2\). The absolute convergence, concavity of \(\omega\) and \(2-\epsilon\le F''\le2+\epsilon\) give the stated regularity and uniform convexity of \(\Omega=\{F(z)+|X|^2<1\}\). These domains converge to the ball in \(C^2\).
+
+At a boundary point with \(z=a_j\) and \(X\ne0\), let \(a>0\) be the length of the tangential projection of the axial unit vector and \(e\) its unit direction. Put \(M=|D(F+|X|^2)|\) at the point and \(J(t)=\int_t^R\omega(r)dr/r\). In boundary graph coordinates, with \(s_1=s\cdot e\),
+\[
+ Dg(s)=Bs+\frac{\epsilon2^{-j}\sigma_j a}{M}L(as_1)e+E_j(s),
+ \qquad \int_{t<|s|<R}\frac{|E_j(s)|}{|s|^d}ds=o(J(t)).
+\]
+Indeed implicit differentiation gives \(Dg=-D_T(F+|X|^2)/\partial_n(F+|X|^2)\); the denominator is \(-M+O(r)\), while the axial increment equals \(as_1+O(r^2)\). The displayed singular term is precisely the integrated contribution of the \(j\)-th cusp. The other finitely many cusps have Lipschitz second derivative near \(a_j\) and contribute \(O_N(r^2)\) after subtracting their linear parts. The remaining tail contributes \(O(2^{-N}r\omega(r))\). First let \(t\downarrow0\), then \(N\to\infty\).
+
+For \(0\le q\le1\), uniformly,
+\[
+ \int_t^R L(qr)\frac{dr}{r^2}=qJ(t)+O(1)
+\]
+by integration by parts, since the difference of shifted cutoffs costs at most \(2q|\log q|\). Write \(A_d=\int_{S^{d-2}}|\theta_1|d\theta>0\). The normalized spherical average weighted by \(|\theta_1|\) has diagonal second moments \(2/d\) in direction \(e\) and \(1/d\) in the other tangential directions; the mixed moments vanish. This follows by integrating the beta density of \(\theta_1^2\) after weighting, with the two-point sphere checked directly. Since \(a_dr^dD^2\Gamma(s,0)=d\theta\theta^T-I\), the odd term \(Bs\) cancels and
+\begin{align*}
+ \int_{t<|s|<R}Dg(s)|s|^{-d}ds
+ &=\frac{\epsilon2^{-j}\sigma_j a^2 A_d}{M}J(t)e+o(J(t)),\\
+ D^2u(b+tn)&=-\kappa_j\sigma_j( p\cdot e)(ee^T-nn^T)J(t)+o(J(t)),
+ \quad \kappa_j=\frac{2\epsilon2^{-j}a^2A_d}{Ma_d}>0.
+\end{align*}
+If the boundary value of \(u\) were constant \(C>0\), Lemma~\ref{hess} would make its Hessian bounded throughout the collar. Thus \(v=\partial_eu\) is Lipschitz and \(\Delta v\) bounded. On the graph \(v=-\beta C Dg\cdot e+O(r^3)\). The first divergence formula contradicts Lemma~\ref{green}. Consequently the continuous ratio \(|D_Tu|/(\beta u)\) takes a value strictly between zero and one on an open set, by a maximum of the boundary value and a nonzero tangential gradient. Rotational symmetry (reflection symmetry when \(d=2\)) and uniqueness make \(D_Tu=p_e e\) off the poles. Choose a cusp in the open set with \(\sigma_jp_e<0\). A unit direction orthogonal to the interior gradient tending to \((p_de-p_e n)/\sqrt{p_d^2+p_e^2}\) has positive second derivative there for all sufficiently small \(t>0\), by the second divergence formula. Taylor expansion in that direction gives two endpoints larger than their midpoint. This proves Theorem~\ref{explicit}.
+
+\section{Generic failure in the radial topology}
+At a boundary graph define
+\[
+ V_{t,R}=\int_{t<|s|<R}Dg(s)|s|^{-d}ds,\quad
+ H_{t,R}(p)=-2\int_{t<|s|<R}D^2\Gamma((s,0))[Dg(s)\cdot p]ds .
+\]
+Regard these as ambient quantities and let \(L_{e,n}(p)=(e\cdot p)(ee^T-nn^T)\). For each countable basis set \(U\) of the radial sphere, nonzero rational vector \(\eta\), sign \(\sigma\) and integer \(N\), impose the following. At some point with radial parameter in \(U\), the normalized tangential projection \(e\) of \(\eta\) is defined, and for some \(0<t<R<1\), \(t<1/N\), its graph extends strictly past \(R\) and has slope less than one on the closed disk. Some \(A>N(1+|\log R|)\) satisfies
+\[
+ \|V_{t,R}/A-\sigma e\|<1/N,qquad
+ \|H_{t,R}/A+(2\sigma/a_d)L_{e,n}\|<1/N.
+\]
+This is open by keeping the radial parameter, radii and normalization fixed and using continuity of compact-annulus graph integrals. It is dense: smoothly approximate the radial function, preserving positive curvature; the Gauss map is locally invertible, so choose a point of \(U\) where \(\eta\) is not normal. In its graph add \(\sigma\epsilon\chi(s)\int_0^{s\cdot e} L(v)dv\), where \(\chi=1\) near the origin and \(L\) is defined as above with \(\omega(r)=1/\log(e^2/r)\) locally. This is arbitrarily small in \(C^2\), and leaves the tangent plane unchanged. With \(R\) inside the cutoff the smooth part contributes \(O(1)\) by oddness of the linear gradient. The angular calculation gives \(V_{t,R}=\sigma A(t)e+O(1)\), \(H_{t,R}=-(2\sigma/a_d)A(t)L_{e,n}+O(1)\), with \(A(t)=\epsilon A_d\int_t^R dr/[r\log(e^2/r)]\to\infty\). The radial functions specifying the domains form an open set in a Banach space, so Baire's theorem gives a residual set satisfying all conditions.
+
+Fix such a domain and a boundary point \(b_0\), unit tangent \(e_0\) and sign \(\sigma\). Choosing shrinking basis sets, rational directions converging to \(e_0\) and \(N\to\infty\) gives witnesses \(b_j\to b_0\), \(e_j\to e_0\), \(t_j\to0\), \(A_j\to\infty\). Replacing the outer radius by a sufficiently small common \(R_*\) costs \(O(1+|\log R_j|)\) by the uniform local slope and the bounds in the witness chart. Thus
+\[
+ V_{t_j,R_*}/A_j\to\sigma e_0,\qquad
+ D^2u(b_j+t_j n_j)/A_j\to
+ -\frac{2\sigma}{a_d}(Du(b_0)\cdot e_0)(e_0e_0^T-n_0n_0^T).
+\tag{1}
+\]
+The boundary value cannot be constant on any open patch: on a smaller patch Lemma~\ref{hess} bounds the Hessian in the collar by using nearest boundary points, and Lemma~\ref{green} applied to the tangential directional derivatives contradicts the first limit of (1), just as in the explicit proof. The derivatives are locally Lipschitz by flattening the smaller graph patch with a uniformly bi-Lipschitz chart and using bounded Hessians there. Every patch therefore contains a point and direction giving a nonzero indefinite limit in (1). The chain rule gives the assertion for scalar changes of variable because the term involving the second derivative of the change of variable and the bounded gradient is bounded.
+
+For \(d\ge3\), one may choose a unit tangent with \(0<|p_e|<p_n=\beta u(b_0)\) at a point with nonzero tangential gradient. Choose \(\sigma\) with \(-\sigma p_e(p_n^2-p_e^2)>0\). At the witnesses, test (1) on a unit direction in the \(e_0,n_0\) plane orthogonal to the interior gradient, tending to the normalized \(p_ne_0-p_en_0\). Taylor's formula yields the three interior points.
+
+In dimension two it instead suffices to find a point with \(0<|p_e|\ne p_n\) in every arc; the sign choice above is still available. If not, the ratio is continuously either 0 or 1 on a smaller connected arc. The zero case was excluded; in the other case \(\partial_\ell u=\tau\beta u\) along arclength, for a fixed sign \(\tau\). Use tangent/inward coordinates \(z=s+iy\) at points of a smaller arc. A Lipschitz extension of \(f\) and the localized Newton potential provide a local \(C^{2,\gamma}\) particular solution \(W\) to \(-\Delta W=f\), so \(F=(u-W)_s-i(u-W)_y\) is holomorphic. The Robin condition and arclength derivative imply on the graph
+\[
+ u_s-iu_y=\beta u\frac{\tau-g'(s)-i(1+\tau g'(s))}{\sqrt{1+g'(s)^2}},
+ \qquad
+ F(s+ig(s))-F(0)=cs-\beta u(0)(1+i\tau)g'(s)+O(|s|^{1+\gamma}).
+\]
+In the second equality use the exponential arclength trace to expand \(u\) to first order, and subtract the Taylor expansion of \(DW\). Cauchy's differentiation formula on the intersection with a small disk gives
+\[
+ F'(it)=-\frac{\beta u(0)(1+i\tau)}{2\pi i}
+                \int_{t<|s|<R}\frac{g'(s)}{s^2}\,ds+O(1).
+\]
+Indeed the graph is traversed left-to-right; the circular contribution is bounded, as is the \(|s|<t\) part using the \(O(|s|)\) trace of \(F-F(0)\). On \(|s|>t\), substituting \(ds/s^2\) for \(dz/(z-it)^2\) gives error \(O(1/|s|+t/|s|^3)\) times \(O(|s|)\), and the linear term cancels by oddness. Lemma~\ref{hess} bounds the mixed derivative \(u_{sy}(it)\), since the mixed entry of its tangent-plane kernel is zero. Thus \(\operatorname{Im}F'(it)\) is bounded. Its displayed imaginary coefficient is \(\beta u(0)/(2\pi)>0\) uniformly bounded away from zero on the smaller arc, contradicting (1). This finishes the proof.
+
+\section*{Scope}
+The fixed-domain all-parameter result negates the first conjecture of \cite{ACH}, not its conjecture about small parameters on polyhedra. It does not conflict with large-parameter positivity under stronger smoothness assumptions \cite{CF,YZ}. We do not assert that all non-Dini boundaries fail, or prove here a positive result under Dini regularity.
+
+\begin{thebibliography}{9}
+\bibitem{ACH} B. Andrews, J. Clutterbuck and D. Hauer, \emph{Non-concavity of Robin eigenfunctions}, \href{https://arxiv.org/abs/1711.02779}{arXiv:1711.02779}.
+\bibitem{CF} G. Crasta and I. Fragala, \emph{Concavity properties of solutions to Robin problems}, \href{https://arxiv.org/abs/2006.07192}{arXiv:2006.07192}.
+\bibitem{YZ} D. Ye and D. Zhang, \emph{Concavity Properties of Robin Solutions on \(C^{3,1}\) Uniformly Convex Domains}, \href{https://arxiv.org/abs/2609.06223}{arXiv:2609.06223}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

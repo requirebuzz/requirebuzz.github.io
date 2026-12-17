@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\Diag}{Diag}\DeclareMathOperator{\Sol}{Sol}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\title{The height-two hypergeometric case of Christol's conjecture with resonance}
+\author{requirebuzz}\date{}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}\maketitle
+\begin{abstract}
+We extend Jordan's nonresonant height-two theorem to globally bounded hypergeometric series with rational parameters whose reduced height is at most two. The transcendental height-two cases are diagonals of rational functions in exactly three variables. In particular, every globally bounded rational-parameter \({}_3F_2\) with admissible lower parameters is a rational diagonal. We handle genuine resonant extensions by realizing them in the cohomology of punctured curves.
+\end{abstract}
+For a rational hypergeometric series include the implicit factorial as a parameter 1 in its lower multiset. Assume every explicit lower parameter is admissible, i.e. not a nonpositive integer. Terminating series are polynomials and require no argument. Cancel pairs of upper and lower parameters equal modulo the integers, with multiplicity, and let \(A,B\subset(0,1]\) be the multisets of the remaining residues, of equal size \(r\). The reduced height \(h\) is the multiplicity of 1 in \(B\). For a tuple write \(\langle z\rangle\) for the representative of \(z\bmod\mathbb Z\) in \((0,1]\). A series is globally bounded if it has positive radius of convergence and there are nonzero integers \(C,D\) for which \(CF(Dx)\) has integer coefficients.
+
+\begin{theorem}\label{main}
+A globally bounded rational-parameter hypergeometric series of reduced height at most two is the diagonal of a rational function over \(\Q\) regular at the origin in at most three variables. At reduced height two, three variables are necessary. More generally, the result applies to a globally bounded series
+\[
+ F(x)=\sum_{n\ge0}R(n)u_n x^n,\qquad
+ u_n=\frac{\prod_{a\in A}(a)_n}{\prod_{b\in B}(b)_n},
+\]
+where \(A,B\) are disjoint multisets of equal size in \((0,1]\cap\Q\), their height is at most two, and \(R\in\Q(n)\) is nonzero with all its finite poles rational and none nonnegative integral.
+\end{theorem}
+\begin{corollary}
+Every globally bounded rational-parameter \({}_3F_2\) with admissible lower parameters is a rational diagonal.
+\end{corollary}
+The coefficient expression of Theorem \ref{main} comes from moving parameters by integers using rising factorials. We use Jordan's Theorem A (nonresonant height two), Lemmas 2.3, 2.5--2.7, Theorem 4.3, and the abelian-scheme realization of Section 5 \cite{jordan}. The result here does not independently reprove that preprint.
+
+\section{Arithmetic reduction of possible poles}
+Take a common denominator \(N\) for \(A,B\) and the finite poles of \(R\). For each unit \(k\bmod N\) define
+\[
+ D_k(y)=\#\{a\in A:\langle ka\rangle\le y\}
+       -\#\{b\in B:\langle kb\rangle\le y\},\qquad 0<y<1.
+\]
+For large primes \(p\) with \(p^{-1}\equiv k\bmod N\), the unique factor in the first \(p\) factors of \((t)_n\) divisible by \(p\) has index \(j=p\langle kt\rangle-t\), starting indexing at zero, and valuation one. Choose \(n/p\) away from jump points and away from the finitely many roots mod \(p\) of the numerator and denominator of \(R\). Global boundedness and Dirichlet's theorem show \(D_k\ge0\). Away from jumps,
+\[
+ D_k(y)+D_{-k}(1-y)=h-\#\{a\in A:a=1\}.
+\]
+Disjointness implies that for \(r>0\) we must have \(h\ge1\) and \(1\notin A\) (if the right side were zero, every jump would vanish). In particular \(0\le D_k\le h\) for \(r>0\).
+
+Let \(-c\) be a pole of order \(s\), with \(c=t+\ell\), \(t=\langle c\rangle\) and \(\ell\in\mathbb Z\). Put \(n=p\langle kt\rangle-c\). This is integral and \(0\le n<p\) for large \(p\) (if \(c\) is integral it is positive). At this \(n\), \(v_p(R(n))=-s\). At all fractional positions other than \(t\) the factorial jumps are strictly separated from \(n/p\); at \(t\) itself the factor at index \(j\) is included precisely for \(\ell<0\). Thus the step value before the jump if \(\ell\ge0\), or after it if \(\ell<0\), must be at least \(s\) for every \(k\). If \(t\in A\) with multiplicity \(m\), the sum of those values for \(k,-k\) is \(h-m\) on the before side and \(h+m\) on the after side. Since \(h\le2\) and \(1\le m\le h\), necessarily \(\ell<0\) and \(s\le m\). If \(t\in B\setminus\{1\}\) the roles reverse, yielding \(\ell\ge0\) and \(s\le m\). If \(t=1\in B\), we get \(s\le h\). Finally if \(t\) occurs in neither multiset and \(r>0\), positivity is possible only with
+\begin{equation}\label{middle}
+ h=2,\quad s=1,\quad D_k(\langle kc\rangle)=1\quad\text{for every unit }k.
+\end{equation}
+Such poles will be called interior poles. If \(r=0\), the valuation test excludes all poles, so \(R\) is polynomial and \(F\) rational.
+
+\section{All poles except the interior poles}
+Write \(H=\sum_nu_nx^n\) and \(\theta=x\,d/dx\). The nonresonant kernel \(H\) is globally bounded by Christol's criterion. The same is true after shifting noninteger upper or lower parameters by arbitrary integers, keeping integral lower parameters equal to 1; the comparison of residues in different lists does not change. If \(h=1\), strict interlacing holds for all embeddings and the kernel is algebraic by Beukers--Heckman (rank one is just a binomial series). If \(h=2\) and \(r\ge3\), Jordan's Theorem A makes it a two-variable algebraic diagonal. If \(h=2,r=2\), it is the Hadamard product of two algebraic binomial series.
+
+Use the partial fraction decomposition of \(R\). For a polynomial factor apply its polynomial in \(\theta\). An \(A\)-pole \(c=a-L\), \(L>0\), of order \(s\) is handled by shifting \(s\) copies of \(a\) to \(a-L\); the new coefficient is a fixed nonzero multiple of \(u_n/(n+a-L)_L^s\). A polynomial multiplier leaves just the required factor. For a \(B\)-pole \(c=b+\ell\) with \(L=\ell+1>0\) and \(b\ne1\), shift every upper parameter, and every noninteger lower parameter except \(s\) chosen copies of \(b\), by \(-L\). Keep integral lower parameters equal to 1. The resulting coefficient \(v_{n+L}\) equals, up to a nonzero constant,
+\[
+ u_n\big/\big((n+1)_L^h(n+b)_L^s\big).
+\]
+When \(b=1\), shift every noninteger lower parameter and omit the second denominator factor. In either case a polynomial removes all excess factors. Euler differentiation preserves algebraicity and algebraic diagonals (act on one coordinate). Removing initial \(L\) diagonal coefficients and shifting is done by removing all terms with exponent \(<L\) in any coordinate, then dividing by the product of coordinates to the power \(L\). The removed strips are algebraic by differentiation and specialization.
+
+If \(r=2,h=2\), write \(A=(a,d)\) and \(B=(1,1)\). At an interior pole, \(\langle kc\rangle\) lies strictly between \(\langle ka\rangle,\langle kd\rangle\) for every \(k\). The kernel with upper parameters \(a,d\) and lower multiset \(c+1,1\) is algebraic by interlacing. Its Hadamard product with the binomial series having coefficients \((c)_n/n!\), followed by division by \(c\), has coefficients \(u_n/(n+c)\). Thus the remaining case is \(r\ge3\), \(h=2\), with an interior pole.
+
+\section{The local-system extension}
+Let \(G=\sum_nu_nx^n/(n+c)\), and put \(U=\mathbb P^1\setminus\{0,1,\infty\}\). Set
+\[
+ L=\prod_{b\in B}(\theta+b-1)-x\prod_{a\in A}(\theta+a),\qquad
+ S=\Sol(L),\quad E=\Sol(L(\theta+c)).
+\]
+For \(K_d\) the rank-one solution local system of \(x^d\), we have
+\[
+\begin{gathered}
+0\to K_{-c}\to E\to S\to0,\\
+0\to W_c\to E^\vee\otimes K_{-c}\to\mathbf 1\to0,
+\quad W_c=S^\vee\otimes K_{-c}.\end{gathered}
+\]
+Levelt's nonresonant monodromy theorem makes \(S\) irreducible. The eigenvalues at 0 and infinity are \(e(-b)\) and \(e(a)\), with one Jordan block per eigenvalue, where \(e(u)=\exp(2\pi i u)\). At 1, the monodromy differs from the identity by rank one. At 0 and infinity the extension splits locally because \(W_c\) has no unit eigenvalue. At 1 every invariant vector of \(S\) is an analytic solution: the leading coefficient of \(L\) has a simple zero there, so in the recursion for a holomorphic germ the equation in degree \(m\) determines coefficient \(m+r-1\), with multiplier equal to a nonzero factorial ratio times a nonzero-linear-coefficient affine function of \(m\). There can be only one exceptional index: it imposes at most one new constraint and yields one new free coefficient, leaving at least \(r-1\) solutions. Their series converge by regular singularity and they exhaust the invariant space by the rank-one statement. Each such solution lifts analytically through \(\theta+c\) near 1. Thus the off-diagonal monodromy row kills \(\ker(T_1-I)\) and factors through \(T_1-I\), which exactly gives local splitting. The extension belongs to the parabolic cohomology \(P_c=H^1(\mathbb P^1,j_*W_c)\), \(j:U\hookrightarrow\mathbb P^1\). Since \(W_c\) is irreducible of rank \(r>1\), the degree-zero and degree-two cohomology vanish. The invariant codimensions \(r,1,r\) give \(\dim P_c=1\) by Euler characteristic.
+
+This class is nonzero. If split, the unique lift with invariant monodromy at 0 of \(H\) along the splitting is \(G\), since \(K_{-c}\) has nontrivial local monodromy there. Algebraic regular singular Riemann--Hilbert then expresses \(G\) as a rational-function linear combination of derivatives of \(H\) (over \(\C\)). Clear denominators to get \(Q(x)G=\sum_j x^jP_j(\theta)H\) with \(Q\ne0\). Taking coefficients for all large \(n\) and dividing by \(u_n\) gives an identity of rational functions of \(n\). Each nonzero \(q_j\) in \(Q\) produces a simple pole at \(j-c\), not cancelled by the \(u_{n-j}/u_n\) factors whose zeros and poles lie in the parameter residues. The right-hand side has no such pole, a contradiction.
+
+\section{Hodge type and geometric realization}
+By Jordan's Theorem 4.3, the restriction of scalars of \(V=S^\vee\) from a suitable cyclotomic field is a polarizable integral weight-one variation of Hodge structure of types \((1,0),(0,1)\); use a dual and Tate twist if passing from the opposite convention. Tensor with a finite-order unitary Kummer character and its Galois conjugates. Polarization pairs conjugate components, and summing the finite orbit of a lattice gives an integral lattice. Thus the direct sum of the parabolic cohomologies over the embeddings is the complexification of a rational pure Hodge structure of weight two.
+
+Fix embedding \(k\), and use the associated residues \(A,B\) in what follows. Vary the rational \(t\in(0,1)\) away from these residues, and put \(W_t=V\otimes K_{-t}\), \(P_t=H^1(\mathbb P^1,j_*W_t)\). Each \(P_t\) is of dimension one. Let \(D_t\) be the Deligne lattice with residues in \((-1,0]\), and \(F_t\) the saturated extension of \(F^1W_t\) inside \(D_t\). For the left minimal extension the lowest Hodge piece is \(F_{-1}=F_t\) and \(F_{-2}=0\) by Schnell--Yang (2.2) \cite{schnell}. Hence the top graded de Rham complex is \(\Omega^1\otimes F_t\) in degree 1. Strictness for proper pushforward and vanishing of degree-two cohomology give
+\[
+ h^{2,0}(P_t)=\chi(\Omega^1\otimes F_t)=\deg F_t-\mathrm{rank}\,F_t.
+\]
+Complex conjugation is duality with the weight restored by Tate twist. At 0 and infinity the residues are nonzero, so the conjugate Deligne lattice is the dual of \(D_t\) twisted positively by each of those points: the dual has residues in \([0,1)\), and the twist moves each positive residue down by 1. Conjugate \(F^1\) in this lattice is correspondingly the dual of the quotient \(D_t/F_t\) with the same twists, by saturation and the polarization on \(U\). The correction at 1 is independent of \(t\) since the Kummer character admits a local horizontal trivialization there. Consequently
+\[
+ h^{2,0}(P_t)-h^{0,2}(P_t)=\deg D_t+C
+\]
+with \(C\) constant. The degree is minus the sum of the residue traces. At 0 and infinity use representatives of \(t-b\) and \(a-t\) in \((-1,0]\). The slopes cancel, and the degree increases at \(b\), decreases at \(a\), by the relevant multiplicity. The difference in Hodge dimensions is therefore \(C'-D_k(t)\). It is between \(-1\) and 1 since \(P_t\) is one-dimensional; since \(D_k(t)\) attains 0 and 2 near the two ends, \(C'=1\). Condition \eqref{middle} implies \(P_c\) is \((1,1)\) at this embedding, and hence at every embedding. Its rational form is of Tate type.
+
+The integral weight-one variation underlying the restriction of scalars \(W_\Q\) is realized by an abelian scheme over a suitable open curve, using the same equivalence as Jordan, Proposition 5.1, over \(\C\). A sufficiently ample transverse relative section of dimension one, after shrinking the base, and weak Lefschetz make \(W_\Q\) a direct rational polarized Hodge summand of \(H=R^1f_*\Q\) for a smooth proper family of curves \(f:X\to U'\); use the abelian scheme itself in relative dimension one. A finite cover for level structure is harmless: restriction on cohomology is injective by the transfer, and restriction to a smaller open curve is injective in degree one. Parabolic cohomology is the image of compactly supported cohomology, so its image in \(H^1(U',H)\) has weight two. Over the affine curve \(U'\), the fiber-degree-zero part of \(H^2(X,\Q)\) identifies with \(H^1(U',H)\) as mixed Hodge structures (Leray over a base with cohomological dimension one). For a good smooth projective compactification \(\overline X\), its \(H^2\) maps onto \(W_2H^2(X)\). The polarization splits this surjection onto its image in the category of pure rational Hodge structures. Thus each rational vector of the parabolic Tate part lifts to rational type \((1,1)\) in \(\overline X\), and by Lefschetz \((1,1)\) comes from a rational divisor. Remove vertical components by shrinking \(U'\); the horizontal divisor then has fiberwise degree zero and finite \'etale support, after removing finitely many ramification or intersection points.
+
+Take divisors corresponding to a rational basis and let \(Z\) be the union of their supports. For \(g:X\setminus Z\to U'\), the natural residue sequence is
+\[
+0\to H\to R^1g_*\Q\to \Q[Z]^0(-1)\to0 .
+\]
+The pullback along a degree-zero divisor's residue vector has extension class equal, up to sign and Tate convention, to that divisor's Leray class. To see this, over each small disk take a relative one-chain with the divisor as boundary in the fiber. Differences on overlaps give absolute one-cycles. Poincar\'e duality identifies the chains with residue lifts and the differences with their extension cocycle. The Leray edge map computes precisely the same cocycle by taking local chain primitives of the fiberwise trivial divisor class and then differences. After extending scalars to \(\C\), choose a linear combination of the rational divisors whose class is the nonzero extension above in the desired summand \(W_c\) and zero in all other summands, and rescale to the precise class. This is possible since the rational Tate part complexifies to the sum of the parabolic cohomologies over the embeddings. Pullback along its nonzero residue vector is a sub-local system, isomorphic to \(E^\vee\otimes K_{-c}\) plus unaffected complementary summands. Dualizing gives a surjection from the homology of the punctured fibers onto \(E\otimes K_c\).
+
+\section{From punctured-curve periods to diagonals}
+Make a finite base change killing the Kummer factor, then semistably reduce the pointed curves above 0. At a chosen point over 0, take an algebraic local parameter \(s\) with \(x=s^m\) (absorb the unit by an \'etale root). Pullback to a resolution of the semistable model if needed. The surjection of local systems corresponds to a morphism of algebraic regular singular connections. Reading the scalar solution is a regular algebraic operation over the punctured base via the companion system. Accordingly, its pullback is a relative de Rham class on \(X\setminus Z\), represented generically by an algebraic relative one-form \(\omega\) with poles only at the marked points (the punctured curve is affine). Shrink the punctured base to extend the representative.
+
+The generalized eigenvalue-one space at 0 of \(E\) maps isomorphically to that of \(S\), which has one Jordan block of size two. Since \(G\) maps to the nonzero \(H\), \(G\) is in the image of \(M_0^m-I\). Lift a preimage to a homology cycle \(\gamma\) in the punctured curve. Then \(G(s^m)\) is the period of \(\omega\) along \((T-I)\gamma\). The monodromy of the regular pointed semistable model is a product of twists in disjoint nodal necks avoiding all marks. Its difference from the identity has image in the span of those neck circles, including separating circles that can remain nontrivial in punctured homology.
+
+At a node the \'etale local equation is \(uv=s\) and marks avoid the node. After multiplication by \(s^d\) for a common sufficiently large \(d\), the form extends there as a relative dualizing section \(b(u,v)\,du/u\), with \(b\) a regular algebraic power series. Indeed, away from the special fiber the form is regular near the node on the unmarked generic fiber, and multiplication by a power of \(s\) removes vertical poles. The period of the neck, divided by \(2\pi i\), is \(\Diag b(s)\), by substituting \(v=s/u\) and taking the \(u^0\) Laurent coefficient. A finite linear combination is still an algebraic diagonal, so \(s^dG(s^m)\) is a two-variable algebraic diagonal over \(\C\). Remove \(s^d\) by the strip operation and use independent \(m\)-th root averaging in both variables before renaming \(u^m,v^m\) to extract \(G\). These operations preserve algebraicity and give the claimed diagonal for \(G\).
+
+For descent to \(\Q\), present the algebraic power series as a component of a polynomial system with invertible Jacobian at its given constant vector, via the Henselization description of algebraic power series. Fixing lengths and degrees, the coefficients of the solution are functions in the finitely generated rational parameter algebra where the constant equations hold and the Jacobian is inverted. The infinitely many equations fixing its prescribed rational diagonal generate a finitely generated ideal by Noetherianity. A complex solution then implies a solution over \(\overline{\Q}\); averaging the corresponding algebraic series over the embeddings of its coefficient number field gives an algebraic series over \(\Q\) with unchanged diagonal. The univariate series is D-finite (its coefficients satisfy a hypergeometric recurrence with rational ratio). Harder--Kramer-Miller, Lemma 3.2 \cite{hkm}, converts the algebraic two-variable diagonal to a rational three-variable diagonal regular at the origin. Partial fractions and the earlier cases complete the upper bound.
+
+\section{Minimality and the \texorpdfstring{\({}_3F_2\)}{3F2} corollary}
+Suppose \(h=2\) and \(F\) is algebraic, and write \(R=P/Q\) with nonzero polynomials. Then \(Q(\theta)F=P(\theta)H\) is algebraic. The map \(P(\theta)\) on \(S\) is monodromy-equivariant and nonzero, since \(P(\theta)H\ne0\). Irreducibility makes it injective, and the finite orbit of the algebraic function spans its image. This contradicts the size-two Jordan block at 0. Since rational diagonals in two variables are algebraic, three variables are necessary.
+
+For \({}_3F_2\), the only extra reduced height is three; then there are three nonintegral upper parameters and all lower parameters are positive integers. Match each \((a)_n\) with a lower integer \(b\). The sequence \((a)_n/(b)_n\) is, up to a nonzero constant, the tail of a binomial series with parameter \(a-b+1\), hence algebraic as a one-variable generating series. The Hadamard product of three such series is an algebraic diagonal in three variables, thus a rational diagonal by the same conversion. This case is not claimed to have a rational realization in three variables.
+
+\paragraph{Illustration.}
+For the parameters \((1/8,3/8,5/8,1/4;1/2,1,5/4)\), cancellation gives \(A=(1,3,5)/8\), \(B=(4,8,8)/8\), and \(c=1/4\). For units \(k=1,3,5,7\) the ordered upper residues have numerators \((1,3,5)\), \((1,3,7)\), \((1,5,7)\), and \((3,5,7)\); the nonintegral lower numerator is 4 and the interior position has numerator \(2,6,2,6\), respectively. At the interior position \(D_k=1\). In the full lists Christol's tie convention places the larger parameter \(c+1\) before \(c\), giving an extra dip from 1 to 0 at that position. All other steps are nonnegative, including the final integer steps. This verifies global boundedness independently of the necessity argument above. The theorem gives a rational three-variable diagonal, without claiming a general obstruction to Hadamard factorizations for this example.
+
+\begin{thebibliography}{9}
+\bibitem{jordan} D. Jordan, \emph{Christol's conjecture for non-resonant globally bounded hypergeometric series of height two}, \href{https://hexagonmath.org/2611.00628v2}{Hexagon 2611.00628v2}, 2026.
+\bibitem{hkm} A. Harder and J. Kramer-Miller, \emph{Diagonal and Hadamard grade of hypergeometric functions}, IMRN 2026, \href{https://doi.org/10.1093/imrn/rnag040}{rnag040}.
+\bibitem{schnell} C. Schnell and R. Yang, \emph{Hodge modules and singular Hermitian metrics}, \href{https://www.math.stonybrook.edu/~cschnell/pdf/papers/hodge-metric.pdf}{author copy}, Section~2, (2.2).
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
