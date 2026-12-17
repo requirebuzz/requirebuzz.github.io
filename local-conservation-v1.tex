@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\Cov}{Cov}
+\title{Local moment conservation in finite-block decorated lattices}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For lattice cells decorated by a bounded finite-block factor of independent
+seeds, suppression of the continuous spectrum to order $2m$ is equivalent
+to conservation of all moments of degrees less than $m$ when a single
+seed is independently resampled. We bound the order of a nonconstant
+decoration in terms of its block and point counts. Every even order is
+possible with exactly one point per unit cell if the dependence block
+may grow. In dimensions three and higher we construct nearest-neighbour
+decorations with quadratic suppression and without number rigidity.
+\end{abstract}
+
+\section{Local updates and spectral suppression}
+Let $Q=(0,1)^d$, let $F\subset\Z^d$ be finite and nonempty, and let
+$(\xi_z)_{z\in\Z^d}$ be independent identically distributed standard
+Borel seeds. A single measurable rule applied to $(\xi_{z+a})_{a\in F}$
+gives a point measure $\eta_z$ in $Q$ of mass at most $N$.
+Multiplicity is allowed. With $U$ independent uniform on $[0,1)^d$,
+$\Pi=\sum_z\tau_{z+U}\eta_z$ is stationary. Finite dependence refers
+to the cell field before the common translation.
+Write $Z_z(k)=\int e^{-ik\cdot x}\,d\eta_z(x)$, and conjugate the
+second argument of complex covariance. Up to the common Fourier
+normalization, the continuous density of the centered spectrum is
+\begin{equation}
+S(k)=\sum_{r\in\Z^d} e^{ik\cdot r}\Cov(Z_0(k),Z_r(k)).
+\label{bart}
+\end{equation}
+For completeness, condition on $U$. The conditional mean is a
+periodized measure, with centered spectrum supported at nonzero
+reciprocal lattice points. For the conditional covariance pair
+cells at displacement $r$. Averaging $U$ combines the sum over the
+first cell index and the integral over the fundamental cell into an
+integral over Euclidean space. Plancherel applied to the resulting
+test-function correlations at separations $r+y-x$ gives
+\eqref{bart}; only $r\in F-F$ contributes. This is the finite-range
+case of the decorated-lattice formula of Flimmel and Lotz \cite{FL}.
+
+Let $(0)$ denote replacement of $\xi_0$ by an independent copy, and put
+\[
+D(k)=\sum_{z\in-F}e^{-ik\cdot z}(Z_z(k)-Z_z^{(0)}(k)).
+\]
+\begin{theorem}\label{main}
+For every integer $m\ge1$, $S(k)=O(|k|^{2m})$ at zero if and only
+if replacing one seed preserves almost surely every polynomial
+moment of total degree less than $m$ jointly over the affected cells.
+For a nonconstant decoration the first nonzero homogeneous term of
+$S$ has degree $2m$ with $0\le m\le N|F|$. In this case the integrated
+continuous spectral mass of a ball of radius $\epsilon$ at zero
+has order $\epsilon^{d+2m}$.
+\end{theorem}
+\begin{proof}
+For each nonempty subset $A$ of $F$ use the Hoeffding term
+$g_A=\sum_{B\subset A}(-1)^{|A|-|B|}\E[Z_0\mid \xi_B]$,
+which has zero mean in each of its coordinates separately.
+Write $A=T+a$ with $0$ the lexicographic minimum of $T$.
+Identify $g_{T,a}$ as a function on seeds indexed by $T$, and set
+$P_T(k)=\sum_{a:T+a\subset F}e^{ik\cdot a}g_{T,a}(k)$.
+Two terms from cells 0 and $r$ are orthogonal unless their actual
+seed sets coincide: integrate a coordinate in the symmetric
+difference. Coincidence requires the same canonical $T$ and
+$r=a-b$. Thus
+\begin{equation}
+S(k)=\sum_T\|P_T(k)\|_2^2 . \label{squares}
+\end{equation}
+For the update collect terms with the same actual seed set $T+c$.
+They can change only if $0\in T+c$, when their contribution is
+$e^{-ik\cdot c}$ times the change of $P_T$. These changes for
+different actual sets are orthogonal by integrating a seed other
+than 0 in the symmetric difference. Conditional on the other
+coordinates of $T+c$, the two evaluations have zero mean and
+are independent, so their mean-square difference is
+$2\|P_T(k)\|_2^2$ after averaging. Since there are $|T|$ allowed $c$,
+\begin{equation}
+\E|D(k)|^2=2\sum_T |T|\|P_T(k)\|_2^2,\qquad
+2S(k)\le \E|D(k)|^2\le2|F|S(k).
+\label{update}
+\end{equation}
+Bounded motif mass and support give convergent Hilbert-valued
+Taylor series. If a homogeneous term of degree less than $m$ in $D$
+is nonzero, the first such term is nonzero along some real direction,
+contradicting the upper bound in \eqref{update}. Conversely, if all
+these terms vanish, $D=O(|k|^m)$ in $L^2$. Its derivatives at zero
+are constant multiples of the changes in the claimed moments.
+Equation \eqref{squares} gives a nonzero sum of squares as the
+first homogeneous term of $S$ and its spherical average is positive.
+
+Put $M=N|F|$. If the order is at least $2(M+1)$, the two
+configurations have equal count and all power sums through degree
+$M$ after projection in any direction. Choose a direction
+separating the distinct points in their union. Newton's identities
+recover the projected multiset, including multiplicities, and
+separation recovers the original one. The open cells are disjoint,
+so every affected motif is unchanged. By stationarity of the
+cell rule, each of the finitely many seeds of a motif can be
+replaced in turn by an independent copy without changing it.
+The motif thus agrees almost surely with an independent copy and
+is deterministic. This also rules out an open spectral gap at zero
+for a nonconstant decoration. The reciprocal-lattice atoms do not
+meet a sufficiently small ball about zero.
+\end{proof}
+
+\section{Sharpness and one point per cell}
+\begin{theorem}
+The universal bound in Theorem~\ref{main} is attained in dimension
+one with $|F|=1$ and $N=m$. In every dimension each even order
+$2m$, $m\ge1$, is possible with one point in every unit cell and
+arbitrarily small displacements from a shifted lattice.
+\end{theorem}
+\begin{proof}
+Let $P$ be monic of degree $m$ with simple real roots. For a small
+nonzero real $h$, the roots of $P-h$ remain simple and real in
+disjoint neighbourhoods of those of $P$. Newton's identities
+show that their power sums through degree $m-1$ agree and the
+degree $m$ sum changes by $mh$. If the roots are all in one
+cell, independent Bernoulli choices between configurations give
+spectral order $2m$ by the one-cell variance formula.
+
+Alternatively put one root in each of $m$ consecutive cells
+along a first-coordinate line, at equal relative positions, with
+all other coordinates fixed.
+Each root stays in its original cell under the change. The
+Fourier transform $A(k)$ of the signed change has first nonzero
+homogeneous term a nonzero multiple of $k_1^m$. A block starts at
+a Bernoulli-marked site only when all $m-1$ sites on either side on
+that line are unmarked. The segments do not overlap. Independent
+second Bernoulli marks, of mean $p$ strictly between zero and one,
+select which accepted starts undergo the change. The resulting
+rule is local, with the largest displacement tending to zero with
+$h$. If $C_z$ indicates an accepted start and $B_z$ is its second
+mark, the centered amplitude field is the sum of
+$p(C_z-\E C_z)$ and $C_z(B_z-p)$. The second term is orthogonal
+to the first at every separation and uncorrelated between distinct
+sites. Its spectral density is the positive constant
+$p(1-p)\E C_0$. The full amplitude spectrum is consequently
+bounded below by that constant and is bounded above by finite
+dependence. The continuous spectrum of the resulting point
+process is this amplitude density times $|A(k)|^2$: conditional
+on $U$ the centered update is a linear combination of translates
+of a fixed signed motif. This gives the exact Taylor order, not
+a radial lower bound on the directions where $k_1=0$.
+\end{proof}
+
+\section{Nearest-neighbour nonrigidity}
+Number rigidity means that the point count in every bounded Borel
+set is determined almost surely by the exterior configuration.
+\begin{theorem}
+For each $d\ge3$, a nearest-neighbour cell rule yields a uniformly
+separated, relatively dense bounded displacement of a lattice
+which is not number rigid and has $S(k)\asymp|k|^2$ near zero.
+\end{theorem}
+\begin{proof}
+Give every positive coordinate edge an independent uniform mark
+$b_e\in\{0,\ldots,L\}$ and use the outgoing marks as the seed.
+For $M=dL+1$ the cell count is $M$ plus the sum of its outgoing
+marks minus the sum of its incoming marks. Place that many points
+at the first sites of a list of $2dL+1$ distinct sites in a
+small ball of radius $r<1/(4\sqrt d)$ inside the cell.
+Separation and relative density are deterministic. Starting from a
+rectangular lattice with $M$ points in each cell, send $b_e$ points
+along each reverse edge, using disjoint slots for the departing
+points; at most $dL$ depart. Reposition the resulting points
+within each cell to the motif. This gives the bounded displacement.
+
+Single-seed updates preserve total mass over the affected cells,
+so Theorem~\ref{main} gives the upper spectral bound. In a direction
+$j$ with $|k_j|\ge |k|/\sqrt d$, resample only the outgoing edge
+in that direction. Changing its mark by $\delta$ changes the first
+moment by $\pm\delta e_j$ up to an error at most $2r|\delta|$.
+Its scalar product with $k$ has absolute value at least
+$|\delta||k|/(2\sqrt d)$. The quadratic remainder is uniformly
+bounded by a constant times $|k|^2$, and the probability of
+$|\delta|\ge1$ is positive. Conditional variance decomposition
+bounds the one-edge mean-square difference by that of resampling
+the whole seed; \eqref{update} gives the lower spectral bound.
+
+By Benjamini, Pemantle and Peres \cite[Theorem 1.3]{BPP}, choose a
+law on positive oriented paths from 0 in $\Z^3$ such that two
+independent paths have a number $I$ of shared edges with an
+exponential tail. Use the first three axes if $d>3$. Take $L$
+so large that $\E(1+1/L)^I<\infty$. Sample one path. Off the path
+the two configurations share original independent marks. On each
+path edge choose an independent uniform $a$ in $\{0,\ldots,L-1\}$
+and use marks $a$ and $a+1$. For a truncation to the first $n$ edges
+the marginal density of each modified field is a mixture of
+products of the mean-one factors $(L+1)1_{\{b<L\}}/L$ or
+$(L+1)1_{\{b>0\}}/L$, respectively. Exposing the finite reachable
+edge levels gives a martingale of densities. In its second
+moment, every shared edge of the two sampled paths contributes
+$1+1/L$ and other edges contribute one. The densities are therefore
+bounded in $L^2$ and converge in $L^2$. Every finite set of edges
+has the limiting marginal of the infinite modification, so the
+limits give absolute continuity of both modified edge laws, and
+hence of both point-process laws.
+
+Counts agree except in cell 0, where the outgoing mark increases
+without a compensating incoming change. Use the same $U$ for both
+laws. In a fixed ball containing cell 0 for all possible $U$, the
+two counts differ by one, but their exterior configurations are
+identical. Absolute continuity of both marginals would force a
+rigid predictor to give both counts for this exterior, a
+contradiction.
+\end{proof}
+
+\section*{Scope}
+Flimmel and Lotz \cite{FL} give the spectrum decomposition and
+sufficient conservation criteria; the new statement here is
+the update identity and its converse for bounded finite-block
+decorations. Earlier constructions of high-order suppression,
+including the examples in \cite{LK}, do not form the priority claim
+of the one-point result. Its combination is one point per unit
+cell and finite dependence conditional on the phase.
+Peres and Sly \cite{PS} established nonrigidity for suitable
+independent perturbations. Gao and Gao \cite[Theorem 1.1]{GG}
+give sharp spectral suppression thresholds in a broader setting,
+including nonrigid bounded displacements of lattices. We claim
+neither priority in that unrestricted class nor mixing of our
+random-phase process. The nearest-neighbour example is a
+consequence specific to a local cell rule.
+
+\begin{thebibliography}{9}
+\bibitem{BPP} I.~Benjamini, R.~Pemantle, Y.~Peres,
+\emph{Unpredictable paths and percolation},
+\href{https://arxiv.org/abs/math/9701227}{arXiv:math/9701227}.
+\bibitem{FL} D.~Flimmel and L.~Lotz, \emph{Decorated lattices:
+hyperuniformity and limit theorems}, \href{https://arxiv.org/abs/2611.20213}{arXiv:2611.20213},
+Theorem 1 and Propositions 4--5.
+\bibitem{LK} \href{https://arxiv.org/abs/2605.22803}{arXiv:2605.22803},
+Theorem 5.12 and Examples 5.15--5.20.
+\bibitem{PS} Y.~Peres, A.~Sly,
+\emph{Rigidity and tolerance for perturbed lattices},
+\href{https://arxiv.org/abs/1409.4490}{arXiv:1409.4490}.
+\bibitem{GG} A.~Gao, W.~Gao,
+\emph{How much spectral suppression forces number rigidity?},
+\href{https://doi.org/10.5281/zenodo.25210465}{Zenodo 25210465} (2026).
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

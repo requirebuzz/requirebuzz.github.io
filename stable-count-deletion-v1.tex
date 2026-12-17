@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+
+\setlength{\textwidth}{6.45in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\textheight}{8.6in}
+\setlength{\topmargin}{-.35in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{One-point deletion and number rigidity\\ for point processes with stable counts}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A locally finite point process with stable count laws is number rigid if and only if deleting an arbitrary selected point always gives a law mutually singular to the original law. The class includes independently perturbed lattices and Hermitian determinantal processes. In a bounded window we calculate the best possible probability of a \(k\)-point deletion in a self-coupling from the conditional concentration function of the point count. For an ergodic stationary nonrigid process in this class, the conditional variance given the entire exterior diverges along exhausting windows, and the conditional count satisfies a local central limit theorem. Applied to independent Gaussian displacements, the equivalence gives equality of the two critical parameters in the statement of Peres and Sly's Theorem 1.3; the behavior at the critical value is not determined.
+\end{abstract}
+
+\section{The deletion formula}
+Let \(P\) be the law of a locally finite random counting measure \(\Pi\) on \(\R^d\). Multiplicities are counted unless specified otherwise. Say that \(\Pi\) has stable count laws if, for every finite disjoint collection of bounded Borel cells, the joint law of their counts is a weak limit of distributions with real stable probability-generating polynomials. A polynomial is real stable here if it has real coefficients and is nonzero whenever each variable is in the open upper half-plane.
+
+For bounded Borel \(B\) and \(k\ge1\), let \(D_k(B)\) be the supremum, over all couplings \((X,Y)\) of \(P\) with itself, of the probability that \(X-Y\) is a nonnegative counting measure of mass \(k\) supported in \(B\). Put \(N=\Pi(B)\), \(\mathcal F_B=\sigma(\Pi|_{B^c})\), and \(p_j=\Pp(N=j\mid\mathcal F_B)\), with \(p_j=0\) for \(j<0\).
+
+\begin{theorem}\label{thm:formula}
+If \(\Pi\) has stable count laws, the supremum in \(D_k(B)\) is attained and
+\[
+ D_k(B)=\E\sum_{j\ge0}\min(p_j,p_{j+k})
+       =1-\E\sup_{a\in\Z}\sum_{i=0}^{k-1}p_{a+i}.
+\]
+Thus \(D_1(B)\) equals the minimum error probability for predicting \(N\) from the exterior.
+\end{theorem}
+
+\begin{proof}
+First consider finite families of disjoint internal and external cells, with count vectors \(U,V\), and condition on \(V=v\) of positive probability. For a generating polynomial, coefficient extraction in the external variables is given by derivatives followed by evaluation at zero; the result, when nonzero, is real stable by \cite[Proposition 3.1]{bbl}. Normalize it. Polarizing each internal variable, i.e.\ replacing \(z_i^a\) by the elementary symmetric mean of degree \(a\) over as many new variables as the degree in \(z_i\), preserves stability \cite[Corollary 4.7]{bbl}. The resulting multiaffine polynomial is the generating polynomial of a strongly Rayleigh subset of the copies. Its total count has the same distribution as \(\sum_iU_i\) and is Poisson--binomial: its one-variable generating polynomial has real nonpositive zeros, and factoring it at these zeros gives Bernoulli factors (including deterministic ones). The probabilities are log-concave on an interval of integers.
+
+By \cite[Theorem 4.19]{bbl}, the subset conditioned on having size \(j\) is stochastically dominated by the subset conditioned on size \(j+1\), when both sizes have positive probability. The monotone coupling theorem on a finite partially ordered set gives an inclusion coupling. Summing over copies in each cell gives a coordinatewise monotone coupling for \(U\). Composing kernels gives such couplings for any pair of ordered positive-probability sizes. These conclusions pass to the weak limits in the assumption: convergence on the discrete space of finite count vectors is in total variation, also after conditioning on each positive-probability value of \(V\). Log-concavity with interval support follows from passing to the limit in \(p_b^{c-a}\ge p_a^{c-b}p_c^{b-a}\) for \(a<b<c\). At fixed total size there are finitely many possible vectors \(U\), so the monotone couplings have convergent subsequences on each pair of size slices.
+
+Take nested finite internal partitions generating the Borel sets of \(B\), and nested, successively enlarged finite external partitions of bounded regions whose counts generate the exterior configuration. Such partitions can be obtained from successive finite families of rational boxes, intersecting with \(B\) or \(B^c\), and including a full partition of \(B\) at every stage. Let \(\mathcal F_m\) be the \(m\)-th external count information. Martingale convergence for each \(j\) and convergence of the sums gives \(p^{(m)}_j=\Pp(N=j\mid\mathcal F_m)\to p_j\), almost surely in total variation. The limiting \(p\) is again log-concave with interval support.
+
+At stage \(m\), sample the same external count vector for both configurations. Conditional on that vector, match weight \(\min(p^{(m)}_j,p^{(m)}_{j+k})\) of the size \(j+k\) slice of \(X\) with the size \(j\) slice of \(Y\) by the monotone count coupling. Each slice of each marginal is used at most once. Match the residual marginals arbitrarily, and sample real configurations given the assigned counts to lift the coupling. These are regular conditional laws, and the conditioning vectors have countably many possible values.
+
+Encode each configuration by its sequence of counts for all partition cells. This is a Borel injection into \(\N_0^{\N}\), hence has Borel inverse on its image. The resulting couplings are tight on the product of two such spaces because their marginals are fixed. The event \(E_m\) that the external counts agree at level \(m\), every internal cell count of \(X\) is at least the respective count of \(Y\), and the internal totals differ by \(k\), is closed (it depends on finitely many discrete coordinates). On the image of actual configuration pairs these events decrease with \(m\). For any fixed \(m\), the large-stage couplings give \(E_m\) probability at least the large-stage value of the sum of minima. By the closed-set bound under weak convergence and by bounded convergence, a weak limit assigns each \(E_m\) at least \(\E\sum_j\min(p_j,p_{j+k})\). The marginals are still the original encoded law. The intersection of the \(E_m\)'s gives the desired deletion: by generation of the Borel sigma-fields, equality and nonnegativity of the finite restrictions on the inside and on each bounded external window extend from the partition algebra by the monotone class theorem.
+
+For the reverse bound, any successful deletion has a common exterior configuration. Restrict to success at sizes \(j+k,j\) and push this subcoupling to the common exterior space. It is dominated by each of the measures with densities \(p_{j+k}\) and \(p_j\) with respect to the original exterior law. Summation gives the first equality. For a log-concave interval law the ratio \(p_{j+k}/p_j\) is nonincreasing wherever both are positive. Including the zero tails, \(p_j-p_{j+k}\) has at most one sign change, from negative to positive. Consequently
+\[
+ 1-\sum_j\min(p_j,p_{j+k})
+ =\sum_j(p_j-p_{j+k})_+
+ =\sup_{a\in\Z}\sum_{j\ge a}(p_j-p_{j+k})
+ =\sup_{a\in\Z}\sum_{i=0}^{k-1}p_{a+i}.
+\]
+Here all sums over unrestricted \(j\) are over \(\Z\); the argument also covers support shorter than \(k\).
+\end{proof}
+
+\section{Rigidity and two families of examples}
+Write \(Q_B\) for the subprobability law obtained by uniformly deleting one unit of mass in \(B\) from \(\Pi\) on \(N>0\), with the mass of \(N=0\) discarded. Then
+\[
+ D_1(B)=0\quad\Longleftrightarrow\quad P\perp Q_B.
+\]
+In fact on a successful deletion coupling, the output submarginal is dominated by \(P\) and absolutely continuous with respect to \(Q_B\): a \(Q_B\)-null set cannot contain the output of any allowed deletion from \(P\)-almost every input because every such deletion has positive uniform weight. Conversely, if \(P\) and \(Q_B\) have a common nonzero part, restrict the uniform deletion coupling by the Radon--Nikodym derivative of that part with respect to the output marginal \(Q_B\). Its two submarginals are dominated by \(P\). Couple the remaining marginals arbitrarily to obtain positive success probability. Theorem~\ref{thm:formula} now makes \(P\perp Q_B\) equivalent to \(\mathcal F_B\)-measurability of \(N\). If \(\Pi\) is almost surely nonempty, any choice of one point gives a deletion law absolutely continuous with respect to a positively weighted sum of \(Q_B\) over an exhausting sequence of balls. If some \(Q_B\) overlaps \(P\), deleting uniformly in \(B\) when possible, and measurably elsewhere otherwise, provides a nonsingular deletion. Thus rigidity is equivalent to singularity for every one-point deletion. This does not equate nonsingularity with absolute continuity. The statement with \(Q_B\) also covers potentially empty configurations.
+
+\paragraph{Independent points.}
+For independent points indexed by a countable deterministic label set with a locally finite counting measure, the generating polynomial for finitely many labels and cells is
+\[
+ \prod_i\left(1-\sum_jq_{ij}+\sum_jq_{ij}z_j\right),
+ \qquad q_{ij}=\Pp(X_i\text{ belongs to cell }j).
+\]
+Each linear factor is stable. Adding labels gives the count law by local finiteness. For i.i.d.\ displacements of \(\Z^d\), the expected count of a bounded \(B\) is \(\int\#((B-y)\cap\Z^d)\,dP_Y(y)<\infty\). In the multiplicity-counting or simple case, it suffices to test the deletion of label zero: stationarity under the integer shifts implies all single fixed-label deletions are singular if that one is, and their countable positive mixture dominates every adaptive deletion law.
+
+For i.i.d.\ lattice displacements with positive-probability collisions, the result also holds for the simple set where repeats are collapsed. In fact some distinct labels \(i,j\) can each reach the same point \(w\) with positive probability, so the displacement distribution has at least two atoms and \(i\) can also reach another point \(w'\). Condition on \(j\) reaching \(w\) and all other labels except \(i,j\) avoiding \(w'\). This event has positive probability: the individual hit probabilities are less than one and their sum is at most one. Under this common event, the alternatives \(i\) reaching \(w\) and reaching \(w'\) give the same random set except for one point at \(w'\), each with positive probability. They disprove rigidity and give a nonsingular adaptive one-point deletion. We make no stable-law assertion for the collapsed count law in this collision case.
+
+Peres--Sly \cite[Proposition 1.2]{ps} give an equivalence involving all finite deterministic label deletions when the displacement has everywhere positive density. Their abstract describes a single critical parameter, while Theorem 1.3 in the text states two and the following paragraph conjectures equality and the i.i.d.\ one-point equivalence. For the Gaussian displacements in dimension \(d\ge3\), our equivalence rules out every open interval between the two parameters. The conclusion does not decide what happens at their common value or the correlated examples in their Theorem 1.6.
+
+\paragraph{Determinantal processes.}
+For a Hermitian locally trace-class positive contraction kernel, compress to the union of disjoint bounded cells and denote the resulting operator by \(K\). With cell multiplication projections \(P_i\), the generating function is the Fredholm determinant from \cite[Theorem 2, equation (1.28)]{sosh}. Finite-rank spectral truncation \(K_m\) and the determinant identity for reversed products give
+\[
+ \det\!\left(I-K_m+\sum_i z_i K_m^{1/2}P_iK_m^{1/2}\right)
+\]
+on the support of \(K_m\). It is nonzero in the product upper half-plane because the imaginary part is positive definite there; the sum of the coefficient matrices is \(K_m\), positive definite on its support. Its coefficients are probabilities (equivalently apply Cauchy--Binet to Gram factorizations of the positive matrices); at all variables one the determinant is one. Trace norm convergence gives locally uniform convergence of the Fredholm determinants, hence convergence of the individual count probabilities. Their limiting sum is one, so the generating laws converge weakly. Neither a projection kernel nor Palm equivalence at every fixed location is asserted or required.
+
+\section{The ergodic nonrigid alternative}
+\begin{theorem}
+Assume stable count laws and ergodicity and stationarity under the translations of \(\Z^d\) or \(\R^d\). Let \(B_n\) be increasing bounded Borel sets eventually containing every bounded set. If \(\Pi\) is not number rigid, write \(b_n,s_n\) for the conditional mean and standard deviation of \(\Pi(B_n)\) given \(\mathcal F_{B_n}\). Then \(s_n\to\infty\) almost surely, and almost surely
+\[
+ \sup_{j\in\Z}\left|
+ s_n\Pp(\Pi(B_n)=j\mid\mathcal F_{B_n})
+ -\frac{e^{-(j-b_n)^2/(2s_n^2)}}{\sqrt{2\pi}}
+ \right|\longrightarrow 0.
+\]
+In the rigid case all these conditional variances are zero.
+\end{theorem}
+\begin{proof}
+Nonrigidity gives a bounded \(B\) with \(D_1(B)>0\). Normalize the successful part of an optimal self-coupling to a probability measure with bounded marginal densities \(f,g\) relative to \(P\). Average simultaneously translating both coordinates over lattice or Euclidean boxes of radius \(R\). The new marginal densities tend to \(1\) in \(L^2(P)\), hence in \(L^1(P)\), by the mean ergodic theorem along boxes. Each pair has a deletion in the bounded Minkowski sum of the original window and the translation box. Thin the averaged coupling by \(\min(1,1/f_R(x),1/g_R(y))\), with infinity used at zero. Both submarginals are now dominated by \(P\). Lost mass is at most \(\int(f_R-1)_+\,dP+\int(g_R-1)_+\,dP\), which tends to zero. Completing the marginals arbitrarily proves \(D_1(B_n)\to1\) because each fixed translation box is eventually covered.
+
+Put \(q_n=\max_j\Pp(\Pi(B_n)=j\mid\mathcal F_{B_n})\). The annulus count in \(B_{n+1}\setminus B_n\) is known given \(\mathcal F_{B_n}\), so the next-window conditional probabilities are mixtures of shifts of the previous-window conditional probabilities. Taking their maximum yields
+\(q_{n+1}\le \E(q_n\mid\mathcal F_{B_{n+1}})\).
+Use the nonnegative submartingale maximal inequality on the reversed finite index interval \(m,\ldots,L\):
+\[
+ \Pp\left(\max_{m\le n\le L}q_n\ge\epsilon\right)
+ \le \epsilon^{-1}\E q_m .
+\]
+Theorem~\ref{thm:formula} gives \(\E q_m\to0\), so first letting \(L\to\infty\) and then \(m\to\infty\) gives \(q_n\to0\) almost surely. A bounded subsequence of conditional variances would contradict Chebyshev's inequality and this maximum-atom limit: a uniformly bounded-length interval would contain at least \(3/4\) of the mass.
+
+For completeness the moments exist, and the local theorem is valid for the actual conditional laws. By finite-cell conditioning and exterior martingale convergence as in the proof of Theorem~\ref{thm:formula}, each fixed-window conditional count law is almost surely in the weak closure of the finite Bernoulli sums. Means of a convergent sequence of these sums are bounded: variance is at most the mean, so an unbounded-mean subsequence would violate tightness by Chebyshev's inequality. Consequently all fixed positive exponential moments are uniformly bounded by the usual product estimate \(\exp(m(e^t-1))\), where \(m\) is the mean. First and second moments converge and are finite. These facts hold on one full-probability event for the countable sequence of windows.
+
+For a centered finite Bernoulli sum of variance \(s^2\) and characteristic function \(\chi\), factorwise estimates give
+\[
+ |\chi(t)|\le e^{-2s^2t^2/\pi^2}\quad (|t|\le\pi),
+ \qquad
+ \chi(t)=\exp\bigl(-s^2t^2/2+O(s^2|t|^3)\bigr)
+\]
+for small absolute \(t\). The first follows from \(|1-p+pe^{it}|^2=1-4p(1-p)\sin^2(t/2)\); the second follows from Taylor expansion and the bound on centered third absolute moment by the variance for each Bernoulli factor. The constants are absolute and these estimates pass to the conditional laws by moment convergence. The second estimate can be interpreted as membership in the exponential image of a closed complex disk, so passage to the limit requires no branch choice. Extend \(\chi_n(u/s_n)\) by zero outside \([-\pi s_n,\pi s_n]\). On each of the full-probability realizations with \(s_n\to\infty\), this converges to \(e^{-u^2/2}\) in \(L^1(du)\) by dominated convergence. Fourier inversion for the lattice law and for the Gaussian gives the asserted uniform bound, since the inversion phase has modulus one for every \(j\).
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{bbl} J. Borcea, P. Br\"and\'en and T. Liggett, \emph{Negative dependence and the geometry of polynomials}, J. Amer. Math. Soc. 22 (2009), 521--567.
+\bibitem{ps} Y. Peres and A. Sly, \emph{Rigidity and tolerance for perturbed lattices}, arXiv:1409.4490v1, 2014.
+\bibitem{sosh} A. Soshnikov, \emph{Determinantal random point fields}, Russian Math. Surveys 55 (2000), 923--975.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\setlength{\textwidth}{6.45in}
+\setlength{\oddsidemargin}{0in}
+\setlength{\evensidemargin}{0in}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Mah}{M}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{The Second Term in the Hole Probability for Gaussian and Non-Gaussian Entire Functions}
+\author{requirebuzz}
+\date{}
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the Bargmann--Fock weighted series with independent identically distributed real or complex coefficients, we give a conditional hole-probability estimate in terms of the consecutive block of weights above the magnitude of the constant coefficient. For Weibull tails the estimate determines the coefficient of the second term. In particular, for complex Gaussian coefficients the negative log probability is \(e^2r^4/4-er^2\log r+O(r^2)\). For log-Weibull tails the leading scale changes at tail index two. We also identify the corrections in the quadratic case and on both sides away from the lower threshold of our error estimate.
+\end{abstract}
+
+\section{Statements}
+Let \(K=\R\) or \(\C\), with real dimension \(d=1\) or \(2\). Let \(\xi_j\) be independent identically distributed \(K\)-valued variables, with finite first absolute moment. Their common Lebesgue density is bounded below by a positive constant near zero and above by \(C(1+|u|)^{-d-\epsilon}\) everywhere, for some \(\epsilon>0\). Put
+\[
+ F(z)=\sum_{j\ge0}\xi_jz^j/\sqrt{j!},\quad
+ P(r)=\Prob(F\text{ has no zeros on }|z|<r),\quad N=er^2.
+\]
+The series is almost surely entire by absolute convergence in expectation on each fixed compact disk. All logarithms are natural. The disk is complex even when \(K=\R\).
+
+\begin{theorem}\label{thm:weibull}
+If \(-\log\Prob(|\xi_0|\ge t)\) lies between two positive multiples of \(t^p\) for all large \(t\), where \(p>0\), then
+\[
+ -\log P(r)=dN^2/8+d(1/4-1/p)N\log N+O(N).
+\]
+For bounded coefficients the same formula holds with \(1/p=0\). For standard complex Gaussian coefficients it gives \(e^2r^4/4-er^2\log r+O(r^2)\).
+\end{theorem}
+
+For the log-tail results set \(X=\log^+|\xi_0|\), \(x_m=1/(2e)\), \(f(t)=-t\log t/2\) on \(0<t\le1\), and \(f(0)=0\). Write
+\[
+ A(x)=\int_0^1(f(t)-x)_+\,dt,\qquad
+ W(x)=|\{0<t<1:f(t)\ge x\}|.
+\]
+\begin{theorem}\label{thm:logtail}
+Suppose \(\log\Prob(X\ge L)=-aL^\gamma+O(1+L^{\gamma-1})\) as \(L\to\infty\), with \(a>0\) and \(\gamma>1\). Then:
+\begin{itemize}
+\item If \(1<\gamma<2\), \(-\log P(r)\sim a(x_mN)^\gamma\). If moreover \(3/2<\gamma<2\), with \(b=a\gamma x_m^{\gamma-1}\), then
+\[
+ -\log P(r)=a(x_mN)^\gamma-\frac{eb^3}{48d^2}N^{3\gamma-4}
+       +o(N^{3\gamma-4}).
+\]
+\item If \(\gamma=2\), let \(x_*\in(0,x_m)\) be the unique root of \(2ax_*=dW(x_*)\). Then
+\[
+ -\log P(r)=N^2(ax_*^2+dA(x_*))+(d/4)NW(x_*)\log N+O(N).
+\]
+\item If \(\gamma>2\), then
+\[
+ -\log P(r)= dN^2/8-d(1-1/\gamma)(d/(a\gamma))^{1/(\gamma-1)}
+ N^{\gamma/(\gamma-1)}+o(N^{\gamma/(\gamma-1)}).
+\]
+\end{itemize}
+\end{theorem}
+Nishry \cite{nishry1,nishry2} obtained the Gaussian leading term and the error scale \(O(r^2\log r)\); that scale does not identify the present second term. Nishry's deterministic obstruction for coefficients in a compact set bounded away from zero does not apply to our bounded laws, which have density bounded below near zero. The central monic Mahler moments used below are classical \cite{cv}; we give a bound directly and use it in a comparison that allows an arbitrary fixed analytic remainder.
+
+\section{A conditional estimate}
+Let \(B_j=\log(r^j/\sqrt{j!})\), \(J(L)=\{j\ge1:B_j\ge L\}\), \(n(L)=|J(L)|\), and
+\[
+ \Psi(L)=d\sum_{j\ge1}(B_j-L)_++\frac{d n(L)}2\log(n(L)\vee1).
+\]
+The set \(J\) is consecutive, since \(B_{j+1}-B_j=\log r-\frac12\log(j+1)\) decreases.
+\begin{lemma}\label{lem:cond}
+For fixed \(c_*\in(0,1)\), let \(P_u\) be the conditional probability when the constant coefficient is fixed to \(u\). For \(L=\log^+|u|\), \(n=n(L)\), and all large \(r\),
+\[
+ P_u\le e^{-\Psi(L)+O(n+\log N)},\qquad
+ P_u\ge e^{-\Psi(L)-O_{c_*}(n+\sqrt N(\log N)^{3/2})}\quad (|u|\ge c_*).
+\]
+Consequently \(-\log P=-\log\E e^{-\Psi(X)}+O(N)\).
+\end{lemma}
+
+\subsection{Shifted Mahler integral}
+Let \(\Mah(g)=\exp\int\log|g|\,dm\) for normalized arc measure \(dm\). For \(n\ge2\), \(m\ge1\), \(s=d(n-\tfrac12)\), \(Q_x(z)=\sum_{j=0}^{n-1}x_jz^j\), and \(\rho(u)=(1+|u|^2)^{-(d+\epsilon)/2}\), we claim that for analytic \(h\) near the unit circle,
+\begin{equation}\label{eq:mah}
+ \int_{K^n}\rho(x_0/T)\Mah(z^mQ_x+h)^{-s}\,dx
+ \le \int_{K^n}\rho(x_0/T)\Mah(Q_x)^{-s}\,dx
+ \le C^n n^{-dn/2}T^{dn-s}\quad(T>0).
+\end{equation}
+
+For the first inequality choose \(k\) independent uniform points \(w_i\) on the circle. The weight \(\rho\) and each power \(|z|^{-s/k}\) are positive mixtures of centered Gaussians, by the Gamma integral. With fixed points and mixture parameters, the integral of the product of powers of \(|Q_x(w_i)+w_i^{-m}h(w_i)|\) is maximal at zero shifts: complete the square in the real coordinates of \(x\), first with an additional centered factor \(\exp(-\delta\|x\|^2)\), and then let \(\delta\downarrow0\). The residual minimum in the exponent is nonnegative. Average over the points via Tonelli. The exponential Jensen inequality bounds the desired shifted integral by this averaged product. For the unshifted product, normalize \(Y=|Q_x|/\Mah(Q_x)\). By the root factorization and the uniform bound on circle integrals of \(|1-bw|^{-1/2}\) for \(|b|\le1\), H\"older gives \(\int Y^{-1/(2(n-1))}\,dm\le C\) uniformly in the nonzero polynomial. The uniform bound follows from \(|1-bw|\) bounded below by a constant times angular distance when \(|b|\ge1/2\), and by \(1/2\) otherwise. Thus \((\int Y^{-s/k}\,dm)^k\le C^{2(n-1)s}\) for sufficiently large \(k\), and this expression converges to \(1\) since \(\int\log Y\,dm=0\). The finite central integral proved next permits dominated convergence.
+
+Divide by \(x_0\) and reverse the coefficients, leaving a monic polynomial of degree \(\ell=n-1\); the \(x_0\) integral scales as \(T^{dn-s}\) and is finite since the exponent at zero is \(-d/2\). In root coordinates the Jacobians are \(|\Delta|^2/\ell!\) in the complex case and \(2^v|\Delta|/(u!v!)\) in the real sector with \(u\) real roots and \(v\) upper-half-plane roots, \(u+2v=\ell\). These follow from the elementary-symmetric Jacobian and the factor two per conjugate pair. Put
+\[
+ w_j=(j+1)(\ell-j)/\ell^2,\qquad D(t)^2=\sum_{j=0}^{\ell-1}w_j^2t^{2j}.
+\]
+Weighted Hadamard gives \(|\Delta|\le C^\ell\prod D(|z_i|)\) since \(\prod w_j=(\ell!)^2/\ell^{2\ell}\). We have \(D(t)=t^{\ell-1}D(1/t)\). Hence the radial integral for one complex root or one conjugate pair is bounded by a constant times
+\[
+ \int_0^\infty D(t)^2\max(1,t)^{-2\ell-1}t\,dt
+ =\int_0^1D(t)^2(t+1)\,dt=O(1).
+\]
+The last estimate follows by summing \(w_j^2/(2j+1)\). For a real root the integral is \(O(\int_0^1D(t)(1+t^{-1/2})\,dt)=O(1)\), using the \(L^2\) bound and uniform boundedness on \([0,1/2]\). Also \(u+v\ge\lfloor \ell/2\rfloor\) and \(1/(u!v!)\le 2^\ell/\lfloor \ell/2\rfloor!\). Summing the sectors and using Stirling gives the bound in \eqref{eq:mah}.
+
+\subsection{Upper and lower bounds}
+On the hole event Jensen's formula gives \(\Mah(F(r\,\cdot))=|u|\le e^L\), even if a zero lies on the boundary. If \(n\le1\), then \(\Psi(L)=O(\log N)\): when \(n=1\), writing \(m=\min J\) gives \(B_m-L\le\log(r/\sqrt m)\) because \(B_{m-1}\le L\). For \(n\ge2\), condition on the coefficients outside \(J\) and put \(x_i=e^{B_{m+i}}\xi_{m+i}\). Bound the indicator by \(e^{sL}\Mah^{-s}\), retain just the density decay of \(x_0\), and apply \eqref{eq:mah} with \(T=e^{B_m}\). The result is at most
+\[
+ C^n n^{-dn/2}\exp\left(-d\sum_{j\in J}(B_j-L)
+                 +(dn-s)(B_m-L)\right).
+\]
+The last term is \(O(\log N)\), proving the upper bound.
+
+For the lower bound set \(A_0=e^L\). For some small \(\eta>0\), the coefficient region \(\sup_{|z|=1}|Q_x(z)|\le\eta A_0\) has volume at least \((cA_0/\sqrt n)^{dn}\) if \(n\ge1\). To see this, give the \(dn\) real coordinates independent centered Gaussian laws with standard deviation \(A_0/\sqrt n\). Impose \(|\Re Q_x|,|\Im Q_x|\le\eta A_0/4\) at \(\lceil20\pi n\rceil\) equally spaced circle points. Each marginal deviation is at most \(A_0\), and the probability of the simultaneous centered rectangles is at least \(c^n\) by \v{S}id\'ak's inequality \cite{sidak}, including degenerate vectors by approximation. The Cauchy derivative estimate \(en\sup_{|z|=1}|Q_x|\) on the circle converts the grid bound to the supremum bound. Divide by the maximum Gaussian density. The actual coefficient density is bounded below throughout this region because \(|x_i|/e^{B_{m+i}}\le\eta\) by Fourier coefficient extraction. This gives cost \(\exp(-\Psi(L)-O(n))\).
+
+Among \(j\notin J\) with \(j\le3N\), those with \(A_0N^{-4}\le e^{B_j}<A_0\) number \(O(\sqrt{N\log N})\): split into the two monotone sides of \(B_j\); uniform discrete strict concavity of order \(1/N\) bounds the number of terms in a vertical band of width \(4\log N\). Requiring \(|\xi_j|\le c_*/(100N)\) there costs at most \(O(\sqrt{N}(\log N)^{3/2})\) in negative log probability. The other terms have total expected absolute size \(O(A_0N^{-3})+O(e^{-cN})\); for \(j>3N\), use Stirling and the ratio of consecutive weights. With probability at least \(1/2\) their sum is less than \(c_*A_0/10\). Use independence of the blocks; choose \(\eta<c_*/10\). The nonconstant terms are uniformly less than \(|u|\) on the circle, so Rouch\'e applies. If \(n=0\), omit the active block. This proves both bounds. To average, observe \(n=O(N)\) uniformly and select \(c_*\) so the atom \(X=0\) retains a fixed positive fraction of its mass under \(|u|\ge c_*\).
+
+\section{Asymptotic analysis}
+Stirling's formula gives \(B_j=Nf(j/N)-\frac14\log(2\pi j)+O(1/j)\) for \(j\ge1\), with \(f(t)=-t\log t/2\) extended to \(t>1\). In the range \(0\le L\le B\log N\), for fixed \(B\), all but \(O_B(\log N)\) of the indices \(1\le j\le N\) are active; any discarded contributions have size \(O_B(\log N)\) per index. Bounded variation in the Riemann sum and \(\int_0^1f=1/8\) yield
+\[
+ \Psi(L)=dN^2/8+(d/4)N\log N-dNL+O_B(N).
+\]
+For the Weibull upper bound on \(\E e^{-\Psi(X)}\) use \(\log \E e^{dNX}\le(dN/p)\log N+O(N)\) by integrating the tail and using Stirling for the Gamma function. The portion \(X>B\log N\) is negligible if \(Bp>2\). For the lower bound restrict to \(X\ge (\log N)/p\), an event of probability at least \(\exp(-O(N))\), and use that \(\Psi\) is nonincreasing. Bounded coefficients instead give \(X=O(1)\). This proves Theorem~\ref{thm:weibull}.
+
+Uniformly in \(0\le x\le 1\), the same argument with the threshold \(Nx\) gives
+\begin{equation}\label{eq:uniform}
+ \Psi(Nx)=dN^2A(x)+(d/4)NW(x)\log N+O(N).
+\end{equation}
+Indeed the discrepancy in the active set is confined to a band of width \(O(\log N)\), hence contains \(O(\sqrt{N\log N})\) indices. Its sum error is \(O(\sqrt{N}(\log N)^{3/2})\); replacing \(\log j\) by \(\log N\) in the other log terms costs \(O(N)\). The count \(n\) may be replaced by \(NW(x)\) inside \(n\log n\) at cost \(o(N)\) and the term \(NW(x)\log W(x)\) is \(O(N)\).
+
+When \(\gamma\ge2\), applying Lemma~\ref{lem:cond} to unit-width bins of \(X\) gives, up to \(O(N)\), the minimum over \(0\le L\le x_mN\) of
+\[
+ aL^\gamma+dN^2A(L/N)+(d/4)NW(L/N)\log N.
+\]
+For the lower probability bound use \(X\ge L\) at a minimizing \(L\), by monotonicity. For the opposite direction bound each bin by the left endpoint's tail and right endpoint's \(\Psi\); the logarithm of the number of bins up to \(N\) is \(O(\log N)\). Beyond \(x_mN\) the tail alone suffices. If \(\gamma>2\), one may first exclude \(L\ge B N^{1/(\gamma-1)}\) by using \(A(x)\ge1/8-x\), \(1-W(x)=O(x)\) and taking \(B\) large enough. Indeed the lower bound for the cost over such bins exceeds its value at zero by \(aL^\gamma-dNL-O(N+L\log N+L^{\gamma-1})\); for \(L\ge x_mN\) use the tail alone. The tail and bin errors in the retained region are \(O(N)\), as are those for \(\gamma=2\). For \(\gamma=2\) the leading normalized objective is strongly convex, with unique interior minimizer \(x_*\); \(W\) is locally Lipschitz there. Optimizing the perturbed objective changes its value from the value at \(x_*\) by at most \(O((\log N)^2)\). For \(\gamma>2\) use \(A(x)=1/8-x+O(x^2)\); the remainder \(O(L^2+N\log N)\) is smaller than the claimed correction, and minimize \(aL^\gamma-dNL\).
+
+For \(1<\gamma<2\), a split at \((x_m-\varepsilon)N\) gives the leading asymptotic: to the left \(\Psi\) is of order \(N^2\) by \eqref{eq:uniform}, while to the right the tail supplies the leading cost. Conversely restrict to \(X\ge x_mN\), where the active set is empty. Send \(\varepsilon\downarrow0\).
+
+Finally let \(3/2<\gamma<2\) and set \(\Delta=x_mN-L\). For \(\Delta=o(N)\) the number of active terms is \(O(\sqrt{N\Delta}+1)\). The bounded-variation Riemann error is \(O(\Delta)\); the Stirling and active-count logarithm errors are \(O((\sqrt{N\Delta}+1)\log N)\). Including the conditional and bin errors shows that the cost \(aL^\gamma+dN^2A(L/N)\) is accurate to
+\[
+ O\big(N^{\gamma-1}+(\sqrt{N(\Delta+1)}+1)\log N+
+         \sqrt N(\log N)^{3/2}+\Delta\big).
+\]
+For a lower bound on the probability at a candidate \(L>0\), restrict to \(L\le X\le L+B_0\) for a sufficiently large fixed \(B_0\): the log-tail hypothesis makes the excluded upper tail at most half the total tail at \(L\), and the estimate holds uniformly on this bin. For the upper bound sum over unit bins. Since \(f''(1/e)=-e/2\), we have \(A(x_m-y)=(8/(3\sqrt e)+o(1))y^{3/2}\); this follows by integrating the positive part of \(y-(e/4)(t-1/e)^2\) after rescaling by \(\sqrt y\). At \(\Delta\gg N^{2\gamma-3}\) the resulting cost of order \(\sqrt N\,\Delta^{3/2}\) dominates the tail savings \(O(N^{\gamma-1}\Delta)\) and all errors; away from the maximum use \eqref{eq:uniform}, and to its right use the tail alone. For \(\Delta=tN^{2\gamma-3}\) with bounded \(t\ge0\) all errors are \(o(N^{3\gamma-4})\) (the nearest exponent is \(\gamma-1<3\gamma-4\)). The correction is the minimum of \(-bt+(8d/(3\sqrt e))t^{3/2}\), attained at \(t=eb^2/(16d^2)\). This proves the final assertion.
+
+\begin{thebibliography}{9}
+\bibitem{nishry1} A. Nishry, Asymptotics of the hole probability for zeros of random entire functions, \emph{IMRN} (2010), 2925--2946; arXiv:0903.4970.
+\bibitem{nishry2} A. Nishry, Hole probability for entire functions represented by Gaussian Taylor series, \emph{J. Anal. Math.} 118 (2012), 493--507; arXiv:1105.5734, Section 2.6.
+\bibitem{cv} S.-J. Chern and J. D. Vaaler, The distribution of values of Mahler's measure, \emph{J. Reine Angew. Math.} 540 (2001), 1--47.
+\bibitem{sidak} Z. \v{S}id\'ak, Rectangular confidence regions for the means of multivariate normal distributions, \emph{J. Amer. Statist. Assoc.} 62 (1967), 626--633.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

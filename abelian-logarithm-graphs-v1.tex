@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\cl}{\overline}
+\title{Finite intersections with abelian logarithm graphs}
+\author{requirebuzz}
+\date{17 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A$ be an abelian variety over the algebraic numbers and $M$ a finite-rank subgroup of $A(\C)$. An algebraic constructible subset of $\Lie(A)_{\C}\times A$ with finite fibers over $A$ contains only finitely many pairs $(u,\exp_A u)$ with $\exp_A u\in M$. More generally, a subvariety with dense intersection and positive-dimensional image in $A$ has dimension strictly larger than that image.
+\end{abstract}
+
+Put $k=\cl{\Q}\subset\C$ and fix Lie algebra coordinates over $k$. A finite-rank group is a group $M$ for which $\dim_{\Q}(M\otimes_{\mathbb Z}\Q)<\infty$; no finite-generation or algebraicity condition on its points is implicit. Let
+\[
+ S_A(M)=\{(u,P)\in\Lie(A)_{\C}\times A(\C):\exp_A(u)=P\in M\}.
+\]
+All closures and dimensions below are Zariski closures and dimensions.
+
+\begin{theorem}\label{thm}
+Suppose $V\subset\Lie(A)_{\C}\times A$ is an irreducible closed subvariety with $V\cap S_A(M)$ dense and $r=\dim\cl{\pr_2(V)}>0$. Then $\dim V\ge r+1$. In particular, any constructible subset with finite fibers over $A$ has finite intersection with $S_A(M)$.
+\end{theorem}
+
+The statement concerns the actual analytic exponential graph on $A$, not exponential-algebraic closedness or its strong form. We use the following results with their stated hypotheses. The refined analytic subgroup theorem \cite[Theorem 6.2]{HW} identifies the smallest $k$-linear subspace whose complexification contains a given logarithm of an algebraic point as the Lie algebra of a connected algebraic subgroup. We also use \cite[Theorem 1.2, (1.2)--(1.3)]{VB}: for a fixed closed family in $B\times P$, defined over $k$, where $B$ is an abelian variety and $P$ is projective, and a finite-rank group $\Gamma\subset B(k)$, all $\Gamma$-points of each fiber over $y\in P(k)$ lie in at most $n$ cosets $a_i+B_i$ contained in the fiber. The directions $B_i$ are drawn from a fixed finite list, and $\widehat h(a_i)\le\mu h(y)+\nu$ with constants uniform in $y$. Take the projective embedding of $B$ from a sufficiently high power of a symmetric ample line bundle to satisfy the projective normality requirement. The theorem is stated for a small-height thickening of $\Gamma$, which contains $\Gamma$. For general complex points we use the unconditional reduction of \cite[Lemma 1.4]{Bays}, and not the conditional conclusion of that paper.
+
+\section{Removing periods}
+Choose a lattice basis $w_1,\dots,w_{2g}$ of $\ker\exp_A$, $g=\dim A$. Let $\Omega$ be the $k$-span in $\C$ of their scalar coordinates. For every quotient homomorphism $f:A\to B$, periods of $B$ have scalar coordinates in $\Omega$: by complete reducibility there is $j:B\to A$ over $k$ with $fj=[m]$ for some $m>0$, so a period can be lifted after multiplication by $m$ via $dj$. Use this same $\Omega$ for all successive quotients.
+
+For $P\in B(k)$, write $\ell_B(P)$ for any of its logarithms modulo $\Omega$, coordinatewise. This is a well-defined additive map into $(\C/\Omega)^{\dim B}$ and is functorial under further quotients. Its kernel is precisely the torsion. The forward implication follows by multiplying through by the order of a torsion point. For the reverse implication, if $u$ is a logarithm of $P$ with coordinates in $\Omega$, then $u=C(w_1,\ldots,w_{2g})$ for a $k$-linear map $C$. The exponential of $(u,w_1,\ldots,w_{2g})$ in $B\times A^{2g}$ is the algebraic point $(P,0,\ldots,0)$. The refined analytic subgroup theorem yields a connected subgroup containing this point and whose Lie algebra lies in the graph of $C$. Projection onto the period factors has zero Lie kernel and thus finite kernel. In particular $P$ is torsion.
+
+\begin{lemma}\label{fg}
+Fix a finitely generated subgroup $\Gamma\subset B(k)$, with $B$ any such quotient, and choose a basis of a finite-dimensional $k$-space containing the scalar coordinates of $\ell_B(\Gamma)$. Write $Y(P)$ for the matrix of $\ell_B(P)$ in this basis. If an infinite sample of pairs $(Y(P),P)$ has irreducible closure $W$ and its group projection has dimension $r$, then $\dim W>r$.
+\end{lemma}
+\begin{proof}
+The closure descends to $k$: the linear relations among finitely many monomial values on an algebraic sample are defined over $k$, as is seen by choosing a basis of the span of the evaluation vectors over $k$. The points are distinct and $r>0$. Write $P=\sum_i n_i P_i+t$ in a free basis of $\Gamma$ modulo finite torsion. There is a common number field for all $P_i$ and for the finitely many entries of $Y(P_i)$. Additivity, vanishing on torsion, and the height bound for a fixed linear map give
+\[
+ h([1:Y(P)])=O(\log(2+\|n\|)),\qquad
+ \widehat h(P)\ge c\|n\|^2 .
+\]
+Here the last inequality is positive definiteness of the N\'eron--Tate pairing on the real vector space of the relevant Mordell--Weil lattice.
+
+Projectivize the matrix parameter and apply the family theorem to the projective closure of $W$. All but finitely many sample points have group height greater than the bound for a representative of a zero-dimensional coset. A positive-dimensional direction $H$ from the fixed finite list therefore works for a dense subset. This means that the vertical orbit of each of these sampled points under $H$ is contained in its fiber. The whole $W$ is vertically $H$-stable by closedness. Put $e=\dim H$, so $e\le r$. If $e=r$, the matrix projection is infinite, since the kernel on the finitely generated group is finite, and its nonempty fibers have dimension at least $e$. Hence $\dim W>r$. If $e<r$, quotient by $f:B\to B/H$ and let $W'$ be the closure of the image under $(Y,P)\mapsto(df\,Y,fP)$. Vertical stability gives $\dim W'\le\dim W-e$ and group image dimension $r-e>0$. The transformed sample encodes $\ell_{B/H}$ in the same scalar basis and is dense in $W'$. Induction on $\dim B$ proves the assertion, with the zero-dimensional initial case vacuous.
+\end{proof}
+
+\section{Algebraic group points of finite rank}
+For $M\subset A(k)$ choose points $P_i$ whose images form a basis of $M\otimes\Q$ and enlarge $M$ to the full division hull of these points in $A(k)$. It includes all torsion and is invariant under Galois over a number field of definition of the $P_i$ and $A$. The logarithms above this hull lie in the rational span of one logarithm per $P_i$ and the lattice basis. Consequently their scalar coordinates lie in a fixed finite-dimensional $k$-space with basis $\lambda_1,\dots,\lambda_t$ beginning with a basis for $\Omega$. Each $u$ in the sample has unique expression $u=R\lambda$, $\lambda$ viewed as a column, with $R$ a matrix over a common number field $K$ because the expression uses rational combinations of finitely many fixed vectors.
+
+Suppose $\dim V=r=\dim\cl{\pr_2(V)}>0$. The group image closure is defined over $k$ by its dense algebraic sample. There exist automorphisms $\sigma_1,\ldots,\sigma_t$ of $\C/k$ such that the $\sigma_j(\lambda)$ form a basis of $\C^t$. Indeed their full orbit span is invariant; its unique reduced row-echelon basis (after transposing to rows) has entries in the fixed field $k$. A proper orbit span would give a nonzero $k$-linear relation on the $\lambda_i$. The fixed-field assertion follows by using a transcendence basis to move any transcendental element over $k$. For a sampled $P$ the corresponding $R$ satisfies
+\[
+ (R\sigma_j(\lambda),P)\in V^{\sigma_j}\quad (1\le j\le t).
+\]
+Over a common dense open of the group image closure, all these finitely many projections have finite fibers. Thus the displayed algebraic conditions leave only finitely many possible $R$ for each $P$ on that open. The closure of the lifted sample has dimension at most $r$; an irreducible component $W$ with a dense sample dominates the group image closure and has dimension exactly $r$. It descends to $k$ by the same algebraic-sample argument used above.
+
+We now exclude any such $W$ by induction on the dimension of the ambient abelian variety. The induction can start with any fixed independent scalar basis containing the needed coordinate span and the period coordinates and any common number field for the coefficient matrices. Extra scalar basis elements are harmless. Enlarge $K$ to define $W$, the finite set of possible coset directions of the family theorem, and the division hull data. Use the projective closure in the matrix coordinate as before. All conjugates of a sample point $P$ over $K$ lie in the same fiber over $R$ and in the same division hull. If $[K(P):K]>n$, a conjugate lies in a positive-dimensional coset from the finite cover, so $P$ itself does, using the fixed directions over $K$. If this case is dense, we may choose a fixed positive-dimensional $H$ on a dense subset. Again $W$ is vertically $H$-stable. With $e=\dim H$, $r=e$ is impossible since $R$ determines $u$ and hence $P$, so the matrix projection is infinite. If $r>e$, quotient by $f:A\to A/H$ and use $(R,P)\mapsto(df\,R,fP)$; the new closure has dimension and group image dimension $r-e$ by the same fiber-dimension argument. The transformed sample consists of logarithm matrices for the image finite-rank subgroup and still has coefficients in a fixed number field. Quotient periods are in the original scalar span by complete reducibility, and one may extend the span to include logarithms of generators or change basis over $k$ without affecting either dimension. This contradicts the induction hypothesis.
+
+Otherwise bounded-degree sample points are dense. Every bounded-degree point in the division hull belongs to a common finitely generated subgroup: subtract the floors of its rational coordinates in the generators modulo torsion; the remainders still have degree at most $n$ over $K$ and bounded N\'eron--Tate height, since their coordinates lie in a bounded cube and torsion contributes nothing to the height. Northcott gives only finitely many remainders. Apply the projection dropping the period columns of $R$. The new matrices encode $\ell_A(P)$ for points of that finitely generated subgroup. The new graph closure still dominates the $r$-dimensional group image, but has dimension at most $r$, contradicting Lemma~\ref{fg}. This proves the algebraic case.
+
+\section{Arbitrary complex group points}
+The group $S_A(M)$ has finite rank, since its projection onto $M$ has kernel the period lattice. Induct on $\dim A$, again assuming $\dim V=r>0$. If the vertical stabilizer has nontrivial identity component $0\times H$, then $H$ is defined over $k$: its torsion points are algebraic and Zariski dense. The equality $r=\dim H$ would force the first projection of $V$ to be zero-dimensional, contradicting the fact that a logarithm determines its group point. Otherwise quotient by $f:A\to A/H$ using $(u,P)\mapsto(df\,u,fP)$. The closure of the image has dimension and group image dimension $r-\dim H>0$, and its intersection with the logarithm graph of $f(M)$ is dense; induction gives a contradiction. If the vertical stabilizer is finite, apply \cite[Lemma 1.4]{Bays} to the finite-rank subgroup $S_A(M)$ of $\mathbb G_a^{g}\times A$. It gives a $\gamma\in S_A(M)\cap V$ such that $V-\gamma$ densely meets $S_A(M\cap A(k))$. This contradicts the algebraic case, and no Schanuel hypothesis is used.
+
+Finally, for an infinite intersection with a constructible finite-fiber set, take a positive-dimensional irreducible component of the closure of the intersection. A dense open of it lies in the given constructible set, so the group projection is generically finite and has positive-dimensional image. The preceding result rules this out.
+
+\begin{thebibliography}{9}
+\bibitem{Bays} M. Bays, \emph{SEAC from EAC modulo Schanuel: reduction to algebraic exponentials}, \href{https://arxiv.org/abs/2610.27963}{arXiv:2610.27963}, 2026.
+\bibitem{HW} A. Huber and G. W\"ustholz, \emph{Transcendence and linear relations of 1-periods}, \href{https://arxiv.org/abs/1805.10104}{arXiv:1805.10104}.
+\bibitem{VB} J. von Buhren, \emph{Borne de hauteur semi-effective pour le probl\`eme de Mordell--Lang dans une vari\'et\'e ab\'elienne}, J. Th\'eor. Nombres Bordeaux 29 (2017), 307--320, \href{https://doi.org/10.5802/jtnb.981}{doi:10.5802/jtnb.981}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

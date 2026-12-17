@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\pos}{\operatorname{pos}}
+\title{Second-order Brownian cover times in dimensions three and higher}
+\author{requirebuzz}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Brownian motion in dimension at least three, we determine the second-order distribution of the time at which its radius-$r$ neighborhood covers a compact smooth manifold or a bounded convex polytope. For reflecting boundaries the limiting law depends on the dimension and solid angle of each competing boundary stratum. One- and two-dimensional cube faces both contribute, so the cube limit is not a single Gumbel law.
+\end{abstract}
+\section{Statement}
+Let $M$ be a smooth compact connected $d$-dimensional Riemannian manifold, possibly with smooth boundary, or a bounded closed convex polytope in $\R^d$ with nonempty interior. Assume $d\ge3$. Use Brownian motion with generator $\frac12\Delta$, normally reflected if there is a boundary, and intrinsic distance. Let $C_r$ be the first time its path's closed $r$-neighborhood covers $M$. Put
+\[
+ p=d-2,\quad \kappa=\frac p2|S^{d-1}|,\quad V=\operatorname{vol}(M),\quad
+ L=\log(1/r),\quad h=r/L,\quad D=rL^{10}.
+\]
+Strata $F$ are the interior, the smooth boundary, or the relatively open faces as appropriate. Write $b_F=\dim F$, and $K_F=T_F\oplus N_F$ for its tangent cone, where $T_F$ is the $b_F$-dimensional linear part. The cone is taken up to isometry. Set $\phi_F=|K_F\cap S^{d-1}|/|S^{d-1}|$, $A=\max_F b_F/\phi_F$, and call a stratum active if $b_F/\phi_F=A$. Section~\ref{sec:const} defines a finite positive constant $H(K,\lambda)$ for each active cone.
+\begin{theorem}
+From any fixed starting point,
+\[
+ \lim_{r\downarrow0}\PP\left\{\frac{\kappa r^p}{V}C_r
+       \le A(L+\log L)+z\right\}
+ =\exp\left\{-\sum_{F\ {\rm active}}|F|H(K_F,pb_F)e^{-\phi_F z}\right\}.
+\]
+For a closed manifold $A=d$; for a smooth boundary $A=2(d-1)$ and only the boundary contributes. For a unit cube $A=2^{d-1}$ and faces of dimensions one and two both contribute. Thus with $z=2^{d-1}x$ the cube limit is $\exp(-c_1e^{-x}-c_2e^{-2x})$, with $c_1,c_2>0$.
+\end{theorem}
+
+The leading almost-sure law on closed manifolds is due to Dembo, Peres and Rosen \cite[Theorem 1.1]{DPR}. The fixed-relative-scale large deviations on a torus are described in \cite[Corollaries 1.8--1.9]{GH}. The two-dimensional Brownian torus limit \cite{DRZ} and the high-dimensional discrete-torus limit \cite{Belius} are different cases; independent-point coverage \cite[Theorem 2.1]{PY} is a different model. Our result treats a single continuous trajectory in the shrinking fluctuation window, including competition among boundary strata.
+
+\section{Vacancy and eigenvalues}
+Set $t=t_r(z)=V[A(L+\log L)+z]/(\kappa r^p)$. Start for now from a fixed $L^2$ density relative to normalized volume. Call a center vacant if its relative open ball is unvisited up to $t$. For $O$ a union of a fixed number of such balls of radii $r(1+O(L^{-1}))$, use the Neumann energy form restricted to $H^1$ functions vanishing almost everywhere on $O$. It describes killing on entry to $O$: take the increasing Feynman--Kac penalties $j1_O$, noting that a continuous path entering a relatively open set before $t$ spends positive time there. Denote the first eigenvalue by $\lambda_1(O)$. Test cutoffs transitioning on annuli of radii $2r,4r$ give $\lambda_1(O)=O(r^p)$; the second eigenvalue is at least the fixed Neumann gap by min--max. The nonnegative principal eigenfunction $u$, normalized by $\int u^2=V$, has
+\[
+ \|u-1\|_{2d/(d-2)}=O(r^{p/2})
+\]
+by Poincar\'e and Sobolev on the compact manifold or Lipschitz domain. Its mean differs from one by $O(r^p)$. The spectral decomposition therefore gives a joint vacancy probability $(1+o(1))e^{-t\lambda_1(O)}$, uniformly in the balls, with the discarded spectral term $O_g(e^{-ct})$ for the fixed initial density $g$.
+
+At a cluster on a stratum, let ball centers have offsets $h v_i$ in cone coordinates, and radii $r(1+w/L)$ for bounded $v_i,w$. On scale $O(D)$ the cone model is exact for a polytope away from nonincident facets; smooth charts have metric and volume errors $O(D)$. The union near the origin has radial boundary
+\[
+ a(\omega)=r\left[1+\frac{w+\max_i\omega\cdot v_i}{L}
+                  +O(L^{-2}+D)\right].
+\]
+Indeed each ball contains the origin and its positive quadratic root has this expansion. Use Euclidean inner and outer approximants in a curved chart; their logarithmic radial functions have spherical Lipschitz norm $O(L^{-1})$.
+
+For the lower energy bound, in an annulus with radii comparable to $D$, H\"older's inequality and the Sobolev bound give $\int|u-1|^2=O(D^2r^p)$. A radius $\rho$ in the annulus thus has mean square discrepancy $O((r/D)^p)$ on the spherical cone section. Radial Cauchy--Schwarz from the last zero at $a$ gives a lower bound $p\,u(\rho\omega)^2/[2(a^{-p}-\rho^{-p})]$ per unit solid angle. Replacing $u(\rho\omega)$ by one in the integrated lower bound costs relative $O(L^{-5p})$. For the upper bound use the radial test function zero up to $a$, equal to $(1-(a/s)^p)/(1-(a/\rho)^p)$ for $a<s<\rho$, and one outside. Its angular gradient on the unit sphere is $O(L^{-1}(r/s)^p)$, so angular energy is $O(L^{-2}r^p)$; normalization loses $O(D^d)$. At several stratum origins separated by $D$ use disjoint annuli with radii in $[D/8,D/4]$ and add the energies. These estimates give the following first variation, with the sum over the separated clusters, $\sigma_K$ the normalized spherical measure of the cone, and $U\sim\sigma_K$:
+\[
+ \frac{V\lambda_1(O)}{\kappa r^p}
+ =\sum_{\mathrm{clusters}}\phi\left[1+\frac pL
+       (w+\E\max_i U\cdot v_i)\right]+o(L^{-1}).
+\]
+All errors here are uniform for fixed bounded lists, also under $o(h)$ perturbations of centers. On an active stratum a single cluster therefore has vacancy probability
+\[
+ h^b e^{-\phi z-\lambda w}f_K(\{v_i\})(1+o(1)),\qquad
+ \lambda=pb,\quad f_K(J)=e^{-\lambda \E\max_{v\in J}U\cdot v}.
+\]
+For separated clusters these probabilities factor to relative $1+o(1)$. This factorization is for the prescribed finite tests, not a premise of independence for the Brownian trajectory.
+
+\section{Bounds beyond bounded clusters}
+Write $\mu=\E U$. Tangential symmetry gives $\mu\perp T$. For each nonzero $v\in N$, $\mu\cdot v>0$. The divergence theorem on $K\cap B(0,1)$ with constant vector $v$ gives this: all side fluxes are nonpositive and at least one is strictly negative, since their common kernel is $T$. Compactness gives a uniform positive bound on $N$'s unit section. The smooth-boundary case is the half-space version.
+
+Suppose $y$ belongs to a stratum, $v$ is a normal displacement in $N$, $|v|=O(D)$, and the local cone model holds throughout the required annulus. A single vacancy at $y+v$ has probability at most
+\[
+ C\exp\{-A\phi(L+\log L)-c\min(|v|/h,L)\}.
+ \tag{1}\label{normal}
+\]
+For $|v|\le\eta r$, use the radial lower bound above and the positive linear coefficient of the angular integral; the quadratic error $O((|v|/r)^2)$ is absorbed by choosing $\eta$ small. Radius shifts $O(h)$ only cost a constant. For $|v|>\eta r$ apply the same lower bound in the subcone $(v-v')+K\subset K$ where $v'=v\eta r/|v|$; the origin is now shifted and the displacement becomes $v'$. Smooth-chart errors are $o(L^{-1})$.
+
+On a compact patch of an active stratum, consider a pair with normal displacements $O(h)$ and tangential separation $\ell$. Their joint vacancy probability is at most
+\[
+ Ch^b\exp\{-c\min(\ell/h,L)\}. \tag{2}\label{pair}
+\]
+Shrink radii by $O(h)$ and project the centers to the stratum. For $\ell\le\eta r$, the linear angular term in the direction of separation $e$ is $\E(U\cdot e)_+>0$ with a uniform lower bound. If $\eta r\le\ell\le Br$ for fixed large $B$, on a fixed small cap about $e$ the last radial zero from the other ball is beyond $(1+c_\eta)r$, and elsewhere the first ball provides its usual zero. The radial lower bound starts at the last zero; no assumption that intervening radial intervals are covered is needed. If $\ell\ge Br$, use two disjoint endpoint annuli with radii comparable to $Br$ and less than $\ell/2$; mean-square replacement now costs relative $O(B^{-p/2})+o(1)$. The combined energy strictly exceeds the leading one-ball energy once $B$ is sufficiently large. In curved patches these estimates use chart distortions $O(D)$ for the distances considered below. For groups separated by at least $D$, using either a pair or a single point per group, the lower bounds add by disjointness of their integration regions (annulus radii at most $D/4$). Thus the corresponding probability upper bounds multiply up to a constant for each fixed number of groups.
+
+\section{Local weights and global vacancy counts}
+Fix an active cone $K=T\oplus N$ and $\lambda=pb$. For bounded compact $E\subset K$ choose $B_0>\sup_E|x|$ and use a Poisson process of half-spaces $u\cdot x\le s$ with intensity $\lambda\,\sigma_K(du)\,ds$ on $s\ge-B_0$. Let $Z$ be their intersection and
+\[
+ W(E)=e^{\lambda B_0}\PP(Z\cap E\ne\varnothing).
+\]
+Increasing $B_0$ only adds constraints that would preclude every point of $E$, so $W$ is independent of $B_0$. For finite $I$, the similarly normalized probability that all points of $I$ survive is $f_K(I)$, by integrating the forbidden thresholds. Finite inclusion--exclusion thus recovers the local vacancy weight. If $J\subset E$ is a $\tau$-net, then
+\[
+ W(J)\le W(E)\le e^{\lambda\tau}W(J).
+\]
+Indeed a nearby net point violates the constraints by at most $\tau$, and shifting every threshold gives the upper weight. These weights are invariant under simultaneous tangential translation, by $\mu\perp T$.
+
+Take finitely many mutually positively separated compact coordinate rectangles $P$ inside the relative interiors of active strata. At each point of the tangential mesh $ah$ put the normal marks $hQ$, with $Q$ a finite $a$-net in $N_R=\{v\in N:\mu\cdot v\le R\}$. In smooth charts use the normal collar, and let $B_y$ be the tangential differential into an orthonormal tangent frame, with $|\det B_y|$ the area density. A mesh site is defective if at least one of its marks is vacant. It is a root if it is defective but has no lexicographically earlier defective site within sup mesh distance $m$ in its rectangle. Having no roots is exactly having no defects.
+
+For fixed $a,Q,m$ and a site away from the $m$ boundary layers, finite inclusion--exclusion gives root probability
+\[
+ h^b e^{-\phi z-\lambda w}[q_m(B_y)+o(1)].
+\]
+Here $q_m(B)$ is the normalized local half-space weight for some survivor in $Q$ and none in the earlier sets $aBj+Q$ with $0<\|j\|_\infty\le m$. The $q_m$ are continuous by finite inclusion--exclusion and decrease to $q_\infty$, bounded above by $W(Q)$. Boundary layers have negligible total probability by the single-site version of the spectral estimate.
+
+For fixed factorial order $k$, site tuples separated by $2D$ contribute $\Lambda_m^k+o(1)$, where
+\[
+ \Lambda_m=\sum_P a^{-b}\int_P e^{-\phi z-\lambda w}q_m(B_y)\,dy.
+\]
+To see this, expand the finite root conditions. Joint local vacancy probabilities are products by the eigenvalue expansion; a remainder $o(\prod h^{b_i})$ remains even if terms cancel. The omitted $O(D)$ diagonals have vanishing Riemann measure. For the other tuples, form groups by joining sites at distance less than $2D$. For small $r$ each group lies in a single rectangle. A non-singleton group of size $s$ has mesh diameter $n>m$, because two roots cannot lie within the same exclusion radius, and $n=O_{a,k}(D/h)=O_{a,k}(L^{11})$. Choose witnesses at its diameter endpoints, testing the finite choices of normal marks. Equation~\eqref{pair} bounds the chance for that group by $Ch^b\exp[-c\min(an,L)]$; isolated sites cost $Ch^b$. The bounds multiply across groups. The $O(h^{-b})$ anchor choices cancel the factors $h^b$, and each group's relative position count is at most $C_k(1+n)^{b(s-1)}$. The saturated range is polynomial in $L$ times $e^{-cL}$; in the other range the exponential tail summed over $n>m$ tends to zero as $m\to\infty$. Thus for every fixed $k$ the non-separated contribution vanishes in the successive limits. Apply the upper and lower finite Bonferroni bounds for the probability of zero roots, then take $r\downarrow0$, $m\to\infty$, and finally the order of Bonferroni to infinity. The result is $e^{-\Lambda_\infty}$, with $q_\infty$ in place of $q_m$.
+
+For a tangential box of $n^b$ mesh sites carrying marks $Q$, partition its weight $W$ by the first surviving mesh site. It is at least $n^b q_\infty(B)$ and at most $n^b q_m(B)$ plus an $O_m(n^{b-1})$ boundary term. Thus the weight per site tends to $q_\infty(B)$. By the net inequality, as $a\downarrow0$ the expression $a^{-b}q_\infty(B)$ tends to $|\det B|H_R$, where
+\[
+ H_R=\lim_{t'\to\infty}\frac{W(B[0,t']^b+N_R)}{|\det B|(t')^b}.
+\]
+Existence and independence of $B$ follow next. The convergence of the mesh ratio is uniform when $B$ and its inverse have bounded norm, by the net error $e^{O(\lambda a)}$.
+
+\section{The cone constants}\label{sec:const}
+On the compact polytope $D_{t'}=B[0,t']^b+N_R$, maximize a fixed generic linear functional with gradient $\xi$ among survivors. It is almost surely uniquely maximized at a vertex whenever there is a survivor. On the relative interior of a deterministic face $G$ of dimension $j$, exactly $j$ random constraints are active at such a vertex almost surely. Indeed the cuts have an absolutely continuous joint law of offsets, the projected directions are in general position, and a generic $\xi$ is not orthogonal to any eligible random edge almost surely. This includes deterministic vertices with $j=0$. Let $S_G$ be the direction of $G$, and $\mathcal N_G$ its outer normal cone. The Poisson tuple formula, using the determinant for changing the $j$ offsets to the intersection point in $G$, gives
+\begin{align*}
+ W(D_{t'})&=\sum_G c(G)\int_G e^{-\lambda\mu\cdot x}\,d\mathcal H^j(x),\\
+ c(G)&=\frac{\lambda^j}{j!}\E\left[
+   |\det_{S_G}(P_{S_G}U_1,\ldots,P_{S_G}U_j)|
+     1_{\{\xi\in\mathcal N_G+\pos(U_1,\ldots,U_j)\}}\right].
+\end{align*}
+Here $U_i$ are independent with law $\sigma_K$, and the empty determinant is one. For the formula, condition on all but the selected $j$ constraints; the remaining process must leave the intersection point feasible, with probability $e^{-\lambda(B_0+\mu\cdot x)}$. The indicator is exactly the first-order criterion for optimality of a linear functional on a polytope. The factor $e^{\lambda B_0}$ cancels. A point is counted on its unique minimal deterministic face.
+
+Dividing by $|\det B|(t')^b$ kills all terms from a proper tangential face, since $\mu\perp T$. The limit is the analogous sum over products of the full tangential factor with each face of $N_R$; these terms do not depend on $B$. Define $H(K,\lambda)=\lim_{R\to\infty}H_R$. The new faces from the cutoff contribute polynomial factors times $e^{-\lambda R}$, and the original face integrals converge by positivity of $\mu$ on the unit section of $N$. The tangential restriction $N_R=\{0\}$ gives the positive lower bound
+\[
+ H(K,\lambda)\ \ge\
+ \frac{(\lambda/2)^b}{b!}\E|\det(P_TU'_1,\ldots,P_TU'_b)|,
+\]
+where the $U_i'$ are uniform on the full sphere. To see this, change signs independently in the tangential projections. Exactly one of the $2^b$ orthants of the random basis has positive cone containing a generic tangent $\xi$. The length and direction law of the tangential projection is unchanged when restricting the sphere's normal direction to $N$. The lower bound is an equality when inner products of vectors in $N$ are nonnegative: feasibility at a point then implies feasibility at its tangential projection. This applies to half-spaces and cube cones (also $N=\{0\}$).
+
+\section{Exhaustion and the continuous path}
+Use a maximal $\delta h$-separated net of all $M$. If there is a vacant radius-$r$ center then this net contains one for radius $r-\delta h$. Associate each net site $x$ to a stratum with normal projection $y$ and $|x-y|=O(D)$, such that the $O(D)$ local cone description holds near the annuli used in (1). On a smooth manifold use the ordinary boundary collar. For a polytope begin with the interior; if a nonincident facet is within a sufficiently large fixed multiple of $D+|x-y|$, move to the closest point of the relative boundary of the current face. Distance grows by at most a fixed factor: on the affine plane of that face every nonparallel supporting plane has fixed nonzero normal gradient, and a parallel nonincident plane has fixed positive distance. Local minimization makes the new displacement normal to the smaller face containing the closest point in its relative interior. The dimension drops each time. Stop when every nonincident plane is farther than the prescribed multiple. Then the displacement lies in $N$ and the model is valid in the required annuli. Constants may depend on the fixed polytope.
+
+In the shell $jh\le |x-y|<(j+1)h$, separation bounds the number of sites for a stratum by $C_\delta h^{-b}(1+j)^{d-b}$, by covering its tangential part and counting separated points in normal neighborhoods of radius $(j+1)h$. We have $j=O(L^{11})$. Equation (1) implies that all inactive strata together have vacancy probability $o(1)$ (use $A\phi>b$); the same bound shows for active strata that the upper limit of the contribution from $j\ge J$ tends to zero as $J\to\infty$. The summation uses an exponential tail up to $L$ and the polynomial-times-exponential bound above $L$. For bounded $j$, the shell estimate can be restricted to projections near any omitted portion: its contribution is bounded by a constant times the area of that portion, by the same tangential net count. Patch boundaries may be chosen of zero area.
+
+Approximate active strata up to arbitrarily small omitted area by finitely many positively separated rectangles compactly in the relative interiors. After taking $r\downarrow0$, take large $R$ to control normal omissions, and approximate each retained rectangle and its bounded collar by the previous tangential and normal meshes. The distance to the path is 1-Lipschitz, so the mesh sandwich only shifts the ball radius by $O(ah)$, and the global net only by $\delta h$. In the vacancy formula these correspond to $w=O(a+\delta)$. Combining the mesh limit and its chart area density, and sending $a,\delta$ to zero, the omitted area to zero, and $R$ to infinity, gives the stated law. The same two-sided radius sandwich removes open versus closed ball endpoint conventions.
+
+To start at a fixed point rather than an $L^2$ density, remove an initial interval of length $s>0$. The later path begins with an $L^2$ density by the heat kernel on the compact smooth manifold or the reflecting Lipschitz domain \cite[Theorems 2.1 and 2.3(3)]{Matsuura}; time $s$ changes the scaled threshold by $o(1)$. The later path by itself gives one side of the probability comparison. For the reverse side restrict testing to patches outside a fixed $\gamma$-ball centered at the start. The initial segment stays inside the $\gamma/2$-ball with probability tending to one as $s\downarrow0$ by continuity, and therefore does not affect these patches when $r$ is small. The loss of active area tends to zero as $\gamma\downarrow0$, since all active strata have positive dimension. This proves the theorem. No assertion is made here for nonconvex polytopes or for dimension two.
+
+\begin{thebibliography}{9}
+\bibitem{Belius} D. Belius, \emph{Gumbel fluctuations for cover times in the discrete torus}, \href{https://arxiv.org/abs/1202.0190}{arXiv:1202.0190}.
+\bibitem{DPR} A. Dembo, Y. Peres and J. Rosen, \emph{Brownian motion on compact manifolds: cover time and late points}, Electronic J. Probab. 8 (2003).
+\bibitem{DRZ} A. Dembo, J. Rosen and O. Zeitouni, \emph{Limit law for Brownian cover time of the two dimensional torus}, \href{https://arxiv.org/abs/2610.03555}{arXiv:2610.03555}.
+\bibitem{GH} J. Goodman and F. den Hollander, \emph{Extremal geometry of a Brownian porous medium}, \href{https://arxiv.org/abs/1211.3630}{arXiv:1211.3630}.
+\bibitem{Matsuura} K. Matsuura, \emph{Transition densities of reflecting Brownian motions on Lipschitz domains}, \href{https://arxiv.org/abs/1901.00189}{arXiv:1901.00189}.
+\bibitem{PY} M. D. Penrose and X. Yang, \emph{Random coverage of a manifold with boundary}, \href{https://arxiv.org/abs/2509.19278}{arXiv:2509.19278}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+
