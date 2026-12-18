@@ -1,0 +1,69 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1.02in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\LL}{LL}
+\newcommand{\DO}{D_{\mathrm{ord}}}
+\newcommand{\Fp}{\mathbb F_p}
+\title{The ordered Davenport constant of pattern groups in characteristics two and three}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the equality between the ordered Davenport constant and the Loewy length of the modular group algebra for every pattern unitriangular group over a finite unital ring of characteristic two or three. The poset and the nilpotency class are unrestricted, and the coefficient ring need not be commutative. We also determine the corresponding relative constant for every order-convex induced subposet. The lower bound is constructive: a triangular row operation records a nonzero coefficient of the first block selected by an order-preserving subsequence.
+\end{abstract}
+\section{Statement}
+Let \(P\) be a finite poset and let \(R\) be a finite associative unital ring of characteristic \(p\), where \(p\in\{2,3\}\). Let \(J_P(R)\) be the ring of matrices supported on all entries \((i,j)\) with \(i<_P j\), and set \(G=U_P(R)=1+J_P(R)\). Write \(f=\dim_{\Fp}(R,+)\), and write \(h(i,j)\) for the maximum number of edges in a chain from \(i\) to \(j\).
+For a finite group \(G\) and subgroup \(H\), let \(\DO(G;H)\) be the least length that forces a nonempty subsequence, taken in the given order, to have product in \(H\). Set \(\DO(G)=\DO(G;\{1\})\). Products are not allowed to be reordered.
+\begin{theorem}
+In the above setting,
+\[
+\DO(G)=\LL(\Fp G)=1+(p-1)f\sum_{i<_P j}h(i,j).
+\]
+If \(Q\subset P\) is an order-convex induced subposet, and \(U_Q(R)\) is embedded by the identity on all other coordinates, then
+\[
+\DO(G;U_Q(R))=1+(p-1)f
+  \sum_{\substack{i<_P j\\(i,j)\notin Q\times Q}} h(i,j).
+\]
+No normality assumption is required.
+\end{theorem}
+
+This verifies Dimitrov's proposed equality for the indicated family \cite{Dimitrov}; it does not assert the equality for all finite \(p\)-groups. Particular low-class examples and special families are already known \cite{GJM1,GJM2}. Our contribution is the matching ordered product-one-free construction for arbitrary \(P\) and \(R\) in the two stated characteristics, together with the relative construction.
+
+\section{Loewy length and the upper bound}
+The ring \(J^k\) consists of the matrices supported on \(h(i,j)\geq k\). Indeed, a term in a product of \(k\) matrices follows a \(k\)-step chain; conversely, a chain of at least \(k\) steps can be shortened to \(k\), and the elementary matrix at its end is a product by putting the desired coefficient on one step and units on the others. The lower central group satisfies \(\gamma_k(G)=1+J^k\): one inclusion follows by \([1+J^a,1+J^b]\subseteq 1+J^{a+b}\), and the other follows from iterated commutators of elementary matrices along a chain, followed by elementary elimination in \(1+J^k\). In the commutators all but one of the chain coefficients can be taken to be \(1_R\).
+
+In a single element \(1+X\) the binomial formula gives \((1+X)^{p^a}=1+X^{p^a}\). The Jennings dimension subgroup formula then gives \(D_k(G)=1+J^k\): the factor \(\gamma_k(G)\) is present, and every other factor \(\gamma_b(G)^{p^a}\) with \(bp^a\geq k\) is contained in \(1+J^k\). The quotient by \(D_{k+1}(G)\) is the additive group of \(J^k/J^{k+1}\), of dimension \(f\) times the number of entries of height \(k\). Thus Jennings' formula \cite{Jennings} for the nilpotency index of the augmentation ideal gives the displayed Loewy length. For an ordered product-one-free list \(g_1,\dots,g_m\), the coefficient of the identity in \((1-g_1)\cdots(1-g_m)\) is \(1\). This gives \(m<\LL(\Fp G)\).
+
+\section{The relative row construction}
+Choose a minimal element \(i\) and start with the row \(e_i\) with entry \(1_R\) at \(i\) and zero elsewhere. Its stabilizer for right multiplication is \(U_{P\setminus\{i\}}(R)\). Process the destinations \(j>_P i\) in reverse linear extension order. For each destination fix a longest chain \(i=v_0<\cdots<v_h=j\). For each member \(\beta\) of an ordered \(\Fp\)-basis of \(R\), perform \(p-1\) consecutive sweeps of the chain, in steps \(r=1,\dots,h\). With \(u\) the current row, compute \(a=\sum_{0\leq k<r}u_{v_k}\) before the step, put \(-a\) into the increment of \(u_{v_r}\) if \(r<h\), and always increment \(u_j\) by \(a\beta\). These updates are a single right multiplication in \(G\), using the strict chain entries and the coefficients \(-1_R\) and \(\beta\). The right order of multiplication matters when \(R\) is noncommutative.
+
+Consider the first destination and basis element used by a nonempty subsequence. At the start of this block the row is still \(e_i\). In one sweep, let \(m_k\) denote the initial internal markers, and let \(A_b\) be the sum of the values read in the first \(b\) chosen steps. With \(r_b\) the \(b\)-th chosen step, every earlier chosen step wrote its negative value to a distinct internal marker before \(r_b\). Consequently
+\[
+a_b=1_R+\sum_{1\leq k<r_b}m_k-A_{b-1},
+\qquad A_b=1_R+\sum_{1\leq k<r_b}m_k .
+\]
+For the first nonempty sweep begun with zero markers, the contribution is \(\beta\), and its only possible nonzero marker at the end is \(-1_R\) at its first chosen position. In the two-sweep case, if both sweeps are used, the second contributes \(0\) or \(\beta\). The resulting coefficient of this basis element is \(1\) for \(p=2\), and \(1\) or \(2\) for \(p=3\). It is nonzero. Later sweeps at this destination use the same chain and can add only prime-field multiples of the later basis elements: throughout, the internal markers are prime-field multiples of \(1_R\). Later destinations cannot use \(j\) even as an internal vertex, by the reverse order. Therefore this nonzero coefficient survives every later step of the subsequence.
+
+The whole relative list has \((p-1)f\sum_{j>_P i}h(i,j)\) terms. A nonempty selection moves \(e_i\). Append a longest product-one-free list in the stabilizer. No selection from the stabilizer can move a different row back to \(e_i\), by invertibility, and no nonempty selection from the stabilizer list alone has unit product. Deleting a minimal element does not alter any height among the remaining elements. Induction starting from the empty poset proves the asserted full lower bound.
+
+\section{Order-convex subposets}
+For every subgroup \(H\) a maximal \(H\)-avoiding list can be followed by a maximal product-one-free list of \(H\): if the first part is used, right multiplication by \(H\) cannot put its product in \(H\). Hence \(\DO(G;H)\leq 1+\DO(G)-\DO(H)\).
+For a convex \(Q\), repeatedly remove a minimal or maximal element outside \(Q\) until reaching \(Q\). To see such an element exists, a point outside \(Q\) cannot lie both above and below points of \(Q\). In the missing direction, follow a descending or ascending chain to an extremal element, which remains outside \(Q\). Convexity persists after deletion. For a minimal-element step, use the relative row list already proved. For a maximal-element step, transpose into the opposite poset over the opposite coefficient ring, and reverse the list so that the anti-isomorphism preserves avoidance. Concatenate these lists in the order of deletion. The first nonempty choice gives a product outside the next subgroup, and all subsequent choices lie in that subgroup. The stage lengths telescope. Convexity preserves the heights internal to \(Q\), so the lower bound equals the claimed formula.
+
+For a total order on \(n\) points the sum is \(\binom{n+1}{3}\), giving \(\DO(UT_n(\mathbb{F}_{p^f}))=1+(p-1)f\binom{n+1}{3}\). The formula also gives \(1\) for the empty pattern. The repeated sweep argument by itself does not extend to unrestricted \(p\geq5\).
+
+\begin{thebibliography}{9}
+\bibitem{Dimitrov} V. Dimitrov, \emph{On the Strong Davenport Constant of Nonabelian Finite \(p\)-Groups}, Math. Balkanica (N.S.) 18 (2004), 129--140.
+\bibitem{Jennings} S. A. Jennings, \emph{The structure of the group ring of a p-group over a modular field}, Trans. Amer. Math. Soc. 50 (1941), 175--185. \href{https://doi.org/10.1090/S0002-9947-1941-0004626-6}{DOI}.
+\bibitem{GJM1} N. K. Godara, R. Joshi and E. Mazumdar, \emph{An algebraic approach towards a conjecture on the Davenport constant}, \href{https://arxiv.org/abs/2407.01148}{arXiv:2407.01148}.
+\bibitem{GJM2} N. K. Godara, R. Joshi and E. Mazumdar, \emph{Combinatorial invariants for certain classes of non-abelian groups}, \href{https://arxiv.org/abs/2408.13558}{arXiv:2408.13558}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

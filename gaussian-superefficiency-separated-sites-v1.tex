@@ -1,0 +1,481 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=31mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\setlength{\emergencystretch}{2em}
+\title{Gaussian superefficiency at separated sites\\
+\large A spectral characterization in fixed dimension}
+\author{requirebuzz}
+% Working byline; confirm on the publication record before release.
+\date{Version 1 --- December 18, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study estimation of a Gaussian mean in fixed dimension under a
+risk bound at every parameter, while seeking much smaller risk at a
+finite or countable family of separated sites. The sites may move with
+the risk bound. We characterize the asymptotically attainable vectors
+of site risks by a positive-semidefinite condition on a weighted
+adjacency operator. Its weights are determined by the two-site
+transition profile and the gaps above the minimum permitted distance.
+The construction respects the full-space risk bound strictly for all
+sufficiently large budgets, including at parameters off the
+axes joining pairs of sites.
+\end{abstract}
+
+\section{Statement}
+
+Fix \(d\ge 1\), let \(Y=\theta+Z\) with \(Z\sim N(0,I_d)\), and let
+\(R_g(\theta)=\EE_\theta\|g(Y)-\theta\|^2\). Let \(B\to\infty\),
+\(a-\sqrt B\to s\in\RR\). For each \(B\), let \(P=P_B=(p_i)\)
+be a nonempty finite or countable family in \(\RR^d\) with all
+pairwise distances at least \(2a\). The family and its cardinality
+are allowed to vary with \(B\), subject only to this separation.
+Define
+\[
+ D=a\phi(a),\quad r_{ij}=\tfrac12\|p_i-p_j\|,\quad
+ \Delta_{ij}=\tfrac12(r_{ij}^2-a^2),
+\]
+where \(\phi,\Phi\) are the standard normal density and distribution
+function. Set \(\beta(x)=2\Phi(x)-1\) and
+\[
+ h(s)=\max\left\{0,\ \sup_{x\in\RR}
+             \frac{2(s-x\beta(x))}{\phi(x)}\right\}.
+\]
+The supremum is finite since \(x\beta(x)\to\infty\) as
+\(|x|\to\infty\). For \(\lambda\ge 0\), set
+\[
+ v_\lambda(u)=\frac{\sinh u}{\cosh u+\lambda},\qquad
+ H_\lambda=\int_{\RR}(1-v_\lambda^2)\,du,\qquad
+ J_\lambda=\int_{\RR}(1-v_\lambda)^2 e^u\,du .
+\]
+These integrals are finite. The function \(H_\lambda\) is continuous,
+strictly increasing, and unbounded, with \(H_0=2\). Indeed the
+integrand is strictly increasing except at \(u=0\), converges to \(1\)
+at every \(u\) as \(\lambda\to\infty\), and has a uniform integrable
+bound on compact \(\lambda\)-intervals. Define \(\lambda_s=0\) if
+\(h(s)\le 2\), and otherwise by \(H_{\lambda_s}=h(s)\). Put \(J=J_{\lambda_s}\).
+Let \(A=A_B\) on \(\ell^2(P)\) have diagonal zero and entries
+\[
+                         A_{ij}=J e^{-\Delta_{ij}}\quad(i\ne j).
+\]
+
+\begin{theorem}\label{thm:main}
+For any uniformly bounded nonnegative targets \(u_{B,i}\),
+the following are equivalent:
+\begin{enumerate}
+\item There are estimators \(g_B\) with \(\sup_\theta R_{g_B}(\theta)\le B\)
+and \(\limsup_{B\to\infty}\sup_i(R_{g_B}(p_i)/D-u_{B,i})\le0\).
+\item \(\liminf_{B\to\infty}\inf\sigma(\diag(u_B)-A_B)\ge0\).
+\end{enumerate}
+Consequently the infimum, over all estimators satisfying the global
+budget, of their maximal site risk is \(D(\|A_B\|+o(1))\).
+The approximation is additive on the \(D\)-scale; it is not
+a relative statement if \(\|A_B\|\) tends to zero.
+\end{theorem}
+
+\section{The two-site calculation}
+
+For a function \(v:\RR\to[-1,1]\) write
+\[
+ H(v)=\int_{\RR}(1-v^2),\qquad
+ J_\pm(v)=\int_{\RR}(1\mp v)^2 e^{\pm u}\,du .
+\]
+
+\begin{lemma}\label{lem:two}
+Suppose \(r-\sqrt B\to s\) and, in the one-dimensional normal
+model, \(f_r\) has range in \([-r,r]\), budget at most \(B\) on
+\([-r,r]\), and risk \(O(r\phi(r))\) at each endpoint. Along any
+subsequence for which \(v_r(u)=f_r(u/r)/r\) converges weakly in
+\(L^2_{\rm loc}\) to \(v\), we have \(H(v)\ge h(s)\) and
+\(\sqrt{J_+(v)J_-(v)}\ge J\).
+On every bounded interval, the endpoint cost in scaled coordinate
+\(u\) has lower limit at least the corresponding integral of
+\((1\mp v)^2 e^{\pm u}\).
+\end{lemma}
+
+\begin{proof}
+There is a weakly convergent subsequence by diagonal weak
+compactness on intervals, and its limit lies in \([-1,1]\).
+The full endpoint costs divided by \(r\phi(r)\) are exactly the
+integrals of \((1\mp v_r)^2 W_\pm\) with
+\(W_\pm(u)=e^{\pm u-u^2/(2r^2)}\). Local weighted weak lower
+semicontinuity gives the last assertion, and in particular both
+\(J_\pm(v)\) are finite. To see that the coverage constraint also
+passes to the limit, fix \(x\). On \(u>M>0\), Cauchy--Schwarz gives
+\[
+ \begin{split}
+ &\int_M^\infty(1-v_r^2)\phi(x-u/r)\,du\\
+ &\quad\le
+ 2\left(\int_M^\infty(1-v_r)^2W_+(u)\,du\right)^{1/2}
+ \left(\int_M^\infty\frac{\phi(x-u/r)^2}{W_+(u)}\,du\right)^{1/2}.
+ \end{split}
+\]
+The second integrand is bounded by \(C_x e^{-u/2}\) when
+\(r\ge 4|x|+1\), by expanding its exponent. The bound on the
+endpoint costs thus gives \(O_x(e^{-M/4})\). This also controls
+\(|v_r-\sgn u|\) on that half-line, using the same argument
+with \(1-v_r\) in place of \(1-v_r^2\). The negative half-line
+uses \(W_-\) and \(1+v_r\).
+
+The sign estimator has risk \(r^2+x^2-2rx\beta(x)\).
+Subtracting its risk from that of \(f_r\), the quadratic
+correction is \(-r\int (1-v_r^2)\phi(x-u/r)\,du\); the linear
+correction is \(-2x\int(v_r-\sgn u)\phi(x-u/r)\,du=O_x(1)\).
+The budget applies at each fixed \(x\) once \(r>|x|\).
+Dividing by \(r\), using the uniform tail estimate and local
+weak upper semicontinuity of the integral of \(1-v_r^2\), gives
+\(\phi(x)H(v)\ge 2(s-x\beta(x))\). This holds for every fixed \(x\).
+
+We include the constrained minimization. Finite \(J_\pm(v)\)
+are positive; vanishing of either one would make the other
+infinite. Translating \(v\) to \(v(u-c)\) multiplies
+\(J_\pm\) by \(e^{\pm c}\) without changing \(H\), so choose the
+translation making the two costs equal. Replacing the translated
+function \(w\) by \((w(u)-w(-u))/2\) increases \(H\) and does
+not increase the sum of the two costs, by convexity of the
+square and invariance under \(w(u)\mapsto-w(-u)\).
+For the sum of the two costs, the integrand before integration is
+\(2\cosh(u)(1+v(u)^2)-4\sinh(u)v(u)\).
+Adding \(2\lambda(v(u)^2-1)\) gives a quadratic minimized
+pointwise at \(v_\lambda(u)\). If \(h(s)\le2\), use \(\lambda=0\).
+If \(h(s)>2\), use \(\lambda=\lambda_s>0\):
+the constraint \(H(v)\ge H_{\lambda_s}\) then implies
+\(J_+(v)+J_-(v)\ge 2J_{\lambda_s}\). This proves the bound on
+the geometric mean, with translations and odd symmetrization
+already accounted for. The same computation shows that tilting
+a profile by \(c\), i.e.\ using \(v_\lambda(u-c)\), gives
+costs \(J_\lambda e^{\pm c}\) and leaves \(H_\lambda\) unchanged.
+\end{proof}
+
+\section{Geometry and necessity}
+
+Disjoint balls of radius \(a\) centered at the sites show that the
+number of sites within radius \(2a(n+1)\) of any point is at most
+\(C_d(n+2)^d\). In particular rows of \(A\) have bounded sum,
+uniformly over the point family. The matrices obtained by
+retaining only \(\Delta_{ij}>K\) have uniformly bounded operator
+norm \(C_d J e^{-K}+o(1)\) for fixed \(K\): edges of
+\(r_{ij}\le 2a\) have bounded degree, and the remaining shells,
+of thickness \(a\), have polynomial site count and Gaussian
+decay. We use the Schur bound for these nonnegative symmetric
+matrices.
+
+For a constant \(L>0\), call a pair \emph{near} if \(r_{ij}\le a+L\).
+Let \(m\) denote its midpoint and let \(e\) be a unit vector pointing
+from its left endpoint to its right endpoint. Fix \(\eta=1/20\);
+the balls of radius \(\eta a\) around the midpoints of all near
+pairs are disjoint for large \(a\). For pairs sharing an endpoint,
+the midpoint distance is at least \(a\). For pairs not sharing
+an endpoint, if their half-lengths are \(r,r'\), the average of
+the four squared cross-distances is \(\|m-m'\|^2+r^2+(r')^2\),
+and is at least \(4a^2\), giving the claimed separation.
+The distance of any third site from \(m\) is at least
+\(\sqrt{4a^2-r^2}\), by averaging its squared distances to both
+endpoints. Consequently any point of the radius-\(\eta a\)
+midpoint ball has a nearest site that is one of the two endpoints.
+All estimates in this paragraph are uniform in the family.
+
+Suppose condition (1) holds. Keep only pairs with \(\Delta\le K\)
+for fixed \(K\), a subset of the near pairs for large \(a\).
+For such a pair, project the original estimator onto its line
+segment. For true parameters on the segment this cannot
+increase risk. Take the conditional mean of its scalar output
+in the axial coordinate, averaging independent transverse
+standard normal noise. Jensen's inequality gives the hypothesis
+of Lemma~\ref{lem:two}; the endpoints have cost \(O(D)=O(r\phi(r))\).
+For an endpoint \(i\) and a pair \(e\) incident to it, let
+\(L_{i,e}\) be the projected risk in that midpoint ball, divided
+by \(D\). At each site their sum is at most \(R_g(p_i)/D\).
+
+Uniformly over pairs with \(\Delta\le K\),
+\[
+                \sqrt{L_{i,e}L_{j,e}}\ \ge\
+                J e^{-\Delta_{ij}}-o_K(1).
+\]
+To prove uniformity, take a contradicting sequence of pairs
+along \(B\to\infty\), pass to \(\Delta\to\gamma\in[0,K]\),
+and take limits of both bounded local costs and a weak local
+limit of the corresponding scalar estimator. On each fixed
+bounded interval in \(u=r\langle Y-m,e\rangle\),
+the transverse standard normal misses the midpoint ball
+with probability \(O(e^{-c_\eta a^2})\). Since the projected
+outputs divided by \(r\) are bounded by \(1\), applying Jensen
+to the full transverse average and discarding this tail
+changes the bounded-interval integral by \(o(1)\).
+The cost scale satisfies \(r\phi(r)/D\to e^{-\gamma}\).
+Lemma~\ref{lem:two}, first on a bounded interval and then on
+the whole line, bounds the two cost limits below by
+\(e^{-\gamma}J_\pm(v)\). Their product contradicts the assumed failure.
+
+For any real finitely supported vector \(b\), the two endpoint
+costs of an edge satisfy
+\[
+ b_i^2L_{i,e}+b_j^2L_{j,e}
+           \ge 2|b_i b_j|\sqrt{L_{i,e}L_{j,e}} .
+\]
+Summing, using bounded degree for the \(o_K(1)\) term and
+condition (1) at each site, gives the quadratic-form lower bound
+for \(\diag(u_B)-A_B\) up to the truncation error. Density of
+finitely supported vectors and the Schur bound above allow
+first \(B\to\infty\) and then \(K\to\infty\). This proves
+condition (2).
+
+\section{Oriented costs and a global estimator}
+
+Assume (2). Fix \(\epsilon>0\), and call a pair \emph{main}
+if \(\Delta\le a^{1/4}\). These pairs are near for every fixed
+\(L>0\), for large \(a\). Use \(A^*\) for \(A\) restricted to
+main pairs, \(E=\diag(u_B+2\epsilon)\), and
+\(C=E^{-1/2}A^*E^{-1/2}\). For sufficiently large \(B\),
+\[
+ \|C\|\le 1-\frac{\epsilon}{\|u_B\|_\infty+2\epsilon}.
+\]
+In fact \(|\langle x,A^*x\rangle|\le\langle |x|,A|x|\rangle\)
+and (2) gives \(\diag(u_B)-A\ge-\epsilon I\). The matrix
+\(T=E^{-1}A^*\) is similar to \(C\); every row of \(T^n\) has
+support within distance \(3na\) of its site. The packing bound,
+row Cauchy--Schwarz and similarity imply
+\(\|T^n\|_{\infty\to\infty}\le C_\epsilon(n+1)^{d/2}\|C\|^n\),
+where \(C_\epsilon\) may also depend on the common bound for
+\(u_B\) and on \(d\), but not on \(P\). Thus
+\(b=\sum_{n\ge0}T^n\mathbf1\) is well-defined, with
+\(1\le b_i\le C'_\epsilon\), and \(A^*b=E(b-\mathbf1)\).
+For an arbitrarily oriented main pair with left endpoint \(i\)
+and right endpoint \(j\), take \(c_e=\log(b_i/b_j)\).
+The two costs \(J e^{-\Delta} e^{-c_e}\) and
+\(J e^{-\Delta} e^{c_e}\), assigned left and right respectively,
+have site totals at most \(u_{B,i}+2\epsilon\). The shifts
+\(c_e\) are uniformly bounded. On near pairs that are not main
+use \(c_e=0\).
+
+Set \(t=a+1\) and choose \(\lambda_{\rm lo}>\lambda_s\).
+A second parameter \(\lambda_{\rm hi}\ge\lambda_{\rm lo}\)
+and the constant \(L\) defining near pairs will be fixed below.
+Define \(g(Y)=Y\) if the distance from \(Y\) to its nearest
+site exceeds \(t\). Otherwise return the nearest site, with
+the following exception. Inside the ball for a near pair,
+if \(|u|\le a^{1/4}\), return \(m+r v_\lambda(u-c_e)e\).
+Choose \(\lambda=\lambda_{\rm lo}\) only for a main pair
+with \(\|T_Y\|\le a^{1/4}\), where \(T_Y\) is the transverse
+coordinate relative to the midpoint. In all other cases
+use \(\lambda_{\rm hi}\). Ties in the nearest-site search
+may be broken by a fixed enumeration; separation implies
+local finiteness and existence of a nearest site.
+On the exception the distances from \(Y\) to the endpoints
+differ by \(o(1)\), uniformly: the squared-distance difference
+has magnitude \(4|u|\) and the sum of endpoint distances is
+at least \(2r\). The returned point is on the segment.
+It follows both that \(\|g(Y)-Y\|\le t+o(1)\) and that all
+endpoints involved in a rounding step are at distance at most
+\(\operatorname{dist}(Y,P)+o(1)\) from \(Y\).
+
+\section{The budget holds on the entire parameter space}
+
+All constants in this section are fixed before taking \(B\)
+large; they depend only on \(d,s,\epsilon\), the uniform
+target bound, and \(\lambda_{\rm lo}\), not on the particular
+site family. Let \(\rho=\operatorname{dist}(\theta,P)\).
+If \(\rho\le a-M\), each endpoint involved in rounding has
+distance at most \(\rho+2\|Z\|+o(1)\) from \(\theta\).
+The same bound holds for the estimator itself, using convexity
+on the segment and using \(\|Z\|\) when the estimator is
+the identity. It follows that \(R_g(\theta)\le
+\rho^2+C_d(a+1)\) in this regime. If \(\rho\ge a+M\),
+rounding can occur only if \(\|Z\|\ge M-1\), and its error
+is at most \(t+\|Z\|+o(1)\). Thus, since \(a-\sqrt B\)
+stays bounded, choosing \(M\) large simultaneously gives
+\(R_g(\theta)<B\) in the first regime and \(R_g(\theta)< B/2\)
+in the second, for all sufficiently large \(B\).
+
+Now let \(\rho\in[a-M,a+M]\) and take a nearest site \(p\).
+Let \(c_0=\PP(N(0,1)>M+1)>0\). If the noise component in
+the unit direction from \(p\) to \(\theta\) exceeds \(M+1\),
+then \(Y\) is outside the \(t\)-ball around \(p\).
+Choose \(L>M+2\) so that \(\PP(\|Z\|>L-1)<c_0/2\).
+If every other site is at distance greater than \(a+L\)
+from \(\theta\), then with probability at least \(c_0/2\)
+the observation is outside all \(t\)-balls and the estimator
+is the identity. The bound on \(\|g(Y)-Y\|\) therefore yields
+\(R_g(\theta)\le (1-c_0/2)t^2+O_d(a)<B\).
+
+Otherwise \(p\) and another site form a near pair. In its
+coordinates write \(\theta=m+xe+z\) with \(z\perp e\).
+Their two distances from \(\theta\) are between \(a-M\)
+and \(a+L\). Taking the difference and sum of their squares shows
+\[
+       |x|\le K,\qquad \|z\|^2/(2a)\le K,\qquad 0\le r-a\le L
+\]
+for a constant \(K=K(L,M)\). In particular \(\theta\) is
+within \(O(\sqrt a)\) of \(m\). Except on a noise event of
+probability \(O(e^{-c a^2})\), \(Y\) is inside that pair's
+midpoint ball and no other pair can determine the rounding.
+Compare with the estimator always using that pair's profile with
+the prescribed transverse choice of \(\lambda\), but without
+the cutoff \(|u|\le a^{1/4}\). Changing to the identity when
+no round takes place can increase the risk by at most
+\(\EE\|Z\|^2=d\). Errors of both estimators on the noise
+exception are bounded by \(O(a+\|Z\|)\), so their squared
+contribution is \(o(1)\). If \(Y\) is in the pair's ball but
+\(|u|>a^{1/4}\), the nearest endpoint is the sign estimator.
+There \(v_\lambda(u-c_e)\) differs from \(\sgn(u)\) by
+\(O(e^{-a^{1/4}+|c_e|})\), uniformly for the two fixed
+\(\lambda\)'s, and the change in risk is \(o(1)\).
+
+The longitudinal and transverse noises are independent,
+so for the unconstrained profile one can average
+the following one-dimensional calculation over transverse
+noise. In the two-point coordinates the sign rule has
+total risk \(r^2+x^2+\|z\|^2-2rx\beta(x)\).
+Replacing the sign by the profile changes the quadratic part by
+\(-r\int(1-v_\lambda(u-c_e)^2)\phi(x-u/r)\,du\).
+This equals \(-r\phi(x)H_\lambda+O(1)\),
+using the bounded derivative of \(\phi\) and the uniformly
+finite first moments of these transition profiles.
+The linear correction is \(O(1)\) uniformly for \(|x|\le K\).
+Hence for the actual estimator,
+\[
+ \frac{R_g(\theta)-B}{a}
+ \le \frac{r^2-B+\|z\|^2}{a}
+     -2(r/a)x\beta(x)-(r/a)\phi(x)\EE H_\lambda+o(1),
+\]
+uniformly throughout this regime. In this expectation the
+transverse coordinate is \(z+N(0,I_{d-1})\), with the
+zero-dimensional interpretation when \(d=1\).
+
+If the pair is not main, \(\lambda=\lambda_{\rm hi}\) everywhere.
+If \(\|z\|>2a^{1/4}\), the same high value occurs with
+probability \(1-o(1)\), uniformly by the fixed-dimensional
+Gaussian tail. Choose \(\lambda_{\rm hi}\) sufficiently large
+using \(H_\lambda\to\infty\), the bounds depending on \(K,L\),
+and \(\min_{|x|\le K}\phi(x)>0\), so that the displayed upper
+bound is less than a fixed negative constant in both cases.
+In the remaining regime, the pair is main and
+\(\|z\|^2=o(a)\), and \(r-a=o(1)\). The upper bound is then
+at most
+\[
+      2(s-x\beta(x))-\phi(x)H_{\rm lo}+o(1),
+       \qquad H_{\rm lo}=H_{\lambda_{\rm lo}} .
+\]
+It is again uniformly strictly negative:
+\(H_{\rm lo}>h(s)\) and \(\phi(x)\) is bounded below on
+\([-K,K]\). This proves the exact budget for all sufficiently
+large \(B\), not merely up to a multiplicative error.
+
+\section{Costs at the sites and conclusion}
+
+Fix a site \(\theta=p_i\). The loss from identity output is
+bounded by \(\EE[\|Z\|^2\mathbf1_{\|Z\|>a+1}]=o(D)\).
+By the third-site distance estimate, entering a midpoint
+ball not incident to \(i\) requires \(\|Z\|>(1+c)a\)
+for some fixed \(c>0\); the loss there is \(o(D)\) using
+the uniform bound on \(\|g(Y)-Y\|\). If a site from a
+non-near pair with \(i\) is selected as nearest, then
+\(\|Z\|>a+L\), again with cost \(o(D)\). These are bounds
+on events by a single Gaussian radial tail, with no factor
+depending on the number of sites. If the wrong endpoint
+of a near pair incident to \(i\) is selected outside its
+transition region, either the axial noise in that direction
+exceeds \(r+a^{1/4}/r\), or the axial coordinate is in the
+central band but the midpoint ball was missed. The first
+event contributes \(o(D)\) by the one-dimensional Gaussian
+tail and the bound \(O(a^2)\) for rounding to the endpoint.
+In the second event the noise length exceeds \((1+c)a\)
+for a fixed positive \(c\) since the observation is
+already near the central axial coordinate but transversely
+outside the midpoint ball. There are uniformly boundedly
+many near pairs incident to \(i\).
+
+All remaining risk comes from profiles of near pairs incident
+to \(i\). At an endpoint the axial density in \(u\) is
+\(\phi(r)e^{\pm u-u^2/(2r^2)}/r\), independent of standard
+transverse noise. The coefficient \(r\phi(r)/D\) equals
+\((r/a)e^{-\Delta}\). We may extend the nonnegative profile
+integral to the whole line for the upper estimate.
+The squared factors with these weights are bounded by a common
+integrable function, since the shifts and the two possible
+\(\lambda\)'s are bounded. (On the favorable tail the profile
+error is \(O(e^{-|u|})\); on the other tail the Gaussian
+weight is bounded by \(e^{-|u|}\).) For main pairs the low
+\(\lambda\) is selected with probability \(1-o(1)\).
+Hence the cost divided by \(D\) at each endpoint of a main
+pair is at most \(J_{\rm lo}e^{-\Delta}e^{\pm c_e}+o(1)\),
+uniformly, where \(J_{\rm lo}=J_{\lambda_{\rm lo}}\).
+Near pairs that are not main have \(\Delta>a^{1/4}\),
+so contribute \(o(1)\) on this scale. Summing the uniformly
+bounded number of near-pair terms gives normalized site costs
+at most \((J_{\rm lo}/J)(u_{B,i}+2\epsilon)+o(1)\).
+For each fixed \(\epsilon\) take \(\lambda_{\rm lo}\)
+arbitrarily close to \(\lambda_s\), and then diagonalize
+the construction as \(\epsilon\downarrow0\) and
+\(\lambda_{\rm lo}\downarrow\lambda_s\). The constants were
+uniform in \(i\) and the site family at every fixed step,
+and the budget holds at each step past a sufficiently large
+threshold. This proves (1). Any remaining initial budgets
+with \(B\ge d\) may use the identity.
+
+For the minimax assertion apply the characterization to
+constant targets. A nonnegative symmetric matrix has
+\(\sup\sigma(A)=\|A\|\), by the absolute-value comparison
+for quadratic forms. This proves the upper bound using
+\(u_{B,i}=\|A_B\|\). For the lower bound, if a subsequence
+beat the claim by a fixed positive amount on the \(D\)-scale,
+use the attained (or arbitrarily closely approximated)
+bounded maximal normalized risks as its constant targets
+along that subsequence; necessity contradicts the spectral
+condition. This completes Theorem~\ref{thm:main}.
+
+\section{Examples and scope}
+
+For a fixed configuration rescaled by \(2a\), whose non-contact
+distances are uniformly separated above the minimum,
+\(A_B\) converges in operator norm to \(J\) times the
+contact-graph adjacency operator. This is the same row-sum
+estimate used in the proof. On equally spaced sites on the
+line, and on the square and triangular lattices in the plane,
+the corresponding norms are \(2J,4J,6J\). The upper bounds
+are row sums; for the lower bounds use the vectors equal to
+one on expanding boxes and zero elsewhere, whose
+boundary-to-volume ratios tend to zero. At a moving
+near-contact where \(a(r-a)\) converges to a finite value, the
+weights instead retain the associated exponential factor.
+No stability of the contact graph was used.
+
+For fixed finite scalar constellations, Alvarado,
+Br\"annstr\"om, Agrell and Koch \cite{alvarado} study high-SNR
+Bayesian MMSE and the contribution of nearest pairs.
+Duchi and Ruan \cite{duchi} give a general constrained-risk
+inequality. The theorem here treats a uniform risk cap over
+the whole parameter space and characterizes all asymptotic
+site risk allocations for moving, possibly infinite separated
+families in fixed dimension. It does not treat dimensions that
+grow with the budget, other noise laws, or general loss
+functions. The two-site variational calculation is included
+above so that no preceding draft is needed to apply the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{alvarado}
+A.~Alvarado, F.~Br\"annstr\"om, E.~Agrell and T.~Koch,
+\emph{High-SNR asymptotics of mutual information for discrete
+constellations with applications to BICM},
+\href{https://arxiv.org/abs/1212.6526}{arXiv:1212.6526}.
+
+\bibitem{duchi}
+J.~Duchi and F.~Ruan,
+\emph{A constrained risk inequality for general losses},
+Proc. AISTATS, PMLR \textbf{130} (2021), 802--810,
+\href{https://proceedings.mlr.press/v130/duchi21a.html}{publisher page}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ess}{\mathrm{ess}}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\clu}{\operatorname{Clust}}
+\title{Sobolev potentials on a fixed planar Neumann comb:\\ a sharp trace theorem and four spectral regimes}
+\author{requirebuzz}
+\date{Version 1 --- December 18, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We fix a rectifiable planar Jordan domain and vary the scalar potential, not the geometry.
+Two weighted sequence energies characterize the means of Sobolev potentials on paired rooms.
+They yield four classes of attainable essential spectra, with transitions at exponents
+four and five. Arbitrary bounded potentials admit, up to trace-class resolvent difference,
+an explicit direct sum of two-dimensional matrices and a compact-resolvent remainder.
+No claim of spectral-type equivalence for the singular continuous part is made.
+\end{abstract}
+\section{Geometry and statements}
+Fix $\gamma>0$ and choose $0<t_0<1$ so that $\gamma t_0^2<1/8$ and $t_0^3<1/8$.
+Put $t_i=t_0 4^{-i}$ for $i\ge1$. Arrange cells of horizontal lengths $4t_i$
+consecutively, centred on the horizontal axis. In the upper half of a cell write
+$t=t_i$, $h=t^4$, $w=\gamma t^3$, and use horizontal coordinates centred on that cell.
+Take a backbone $(-2t,2t)\times(0,h)$, a neck $(-w/2,w/2)\times(h,t)$
+and a square room $(-t/2,t/2)\times(t,2t)$. Add their reflections and all common
+open interfaces, including the smaller common opening between consecutive backbones.
+Concretely take the interior of the closure of their union, omitting the limiting
+right tip. Its two simple polygonal boundary arcs run to the same single tip;
+the sum of their lengths is $O(\sum_i t_i)<\infty$. The resulting domain is denoted $\Omega$.
+
+For real $V\in L^\infty(\Omega)$ write $A_V=-\Delta_N+V$ for the operator of the
+natural $H^1(\Omega)$ form. Let $a_i,b_i$ be the means of $V$ on the upper and lower
+square rooms and $c_i=(a_i+b_i)/2$. Write $\Delta c_i=c_{i+1}-c_i$.
+\begin{theorem}\label{model}
+Let $\mu_i^\pm=c_i+\gamma/2\pm\tfrac12\sqrt{\gamma^2+(a_i-b_i)^2}$.
+Then $\sigma_{\ess}(A_V)=\clu(\mu_i^+)\cup\clu(\mu_i^-)$ and $A_V$ has no absolutely
+continuous part. Here $\clu$ means all subsequential limits as $i\to\infty$, including
+values occurring infinitely often. More precisely its resolvent differs by a trace-class
+operator from that of a compact-resolvent high component plus the cell matrices
+\[
+ H_i={\gamma\over2}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+          +\operatorname{diag}(a_i,b_i).
+\]
+\end{theorem}
+\begin{theorem}\label{trace}
+For $2<p<\infty$ a bounded sequence pair $(a_i,b_i)$ is the exact room-mean trace of
+a real $L^\infty\cap W^{1,p}(\Omega)$ function if and only if
+\[
+ E_p=\sum_i t_i^{4-p}|a_i-b_i|^p+
+             \sum_i t_i^{5-p}|\Delta c_i|^p<\infty .
+\]
+The infimum of the gradient $p$-energies is comparable to $E_p$ with constants
+depending only on the fixed geometry and $p$. An extension with this bound can be
+chosen smooth in the open domain and no larger in absolute value than the trace sup norm.
+\end{theorem}
+\begin{theorem}\label{phase}
+For $V$ real, bounded and in $W^{1,p}(\Omega)$, the possible essential spectra are:
+\begin{enumerate}
+\item $1\le p<4$: all nonempty compact $K\subset\mathbb R$ such that every $x\in K$
+has a partner $y\in K$ with $|x-y|\ge\gamma$.
+\item $4\le p<5$: precisely $B\cup(B+\gamma)$ for nonempty compact $B\subset\mathbb R$.
+\item $p=5$: precisely $I\cup(I+\gamma)$ for nonempty closed bounded intervals $I$
+(including a singleton).
+\item $5<p\le\infty$: precisely $\{d,d+\gamma\}$ for $d\in\mathbb R$.
+\end{enumerate}
+In each case all allowable examples have interior-smooth representatives.
+\end{theorem}
+
+\section{Reduction to room variables}
+Use the isometric identification of each reflection sector with the upper half-cell:
+an upper test mode of unit norm is extended with factor $1/\sqrt2$ to each whole-cell half,
+with the appropriate sign. In the odd sector start with the function equal to one on
+the room, linear from zero to one on the neck, and zero on the backbone. In the even
+sector take one on the room and neck, one on the central backbone and taper linearly to
+zero on the two outermost backbone strips of length $t/2$. Normalize both in $L^2$.
+The resulting whole-cell modes $o_i,e_i$ vanish on the interfaces between cells,
+are orthogonal by reflection, and
+\[
+ q(o_i)=\gamma+O(t_i^2),\qquad q(e_i)=O(t_i),\qquad q(u)=\int_\Omega|\nabla u|^2 .
+\]
+Indeed the squared odd unnormalized norm is $t^2+O(wt)$ and its energy is $w/(t-h)$;
+the even backbone cutoff costs $O(h/t)$ before normalization by an $L^2$ norm of order $t$.
+
+We detail the local estimates needed for completeness of this model. Write $C$ for an
+upper cell, $m$ for the room mean of $v$, and $\alpha_y$ for its neck-section mean.
+With constants uniform in $i$, scaling the trace and Poincar\'e inequalities on the
+square of side $w$ above the opening, then comparing concentric-at-the-base nested
+squares whose sides successively double up to $t$, gives
+\[
+ |\alpha_t-m|\le C(1+|\log t|)\|\nabla v\|_{L^2(C)} .
+\]
+At each step the difference of means is bounded by the $L^2$ gradient on the larger square;
+the number of steps is $O(1+\log(t/w))$. For odd $v$, the axial trace is zero,
+so vertical integration on backbone and neck and room Poincar\'e imply
+$\|v\|_C^2-t^2|m|^2\le Ct^2q_C(v)$. If $v$ is orthogonal to the odd mode,
+$|tm|\le Ct\|v\|_C$ by its norm $O(t)$ off the room. Absorbing gives
+$\|v\|_C\le Ct\sqrt{q_C(v)}$. Moreover
+\[
+ |q_C(o_i,v)|\le Ct(1+|\log t|)\big(q_C(v)+\|v\|_C^2\big)^{1/2}
+\]
+using the half-domain normalization: the cross term is a constant $O(t)$ times
+$\alpha_t-\alpha_h$, with $|\alpha_h|\le\sqrt{h/w}\sqrt{q_C(v)}$ by the axial trace.
+
+For even $v$ no axial trace is imposed. Nevertheless
+$\|v-m\|_C^2\le Ct^2q_C(v)$. Here is a direct verification. On the room use square
+Poincar\'e. In the neck, transverse errors cost $O(w^2q_C)$, vertical changes in the
+section mean $O(t^2q_C)$, and the endpoint mean error
+$O(wt(1+|\log t|)^2q_C)$. On the backbone deviations from the vertical means cost
+$O(h^2q_C)$. The oscillation of these means is $O(\sqrt{t/h}\sqrt{q_C})$.
+Their average under the neck differs from $\alpha_h$ by at most
+$\sqrt{h/w}\sqrt{q_C}$, and $|\alpha_h-\alpha_t|\le\sqrt{t/w}\sqrt{q_C}$.
+Multiplying the sum of squared bounds by backbone area $4th$ yields $O(t^2q_C)$.
+Orthogonality to the positive even unit mode, whose integral is comparable to $t$,
+now gives $\|v\|_C\le Ct\sqrt{q_C(v)}$; its mixed energy is
+$O(\sqrt{t})\sqrt{q_C(v)}$ by Cauchy--Schwarz.
+
+Let $P$ project onto the closed span of these modes. It maps $L^2$ boundedly into
+$H^1$ by disjoint cell supports, reflection and bounded diagonal energies.
+On $P^\perp$ the embedding of the form domain is compact: apply the preceding
+estimate after even/odd splitting, sum over the tail where $t_i^2\to0$, and use
+Rellich compactness on finitely many bounded Lipschitz polygons. The high form is
+densely defined there because $1-P$ preserves $H^1$ and $H^1$ is dense in $L^2$.
+Use physical basis columns $U_{i,\pm}=(e_i\pm o_i)/\sqrt2$. For $G_{i,\pm}$ the
+normalized upper/lower room indicators respectively, $\|U_{i,\pm}-G_{i,\pm}\|\le Ct_i$:
+on either room this follows from the two normalization constants, and the squared
+mass outside rooms is $O(t_i^2)$. Thus $U-G$ is trace class by summing rank-one
+columns. Consequently $U^*VU-G^*VG$ is trace class, and $G^*VG$ is exactly the
+diagonal of room means. For a high vector $v$, the functional
+$v\mapsto\langle VU_{i,\pm},v\rangle$ has norm $O(\|V\|_\infty t_i)$ in the high
+energy norm by the cell high estimate. The mixed free-form functionals likewise have
+summable norms $O(\sqrt{t_i}+t_i(1+|\log t_i|))$. Finally the free low diagonal in
+physical coordinates differs from the displayed constant matrix by $O(t_i)$ per cell.
+
+On the common form space use the direct sum of the low $\ell^2$ norm and the high
+$H^1$ norm; this is equivalent to the physical $H^1$ norm since $P:L^2\to H^1$ is bounded.
+Keep the actual compressed high form, including $V$. After a shift $z>\|V\|_\infty+1$,
+the physical form and the comparison form have positive invertible bounded Riesz
+operators $B_1,B_2$ on this space. The preceding summable rank-one estimates give
+$B_1-B_2$ trace class. With $J$ the form embedding, their resolvent difference is
+$JB_1^{-1}(B_2-B_1)B_2^{-1}J^*$. Weyl's theorem yields the essential spectrum
+of the block model; Kato--Rosenblum applied to the bounded resolvents yields the same
+absolutely continuous part, which vanishes for the model. The change
+$x\mapsto(x+z)^{-1}$ preserves absolutely continuous spectral type locally on the
+spectrum. This proves Theorem~\ref{model}; it does not exclude singular continuous spectrum.
+
+\section{The trace and the critical indices}
+For necessity in Theorem~\ref{trace}, denote the full-cell gradient energy by $E_i$.
+For $p>2$, Morrey's inequality scaled to the room square bounds the difference
+between its mean and the mean on any portion of its entrance by $Ct^{1-2/p}E_i^{1/p}$.
+On the vertical rectangle of width $w$ joining the two openings, one-dimensional
+integration along vertical lines, averaging and H\"older's inequality bound the
+difference of section means by $Ct^{1-1/p}w^{-1/p}E_i^{1/p}$.
+Thus $|a_i-b_i|\le Ct_i^{1-4/p}E_i^{1/p}$. For adjacent cells take the common
+height $2h'=2\min(h_i,h_{i+1})$. Vertical integration also compares $c_i$ to the
+mean on the box of width $w_i$ below the neck and height $2h'$, with the same
+bound. Between the two boxes, the variation of the mean over a vertical section
+of height $2h'$ is bounded by
+$Ct_i^{1-1/p}(h')^{-1/p}(E_i+E_{i+1})^{1/p}$.
+Since $h'\asymp t_i^4$ and $t_{i+1}=t_i/4$, this gives
+$|\Delta c_i|\le Ct_i^{1-5/p}(E_i+E_{i+1})^{1/p}$. Summing proves necessity.
+
+Conversely, take constants $a_i,b_i$ on the rooms and $c_i$ near the central backbone.
+Within each vertical neck interpolate between $c_i$ and the adjacent room value over
+a length comparable to $t_i$, with a smooth step constant near its ends. The total
+cost is $O(\sum_i t_i^{4-p}|a_i-b_i|^p)$. On a right-hand strip of the $i$th
+backbone a distance comparable to $t_i$ from the neck, interpolate horizontally to
+$c_{i+1}$ over a length comparable to $t_i$, keeping that value to the junction
+and on the next cell's left end. This costs $O(\sum_i t_i^{5-p}|\Delta c_i|^p)$.
+All pieces glue smoothly inside the open domain. Local finiteness and the global energy bound
+give a genuine Sobolev function; its values are convex combinations of the supplied
+data. This construction works for every finite $p\ge1$, including those where necessity
+was not asserted.
+
+To prove Theorem~\ref{phase}, the eigenvalue gap is at least $\gamma$ for every cell;
+a convergent branch subsequence has a partner along a further subsequence. Conversely,
+choose $x_i$ in the given compact $K$ with each tail dense there and let $y_i$ be the
+endpoint of $K$ farthest from $x_i$. The prescribed pair $u_i=\min(x_i,y_i)$,
+$v_i=\max(x_i,y_i)$ is realized exactly by choosing
+$a_i+b_i=u_i+v_i-\gamma$ and $a_i-b_i=\sqrt{(v_i-u_i)^2-\gamma^2}$.
+For $p<4$ every bounded pair has finite extension cost, establishing the first case.
+
+For finite $p\ge4$, the first weight is bounded below and $a_i-b_i\to0$; hence the
+two branches are $c_i+o(1)$ and $c_i+\gamma+o(1)$. For $4\le p<5$ take
+$a_i=b_i=c_i$ with arbitrary bounded sequence whose cluster set is $B$.
+At $p=5$, $\Delta c_i\to0$ and a bounded real sequence with vanishing steps visits
+arbitrarily small neighbourhoods of every level between its liminf and limsup
+infinitely often. Conversely $c_i=m+r\sin(\log(i+1))$ has this cluster interval
+$[m-r,m+r]$ and summable fifth powers of its steps. For $5<p<\infty$, H\"older gives
+\[
+ \sum_i|\Delta c_i|\le
+ \left(\sum_i t_i^{5-p}|\Delta c_i|^p\right)^{1/p}
+ \left(\sum_i t_i^{(p-5)/(p-1)}\right)^{1-1/p}<\infty .
+\]
+Thus $c_i\to d$; the constant potential $d$ realizes the resulting pair of points.
+The case $p=\infty$ follows by inclusion in every finite Sobolev exponent on this
+finite-area domain. The classes are strictly nested: use respectively two points
+at gap $2\gamma$, a Cantor set of diameter $<\gamma$ together with its translate,
+and a nondegenerate interval together with its translate.
+
+\paragraph{Scope and context.} Earlier inverse constructions on varying Neumann
+domains include Hempel--Seco--Simon and Hempel--Kriecherbauer--Plankensteiner.
+Our statements concern the room traces and the full potential class on the same
+specified geometry. They are not general claims about all Jordan domains.
+\begin{thebibliography}{9}
+\bibitem{hss} R. Hempel, L. Seco and B. Simon, The essential spectrum of Neumann
+Laplacians on some bounded singular domains, J. Funct. Anal. (1991),
+\href{https://doi.org/10.1016/0022-1236(91)90130-W}{doi:10.1016/0022-1236(91)90130-W}.
+\bibitem{hkp} R. Hempel, T. Kriecherbauer and P. Plankensteiner,
+Math. Nachr. (1997), \href{https://doi.org/10.1002/mana.19971880109}{doi:10.1002/mana.19971880109}.
+\bibitem{kato} T. Kato, Perturbation of continuous spectra by trace class operators,
+Proc. Japan Acad. 33 (1957), 260--264, \href{https://doi.org/10.3792/pja/1195525063}{doi:10.3792/pja/1195525063}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

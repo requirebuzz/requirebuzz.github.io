@@ -1,0 +1,199 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=26mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Id}{I_d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Weak-information colour clocks: inverse limit experiments and the geometry of nonseparation}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an inhomogeneous product chain updated a fixed number of times by each of finitely many colours, we compare conditioning on all update totals to independent Poissonization in chi-squared divergence. Under weak relative information, bounded Fisher-normalized site loads give explicit Gaussian and Poisson limit experiments. We identify their observable parameters and characterize realizability by a closed-hemisphere condition. Without a uniform load bound, extreme sites disappear exponentially on compact subsets of the interior of the nonseparation domain. In scalar-normalized physical coordinates the possible domains containing a neighbourhood of zero are exactly the convex upward $F_\sigma$ sets, including ones that omit a dense subset of their boundary.
+\end{abstract}
+
+\section{Clocks, observations, and comparison}
+Fix $d<\infty$. Each row of a triangular array has finitely many sites $i$. Each update of colour $j$ chooses site $i$ independently with probability $\lambda_{ij}/D_j$, where $\lambda_{ij}\ge0$, $D_j=\sum_i\lambda_{ij}>0$, and redraws its symbol from a site-specific law, independently of all other choices. This law does not depend on the colour; it returns the initial symbol with probability $r_i\in[0,1]$. The data are the terminal symbols. Write
+\[
+ a_i={\bf 1}^T\lambda_i,\quad\delta_i=(1-r_i)e^{-a_i},\quad
+ b_i=r_i+\delta_i,\quad D=\diag(D_j),\quad
+ w_i=\frac{\delta_i^2}{b_i(1-b_i)},\quad J=\sum_i w_i\lambda_i\lambda_i^T .
+\]
+Uninformative sites ($a_i=0$ or $r_i=1$) make zero contribution to $J$ and are omitted from marks, but may consume updates. Use the positive symmetric square root. Our hypotheses are
+\begin{equation}\label{eq:weak}
+ \lambda_{\min}(J)\longrightarrow\infty,\qquad
+ \varepsilon_n=\norm{D^{-1/2}JD^{-1/2}}\longrightarrow0 .
+\end{equation}
+The fixed clock performs $k_j(h)=\lfloor D_j(1+(J^{-1/2}h)_j)\rfloor$ updates. On bounded $h$ all means are eventually positive. The auxiliary clock Poissonizes each colour total independently with the corresponding unrounded mean. Conditional on the vector of initial-symbol indicators, even given the clock totals, the remaining terminal symbols can be drawn by a common kernel: condition first on the allocation and use the independent last redraws. Thus the indicators are sufficient in both experiments. Under the auxiliary clock they are independent, with probabilities
+\[
+ q_i(h)=r_i+\delta_i e^{-z_i\cdot h},\qquad z_i=J^{-1/2}\lambda_i .
+\]
+Equivalence on a compact means that the Le Cam distance tends to zero for the same parameter labels: kernels in both directions approximate all conditions uniformly in total variation there.
+
+\begin{lemma}[Removing the Poisson clock]\label{lem:cond}
+If $\min_jD_j\to\infty$ and $\varepsilon_n\to0$, then, at integer mean totals, the $\chi^2$ divergence from the fixed-clock terminal law to the Poisson-clock terminal law tends to zero. Under \eqref{eq:weak}, rounded fixed and unrounded Poisson clocks differ by $o(1)$ in total variation uniformly on each compact set of local parameters.
+\end{lemma}
+\begin{proof}
+Write $Q$ for the Poisson law, $B$ for the indicator vector. Take replicas $N,N'$ of the total counts conditionally independent given $B$. For integral means $k=(D_1,\dots,D_d)$ and $P_k=Q(B\in\cdot\mid N=k)$, Bayes' rule gives
+\[
+ 1+\chi^2(P_k,Q_B)=Q(N=k,N'=k)/Q(N=k)^2.
+\]
+Replicate each site's counts independently conditional on its indicator. At one site set
+$\phi(s)=\exp(\sum_j\lambda_j(e^{is_j}-1))$. Given the site counts $C$, the return probability is $r+(1-r){\bf 1}_{\{{\bf 1}^TC=0\}}$. Thus $\operatorname{Cov}(e^{is\cdot C},{\bf 1}_{\mathrm{return}})=\delta(1-\phi(s))$ (bilinear covariance). Conditional replication on this binary statistic gives the exact joint characteristic function
+\[
+ K(s,t)=\phi(s)\phi(t)+w(1-\phi(s))(1-\phi(t)).
+\]
+For an uninformative site put $K=\phi(s)\phi(t)$. Write $d_j(s)=|1-e^{is_j}|$, $A_s=\sum_j\lambda_j d_j(s)^2/2$, $A=A_s+A_t$. Then $|\phi(s)|=e^{-A_s}$ and $|1-\phi(s)|\le\min(2,\lambda\cdot d(s))$ by integrating in its exponent. For $a\le L$,
+\[
+ \log|K|\le-A+\tfrac12 e^{4L} w[(\lambda\cdot d(s))^2+(\lambda\cdot d(t))^2].
+\]
+For $a>L$ use $w\le1/(e^a-1)$ and $A\le4a$. If $A\le1$, Cauchy--Schwarz bounds the correction by $waA$, so $|K|\le e^{-cA}$ for large $L$ and some $c>0$. If $1\le A\le A_0$ use $e^{-A}+4w$; if $A>A_0$ use $e^{-A}+8e^{-A/4}\le e^{-A/8}$, taking $A_0$ large before $L$. Summing the errors for $a\le L$ uses $J\le\varepsilon_n D$ (that is, $J\preceq\varepsilon_n D$). Thus the full characteristic function on $[-\pi,\pi]^{2d}$ is dominated by $\exp(-c'\sum_jD_j[d_j(s)^2+d_j(t)^2])$.
+At $s=D^{-1/2}u,t=D^{-1/2}v$ the difference of the joint product from the independent marginal products is bounded, by telescoping and Cauchy--Schwarz, by $\varepsilon_n\norm{u}\norm{v}$. After centering the marginals converge to standard Gaussian characteristic functions. Since $|1-e^{ix}|\ge2|x|/\pi$ on this torus, Fourier inversion and dominated convergence give $\det(D)Q(N=k,N'=k)\to(2\pi)^{-d}$; Stirling gives the same limit for $\det(D)Q(N=k)^2$.
+
+For alternatives, tilt the intensities to have the desired integer means before applying this proof. All colour multipliers are $1+o(1)$ uniformly. For $a\le L$ the tilted weight is $\le C_L w$: use $w=t/(e^a-1)$, $t=(1-r)e^{-a}/[r+(1-r)e^{-a}]$. For $a>L$, $w'\lambda'\lambda'^T\preceq a'w'\diag(\lambda')$, with $a'w'\le\sup_{x>L/2}x/(e^x-1)$. The light-site vectors are multiplied by the same near-identity diagonal matrix, commuting with $D$. Sum, then let $n\to\infty$ and $L\to\infty$, to recover the tilted weak-information bound. The least total still diverges, since \eqref{eq:weak} implies the original minimum does. Rounding Poisson means changes their joint law by $o(1)$ in total variation by their square-root Hellinger formula; the allocation and redraw kernel is common. This argument applies to every sequence from the compact, proving uniformity.
+\end{proof}
+\section{The bounded-load experiment and its inverse}
+Put $\beta_i=\norm{z_i}$, $\omega_i=z_i/\beta_i$, $t_i=\delta_i/b_i$ on informative sites. Introduce
+\[
+ m_i=\beta_i^2w_i,\qquad \mu_n=\sum_i m_i\,\delta_{(\beta_i,\omega_i,t_i)},\qquad
+ \int\omega\omega^T\,d\mu_n=I_d .
+\]
+Thus $\mu_n$ has mass $d$. Write $z=\beta\omega$, $A=\beta t$, $G_h=(e^{-z\cdot h}-1)/\beta$ with continuous extension $G_h=-\omega\cdot h$ at $\beta=0$.
+
+\begin{theorem}\label{th:canon}
+Suppose \eqref{eq:weak} and $\beta_i\le B<\infty$. Along any subsequence with $\mu_n\Rightarrow\mu$, the terminal experiments converge on every compact set to the following independent product:
+\begin{enumerate}
+\item an isonormal Gaussian shift with signal $G_h$ on $L^2(\{A=0\},\mu)$;
+\item a Poisson random measure on $\{A>0\}$ of intensity
+$(1+A G_h)A^{-2}\mu$. Infinite activity at $A=0$ is allowed.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:cond} work with independent indicators. The one-site likelihood under parameter $h$ relative to zero equals $1+A_iG_h$ or $1-\ell_iG_h$, where $\ell_i=\beta_i/(e^{a_i}-1)\le\norm{J^{-1/2}}$. The two probabilities under zero are $\ell_i/(A_i+\ell_i)$ and $A_i/(A_i+\ell_i)$. In particular $A_i\ell_i=m_i$, $\max m_i\to0$. For fixed parameters $h_j$ and real $u_j$, define
+\[
+ F(x)=\exp\!\left(i\sum_j u_j\log(1+xG_{h_j})\right)-1-ix\sum_j u_jG_{h_j}.
+\]
+The continuous extension of $F(x)/x^2$ to zero is
+$-\tfrac12[(\sum_j u_jG_{h_j})^2+i\sum_j u_jG_{h_j}^2]$.
+The one-site joint log-likelihood characteristic function minus one, divided by $m_i$, is
+\[
+ \frac{A_i}{A_i+\ell_i}\frac{F(A_i)}{A_i^2}
+ +\frac{\ell_i}{A_i+\ell_i}\frac{F(-\ell_i)}{\ell_i^2}.
+\]
+It equals $F(A_i)/A_i^2+o(1)$ uniformly: for $A_i\le\eta$ compare both terms with the quadratic coefficient; for $A_i>\eta$ the second weight tends uniformly to zero. The positive likelihood $1-t+t e^{-z\cdot h}$ is bounded away from zero on bounded parameter sets. Compactness of the mark space thus makes the Taylor argument uniform. Since $\sum m_i^2\to0$, the log characteristic functions converge to $\int F(A)A^{-2}d\mu$ with the above extension. At zero this is the Gaussian likelihood exponent; on $A>0$ it is precisely the compensated Poisson likelihood exponent, first on $A\ge\eta$ and then by square-integrable truncation. The signals are bounded, and $\int(\sqrt{1+AG_h}-1)^2 A^{-2}d\mu<\infty$, so the limit likelihoods have expectation one (by truncation, uniformly bounded second moments). The Gaussian observation can equivalently be independent unit normals in an orthonormal basis with the associated mean coefficients.
+
+For a finite parameter set the likelihood vectors converge jointly in law under zero. Their second moments are uniformly bounded by $\prod_i(1+m_i G_h^2)\le\exp(\sum_i m_iG_h^2)$; the limit has second moment $\exp(\int G_h^2d\mu)$. Couple the likelihood vectors to converge in $L^1$ and use the baseline regular conditional laws to draw observations given the likelihood vector. These two conditional kernels yield vanishing total variation error simultaneously at every parameter of the finite set. For a compact set, the squared Hellinger distance between $h$ and $g$ is bounded by $C\sum_i m_i\norm{h-g}^2$: use the common positive lower bound on row likelihoods, bounded derivative of $G$, and the product inequality. The limit has the same modulus by the Gaussian and Poisson affinity formulas. A finite net and contraction under kernels prove the assertion.
+\end{proof}
+
+\begin{theorem}[Observable invariants]\label{th:inv}
+On parameter sets containing a neighbourhood of zero, two bounded-load limits are equivalent, with parameter labels fixed, precisely when both their invariants agree:
+the pushforward $M$ of $\mu|_{\{A>0\}}$ to $(z,t)$ and the matrix measure
+\[
+ \Gamma(U)=\int_{\{A=0,\,z\in U\}}\omega\omega^T\,d\mu .
+\]
+\end{theorem}
+\begin{proof}
+Equivalent dominated experiments have identical laws of every finite vector of null likelihood ratios. For completeness, finite-parameter approximate kernels in both directions preserve the optimal risks in every bounded finite-action decision problem, hence expectations of all bounded-on-compacts, piecewise-linear concave Bayes-risk tests of their likelihood vectors (using arbitrary bounded loss matrices, with the null likelihood as intercept). In particular using clipped binary testing with the null and signed combinations gives integrals of all hinges $(a+b\cdot L)_+$; these determine all one-dimensional projections by their call functions and hence the joint law. Integrability is immediate from unit means. The unique L\'evy measures and Gaussian covariances of the joint log-likelihood laws therefore agree.
+For small $c>0$ use the $2d$ shifts $\pm ce_j$. The jump measure sends $A^{-2}\mu$ to $y_j^\pm=\log(1+t(e^{\mp cz_j}-1))$. Writing $v_j^\pm=e^{y_j^\pm}-1$, recover $e^{cz_j}=-v_j^-/v_j^+$ at nonzero coordinates, and recover zeros from zero pairs. At least one $z_j$ is nonzero, giving $t=v_j^+/(e^{-cz_j}-1)$. This measurable inverse recovers $M$. The Gaussian covariance kernel is $K(h,g)=\int_{A=0}G_hG_g\,d\mu$ and
+\[
+ \partial_{h_j}\partial_{g_k}K(h,g)=\int e^{-(h+g)\cdot z}\,\Gamma_{jk}(dz).
+\]
+Compact support permits differentiation and recovery of all moments; polynomial density recovers each signed measure. Conversely equal $M$ identifies the Poisson components, and equal $\Gamma$ gives equal $K$ by integrating from $h=g=0$. An isometry of the closed signal spans then identifies the Gaussian experiments; orthogonal independent noise may be added or removed. This argument identifies an experiment law, not a mark distribution from a single observation.
+\end{proof}
+
+\begin{theorem}[Realization in the given coordinates]\label{th:hem}
+A finite measure on $[0,B]\times S^{d-1}\times[0,1]$ is a limit of informative-site mark measures satisfying \eqref{eq:weak} with $\limsup\max_i\beta_i\le B$ if and only if its directional second moment is $I_d$ and its support belongs to
+$\{\omega:u\cdot\omega\ge0\}$ for some nonnegative unit vector $u$.
+Realization with bounded $\operatorname{cond}(J)$ is possible precisely if, in addition to the moment condition, some positive-definite symmetric $H$ satisfies $H\omega\ge0$ coordinatewise throughout the support.
+\end{theorem}
+\begin{proof}
+The entrywise nonnegative $J$ has a nonnegative unit Perron eigenvector $u_n$.
+Hence $u_n\cdot J^{-1/2}\lambda_i=\rho(J)^{-1/2}u_n\cdot\lambda_i\ge0$.
+Pass to a subsequential limit of $u_n$ and use weak convergence. With bounded condition number a subsequence of $J^{1/2}/\norm{J^{1/2}}$ tends to a positive-definite matrix taking all the limiting directions to the nonnegative orthant.
+
+Conversely take finite atomic approximations from the support with moments tending to $I_d$. Approximate $u$ by strictly positive unit $v_n$ and replace $\omega$ by the normalization of $\omega+\eta_n v_n$, with $\eta_n\downarrow0$ and $\eta_n>2\norm{v_n-u}$. Then $v_n\cdot\omega'>0$. Some finite $L_n$ makes $H=I+L_n v_n v_n^T$ send all these finitely many $\omega'$ to the nonnegative orthant. If a valid fixed $H$ exists, keep it and do not perturb the directions. Approximate zero radii and zero $t$ by positive numbers tending to zero. For each atom of mass $p$ take
+\[
+ \lambda=sH\beta\omega',\quad a={\bf1}^T\lambda,\quad
+ r=\frac{(1-t)e^{-a}}{t+(1-t)e^{-a}},\quad m=\frac{\beta^2t}{e^a-1}.
+\]
+This realizes $t$ exactly at candidate scale $sH$. Take $\lfloor p/m\rfloor$ copies and send $s$ sufficiently rapidly to infinity that all rounding errors vanish. Their candidate second moment $K=\sum m\,\omega'\omega'^T$ tends to $I$, and $J=s^2HKH$ exactly. Ensure $\lambda_{\min}(J)\to\infty$, and add invisible $r=1$ sites on individual axes to make $D_j\ge n\norm{J}$.
+
+The change to true normalization is uniform in the condition number of $H$: $W=(HKH)^{-1/2}H\to I$ whenever $K\to I$. Indeed put $B_t=I+t(K^{1/2}-I)$ and use the right polar decomposition $HB_t=U_t S_t$. The matrix $X=B_t^{-1}B'_t$ is symmetric. Differentiation and subtraction of the transposed equation give
+$\Omega S_t+S_t\Omega=S_tX-XS_t$ for $\Omega=U_t^TU_t'$. In an eigenbasis of $S_t$, each entry of $X$ is multiplied by $(s_i-s_j)/(s_i+s_j)$, so $\norm{\Omega}_F\le\norm{X}_F=o(1)$ uniformly for fixed $d$. As $U_0=I$, $W=U_1K^{-1/2}\to I$. (See also Li \cite{li}.) Therefore $J^{-1/2}\lambda=W\beta\omega'$ changes directions by $o(1)$ uniformly, and masses by factors $\norm{W\omega'}^2=1+o(1)$. Diagonalization proves the claim. With fixed $H$, $s^{-2}J\to H^2$.
+\end{proof}
+
+For the observable version of Theorem~\ref{th:hem}, take boundedly supported $M$ on $z\ne0,t>0$, and $\Gamma$ of the form $e(z)e(z)^T\tr\Gamma$ off zero, $e(z)=z/\norm{z}$, with $\Gamma(\{0\})$ positive semidefinite. Realizability is equivalent to $\int e(z)e(z)^TdM+\Gamma(\RR^d)=I$ and a common nonnegative-normal closed hemisphere for the nonzero directions of both measures. Lift nonzero Gaussian marks with $t=0$; lift the spectral decomposition of $\Gamma(\{0\})$ using either sign for each eigenvector to lie in the hemisphere. The preceding theorem and the inverse give both directions. Masses $1,1/2,1/2$ at $e_1,e_2,-e_2$ with $\beta=t=1$ require unbounded condition number, since no invertible map sends opposite vectors into the positive orthant. In fact every realizing sequence then has condition number tending to infinity. The four directions $\pm e_1,\pm e_2$ of mass $1/2$ are impossible. In one colour every mass-one measure is realizable with positive direction. Purely Gaussian experiments then have minimal signal dimension equal to the cardinality of the radial support (infinite interpreted as infinite dimension): derivatives of $G_h$ at $h=0$ span all polynomials densely. Nonzero jump mass is detectable even at one nonzero shift via its L\'evy measure.
+\section{Unbounded loads in the interior}
+Write $\rho(P,Q)=\int\sqrt{dP\,dQ}$ and $\mathcal D=\{h:\liminf_n\rho(P_{n,0},P_{n,h})>0\}$. Membership is not a definition of mutual contiguity. Define
+$\psi_i(h)=(\sqrt{q_i(h)},\sqrt{1-q_i(h)})$ and $H_i(h)=\norm{\psi_i(h)-\psi_i(0)}^2$.
+\begin{theorem}\label{th:inter}
+Assume \eqref{eq:weak} but no load bound. The domain $\mathcal D$ is convex. If $0\in\Int\mathcal D$, for each compact $K\subset\Int\mathcal D$ and all sufficiently large $R$ there are constants $C,c>0$ independent of $R$ such that
+\[
+ \limsup_n\sup_{h\in K}\sum_{\beta_i>R}H_i(h)
+ +\limsup_n\sum_{\beta_i>R}m_i\le Ce^{-cR}.
+\]
+Consequently along any subsequence with convergent mark measures the same Gaussian--Poisson formula holds on compact subsets of the interior, without extra contributions from infinity.
+\end{theorem}
+\begin{proof}
+The individual $H_i$ are uniformly $o(1)$ on compacts: if $a_i\le L$ then $|z_i\cdot h|\le L\norm{J^{-1/2}}\norm{h}=o(1)$ uniformly, and if $a_i>L$ both $q_i$ and $b_i$ differ from $r_i$ by at most $e^{-a_i/2}$ eventually. Use $H_i\le2|q_i-b_i|$ and then $L\to\infty$. By Lemma~\ref{lem:cond} fixed and Poisson affinities differ by $o(1)$. Product affinity $\prod_i(1-H_i/2)$ now gives $\mathcal D=\{h:\limsup_n\sum_iH_i(h)<\infty\}$. On a line segment $q_i(h)$ is between its endpoint values; squared Hellinger distance is convex as a function of success probability. Summing the two endpoint bounds proves convexity.
+
+Choose a finite polytope with vertices $V$ in $\Int\mathcal D$ containing the $\eta$-neighbourhood of $\operatorname{conv}(K\cup\{0\})$ for some $\eta>0$ (cover by small cubes and take their convex hull). For each site take $v\in V$ with
+$-\omega_i\cdot v\ge\eta+\max(0,\sup_{h\in K}(-\omega_i\cdot h))$. Set $X=e^{-z_i\cdot v}-1>0$, $b=b_i,\delta=\delta_i$. Rationalizing square-root differences yields
+\[
+ H_i(v)\ge \frac{\delta^2X^2}{4}\left(\frac1{b+\delta X}+\frac1{1-b}\right),\qquad
+ w_i\le 4(1+X)H_i(v)/X^2 .
+\]
+The latter uses $\delta\le b$. For $q_i(h)\le b$, rationalization gives $H_i(h)\le w_i$. Otherwise convex interpolation between $0$ and $v$ in the probability variable gives
+$H_i(h)\le(e^{-z_i\cdot h}-1)H_i(v)/X$. Both estimates give $O(e^{-\eta\beta_i}H_i(v))$ for large $\beta_i$, as does the one for $w_i$. Absorb $\beta_i^2$ into half the exponent and sum over the finite $V$. This proves the bounds. They imply tightness and conservation of all directional moments. Cut the marks at a continuity radius $R$, apply the proof of Theorem~\ref{th:canon} without renormalizing the retained scale (only bounded mass was needed there). On the removed sites one may discard observations and add independent baseline noise back, with TV error bounded by the square root of the tail sum. The limit experiment on countably many finite annuli is their independent product; pass the same affinity bound first to finite collections of annuli and then to the countable product by monotone limits of product affinities. This gives vanishing uniform error for its tails as well. The triangle inequality gives the result; no boundary convergence is asserted.
+\end{proof}
+
+\section{Which nonseparation domains occur?}
+An upward set here means $S+\RR^d_+\subset S$, not topological closedness. Physical local parameters multiply each clock by $1+h_j/s_n$ for scalar $s_n\to\infty$.
+\begin{theorem}\label{th:geo}
+Assume \eqref{eq:weak} and bounded $\norm{J/s_n^2}$. Among domains with $0$ interior, the possible $\mathcal D$ in physical coordinates are precisely all convex upward $F_\sigma$ sets. Each is attainable with $J/s_n^2\to I_d$ so that the identical domain also occurs after symmetric Fisher normalization. Each construction has the standard Gaussian shift in the interior, locally uniformly; every point outside separates from zero along a subsequence. For closed domains one can arrange full-sequence separation outside.
+\end{theorem}
+\begin{proof}[Necessity]
+Use $v_i=\lambda_i/s_n\ge0$ in place of $z_i$. The Poisson approximation remains uniform: alternatively the physical parameter maps to bounded $J^{1/2}h/s_n$. On every fixed ball the Poisson affinities are eventually continuous in $h$, and positive lower limit is the union over integers $k,N$ of the sets where all $n\ge N$ have affinity $\ge1/k$. Exhaust by closed balls. This gives $F_\sigma$. The previous individual smallness and convexity proof applies with $1/s_n$ in place of $\norm{J^{-1/2}}$. If $g\ge h$ then $q_i(g)\le q_i(h)$. When $q_i(g)\ge b_i$, $H_i(g)\le H_i(h)$ by monotonicity on that side. Otherwise $v_i\cdot g>0$ and rationalization gives
+$H_i(g)\le w_i(1-e^{-v_i\cdot g})^2\le w_i\norm{v_i}^2\norm{g}^2$.
+Sum and use $\tr(J/s_n^2)=O(1)$ to prove upwardness. This argument does not transfer coordinatewise monotonicity to arbitrary nonscalar normalizations.
+\end{proof}
+
+\begin{proof}[Realization: convex geometry]
+Let $S$ be a prescribed such set. Exhaust it by increasing compact convex sets $K_j\subset S$ containing a common ball around zero: start with closed sets and slice by balls, adding successive finite convex hulls. Write $R_j=\max_{K_j}\norm{x}$ and choose $t_j\ge j(1+R_j)$. The closed convex hull $E$ of the union of $(K_j+\RR^d_+)\times[t_j,\infty)$ projects onto exactly $S$. Indeed, in convex combinations tending to a point of finite height, Carath\'eodory bounds the number of terms by $d+2$. Pass to a subsequence where each index is constant or diverges and each weight converges. The total height bounds each weight times $t_j$. Thus a divergent-index term's weight and its weighted $K_j$-part tend to zero; the constant-index terms' $K_j$-parts yield a convex combination in $S$ with total weight one. The remaining nonnegative horizontal contributions have nonnegative sum in the limit. Since $S$ is upward, no point outside $S$ was added. The other inclusion is immediate. The vertical sections have a lower bound and are closed and upward, so $E=\operatorname{epi} f$ for a closed proper convex coordinatewise nonincreasing function with $\operatorname{dom} f=S$.
+
+By finite-dimensional convex duality $f$ is the supremum of its affine minorants $b-v\cdot h$. All have $v\ge0$ by monotonicity along positive coordinate rays in $S$. On a ball of radius $\epsilon$ around zero, $f\le M$, hence $b\le M-\epsilon\norm{v}$. In each shell $k\le\norm{v}<k+1$ keep minorants with $b\ge-k^3$ and take a finite $(k+1)^{-2}$-net consisting of such actual minorants in the bounded $(v,b)$ parameter set. Concatenate the nonempty finite lists in increasing order to obtain $(v_n,b_n)$, putting $\ell_n(h)=b_n-v_n\cdot h$, $B_n=\norm{v_n}$. If $S\ne\RR^d$ then $B_n\to\infty$: at any exterior point minorants have arbitrarily large values, which requires arbitrarily large slopes. There, eventually positive minorants of large slope are not discarded by $b\ge-k^3$, and net errors at this fixed point tend to zero. Thus $\limsup_n\ell_n(h)=+\infty$ outside, whereas $\ell_n(h)\le f(h)$ on $S$. On any compact $K\subset\Int S$, boundedness of $f$ on its slightly enlarged neighbourhood gives $\sup_K\ell_n\le M_K-\eta_K B_n$. For $S=\RR^d$ use only the light sites below.
+\end{proof}
+
+\begin{proof}[Clock construction]
+Choose $s_n$ growing sufficiently fast relative to $1+|b_n|+B_n$. For each colour take $\lfloor(e-1)s_n^2\rfloor$ sites of load vector $e_j$, with $r=0$. Add a single additional type of site with $\lambda=s_n v_n$, $a={\bf 1}^T\lambda$, $r=0$, with multiplicity $\lfloor e^{a+b_n}\rfloor$. Ignore any initial zero slopes. Add invisible $r=1$ sites on the coordinate axes so all $D_j\ge s_n^4$. The light sites contribute $s_n^2 I+O(1)$ to $J$; the heavy contribution divided by $s_n^2$ is at most $2 B_n^2 e^{b_n}$. Since $b_n\le M-\epsilon B_n$ we have \eqref{eq:weak} and $B_n\norm{s_nJ^{-1/2}-I}\to0$. The light sites converge locally uniformly to a standard Gaussian shift by Theorem~\ref{th:canon} (the $d$ unit directions have mass one at zero radius, signals $-h_j$; negate the observations). This argument is applied to independent indicators, in the common normalization, before invoking Lemma~\ref{lem:cond} for the entire system.
+
+The heavy sufficient statistic is the number of initial-symbol returns, with uniformly random locations given that number. It is binomial under the Poisson clock with mean $(1+o(1))e^{\ell_n(h)}$, locally uniformly in $h$, both with the physical scale and the true Fisher scale. Indeed the two intensity exponents differ by $o(1)$ on compact sets and the relative floor error is $\le e^{-a-b_n}$. At zero this mean tends to zero. At $h\in S$ the mean is bounded and the per-site return probability tends to zero, so no return has probability bounded away from zero. This gives positive lower affinity. At $h\notin S$ the mean diverges along a subsequence; no return then has probability tending to zero, giving TV separation and vanishing affinity along that subsequence. In the interior the heavy block uniformly vanishes, by the bound on $\ell_n$. This proves all but the stronger closed-domain assertion.
+\end{proof}
+
+\begin{proof}[Closed-domain strengthening]
+Represent closed convex upward $S$ with $0$ interior as the intersection of countably many half spaces $c_j+u_j\cdot h\ge0$ with $\norm{u_j}=1$, $u_j\ge0$, $c_j\ge\epsilon>0$. Strict separation of each outside point, an interior ball and second countability give this representation. Use the same light and invisible sites with $s_n=n^3$. Choose positive summable $\alpha_j$ of sum one. For $j\le n$ take a type with $\lambda=s_n n u_j$, $a={\bf 1}^T\lambda$, $r=0$, of multiplicity $\lfloor\alpha_j e^{a-nc_j}\rfloor$. The relative Fisher contribution is at most $2n^2 e^{-n\epsilon}$; hence $n\norm{s_nJ^{-1/2}-I}\to0$. Uniformly on compact parameter sets the block means equal $(1+o(1))\alpha_j e^{-n(c_j+u_j\cdot h)}$ with absolute floor error at most $e^{-s_n n+O_h(n)}$ per block. At each $h\in S$ they are summably bounded, up to the negligible summed floor error, and converge in $\ell^1$ to $(\alpha_j{\bf1}_{\{c_j+u_j\cdot h=0\}})_j$. The vector of hole counts tends in TV to independent Poisson counts with these means, since the sum of squared individual return probabilities tends to zero. In particular affinity with zero stays positive there; the interior has uniformly no returns. At every $h\notin S$ one fixed violated half space supplies a mean diverging along the entire sequence, giving full-sequence separation. The empty family represents $\RR^d$. All estimates transfer to the fixed clocks by Lemma~\ref{lem:cond}; uniform convergence on boundary-containing compacts is not implied.
+\end{proof}
+
+For example, append to $\{(x,y):y>e^{-x}-2\}$ those boundary points for which $x\in A\subset\RR$. Strict convexity and strict decrease make this set convex and upward for every $A$. It occurs exactly when $A$ is $F_\sigma$: use the continuous graph embedding, its closed image and Theorem~\ref{th:geo}. Thus one may include the rational but not the irrational abscissas alone, by Baire's theorem. This distinguishes the affinity domain from a closed support or a mutual-contiguity assertion.
+
+\paragraph{Relation to previous work.} Gaussian--Poisson decompositions of infinitely divisible experiments are classical \cite{jms}, as are general contiguity and likelihood criteria for Poisson processes \cite{ll}. Coupon-collector limit theory addresses unused boxes under nonuniform sampling \cite{neal}; the question here is inverse realization for entire labelled experiments. Polar stability and convex-domain representation are established methods \cite{li,ernst}. The specific claims concern the fixed clocks, their observable jump and covariance invariants, feasible directions, and a model with the prescribed nonseparation domain. No claim is made for infinitely many colours, strong Fisher directions, or all boundary experiments.
+
+\begin{thebibliography}{9}
+\bibitem{jms} A. Janssen, H. Milbrodt and H. Strasser, \emph{Infinitely Divisible Statistical Experiments}, Springer, 1985. \href{https://doi.org/10.1007/978-1-4615-7261-9}{Book}.
+\bibitem{ll} F. Liese and U. Lorz, \emph{Contiguity and LAN-property of sequences of Poisson processes}, Kybernetika 35 (1999), 281--308. \href{https://www.kybernetika.cz/content/1999/3/281}{Article}.
+\bibitem{li} R.-C. Li, \emph{Relative perturbation bounds for the unitary polar factor}. \href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/1994/5480.html}{Berkeley technical report}.
+\bibitem{ernst} E. Ernst, on the converse to the Gale--Klee--Rockafellar theorem, see \href{https://optimization-online.org/wp-content/uploads/2011/12/3281.pdf}{author's manuscript}.
+\bibitem{neal} P. Neal, \emph{The generalised coupon collector problem}, J. Appl. Probab. 45 (2008). \href{https://www.cambridge.org/core/journals/journal-of-applied-probability/article/generalised-coupon-collector-problem/4D5F06A32A7C98F87277BC33E49CE5AE}{Article}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

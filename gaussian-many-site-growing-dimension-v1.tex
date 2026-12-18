@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\hypersetup{hidelinks}
+\geometry{margin=1.03in}
+\newtheorem{theorem}{Theorem}
+\title{Simultaneous Gaussian superefficiency in growing dimension}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider estimating a Gaussian mean under an exact uniform squared-risk budget \(B\), with dimension proportional to \(B\). We characterize all simultaneously achievable positive risk exponents on moving, possibly infinite site sets of subexponential local size. A sharp one-site cap and pairwise disjointness of protection balls are the only asymptotic constraints. The estimator uses a weighted nearest-site rule and a radial gate to enforce the budget at every true mean.
+\end{abstract}
+\section{Model and result}
+Let \(B\to\infty\), \(d=d_B\) with \(d_B/B\to c\in(0,1)\), and observe \(Y=\theta+Z\) with \(Z\sim N(0,I_d)\). For an estimator \(g\) put \(R_g(\theta)=\mathbb E_\theta\|g(Y)-\theta\|^2\). In every \(B\)-experiment let \(P_B=\{p_i\}\ne\varnothing\) have separation at least \(\eta\sqrt B\), with \(\eta>0\) fixed. For each fixed \(C>0\) assume that the logarithm of the maximum number of sites in any ball of radius \(C\sqrt B\) is \(o(B)\). The sites and exponents may vary with \(B\), and the full site set may be infinite. Let \(0<k_0\le k_i\le K_0<\infty\) uniformly and define
+\[
+F(c)=\tfrac12\bigl[1-c\log(1+1/c)\bigr].
+\]
+\begin{theorem}
+For all sufficiently large \(B\), there are estimators satisfying
+\[
+ \sup_\theta R_{g_B}(\theta)\le B,\qquad
+ \liminf_{B\to\infty}\inf_i\left[-B^{-1}\log R_{g_B}(p_i)-k_i\right]\ge0
+\]
+if and only if
+\begin{align*}
+ \limsup_{B\to\infty}\sup_i k_i&\le F(c),\\
+ \liminf_{B\to\infty}\inf_{i\ne j}
+ \left[\frac{\|p_i-p_j\|}{\sqrt B}-\sqrt{2k_i}-\sqrt{2k_j}\right]&\ge0 .
+\end{align*}
+The pairwise condition is vacuous for one site.
+\end{theorem}
+This statement concerns exponential rates and does not claim exact prefactors or allow an exponentially large local packing of sites. It also makes no pairwise assertion for sites with target exponent zero. A two-point Gaussian testing bound alone gives only a necessary condition; the construction below attains all pairwise-compatible exponents simultaneously under the uniform budget.
+
+\section{Necessity}
+Translate any site to the origin. Fix \(\delta>0\), put \(\tau=(1+\delta)B/d\), and under a prior take \(\theta\sim N(0,\tau I_d)\) so the law of \(Y\) is \(Q=N(0,(1+\tau)I_d)\). Clip the estimator to the ball of radius \(M\sqrt B\) for fixed \(M>\sqrt{1+\delta}+1\), obtaining \(g'\). For true parameters inside this ball clipping does not increase squared error. Outside, the clipped squared error is at most \((\|\theta\|+M\sqrt B)^2\); its prior expectation restricted to that tail is \(o(B)\) by chi-square concentration. The Bayes risk of \(g'\) is thus at most \(B+o(B)\). The triangle inequality in the space of square-integrable random vectors gives
+\[
+  \bigl(\mathbb E_Q\|g'\|^2\bigr)^{1/2}
+  \ge \sqrt{(1+\delta)B}-\sqrt{B+o(B)}.
+\]
+Boundedness of the clipped output implies \(Q(\|g'\|\ge b_\delta\sqrt B)\ge a_\delta>0\) for suitable fixed constants, uniformly in the estimator. For \(P_0=N(0,I_d)\) the mean of \(\log(dQ/dP_0)\) under \(Q\) is \(\tfrac d2(\tau-\log(1+\tau))\) and the variance is \(d\tau^2/2=O(B)\). Intersecting the event with the set where the log-likelihood is at most its mean plus \(\xi B\) costs \(o(1)\) of \(Q\)-mass for every fixed \(\xi>0\). Changing measure gives
+\[
+ R_g(0)\ \ge\ b_\delta^2 B(a_\delta-o(1))\,
+ \exp\!\left[-\tfrac d2(\tau-\log(1+\tau))-\xi B\right].
+\]
+The change of measure is uniform over sites and estimators. Let \(\xi,\delta\downarrow0\) after the limit to get the cap \(F(c)\).
+
+For two sites \(p_i,p_j\), classify the estimate by the nearer of the two. At site \(i\), an error forces distance at least \(\|p_i-p_j\|/2\) from \(p_i\), so its probability \(\alpha_i\) is at most \(4R_g(p_i)/\|p_i-p_j\|^2\); likewise for \(\alpha_j\). The Neyman--Pearson Gaussian testing frontier, obtained by thresholding the linear projection along \(p_j-p_i\), is
+\[
+ \Phi^{-1}(1-\alpha_i)+\Phi^{-1}(1-\alpha_j)\le \|p_i-p_j\|.
+\]
+Here \(\Phi\) is the standard Gaussian distribution function. Uniform exponent attainment, separation, and the Gaussian tail asymptotic give \(\Phi^{-1}(1-\alpha_i)\ge \sqrt B(\sqrt{2k_i}-o(1))\) uniformly, and similarly at \(j\). This proves the second condition.
+
+\section{Sufficiency}
+Fix \(0<\varepsilon<k_0/2\), and for large \(B\) put \(k_i'=k_i-\varepsilon\) and \(u_i=\sqrt{2Bk_i'}\). The two conditions imply \(k_i'\le F(c)-\varepsilon/2\) and \(D_{ij}:=\|p_i-p_j\|\ge u_i+u_j\), using the fixed upper bound on all \(k_i\). Choose a fixed \(\gamma\in(0,1)\) so small that
+\[
+ F_\gamma(c)=\tfrac12[1-\gamma-c\log(1+(1-\gamma)/c)]
+ >F(c)-\varepsilon/3.
+\]
+Let \(i^*(Y)\) minimize \(\|Y-p_i\|^2-u_i^2\) (with a fixed enumerated tie rule), and return \(p_{i^*(Y)}\) if \(\|Y-p_{i^*(Y)}\|^2\le d+(1-\gamma)B\); otherwise return \(Y\). Bounded weights and local finiteness ensure existence and measurability of the selected site.
+
+For a true mean \(\theta\), on \(\|Z\|\le C\sqrt B\) any accepted site is within \((C+2)\sqrt B\) of \(\theta\) for large \(B\). Uniformly over the sites in this ball,
+\[
+ \|Y-p_i\|^2-(d+\|\theta-p_i\|^2)
+ =\|Z\|^2-d+2\langle Z,\theta-p_i\rangle .
+\]
+For each fixed \(\zeta>0\), Gaussian projection and chi-square tails, combined with the assumed local count, show that the absolute value is \(\le\zeta B\) simultaneously with failure probability \(\exp(-\Omega(B))\), uniformly over \(\theta\); the same holds for \(|\|Z\|^2-d|\). The tail \(\|Z\|>C\sqrt B\) is exponentially small for fixed sufficiently large \(C\). On the good event the squared error is at most \((1-\gamma+\zeta)B\) for a site output and \(d+\zeta B\) otherwise, both below \((1-\omega)B\) for some \(\omega>0\) if \(\zeta\) is small. On all events the error norm is at most \(\|Z\|+\sqrt{d+(1-\gamma)B}\). The fourth moment is \(O(B^2)\), so the bad-event contribution to squared risk is \(o(B)\) uniformly. Thus the uniform bound is exact for large \(B\).
+
+At \(\theta=p_i\), a competing site \(j\) must see a noise projection in its direction at least
+\[
+  t_{ij}=\frac{D_{ij}^2+u_i^2-u_j^2}{2D_{ij}}\ge u_i,
+\]
+where the inequality follows from \(D_{ij}\ge u_i+u_j\). If \(\|Z\|\le C\sqrt B\), all such competitors are within \(C'\sqrt B\) of \(p_i\) for a fixed \(C'\), by the bounded weight difference. The local union bound yields probability \(\exp[-Bk_i'+o(B)]\). With the correct selected site the gate can fail only if \(\chi_d^2>d+(1-\gamma)B\), of probability \(\le \exp[-BF_\gamma(d/B)]\) by the chi-square moment generating function. The squared error when \(\|Z\|\le C\sqrt B\) is \(O_C(B)\); increasing \(C\) makes its second-moment tail beyond that event at most \(\exp[-(K_0+1)B]\). These bounds give \(R_{g_B}(p_i)\le\exp[-Bk_i'+o(B)]\) uniformly. A diagonal choice \(\varepsilon\downarrow0\) preserves the exact uniform budget and reaches the stated exponents.
+
+\section*{Scope and prior work}
+In the equal-exponent case the boundary is the smaller of the one-site cap and the squared minimum separation divided by \(8B\), in the asymptotic sense of the theorem. The point of the many-site statement is that no extra constraint from triples or larger local collections is necessary under the subexponential local-size assumption. The result does not concern the boundary regime \(d/B\to1\).
+
+A one-favoured-mean version of the budget problem appears in \cite{one}. General constrained-risk inequalities, such as \cite{dr}, address bounds from two distributions. In a different regime, \cite{alv} obtains the high-SNR Bayes MMSE of a scalar constellation from minimum-distance pairs. We claim neither the one-site cap nor the Gaussian testing frontier as new; the result is the simultaneous achievability criterion for moving sites, nonuniform exponents, and a uniform bound on risk at every parameter.
+
+\begin{thebibliography}{9}
+\bibitem{one} requirebuzz, \emph{Exact Gaussian budget origin risk}, \href{https://requirebuzz.github.io/results/exact-gaussian-budget-origin-risk/}{research note}, 2026.
+\bibitem{dr} J. Duchi and F. Ruan, \emph{A constrained risk inequality for general losses}, PMLR 130 (2021), 802--810.
+\bibitem{alv} A. Alvarado, F. Brannstrom, E. Agrell and T. Koch, \emph{High-SNR asymptotics of mutual information for discrete constellations with applications to BICM}, IEEE Trans. Inform. Theory 60 (2014), 1061--1076.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

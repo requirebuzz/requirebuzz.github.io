@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\cl}[1]{\overline{#1}}
+\DeclareMathOperator{\Frob}{Frob}
+\title{Sharp logarithmic bounds for return times on semiabelian varieties in positive characteristic}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study return sets of integer linear recurrences, including regular self-map orbits, on semiabelian varieties over algebraically closed fields of characteristic $p>0$. We remove an eventually periodic subset and bound the number of remaining times up to $N$ by a power of $\log N$. Its sharp exponent depends on the largest dimension of a quotient of a connected subgroup that is isogenous to a product of a torus and supersingular elliptic curves. If that dimension is at most three, we describe the remainder by finite sums of powers of $p$ with Presburger conditions and show that the count up to $p^m$ is eventually a quasi-polynomial. All stated results are unconditional.
+\end{abstract}
+
+\section{Statements}
+Fix an algebraically closed field $K$ of characteristic $p>0$. Write the law on a semiabelian variety $G$ additively, and write $E$ for a supersingular elliptic curve over $K$. Define $f(G)$ as the largest $a+b$ for which a connected semiabelian subgroup of $G$ has a surjective homomorphism onto $\Gm^a\times E^b$. This does not depend on the choice of $E$: all supersingular elliptic curves over $K$ are isogenous. A target isogenous to this product gives the same definition by composing with an isogeny in the other direction. If $t$ is the torus rank of $G$ and $s$ the multiplicity of a supersingular elliptic curve in the isogeny decomposition of its abelian quotient, then $f(G)\le t+s$, with equality if $G$ splits up to isogeny. Indeed any connected subgroup has torus rank at most $t$ and its abelian quotient maps with finite kernel into that of $G$. Quotient maps cannot increase these two multiplicities.
+
+Let $\N=\{0,1,\ldots\}$ and let $(x_n)_{n\ge0}$ in $G(K)$ satisfy a monic linear recurrence with integer coefficients, where coefficients act by integer multiplication. For closed $V\subseteq G$, put
+\[
+S=\{n\in\N:x_n\in V(K)\}.
+\]
+A finite union of one-sided arithmetic progressions and a finite set is called eventually periodic. A Presburger set means a subset of $\N^d$ definable in first-order arithmetic with addition and order.
+
+\begin{theorem}[Logarithmic bound]\label{thm:bound}
+There is a decomposition $S=P\sqcup R$, where $P$ is eventually periodic and for $N\ge2$
+\[
+\#(R\cap[0,N])=O\bigl((1+\log N)^{\max(0,f(G)-1)}\bigr).
+\]
+The implied constant may depend on the data. For each $p$ and each $f\ge2$ this exponent is optimal over systems with $f(G)=f$ over any $K$ containing a transcendental element, even for translations on split tori and a suitable closed target.
+\end{theorem}
+
+\begin{theorem}[Structure and counting when $f(G)\le3$]\label{thm:structure}
+If $f(G)\le3$, the remainder $R$ in Theorem~\ref{thm:bound} is a finite union of sets of the form
+\[
+ \left\{c_0+\sum_{i=1}^d c_i p^{e_i}:(e_1,\ldots,e_d)\in\Omega\right\}\cap\N,
+ \qquad c_i\in\Q,\quad \Omega\subseteq\N^d\text{ Presburger}.
+\]
+Its count $\#(R\cap[0,p^m])$ is eventually a quasi-polynomial in $m$. If $R$ is infinite, some rational $c>0$ and integer $1\le j\le f(G)-1$ satisfy
+\[
+ \#(R\cap[0,N])=c(\log_p N)^j+O\bigl((\log N)^{j-1}\bigr).
+\]
+\end{theorem}
+
+Every regular self-map of a semiabelian variety is a translation composed with an algebraic group endomorphism $\phi$. The endomorphism ring has finite rank over $\mathbb Z$, by restriction to the torus and passage to the abelian quotient; the combined map on endomorphism rings is injective since there are no nontrivial homomorphisms from an abelian variety to a torus. Thus $\phi$ satisfies a monic integer polynomial. Successive orbit differences obey $x_{n+2}-x_{n+1}=\phi(x_{n+1}-x_n)$, so the orbit satisfies a monic integer recurrence. In particular the theorems apply without a bounded-degree hypothesis. If $K=\overline{\mathbb F}_p$, every finitely generated subgroup is finite and the assertion is immediate. When comparing choices of $P$ with sublinear remainders, they agree up to finitely many times: an infinite difference of two eventually periodic sets contains an infinite progression.
+
+\section{Two arithmetic lemmas}
+Throughout this section all heights are absolute logarithmic heights, with absolute values normalized for the product formula. In a vanishing sum, a block is nondegenerate if its terms are nonzero and no nonempty proper subsum is zero.
+
+\begin{lemma}[Small coefficients]\label{lem:height}
+Fix a number field $L$, a finite set $\Sigma$ of places containing the archimedean ones and a bound on the number of terms. If a nondegenerate zero block $\sum_i a_i u_i=0$ has $\Sigma$-units $u_i\in L^*$ and $h(a_i)\ll\log(2+n)$, then
+\[
+ h(u_i/u_j)\ll\log(2+n)
+\]
+uniformly over these solutions (for fixed data and a fixed coefficient-height bound).
+\end{lemma}
+\begin{proof}
+Otherwise choose a sequence with $H=h([x_i]_i)$, $x_i=a_i u_i$, such that $H/\log(2+n)\to\infty$. Pass to a subsequence lying in a fixed $L$-linear subspace of least possible dimension among such subsequences. Consider a minimally dependent set of coordinate forms on this subspace. After fixed rescalings its $d+1$ evaluations $z_i$ satisfy $\sum z_i=0$, and any $d$ of the forms are independent. Let $H'=h([z_i]_i)$. For $d=1$, $H'$ is bounded. If $d\ge2$ and $H'\ge\epsilon H$ on a subsequence for some $\epsilon>0$, work on that subsequence. At each place of $\Sigma$ discard a coordinate with largest absolute value; the resulting $d$ independent forms can be taken fixed there after passing to another subsequence. For each $z_i$, the sum of absolute values of its logarithmic norms at places outside $\Sigma$ is $O(\log(2+n))$. The product formula therefore gives
+\[
+ \log \prod_{v\in\Sigma}
+   \frac{\prod_{i\text{ not discarded at }v}|z_i|_v}{(\max_i|z_i|_v)^d}
+ =-(d+1)H'+O(\log(2+n)).
+\]
+The last coordinate is a fixed linear combination of any chosen $d$, so projecting onto those coordinates changes the height by only a bounded amount. The Subspace Theorem now puts the $d$ projected coordinates into finitely many proper subspaces. One contains infinitely many evaluations, contradicting the minimal choice of subspace and independence of the $d$ forms. Consequently $H'=o(H)$ for each minimally dependent set. The graph joining coordinates in such a set is connected: otherwise the spans of the forms in its components are in direct sum (test the union of bases for a minimal dependence), and $\sum_i x_i=0$ yields a vanishing subsum on each component. Thus pairwise ratio heights are $o(H)$ by the triangle inequality, contrary to $H\le\sum_i h(x_i/x_1)$.
+\end{proof}
+
+\begin{lemma}[Rigidity of a non-scalar Frobenius root]\label{lem:rigidity}
+Suppose $\alpha$ is an algebraic number of the same absolute value $>1$ at all archimedean embeddings, and some conjugate $\beta$ is multiplicatively independent of $\alpha$. Let $\lambda_i\ne0$ be algebraic numbers, with no ratio of two distinct roots a root of unity. If
+\[
+ \sum_i P_i(n)\lambda_i^n=\sum_j b_j\alpha^{m_j},
+ \qquad m_j\in\N,
+\]
+has solutions at infinitely many distinct $n$, then each $P_i$ is constant. Coefficients are algebraic, and zero terms can be omitted.
+\end{lemma}
+\begin{proof}
+Take a common normal number field and a finite set of places for all exponential bases. Ignore roots of the nonzero $P_i$ and partition the relation into minimal zero blocks. Retain an infinite set of times on which the partition is fixed. Lemma~\ref{lem:height} precludes two left terms in one block, since the height of a non-torsion quotient raised to $n$ grows linearly. Each left term has a right partner and $h(\lambda_i^n/\alpha^{m_j})\ll\log(2+n)$. The logarithmic embedding of the unit group modulo torsion is a lattice; independent $\lambda_i,\alpha$ would give a lower bound $\gg n$. Hence $\lambda_i^D=\alpha^a$ for suitable integers $D>0,a$. On a fixed residue class $n=Dh+r$ the block becomes $P_i(n)=\sum_j c_j\alpha^{z_j}$ with integral $z_j=m_j-ah$. If $P_i$ is nonconstant, the pair of values of $P_i$ and its coefficient conjugate under $\sigma(\alpha)=\beta$ lies on an irreducible plane curve with both projections nonconstant. Apply Laurent's toric Mordell--Lang theorem to the preimage of this curve under
+\[
+ (\mathbf x,\mathbf y)\longmapsto\left(\sum_j c_j x_j,\ \sum_j\sigma(c_j)y_j\right)
+\]
+and to the subgroup with points $(\alpha^{z_j},\beta^{z_j})_j$. Permitted exponent vectors form a finite union of cosets of subgroups of $\mathbb Z^{\#j}$. On any integer line $z=z_0+h v$ in a coset, the two coordinates are conjugate Laurent polynomials evaluated at $\alpha^h,\beta^h$. These pairs of inputs are dense in the two-dimensional torus. The two polynomials are either both constant or both nonconstant; the latter would force a dense image in the plane. Thus the first coordinate is constant on every such line and hence on every coset. Finitely many values of $P_i(n)$ cannot supply infinitely many $n$.
+\end{proof}
+
+\section{Geometric reduction and compression}
+
+\begin{lemma}[Scalar-exponent reduction]\label{lem:reduction}
+Up to finitely many times and finite unions, $S$ consists of eventually periodic branches and branches on arithmetic progressions described, after reindexing, by the simultaneous scalar equations
+\begin{equation}\label{eq:scalar}
+ \sum_a P_{ja}(n)\lambda_{ja}^n
+ =\sum_{i=1}^{k} b_{ji}Q^{w_j h_i},
+ \qquad h_i\in\N,\quad w_j\in\{1,2\}.
+\end{equation}
+Here $Q$ is a positive power of $p$, $b_{ji}\in\Q$, the left sides are rational-valued sequences, and within each coordinate ratios of distinct roots are not roots of unity. If the branch is not already eventually periodic, $k\le f(G)-1$.
+\end{lemma}
+\begin{proof}
+The recurrence lies in the finitely generated subgroup $\Gamma$ generated by its initial values. Restrict to an irreducible component $X$ of $\cl{V(K)\cap\Gamma}$; the intersection with $\Gamma$ is dense in each component. By Hrushovski's geometric Mordell--Lang theorem as stated in \cite[Thm.~2.1]{XY}, $X=x_0+u^{-1}(X_0)$, where $u:G_1\to G_0$ is a surjection from a connected semiabelian subgroup and $G_0,X_0$ are defined over a finite field. First restrict to the times in $x_0+G_1$: if nonempty this is the inverse image of a single coset in $\Gamma/(\Gamma\cap G_1(K))$. The finitely many free coordinates are tested by Skolem--Mahler--Lech, and the torsion part is eventually periodic because its recurrence state space is finite. This restriction therefore yields finitely many arithmetic progressions and exceptional times. Reindex on each progression, subtract $x_0$, and apply $u$. Integer recurrences on finitely generated abelian groups are preserved under such operations, as seen from the companion matrix and its powers (or by adjoining the constant coordinate).
+
+Write $F$ for the Frobenius of $G_0$. Enlarge the subgroup generated by the image sequence to an $F$-stable finitely generated subgroup: $F$ satisfies a monic integer polynomial. Moosa--Scanlon's theorem \cite[Thm.~B]{MS}, in the form stated in \cite[Thm.~2.4]{XY}, writes the intersection with $X_0$ as a finite union of
+\[
+ \left\{a_0+\sum_i F^{k_i m_i}a_i:m_i\in\N\right\}+\Lambda
+\]
+with $\Lambda$ a subgroup. Set $H_0=\cl{\Lambda}^{\,0}$. Replacing the subgroup by its closure adds only points of $X_0$, since every fixed translate of $\Lambda$ is already in $X_0$. Absorb the finitely many component representatives in the constant and pass to $G_0/H_0$. Closedness of $X_0$ is essential: the inverse image of the closure of any included projected family still lies in $X_0$, because the quotient is open and the included family was saturated by $H_0$.
+
+Over an algebraic closure of a finite field, a semiabelian variety splits up to isogeny: the extension class for each split torus character is a point of the dual abelian variety defined over a finite field extension and is therefore torsion. Its connected subgroups descend to finite extensions: after a splitting isogeny, one uses the description of subtori by integer lattices and of abelian subvarieties by rational idempotents, with no cross homomorphisms. Thus $H_0$ and the isogeny
+\[
+ \rho:\Gm^{t'}\times E^{s'}\times B\longrightarrow G_0/H_0
+\]
+descend to finite extensions, with $B$ having no supersingular elliptic isogeny factor over $K$. Refine each exponent by residue classes so that all increments come from a common Frobenius power $D=\Frob_{Q^2}$ over a finite field of definition. By choosing the field large enough, $D$ is $[Q^2]$ on the torus and $[Q]$ on $E$. Lift the initial recurrence values through $\rho$, and then use the recurrence to lift the whole sequence. Lift the constants of the orbit expression as well; the finitely many elements of $\ker(\rho)(K)$ are accounted for by translating its constant. We are now testing equality of a lifted recurrence with $b_0+\sum_i D^{m_i} b_i$. The images of all such right sides lie in the original target.
+
+For each factor use a $D$-stable finitely generated subgroup containing the lifted data; project to the finite torsion summand and the rationalized free group. The finite torsion equalities become conditions on finitely many residue classes and initial exceptions, since both the recurrence and each $D$-orbit obey integer recurrences. We may split them independently before testing free coordinates. On $B$ diagonalize the action of $D$ over a number field: Frobenius is semisimple on an abelian variety over a finite field. Each root $\alpha$ on this factor has all conjugates of absolute value $Q>1$; if each conjugate differs by a root of unity, a sufficiently divisible power of $\alpha$ is a positive rational power of $Q$ with integral exponent. Tate's isogeny theorem over that field extension then produces a supersingular elliptic factor, which was excluded. Otherwise some ratio is not a root of unity, and equal absolute values imply multiplicative independence of $\alpha$ and that conjugate. Split $n$ into residues to combine roots with torsion ratios and discard any finite transient from zero roots. Each $B$-eigen-coordinate now has precisely the shape in Lemma~\ref{lem:rigidity}. Any branch contributing infinitely many times has only pure exponentials in these $B$-coordinates.
+
+For pure exponential equations, write all nonzero terms on one side and partition into nondegenerate blocks. The constant-coefficient $S$-unit theorem \cite[Thm.~1.1]{ESS} gives only finitely many within-block ratios (one may divide the relation by one term). A ratio of right terms in a fixed eigen-coordinate fixes $m_i-m_j$, since their base is the same $\alpha$. A ratio between a left term and a right term, taking quotients of two solutions, fixes $m_i$ to a rational affine function of $n$ if there are infinitely many $n$. A ratio of left terms gives a congruence or fixes a single time. Combining coordinates and taking connected components of the constraints on exponent differences gives some fixed affine exponents and some independent free groups of exponents. Restricting the affine exponents by nonnegativity and congruences gives arithmetic progressions, finite exceptions, or no times; impose the residue constraints on each free group separately. Any block identically vanishes with the prescribed ratios, so the branch may include degenerate solutions with those ratios without compromising sufficiency.
+
+Move the fixed affine terms to the left in $M=\Gm^{t'}\times E^{s'}$. Each independent group contributes one orbit $D^{h_i}v_i$: take its smallest exponent after its residue restriction, add the constant nonnegative shifts into $v_i$, and match step sizes by further residue splitting. A common power of $D$ after this splitting remains an actual Frobenius. For fixed admissible $n$, the $B$-coordinate agrees for every choice of the independent variables, including the torsion conditions already imposed. Consequently the condition
+\[
+ y_n\in W=\cl{\left\{\sum_i D^{h_i}v_i:h_i\in\N\right\}}\subseteq M
+\]
+is sufficient for a return, with $y_n$ the recurrence after subtracting all fixed contributions. It is not asserted to be sufficient for membership in the original $F$-set. This enlargement is made inside the closed target, and every original return from this branch still satisfies the enlarged condition.
+
+After another finite residue splitting, the orbit closure $C_i=\cl{\{D^{h}v_i:h\in\N\}}$ is irreducible. Indeed let $C$ be the subvariety cut out by the prime ideal of all relations of $v_i$ over $\overline{\mathbb F}_p$; choose the Frobenius power to fix a field of definition. In an affine chart over that field, take the values at $v_i$ of finitely many monomials of degree at most a fixed bound. Select a basis of their span over $\overline{\mathbb F}_p$ from these values. These elements are linearly independent over the finite field of definition. Their consecutive Frobenius powers form an invertible Moore matrix, so no additional $K$-linear relation exists on the orbit besides the base changes of constant-field relations. Monomial degree was arbitrary. This proves the claimed orbit closure, and applies on each split residue class. It follows that $W=\cl{\sum_i C_i}$ is irreducible.
+
+Quotient by $H=\Stab(W)^0$, with $\pi:M\to M/H$. The stabilizer is an algebraic subgroup (translations preserving a closed subvariety); $W$ is $H$-saturated, so $\pi^{-1}(\pi W)=W$ and $\pi W$ is closed, by openness of $\pi$. Its stabilizer in $M/H$ is finite, since its inverse image is $\Stab(W)$. Absorb all zero-dimensional projected $C_i$ into the constant, and let $k$ be the number of remaining positive-dimensional projected orbit closures. Adding any of these to a partial sum closure strictly increases its dimension: equality of dimensions would make all translates of the preceding irreducible partial sum by that positive-dimensional variety equal to their sum closure. Their differences would then generate a positive-dimensional subgroup stabilizing the partial sum and hence the final sum. Therefore
+\[
+ k\le \dim\pi W\le\dim(M/H)-1\le f(G)-1
+\]
+if $M/H$ is nontrivial. The last inequality uses the composite surjection from $G_1$, up to isogeny, onto $M$ and thence onto $M/H$; both targets are isogenous to products of the indicated two types. If $M/H$ is trivial, the entire eligible progression gives returns. For a nontrivial quotient, require equality with the projected \emph{actual} free-orbit sum, not every point of $\pi W$. Necessity holds for the original branch, and sufficiency for a return follows from $\pi^{-1}(\pi W)=W$. Doing this on every branch gives the exact union of return times by the two inclusions. We do not claim that a given enlarged branch equals its original branch.
+
+Finally, $M/H$ is isogenous to a product of a split torus and powers of $E$. As before, lift through the isogeny and account for its finite point kernel and torsion, refining the exponents by residues; repeat the common-Frobenius choice if needed. The free coordinates then yield \eqref{eq:scalar}, over $\Q$ on the right. On each branch combine roots whose ratios are roots of unity by refining $n$ into progressions. All changes leave integer recurrences in the point groups, and rational recurrences in their free coordinates. Further residue refinements do not increase the number of independent exponent variables.
+\end{proof}
+
+\section{Counting the logarithmic remainder}
+
+On branches in Lemma~\ref{lem:reduction}, if all polynomials $P_{ja}$ are constant, apply the fixed-coefficient block argument used in its proof to \eqref{eq:scalar}. Solvability is eventually periodic after eliminating affine and free exponents, as all remaining equations and nonnegativity conditions are rational affine or congruence conditions. Include these branches, the already periodic branches, and any initial finite exceptions in $P$. For the others, choose one equation and one nonconstant coefficient polynomial $P(n)$. For finitely many values of $n$ a nonzero coefficient may vanish; handle those separately. For the other times partition the equation into nondegenerate blocks. Lemma~\ref{lem:height} implies that for all sufficiently large times no two left terms belong to one block. The term with $P(n)$ is paired with at least one right term. If infinitely many distinct times realize the partition, the logarithmic unit-lattice argument in Lemma~\ref{lem:rigidity} gives multiplicative dependence of its base with $Q$. Pass to an arithmetic progression so that this base becomes $Q^d$ for $d\in\mathbb Z$. At the adjusted index we have
+\[
+ P(n)=\sum_{i\in I} b_i Q^{w h_i-dn},\qquad
+ |w h_i-dn|\ll\log(2+n),\qquad 1\le |I|\le k.
+\]
+Constants from the residue shift may have been absorbed into $P$. For $n\le N$, there are $O((1+\log N)^{|I|})$ possible integer vectors of shifted exponents, and for each value of the right side at most $\deg P$ choices for $n$. Affine reindexing changes no exponent in this bound. The finite sum of estimates proves Theorem~\ref{thm:bound} after taking $R=S\setminus P$.
+
+For sharpness, take a positive power $Q$ of $p$ with $Q\ge f$, take distinct $a_1,\ldots,a_f\in\mathbb F_Q$, and let $u$ be transcendental over $\overline{\mathbb F}_p$. The point $T=(u-a_1,\ldots,u-a_f)$ is multiplicatively independent by the valuations at $u=a_i$. Its multiples along every infinite arithmetic progression are dense in $\Gm^f$: a Laurent polynomial vanishing on such multiples would give a nontrivial linear combination of distinct exponential functions vanishing on every index in that progression, contradicting the Vandermonde determinant. Let $C$ be the curve parametrized by $(u-a_1,\ldots,u-a_f)$ in the torus and $V=\cl{C+\cdots+C}$ with $f-1$ summands. Then $\dim V\le f-1$ and for the translation orbit $[n]T$, every sum of $f-1$ distinct powers of $Q$ gives a return. These are distinct by base-$Q$ expansion. Choosing the exponents up to $\lfloor\log_Q(N/(f-1))\rfloor$ proves the lower bound of order $(\log N)^{f-1}$. No infinite progression is contained in $S$, so its eventually periodic part is finite.
+
+\section{Presburger description in scalar subquotient dimension at most three}
+
+For every nonperiodic branch of \eqref{eq:scalar}, partition all coordinate equations simultaneously into nondegenerate blocks, retaining branch partitions with infinitely many distinct times; the other partitions contribute only finitely many times. For each block with a left term, there is exactly one left term for all sufficiently large times, and its base is multiplicatively dependent with $Q$. After a common progression refinement, the base is $Q^{d_{ja}}$ with $d_{ja}\in\mathbb Z$. The corresponding polynomials are now rational: the sequences $n\mapsto\sum_a P_{ja}(n)Q^{d_{ja}n}$ are rational-valued, and conjugation in a normal field followed by uniqueness of the exponential-polynomial decomposition fixes every coefficient. Uniqueness follows, for example, by the linear recurrence shift operator and the distinct characteristic roots. For right-only blocks the $S$-unit theorem fixes all internal exponent differences up to finitely many choices.
+
+For each right exponent matched to a left term, Lemma~\ref{lem:height} gives $h_i=r_i n+O(\log(2+n))$ with $r_i=d_{ja}/w_j$. Propagate slopes through all fixed difference constraints. Conflicting slopes or a negative slope allow only finitely many times. Components with no slope constraint have only fixed internal differences and independent nonnegativity and congruence conditions, so can be eliminated by testing their consistency. Refine again to make all remaining slopes nonnegative integers and put $z_i=h_i-r_i n$. In a nondegenerate block containing a left term the resulting equation is of the form
+\[
+ P_j(n)=\sum_{i\in I} c_{ji} Q^{w_j z_i}.
+\]
+The $z_i$ on the right are bounded below uniformly in that block. Otherwise pass to a subsequence on which its minimum tends to $-\infty$ and each exponent's gap from the minimum is either fixed or tends to $+\infty$. After multiplying by a common denominator and dividing by the smallest power, the left side tends to zero in $\mathbb Q_p$, since the scaled polynomial takes integral values. The right side tends to the sum of the terms with fixed gaps. If they form a proper subsum, its value after dividing by the smallest power is nonzero by nondegeneracy; if they are all terms, their normalized sum is nonzero as well, since $P_j(n)=0$ has already been excluded on this branch. This is impossible. The lower bounds propagate to the other variables in the same constrained components.
+
+Shift each $z_i$ by an appropriate fixed integer to make it nonnegative and absorb the shift into the coefficients. For sufficiently large $n$, the original condition $h_i\ge0$ is then automatic when $r_i>0$, and is a constant lower bound when $r_i=0$. The resulting branch is given by finitely many simultaneous equations and linear constraints,
+\begin{equation}\label{eq:poly}
+ P_j(n)=\sum_{i\in I_j} c_{ji}p^{a_j z_i},
+ \qquad a_j>0,\qquad n,z_i\in\N,
+\end{equation}
+with rational coefficients and fixed differences, lower bounds and congruences. The time restriction removing an initial segment is allowed among these constraints. A solution of this system is sufficient for a return: multiply each equation back by its original exponential factor and sum the blocks, using the right-only constraints, to recover \eqref{eq:scalar}. There is no need to reimpose the original nondegeneracy inequalities or height upper bounds when proving sufficiency. Conversely, the construction includes all original branch solutions aside from the separately handled finite exceptions.
+
+In a nonperiodic branch at least one $P_j$ is nonconstant. Its equation involves at most two right terms when $f(G)\le3$. Clear denominators and apply \cite[Thm.~5.1(B)]{CGSZ}: the polynomial values on the left form a linear recurrence with integer values, and the right terms are fixed integer multiples of powers $p^{a_j z_i}$. This theorem applies also with one term by setting the other coefficient to zero. The standalone scalar equation has no infinite arithmetic progression of solutions: except at polynomial roots there is at most one nondegenerate block containing the left term, and the same height estimate with left base $1$ shows that its count up to $N$ is $O((1+\log N)^2)$; a block formed by cancellation of all right terms only gives roots. Thus Theorem~5.1(B) supplies a finite cover by values $n=c_0+\sum_\ell c_\ell p^{e_\ell}$ (including singletons). Divisibility of covered exponents by any fixed positive integer may be included as a congruence. We only need this theorem as a covering step. The conclusion of the cover alone need not impose the other coordinate equations.
+
+For each cover formula, substitute $n=c_0+\sum_\ell c_\ell p^{e_\ell}$ into all of \eqref{eq:poly}. Expansion gives vanishing sums of fixed rational coefficients times powers of $p$ whose exponents are affine integer functions of $e_\ell,z_i$. Such vanishing conditions are Presburger: in each nondegenerate block the constant-coefficient $S$-unit theorem gives only finitely many differences of the exponents; conversely each retained pattern of exponent differences that produces vanishing really does force vanishing. Integer and congruence conditions on the value $n$ are Presburger by clearing denominators and using the eventual periodicity of $p^e$ modulo any fixed integer. To impose sign or a lower bound, use the following elementary observation. Clear denominators in a signed sum of powers of $p$, order exponents decreasingly, and cut at gaps bigger than a fixed $L$ with $p^L$ bigger than the sum of the absolute integral coefficients. Each block has finitely many relative exponent patterns. Its normalized value after dividing by its smallest power is an integer, and the first block with nonzero normalized value dominates all lower blocks by the gap condition. Thus the sign is determined by a finite disjunction of linear order and gap conditions. The argument also works with one exponent variable $m$ used to compare the value to $p^m$.
+
+Existentially eliminate the variables $z_i$ in the Presburger language and restore the original time coordinate by its affine progression map. To subtract the eventually periodic part $P$, impose its complement by the same sign, finite-exception and congruence tests on the value of each formula. This proves the description in Theorem~\ref{thm:structure}. The argument in this section would also work for a given branch of any $f(G)$ if a nonconstant polynomial in \eqref{eq:poly} is linear, since then its equation already supplies the required cover. No higher-rank assertion is made in general.
+
+\section{Counting distinct values}
+
+For each value of $R$, retain only the lexicographically least eligible representation, ordering first by the finitely many formulas and then by the exponent vectors padded with zeros to a common length. This minimum exists because the finite-dimensional natural-number lexicographic order is a well-order. Equality of represented values, eligibility and absence of a smaller representation are Presburger conditions by the preceding arguments. Comparison with $p^m$ is Presburger as well. There are thus finitely many retained tuples at each $m$, one for each member of $R\cap[0,p^m]$. By Woods's theorem on Presburger counting \cite[Thm.~1.10]{Woods}, in one parameter this count is eventually a quasi-polynomial. If it is unbounded, monotonicity forces the same degree $j\ge1$ and the same leading coefficient on every residue class of an eventual period. In fact a polynomial on one residue class bounds the next and is in turn bounded by it one period later, implying equality of the leading terms. This leading coefficient is positive and rational. Theorem~\ref{thm:bound} gives $j\le f(G)-1$. Sandwiching $N$ between the neighboring powers of $p$ gives the claimed error term.
+
+\section{Relation to previous bounds}
+
+Ghioca--Ostafe--Saleh--Shparlinski \cite[Thm.~1.2]{GOSS} establish a logarithmic bound governed by target dimension for regular self-maps on finite-field-defined semiabelian varieties. The exponent here uses different data, and can in particular be smaller in the presence of large non-supersingular abelian factors. The target-dimension bound may be stronger for small targets; we make no uniform improvement claim in that direction. The shape used in Theorem~\ref{thm:structure} is the polyhedral and lattice form discussed by Xie--Yang \cite[Rem.~5.7]{XYheight}; the Presburger presentation is equivalent by the usual decomposition of Presburger sets into rational polyhedra intersected with lattice cosets. The assertion here is confined to the specified subquotient dimension. The cited use of \cite{CGSZ} is its arithmetic Theorem~5.1(B), not its geometric reduction Theorem~3.2. No effectiveness of the constants or quasi-polynomial is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{CGSZ} P. Corvaja, D. Ghioca, T. Scanlon, U. Zannier,
+\emph{The dynamical Mordell--Lang conjecture for endomorphisms of semiabelian varieties defined over fields of positive characteristic},
+\href{https://arxiv.org/abs/1802.05309}{arXiv:1802.05309}.
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei, W. M. Schmidt,
+\emph{Linear equations in variables which lie in a multiplicative group},
+\href{https://annals.math.princeton.edu/2002/155-3/p04}{Ann. of Math. 155 (2002), 807--836}.
+\bibitem{GOSS} D. Ghioca, A. Ostafe, S. Saleh, I. E. Shparlinski,
+\emph{A sparsity result for the dynamical Mordell--Lang conjecture in positive characteristic},
+\href{https://arxiv.org/abs/2012.13711}{arXiv:2012.13711}.
+\bibitem{Laurent} M. Laurent, \emph{\'Equations diophantiennes exponentielles},
+Invent. Math. 78 (1984), 299--327.
+\bibitem{MS} R. Moosa, T. Scanlon, \emph{$F$-structures and integral points on semiabelian varieties over finite fields},
+\href{https://arxiv.org/abs/math/0205196}{Amer. J. Math. 126 (2004), 473--522}.
+\bibitem{XY} J. Xie, S. Yang, \emph{On the dynamical Mordell--Lang conjecture in positive characteristic},
+\href{https://arxiv.org/abs/2403.09181v3}{arXiv:2403.09181v3}.
+\bibitem{XYheight} J. Xie, S. Yang, \emph{Height arguments toward the dynamical Mordell--Lang problem in arbitrary characteristic},
+\href{https://arxiv.org/abs/2504.01563v1}{arXiv:2504.01563v1}.
+\bibitem{Woods} K. Woods, \emph{Presburger arithmetic, rational generating functions, and quasi-polynomials},
+\href{https://arxiv.org/abs/1211.0020}{J. Symbolic Logic 80 (2015), 433--449}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

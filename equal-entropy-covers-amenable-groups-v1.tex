@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\W}{\mathsf W}
+\title{Equal-entropy covers over amenable groups:\\free grids versus locally virtually cyclic groups}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a countably infinite amenable group, consider the property that each sofic shift has an onto finite-type presentation of the same topological entropy. A free bounded-displacement action of the square lattice obstructs this property, even for a positive-entropy image of a full shift closed under arbitrary erasure. Conversely, the property holds if every finitely generated subgroup is virtually cyclic. In particular we obtain dichotomies for abelian and for virtually polycyclic groups. We make no claim about zero-entropy counterexamples.
+\end{abstract}
+
+Use left shifts on $A^G$ for finite alphabets and read a finite window $D$ at $gD$. All shifts in the statement are nonempty. A shift of finite type (SFT) is defined by finitely many forbidden patterns; a sofic shift is the continuous equivariant image of an SFT. Write $\W(G)$ if every sofic $G$-shift has an SFT cover (an onto factor map) of equal topological entropy. This is the specified-factor problem of Weiss and Hochman--Meyerovitch \cite[Problem 9.4]{hm}, not merely realization of a prescribed number. The positive-entropy lattice counterexample and its separator-rank method appeared in our earlier note \cite{base}. Here the refill region need not be a lattice rectangle or have positive density in a lattice orbit.
+
+\begin{theorem}\label{th}
+Let $G$ be countably infinite and amenable.
+\begin{enumerate}
+\item Suppose the underlying set of $G$ admits a free $\ZZ^2$-action such that each generator and its inverse send every $g$ to $gv$ for $v$ in a fixed finite set $V\subset G$. Then $\W(G)$ fails. The example is a positive-entropy image of a full shift; changing any set of sites to a blank preserves membership.
+\item If every finitely generated subgroup of $G$ is finite or virtually infinite cyclic, then $\W(G)$ holds.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Entropy and a separator lemma.}
+For finite $E\subset G$ write $\LL_E(X)$ for restrictions of global points. The entropy along a right F{\o}lner sequence is $\inf_{0<|E|<\infty}|E|^{-1}\log|\LL_E(X)|$. Indeed, apply the chain rule to the uniform $E$-pattern in a fixed site ordering and to the coordinate subsets $gS\cap E$. Each coordinate occurs $|S|$ times and conditioning on fewer variables only increases entropy. Hence
+\[
+ |S|\log|\LL_E(X)|\le |ES^{-1}|\log|\LL_S(X)|.
+\]
+Take the F{\o}lner limit and then the infimum in $S$; the reverse inequality is immediate.
+
+Recoding by a finite block allows any SFT cover $\pi:Y\to X$ to be one-block, preserving entropy and finite type. Suppose $Y$ has $b$ symbols. Let the symmetric finite set $K\ni e$ contain all differences $f^{-1}f'$ within a single forbidden support. For finite $L$ its exterior collar is $T=LK\setminus L$.
+\begin{lemma}\label{rank}
+Let $D=L\sqcup R\sqcup F$ be finite and fix one $F$-pattern and $s$ distinct patterns on each of $L,R$. Suppose that, in every finite window containing a translate of $D$, the matrix of joint probabilities of these specified events under the uniform legal window-pattern law is $pM$ with $p\ge p_0>0$ and $\sigma_{\min}(M)\ge\sigma>0$. If $s>b^{|T|}$, then $h(Y)>h(X)$.
+\end{lemma}
+\begin{proof}
+Fix finite $U\supset D\cup T\cup\{e\}$. In a large F{\o}lner window $E$ there are $(1-o(1))|E|$ centres with $gU\subset E$. A greedy disjoint packing of translates of $U$ retains at least this number divided by $|UU^{-1}|$. Choose a global $Y$-lift of each legal visible $E$-pattern, put the uniform law on these selections, and restrict to $E$. Its entropy is exactly $\log|\LL_E(X)|$, since the one-block image distinguishes the selections. Keep fixed the complement $C$ of all packed translates of $L$ in $E$. At each hole, independently given $C$, resample uniformly among fillings satisfying the SFT constraints touching it. These fillings depend only on its collar, and can all be pasted into the original global lift, since each affected constraint is contained in its hole and collar.
+
+The gain in entropy is at least the sum over holes of the expected conditional relative entropies of the original filling law against the uniform filling law. This follows by the chain rule and conditional subadditivity, and the new entropy is at most $\log|\LL_E(Y)|$. For a given hole, compare the joint laws of its filling and $C$ before and after resampling. Their relative entropy is the corresponding expected conditional relative entropy. Map them to the indicated visible events and one residual event. After resampling the specified submatrix has rank at most $b^{|T|}$: condition on the collar pattern, then the distribution of the visible left filling depends on it alone, whereas the right and frame are in $C$. Thus it is a sum of at most $b^{|T|}$ outer products. If $A'$ is the resampled matrix, a unit right null vector of $A'$ shows that the entrywise $\ell^1$ distance between $pM$ and $A'$ is at least $p_0\sigma$. Data processing and Pinsker's inequality bound the contribution per hole below by $p_0^2\sigma^2/2$. Divide by $|E|$ and take the limit.
+\end{proof}
+
+\paragraph{A local mismatch witness.}
+We give local rules in the form needed by the proof; there is no requirement that an arbitrary legal point encode a global grid. There are two freely interchangeable blank symbols. An occupied site's visible fields consist of four labelled displacements in $V$ (enlarge $V$ symmetrically), its horizontal half (left or right) and position in that half (first, interior, last), its row position (first, interior, last), and a bit. A horizontal or vertical edge is tested only if it joins occupied sites with reciprocal displacements of the indicated types. A plaquette is tested only when its four distinct occupied sites have the four reciprocal edges of an oriented square. The list is finite. On the prescribed rectangles the tags are fixed to their rectangular values; extra consistency rules for tags away from these patterns are unnecessary.
+
+Give each occupied site hidden fields for a row state, a column state, a bit copied within a connected component, and a diagonal bit. Use the ordered states $P,S,A$ with transitions $P\to P,S$, $S\to A$, $A\to A$. Row states agree along horizontal edges and follow these transitions downward. Forbid $A$ on a first row and $P$ on a last row. Column states agree vertically and follow the same transitions to the right within each half; forbid $A$ at a first column and $P$ at a last column of a half. The component bit agrees along edges. On a first row set the diagonal bit to the indicator of a selected column in the left half and to zero in the right half. Below that row prescribe zero on the first column of the left half; otherwise copy the northwest bit across a tested square whenever its southeast site is not in the first row. On the last row in the right half require the diagonal bit to equal its column selection indicator. At the intersection of a selected row and selected column, require the visible data to equal the component bit on the left and its complement on the right. Unary rules apply at occupied sites, not at blanks.
+
+All rules have entirely occupied test supports. From the full shift on these visible and hidden symbols, simultaneously erase every site belonging to a violated test, replacing it by a blank. This local equivariant map creates no violation: any surviving occupied support was unchanged. It fixes the legal hidden SFT pointwise. Forgetting the hidden fields gives a full-shift image $X$ closed under arbitrary erasure and with entropy at least $\log 2$.
+
+In a prescribed isolated rectangle of width $2n$ and height $n+1$, arrows follow the actual free lattice action, the two halves each have width $n$, and row and column tags are correct. The hidden states select exactly one row and exactly one column in each half. The northwest copy moves the top left selection $n$ columns right in $n$ steps and identifies the two selections at the bottom. Thus the rectangle is legal precisely when its two bit arrays differ. Conversely, any discrepant position supplies all selections and the component bit; the diagonal bits are filled by copying. There is no interaction through a blank frame as wide as the diameter of a test support, in the sense of finite group difference sets.
+
+\begin{proof}[Proof of Theorem \ref{th}(1)]
+For any recoded cover choose a finite nonempty F{\o}lner set $L$ with $|LK\setminus L|\log b<|L|\log 2$. In each of the finitely many lattice orbits $O$ meeting $L$, translate and enlarge a rectangle of width $2n_O$ and height $n_O+1$ until $L\cap O$ lies strictly inside its left half. This is possible since the orbit is a genuine copy of $\ZZ^2$ and only finitely many points are specified. Mark its horizontal translates by $n_O$ as right data sites. These marked sites form $R$ and are disjoint from $L$. Fix all arrows to their true displacements, fix visible tags, and set all unmarked data bits to zero. Surround the union by a common blank frame containing its finite test collar. Put all fixed sites into $F$. Sites of distinct rectangles cannot form spurious tested edges or squares: on each rectangle arrows belong to its actual free orbit. Frame sites may be taken outside the entire union.
+
+The allowed-pair matrix for these visible tests is the tensor product over orbits $O$ of $J_{s_O}-I_{s_O}$, where $s_O=2^{|L\cap O|}$ and $J$ is the all-ones matrix. Its size is $2^{|L|}$ and its smallest singular value is one. In any enclosing window, start with a global lift of any legal exterior word, erase all of $D$, and insert any admissible choice in the framed interior. Thus each admissible pair has precisely one window word per possible exterior restriction; the common probability is at least $|A|^{-|D|}$ for the visible alphabet $A$. Forbidden pairs have none. Translation invariance applies the same assertion to every copy. Lemma \ref{rank} proves the strict gap. The positive constant may depend on the cover; it does not contradict arbitrarily small gaps \cite[Thm.\ 5.1]{bmp}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{th}(2)]
+A finite collection of windows determines both the input SFT and the output code; enlarging them to include the identity, let $H$ be the finitely generated subgroup they generate. Input and output are independent copies of their $H$-systems on the left cosets of $H$. For such a free extension, the $G$ entropy equals the $H$ entropy: language counts multiply over coset slices, giving the lower inequality by the infimum formula; taking finite windows inside $H$ gives the upper one. It suffices to build an equal-entropy $H$-cover. If $H$ is finite the output is itself finite type.
+
+Otherwise take a normal finite-index infinite cyclic subgroup $N=\langle u\rangle$ (the core of a finite-index infinite cyclic subgroup), and write $H=NT$ with $T$ finite. Encode the visible system in blocks $(x_{u^it})_{t\in T}$ indexed by $i\in\ZZ$. The input and output windows recode to finite one-dimensional windows, so the result is a one-dimensional sofic shift. Choose a finite right-resolving labelled presentation: determinize a finite labelled graph by taking nonempty subsets of vertices and dropping empty successors. The labels of finite paths in the subset graph are exactly the path labels in the original graph (starting with the full vertex set for the reverse inclusion); compactness handles the two-sided image.
+
+At every $g\in H$ add a state $s_g$ and require a transition from $s_g$ to $s_{gu}$ carrying the block $(x_{gt})_{t\in T}$. This is an $H$-SFT. Its projection lies in the original visible system by tracing the path through the identity; for any visible point choose paths independently on every $gN$, using $H$-invariance. For $E_m=\{u^i t:|i|\le m,t\in T\}$, the visible pattern on $E_mT$ and one starting state per coset determine all states on $E_m$. Indeed conjugation on $N$ only preserves or reverses the integer order, and each coset slice is an interval. The sequence $E_m$ is right F{\o}lner (right translation permutes representatives with bounded shifts in $i$), and $|E_mT\setminus E_m|=O(1)$. The overhead in the logarithmic word count is bounded independently of $m$. The claimed entropy equality follows, and the cosetwise extension gives the desired $G$-cover.
+\end{proof}
+
+\begin{corollary}
+For countably infinite abelian groups, $\W(G)$ holds exactly when the rational rank is at most one. For infinite virtually polycyclic groups, it holds exactly in the virtually cyclic case. It fails for the product of any two infinite finitely generated amenable groups.
+\end{corollary}
+\begin{proof}
+Apply the structure theorem to the finitely generated abelian subgroups; rational rank at least two supplies a copy of $\ZZ^2$. The polycyclic argument in \cite[Prop.\ 5.5 and proof of Thm.\ 5.6]{barb} gives a finite-index infinite cyclic subgroup in Hirsch length one and a copy of $\ZZ^2$ at Hirsch length at least two (the last two poly-infinite-cyclic factors form $\ZZ\rtimes\ZZ$, virtually $\ZZ^2$). An embedded lattice acts by right translations. Finally apply Seward's theorem on translation-like cyclic actions \cite[Thm.\ 1.4]{sew} independently to the two factors and take the product.
+\end{proof}
+
+The entropy-spectrum assertion originally stated as Theorem 4.7 in \cite{barb} is labelled Conjecture A.1 in its corrigendum. Neither our transfer nor the group-theoretic applications use that assertion. We do not classify all amenable groups.
+
+\begin{thebibliography}{9}
+\bibitem{base} requirebuzz, \emph{Weiss's equal-entropy cover problem: a positive-entropy counterexample}, initial public preprint, \url{https://requirebuzz.github.io/results/weiss-equal-entropy-cover/}.
+\bibitem{hm} M. Hochman and T. Meyerovitch, \emph{A characterization of the entropies of multidimensional shifts of finite type}, Ann. of Math. 171 (2010), 2011--2038.
+\bibitem{bmp} R. Bland, K. McGoff and R. Pavlov, \emph{Subsystem entropies of shifts of finite type and sofic shifts on countable amenable groups}, \href{https://arxiv.org/abs/2201.01991}{arXiv:2201.01991}.
+\bibitem{barb} S. Barbieri, \emph{On the entropies of subshifts of finite type on countable amenable groups}, \href{https://arxiv.org/abs/1905.10015}{arXiv:1905.10015v4, with corrigendum}.
+\bibitem{sew} B. Seward, \emph{Burnside's problem, spanning trees, and tilings}, \href{https://arxiv.org/abs/1104.1231}{arXiv:1104.1231}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

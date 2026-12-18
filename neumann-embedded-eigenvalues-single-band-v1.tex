@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\DeclareMathOperator{\av}{av}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\ess}{\mathrm{ess}}
+\newcommand{\ac}{\mathrm{ac}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\R}{\mathbb R}
+\title{Prescribed Embedded Eigenvalue Lists in a Bounded Jordan Domain}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For any countably infinite set of distinct, relatively isolated targets in a compact subinterval of a prescribed positive interval, we construct a bounded rectifiable Jordan domain whose Neumann Laplacian has a simple absolutely continuous band on that interval and contains every target as an embedded eigenvalue. In the reflection-odd low-energy subspace the operator is exactly the diagonal operator with the prescribed entries. Thus its accumulation set, even when it has positive Lebesgue measure, carries zero odd spectral projection.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Let \(0<\alpha<a<c<\beta<\infty\) and \(B>c\). Let \(D=\{\lambda_i:i\geq1\}\subset[a,c]\) consist of distinct points, each isolated in \(D\), and put \(K=\overline D\setminus D\).
+There exists a bounded rectifiable Jordan domain \(\Omega\subset\R^2\) invariant under reflection in the horizontal axis. Write \(A\) for the natural Neumann Laplacian and \(A_-\) for its reflection-odd part. Then
+\[
+ \sigma_{\ess}(A)=\{0\}\cup[\alpha,\beta],\qquad
+ A_{\ac}\simeq M_x\text{ on }L^2([\alpha,\beta],dx),
+\]
+\[
+ \sigma_{\ess}(A_-)=K,\qquad
+ A_-\big|_{\ran E_-([0,B])}\simeq \operatorname{diag}(\lambda_i) .
+\]
+In particular \(E_-(K)=0\). Simplicity is asserted in the odd part only. No claim is made about singular continuous spectrum in the even part.
+\end{theorem}
+
+\paragraph{Example.}
+Put a Smith--Volterra Cantor set inside \((a,c)\) and choose the midpoint of each of its bounded complementary gaps between its extreme points. These targets are isolated in their set; their accumulation set is the whole Cantor set, which has positive Lebesgue measure. Theorem~\ref{main} places them strictly inside the same simple absolutely continuous band.
+
+\section{A finite-width seam}
+We will use the following form comparison, which does not require the domains on either side to be Lipschitz away from the seam.
+
+\begin{lemma}\label{seam}
+Two natural Neumann regions meet along a vertical segment \(I\) and are rectangular collars of positive lengths on the two sides of \(I\). Suppose their union, including the open seam, is an open domain. The first resolvent of the joined Neumann Laplacian differs from that of the cut Neumann direct sum by a trace-class operator.
+\end{lemma}
+\begin{proof}
+Let \(V_N\) be the direct-sum \(H^1\) space with energy inner product \(q+\|\cdot\|^2\). Its closed subspaces \(V_D\) and \(V_M\) impose, respectively, zero traces at both copies of \(I\) and matching traces. Then \(V_D\subset V_M\subset V_N\); the usual local \(H^1\) gluing identifies \(V_M\) with the joined form domain. If \(J:V_N\to L^2\) is the inclusion, each first resolvent is \(JP_VJ^*\), with \(P_V\) the energy-orthogonal projection. It suffices that \(J|_{V_D^\perp}\) be Hilbert--Schmidt.
+
+Use the unit cosine functions \(e_n\) on \(I\) and put \(\kappa_n=(1+(n\pi/|I|)^2)^{1/2}\). Separation on a rectangular collar of length \(\ell\) gives the trace estimate \(\sum_n\kappa_n|f_n|^2\leq C\|u\|_{V_N}^2\): the one-dimensional minimum energy at one prescribed endpoint is \(\kappa_n\tanh(\ell\kappa_n)|f_n|^2\). The minimum-energy extension of \(e_n\) has \(L^2\) norm \(O(\kappa_n^{-1/2})\). Indeed take \(\chi(x)e^{-\kappa_n x}e_n(y)\) into the collar, with \(\chi=1\) near the seam and \(\chi=0\) before its inner edge. Its defect under \(-\Delta+1\) is supported away from the seam and has \(L^2\) norm \(O((1+\kappa_n)e^{-b\kappa_n})\) for some \(b>0\); subtract its solution with zero seam trace to minimize energy. The Neumann side-wall condition follows from the cosine choice. The same construction works on both sides. For finite sums the raw extensions are bounded in energy by the trace norm, by orthogonality; hence the minimum extends to the whole trace space. Its map into \(L^2\) is Hilbert--Schmidt because the squared norms of the extensions of \(\kappa_n^{-1/2}e_n\) are \(O(\kappa_n^{-2})\). On \(V_D^\perp\), composition with the bounded trace map gives \(J|_{V_D^\perp}\), as required.
+\end{proof}
+
+\section{An explicit single-band host}
+Set \(b=(\alpha+\beta)/2\) and \(u=(\beta-\alpha)/4>0\). Let \(L\) be the half-line Jacobi matrix with diagonal \(b\) and off-diagonal \(-u\). The sine transform \(e_n\mapsto\sqrt{2/\pi}\sin((n+1)\theta)\) sends \(L\) to multiplication by \(b-2u\cos\theta\), so \(L\) is simple absolutely continuous on \([\alpha,\beta]\). Let \(r\in(0,1)\) solve \(u(r+r^{-1})=b\). The inverse column is \(g_n=(r/u)r^n\), as direct substitution in \(Lg=e_0\) shows.
+
+Choose \(r<\eta<1\) and a small constant \(\ell>0\). Starting at the right mouth, place a chain of centered rectangular rooms \(R_n\) of lengths \(\ell_n=\ell\eta^n\) and areas \(m_n=\zeta g_n^2\), joined by centered rectangular necks of lengths \(\ell_n\) and half-widths \(z_n=k_n\ell_n/2\), where \(k_n=\zeta u g_ng_{n+1}\). The room half-widths are \(w_n=m_n/(2\ell_n)\). The ratios \(k_n/m_n=ur\) and \(k_n/m_{n+1}=u/r\) are fixed; taking \(\ell\) small gives \(z_n<\tfrac14\min(w_n,w_{n+1})\). Set \(\zeta\) so that \(w_0=h\), the desired mouth half-width; then \(w_n=h(r^2/\eta)^n\) and \(w_n\leq \ell_n\) if \(h\leq\ell\). This parameter does not enter the ratios. The two walls are rectifiable with a common single terminal point. The right end of \(R_0\) is a rectangular collar of half-width \(h\). Every vertical section is an interval centered at the reflection axis, so odd functions have Rayleigh quotient at least \((\pi/(2h))^2\). The analogous tail bound with the tail half-width tending to zero gives compact odd resolvent by local Rellich.
+
+Here are details of the full spectral comparison for this host. If \(m(v)\) is the average in a room of length \(\ell_j\) and half-width \(w_j\) and \(m_I(v)\) is the average at a centered opening of half-width \(z\), then
+\begin{equation}\label{trace}
+ |m_I(v)-m(v)|^2\leq C\{\ell_j/w_j+(1+\log(w_j/z))^2\}\,q_{R_j}(v)=:D_{ej}q_{R_j}(v).
+\end{equation}
+To see this, compare the opening trace with the average of the adjacent square-scale collar of size \(z\), then compare nested collars with sizes doubling up to \(w_j\). Each successive average changes by at most \(Cq_{R_j}(v)^{1/2}\) by scaled trace and Poincar\'e inequalities. The last collar is full-width; compare its average to the room's by the one-dimensional estimate on the cross-sectional average along the room. For the dimensions above,
+\[
+ \sqrt{k_eD_{ej}}\leq C(\ell_j+(1+j)\sqrt{k_e}),\qquad
+ \sum_{e,j\in e}\sqrt{k_eD_{ej}}<\infty .
+\]
+
+For \(c\in\ell^2(m)\), let \(Rc\) equal \(c_j\) in \(R_j\) and zero in the necks; let \(Bc\) equal the same constants but interpolate linearly in each neck. Then \(q(Bc)=q_G(c)=\sum_e k_e|c_y-c_x|^2\). In unit-mass coordinates the graph operator is \(L-g_0^{-1}|e_0\rangle\langle e_0|\), by \(Lg=e_0\). Also \(E=B-R\) is trace class: each of its two endpoint maps on neck \(e\) has rank one and norm at most \(C\ell_e\sqrt{k_e/m_j}\), and their sum is finite.
+
+Put \(K_0=(\ran R)^\perp\), the space of zero room averages. The map \(T(c,v)=Bc+v\) is a bounded isomorphism on \(\ell^2(m)\oplus K_0\); its inverse reads off the room averages and subtracts their interpolation. Its Gram matrix \(W=T^*T\) differs from the identity by a trace-class operator. The pullback form domain is \(\ell^2(m)\oplus(H^1\cap K_0)\). Indeed the graph form is bounded and \(B\) is bounded into \(H^1\), by local gluing and the energy formula. This also proves equivalence of the pullback and split form norms. The zero-average form on \(K_0\) is closed and dense (use smooth interior approximations of mean zero in each room and interior functions in the necks). It has compact resolvent: room masses have bounds \(C\ell_j^2q_{R_j}\), and neck masses are bounded by
+\[
+ C(\ell_e^2+z_e^2)q_{N_e}+Ck_e\ell_e^2D_{ej}q_{R_j}
+\]
+using \eqref{trace}, transverse Poincar\'e, and the one-dimensional estimate along the neck. These coefficients vanish uniformly on the tail, and finite pieces have Rellich compactness.
+
+The mixed form is the sum over necks of
+\(k_e(c_y-c_x)\overline{(m_{I_y}(v)-m_{I_x}(v))}\).
+In the split energy norms each of its two endpoint summands has rank one and norm at most \(\sqrt{k_eD_{ej}}\), by \eqref{trace} and \(m(v)=0\) in that room. Thus the mixed form is trace class in those norms. For clarity, let \(A_0=G\oplus A_{K_0}\) be the split operator and \(S=(A_0+1)^{-1/2}\). The pullback form \(q(T\cdot)+\|T\cdot\|^2\), sandwiched by \(S\), is \(I+C\) with \(C\) trace class, using also \(W-I\). It is boundedly positive invertible by form norm equivalence. Weak inversion and the unitary \(T W^{-1/2}\) represent the first resolvent as
+\[
+ W^{1/2}S(I+C)^{-1}SW^{1/2}.
+\]
+Its difference from \(S^2\) is trace class since \(W^{1/2}-I=(W-I)(W^{1/2}+I)^{-1}\). Weyl's and Kato--Rosenblum's theorems, applied to the first resolvent and the monotone change \(x\mapsto (1+x)^{-1}\), give the claimed essential spectrum and simple band of the host. This construction uses no unpublished host theorem.
+
+\section{An isolated-list array}
+For each \(i\) take \(\delta_i>0\) tending to zero so that the closed intervals \([\lambda_i-4\delta_i,\lambda_i+4\delta_i]\) are pairwise disjoint and contained in \((0,B)\). This is possible since each target is isolated. Let \(|s_i-\lambda_i|\leq\delta_i\). The upper halves of the successive cells on the right consist of a backbone rectangle of length \(4t_i\) and height \(h_i=t_i^4\) above the axis, a centered vertical stem of width \(w_i=s_it_i^3\) from \(y=0\) to \(y=t_i\), and a square of side \(t_i\) on top of the stem. Reflect across the axis. Adjacent backbones meet through their common open end interval; the unshared wall is boundary. The scale \(t_i\) will decrease sufficiently fast with \(\sum_i t_i<\infty\). Set the host's mouth half-width to \(h_1\). The array boundary is a simple closed curve after closing the left end, or joins the host's two walls when attached. Each cell outline is disjoint from all nonneighboring outlines; tail diameter and perimeter tend to zero, giving Jordan topology and finite length.
+
+\paragraph{Odd estimates.}
+Identify the odd part with the upper half with Dirichlet data on the axis. The local form on cell \(i\) is \(q_i\). Write \(t,h,w\) for \(t_i,h_i,w_i\). Let \(p_i\) be one on the square, linear from zero to one on the stem for \(h<y<t\), and zero elsewhere. Put \(\phi_i=p_i/\|p_i\|\), extended by zero. The supports are disjoint and \(d_i=q(\phi_i)=s_i+O(t_i^2)\), since \(q_i(p_i)=w/(t-h)\) and \(\|p_i\|^2=t^2+w(t-h)/3\). All constants are uniform over the parameter box.
+
+For a local \(v\), let \(m\) denote its square average, and \(m_y\) its stem-section average. Vertical Poincar\'e from the axis on the backbone and stem, and square Poincar\'e, give \(\|v\|_i^2-t^2|m|^2\leq C t^2q_i(v)\). The opening estimate by doubling square collars at the stem tip gives
+\(|m_t-m|\leq C(1+|\log t|)q_i(v)^{1/2}\).
+The bottom section satisfies \(|m_h|\leq(h/w)^{1/2}q_i(v)^{1/2}\). If \(v\perp\phi_i\), then \(|tm|\leq Ct\|v\|_i\), since the norm of the normalized stem part is \(O(t)\). Absorbing this term, and integrating the constant derivative of \(p_i\) between the two sections, yields
+\begin{align}
+ \|v\|_i^2 &\leq Ct_i^2 q_i(v),\nonumber\\
+ |q_i(\phi_i,v)|&=
+ \frac{w}{(t-h)\|p_i\|}\,|m_t-m_h|
+ \leq Ct_i(1+|\log t_i|)\,[q_i(v)+\|v\|_i^2]^{1/2}.
+ \label{oddestimate}
+\end{align}
+On subtracting the local \(\phi_i\) component of an arbitrary test vector, the second line bounds the residual of the Rayleigh value \(d_i\) in the full form dual norm by \(C t_i(1+|\log t_i|)\), with a constant uniform in \(i\). Let \(P\) project onto the closed span of the \(\phi_i\). It preserves the form domain by support disjointness and bounded \(d_i\). The host's odd bound and the first line of \eqref{oddestimate} ensure \(q(v)\geq 8(B+1)\|v\|^2\) on \(P^\perp\), provided the scales are small enough.
+
+\begin{lemma}\label{modes}
+Suppose \(q\) is a nonnegative closed form with operator \(A_-\), the orthonormal \(\phi_i\) have \(q\)-matrix \(d_i\delta_{ij}\) with \(d_i\leq B\), and \(P\) and its complement satisfy the preceding form-domain and high-energy bounds. For pairwise disjoint open intervals \(J_i\subset(0,B)\) containing \(d_i\), set \(\rho_i=\dist(d_i,\R\setminus J_i)\leq1\). Write \(R_i\) for the form-dual norm of \(q(\phi_i,\cdot)-d_i\langle\phi_i,\cdot\rangle\). If \(C_B\sum_i(R_i/\rho_i)^2<1/64\) for a sufficiently large \(C_B\), then the projections \(E_-(J_i)\) have rank one and their orthogonal sum is \(E_-([0,B])\).
+\end{lemma}
+\begin{proof}
+By the spectral theorem, \(R_i^2=\int |x-d_i|^2(1+x)^{-1}\,d\nu_i(x)\), where \(\nu_i\) is the spectral measure of \(\phi_i\). Off \(J_i\), \((1+x)/|x-d_i|^2\leq C_B/\rho_i^2\) (split at \(2B+2\)). The normalized projections \(v_i=E_-(J_i)\phi_i/\|E_-(J_i)\phi_i\|\) therefore exist, are orthogonal, and satisfy \(\sum_i\|v_i-\phi_i\|^2<1/32\). If a unit vector \(v\in E_-([0,B])H\) is orthogonal to all of them, then \(\|Pv\|^2<1/32\) and \(q((I-P)v)\leq 2q(v)+2q(Pv)\leq 2B+2B/32\), contradicting the high-energy bound. Thus the \(v_i\) span the low subspace. Disjoint spectral intervals then give the individual rank-one assertion.
+\end{proof}
+
+Choose \(t_i\) so that \(|d_i-s_i|<\delta_i/12\) and the above residual sum condition holds for \(J_i=(s_i-\delta_i/3,s_i+\delta_i/3)\), hence \(\rho_i\geq\delta_i/4\). These choices can be made simultaneously for the whole parameter box, and with \(h_1\leq \ell\). Write \(\mu_i(s)\) for the unique simple eigenvalue in \(J_i\) of the \emph{joined} odd operator. The fixed window \((\lambda_i-2\delta_i,\lambda_i+2\delta_i)\) contains exactly this eigenvalue and its endpoints stay away from the rest of the spectrum uniformly in \(s\), by the fourfold disjoint enlarged windows.
+
+The \(\mu_i\) are continuous on the box in the product topology. Indeed, in each cell use a piecewise linear horizontal change of coordinates moving the two stem walls, fixed outside a horizontal neighborhood of size four times the reference stem width centered on the stem. Use it at all heights, so it fixes the outer square walls and the interfaces between cells. These maps and inverses are uniformly bi-Lipschitz, and their Jacobians and pulled-back coefficients converge uniformly when the parameter vectors converge coordinatewise, by \(\delta_i\to0\) and \(a>0\). On the fixed form domain, write the pulled-back energy and squared norm as \(Q_s,M_s\). Uniform convergence of the coefficients and the inverse identity on the form Hilbert space imply norm continuity of the resolvent on the fixed space after the \(L^2\) mass identification. This uses multiplication by \(M_s^{1/2}\) on the exterior of the inverse, not on the form domain. The spectral projection for the isolated fixed window then gives continuity of \(\mu_i\). On the lower and upper faces in coordinate \(i\) the signs of \(\mu_i(s)-\lambda_i\) are negative and positive. With coordinates after \(n\) fixed, Poincar\'e--Miranda \cite{kulpa} sets the first \(n\) differences to zero. A convergent diagonal subsequence and continuity give one parameter vector setting all the differences to zero. Lemma~\ref{modes} identifies its entire low odd operator, not merely a list of eigenvectors in it.
+
+\section{Completion of the spectral statements}
+The compactness arguments below concern the array alone with a Neumann cut, or the joined odd operator. For the odd part, \eqref{oddestimate} gives a compact form embedding on \(P^\perp\) (tail bound and finite-piece Rellich, with compact odd host where present). In the equivalent split form norm, the mixed coupling to \(P\) is compact: the norm of its tail is bounded by \(C\sup_{i>N}t_i(1+|\log t_i|)\) by Cauchy--Schwarz and disjoint cells; the initial terms have finite rank. The weak inverse formula on a common form space gives compact first-resolvent difference from the sum of the diagonal part and the compact-resolvent complement. The essential spectrum is therefore \(K\), since \(d_i-\lambda_i\to0\). In the cut array Lemma~\ref{modes} also applies and gives pure point spectrum below \(B\); above \(B\) the odd spectrum is discrete. There is no odd absolutely continuous spectrum in the cut array.
+
+For the even cut array, replace \(p_i\) by a function equal to one in the square and the stem, and one in the middle of the backbone, decreasing linearly to zero before the two ends across intervals of length comparable to \(t_i\). The normalized mode has energy \(O(h_i/t_i^3)=O(t_i)\). For the square average \(m\), \(\|v-m\|_i^2\leq C t_i^2q_i(v)\). Here the square bound is ordinary Poincar\'e; along the stem use the derivative of its section average and the same tip-opening estimate, paying \(w_it_i(1+|\log t_i|)^2\) for the latter. In the backbone, the vertical average varies horizontally by at most \(C(t_i/h_i)^{1/2}q_i(v)^{1/2}\); its average over the stem foot differs from the top-stem average by at most \(C(t_i/w_i)^{1/2}q_i(v)^{1/2}\). Squaring and multiplying by backbone area \(4t_i h_i\), and adding the transverse Poincar\'e cost, yields the same bound. For a vector orthogonal to the normalized mode the bound also holds for \(\|v\|_i\), since the integral of the normalized mode is at least \(c_0t_i\) and the cell area is \(O(t_i^2)\). The mixed terms now have tail norm \(O(\sup_{i>N}\sqrt{t_i})\) by Cauchy--Schwarz. The same compact comparison gives even essential spectrum \(\{0\}\) in the cut array; it has no absolutely continuous part.
+
+Finally Lemma~\ref{seam} applies at the fixed left endpoint of the array. The cut direct sum has essential set \(\{0\}\cup K\cup[\alpha,\beta]=\{0\}\cup[\alpha,\beta]\) and the single absolutely continuous band of the host, so the joined operator has the same data. We did not use trace-class perturbation to assert the survival of eigenvalues: they were tuned in the joined odd operator.
+
+\paragraph{Relation to previous work and scope.}
+Hempel--Seco--Simon \cite{hss} realized arbitrary closed essential sets using singular domains. Hempel--Kriecherbauer--Plankensteiner \cite{hkp} already considered prescribed discrete and Cantor spectra of combs. Simon's bounded spiral \cite{simon} has a fixed, multiplicity-two absolutely continuous half-line. Cardone--Khrabustovskyi \cite[Theorem~5.1]{ck} prescribe a finite simple list below the essential threshold of an unbounded waveguide. The assertion here concerns an exact odd diagonal model with an arbitrary isolated list inside a prescribed positive simple absolutely continuous band of the full bounded Jordan-domain operator. This paper does not claim arbitrary measurable absolutely continuous support, nonisolated targets in \(D\), or smooth boundary.
+
+\begin{thebibliography}{9}
+\bibitem{hss} R. Hempel, L. A. Seco and B. Simon, The essential spectrum of Neumann Laplacians on some bounded singular domains, J. Funct. Anal. \textbf{102} (1991), 448--483. \url{https://authors.library.caltech.edu/records/jfx14-rqt98}
+\bibitem{hkp} R. Hempel, T. Kriecherbauer and P. Plankensteiner, Discrete and Cantor spectrum for Neumann Laplacians of combs, Math. Nachr. \textbf{188} (1997), 141--168. \url{https://doi.org/10.1002/mana.19971880109}
+\bibitem{simon} B. Simon, The Neumann Laplacian of a jelly roll, Proc. Amer. Math. Soc. \textbf{114} (1992), 783--785. \url{https://math.caltech.edu/SimonPapers/221.pdf}
+\bibitem{ck} G. Cardone and A. Khrabustovskyi, Spectrum of the Laplacian on a domain perturbed by small resonators, SIAM J. Math. Anal. (2023), arXiv:2203.01971. \url{https://arxiv.org/abs/2203.01971}
+\bibitem{kulpa} W. Kulpa, The Poincar\'e--Miranda theorem, Amer. Math. Monthly \textbf{104} (1997), 545--550. \url{https://doi.org/10.1080/00029890.1997.11990676}
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
