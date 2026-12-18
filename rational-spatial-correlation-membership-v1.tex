@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textwidth}{6.05in}
+\setlength{\oddsidemargin}{0.23in}
+\setlength{\evensidemargin}{0.23in}
+\setlength{\textheight}{8.55in}
+\setlength{\topmargin}{-0.35in}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\alg}{\mathbb R_{\mathrm{alg}}}
+\newcommand{\qs}{C_{\mathrm{qs}}}
+\newcommand{\qa}{C_{\mathrm{qa}}}\newcommand{\qi}{\mathbb Q(i)}
+\newcommand{\Tr}{\operatorname{Tr}}
+\title{Non-enumerability of rational spatial correlation membership\\in one fixed Bell scenario}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct one fixed finite bipartite Bell scenario in which exact membership for complete rational probability tables in the spatial quantum correlation set is not recursively enumerable. The hardness persists for inputs promised to lie in the closure of the finite-dimensional quantum set. Three marked probabilities read out two moments of a fixed trace-class operator presentation. A five-layer switching construction and rational finite-dimensional repairs preserve the prescribed exact zeros and both ratios. Every entry of the resulting table is rational, including untested question pairs.
+\end{abstract}
+
+Let $\alg=\overline{\mathbb Q}\cap\mathbb R$, with its usual effective representation. We use the exact spatial tensor-product model, not its closure. A normal state and local POVMs give the same correlations as a vector and local projective measurements: purify on one side, then dilate each local POVM using a common fixed ancillary input vector (the dilation can depend on the question). The converse is immediate. This is the model in \cite[Definition 3.1 and the following paragraph]{FMS}.
+
+\begin{theorem}\label{th:main}
+There exist fixed positive integers $n_A,n_B,m_A,m_B$ and a computable map from machine indices to complete rational tables in $\qa(n_A,n_B,m_A,m_B)$ whose value lies in $\qs$ exactly when the machine does not halt. In particular,
+\[
+ \{p\in\mathbb Q^{n_A n_B m_A m_B}:p\in\qs(n_A,n_B,m_A,m_B)\}
+\]
+is not recursively enumerable.
+\end{theorem}
+
+This also gives non-enumerability for real-algebraic input tables, by the effective inclusion $\mathbb Q\subseteq\alg$. Fu--Miller--Slofstra \cite[Sec.~1]{FMS} use the same spatial model and complete tables. Their recursive-enumerability statement for fixed-size real-algebraic spatial membership is incompatible with this conclusion. This does not affect their Theorem~1.1 on $\qa$ and $C_{\mathrm{qc}}$. No upper-bound classification of the rational language is claimed here.
+
+\section{The fixed trace-class source}
+A realization has a faithful trace-class density $h$ of trace one on a nonzero Hilbert space. Centralizer labels commute with $h$; lowering contractions $X_i$ satisfy $hX_i=X_i h/2$. The equations are rational and have at most two lowering symbols per monomial, counting adjoints. The supplement \texttt{source-generator.js} specifies every equation and the deterministic counter interpreter. The two commuting positive contractions $T,W$ are supported at the root projection $R$ and bounded by $R/3$.
+
+The main projection partition consists of $R$, two readout-ray types, the finite control states of a computation spine, a burst type, and a terminal leaf type. A control state is subdivided by disjoint projection partitions for its branch tests. There are slots for the spine and each ray, four for bursts and four for leaves. The domain $D_i$ of a slot is the sum of its assigned orthogonal pieces. The presentation imposes
+\[
+ X_i^*X_i=D_i,\qquad X_i^*X_j=0\ (i\ne j),\qquad
+ \sum_iX_iX_i^*=I-R.
+\]
+On a piece $L\le D_i$, the landing relation is $PX_iL=X_iL$ for the appropriate type $P$. An update is $AX_iL=X_iLB$, where $A$ is the new register and $B$ is an expression in the old registers. The root edge initializes counters to zero and its two input streams to $T,W$. A base-four digit $b=0,1$ is read on a piece $L$ by imposing $3(4Y-bI)L=S$, with positive-contraction slack $0\le S\le L$, and then writing $4Y-bI$. A natural counter $c$ has label value $C=2^{-c}$; the zero, one, and larger cases use $CL=L$, $CL=L/2$, $0\le CL\le L/4$ (or the two-way zero/positive version). Inequalities use supported positive-contraction slack. Reset, copy, increment, decrement and binary append use $1,C,C/2,2C,C^2,C^2/2$, respectively as applicable; decrement is guarded. Rejection continues silently forever.
+
+Every root has one spine and two ray children. The spine always continues. Before an emission write $N$ for the number of spine transitions after its initial vertex (absolute depth $N+1$) and $K$ for earlier emissions. The initial silent step ensures $N\ge K+1$ at each emission. The counters commute with the emission branch projections. On an emission piece $L$ the equation $C_N L=C_{\mathrm{credit}}C_K L/2$ and the zero/positive split determine a credit of $N-K-1$. Each emission makes four terminal children and, for positive credit, four burst children with decremented credit; each burst with positive remaining credit makes four more burst children, decreasing credit by one. Readout ray $j$ initializes $A_j$ to $T^j$ and follows $A_j\mapsto 2A_j-Z_j$ for a projection $Z_j$ supported on that ray. The source readout projections are $P_1=Z_1$ and $P_2=R+Z_2$.
+
+\begin{lemma}\label{lem:source}
+For each machine index $i$ one can compute $t=t_i\in\mathbb Q\cap[0,1/3]$ such that the source has a realization with
+\[
+ \Tr(hP_1)=t/5,\qquad \Tr(hP_2)=(1+t^2)/5
+\]
+if and only if machine $i$ never halts. In a yes instance there is a standard diagonal single-root realization with finite levels and density halving at each transition.
+\end{lemma}
+\begin{proof}
+Choose a joint eigenbasis of $h,T,W$ on $R$, with root weights $\lambda_\nu>0$ and inputs $t_\nu$. Each positive eigenspace of $h$ is finite dimensional. Each branch-test relation implies commutation of the tested register with its branch projection because its right side is self-adjoint. The scalar ranges of distinct branches are disjoint. On an emission piece the two positive counter eigenvalues determine credit. Hence the descendants of each root on the spine execute precisely the encoded classical instructions, without assuming all registers mutually commute.
+
+The descendants form an orthonormal basis. Common last slots may be cancelled by their domain isometries, distinct last slots have orthogonal ranges, and roots are perpendicular to nonzero-length descendants. For completeness, decompose a positive density eigenvector into its root part and the slot ranges. Pulling back range components doubles their eigenvalue, so the recursion terminates above $\|h\|$. There are no extra components. Per unit root weight, the root and three infinite chains contribute $4$. At an emission the terminal children contribute $2^{-N}$ and the $N-K-1$ layers of the burst contribute $2^{-N}(2^{N-K-1}-1)$. Their sum is $2^{-K-1}$. The total relative weight $m_\nu$ of a root is at most $5$, with equality exactly for infinitely many emissions. Thus $r=\sum_\nu\lambda_\nu\ge 1/5$.
+
+The incoming initial and continuation ranges on ray $j$ are orthogonal and exhaust the ray. For $a=\Tr(hA_j)$ and $z=\Tr(hZ_j)$, covariance and the isometries give $a=\Tr(hT^j)/2+(2a-z)/2$. Therefore $z=\Tr(hT^j)$, without a commutation hypothesis on $A_j,Z_j$. The marker equations now read $x=\sum_\nu\lambda_\nu t_\nu=t/5$ and $y=r+\sum_\nu\lambda_\nu t_\nu^2=(1+t^2)/5$. Cauchy--Schwarz yields
+\[
+ 0\ge r+x^2/r-y=(r-1/5)\bigl(1-t^2/(5r)\bigr).
+\]
+The last factor is positive, so $r=1/5$, all $m_\nu=5$, and every root has $t_\nu=t$.
+
+Encode a finite sequence by the binary integer with expansion $1\,0^{g_0}1\cdots0^{g_{k-1}}1$. Given $i$, effectively choose a three-counter program $e$ accepting only completed prefix codes made entirely of ones for which $i$ has not halted by the prefix length. This is a decidable test, and three-counter programs are universal \cite[Theorem~5.1]{FMS}; the instructions reduce to increments and zero-test/decrement as used in the supplement. That interpreter encodes each opcode and its two next addresses in unary fields from the least significant bit, with a highest-bit end sentinel. Take $t$ with base-four digits $1\,0^e1\,0^\infty$. The fixed spine reads $e$ from this prefix. If the first witness digit is 0, it requires a further 1 in the input to emit, which is impossible here. Otherwise it processes successive completed witness prefixes, emitting once per acceptance. Infinitely many all-one prefixes have unbounded lengths and require nonhalting. Conversely the witness $W=1/3$ supplies all-one prefixes for a nonhalting machine.
+
+The yes realization is the single-root tree with the specified register values and normalized density proportional to $2^{-\mathrm{depth}}$. Readout rays use a binary expansion of their initial register values and retain remainders in $[0,1]$. Each level is finite and the total relative weight is $5$.
+\end{proof}
+\section{The guarded finite game}
+Apply the nested compiler of Douglas--Mghirbi \cite[Theorem A.1]{DM} to this single presentation, keeping both conditional magic-square bridges. The input types and common density ratio are as required by that theorem. In the compiler's notation the source is extracted on $f$, of normalized mass $1/81$. Add ports for $P_j$ using the same parameter-binding construction \cite[Sec.~4.2.2]{DM}: if $u_j$ encodes $P_j$ on $f$ and equals the identity off $f$, the full-space reflection is $u_j+2f-2I$. Its yes effect is precisely $P_j$ extended by zero, hence $P_j\le f$.
+
+The complete modification is as follows. Matching an event means disallowing both kinds of disagreement with its indicator. A joint question is matched to each prescribed marginal by testing the corresponding outcome. Unspecified tests accept all outcomes.
+\begin{enumerate}
+\item Separate the compiler into a block $A$ for synchronized algebraic and Boolean-row tests, block $B$ for the inner bridge and its six frame refinements, and block $C$ for the outer bridge and its frame and transport-label refinements. Each bridge keeps all its contexts, bare signs, active/inactive answers, local parameter and graph ports, and local calibration and refinement rules \cite[Table~3 and Appendix A.2--A.3]{DM}. Duplicate each shared synchronized binary parameter, frame, activity or transport-label port into a copy at $A$ and one in the receiving block. Match the outer activity to the always-yes port at $A$. All mixed identifications use these ports; local bridge rules test their own copy, and all arithmetic identities remain at $A$.
+\item Introduce synchronized external binary questions $U,U_1,U_2,V$ with ports $f,P_1,P_2,f$ at $A$, respectively. For each port identification across blocks or to an external question use a private length-nine path, with eight synchronized binary relay questions and adjacent agreement in both orientations. Forbid $(U_j=1,U=0)$ in both orientations.
+\item Give each of $A,B,C$ and each relay a separate synchronized binary switch. External questions are always ON. Add an OFF answer to every guarded old question, distinct from the bridge's old inactive answer. Match non-OFF to the switch and keep each original local or relay test when both answers are non-OFF. Preserve synchrony of synchronized questions on the enlarged answer set and do not synchronize nonsynchronous signs.
+\item Add a synchronized joint question for each pair of distinct switches, and for every pair consisting of a synchronized old question and any switch (including joints for the exterior questions). Match their old marginals. For each bare sign question and switch add a new fine question with a switch bit. Match the bit to the relevant switch and the non-OFF coarse event to the sign's own bridge switch. Against the original opposite calibration context, opposite signs, and bridge activity, use the original sign rules on its coarse answer when both sides are non-OFF. Do this for both sign settings on each party's side. Retain the old frame and transport-label fine questions with their original coarse calibration and sharp label matching. Add no other fine-sign comparisons.
+\item For every switch $D_k$ forbid $(U=1,D_k=0)$ in the corresponding joint question against $V=1$, in both orientations.
+\end{enumerate}
+Every question pair can be sampled with positive weight. Pad by forbidden unused outcomes for a common answer alphabet, extending tables by zeros. The scenario is fixed, since the entire source presentation does not depend on $i$. A perfect table has zero probability on each forbidden entry. In one fixed orientation put $m_0=p(U=1,V=1)$ and $m_j=p(U_j=1,V=1)$ for $j=1,2$.
+
+\begin{lemma}\label{lem:sound}
+If a perfect spatial table has $m_0>0$ and $m_1/m_0=t/5$, $m_2/m_0=(1+t^2)/5$, its extracted source has the required moments of Lemma~\ref{lem:source}.
+\end{lemma}
+\begin{proof}
+Purify and pass to the faithful marginal supports. For matched effects $E,F$ with both disagreement expectations zero, their expectations and the expectation of $E\otimes F$ coincide, say with value $p$. Then
+\[
+ 0\le\|(E\otimes I-I\otimes F)\Omega\|^2
+     =\langle E^2\rangle+\langle F^2\rangle-2p\le0 .
+\]
+Faithfulness gives projectivity, the mirror equation, and commutation with the marginal density. The argument applies to each outcome. A joint effect is supported on each sharp marginal indicated by its outcome, and summing the other marginal identifies it as the product. Thus all switches commute with each other and with the synchronized old effects.
+
+For a nonsynchronous sign cut to its own switch's ON support, if nonzero: matching gives that the sum of ON effects is precisely this switch and each ON effect is supported there. On this cut, the calibration of the new fine signs fixes each retained answer and the sum of the plus/minus effects by matching against the original context and activity. For the two coarse sign effects $Q_\pm$ and the original opposite signs $F_\pm$, forbidden sign pairs give
+\[
+ (Q_a\otimes I)\Omega_{xy}=(I\otimes F_{\epsilon_{xy}a})\Omega_{xy},
+ \qquad \epsilon_{xy}=(-1)^{xy},
+\]
+on the two compressed sign supports: each wrong-sign product annihilates the compressed vector and the sums there are the two support projections. The original signs satisfy the same identity. The coefficient calculation in \cite[Lemma 4.1, Eq.~(13)]{DM} makes the compressed marginal faithful on its sign support, so the new coarse signs equal the old ones, as in \cite[Lemma 4.2]{DM}. The argument applies separately to each setting and side. Sharpness of the additional switch marginal now makes its fine effect a product, forcing the bare sign to commute with the switch on the ON support. OFF is deterministic, so commutation holds everywhere. The existing signs refined by frame or transport labels are product effects by the same coarse calibration and sharpness of the label marginal. They too commute with all switches; no pairwise commutation of different labels is required.
+
+Let $D$ be the product of all switches. The anchor tests give $U_j\le U$ and $U(I-D_k)V=0$: move the opposite synchronized projection using its mirror relation and use faithfulness to cancel the state. Thus $UV=DUV$ and $U_jV=DU_jV$. This does not require $U$ and $V$ themselves to commute. Since $m_0>0$, $D$ cuts out a nonzero normalized state. All original effects preserve the cut, every relay is ON, and the common ports and original nested compiler rules are restored. Apply \cite[Appendix A.4--A.5]{DM}. The extracted $f$ has mass $1/81$, and on this cut the anchors are $U=V=f$, $U_j=P_j$. All three markers therefore share a common positive factor (the cut's weight divided by 81), and their ratios give the two traces required.
+\end{proof}
+\section{Making every entry rational}\label{sec:rat}
+For a yes instance extend the standard single-root model as in \cite[Appendix A.6]{DM} and set all switches ON, giving a complete table $q$ with three markers $(1/81,t/405,(1+t^2)/405)$. The marginal is the source density tensored with a fixed scaffold: two factors of $\operatorname{diag}(1,2,2,2,2)/9$ in Eq.~(128) and finite frame and row ancillas. The inner bridge is inactive off outer index zero. Its six refinements use the separate frame. Eq.~(120) becomes $I_{\rm out}\otimes\widehat U_k$ on the standard extension, so the outer transport graph labels have form $I_{\rm out}\otimes L_k$ with $L_k$ centralizing the spectator density. The bare outer measurements act on the outer factor alone, and actual joint products implement the refinements.
+
+The accepting witness $W=1/3$ and input $t=t_i$ are rational. In the standard tree every diagonal register, including binary-ray remainders and branch slacks, then has rational entries. Its projection labels are diagonal and its shifts are partial permutations. A fixed maximally entangled four-dimensional ancilla makes it possible to choose rational complex coefficient matrices for the centralizer encodings in Appendix A.6 of \cite{DM}. Indeed, for a rational scalar $c\in[0,1]$, write $c(1-c)=\sum_{j=1}^{4}v_j^2$ with rational $v_j$, by applying the four-square theorem to the product of numerator and denominator. Choose four anticommuting Hermitian reflections $\Gamma_j$ from $X\otimes I,Y\otimes I,Z\otimes X,Z\otimes Y$. Then
+\[
+ U_c=(2c-1)I+2i\sum_j v_j\Gamma_j,\qquad
+ (2I+U_c+U_c^*)/4=cI .
+\]
+This is unitary, since the square of $\sum_jv_j\Gamma_j$ is $c(1-c)I$. Use it separately on each diagonal coordinate. A supported partial permutation has a signed-average decomposition into two unitaries $V(P\pm i(I-P))$, where $P$ is its domain projection and $V$ a permutation extension on each finite density eigenspace, within the designated support when there is one. Reflection encodings of projections already have entries in $\qi$. Use the same choices in all transported copies. The frame and parameter projections, graph and product triangles, and Boolean row projections in \cite[Secs.~4.2--4.3]{DM} are rational matrix operations on these choices; in particular the $j,k$ block of the row projection is $\chi(j)\chi(k)V_jV_k^*/d$, not a column amplitude with a radical. Thus all synchronized measurements and their copies have matrices over $\qi$.
+
+Let $\mathcal F$ be the complete finite-dimensional perfect tables with all markers zero and all entries rational. We claim that, in the full ambient space $\mathbb R^M$ of joint probability coordinates,
+\begin{equation}\label{eq:aff}
+ q-r(t)\in \operatorname{aff}_{\mathbb R}\mathcal F
+ \quad\text{for a fixed rational-coefficient polynomial }r(t)\in\mathbb R^M.
+\end{equation}
+For each $J\subseteq[5]$ switch OFF positions $J$ along every private path, counting positions from the $A$ end, with other switches ON. Define $f(J)$ by keeping the all-ON effects on live path segments, using deterministic OFF answers where required, and setting appended switch bits by the mask. Keep the exterior effects unchanged. Each probability coordinate is the evaluation of a multilinear polynomial of degree at most four in the five layer switches. A local guarded original question uses at most one indicator, a refinement with a switch uses at most two, and a two-switch question uses at most two; the old label refinements are fixed operators and add no switch variables. Multiplying the indicators of the two parties and restricting to the Boolean cube gives the degree bound. Taking the fifth mixed difference yields
+\begin{equation}\label{eq:int}
+ q=f(\varnothing)=\sum_{\varnothing\ne J\subseteq[5]}(-1)^{|J|+1}f(J).
+\end{equation}
+
+Fix $J\ne\varnothing$. For $(\alpha,\beta)=(1,0),(0,1),(0,0)$ define $g_{\alpha\beta}(J)$ by setting $U,U_1,U_2,V$ to $\alpha f,\alpha P_1,\alpha P_2,\beta f$ in the standard model. Each live segment copies its endpoint if joined to one, and copies its $A$ port if joined to neither. Since each path is cut, no live segment contains both endpoints. External inclusions and all anchor tests hold because $P_j\le f$ and $\alpha\beta=0$.
+
+Each $g_{\alpha\beta}(J)$ is a limit of \emph{exact} tables in $\mathcal F$. Truncate the source at finite depth, retain all scaffold factors and normalize the Schmidt vector. The truncation commutes with the full and spectator densities. The following repairs preserve the tests at each finite stage.
+\begin{itemize}
+\item In $A$ the standard synchronized effects preserve the full density eigenspaces. Keep their representation on wholly retained eigenspaces. Choose one fixed nonzero full eigenspace of the standard model as a reference finite perfect $A$ representation, on which the marginal is scalar and the port inclusions hold. Amplify the truncated system throughout by the dimension of this representation, using identity copies and a maximally entangled auxiliary pair. On each partially retained full eigenspace substitute copies of the reference $A$ representation, possible by divisibility. Keep its marginal scalar on that block.
+\item In $B$ keep the bare scaffold and frame effects. In $C$ keep the outer bare scaffold and frame effects; for transport labels keep $L_k$ on wholly retained spectator eigenspaces and use zero on the partially retained ones. The new projections still commute with the bare outer effects, since they act on the spectator alone. Use actual joint products for the refinements. The labels' algebraic graph identities are imposed in $A$, not at disconnected $C$ ports.
+\item On the live segments copy the actual repaired ports of their respective endpoints as above, with the exterior choices made using the repaired $A$ effects. Detached segments also copy the repaired $A$ ports. Preserve all deterministic switch bits. This makes every adjacent ON agreement and every anchor zero exact without a common repair across two cut endpoints.
+\end{itemize}
+To check that each repaired table belongs to $\mathcal F$, work in the common Schmidt basis. The truncated Schmidt squares $\lambda_u$ are rational: before renormalization they are dyadic source weights times fixed rational scaffold weights, with a rational normalization on a finite cut. In the Born sum a term at $(u,v)$ is $\sqrt{\lambda_u\lambda_v}\,E_{uv}F_{uv}$. For synchronized effects and the within-equal-density parts of the bare sign effects (including retained triples), all coefficients belong to $\qi$. They contribute only at equal Schmidt squares; the factor $\sqrt{\lambda_u\lambda_v}$ is then rational. The real canonical sign projections of \cite[Lemma 4.1 and Appendix A.6]{DM} have selected Alice directions $c_0=u_{00},c_1=u_{01}$ and Bob directions $r_y=(u_{00}+(-1)^y u_{01})/\sqrt 2$. Their flag-to-magic matrix entries on Alice are rational and on Bob are rational multiples of $1/\sqrt 2$. Their flag and magic diagonal blocks are rational, including the $r_y$ projection. For an outer refinement, multiplication by a spectator label (or its complement) preserves this classification, since the label acts as the identity on the outer coordinate and preserves the spectator density. The separate frame does the same for inner refinements; the repaired spectator labels, deterministic switches, and OFF effects introduce no other coefficients.
+
+It follows that when the two cross-density entries belong to the same bridge, the Schmidt factor is $\sqrt 2\min(\lambda_u,\lambda_v)$ and cancels Bob's $1/\sqrt 2$. When they belong to distinct bridges the contribution is zero: an inner cross-density entry fixes outer index zero, whereas an outer cross-density entry changes the outer index. These cases exhaust the contributions, even for two questions which are never compared by a rule. Every summand is in $\qi$, and the probability being real, it is rational. No rounding of any entry or forbidden zero is used.
+
+A positive full or spectator eigenspace is finite and eventually wholly retained: the scaffold is finite and the source has finitely many vectors per depth with density halving at each step. The bounded effects converge strongly on finite Schmidt supports, and the truncated normalized states converge in norm. This gives convergence of every probability, tested or untested. Thus $g_{\alpha\beta}(J)\in\overline{\mathcal F}\subseteq\operatorname{aff}_{\mathbb R}\mathcal F$.
+
+The same endpoint prescription at $(1,1)$ gives $g_{11}(J)=f(J)$, because the standard endpoint effects agree along each path before making any cut. Each coordinate of
+\[
+ e_J=g_{11}(J)-g_{10}(J)-g_{01}(J)+g_{00}(J)
+\]
+vanishes unless one side depends on $\alpha$ and the other depends on $\beta$. Such a dependence is only at an exterior question or a live segment joined to it. Modulo its sign and any deterministic added switch indicator, the change is $f,P_1$ or $P_2$ on the $\alpha$ side, and $f$ on the $\beta$ side. The mixed difference is consequently a signed one of the three rational markers, or zero. No degree bound on path connectivity as a function of $J$ is used here. Substitute $f(J)=g_{10}(J)+g_{01}(J)-g_{00}(J)+e_J$ into \eqref{eq:int}. The $g$ coefficients sum to 1, and the signed coordinate patterns of the $e_J$ depend only on the masks and the fixed question pair, not on the source. Hence their alternating sum is a fixed linear combination of $1/81,t/405,(1+t^2)/405$ with integer vector coefficients. This is $r(t)$ and proves \eqref{eq:aff}.
+
+\section{One fixed rational reduction}
+Choose an affine basis $h_1,\ldots,h_s$ of $\operatorname{aff}_{\mathbb R}\mathcal F$ from $\mathcal F$ itself. Write $q-r(t)=\sum_j a_j h_j$ with $\sum_j a_j=1$. The affine coordinate functions are bounded on this bounded set of $q-r(t)$: $q$ has all entries in $[0,1]$ and $0\le t\le 1/3$. Fix one sufficiently small positive rational $\varepsilon$ so that $1/s-\varepsilon a_j\ge0$ for all these tables. Set
+\[
+ z(t)=\frac{1}{s}\sum_j h_j+\varepsilon r(t)
+     =\varepsilon q+\sum_j(1/s-\varepsilon a_j)h_j
+\]
+where the second equality is used on accepting inputs. The first formula uses only finitely many fixed rational constants and rational operations on $t$. It defines a computable map; the numerical basis has not been extracted. The second shows membership in $\qs$ on nonhalting inputs, by convexity using orthogonal sums, and proves the exact rejected zeros and the three markers scaled by $\varepsilon$.
+
+For any $t_i$, let $t_{i,l}$ be the same base-four input with a single extra 1 at a position $l$ after the second delimiter, all other trailing digits zero. With $W=0$, the interpreter scans for and finds that extra 1, then emits on every subsequent step. Thus its standard rational-register single-root model has the same marker formulas with $t_{i,l}$ in place of $t_i$. The entire rational repair and the same boundedness argument apply to these inputs too; choose the fixed $\varepsilon$ for their union with the nonhalting family above. Therefore $z(t_{i,l})\in\qs$ and $z(t_{i,l})\to z(t_i)$. The closure of $\qs$ equals $\qa$, since any spatial table is approximated by finite Schmidt truncation and compression of the finitely many local POVMs. So all outputs belong to $\qa$ and retain the prescribed zeros and marker ratios by continuity, with $m_0=\varepsilon/81>0$. If $z(t_i)\in\qs$, Lemmas~\ref{lem:sound} and \ref{lem:source} force machine $i$ not to halt. A recognizer, even just correct on the promised inputs, would therefore recognize nonhalting.
+
+\begin{thebibliography}{9}
+\bibitem{DM} S.~Douglas and N.~Mghirbi, \emph{A trace costs one quantifier: the exact complexity of perfect play in nonlocal games}, \href{https://arxiv.org/abs/2611.10481v1}{arXiv:2611.10481v1}, 2026.
+\bibitem{FMS} H.~Fu, C.~A.~Miller and W.~Slofstra, \emph{The membership problem for constant-sized quantum correlations is undecidable}, Comm.\ Math.\ Phys.\ \textbf{406} (2025), 96; \href{https://arxiv.org/abs/2101.11087v5}{arXiv:2101.11087v5}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

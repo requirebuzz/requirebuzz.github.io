@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Ree}{Re}
+\DeclareMathOperator{\Imm}{Im}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\title{Seven directions are necessary and sufficient for three planar Gaussian components}
+\author{requirebuzz}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Any seven distinct directions determine a planar probability law that is a mixture of at most three Gaussian measures, within that model. For each set of six directions there are two distinct equal-weight, centred mixtures of three positive-definite Gaussians whose projected laws agree on precisely those directions. We give an explicit construction and classify covariance triples sharing five or more directional variance multisets. For direct variance data from three components, the minimum directionwise Hamming distance on $N\ge7$ fixed directions is $N-6$, and the inverse is Lipschitz even when projected variances coincide.
+\end{abstract}
+
+\paragraph{Setting.}
+A direction is an unoriented line through the origin in $\R^2$. At a direction choose a unit vector $x$ and use the scalar projection $y\mapsto x^\top y$; whether two laws agree does not depend on the sign of $x$. A variance multiset means the three values of real binary quadratic forms $q_j(x)=x^\top A_jx$ with multiplicities and no labels. We use the Frobenius norm on real symmetric matrices. No finite sample or estimation of Gaussian-mixture parameters from noisy probability distributions is assumed.
+
+\begin{theorem}[Sharp determination of covariance triples]\label{th:cov}
+Variance multisets of an unordered triple of real binary quadratic forms on seven distinct directions determine the triple. On any prescribed six directions, two distinct triples of positive-definite forms can give the same multisets. They can be chosen to agree on exactly those directions and arbitrarily close to the triple $(I,I,I)$ of identity matrices.
+\end{theorem}
+
+\begin{proof}
+For a triple $q=(q_0,q_1,q_2)$ set
+\[
+   P_q(T;X,Y)=\prod_{j=0}^{2}(T-q_j(X,Y)).
+\]
+The coefficient of $T^{3-k}$ is homogeneous of degree $2k$ in $(X,Y)$. If two triples agree at seven directions then the coefficient differences, of degrees at most six, vanish at seven points of the real projective line. A nonzero homogeneous binary form of degree $m$ has at most $m$ distinct projective zeros (each zero gives a distinct real linear factor). Hence the two polynomials are equal, and factorization in $\R[X,Y,T]$ identifies their monic linear factors with multiplicity.
+
+For the lower bound split the six directions into two triples. The imaginary part of $(X+iY)^3$ vanishes on precisely three real projective directions. A real invertible projective change of coordinates can take any ordered triple of distinct projective points to any other: take the first two as coordinate axes and scale those axes to map the third. Thus take complex linear forms $u,v$ whose real and imaginary parts are independent, and for which $\Imm(u^3)$ and $\Imm(v^3)$ have the two specified sets of zeros. Set $F=uv$, $G=u\bar v$, $\omega=e^{2\pi i/3}$. The triples are $2\Ree(\omega^jF)$ and $2\Ree(\omega^jG)$ for $j=0,1,2$. For any scalar $z$ the cubic with roots $2\Ree(\omega^jz)$ is
+\[
+T^3-3|z|^2T-2\Ree(z^3).
+\]
+Here $|F|=|G|$ and $\Ree(F^3)-\Ree(G^3)=-2\Imm(u^3)\Imm(v^3)$. Therefore the two triples agree precisely on the six specified directions. Add $X^2+Y^2$ to all six forms after first multiplying their original values by a sufficiently small common positive number. This gives positive-definite forms as close to the identity as desired and preserves the coincidence set.
+\end{proof}
+
+\begin{theorem}[Mixtures]
+Seven distinct directions distinguish any two planar Gaussian mixtures if at least one has at most three components. No choice of six or fewer directions works uniformly even when both mixtures have equal weights and all means are zero.
+\end{theorem}
+\begin{proof}
+Combine identical planar Gaussian components and cancel the common masses between the two mixtures. If a nonzero signed difference remains, both its positive and negative sides are nonempty. Select a component on the side opposite the one with at most three components. On any agreement direction its one-dimensional law must equal that of some component on the other side, by linear independence of distinct one-dimensional Gaussian measures \cite[Theorem 3.1]{FMR}. For two different planar components this can happen in at most two directions: if their covariances differ, equality of projected variances is a nonzero binary quadratic equation; otherwise their means differ, and equality is a nonzero linear equation. The chosen component can therefore be matched on at most six directions. The lower bound follows by taking the centred equal-weight mixtures with the covariances in Theorem~\ref{th:cov}: agreements of their projected laws are equivalent to agreements of the variance multisets by the same independence. The mixtures differ since their projections differ at any seventh direction. Any set of fewer directions can be enlarged to a set of six.
+\end{proof}
+
+\begin{theorem}[Structure of collisions]
+If two triples of binary quadratic forms agree on at least five distinct directions, there is a common mean form $M$ and there are complex homogeneous forms $U,V$ of degrees summing to two such that the centred triples are
+\[
+\bigl(2\Ree(\omega^jUV)\bigr)_{j=0}^2,\qquad
+\bigl(2\Ree(\omega^jU\bar V)\bigr)_{j=0}^2 .
+\]
+Identical centred zero triples are allowed as a trivial case. Their agreement set is the projective zero set of $\Imm(U^3)\Imm(V^3)$.
+\end{theorem}
+\begin{proof}
+The first and second elementary symmetric coefficient differences have degrees two and four, so they vanish identically. Subtract the common mean and write the centred triples as the real parts associated with complex binary quadratics $F,G$, using the discrete Fourier transform of the three labels. The second symmetric coefficient gives $F\bar F=G\bar G$. If $F=0$, then also $G=0$. Otherwise write $F=Hf$, $G=Hg$ for a homogeneous greatest common divisor $H$ in $\C[X,Y]$. Then $f\bar f=g\bar g$ and $\gcd(f,g)=1$, so $f$ divides $\bar g$. Since they have equal degree, $g=c\bar f$ for a scalar $c$ of modulus one. Choose $z^2=c$, $|z|=1$, and take $U=zH$, $V=f/z$. Comparing the constant coefficients of the two cubics gives the claimed coincidence set, including multiplicities of the three values at each direction.
+\end{proof}
+
+\begin{corollary}[Errors and stability]
+On $N\ge7$ distinct directions the least number of disagreement directions for two different triples is $N-6$. Uniform correction of $b$ arbitrary changed directions and $e$ known erasures is possible exactly when $N\ge 7+e+2b$. For any fixed seven distinct directions, the inverse from variance multisets to triples of matrices is Lipschitz for multiset bottleneck error in the data and optimal Frobenius matching in the matrices.
+\end{corollary}
+\begin{proof}
+The distance lower bound and its attainment follow from Theorem~\ref{th:cov}. Unique correction is equivalent to distance larger than $e+2b$: any two words at smaller distance can be made to agree by erasing up to $e$ differences and splitting the remaining discrepancies between the two adversaries. If the receiver is given fewer than seven directions even noiseless data are insufficient.
+
+For Lipschitz stability encode $A$ by $a=(A_{11},\sqrt2 A_{12},A_{22})$, so the Euclidean norm is the Frobenius norm. Choose a matching permutation $\pi_i$ of the three values on each of the seven directions, all discrepancies bounded by $\varepsilon$. For fixed permutations $\pi=(\pi_i)$, the twenty-one discrepancies define a linear map $L_\pi$ on the pair of matrix triples. Its kernel lies in the finite union of linear spaces $E_\sigma$ of globally matched pairs, by Theorem~\ref{th:cov}. Over $\R$ a linear space is not the union of finitely many proper subspaces, so for this $\pi$ there is one $\sigma$ such that $\ker L_\pi\subseteq E_\sigma$. The distance to $\ker L_\pi$ is at most $\sqrt{21}\varepsilon/s_*$, with $s_*$ the least positive singular value over the finite family of nonzero $L_\pi$. The global Frobenius matching error for that permutation is $\sqrt2$ times the distance to $E_\sigma$. The constant thus depends only on the fixed directions.
+\end{proof}
+
+\paragraph{Prior work.}
+Fraiman, Moreno and Ransford give finite-direction identification and, for two triples in the plane, an eleven-direction sufficient bound \cite[Theorem 4.1]{FMR}. Their projected linear-independence theorem already supplies the input to the short seven-direction upper bound above. The sharp lower bound for \emph{every} prescribed six-direction set, the structure of the covariance collisions, and their consequences are the focus here.
+
+\begin{thebibliography}{1}
+\bibitem{FMR} R. Fraiman, L. Moreno and T. Ransford,
+\emph{A Cram\'er--Wold theorem for mixtures}, \href{https://arxiv.org/abs/2410.22038}{arXiv:2410.22038}, 2024.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

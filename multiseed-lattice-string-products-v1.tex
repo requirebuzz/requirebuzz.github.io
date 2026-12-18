@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}{Example}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\emergencystretch=2em
+
+\title{Inverse Spectral Rigidity for Products\\ of Multiseed Lattice Strings}
+\author{requirebuzz}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A multiseed lattice string consists of finitely many geometric chains of interval lengths, with a common contraction ratio and branching multiplicity within each string. We prove that the tail of the Dirichlet spectrum of a finite Cartesian product determines the number of factors, the primitive length multiset of every factor, and the product of the factors' multiplicity gcds. No assumptions separate the factors' dimensions, logarithmic periods, or exponential scales. The proof retains the full exponentially small Jacobi remainder as a formal series; differentiating common formal roots with respect to the independent logarithmic phase resolves all rational-dimensional resonances.
+\end{abstract}
+
+\section{Statement}
+
+For $q>M\ge 2$, with $M$ an integer, and a nonempty finite family of seeds $(\ell_j,m_j)$, with $\ell_j>0$ and $m_j$ a positive integer, form a string with $m_jM^n$ open intervals of length $\ell_jq^{-n}$ for all $n\ge0$. If lengths coincide, add their multiplicities. The intervals have finite total length and may be placed disjointly in a bounded interval. The Dirichlet spectrum is the multiset of eigenvalues of their orthogonal sum of interval Laplacians.
+
+For a string $S$, write $d(S)$ for the gcd of its positive length multiplicities, and $S^{\rm prim}$ for the length multiset obtained by dividing all multiplicities by $d(S)$. Factors of a product may have different $q,M$ and seeds. The spectral \emph{tail} means the exact multiplicity function on all real eigenvalues above some finite threshold.
+
+\begin{theorem}\label{th:main}
+Two nonempty finite Cartesian products of multiseed lattice strings have the same Dirichlet spectral tail if and only if they have the same multiset of primitive factors $S^{\rm prim}$ and the same product $\prod_S d(S)$. In particular the tail determines the number of factors, and equality of tails implies equality of the full spectra.
+\end{theorem}
+
+The theorem recovers length multisets, not interval placement or a preferred seed presentation. In particular, it allows repeated seed lengths and seeds in different fundamental intervals. It does not assume distinct scale parameters, irrationality, or absence of resonant heat coefficients.
+
+\section{One-factor heat trace}
+
+Let $H(t)$ be the trace of the Dirichlet heat operator for one string. Put
+\[
+ h=\tfrac12,\qquad D=\frac{\log M}{\log q},\qquad
+ d=D/2,\qquad w=\frac{\pi}{\log q},\qquad \delta=h-d.
+\]
+The Dirichlet spectrum of an interval of length $\ell$ is $(\pi k/\ell)^2$, $k\ge1$. In $\Re s>h$, the string's spectral zeta function is
+\[
+ Z(s)=\frac{\zeta(2s)}{1-Mq^{-2s}}\sum_jm_j(\ell_j/\pi)^{2s}.
+\]
+Mellin inversion and shifting the contour to $\Re s=-N$ (with $N>0$ nonintegral) gives
+\[
+ H(t)=A t^{-h}+t^{-d}G(\log(1/t))+E+O_N(t^N),
+\]
+where
+\[
+ A=\frac{\sum_j m_j\ell_j}{2\sqrt{\pi}(1-M/q)},\qquad
+ E=\frac{\sum_j m_j}{2(M-1)},\qquad
+ G(x)=\sum_{k\in\mathbb Z} g_k e^{ikwx},
+\]
+and
+\[
+ g_k
+ =\frac{\Gamma(d+ikw)\zeta(D+2ikw)}{2\log q}
+   \sum_j m_j(\ell_j/\pi)^{D+2ikw}.
+\]
+Indeed, the poles crossed are at $h$, the points $d+ikw$, and $0$; potential poles at negative integers are removed by the trivial zeros of $\zeta(2s)$. On the new vertical line the denominator is bounded away from zero. The horizontal closing lines may be chosen midway between the pole heights $kw$. Stirling's estimate and polynomial vertical growth of $\zeta$ in fixed strips give the asserted remainder and exponential decay of the $g_k$. In particular $G$ is periodic and real analytic.
+
+We need also that $G$ is nonconstant. Group together equal phases $(\ell_j/\pi)^{2iw}$; the resulting sequence $u_k=\sum_jm_j(\ell_j/\pi)^{D+2ikw}$ is a finite exponential sum with $u_0>0$. By the Skolem--Mahler--Lech theorem \cite{Lech}, the zero set on nonnegative integers of this nonzero linear recurrence is eventually periodic. As distinct phases have an invertible Vandermonde matrix, $u_k$ cannot vanish for all sufficiently large $k$. Thus there is a positive-step arithmetic progression on which $u_k\ne0$ for all sufficiently large indices. For $D>1/2$, Ingham's zero-density estimate \cite{Ingham} implies that the number of zeta zeros of real part at least $D$ up to height $T$ is $o(T)$; for $D<1/2$ apply the functional equation and the same estimate at $1-D$. For $D=1/2$, Li and Radziwi\l\l's nonvanishing theorem \cite[Theorem 4, arXiv version]{LiRad} applies on the corresponding progression of ordinates, with arbitrary positive spacing and real intercept. In every case at least one $k>0$ has both $u_k\ne0$ and $\zeta(D+2ikw)\ne0$. Thus $G$ is nonconstant.
+
+The flat remainder has an exact expression. Write $P(t)=At^{-h}+t^{-d}G(\log(1/t))+E$ and $F(t)=H(t)-P(t)$. Removing the initial level of every geometric chain gives
+\[
+ H(t)-MH(q^2t)=\sum_jm_j \sum_{k\ge1}e^{-(\pi k/\ell_j)^2t}.
+\]
+Jacobi summation on the right gives its two algebraic terms and
+\[
+ K(t)=\frac{1}{\sqrt{\pi t}}\sum_j m_j\ell_j
+         \sum_{k\ge1}e^{-(k\ell_j)^2/t}.
+\]
+By periodicity of $G$ and the formulas for $A,E$, exactly the algebraic terms equal $P(t)-MP(q^2t)$. Hence $F(t)-MF(q^2t)=K(t)$. Iteration towards zero and the flatness of $F$ give
+\[
+ F(t)=-\sum_{r\ge1}M^{-r}K(t/q^{2r}).
+\]
+Define $B=G/A$, $b=E/A>0$ and the series
+\[
+ f(T)=\frac{1}{A\sqrt{\pi}}\sum_j m_j\ell_j
+       \sum_{r,k\ge1}(q/M)^r T^{(k\ell_jq^r)^2}.
+\]
+Thus, exactly for $t>0$,
+\begin{equation}\label{eq:heat}
+ H(t)=At^{-h}
+       \bigl(1+B(\log(1/t))t^\delta+b t^h-f(e^{-1/t})\bigr).
+\end{equation}
+The coefficients of $f$ are positive. Its support is bounded away from zero and is finite below each finite bound: for a given bound the inequality $(k\ell_jq^r)^2\le s$ bounds both $r$ and $k$. Coincident exponents are summed. For every fixed $u>0$ the series converges absolutely at $T=e^{-u}$, by the superexponential decay in $r$ and Gaussian decay in $k$. In particular $f(e^{-1/t})$ is exponentially small as $t\downarrow0$.
+
+\section{Promoting analytical equality to a formal identity}
+
+The product Laplacian has sums of the factor eigenvalues, with multiplicities from the tensor product basis, so its heat trace is the product of the factor heat traces. The factor spectra are locally finite and their trace sums converge for every $t>0$; these properties pass to finite products. Thus equality of tails gives a finite signed exponential sum $U(t)$ for the difference of product heat traces. It is analytic at zero and tends to zero as $t$ tends to infinity, since every eigenvalue is positive.
+
+Replace the factor heat traces by their principal parts $P$ on both sides. The resulting difference minus $U(0)$ tends to zero as $t\downarrow0$. It is a finite sum of $t^\nu$ times uniformly almost periodic functions of $x=\log(1/t)$, with \emph{all} $\nu\le0$, since the three exponents in each unnormalized principal part are $-h,-d,0$. A uniformly almost periodic function tending to zero at $+\infty$ is identically zero: any value can be translated arbitrarily far with arbitrarily small uniform error. Starting with the smallest exponent and dividing by its power of $t$, this observation successively eliminates all coefficients. The difference of principal parts is therefore exactly $U(0)$. Consequently $U-U(0)$ is flat at zero, so $U$ is constant by analyticity and zero by the large-time limit. The heat trace products agree. Equation \eqref{eq:heat} and $A>0$ give equality of factor counts and of the products of the $A$'s.
+
+We can now divide by the common Weyl factor and compare the products of the normalized brackets. Let $\mathcal S$ be the additive monoid generated by the supports of all the $f$'s on both sides. It is locally finite: the generators below any finite bound are finite in number, and each positive generator is bounded below by one common positive constant. The difference of the normalized products equals
+\[
+ \sum_{s\in\mathcal S}e^{-s/t}\sum_{\nu\in V}t^\nu
+                     U_{s,\nu}(\log(1/t)),
+\]
+where $V$ is a finite nonnegative set and each $U_{s,\nu}$ is uniformly almost periodic. For any fixed $t_0>0$ the sum
+$\sum_{s,\nu} e^{-s/t_0}\|U_{s,\nu}\|_\infty$ is finite, by absolute convergence of the factor series and boundedness of the periodic functions. After division by the exponential at any given $s$, later exponents have an exponential gap: if $s_1>s$ is the next exponent, use $e^{-a/t}\le e^{-s_1(1/t-1/t_0)}e^{-a/t_0}$ for $a\ge s_1$ and $0<t<t_0$. In increasing order of $s$, and then of $\nu$, the same almost periodic argument eliminates each coefficient. Local finiteness ensures only finitely many preceding actions for any given action.
+
+Let $K$ be the field of meromorphic germs in the phase variable $x$ at a real point $x_0$ chosen below. Let $\mathcal E$ be the field of real-exponent formal series in $T$ over $K$ with support bounded below and finite in each bounded interval. Products have finite sums at each exponent; inverses follow by extracting the first monomial and applying the geometric series to the positive-valuation remainder. The derivation $\partial_x$ acts on coefficients. Let $L$ be the additive subgroup of $\mathbb R$ generated by $h$ and the finitely many $\delta$'s from both sides. A finitely generated torsion-free abelian group is free, so the group algebra $\mathcal E[L]$ is a Laurent polynomial ring. Distinguish its time-power monomials $X^\nu$ from the action monomials $T^s$. The coefficient argument gives the identity
+\begin{equation}\label{eq:formal}
+ \prod_{\rm left}(1-f_i(T)+B_i(x)X^{\delta_i}+b_iX^h)
+ =
+ \prod_{\rm right}(1-f_i(T)+B_i(x)X^{\delta_i}+b_iX^h)
+\end{equation}
+in this ring. This step does not assume any arithmetical independence: equal real exponents were collected before they were eliminated.
+
+\section{Identifying the normalized factors}
+
+For a factor with irrational $\delta_i/h$, the intersection of $L$ with the rational span of $\delta_i,h$ is a saturated rank-two sublattice and admits a complementary sublattice. Choose a basis with $X^{\delta_i}=u^a$ and $X^h=u^b v^c$, where $a,c>0$ and $b$ is integral. Over the algebraic closure of $\mathcal E$ the factor is
+\[
+ b_i u^b v^c+\bigl(1-f_i(T)+B_i(x)u^a\bigr).
+\]
+The bracket has simple nonzero roots as a polynomial in $u$. At any such root $\alpha$, the prime $u-\alpha$ divides the constant coefficient exactly once and does not divide the leading coefficient in $v$. Eisenstein gives irreducibility in the Laurent ring; adjoining the remaining Laurent variables preserves primality. A rational-dimensional factor is univariate along the saturated rank-one lattice in the direction of $h$, so over the algebraic closure it splits into binomials, none associate to an irrational-dimensional trinomial. Associates among the trinomials must have the same supports: the shift from multiplication by a monomial must be zero, since their smallest real exponent is zero. The largest exponent is $h$ and its coefficient is the nonzero constant $b_i$. The coefficient at time exponent zero has action-constant term $1$, so the scalar unit is $1$. Thus the irrational-dimensional factors on the two sides all match, including repeats, and cancel from \eqref{eq:formal}.
+
+For the remaining factors choose an integer $m$ with $\delta_i/h=p_i/m$ and $0<p_i<m$. We may adjoin $h/m$ to the subgroup without disturbing the identity. Write $z=X^{h/m}$ and
+\[
+ F_i(z)=1+B_i(x)z^{p_i}+b_i z^m-f_i(T),\qquad
+ F_i^0(z)=1+B_i(x)z^{p_i}+b_i z^m.
+\]
+The discriminant of $1+u z^{p_i}+b_i z^m$ as a polynomial in $z$ is a nonzero polynomial in $u$, since the specialization $u=0$ has simple roots. Each $B_i$ is a nonconstant real-analytic function. Hence there exists a real $x_0$ outside the finite union of the discrete discriminant zero sets. At that point every $F_i^0$ has $m$ distinct nonzero roots and these give analytic germs $\rho(x)$. The analytic implicit function theorem for $F_i^0(z)=u$ gives on each branch, after the formal substitution $u=f_i(T)$,
+\[
+ R(x,T)=\rho(x)+\frac{f_i(T)}{(F_i^0)'(\rho(x))}
+                      +O_{\rm formal}\bigl(f_i(T)^2\bigr),
+\]
+where the prime on $F_i^0$ denotes a $z$-derivative. The substitution is locally finite because $f_i$ has positive valuation. These are all $m$ roots in $\mathcal E$. Every $R$ is transcendental over $K$: if a nonzero $Q\in K[z]$ vanishes at $R$, factor $Q=(z-\rho)^e Q_1$ with $Q_1(\rho)\ne0$ and evaluate. The first nonzero term of $R-\rho$ is displayed above, while $Q_1(R)$ has nonzero constant term. Their product cannot vanish.
+
+If $R$ is a shared root of two factors, differentiate each identity $F_i(R)=0$ in $x$, noting that $f_i,b_i$ are phase-independent. Dividing by $R^{p_i-1}$ gives
+\[
+ B_i' R+\bigl(p_i B_i+m b_i R^{m-p_i}\bigr)\partial_x R=0.
+\]
+Eliminating $\partial_xR$, using $R\ne0$, yields
+\begin{multline*}
+ B_i'\bigl(p_jB_j+m b_j R^{m-p_j}\bigr)\\
+ {}-B_j'\bigl(p_iB_i+m b_i R^{m-p_i}\bigr)=0 .
+\end{multline*}
+Both phase derivatives $B_i',B_j'$ are nonzero germs. Since $R$ is transcendental over $K$, the polynomial in this display must vanish coefficientwise. If $p_i\ne p_j$ this is impossible (one of the two distinct positive powers has nonzero coefficient). With $p_i=p_j$, the positive-degree and constant coefficients give $B_i=\kappa B_j$, where $\kappa=b_i/b_j$. Evaluating $F_i-\kappa F_j$ at $R$ now gives $1-\kappa-f_i+\kappa f_j=0$. Its action-constant term gives $\kappa=1$, so the entire factors agree. By factorization over $\mathcal E$, every root on one side of \eqref{eq:formal} is a root on the other. Cancel the matching factor each time to obtain equality of the multisets of normalized factors. This includes all collisions in dimension, in $b_i$, and in the first and later actions.
+
+\section{Recovering the lengths and the multiplicity invariant}
+
+Matched factors have the same $\delta,b,f,B$; equality of the $B$ germs extends on the real line by analyticity. Therefore \eqref{eq:heat} makes the two heat traces proportional, with ratio of the corresponding $A$'s.
+
+Suppose two interval traces are proportional but their length multiplicities are not in that ratio. Above any positive length there are only finitely many intervals, so there is a largest length $\ell_*$ with nonzero signed multiplicity after taking the proportional difference. After cancellation of all larger lengths the lowest surviving eigenvalue can only be $\lambda_*=\pi^2/\ell_*^2$, and its coefficient is exactly the nonzero signed multiplicity of $\ell_*$. The higher modes of $\ell_*$ and all modes of shorter intervals are strictly above $\lambda_*$. Multiplying the residual trace by $e^{t\lambda_*}$ and sending $t$ to infinity isolates this coefficient: absolute convergence at any fixed positive time supplies a summable majorant for the limit. This contradicts equality. Thus every pair of matched factors has proportional length multiplicities.
+
+Two proportional sequences of positive integers with gcd one are equal: each gcd is already realized by a finite subset, whose B\'ezout combination shows that the proportionality constant and its reciprocal are positive integers. The primitive factors therefore coincide. Dividing the product heat identity by the traces of the common primitive factors, all positive for $t>0$, recovers the product of the factor gcds. Conversely these invariants determine the spectrum, because every factor spectrum scales in multiplicity by its gcd, and the product spectrum is obtained by convolution of the eigenvalue multiplicities. This proves Theorem~\ref{th:main}.
+
+\begin{example}
+Let $S$ have $(q,M)=(4,2)$ and seeds $(2,1),(8,1)$, and let $S'$ have $(q,M)=(8,2)$ and seeds $(1,1),(1,2),(3,1)$. The first factor has coincident lengths from different levels and the second has coincident seeds. Both have first action $64$, but their dimensions are $1/2$ and $1/3$. The theorem distinguishes their primitive length multisets. The products $(2S)\times(3S')$ and $S\times(6S')$ are isospectral: the notation $aS$ multiplies every interval multiplicity by $a$. Both $S$ and $S'$ have gcd one. This shows why only the gcd product can be recovered.
+\end{example}
+
+\paragraph{Scope.}
+The proof concerns a common ratio and branching law within each factor. It does not address general self-similar strings with multiple ratios in the same factor, or stability under infinitely many spectral errors. Compared with the one-seed setting, the reconstruction here concerns arbitrary finite sets of seeds, including coincidences between seeds or levels.
+
+\begin{thebibliography}{9}
+\bibitem{Ingham}
+A.~E.~Ingham.
+\newblock On the estimation of $N(\sigma,T)$.
+\newblock \emph{Quarterly Journal of Mathematics}, 11 (1940), 201--202.
+\newblock \href{https://doi.org/10.1093/qmath/os-11.1.201}{doi:10.1093/qmath/os-11.1.201}.
+\bibitem{Lech}
+C.~Lech.
+\newblock A note on recurring series.
+\newblock \emph{Arkiv f\"or Matematik}, 2 (1953), 417--421.
+\newblock \href{https://doi.org/10.1007/BF02590997}{doi:10.1007/BF02590997}.
+\bibitem{LiRad}
+X.~Li and M.~Radziwi\l\l.
+\newblock The Riemann zeta function on vertical arithmetic progressions.
+\newblock \href{https://arxiv.org/abs/1208.2684}{arXiv:1208.2684}, 2012.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+
+\end{document}
+

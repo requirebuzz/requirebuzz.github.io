@@ -1,0 +1,472 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.14in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\e}{\mathrm e}
+\newcommand{\one}{\mathbf1}
+\newcommand{\TV}{\mathrm{TV}}
+\title{Identifying a Fractal String and Unbounded Gaussian Noise from One Unlabelled Spectrum}
+\author{requirebuzz}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Each component of a bounded open subset of the line produces the
+Dirichlet frequencies \(n/\ell\), where \(\ell\) is the component's
+length. We observe the positive half-line of the superposition after
+independent Gaussian displacements, without component or mode labels.
+The displacement means are common and unknown, and the variances may
+vary by component with no uniform bound or moment condition. We prove
+that a single infinite realization determines every length and its
+associated variance, with multiplicities, almost surely. The result
+survives arbitrary changes of multiplicity at a zero-density set of
+positions. In a separate, uncorrupted finite-window experiment we give
+sharp uniform window thresholds for recovering the total proportion of
+length with nonzero variance in a binary-variance model.
+\end{abstract}
+
+\section{The model and the result}
+Let \((\ell_j)\) be a nonempty finite or countable list of positive numbers
+with total \(L<\infty\). The unperturbed modes are \(u_{jn}=n/\ell_j\),
+\(n\ge1\). Write \(y_{jn}=u_{jn}+\xi_{jn}\), where the \(\xi_{jn}\) are
+independent with law \(N(\mu,s_j)\). The means \(\mu\in\R\) are common,
+while \(0\le s_j<\infty\) may vary arbitrarily; variance zero denotes the
+deterministic displacement \(\mu\). Only the unlabelled point measure on
+\([0,\infty)\) is observed. At positions in a set \(A\subset[0,\infty)\)
+with \(\#(A\cap[0,T])=o(T)\), the finite integer multiplicities may be
+changed, including to or from zero. The set and changes may depend on
+the realization.
+
+\begin{theorem}\label{thm:main}
+For every fixed model, the clean point measure is locally finite almost
+surely. On a probability-one event, every permitted corrupted
+observation determines the multiset of pairs \((\ell_j,s_j)\).
+There is no assumption on \(\sup_j s_j\) or \(\sum_j\ell_j s_j\).
+The assertion concerns exact infinite data; it does not recover the
+individual displacements, the ordering of the lengths, or the mean.
+\end{theorem}
+
+We use \(e(v)=\exp(2\pi i v)\). The inverse argument has three parts:
+recover the complex Fourier means to locate all resonances; use
+centered products of two distinct windows to read a Laplace transform
+at each resonance; and separate the integer harmonics of the lengths.
+The key to removing the bounded-variance assumption is a local
+counting estimate uniform over all Gaussian variances.
+
+\section{Control independent of the variances}
+
+\begin{lemma}\label{lem:density}
+For \(\ell,H>0\) and \(s\ge0\), let \(Z_n\) have law \(N(0,s)\). Then
+\[
+\sum_{n\ge1}\Prob\bigl(|n/\ell+Z_n|\le H\bigr)\le 4H\ell .
+\]
+\end{lemma}
+\begin{proof}
+For \(s=0\) count directly. Otherwise, the \(n\le 2H\ell\) terms
+contribute at most \(2H\ell\). Let \(p_s\) denote the centered Gaussian
+density. For \(n>2H\ell\) and \(|x|\le H\), monotonicity on the positive
+half-line gives \(p_s(x-n/\ell)\le p_s(n/(2\ell))\).
+By using right-endpoint rectangles for a decreasing function,
+\[
+2H\sum_{n\ge1} p_s(n/(2\ell))
+\le 4H\ell\int_0^\infty p_s(v)\,dv=2H\ell.
+\]
+\end{proof}
+
+Write \(\delta_J=\sum_{j>J}\ell_j\), and let \(M_J(T,R)\) count all
+points from components \(j>J\) in \([-R,T+R]\), including negative
+ones. Lemma~\ref{lem:density} gives
+\(\E M_J(T,R)\le 4(T+R+|\mu|)\delta_J\), so the process is locally finite.
+For a countable independent Bernoulli sum \(M\) of finite expectation,
+\[
+\E\exp(\lambda(M-\E M))\le
+\exp\bigl((e^\lambda-1-\lambda)\E M\bigr),\qquad \lambda>0,
+\]
+by the finite-product inequality and passage to the limit. For each
+\(J,R\) and \(\epsilon>0\), this bounds the probability of
+\(M_J(T,R)>\E M_J(T,R)+\epsilon T\) by \(\exp(-cT)\) at sufficiently large
+integer \(T\), using sufficiently small fixed \(\lambda\).
+Borel--Cantelli, and then a countable intersection over \(J,R\) and
+rational \(\epsilon>0\), give
+\begin{equation}\label{eq:tail}
+  \limsup_{T\to\infty}T^{-1}M_J(T,R)\le 4\delta_J
+  \quad\text{for all \(J\) and all fixed \(R\ge0\), almost surely.}
+\end{equation}
+An integer upper bound on \(R\) suffices; monotonicity handles
+noninteger \(T\).
+
+\section{Recovering the Fourier means}
+
+\begin{lemma}\label{lem:fourier}
+On a probability-one event, every permitted corrupted observation
+determines the following function simultaneously for all \(t\in\R\):
+\begin{equation}\label{eq:fourier}
+ A(t)=e(\mu t)\sum_{j:t/\ell_j\in\mathbb Z}
+          \ell_j e^{-2\pi^2s_jt^2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First use only the first \(J\) components. If the Fourier sum is cut
+at unperturbed \(u_{jn}<T\), its expectation divided by \(T\) tends
+pointwise to the sum in \eqref{eq:fourier} over these components, by
+the finite geometric sum. To make its centered part small
+simultaneously for all \(t\), apply the bounded-variable Hoeffding
+inequality on meshes of width \(\le T^{-3}\) in each fixed compact
+interval of \(t\). There are \(O(T^3)\) mesh points and \(O(T)\) modes,
+giving a summable bound \(O(T^3e^{-cT})\) for an error of order
+\(\epsilon T\). In a finite head of components, all variances are
+bounded. In increasing order of the \(u_{jn}\), including
+multiplicities, the displacements are almost surely
+\(O(\sqrt{\log(2+i)})\) at index \(i\), by Gaussian tails and
+Borel--Cantelli. Thus the derivative in \(t\) is \(O(T^2)\) for the
+sum and likewise for its expectation, and mesh interpolation works.
+A countable intersection over integer compact intervals, head sizes
+and \(\epsilon\) gives the desired event. Cutting at \(0\le y_{jn}<T\)
+instead changes the finite-head sum by \(o(T)\): there are only
+finitely many points crossing zero, and the high-end changes arise
+from unperturbed modes within \(O(\sqrt{\log T})\) of \(T\). The latter
+claim follows from \(i\le L u_{jn}\) and the displacement bound,
+which first forces \(u_{jn}\le 2T\) for any high-end crossing at
+large \(T\). Each fixed component contributes at most \(O(1+\ell_j
+\sqrt{\log T})\) to the boundary. Now pass \(J\to\infty\) using
+\eqref{eq:tail}, uniformly in \(t\) for the empirical error and with
+absolute error at most \(\delta_J\) for the coefficient series.
+
+To recover this mean from corrupted data, cap every unit bin
+\([k,k+1)\) at total weight \(B\), multiplying all its point masses
+by \(\min(1,B/\text{mass})\) if nonempty. Each changed position
+affects just one bin, and its capped complex sum changes by at most
+\(2B\), so corrupted and clean capped averages differ by \(o(1)\)
+at fixed \(B\). In a finite head, delete modes with displacement
+magnitude \(>R\); the remaining head contributes at most
+\(\sum_{j\le J}(2+(1+2R)\ell_j)\) to any bin. The removed mass has
+upper density at most \(\sum_{j\le J}\ell_j\Prob(|N(\mu,s_j)|>R)\):
+use the bounded-variable law for the indicators with the
+unperturbed cutoff, and the same boundary estimate. Consequently
+the head's lost mass has upper density tending to zero as \(B\)
+increases. For the full point measure, lost mass is bounded by
+the head's lost mass plus the entire tail's mass. By
+\eqref{eq:tail} that additional upper density is at most
+\(4\delta_J\). Applying \(\limsup_{T\to\infty}\) to the real and
+imaginary capped averages separately and then sending
+\(B\to\infty\) recovers \eqref{eq:fourier}. The error from capping
+is uniform in \(t\).
+\end{proof}
+
+In particular, \(A(0)=L\); its positive support \(\mathcal S\) is
+exactly the countable set of positive integer multiples of the
+lengths. Indeed all nonzero contributions in \eqref{eq:fourier}
+have one common phase and positive amplitudes. This uses that each
+variance is finite, not that they have a common bound.
+
+\section{The two-window statistic}
+
+For \(g\in C_c^\infty(\R;\mathbb C)\) put
+\(X_g(x)=\sum_{j,n} g(y_{jn}-x)\), \(m_g(x)=\E X_g(x)\), and
+\(Z_g=X_g-m_g\). It is convenient to use all points, including those
+on the negative half-line, in this notation; for \(x\) greater
+than the window radius positive-side data suffice. For any
+locally integrable \(f\) let
+\(\|f\|_{B^1}=\limsup_{T\to\infty}T^{-1}\int_0^T |f(x)|\,dx\).
+
+Each \(m_g\) belongs to the \(B^1\)-closure of trigonometric
+polynomials. For one component, extend its mode lattice to all
+\(n\in\mathbb Z\). This gives a continuous periodic mean field;
+the introduced nonpositive modes contribute zero to the
+\(B^1\) seminorm, since their expected mass on
+\([-\operatorname{rad}(g),\infty)\) is finite by the Gaussian
+tail (or direct counting for zero variance). Periodic continuous
+functions have uniform trigonometric approximation. For all
+components, \eqref{eq:tail} and its expectation bound show
+\[
+\|m_g-m_g^{(J)}\|_{B^1}\le4\|g\|_1\delta_J.
+\]
+The Fourier mean of \(m_g(x)e(tx)\) is
+\(\widehat g(t)A(t)\), where
+\(\widehat g(t)=\int g(w)e(-tw)\,dw\).
+For a single component, integrate over a period of the extended
+lattice if \(t/\ell_j\) is integral; otherwise the period averages
+form an oscillatory geometric sum and vanish. In the resonant
+case the substitution \(w=y_{jn}-x\) in the periodization gives
+\(\ell_j \widehat g(t) \E e(t\xi_{jn})\).
+The tail estimate extends the coefficient formula to the full
+mean field.
+
+The Fourier means uniquely specify the \(B^1\) class of \(m_g\).
+To see this, take the countable additive subgroup of \(\R\)
+generated by the frequencies of two sequences of trigonometric
+polynomials approximating candidate mean fields. On its compact
+dual group the \(B^1\) seminorm of each polynomial equals its Haar
+\(L^1\) norm: this holds by computing the mean of characters,
+then uniformly approximating the continuous absolute value on the
+compact group. Passing to the closure gives an isometry into
+Haar \(L^1\). Equality of all coefficients forces equality in
+\(L^1\) by density of trigonometric polynomials in continuous
+functions on that compact group. In particular it suffices in the
+observable formulas below to use any approximating representative
+of the uniquely determined \(B^1\) class.
+
+Let \(D_b\) be metric projection onto the closed disk of radius
+\(b\) in \(\mathbb C\). For fixed \(g,h,t,b\) consider the
+spatial average on \([0,T]\) of
+\(e(tx) D_b(Z_g(x))D_b(Z_h(x))\); there is no conjugation.
+A changed observed position affects the integrand only within
+bounded distance of that position. The integrand has magnitude
+at most \(b^2\), hence the changes have vanishing effect at fixed
+\(b\). The \(B^1\) class of each mean suffices, since metric
+projection is nonexpansive: replacing a mean changes the
+averaged product by at most \(b\) times its corresponding averaged
+absolute error. The unobserved negative points affect only the
+bounded initial range of \(x\) and do not change the capped limits.
+
+The clean capped average differs from its expectation by a
+quantity tending to zero almost surely. For a fixed finite head
+of components one first restricts the sum to \(u_{jn}\le 2T\).
+The probability of any discarded mode entering the relevant
+window is summable in integer \(T\), by the Gaussian tail for
+that head and the \(O(v)\) number of modes with \(u_{jn}\le v\).
+This also bounds the error in the expected capped averages.
+Changing any one of the \(O(T)\) independent remaining
+displacements changes the average by at most \(C_{g,h}b^2/T\),
+because only a union of two intervals of bounded length is
+affected. Bounded differences, followed by Borel--Cantelli for
+the real and imaginary parts, proves the assertion for the
+head. For the full process, the averaged absolute difference
+between \(X_g\) and its head is bounded by
+\(\|g\|_1 M_J(T,R)/T\) for a fixed radius \(R\), and similarly
+for its expectation. By nonexpansiveness, the limsup of the
+difference of the capped averages for full and head models, in
+sample or expectation, is at most
+\(8b(\|g\|_1+\|h\|_1)\delta_J\). Pass \(J\to\infty\) at fixed
+\(b\). This does not assume summable far-field ingress for the
+whole unbounded-variance family.
+
+To remove the cap in expectation, split \(Z_g=U_J+V_J\) into
+the centered head and centered tail. Independence implies
+\[
+\limsup_{T\to\infty}\frac1T\int_0^T \E|V_J(x)|^2\,dx
+   \le4\|g\|_2^2\delta_J,
+\]
+by bounding the variance by the sum of the individual second
+moments and integrating against the counting estimate. For a
+finite head, \(\sup_x \E|U_J(x)|^4<\infty\).
+Indeed the sum of the individual second moments is bounded
+uniformly in \(x\), by summing, for each fixed lattice, Gaussian
+window-hit probabilities (by elementary lattice counting when
+the variance is zero). The fourth moment bound follows by
+expanding fourth powers of the independent, centered, bounded
+real and imaginary summands. In the norm of the probability
+measure times \(dx/T\),
+\[
+\|Z_g-D_b Z_g\|_2\le 2\|V_J\|_2+b^{-1}\|U_J\|_4^2.
+\]
+Sending \(T\to\infty\) in limsup, \(b\to\infty\), and then
+\(J\to\infty\) makes this bound vanish. The corresponding
+averaged second norms of \(Z_g,Z_h\) are bounded, so
+Cauchy--Schwarz removes the product caps in expectation. If
+\begin{equation}\label{eq:corr}
+ C_t(g,h)=\lim_{T\to\infty}\frac1T\int_0^T
+     e(tx)\E[Z_g(x)Z_h(x)]\,dx
+\end{equation}
+exists, it is therefore determined by the corrupted observation:
+take the limsup of each real and imaginary capped average and
+then let \(b\) tend to infinity. No claim is made that the
+individual fixed-cap limits exist.
+
+\section{Reading the variances and removing the harmonics}
+
+Fix a real \(\phi\in C_c^\infty(\R)\) with \(\int\phi^2=1\).
+For positive integers \(R\), \(t\in\mathcal S\), and rational \(q\)
+choose windows
+\[
+g_R(w)= R^{-1/2}\phi(w/R)e(qw),\qquad
+h_R(w)= R^{-1/2}\phi(w/R)e((t-q)w).
+\]
+These are countably many tests for each fixed model. The event
+from Lemma~\ref{lem:fourier} gives the whole deterministic
+resonance set \(\mathcal S\) of that model, so we can intersect
+the probability-one events for the corresponding two-window
+statistics.
+
+In \eqref{eq:corr}, terms from distinct modes cancel by
+independence. For a fixed component, the same periodization
+as for \(m_g\) leaves exactly the terms with \(t/\ell_j\in
+\mathbb Z\). With \(w=u_{jn}-x\), the coefficient is
+\[
+\ell_j\int_\R e(-tw)
+ \bigl(\E[g_R(w+\xi)h_R(w+\xi)]
+       -\E g_R(w+\xi)\,\E h_R(w+\xi)\bigr)\,dw,
+\]
+where \(\xi\sim N(\mu,s_j)\). To justify periodization, the two
+terms in the integrand define integrable kernels before the
+phase multiplication, and for a fixed component their
+negative-mode boundary error is negligible by the Gaussian
+tail and the compact windows. A finite head thus has the
+claimed mean. The tail of the centered product contributes at
+most \(4\|g_R\|_2\|h_R\|_2\delta_J\) in averaged absolute
+expectation, by independence of head and tail and
+Cauchy--Schwarz with the second-moment estimate. This proves
+existence of \eqref{eq:corr} and the series formula.
+
+The first integral gives \(\E e(t\xi)\) since
+\(\int \phi^2=1\). In the second term use independent
+\(\xi,\eta\sim N(\mu,s_j)\). Its integral is the expectation of
+\[
+e\bigl(q\xi+(t-q)\eta\bigr)
+\int_\R \phi(v+\xi/R)\phi(v+\eta/R)\,dv.
+\]
+The overlap integral is bounded by 1 and tends to 1 for each
+fixed \(\xi,\eta\). By dominated convergence over both the
+displacements and the summable component lengths, we obtain
+\begin{equation}\label{eq:laplace}
+A(t)-\lim_{R\to\infty} C_t(g_R,h_R)
+=e(\mu t)\sum_{j:t/\ell_j\in\mathbb Z}
+ \ell_j \exp[-2\pi^2 s_j(q^2+(t-q)^2)].
+\end{equation}
+This step requires neither a variance bound nor a finite
+variance moment across components.
+
+Taking absolute values removes the unknown common phase.
+For the finite measure
+\(\nu_t=\sum_{j:t/\ell_j\in\mathbb Z}\ell_j\delta_{s_j}\),
+equation~\eqref{eq:laplace} therefore recovers its Laplace
+transform at \(v=2\pi^2(q^2+(t-q)^2)\), \(q\in\mathbb Q\).
+By continuity these values determine the transform for every
+\(v\ge\pi^2t^2\). For \(v_0>\pi^2t^2\), its values at
+\(v_0+n\) for all integers \(n\ge0\) are the moments of the
+pushforward of \(e^{-v_0s}\nu_t(ds)\) under \(z=e^{-s}\).
+This finite measure is unique on \([0,1]\) by polynomial
+approximation of continuous functions. It has no atom at zero,
+and undoing the weight on each bounded \(s\)-interval recovers
+\(\nu_t\). For \(t>0\) outside \(\mathcal S\), \(\nu_t=0\).
+
+Let \(P_M\) be the product of the primes \(\le M\), and write
+\(\mu_{\rm Mob}\) for the M\"obius function. For every \(u>0\),
+\[
+\lim_{M\to\infty}\sum_{d\mid P_M}\mu_{\rm Mob}(d)\,\nu_{u/d}
+ = u\sum_{j:\ell_j=u}\delta_{s_j}
+ \quad\text{in total variation}.
+\]
+Indeed the sum on the left only includes lengths with
+\(n=u/\ell_j\in\N\); the multiplier is
+\(\sum_{d\mid\gcd(n,P_M)}\mu_{\rm Mob}(d)=\one_{\gcd(n,P_M)=1}\).
+It is eventually zero for every \(n>1\), and is always one at
+\(n=1\). Summability of the lengths controls the remaining mass.
+The candidates \(u\) can be restricted to \(\mathcal S\).
+Dividing by \(u\) yields the variance multiplicities at length
+\(u\) and completes the proof of Theorem~\ref{thm:main}.
+
+\section{A separate finite-window experiment}
+
+Assume now that the mean is known to be zero, \(s_j\in\{0,1\}\),
+the total \(L\) is known, and there is no corruption or rounding.
+Let \(\theta=L^{-1}\sum_{j:s_j=1}\ell_j\). We are estimating
+this scalar, not all nonzero variances.
+
+\begin{theorem}\label{thm:finite}
+With no lower bound on the lengths, the minimax absolute risk
+for estimating \(\theta\) from one window \([0,T]\) is \(1/2\)
+for every finite \(T\), even if the length list is given.
+With a positive lower bound \(a\) on lengths, exact
+almost-sure recovery for every admissible model is guaranteed
+if \(Ta\ge1\) when lengths are given and if \(Ta\ge2\) when
+they are not given. Each threshold is sharp as a guarantee
+uniform over admissible known totals \(L\).
+\end{theorem}
+
+\begin{proof}
+Without a lower bound, use \(k\) equal lengths \(L/k\),
+all with variance zero or all with variance one. In the first
+case no modes are in the window as soon as \(k>LT\). In the
+second, the probability of observing any mode is at most
+\(k\sum_{n\ge1}\exp[-(nk/L-T)^2/2]\), which tends to zero
+(use \(k/L>2T\)). The total variation therefore tends to zero.
+On the common part of the two laws the sum of absolute
+errors for targets 0 and 1 is at least 1. The lower bound on
+the maximum risk tends to \(1/2\); the constant estimate
+\(1/2\) attains it.
+
+For given lengths and \(Ta\ge1\), test each candidate fundamental
+frequency \(1/\ell_j\), starting with the smallest and counting
+multiplicities. No continuously displaced point agrees with a
+deterministic candidate almost surely, by countability. At
+each tested frequency, subtract harmonics from previously
+identified smaller zero-variance fundamentals. The remaining
+multiplicity is that of this zero-variance fundamental. Their
+total component length gives \(1-\theta\) after dividing by
+\(L\). With unknown lengths and \(Ta\ge2\), mark observed
+\(x\in(0,T/2]\) exactly when \(2x\) is also observed. The
+deterministic modes all have this property. A pair with at
+least one continuously displaced point cannot satisfy this
+relation almost surely, by independence and countability.
+Thus the marked frequencies and their multiplicities are
+exactly the deterministic spectrum in that half-window.
+Peeling off harmonics in increasing order recovers all of
+its zero-variance fundamentals, since each is at most \(1/a\).
+
+For given lengths and \(Ta<1\), take a single length \(a\),
+with variance either zero or one. The zero-variance window is
+empty. For variance one, each mode's hit probability \(p_n\)
+is strictly less than 1 and \(\sum_n p_n<\infty\), by
+Lemma~\ref{lem:density}, so the empty-window probability
+\(p=\prod_n(1-p_n)\) is positive. The two-point minimax
+risk is exactly \(p/(1+p)>0\) by choosing this value on
+an empty window and outputting 1 otherwise.
+
+For unknown lengths, suppose \(0<Ta<2\). Choose a nondegenerate closed
+interval \(I\) contained in \((\max(a,1/T),2/T)\).
+Fix \(L>\sup I+a\). Draw \(\ell\) uniformly on \(I\), and use two
+components \(\ell,L-\ell\). In experiment P, only the first
+component has variance zero; in experiment Q, both have
+variance one. Under P the deterministic component contributes
+exactly the point \(1/\ell\), and the second component has
+positive probability of supplying no point. The portion of
+P's one-point law from this event has positive density on
+\(1/I\). Under Q consider the event that only the first
+mode of the first component hits the window. Its one-point
+law has positive density on the same interval, by the Gaussian
+density and the product argument for all other modes missing.
+On this common part the P target is \(1-1/(Lx)\) at the
+observed position \(x\), whereas the Q target is 1. Their
+separation is at least \(\inf I/L>0\). Integrating the
+pointwise absolute-error inequality against the common
+density gives a strictly positive Bayes lower bound, hence
+also a worst-case lower bound over the underlying deterministic
+models. The case \(T=0\) is immediate. The counterexamples
+choose an admissible total; they do not assert sharpness at
+every individually fixed total.
+\end{proof}
+
+\paragraph{Scope.}
+The finite-window guarantee uses exact positions and cannot
+survive arbitrary sparse asymptotic corruption: such corruption
+can erase any one prescribed finite window. The common unknown
+mean is permitted in the infinite-data theorem, not in the
+finite-window theorem as stated. We do not assert stability
+under rounding or finite-sample statistical rates.
+Characteristic-function attenuation of Fourier peaks under
+random displacement is classical \cite{BBM}; it is not the
+inverse claim proved here. For the length-frequency convention
+for fractal strings see \cite{LvF}.
+
+\begin{thebibliography}{9}
+\bibitem{BBM} M. Baake, M. Birkner, and R. V. Moody,
+  \emph{Diffraction of stochastic point sets: Explicitly computable examples},
+  \href{https://arxiv.org/abs/0803.1266}{arXiv:0803.1266}.
+\bibitem{LvF} M. L. Lapidus and M. van Frankenhuijsen,
+  \emph{Fractal Geometry, Complex Dimensions and Zeta Functions},
+  2nd ed., Springer, 2013,
+  \href{https://doi.org/10.1007/978-1-4614-2176-4}{doi:10.1007/978-1-4614-2176-4}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+
+\end{document}

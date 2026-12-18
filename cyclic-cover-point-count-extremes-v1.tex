@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Fp}{\mathbb F_q}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cl}{\mathcal P}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\DeclareMathOperator{\lcm}{lcm}
+\emergencystretch=2em
+\title{Extreme point counts of cyclic covers in polynomial progressions}
+\author{requirebuzz}
+\date{Unrefereed preprint draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a finite field and consider a fixed finite family of Kummer covers parameterized by the same degree-\(n\) monic irreducible polynomial. We prove a joint Poisson limit for high point-count deviations as the extension degree varies in a growing band. The result holds uniformly in every invertible polynomial progression when the modulus is sufficiently below degree \(n/2\), and in probability over invertible classes for each prescribed modulus when its degree is sufficiently below \(n\). Covers of different degrees can have correlated point counts, but their extreme points are shared only in the exact constant-twist classes specified by the extension degree. For two covers of the same degree whose ratio is a constant twist of order \(d\), the limiting probability that the maxima occur at the same extension degree is \(1/(2d-1)\); it is zero for other pairs. We also prove the independent upper and lower extremal processes for an individual cover.
+\end{abstract}
+
+\section{Setting and results}
+Let \(q\) be fixed, let \(R\ge2\) divide \(q-1\), and take \(n\to\infty\) through multiples of \(R\). Let \(Q=Q_n\in\Fp[T]\) be monic, of degree \(M<n\). We allow repeated factors. Given \(a\in(\Fp[T]/Q)^*\), write \(\Prb_a\) for the uniform measure on the monic irreducibles \(P\) of degree \(n\) with \(P\equiv a\pmod Q\), when this set is non-empty. Write \(\pi_q(j)\) for the number of monic irreducibles of degree \(j\). Fix \(\epsilon>0\) and take an integer \(D\ge n^\epsilon\), with \(L=\log n\). We distinguish
+\begin{align}
+  \frac{n/2-M}{DL^3}&\longrightarrow\infty
+  &&\text{(all classes)},\label{eq:uniform}\\
+  \frac{n-M}{DL^3}&\longrightarrow\infty
+  &&\text{(typical classes)}.\label{eq:typical}
+\end{align}
+Under \eqref{eq:uniform}, statements concerning \(\Prb_a\) are uniform in the moduli and classes subject to the displayed margin. Under \eqref{eq:typical}, \(Q\) may be any prescribed sequence with that margin. For a uniformly selected invertible class \(a\), each stated probability under \(\Prb_a\) converges in probability in \(a\). The fraction of empty classes tends to zero; their conditional laws can be defined arbitrarily. The typical statement is not a claim for each class or a simultaneous claim for all moduli. In both regimes \(D<n\) eventually.
+
+Put
+\begin{align*}
+ I&=\{\lceil D/2\rceil,\ldots,D\},&
+ N&=|I|,& t_j&=(j-\min I)/N,\\
+ \alpha_N&=\sqrt{2\log N},&
+ \beta_N&=\alpha_N-\frac{\log\log N+\log(4\pi)}{2\alpha_N}.
+\end{align*}
+Fix finitely many indices \(i\), and for each fix a divisor \(m_i\ge2\) of \(R\) and a nonzero rational function \(B_i\in\Fp(T)\). Let \(C_i\) be the smooth projective model of \(y^{m_i}=B_iP\). For large \(n\), the valuation at \(P\) is one, so this cover is geometrically connected. Define
+\[
+ F_{i,j}=\frac{\#C_i(\mathbb F_{q^j})-q^j-1}
+ {j\sqrt{(m_i-1)\pi_q(j)}} ,\qquad
+ Z_i=\alpha_N\Bigl(\max_{j\in I}F_{i,j}-\beta_N\Bigr).
+\]
+
+For \(b\in\mathbb Z/R\mathbb Z\), let \(\cl_b\) be the partition of indices given by the following equivalence: \(i\sim_b k\) if \(m_i=m_k=m\) and \(B_i/B_k=cH^m\) with \(H\in\Fp(T)^*\), \(c\in\Fp^*\), and the order of \(c\) in \(\Fp^*/(\Fp^*)^m\) divides \(b\). This is well-defined: the constant class is independent of the choice of \(H\), and its order divides \(R\). The divisibility condition always holds for \(b=0\).
+
+\begin{theorem}[Upper extremes and shared maximizing degrees]\label{thm:main}
+For each \(b\) and each class \(E\in\cl_b\), take an independent Poisson point process with intensity \(R^{-1}dt\,e^{-x}dx\) on \([0,1]\times\mathbb R\). In either regime, the processes of
+\((t_j,\alpha_N(F_{i,j}-\beta_N))\), jointly over all \(i\), converge to these independent processes with the points of process \((b,E)\) assigned to every \(i\in E\). Here convergence can be read as joint convergence of counts in rectangles with a finite lower height, including upper rays. In particular,
+\[
+ \Prb_a(Z_i\le x_i\ \text{for all }i)\ \longrightarrow\
+ \exp\!\left\{-\frac1R\sum_{b\bmod R}\sum_{E\in\cl_b}
+                e^{-\min_{i\in E}x_i}\right\}.
+\]
+Let \(J_i\) be the smallest degree at which \(F_{i,j}\) attains its maximum over \(I\). If \(m_i=m_k=m\), \(B_i/B_k=cH^m\), and the constant class has order \(d\), then
+\[
+ \Prb_a(J_i=J_k)\longrightarrow\frac{1}{2d-1}.
+\]
+For all other pairs this limit is zero. Conditional on equality, when its limiting probability is positive, the common rescaled location converges to a uniform point of \([0,1]\); conditional on inequality, when its limiting probability is positive, the two rescaled locations converge to independent uniform points.
+\end{theorem}
+
+\begin{theorem}[Signed extremes of a single cover]\label{thm:signed}
+For any one cover in the setting above, the upper and lower processes with points
+\((t_j,\alpha_N(F_{i,j}-\beta_N))\) and
+\((t_j,\alpha_N(-F_{i,j}-\beta_N))\)
+converge jointly to independent Poisson point processes, each with intensity \(dt\,e^{-x}dx\). The corresponding maximum and negative minimum converge, after the indicated scaling, to independent standard Gumbel variables. Their limiting maximizing and minimizing locations are independent uniform variables, independent of the heights.
+\end{theorem}
+
+\section{Character estimates in one progression}
+For a nonprincipal Dirichlet character \(\xi\) modulo a polynomial of degree \(A\), the function-field Riemann hypothesis and the explicit formula for its \(L\)-function give
+\[
+ \left|\sum_{\deg f=n,\ f\ {\rm monic}}\Lambda(f)\xi(f)\right|
+ \ll_q (A+1)q^{n/2}.
+\]
+See \cite[Section~3.4, equations (3.32)--(3.33)]{KR}; possible factors lost by imprimitive characters have inverse roots of modulus \(1\). Since the prime-power terms with exponent at least two contribute at most
+\(\sum_{d\le n/2} d\pi_q(d)=O_q(q^{n/2})\), division by
+\(n\pi_q(n)=q^n+O_q(q^{n/2})\) gives
+\begin{equation}
+ \left|\E_P \xi(P)\right|\ll_q(A+1)q^{-n/2},\label{eq:prime}
+\end{equation}
+where \(P\) in this expectation is an unrestricted uniformly chosen degree-\(n\) monic irreducible.
+
+Let \(\psi\) be a nonprincipal product of local characters from distinct irreducibles \(v\nmid Q\) of degrees at most \(D\), with total conductor degree at most \(kD\). For any character \(\eta\bmod Q\), the product \(\eta\psi\) remains nonprincipal, by the Chinese remainder theorem. Its modulus may be taken to have degree at most \(M+kD\). With \(\varphi(Q)=|(\Fp[T]/Q)^*|\), put
+\[
+ w_a=\varphi(Q)\Prb(P\equiv a\!\!\pmod Q),\qquad
+ H_a(\psi)=\varphi(Q)\E_P[{\bf1}_{P\equiv a}\psi(P)] .
+\]
+Expanding by character orthogonality and then applying Parseval for the uniform measure on invertible classes yields
+\begin{align}
+ \norm{H(\psi)}_\infty&\ll_q (n+kD+1)q^{-(n/2-M)},\label{eq:inf}\\
+ \norm{H(\psi)}_2&\ll_q (n+kD+1)q^{-(n-M)/2}.\label{eq:l2}
+\end{align}
+Indeed the Fourier coefficients are \(\E_P\eta(P)\psi(P)\); the two factors used to bound their sum and squared sum are \(\varphi(Q)\le q^M\) and \(\sqrt{\varphi(Q)}\), respectively. The same estimates hold for \(w-1\), by omitting the principal Fourier coefficient. No degree-\(n\) irreducible divides \(Q\); likewise none is a place \(v\) from the above product. In \eqref{eq:uniform}, \(w_a=1+o(1)\) uniformly. In \eqref{eq:typical}, \(w_a\ge1/2\) and \(w_a=1+o(1)\) except on a set of classes whose fraction tends to zero.
+
+\section{Local means, covariances, and geometric coincidence}
+For each finite place \(v\) of exact degree \(j\in I\) outside the support of all \(B_i\), the local point-count deviation above that place is \(jU_i(v)\) with
+\[
+ U_i(v)=m_i{\bf1}_{B_iP\text{ is an }m_i\text{th power in }(\Fp[T]/v)^*}-1.
+\]
+For large \(n\) all places of degree in \(I\) are good, since \(D=o(n)\) and the support of the \(B_i\) is fixed. Put \(Y_{i,j}=\sum_{\deg v=j}U_i(v)/\sqrt{(m_i-1)\pi_q(j)}\). Each rational point of the base of smaller exact degree has fiber deviation bounded by \(R\); there are \(O_q(q^{j/2})\) such finite points because every proper divisor of \(j\) is at most \(j/2\). The infinite place contributes \(O_R(1)\). Thus, deterministically,
+\begin{equation}
+ |F_{i,j}-Y_{i,j}|\ll_{q,R}j^{-1/2},\label{eq:proper}
+\end{equation}
+using \(j\pi_q(j)=q^j+O_q(q^{j/2})\). This bound is uniform in \(P\) and is \(o(1/\alpha_N)\) on \(I\). Removing the places dividing \(Q\) gives \(Y_{i,j}^*\), with a further deterministic error \(O_R(M/\sqrt{\pi_q(j)})\), smaller than any negative power of \(n\) on \(I\).
+
+In an independent reference model the \(R\)th power residue symbol of \(P\) at each place is replaced by an independent uniform element of \(\mu_R\). In this model \(U_i(v)\) has mean zero and variance \(m_i-1\). For \(g=\gcd(m_i,m_k)\), a cyclic group count gives
+\begin{equation}
+ \E^\circ[U_i(v)U_k(v)]=g{\bf1}_{B_i/B_k\text{ is a }g\text{th power modulo }v}-1.\label{eq:local}
+\end{equation}
+Indeed the two success sets are congruences in a common cyclic exponent; they intersect exactly when compatible modulo \(g\), and then their intersection has fraction \(1/\lcm(m_i,m_k)\). Expanding the product proves \eqref{eq:local}.
+
+Write \(B_i/B_k=cH^e\), where \(e\) is the greatest common divisor of \(g\) and all zero and pole valuations of the ratio, and \(e=g\) for a constant ratio. Such a factorization follows from polynomial factorization over \(\Fp\), up to a constant \(c\). Over \(\overline{\Fp}\), the curve \(z^g=B_i/B_k\) has \(e\) components given by \(z^{g/e}=\eta H\) with \(\eta^e=c\). Each is geometrically irreducible: no prime divisor of \(g/e\) divides all valuations of \(H\), so the defining Kummer polynomial is irreducible over \(\overline{\Fp}(T)\). The \(q^j\)-Frobenius fixes \(k_j=e\) of these components if \(c\) is an \(e\)th power in \(\mathbb F_{q^j}^*\), and otherwise fixes none, since \(\mu_e\subset\Fp\). Off the finitely many branch and exceptional places, a point fixed by Frobenius lies on a fixed component. The Hasse--Weil estimate on the fixed smooth components implies that the sum of \(g{\bf1}_{\text{fiber split}}-1\) over base points in \(\mathbb F_{q^j}\) is \((k_j-1)q^j+O_{q,R,\mathbf B}(q^{j/2})\). Removing points of smaller exact degree makes an error \(O_{q,R,\mathbf B}(q^{j/2})\). For \(g=1\) the same identity is immediate. Consequently the reference covariance of \(Y_{i,j}\) and \(Y_{k,j}\) is
+\begin{equation}
+ \rho_{ik}(j)=\frac{k_j-1}{\sqrt{(m_i-1)(m_k-1)}}
+                   +O_{q,R,\mathbf B}(q^{-j/2}).\label{eq:rho}
+\end{equation}
+The reference covariance between distinct degrees is zero. Removing the places of \(Q\) changes each covariance in \eqref{eq:rho} by only \(O_R(M/\pi_q(j))\).
+
+Because \(q\equiv1\bmod R\), a constant is an \(e\)th power over \(\mathbb F_{q^j}\) exactly when its class in \(\Fp^*/(\Fp^*)^e\) has order dividing \(j\). In fact its residue character over the extension is the \(j\)th power of that over \(\Fp\). The main term in \eqref{eq:rho} therefore depends only on \(j\bmod R\). It can equal one only when \(m_i=m_k=m\), \(e=m\), and the constant is an \(m\)th power in the extension. These are exactly the conditions \(i\sim_{j\bmod R}k\); in that case multiplication of \(y\) by an appropriate rational function times a constant identifies the curves over \(\mathbb F_{q^j}\). Thus their actual normalized point counts are identical, not just their limiting Gaussian approximations.
+
+\section{Relative moderate deviations for finitely many coordinates}
+\begin{proposition}\label{prop:tails}
+Fix \(s\) and select any \(s\) coordinates \((i_\nu,j_\nu)\), \(j_\nu\in I\), allowing coincident degrees. Let \(G\) be the centered Gaussian vector with unit variances, independent blocks for distinct degrees, and within a block the main terms of \eqref{eq:rho} as covariances. The matrix is positive semidefinite, being a limit of reference covariance matrices along the indicated residue classes. For arbitrary fixed signs and heights \(x_\nu\), the probability that every \(s_\nu F_{i_\nu,j_\nu}\) exceeds \(\beta_N+x_\nu/\alpha_N\) is bounded above by the Gaussian probability with thresholds lowered, and below by that with thresholds raised, by a deterministic \(o(1/\alpha_N)\), up to an additive error \(O(n^{-B})\) for any fixed \(B>0\). The estimates are uniform over selected coordinates, and in the typical regime hold outside a set of invertible classes of vanishing fraction. In particular, for distinct degrees the probability is
+\[
+ (1+o(1))N^{-s}\exp\left(-\sum_{\nu=1}^s x_\nu\right).
+\]
+\end{proposition}
+
+\begin{proof}
+We give details of the error scales, since ordinary fixed-dimensional Gaussian convergence does not suffice. Let \(g_0=n/2-M\) in the uniform regime and \(g_0=(n-M)/2\) in the typical regime. Put
+\[
+ K=2\left\lfloor\frac{g_0}{8D}\right\rfloor,\quad
+ A_0=\min\{L,(g_0/(DL^3))^{1/8}\},\quad
+ \delta=(A_0L)^{-1},\quad T=C\sqrt L/\delta .
+\]
+Here \(A_0\to\infty\); constants such as \(C\) may depend on \(s,B\).
+
+At a good place a centered local term is a sum of \(m_i-1\) nontrivial powers of the local residue symbol, each with coefficient of modulus one. Expand each joint moment monomial of total degree \(k\le K\) in the \(s\) coordinates \(Y^*\). Its sum of absolute coefficients is at most \((C_R q^{D/2})^k\). A term with principal product has value one in both models. For all other terms the conductor degree outside \(Q\) is at most \(kD\). By \eqref{eq:inf} or \eqref{eq:l2}, the difference of the two moments times \(w_a\) has the corresponding norm bounded by
+\[
+ C_q(n+kD+1)q^{-g_0}(C_R q^{D/2})^k .
+\]
+The factor \(q^{kD/2}\) is at most \(q^{g_0/8}\). Multiplying further by \((sT)^k\) still gives \(q^{-c g_0}\) for a fixed \(c>0\), because \(\log(sT)=O_{s,B}(\log L)=o(D)\) and \(g_0\gg DL^3\). In the typical regime apply Chebyshev to these weighted moment errors simultaneously over all coordinate selections and all monomials up to degree \(K\). The count is \(n^{O_s(1)}\); using a smaller fixed exponent in the error gives exceptional fraction \(n^{O_s(1)}q^{-c'g_0}=o(1)\). Exclude also \(w_a<1/2\). Thus for every vector \(u\) with \(\norm{u}_\infty\le T\), all moments up to \(K\) of \(u\cdot Y^*\) and its reference counterpart differ by \(O(q^{-c''g_0})\), with perhaps a smaller \(c''>0\).
+
+A reference linear form \(u\cdot Y^{*\circ}\) is a sum of independent bounded centered terms. Hoeffding's bound gives \(k\)th norm at most \(C_{s,R}\sqrt{k}\norm{u}_2\), since each of the \(s\) coordinate weights has bounded sum of squares and \(s\) is fixed. Now \(T/\sqrt K=o(1)\), because \(T^2=O_{s,B}(A_0^2 L^3)\) and \(A_0^2\le (g_0/(DL^3))^{1/4}\). Taylor expansion of \(e^{it}\) through order \(K-1\) for real \(t\) has remainder at most \(|t|^K/K!\). Use the reference bound and the even \(K\)th moment comparison on the arithmetic side. The resulting characteristic-function error on \([-T,T]^s\) is \(O(e^{-c_1K}+q^{-c_2g_0})\). Comparing each centered local characteristic function to that of a Gaussian with the same covariance through its quadratic term and telescoping the products adds
+\(O_{s,R}(T^3/\sqrt{\min_\nu\pi_q(j_\nu)})\). Replacing this Gaussian covariance by its main terms in \eqref{eq:rho} adds
+\[
+ O_{s,q,R,\mathbf B}\!\left(T^2
+       \left(\frac{M}{\min_\nu\pi_q(j_\nu)}
+                +q^{-\min_\nu j_\nu/2}\right)\right).
+\]
+These errors, times \((2T)^s\), are smaller than any \(n^{-B}\), since \(D\ge n^\epsilon\), \(K\gg L^3\), and \(T\) is at most a fixed power of \(L\).
+
+Add independent \(\delta\)-standard Gaussian noise to both vectors. Fourier inversion gives an \(O(n^{-B})\) supremum bound for the smoothed density difference, with \(C\) taken sufficiently large: outside the box the Fourier integral is bounded by \(O_s(\delta^{-s}e^{-\delta^2T^2/4})\). This step works for singular original covariance. Take \(h=C'\delta\sqrt L\) with \(C'\) large so that the maximum absolute noise coordinate is greater than \(h\) with probability \(O(n^{-B})\). We have \(h\alpha_N=o(1)\). Signed threshold events can be clipped at coordinate magnitude \(L\) at cost \(O(e^{-cL^2})\): for the arithmetic vector use Markov with an even moment of small constant times \(L^2\), available since \(K\gg L^3\), and the reference moment bound; the Gaussian vector has the same conclusion from its unit variances. The volume cost of integrating the smoothed density error is only \(O_s(L^s)\), which is absorbed by first choosing a larger exponent \(B\). Compare the clipped events by moving thresholds both ways by \(2h\), then use \eqref{eq:proper} and the error from removing \(v\mid Q\).
+
+For distinct degrees the Gaussian coordinates are independent. Mills' ratio gives a probability asymptotic to \(N^{-1}e^{-x_\nu}\) in each coordinate, unchanged to relative \(1+o(1)\) under the threshold shifts. Choose \(B>s+1\) to make the additive error negligible. This proves all claims.
+\end{proof}
+
+\section{The point-process limits}
+For the upper processes, first replace every equivalent class \(E\in\cl_b\) by one coordinate at degrees \(j\equiv b\bmod R\). Exact equality in that class was proved above. For two different surviving labels at the same degree, their Gaussian correlation is at most \(1-\gamma\) for a fixed \(\gamma>0\), by \eqref{eq:rho} and the finiteness of the labels and residue classes. Both coordinates exceeding levels \(\beta_N+O(1/\alpha_N)\) forces their sum to exceed \(2\beta_N+O(1/\alpha_N)\). Its variance is at most \(2(2-\gamma)\); hence the Gaussian probability is at most
+\[
+ N^{-2/(2-\gamma)+o(1)}=o(N^{-1}).
+\]
+A zero variance only strengthens this estimate. The threshold perturbations from Proposition~\ref{prop:tails} preserve the estimate. If a mixed factorial-moment tuple uses \(u\) distinct degrees and repeats at least one, keep a pair at a repeated degree and one coordinate at every other degree. The Gaussian blocks across degrees are independent. The contribution from all these tuples is bounded by
+\[
+ O\!\left(N^uN^{-(u-1)-2/(2-\gamma)+o(1)}+N^u n^{-B}\right)=o(1),
+\]
+taking \(B\) large depending on the fixed moment order. Repetition of a single coordinate in different disjoint counting cells cannot contribute.
+
+For a tuple with distinct degrees, Proposition~\ref{prop:tails} gives the product of normal tails to relative accuracy. Inclusion and exclusion for height intervals gives the corresponding products of intensity masses, including upper rays. For an interval of locations and a fixed residue modulo \(R\), the number of eligible degrees, divided by \(N\), tends to the length of the interval divided by \(R\). It follows that for each finite family of disjoint cells all mixed factorial moments converge to those of independent Poisson counts of the indicated masses. Poisson laws are moment determinate; finite collections of such counts determine the point processes. For a single signed process pair, the same argument needs no local covariance estimate: the opposite signs at the same degree cannot both exceed positive thresholds, and the same sign at the same degree is excluded in factorial or disjoint cell counts. This proves Theorem~\ref{thm:signed} at the level of point processes. The assertions about heights and locations follow by restricting first to heights above a fixed lower level and then letting that level tend to \(-\infty\).
+
+In the typical regime, for each finite family of cells and each fixed factorial moment the preceding estimates hold outside a set of vanishing fraction, which may depend on the chosen moments. To obtain convergence in probability of the conditional finite-dimensional laws, use the subsequence criterion: along any subsequence, pass to a further subsequence on which the fractions of exceptional classes for the first successively many moment conditions are summable. Under the uniform selections of classes, the moment argument then applies almost surely along the further subsequence. This also gives convergence in probability of the conditional extreme and location statistics by the same truncation used in the uniform case.
+
+Finally, the event \(Z_i\le x_i\) for all \(i\) requires the process of each shared class \(E\) to have no point above \(\min_{i\in E}x_i\). Independent Poisson void probabilities give the joint distribution in Theorem~\ref{thm:main}. For a pair with twist of order \(d\), the shareable degrees have density \(\lambda=1/d\); otherwise put \(\lambda=0\). The limiting shared and two exclusive processes have intensities with factors \(\lambda,1-\lambda,1-\lambda\). The highest point of their union comes from the shared process with probability \(\lambda/(2-\lambda)\). That event gives equality of the two maximizing degrees because the two finite-\(n\) heights are exactly equal at a shared degree. A coincidence from nonshared points with heights above any fixed lower bound has probability tending to zero by the two-coordinate collision estimate. Uniqueness of the highest limiting point and passage of the lower bound to \(-\infty\) also eliminate finite-\(n\) ties within a single coordinate. The Poisson intensity factors into height and position measures, giving the asserted uniform locations.
+
+\section{Examples and scope}
+If \(4\mid q-1\), the four distinct constant twists of a single quartic cover have respectively \(1,4,2,4\) equivalence classes at degrees congruent to \(0,1,2,3\) modulo \(4\). Their joint extremal coefficient is \(11/4\). A pair whose twist ratio has order \(2\) (respectively, \(4\)) shares its maximizing degree with limiting probability \(1/3\) (respectively, \(1/7\)). A pair of quartic covers with coefficient ratio \(T^2\) has asymptotic same-degree Gaussian correlation \(1/3\), but no limiting probability of a shared maximizing degree. Likewise the degree-two and degree-four covers with the same coefficient have same-degree correlation \(1/\sqrt3\) and limiting coincidence probability zero.
+
+Taking \(Q=T^M\) fixes \(M\) low coefficients with nonzero constant term. For example, \(D=\lfloor n^{1/2}\rfloor\) and \(M=\lfloor n-n^{2/3}\rfloor\) are allowed in the typical regime. The boundary \(n/2\) for the all-class result and the powers of \(\log n\) are sufficient margins from the proof; no optimality or failure outside these ranges is asserted. The field, cover degrees, rational functions, and number of covers are fixed. This is a theorem about high extension-degree extremes, not about independence of the point counts themselves or about growing cover families.
+
+For context, Rudnick \cite{Rudnick} studies high-power traces in the hyperelliptic ensemble, and Meisner \cite{Meisner} treats base-field point-count limits for cyclic curves. Our setting conditions an irreducible polynomial on a prescribed progression and compares growing-degree extremes in covers with a common irreducible factor.
+
+\begin{thebibliography}{9}
+\bibitem{KR}
+J. P. Keating and Z. Rudnick,
+The variance of the number of prime polynomials in short intervals and in residue classes,
+\emph{International Mathematics Research Notices} (2014), 259--288.
+\href{https://doi.org/10.1093/imrn/rns220}{doi:10.1093/imrn/rns220}.
+\bibitem{Meisner}
+P. Meisner,
+Distribution of points on cyclic curves over finite fields,
+\href{https://arxiv.org/abs/1511.07814}{arXiv:1511.07814}.
+\bibitem{Rudnick}
+Z. Rudnick,
+Traces of high powers of the Frobenius class in the hyperelliptic ensemble,
+\href{https://arxiv.org/abs/0811.3649}{arXiv:0811.3649}.
+\end{thebibliography}
+
+\medskip\noindent AI tools used: ChatGPT
+\end{document}

@@ -1,0 +1,471 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\OO}{\operatorname{ov}}
+\newcommand{\Df}{D_{\mathrm{unif}}}
+\newcommand{\chif}{\chi_f}
+\title{Fractional Coloring Thresholds for Recovering\\ Statistical Experiments from Swap Tests}
+\author{\texttt{requirebuzz}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a statistical experiment on finitely many states and a common
+garbling. On the edges of a graph, bound the loss of total variation in
+the two-sample test that swaps two states. We prove that for a uniform
+prior and bound \(r^2\) on every edge, the single-edge upper bound
+\(1-(2-r)/n\) on reverse deficiency is sharp exactly when
+\(r\ge(\chi_f-2)/(\chi_f-1)\), where \(\chi_f\) is the fractional
+chromatic number of the test graph. Below this threshold there is a
+strict gap even when arbitrary, not necessarily perfectly identifying,
+original experiments are allowed. Near saturation, a single nearly
+optimal decision problem forces all original state laws to be almost
+mutually singular on nonbipartite graphs. This reduces the sharpness
+question to a finite set-overlap problem. We also give an effective
+gap, the exact zero-loss value, and a block decomposition for
+heterogeneous limits with zero loss between blocks.
+\end{abstract}
+
+\section{Setup and the two-state estimate}
+Let \(H=(V,E)\) be a finite simple graph on \(V=\{1,\ldots,n\}\),
+\(n\ge2\). A state \(i\) has original law \(P_i\) and garbled law
+\(Q_i=P_iK\) for a common Markov kernel \(K\) between standard Borel
+spaces. For laws \(U,V\) let \(\TV(U,V)=\tfrac12\|U-V\|_1\) and
+\(\OO(U,V)=1-\TV(U,V)\), the mass of their common part. Define
+\[
+\begin{split}
+\Delta_{ij}
+ &=\TV(P_i\otimes P_j,P_j\otimes P_i)
+   -\TV(Q_i\otimes Q_j,Q_j\otimes Q_i),\\
+D_\pi(P,Q)
+ &=\inf_R\sum_i\pi_i\TV(P_i,Q_iR),\qquad
+\delta(P,Q)=\inf_R\max_i\TV(P_i,Q_iR).
+\end{split}
+\]
+Infima are over common reverse kernels, which need not retain the
+observed garbled value. Denote the uniform-prior deficiency by
+\(\Df\). Data processing gives \(0\le\Delta_{ij}\le1\).
+Write \(H\) has an edge when specifying a single-edge bound.
+
+We use the fixed-prior randomization identity: \(D_\pi\) is the
+supremum of the difference between optimal rewards for \(P\) and \(Q\)
+over finite decision problems with one reward in \([0,1]\) per state
+and action. For finite observations, dualize each TV by test functions
+on the original alphabet and use finite-dimensional minimax between
+the tests and the reverse kernel. This gives the supremum of the
+difference between the original reward for the identity rule and the
+optimal garbled reward, for actions indexed by the original alphabet.
+Optimizing the original rule can only increase this difference.
+Conversely, composing any original action rule with a reverse kernel
+loses at most its weighted TV error, proving the identity. For
+standard Borel observations, quantize each experiment's posterior under
+its uniform mixture into cells of coordinate width at most \(h\).
+Sampling from the mixture conditionally on the cell reconstructs
+each state's law to TV at most \(nh/2\), since the state density is
+\(n\) times its posterior coordinate. Both decision values and
+deficiencies converge by kernel composition, so the finite identity
+passes to the limit. The two quantizations need not preserve garbling.
+We also use \(\delta=\sup_\pi D_\pi\): the closure of the upward
+closure of the attainable error vectors is convex by kernel mixing
+and TV convexity. Separating it from a point on the diagonal uses a
+nonnegative normal, which can be normalized to a prior.
+
+\begin{lemma}\label{binary}
+For two states and prior \((p,1-p)\) the reverse deficiency is
+at most
+\[
+ \min\{p,1-p,\sqrt{p(1-p)\Delta}\}.
+\]
+At fixed \(\Delta\in[0,1]\) this bound is attained by a two-label
+experiment followed by a possibly asymmetric erasure.
+\end{lemma}
+\begin{proof}
+Under the equally weighted mixture couple the original and garbled
+observations using \(K\). Let \(X,Y\in[-1,1]\) be their posterior
+differences (posterior of the first state minus that of the second).
+Then \(Y=\mathbb E[X\mid\text{garbled observation}]\).
+Let \(F,G\) be the two score laws and set
+\[
+ u(t)=\mathbb E(X-t)_+-\mathbb E(Y-t)_+,\qquad -1\le t\le1.
+\]
+Thus \(u\ge0\), \(u(\pm1)=0\), and \(u''=F-G\) in the
+distributional sense. The product density difference under the equally
+weighted mixture squared is \(2(X-X')\) with an independent copy
+\(X'\), and likewise for \(Y\). Adding the two cross terms with \(F,G\),
+whose difference is zero by equality of their means, gives
+\[
+ \Delta=2\int u\,d(F+G)
+       =4\int u\,dF+2\int_{-1}^{1}(u')^2.
+\]
+The second equality is integration by parts; any endpoint atoms
+multiply the zero boundary values. Cauchy--Schwarz on \([-1,t]\) and
+\([t,1]\) gives \(u(t)\le \tfrac12\sqrt{(1-t^2)\Delta}\).
+
+Assume \(0<p<1\). The optimal decision reward is the integral of
+the maximum of the affine functions
+\(p(1+x)a_1+(1-p)(1-x)a_2\) for actions \((a_1,a_2)\in[0,1]^2\).
+At an interior breakpoint \(t\) with slope jump \(m_t\), the maximizing
+action changes by
+\[
+ \Delta a_1=(1-t)m_t/(2p),\qquad
+ -\Delta a_2=(1+t)m_t/(2(1-p)).
+\]
+These follow by subtracting the two affine functions. Hence
+\(\sum_t(1-t)m_t\le2p\) and \(\sum_t(1+t)m_t\le2(1-p)\).
+The reward difference is \(\sum_t m_tu(t)\), bounded by the claimed
+square-root term by Cauchy--Schwarz. Constant kernels give the
+other two bounds, including degenerate priors.
+For attainment, erase the two state labels with probabilities \(a,b\)
+and use one common erasure symbol. Then \(\Delta=ab\) and
+\(D_p=\min(pa,(1-p)b)\). If the square-root term is smallest, take
+\(a=\sqrt{(1-p)\Delta/p}\), \(b=\sqrt{p\Delta/(1-p)}\).
+Otherwise erase the smaller-prior label always and the other with
+probability \(\Delta\).
+\end{proof}
+
+For edge bounds \(\Delta_{ij}\le\epsilon_{ij}\), a constant reverse
+kernel or a reverse kernel for just two states gives, for every \(H\),
+\begin{equation}\label{simple}
+ 1-D_\pi\ge S_H(\pi):=\max\Bigl(
+   \{\pi_i:i\in V\}\cup
+   \{\pi_i+\pi_j-\sqrt{\pi_i\pi_j\epsilon_{ij}}:ij\in E\}\Bigr).
+\end{equation}
+For a bipartite graph this is attainable by perfectly observed
+original labels. Indeed, on a segment of length \(S_H(\pi)\), place
+intervals of length \(\pi_i\) against the left or right endpoint
+according to the bipartition. Have each state return a uniform
+observation on its interval. For edges the intersection lengths
+are \((\pi_i+\pi_j-S_H(\pi))_+\), and their squares divided by
+\(\pi_i\pi_j\) give the swap losses. The union length gives the
+optimal success probability, which cannot be smaller than
+\(S_H(\pi)\) by \eqref{simple}. States of zero prior get
+private symbols; partitioning into cells makes the experiment finite.
+
+\section{The overlap program and the exact zero-loss result}
+For general edge bounds define \(s_{\rm LP}\) to be the finite
+linear-programming value
+\begin{equation}\label{lp}
+\begin{aligned}
+ \min\ &\sum_{\varnothing\ne A\subseteq V}z_A,\\
+ & z_A\ge0,\quad \sum_{A\ni i}z_A=\pi_i,\\
+ & \sum_{A\supseteq\{i,j\}}z_A\le
+                \sqrt{\pi_i\pi_j\epsilon_{ij}}\quad(ij\in E).
+\end{aligned}
+\end{equation}
+For perfectly identifying original experiments the maximal deficiency
+is \(1-s_{\rm LP}\). To see this, write \(q_i=dQ_i/d\nu\) for
+\(\nu=\sum_i Q_i\) and take the height sets
+\(A_i=\{(y,t):0<t<\pi_iq_i(y)\}\). The union measure is the
+Bayes probability of correct classification. Pointwise,
+\[
+ \min(q_i(y),q_j(y))\min(q_i(z),q_j(z))
+ \le \min(q_i(y)q_j(z),q_j(y)q_i(z)).
+\]
+Integrating proves that squared unweighted intersection length is at
+most the coarse swap overlap; for perfectly identifying originals
+that overlap is \(\Delta_{ij}\). Weighted sets give the constraints
+in \eqref{lp} by recording the measures of the membership patterns.
+Conversely, use one coarse symbol for each positive \(z_A\) and let
+state \(i\) output it with probability \(z_A/\pi_i\) if \(i\in A\),
+and zero otherwise; states of zero prior have private symbols.
+The original is the true label. The Bayes success probability is
+\(\sum_A z_A\), and the swap overlap for \(i,j\) is precisely the
+square of their summed intersection length divided by \(\pi_i\pi_j\).
+The program is feasible by singleton sets and compact, as every
+coordinate is bounded by a vertex demand. This also proves finite
+attainment. The same construction applies to abstract sets with
+specified measures by taking their membership patterns.
+
+\begin{lemma}\label{zero}
+If every tested edge has zero swap loss, the maximal deficiency
+over arbitrary original experiments is \(1-s_{\rm LP}\).
+For a uniform prior it is \(1-\chif(H)/n\).
+\end{lemma}
+\begin{proof}
+For one edge with \(\Delta=0\), the identity in Lemma \ref{binary}
+implies \(u=0\), so the two posterior scores have the same
+distribution (the second distributional derivative determines the
+interior law; total mass and mean determine the endpoint atoms).
+The conditional expectation relation additionally gives
+\(\mathbb E(X-Y)^2=0\). Consequently on the coarse support common
+to the two states their conditional original laws coincide.
+Indeed, in the augmented joint observation the state posterior is
+a function of the coarse observation alone for this binary pair, so
+its density with respect to the mixture is constant within each
+conditional fiber. Zero loss on the graph therefore makes the
+conditional original law common to all states within each connected
+component of the graph induced by the active states at a coarse
+observation.
+
+Let \(h_i\ge0\) with \(\sum_{i\in I}h_i\le1\) for every independent
+set \(I\). For each component \(C\) allocate probability
+\(\max_{i\in C} h_i\) to its common conditional law. These
+allocations sum to at most one, since representatives from
+different components form an independent set. Distribute remaining
+probability arbitrarily. The resulting common reverse kernel has
+error at most \(1-h_i\) for every \(i\), as its conditional output
+has at least \(h_i\) times the correct law. All choices are measurable:
+there are finitely many active sets, and a component representative
+can be chosen by numbering states.
+At zero edge bounds the only nonzero \(z_A\) can be for independent
+sets. The ordinary independent-set covering program with demands
+\(\pi_i\) has the same value as the equality program \eqref{lp}:
+remove excess at one vertex by moving weights to the corresponding
+subsets omitting that vertex. Its dual maximizes \(\sum_i \pi_i h_i\)
+under the independent-set inequalities just used. This proves
+the bound for arbitrary originals; \eqref{lp} attains it.
+\end{proof}
+
+\section{The threshold for uniform testing}
+Suppose \(E\ne\varnothing\) and each edge has bound \(r^2\), where
+\(0\le r\le1\). Write
+\[
+ F_H(r)=\sup\{\Df(P,Q):\Delta_{ij}\le r^2\text{ for all }ij\in E\}.
+\]
+\begin{theorem}\label{main}
+Let \(\chi=\chif(H)\). The bound \(F_H(r)\le1-(2-r)/n\) is sharp
+if and only if
+\[
+ r\ge\frac{\chi-2}{\chi-1}.
+\]
+In that range a finite perfectly identifying original suffices.
+Below the threshold, the supremum is strictly less than the
+single-edge bound, even for arbitrary original experiments.
+\end{theorem}
+
+For sufficiency, take a space of measure \(2-r\) and choose holes
+\(B_i\) of measure \(1-r\), disjoint for adjacent vertices.
+They exist precisely when \(\chi(1-r)\le2-r\): a fractional coloring
+allocates a region to each independent set, and excess allocation
+to any vertex can be trimmed. Conversely the hole membership
+patterns are independent sets, giving a coloring after division by
+\(1-r\) when \(r<1\); for \(r=1\) the holes are empty. Have each
+state report a uniform observation on its complement \(A_i\) of
+measure \(1\), using its label as original. The shared mass on
+an edge is \(r\), and the swap loss is \(r^2\) since the laws
+agree where both are positive. The union of the complements is
+the whole space because there is an edge. Thus the probability of
+correct classification under the uniform prior is \((2-r)/n\).
+Membership patterns give a finite version.
+
+\begin{lemma}\label{rigid}
+Assume \(H\) is nonbipartite, \(r>0\), and put
+\(g=n-2+r-n\Df\). If \(g<r\), then for every pair of distinct states,
+whether or not tested,
+\[
+ \OO(P_i,P_j)\le\min\{1,2g/(r-g)\}.
+\]
+\end{lemma}
+\begin{proof}
+By randomization, for each \(\eta>0\) there is \emph{one} finite
+decision problem with optimal unnormalized rewards
+\(B_P-B_Q\ge n\Df-\eta\). Take an optimal original rule and let
+\(f_k\in[0,1]\) be its expected reward in state \(k\).
+Restrict the same problem to a tested pair \(ij\), and use a
+superscript \(ij\) to denote its best unnormalized rewards.
+Then \(B_P\le B_P^{ij}+\sum_{k\notin\{i,j\}} f_k\),
+\(B_Q\ge B_Q^{ij}\), and \(B_P^{ij}-B_Q^{ij}\le r\) by
+Lemma \ref{binary}. It follows that
+\(\sum_{k\notin\{i,j\}}(1-f_k)\le g+\eta\).
+For each vertex some edge avoids it; otherwise the graph would
+be a star with possible isolates, hence bipartite. Therefore
+\(1-f_k\le g+\eta\) for all \(k\).
+
+Since \(B_P\le n\), we have \(B_Q\le2-r+g+\eta\). Every constant
+action with reward vector \(a\) is allowed under \(Q\), so
+\(\sum_k a_k\le B_Q\) and for any distinct \(i,j\),
+\((1-a_i)+(1-a_j)\ge r-g-\eta\).
+Integrating under the original rule against the common part of
+\(P_i,P_j\) gives
+\((r-g-\eta)\OO(P_i,P_j)\le (1-f_i)+(1-f_j)\le2(g+\eta)\).
+Now let \(\eta\downarrow0\).
+\end{proof}
+
+\begin{proof}[Necessity in Theorem \ref{main}]
+Equation \eqref{simple} gives the bound. If \(H\) is bipartite with
+an edge its fractional chromatic number is two, so necessity is
+automatic. For \(r=0\), Lemma \ref{zero} supplies the conclusion.
+Otherwise take a sequence with \(g\to0\), if the bound is sharp.
+Original swap overlap is bounded by \(\OO(P_i,P_j)\) by projection;
+coarse swap overlap is the original overlap plus \(\Delta_{ij}\).
+Lemma \ref{rigid} and the pointwise minimum inequality of the
+overlap program imply \(\int\min(q_i,q_j)\,d\nu\le r+o(1)\)
+for every tested edge. Also
+\(\int\max_i q_i\,d\nu\le n(1-\Df)=2-r+g\):
+classifying by a maximal \(q_i\) and then emitting \(P_i\) gives
+weighted error at most the misclassification probability.
+
+Use the height sets with no prior factors. Each has measure \(1\).
+Their \(2^n-1\) nonempty membership pattern measures lie in
+\([0,1]\), so a subsequence converges, preserving all linear
+constraints in the limit. Realize the limits by disjoint intervals
+for the patterns. The union measure is at most \(2-r\), and each
+tested edge has intersection measure at most \(r\). The union of
+the two endpoints of any edge has measure at least \(2-r\), so
+every edge pair covers the full union up to null sets. The
+complements in that union are the holes in the sufficient
+construction. Thus \(\chi(1-r)\le2-r\), as desired.
+\end{proof}
+
+\begin{corollary}\label{gap}
+In the low-loss region \(0<r<(\chi-2)/(\chi-1)\), let \(J(r)\)
+be \eqref{lp} with every vertex demand \(1\) and every edge cap \(r\).
+Put \(m=|E|\) and \(b=J(r)-(2-r)>0\). Then every admissible
+experiment satisfies
+\[
+ n-2+r-n\Df\ge
+    \min\{r/2,\ b/(1+2m/r^2)\}.
+\]
+For a triangle, \(J(r)=3-3r\) for \(0\le r\le1/2\).
+In particular the saturation threshold is \(r=1/2\)
+(loss cap \(1/4\)). For \(0<r<1/2\), the optimal deficiency is
+at least \(r\) and strictly less than \((1+r)/3\); the exact value
+in that interval is not determined here.
+\end{corollary}
+\begin{proof}
+Positivity of \(b\) follows by compactness of the program and the
+hole argument for equality. If \(g<r/2\), the unweighted height
+sets have intersections at most
+\(R=\sqrt{r^2+2g/(r-g)}\) on tested edges. Then
+\(R-r\le 2g/r^2\). For each edge with excessive intersection,
+move just that excess measure of one endpoint's set from their
+common region to a fresh singleton region. This preserves every
+vertex measure, does not increase any tested intersection, and
+adds at most \(R-r\) to the union measure per treated edge.
+The height space is nonatomic in its vertical variable, or can
+be modeled by intervals for the patterns. Thus
+\(J(r)\le 2-r+g+m(R-r)\), proving the bound. For the triangle,
+inclusion-exclusion gives \(J(r)\ge3-3r\), attained by three
+edge-only regions of size \(r\) and singleton regions of size
+\(1-2r\). The resulting perfectly identifying experiment has
+deficiency \(r\) under the uniform prior.
+\end{proof}
+
+If \(H\) has a fractional perfect matching, in the saturation
+range its worst minimax deficiency is also \(1-(2-r)/n\).
+Indeed, an edge with prior masses \(\pi_i,\pi_j\) guarantees
+\(1-D_\pi\ge(1-r/2)(\pi_i+\pi_j)\) by \eqref{simple}.
+Average with the matching weights (sum \(n/2\)) to obtain the bound
+for all priors, then use \(\delta=\sup_\pi D_\pi\).
+The uniform construction attains it. For the odd cycle \(C_{2\ell+1}\),
+rotating maximum independent sets gives
+\(\chif=(2\ell+1)/\ell\), which also follows as a lower bound
+by counting the maximum size \(\ell\) in a cover.
+Its threshold is \(1/(\ell+1)\). The threshold for \(K_n\)
+is \((n-2)/(n-1)\).
+
+\section{Nonuniform extensions}
+\begin{theorem}\label{block}
+Partition \(V\) into nonempty blocks \(V_a\). Test all pairs in
+different blocks at zero loss. In each block test a bipartite graph,
+with arbitrary caps \(\epsilon_{ij}\) on its edges and no restrictions
+on untested internal pairs. For any prior \(\pi\) put
+\(w_a=\sum_{i\in V_a}\pi_i\) and compute \(s_a\) from
+\eqref{simple} over the internal vertices and edges, using the
+unnormalized weights \(\pi_i\). Then the maximal \(D_\pi\) is
+\(\sum_a(w_a-s_a)\), with finite attainment.
+The worst minimax deficiency is the maximum of the individual
+blocks' worst minimax deficiencies.
+\end{theorem}
+\begin{proof}
+For the lower bound use the bipartite attainment construction
+with normalized prior in each positive-weight block, and disjoint
+alphabets for the blocks. Zero-weight blocks can be given private
+labels.
+
+For the upper bound augment the original with its coarse observation
+via \(K\). This preserves all relevant TV distances and the
+deficiency by equivalence. If active states at \(y\) belong to
+more than one block, the zero-loss interblock edges connect
+them all, so the conditional original laws are common by
+Lemma \ref{zero}'s argument; reconstruct them exactly.
+On a measurable region \(B_a\) whose active states are confined
+to one block, put \(u_i=Q_i(B_a)\), \(p_i=\pi_i u_i\),
+and \(p=\sum_{i\in V_a}p_i\).
+For a tested interior edge with positive \(u_i,u_j\), the
+normalized experiment restricted to \(B_a\) has swap loss
+\(\Delta^{B_a}_{ij}\) satisfying
+\(u_i u_j\Delta^{B_a}_{ij}\le\Delta_{ij}\).
+Indeed the product event \(B_a^2\) gives precisely this portion
+of the loss; TV adds over it and its complement, both observable
+under the swap garbling, and each portion loses a nonnegative amount.
+The single-state or two-state reverse kernels bound the error on
+the region by, respectively,
+\[
+ p-p_i,\qquad p-p_i-p_j+\sqrt{\pi_i\pi_j\epsilon_{ij}} .
+\]
+For a zero-weight endpoint the single-state choice suffices.
+As \(p_i\le\pi_i\), the minimum of these bounds is at most
+\(w_a-s_a\). Use the appropriate kernels region by region and
+TV convexity (arbitrarily small error slack is permitted).
+This proves the fixed-prior claim. For the minimax value, take
+the supremum over priors and admissible experiments, in either
+order. Each positive-weight block contributes \(w_a\) times its
+normalized-prior bound. Maximizing over priors therefore selects
+the worst individual block.
+\end{proof}
+
+For example, in a complete test graph the positive-loss edges may
+form a matching, with all other edges at zero loss. Then the
+fixed-prior maximum is the sum of
+\(\min\{\pi_i,\pi_j,\sqrt{\pi_i\pi_j\epsilon_{ij}}\}\) over those
+edges and the worst minimax value is
+\(\tfrac12\max_{ij}\sqrt{\epsilon_{ij}}\) (zero for an empty matching).
+
+\begin{theorem}\label{nonuniform}
+Let every prior weight be positive and put \(S=S_H(\pi)\).
+Suppose that for every vertex there is a singleton or tested edge
+attaining \(S\) that omits the vertex. Suppose also
+\(h_{ij}:=\pi_i+\pi_j-S>0\) for every tested edge.
+Then the supremum of \(D_\pi\) equals \(1-S\) if and only if
+\(s_{\rm LP}=S\), in which case there is finite attainment.
+\end{theorem}
+\begin{proof}
+Sufficiency follows by the overlap program and \eqref{simple}.
+For necessity let \(g=1-S-D_\pi\to0\) and choose one finite
+decision problem with weighted reward loss \(D_\pi-\eta\) or
+more. A singleton or edge attaining \(S\) has restricted reward
+loss at most its prior mass minus \(S\), by Lemma \ref{binary}.
+As in Lemma \ref{rigid}, its complement incurs total original
+reward shortfall at most \(g+\eta\). The omission hypothesis
+then gives \(\pi_i(1-f_i)\le g+\eta\) for each state.
+Every action vector has weighted reward at most \(S+g+\eta\),
+as constant rules are available under \(Q\). Integrating the
+weighted shortfalls for \(i,j\) under the common original
+measure yields
+\[
+ (h_{ij}-g-\eta)\OO(P_i,P_j)\le 2(g+\eta).
+\]
+Thus all tested original pair overlaps tend to zero. Weighted
+height sets have demands \(\pi_i\), union measure at most \(S+g\)
+by Bayes labeling followed by emission of \(P_i\), and limiting
+tested intersections at most
+\(\sqrt{\pi_i\pi_j\epsilon_{ij}}\). The finite pattern subsequence
+argument proves \(s_{\rm LP}\le S\), and \eqref{simple} gives
+the reverse inequality. No untested pair overlaps need vanish
+in this version.
+\end{proof}
+
+The statements above do not give the exact low-loss curve for
+general nonbipartite graphs with incomplete original observation.
+They separate the single-edge saturation question from that
+remaining optimization problem.
+
+\begin{thebibliography}{9}
+\bibitem{torgersen}
+E.~Torgersen, \emph{Comparison of Statistical Experiments},
+Cambridge University Press, 1991.
+\bibitem{scheinerman}
+E.~R. Scheinerman and D.~H. Ullman, \emph{Fractional Graph Theory:
+A Rational Approach to the Theory of Graphs}, Wiley, 1997.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+
+\end{document}
