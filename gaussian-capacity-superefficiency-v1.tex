@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\textwidth}{6.25in}
+\setlength{\oddsidemargin}{0.125in}
+\setlength{\textheight}{8.9in}
+\setlength{\topmargin}{-0.35in}
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Gaussian channel capacity and the exact exponent of pointwise superefficiency}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For estimation of a Gaussian mean under an exact uniform squared-risk budget, we determine the fastest exponential decay of the risk at the origin. For an arbitrary dimension-dependent closed cone, the exponent is half the allowed energy per dimension minus the Gaussian channel capacity per dimension with inputs on the corresponding sphere. Neither convexity nor a product structure is required. For products of a fixed cone, the formula is in terms of the usual average-power capacity and holds even when the block radii tend to infinity arbitrarily slowly. Capacity-achieving output laws give both the converse and the likelihood tests in the attaining estimator. The results transfer exactly to a white-noise model with observed quadratic nuisance sensors.
+\end{abstract}
+
+\section{Model and results}
+All logarithms are natural. A cone means a nonempty set closed under multiplication by nonnegative scalars; convexity is not implicit. Let \(X\sim N_N(\mu,I_N)\). For a parameter set \(A\subseteq\R^N\) containing \(0\), write
+\[
+ R_g(\mu)=\E_\mu\|g(X)-\mu\|^2,\qquad
+ e_N(A)=\inf\{R_g(0):\sup_{\mu\in A}R_g(\mu)\le \gamma_N N\},
+\]
+where \(\gamma_N\ge1\) and \(\gamma_N\to\gamma<\infty\). The budget \(N\) equals the unconstrained Gaussian minimax risk; it need not equal the minimax risk on a restricted parameter set. Estimators are not required to take values in the parameter set. Randomization does not improve the tradeoff, by conditional Jensen.
+
+\begin{theorem}[Arbitrary cones]\label{thm:sphere}
+Let \(K_N\subset\R^N\) be a nonzero closed cone for each \(N\). Set
+\[
+ C_N(s)=\sup_{\substack{U\in K_N\\ \|U\|^2=Ns\ {\rm a.s.}}} I(U;U+Z),
+ \qquad \Delta_N(s)=\frac{s}{2}-\frac{C_N(s)}{N},
+ \qquad Z\sim N_N(0,I_N),\quad Z\perp U.
+\]
+Then
+\[
+ -\frac{1}{N}\log e_N(K_N)=\Delta_N(\gamma)+o(1).
+\]
+In particular, the claim does not assume that \(C_N(\gamma)/N\) converges.
+\end{theorem}
+
+\begin{theorem}[Fixed blocks]\label{thm:block}
+Fix a nonzero closed cone \(K\subset\R^d\), put \(N=nd\), and let \(A_N=K^n\) or
+\(A_N=(K\cap\{u:\|u\|\le B_N\})^n\), where \(B_N\to\infty\). For \(Z\sim N_d(0,I_d)\) independent of the input, set
+\[
+ C_K(P)=\sup_{\substack{U\in K\ {\rm a.s.}\\\E\|U\|^2\le P}} I(U;U+Z).
+\]
+Then \(-N^{-1}\log e_N(A_N)\to\gamma/2-C_K(d\gamma)/d\).
+\end{theorem}
+Both achievability statements satisfy the stated finite-dimensional budget, not just an asymptotic relaxation. Prior shrinkage work already gives exponentially small risk at the origin with uniform risk at most \(N\) in the unconstrained case; see Brown, Low and Zhao \cite[Lemma 6.1]{blz}. We identify the optimal exponent, including for constrained cones, rather than simply showing that some positive exponent is attainable. The capacity optimality conditions used below are classical in spirit; see Smith \cite{smith} and Eisen, Mazumdar and Mitran \cite[Section 3.1]{emm} for related scalar and vector input constraints.
+
+\section{Common tools}
+Write \(\phi\) for the standard Gaussian density in the dimension under discussion and \(\phi_u(x)=\phi(x-u)\). For a prior \(\pi\), let \(q=\phi*\pi\) and \(L=\log(q/\phi)\). The identities
+\begin{align}
+ \E_u L(X)&=\|u\|^2/2-D(\phi_u\|q), \label{eq:kl}\\
+ D(q\|\phi)&=\tfrac12\E_\pi\|U\|^2-I_\pi(U;U+Z) \label{eq:mix}
+\end{align}
+follow by adding and subtracting the output log density in the Gaussian relative entropy. With \(q_\alpha=(1-\alpha)q+\alpha\phi_u\), the prior \(\pi_\alpha=(1-\alpha)\pi+\alpha\delta_u\) satisfies
+\[
+ I(\pi_\alpha)=(1-\alpha)I(\pi)+\alpha D(\phi_u\|q)-D(q_\alpha\|q).
+\]
+The final term is \(o(\alpha)\): for \(f(w)=w\log w-w+1\), the difference quotient
+\(f(1+\alpha(w-1))/\alpha\) tends to zero and is bounded by \(f(w)\). Use \(w=\phi_u/q\) and dominated convergence. The requisite integrability holds because a positive mass of \(\pi\) in a bounded ball gives
+\(q(x)\ge b\exp[-(\|x\|+L_0)^2/2]\) for some \(b,L_0>0\).
+Also, differentiating under the Gaussian convolution gives \(\nabla L(x)=\E_\pi[U\mid X=x]\).
+
+For fixed dimension and uniformly bounded input second moments, \(I(\pi)\) is upper semicontinuous under weak convergence. Indeed \(q_j(x)\to q(x)\), and for any \(\tau>0\) the density \(G_\tau\) of \(N(0,\tau^2 I)\) gives
+\[
+ h(q_j)=-D(q_j\|G_\tau)+\tfrac{d}{2}\log(2\pi\tau^2)
+                  +\frac{\int\|x\|^2q_j(x)\,dx}{2\tau^2}
+\]
+in dimension \(d\). Relative entropy is lower semicontinuous by Fatou applied to the nonnegative integrand \(G_\tau f(q_j/G_\tau)\). The uniform second-moment bound and then \(\tau\to\infty\) give the claim. Tightness and closedness imply existence of the capacity maximizers used below. For a fixed finite-power prior truncated to balls and renormalized, information converges as well: the matching lower semicontinuity along these truncations follows by Fatou applied to \(-q_j\log q_j\ge0\).
+
+The attaining rules use a common baseline estimator. For \(N\ge5\), put \(a=N-4\) and
+\[
+ g_0(x)=\left(1-\frac{a}{N+\|x\|^2}\right)x,\qquad t=\frac{\|\mu\|^2}{N}.
+\]
+Writing \(S=\|x\|^2\), Stein's risk identity \cite[Theorem 1]{stein} shows that its risk minus \(N\) is the expectation of
+\[
+ -\frac{2aN}{N+S}+\frac{a(a+4)S}{(N+S)^2}\le-\frac{aN}{N+S}.
+\]
+Jensen therefore gives \(R_{g_0}(\mu)\le N-a/(2+t)\). Its radial and tangential derivatives have absolute value at most \(2\). For \(F=\|g_0(X)-\mu\|^2\), Gaussian Poincar\'e gives
+\(\Var_\mu F\le 16\E_\mu F\le16N\). If \(g\) is zero on an event \(A\) and equals \(g_0\) otherwise, we have
+\begin{align}
+ R_g(\mu)&\le\max\{Nt,R_{g_0}(\mu)\}+4\sqrt N, \label{eq:gate1}\\
+ R_g(\mu)&\le R_{g_0}(\mu)+Nt\Prob_\mu(A). \label{eq:gate2}
+\end{align}
+The first uses the covariance bound for \(F\) and the indicator of the complement of \(A\); the second drops the nonnegative baseline loss on \(A\). For any prescribed \(c>0\) and sufficiently large fixed \(M\), the bound
+\begin{equation}
+ \E_0[\|X\|^2 1_{\{\|X\|^2>MN\}}]\le e^{-cN}
+ \quad\text{for all sufficiently large }N .
+ \label{eq:tail}
+\end{equation}
+follows by exponential Markov and the differentiated \(\chi^2_N\) moment generating function.
+
+Finally, if a prior on means in the risk-constrained set has posterior mean \(m(X)\), output law \(Q\), and Bayes variance \(V=\E\|\mu-m(X)\|^2\), any admissible \(g\) satisfies
+\begin{equation}
+ \E_Q\|g-m\|^2\le\gamma_N N-V,\qquad
+ \E_Q\|m\|^2=\E\|\mu\|^2-V. \label{eq:bayes}
+\end{equation}
+If \(H=\{\log(dQ/dP_0)\le b_N\}\), where \(P_0=N_N(0,I_N)\), then \(R_g(0)\ge e^{-b_N}\E_Q[\|g\|^2 1_H]\). We will use \eqref{eq:bayes} to force the latter expectation to be of order \(N\).
+
+\section{Spherical input proof of Theorem \ref{thm:sphere}}
+Fix \(s>0\) and let \(\pi_s\) maximize information on \(K_N\cap\{\|u\|^2=Ns\}\). This set is compact and nonempty. Denote the output by \(q_s\) and use \(L_s=\log(q_s/\phi)\). The mixture derivative in the previous section gives \(D(\phi_u\|q_s)\le C_N(s)\) for every input on the sphere. Its integral against \(\pi_s\) equals \(C_N(s)\), so equality holds \(\pi_s\)-almost surely. In particular
+\begin{equation}
+ \E_uL_s(X)\ge N\Delta_N(s),\quad
+ \text{with equality for \(\pi_s\)-almost all \(u\)}. \label{eq:support}
+\end{equation}
+The posterior mean formula shows that \(L_s\) is \(\sqrt{Ns}\)-Lipschitz.
+
+For \(0<s<t\), fix any law on \(V\in K_N\) with \(\|V\|^2=N\). Taking the independent Gaussian observations at powers \(s\) and \(t-s\) is equivalent, by an orthogonal transformation, to taking one observation at power \(t\) and independent pure noise. The additional information is between \(0\) and the information at power \(t-s\) by conditional independence given \(V\). The latter is at most \(N(t-s)/2\) by \eqref{eq:mix}. Taking suprema gives
+\[
+ 0\le C_N(t)-C_N(s)\le N(t-s)/2.
+\]
+Thus \(\Delta_N\) is nondecreasing and \(1/2\)-Lipschitz, uniformly in \(N\); the Gaussian maximum-entropy bound also gives \(\Delta_N(s)\ge[s-\log(1+s)]/2>0\).
+
+\paragraph{Converse.}
+Take \(s=\gamma+\eta\) for fixed \(\eta>0\) and use \(\pi_s\) as a prior. By \eqref{eq:support}, the conditional mean of \(L_s\) given the input is constant almost surely. The conditional variance is at most \(Ns\) by Gaussian Poincar\'e. Thus
+\(H=\{L_s\le N\Delta_N(s)+N^{3/4}\}\) has \(Q_s\)-probability \(1-o(1)\).
+Since \(\|m\|^2\le Ns\) pointwise, \(\E_{Q_s}\|m\|^2 1_H\ge Ns-V-o(N)\). By the reverse triangle inequality in \(L^2(1_H\,dQ_s)\) and \eqref{eq:bayes},
+\[
+ \bigl(\E_{Q_s}\|g\|^2 1_H\bigr)^{1/2}
+ \ge \sqrt{Ns-V-o(N)}-\sqrt{\gamma_N N-V}\ge c_\eta\sqrt N .
+\]
+For the last inequality, the difference of radicands is at least \(\eta N/2\) for large \(N\) and the sum of the roots is \(O(\sqrt N)\). Change of measure yields
+\(e_N(K_N)\ge c_\eta^2 N e^{-N\Delta_N(s)-N^{3/4}}\). Use the Lipschitz bound and let \(\eta\downarrow0\).
+
+\paragraph{Achievability.}
+Fix \(0<P<\gamma\) and \(0<\varepsilon<[P-\log(1+P)]/2\). Choose \(M>1\) so that \eqref{eq:tail} holds with \(c>P/2+1\). Choose a finite grid \(\mathcal S\subset[P,2M]\), independent of \(N\), so that each \(t\in[P,2M]\) has some \(s\in\mathcal S\) with
+\(\sqrt{s}\,|\sqrt{t}-\sqrt{s}|<\varepsilon/2\).
+Use zero on
+\[
+ A=\{\|X\|^2\le MN\}\cap
+       \bigcap_{s\in\mathcal S}\{L_s(X)\le N(\Delta_N(P)-\varepsilon)\}.
+\]
+For \(t\le P\), \eqref{eq:gate1}, \(P<\gamma\), and the linear saving of \(g_0\) on bounded \(t\) imply the budget. For \(P\le t\le2M\), rescale \(\mu\) to \(\mu'=\sqrt{s/t}\,\mu\) on the nearest grid sphere. The Lipschitz bound and the same-noise coupling change the mean of \(L_s\) by at most \(N\varepsilon/2\). By \eqref{eq:support}, \(\E_\mu L_s\ge N\Delta_N(P)-N\varepsilon/2\). With \(B=L_s-\E_\mu L_s\), Poincar\'e yields \(\E_\mu B^2\le Ns\), and applying it again to \(B^2\) gives
+\(\E_\mu B^4\le (\E_\mu B^2)^2+4Ns\E_\mu B^2\le5(Ns)^2\).
+Consequently \(\Prob_\mu(A)\le C/N^2\).
+For \(t\ge2M\), the norm test alone gives \(\Prob_\mu(A)\le C/[N^2(1+t)^2]\): \(\|X\|^2\) has mean \(N(1+t)\), the gap to \(MN\) is at least \(N(1+t)/2\), and the fourth centered moment is \(O(N^2(1+t)^2)\), by expanding \(\|Z\|^2-N+2\langle\mu,Z\rangle\). Enlarging \(C\) handles the bounded middle regime in the same form. Now \eqref{eq:gate2} gives \(R_g(\mu)\le N\) for all \(t\ge P\) once \(N\) is large; the cost of the gate is at most \(C/[N(1+t)]\).
+
+At the origin \(\E_0 e^{L_s}=1\) for each \(s\). On \(\{\|X\|^2\le MN\}\), a union bound on the terms in the grid and \(\|g_0(X)\|\le\|X\|\) give
+\[
+ R_g(0)\le MN|\mathcal S|e^{-N(\Delta_N(P)-\varepsilon)}+ e^{-cN}.
+\]
+Since \(\Delta_N(P)\le P/2\), let \(\varepsilon\downarrow0\) and \(P\uparrow\gamma\), using the uniform Lipschitz bound. Together with the converse this proves the asserted \(o(1)\), regardless of whether \(\Delta_N(\gamma)\) converges.
+
+\section{Average-power proof of Theorem \ref{thm:block}}
+The function \(C_K(P)\) is finite, nondecreasing, and concave by mixing inputs. It is unbounded: on a ray contained in \(K\), an input uniform on an interval of length tending to infinity has diverging output entropy in that direction. In detail, adding an independent Gaussian cannot reduce the input entropy, by conditioning on the added noise. Also \(C_K(P)\le(d/2)\log(1+P/d)<P/2\) for \(P>0\). Thus each supergradient \(\lambda\) at \(P>0\) obeys \(0<\lambda\le C_K(P)/P<1/2\). A maximizing law uses exactly power \(P\); otherwise the positive supergradient contradicts the same value at smaller power. Its output \(q\) gives the multiplier inequality
+\[
+ D(\phi_u\|q)\le C_K(P)+\lambda(\|u\|^2-P)\quad(u\in K)
+\]
+by applying the mixture derivative to the supporting line. Set \(\Delta=P/2-C_K(P)>0\), \(c=1/2-\lambda>0\), and \(\ell=\log(q/\phi)\). By \eqref{eq:kl},
+\begin{equation}
+ \E_u\ell(X)\ge\Delta+c(\|u\|^2-P). \label{eq:power}
+\end{equation}
+We also have \(\|\nabla\ell(x)\|\le C(1+\|x\|)\). Indeed, in the posterior mean formula the denominator integrates \(e^{\langle x,u\rangle-\|u\|^2/2}\) and is at least \(b e^{-L\|x\|-L^2/2}\) by prior mass \(b>0\) in a ball of radius \(L\). The contribution from \(\|u\|\le4(1+L+\|x\|)\) is at most that radius times the denominator. Outside the ball the exponential factor is at most \(e^{-\|u\|^2/4}\); the Gaussian tail of its supremum after multiplication by \(\|u\|\) dominates the reciprocal of the lower bound for the denominator.
+
+\paragraph{Achievability.}
+Fix \(0<P<d\gamma\) and \(0<\varepsilon<\Delta\). Gate \(g_0\) to zero on
+\(A=\{\sum_{i=1}^n\ell(X_i)\le n(\Delta-\varepsilon)\}\).
+When \(t\le P/d\), \eqref{eq:gate1} again yields the stated budget, including \(\gamma=1\). For \(t\ge P/d\), \eqref{eq:power} gives a mean-to-threshold gap of at least
+\(n[\varepsilon+c(dt-P)]\ge c_1 n(1+t)\) for a constant \(c_1>0\).
+The growth bound on \(\nabla\ell\) and fixed \(d\) show that the centered summands have second and fourth moments at most \(C(1+\|\mu_i\|^2)\) and \(C(1+\|\mu_i\|^2)^2\), respectively: subtract \(\ell(\mu_i)\) and bound the difference by \(C[(1+\|\mu_i\|)\|Z_i\|+\|Z_i\|^2]\), then center. Independence bounds the fourth moment of the centered sum by \(C(n+\|\mu\|^2)^2\). Hence \(\Prob_\mu(A)\le C/[n^2(1+t)^2]\), and the gate's cost in \eqref{eq:gate2} is absorbed by the saving of \(g_0\) uniformly in this regime. At zero, the product likelihood ratio satisfies \(\E_0 e^{\sum_i\ell(X_i)}=1\). Markov and the split at \(\|X\|^2=MN\) then give \(R_g(0)\le \exp[-n(\Delta-\varepsilon)+o(n)]\). Take \(P\uparrow d\gamma\), \(\varepsilon\downarrow0\), and use continuity of the finite concave capacity function at \(d\gamma\).
+
+\paragraph{Converse.}
+Fix \(P>d\gamma\) and truncate a power-\(P\) maximizing law to a fixed large ball, obtaining a bounded law \(\pi\) of power \(P_*>d\gamma\). Its output is \(q\). The product prior \(\pi^{\otimes n}\) is allowed for all large \(N\), even when \(B_N\) grows slowly. Write \(v_\pi\) for the Bayes variance of one block. For each \(\eta>0\), the log-likelihood event
+\[
+ H=\left\{\sum_{i=1}^n\log\frac{q(X_i)}{\phi(X_i)}
+                         \le n[D(q\|\phi)+\eta]\right\}
+\]
+has output probability tending to one by the law of large numbers. Integrability follows from the Gaussian lower bound on \(q\) and the finite output second moment. The squared posterior mean is bounded per block, so \(\E_Q\|m\|^2 1_H\ge n(P_*-v_\pi-o(1))\). Subtracting the square root of the bound \(n(d\gamma_N-v_\pi)\) in \eqref{eq:bayes} gives a positive constant times \(\sqrt n\), uniformly over admissible rules. Thus \(R_g(0)\ge c_\pi n e^{-n[D(q\|\phi)+\eta]}\). First send \(\eta\) to zero, next remove the fixed truncation (using the information continuity proved earlier), and then send \(P\downarrow d\gamma\). Identity \eqref{eq:mix} concludes the proof.
+
+\section{Examples and quadratic sensors}
+For \(K=\R\), Gaussian inputs give \(C_K(P)=\tfrac12\log(1+P)\), reproducing the exponent \((\gamma-\log(1+\gamma))/2\). For \(K=\R_+\), capacity is positive by a nontrivial binary input. A maximizing input has positive mean and second moment \(P\), so its output variance is strictly below \(1+P\). Maximum entropy shows that \(C_K(P)<\tfrac12\log(1+P)\). The positive orthant therefore has a strictly larger exponent than the unconstrained problem and a strictly smaller exponent than \(\gamma/2\). For a single ray, the fixed-energy input is deterministic and \(C_N(s)=0\), so the exponent is precisely \(\gamma/2\).
+
+At high power the half-line capacity satisfies \(C_{\R_+}(P)=\tfrac12\log P-\log 2+o(1)\). The lower bound uses the half-normal input with second moment \(P\): adding independent noise cannot decrease its entropy. For the upper bound compare the output density to the density formed by joining at zero two half-Gaussians with scale \(\sqrt{P+1}\) on the positive side and \(P^{1/4}\) on the negative side, using common height at zero. Its normalizing integral before multiplying by the common height is \(\sqrt{\pi/2}(\sqrt{P+1}+P^{1/4})\). For every eligible \(Y=U+Z\), \(\E Y_+^2\le P+1\), and \(\E Y_-^2\le\E Z_-^2=1/2\) because \(U\ge0\). Nonnegative relative entropy therefore bounds \(h(Y)\) above by the logarithm of that integral plus \(1/2+o(1)\), uniformly over inputs. Subtract \(h(Z)\) to obtain the matching upper bound.
+
+More generally, write \(T_N=K_N\cap S^{N-1}\) and \(w_N=\E\sup_{u\in T_N}\langle Z,u\rangle\). If \(w_N=o(\sqrt N)\), the exponent tends to \(\gamma/2\). Indeed a maximal \(\alpha\)-separated subset of the compact set \(T_N\) has cardinality at most \(\exp(C w_N^2/\alpha^2)\) by the Sudakov--Fernique comparison with independent Gaussians of variance \(\alpha^2/2\) (the singleton case is immediate). It is also an \(\alpha\)-net. Encoding each input \(U\) by its nearest net index \(J\), we bound the information by \(H(J)+I(U;X\mid J)\). The second term is at most \(Ns\alpha^2/2\): in each cell use the law of Gaussian noise centered at the rescaled net point as the reference output, then use the decomposition in \eqref{eq:mix} with that reference. Sending \(N\to\infty\) and then \(\alpha\downarrow0\) gives \(C_N(s)/N\to0\). On a convex cone, \(w_N\le\E\|\Pi_{K_N}Z\|\), so statistical dimension \(o(N)\) suffices. Comparing the two theorems on untruncated products also gives \(C_N(\gamma)/N\to C_K(d\gamma)/d\) for \(K_N=K^n\).
+
+\begin{proposition}[Exact sensor reduction]\label{prop:reduction}
+Let \(a_0\ne0\), \(\delta>0\), and let \(L\) have finitely many columns. Observe the independent-noise channels
+\[
+ Y=\theta+\delta\xi,\qquad Y_j=v_j+\delta W_j,\qquad
+ Y_*=a_0\theta+L(Q_j(v_j))_j+\delta\eta .
+\]
+Here \(\theta\in\R^N\), each \(v_j\in\ell^2\), \(W_j\) consists of independent standard normal coordinates, \(\xi,\eta\sim N_N(0,I_N)\), and each \(Q_j\) is either \(\|v_j\|^2\) or \(\sum_i(-1)^i v_{ji}^2\). Let
+\[
+ v=(1+a_0^2)^{-1},\qquad k=a_0v,\qquad \sigma^2=1+a_0^2,\qquad
+ b=L(Q_j(v_j))_j/\delta .
+\]
+Allow arbitrary fixed bank radii (possibly infinite), and let \(A_N\) be the set of reachable \(\mu=b/\sigma\). Under the uniform budget \(Nv+k^2\sigma^2\gamma_N N\) for the normalized risk \(\delta^{-2}\E\|\widehat\theta-\theta\|^2\), the infimal risk at background \(v_j=0\) (with supremum over \(\theta\)) is exactly \(Nv+k^2\sigma^2 e_N(A_N)\).
+\end{proposition}
+
+\begin{proof}
+Fix a realization of an allowed value \(b\) through quadratic values \(q_j\). For each bank there is a mixture of signals with \(m\) coordinates of magnitude \(\sqrt{|q_j|/m}\) and independent uniform signs, taking the appropriate parity for signed squares. Every component has \(Q_j=q_j\), and squared norm \(|q_j|\), the least possible for that value. The mixture law of its observation has likelihood-ratio second moment against pure noise
+\(\cosh(|q_j|/(m\delta^2))^m\to1\), by averaging over two independent sign vectors. The finite product of bank observations thus converges in total variation to pure noise, while the law of \(Y,Y_*\) is unchanged. Bounded truncations of the squared loss, followed by monotone convergence, show that replacing the banks by simulated pure noise does not increase the worst risk on any fixed \(b,\theta\) fiber. Averaging the simulation removes randomization. This works with the same replacement at all parameter values, including \(b=0\).
+
+Write \(t_0=\theta/\delta\), \(X_0=Y/\delta\), \(Z_0=Y_*/\delta\). The remaining observation is equivalent to independent coordinates given the parameters:
+\[
+ S=(X_0+a_0Z_0)/(1+a_0^2)=t_0+kb+E,\qquad
+ D=Z_0-a_0X_0=b+F ,
+\]
+with \(E\sim N_N(0,vI_N)\), \(F\sim N_N(0,\sigma^2 I_N)\). The rule \(S-k\sigma g(D/\sigma)\) has risk exactly \(Nv+k^2\sigma^2 R_g(b/\sigma)\).
+
+For the reverse comparison, put a prior \(t_0\sim N_N(0,\tau^2 I_N)\). Its posterior given \(S,D\) at fixed \(b\) is Gaussian with mean \(c_\tau(S-kb)\) and covariance \(v c_\tau I_N\), where \(c_\tau=\tau^2/(\tau^2+v)\). For any rule \(\widehat t(S,D)\), the integrated risk at \(b\) is
+\[
+ Nv c_\tau+c_\tau^2k^2\sigma^2
+     \E_\mu\left\|\frac{c_\tau S-\widehat t(S,D)}{c_\tau k\sigma}-\mu\right\|^2.
+\]
+On any fixed ball for \(\mu\) we may project the estimator in the norm onto that ball. Then its loss is bounded uniformly there, and the law \(N_N(kb,(\tau^2+v)I_N)\) of \(S\) can be replaced by \(N_N(0,(\tau^2+v)I_N)\) uniformly in total variation as \(\tau\to\infty\). Averaging \(S\) yields a rule depending just on \(D/\sigma\). On balls of radii tending to infinity, choose \(\tau\) large enough for these rules to respect both risk bounds up to errors tending to zero. They are bounded in \(L^2(P_0)\) by the risk bound at zero. Take a weakly convergent subsequence in this Hilbert space. For each \(\mu\) use the truncated weights \(\min\{M,dP_\mu/dP_0\}\); the corresponding squared risk functionals are weakly lower semicontinuous. Letting \(M\to\infty\) shows that the same weak limit satisfies all the exact risk bounds. This proves the equality.
+\end{proof}
+
+Unbounded banks realize the whole cone when the columns generate it, with signed columns interpreted as two nonnegative generators. Thus Theorem \ref{thm:sphere} applies to varying finitely generated cones without restrictions on their number of generators. In fixed dimension, any nonnegative representation can be reduced to linearly independent generators by following a kernel relation until a coefficient becomes zero. The finitely many resulting inverse norms bound the needed coefficients uniformly on a fixed ball. For products of a fixed cone this permits the bounded priors in Theorem \ref{thm:block} whenever the available normalized bank energies grow without bound. Arbitrary truncations of varying cones are not included in Theorem \ref{thm:sphere}: a spherical prior needs its whole input set to be available, or a separate argument for the chosen truncation. For instance, the ray \(\R_+ e_1\) truncated to the cube of half-width \(N^{1/4}\) has \(e_N=0\) for large \(N\), by the zero rule, whereas the full ray has exponent \(\gamma/2\).
+
+\begin{thebibliography}{9}
+\bibitem{blz} L. D. Brown, M. G. Low, and L. H. Zhao,
+Superefficiency in nonparametric function estimation,
+\emph{Ann. Statist.} 25 (1997), 2607--2625.
+\bibitem{smith} J. G. Smith,
+The information capacity of amplitude- and variance-constrained scalar Gaussian channels,
+\emph{Inform. Control} 18 (1971), 203--219.
+\bibitem{emm} J. Eisen, R. R. Mazumdar, and P. Mitran,
+Capacity-achieving input distributions of additive vector Gaussian noise channels:
+even-moment constraints and unbounded or compact support,
+\emph{Entropy} 25 (2023), 1180.
+\bibitem{stein} C. Stein, Estimation of the mean of a multivariate normal distribution,
+\emph{Ann. Statist.} 9 (1981), 1135--1151.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\textwidth}{6.4in}
+\setlength{\textheight}{9in}
+\setlength{\topmargin}{-.35in}
+\setlength{\oddsidemargin}{.125in}
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Colour closures of transitive groups and a sharp tuple threshold}
+\author{requirebuzz}
+\date{December 18, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Problems 5.3 and 5.5 of Horv\'ath, Makay, P\"oschel and Waldhauser. A single transitive group can have arbitrarily many distinct colour closures, and the entire elementary abelian quotient flag can be prescribed. On \(n\) points, \(n-\lceil n/q\rceil\) is the smallest positive integer \(k\) for which every \(q\)-colour-closed group is \(k\)-closed on ordered tuples.
+\end{abstract}
+Write \(\overline G_q\) for the permutations sending every \(q\)-colouring to its \(G\)-orbit, where colours are named and unused colours are allowed. This is the closure of \cite[Section 2]{hmpw}: indicators of individual colouring orbits suffice to test invariance under all \(G\)-invariant functions. Write \(G^{(k)}\) for the permutations preserving every orbit on ordered \(k\)-tuples. It is equivalent to requiring agreement with some member of \(G\) on every set of at most \(k\) points, by repetition in tuples. The two closures are distinct.
+\begin{theorem}
+Given \(h\ge1\) and \(q_1,\ldots,q_h\ge3\), there are finite transitive groups \(G\lhd W\) on the same set with \(W/G=\mathbb F_2^h\) such that, for every integer \(q\ge2\),
+\[
+ \overline G_q/G=\operatorname{span}\{e_i:q<q_i\}.
+\]
+In particular the chain can have any prescribed length, and any flag in an elementary abelian \(2\)-group is obtained up to a change of basis.
+\end{theorem}
+\begin{proof}
+Use the leaves of a rooted tree of height \(h\). Each node at height \(i\), counted from the leaves, has \(b_i\) identically numbered children, with \(b_i\ge3\) to be fixed recursively. Let \(W\) be the tree automorphism group on leaves. For \(w\in W\) let \(s_i(w)\) be the sum of the local permutation parities over all nodes at height \(i\). Parity adds and composition merely permutes the nodes; thus \(s:W\to\mathbb F_2^h\) is a homomorphism. Interchanging two sibling subtrees with fixed identifications gives \(s=e_i\), so it is onto. Its kernel \(G\) is transitive, since the even permutations at each node are transitive on the children and can be applied level by level starting at the root.
+
+A colouring with one named colour on exactly two leaves forces a member of \(\overline G_q\) to preserve the height of the first common ancestor of every pair. These relations recover all the tree partitions, so \(\overline G_q\le W\). For a colouring \(c\), \(wc\in Gc\) exactly when \(s(w)\in s(W_c)\), where \(W_c\) is the colour stabilizer. Colour types of subtrees of height \(i\) are counted by
+\[
+ T_0(q)=q,\qquad T_i(q)=\binom{T_{i-1}(q)+b_i-1}{b_i};
+\]
+this is the number of multisets of \(b_i\) child types. If \(b_i>T_{i-1}(q)\), every colouring has two isomorphic coloured child subtrees at that height. An exchange using a coloured isomorphism and its inverse has only the \(i\)-th total parity nonzero (all lower parities cancel), so \(e_i\in s(W_c)\). If \(b_i\le T_{i-1}(q)\), choose a colouring with distinct child types at every node of height \(i\), possible because these subtrees are disjoint. Order the child types canonically and let \(a_v\) be the parity from numerical to type order at node \(v\). For a colour-preserving \(w\), the local parity at \(v\) is \(a_v+a_{wv}\); summing gives \(s_i(w)=0\). Thus intersecting \(s(W_c)\) over all colourings gives precisely the coordinate subspace on heights with \(b_i>T_{i-1}(q)\).
+
+Choose \(b_i=T_{i-1}(q_i-1)+1\). Every \(T_{i-1}(q)\) is strictly increasing in the positive integer \(q\), so this makes \(b_i>T_{i-1}(q)\) equivalent to \(q<q_i\), and \(b_i\ge3\). To realize a flag, take an adapted basis and assign equal thresholds to coordinates that disappear at the same step.
+\end{proof}
+\begin{theorem}
+For \(n,q\ge2\), the smallest positive integer \(k\) for which every \(q\)-colour-closed subgroup of \(S_n\) is \(k\)-closed on ordered tuples is
+\[
+ k=n-\lceil n/q\rceil.
+\]
+\end{theorem}
+\begin{proof}
+For any colouring, choose a largest colour class. Its complement has at most \(k\) points. For \(w\in G^{(k)}\) a single \(g\in G\) agrees with \(w\) on that complement. The images of the largest class then agree as sets, so \(wc=gc\). This gives \(G^{(k)}\le\overline G_q\).
+
+For sharpness divide the points into \(b=\lceil n/q\rceil\) blocks of size at most \(q\), taking full blocks and one possible remainder. At least one has size at least two. Let \(W\) preserve the partition; number the positions in each block. Let \(G\) be the kernel of the sum of the parities of the within-block correspondences, computed using those numberings even when equal-size blocks exchange. This is a surjective homomorphism to \(\mathbb F_2\) by composition and a transposition within one block. A two-point colour test shows \(\overline G_q\le W\). Colour each block by its position numbers. Any colour stabilizer in \(W\) preserves those numbers and has zero parity. This colouring excludes every member of \(W\setminus G\) from \(\overline G_q\). If \(k\ge2\), any \(k-1=n-b-1\) specified points leave two unobserved points in some block. Their transposition flips parity without changing the action on observed points when applied before the candidate permutation. Hence \(G^{(k-1)}=W>G\). If \(k=1\) it is already the smallest positive integer.
+\end{proof}
+
+The transitive construction answers \cite[Problem 5.3]{hmpw}, which follows a nontransitive example in the source. The tuple result answers \cite[Problem 5.5]{hmpw}; the two-colour upper bound is already noted there. The standard relation between colour stabilizers and the closure is not new; the contribution here is the prescribed flag and the sharp threshold for all \(n,q\).
+
+\begin{thebibliography}{1}
+\bibitem{hmpw} E.~K. Horv\'ath, G.~Makay, R.~P\"oschel, and T.~Waldhauser, Invariance groups of finite functions and orbit equivalence of permutation groups, \emph{Open Math.} 13 (2015), 83--95. \href{https://arxiv.org/abs/1210.1015}{arXiv:1210.1015}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

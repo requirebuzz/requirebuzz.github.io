@@ -1,0 +1,333 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathbb D}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\curl}{\operatorname{curl}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dd}{\,\mathrm d}
+\title{Global Eigenfunction Coordinates and the Boundary Angle\\
+at the Finite-Area Endpoint}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove a global inversion and angular boundary theorem for finite-energy
+disk maps with positive Jacobian and a zero-flux Wronskian. The method uses
+the Dirichlet Wente estimate to recover a continuous stream function and a
+strong \(L^1\) boundary limit for the radial derivative of the disk Green
+potential. The image is star-shaped, and its boundary angle is an
+absolutely continuous circle homeomorphism with absolutely continuous
+inverse. We give a Poisson formula for the angular derivative, a
+logarithmic modulus for the inverse, and an a.e.\ identity for the radial
+function. The criterion applies to a two-dimensional first Neumann
+eigenspace on a simply connected domain of finite area once interior
+nonvanishing is established; the application is conditional on attainment
+of the Rayleigh infimum.
+\end{abstract}
+
+\section{Statement and relation to earlier results}
+
+For \(s\in\partial\D\), use the Poisson kernel normalized for arclength:
+\[
+  P_s(z)=\frac{1-|z|^2}{2\pi|s-z|^2},\qquad
+  \int_0^{2\pi}P_{e^{it}}(z)\dd t=1 .
+\]
+We treat \(\R^2\) as \(\mathbb C\) when discussing angles.
+For \(r\in(0,1)\), write \(v_r(t)=v(re^{it})\).
+If \(\Sigma\subset\R^2\) is open and star-shaped about \(0\), its radial
+function is \(R(\theta)=\sup\{\rho\ge0:\rho e^{i\theta}\in\Sigma\}\).
+
+\begin{theorem}[Finite-energy angular coordinates]\label{thm:angle}
+Let \(v=(v_1,v_2)\) be real analytic in \(\D\), with \(v_i\in H^1(\D)\).
+Suppose \(j=\det Dv>0\) at every interior point, and that the extension
+by zero of \(W=v_1\nabla v_2-v_2\nabla v_1\) to \(\R^2\) satisfies
+\(\diver W=0\) in distributions.
+Then \(v\) is a real-analytic diffeomorphism onto its image
+\(\Sigma\), which has finite area and is star-shaped about \(0\).
+There is exactly one zero of \(v\), and \(|v|\ge c_0>0\) in an outer
+annulus.
+
+The map \(v/|v|\) on an outer annulus extends continuously to the circle.
+There its argument has a strictly increasing, absolutely continuous
+lift \(\alpha\), with \(\alpha(t+2\pi)=\alpha(t)+2\pi\).
+Writing \(v_*=\Tr v\), one has
+\begin{equation}\label{eq:poisson}
+  |v_*(e^{it})|^2\alpha'(t)
+  =Q(t):=2\int_{\D}P_{e^{it}}(z)\,j(z)\dd A(z)
+  \quad\text{for a.e. }t .
+\end{equation}
+Here \(Q\in L^1\) is bounded below by a positive constant a.e.
+The inverse angular map is absolutely continuous, with modulus
+\(O(d\log(e/d))\) for small arclength \(d\). In addition,
+\[
+     R(\alpha(t))=|v_*(e^{it})|\quad\text{for a.e. }t .
+\]
+The zero set of each nonzero linear functional of \(v\) is one regular
+real-analytic open arc in \(\D\), and its two ends converge to distinct
+points of \(\partial\D\).
+\end{theorem}
+
+\begin{corollary}[Neumann application]\label{cor:neu}
+Let \(\Om\subset\R^2\) be simply connected and of finite positive area.
+Suppose its first mean-zero Neumann Rayleigh infimum \(\mu\) is
+attained, its real eigenspace \(E_\mu\) is two-dimensional, and
+\(\nabla u\ne0\) throughout \(\Om\) for every \(0\ne u\in E_\mu\).
+Then every real basis \((u_1,u_2)\) of \(E_\mu\) gives global real-analytic
+coordinates onto a finite-area star-shaped image. In conformal disk
+coordinates, after ordering the basis to give positive orientation,
+all boundary angle, radial, and nodal-endpoint conclusions of
+Theorem~\ref{thm:angle} hold; the two nodal endpoints are prime ends of
+\(\Om\).
+\end{corollary}
+
+The finite-area interior-gradient theorem in the companion manuscript
+\cite{companion} supplies the nonvanishing hypothesis of
+Corollary~\ref{cor:neu} for attained first eigenfunctions.
+Theorem~\ref{thm:angle} itself is independent of that result.
+Li \cite[Corollary~9.4 and Proposition~9.5]{Li} proves global star-shaped
+eigenfunction coordinates and the Poisson angle formula for bounded
+simply connected quasihyperbolic H\"older domains, with stronger
+boundary regularity. The present argument recovers those two
+conclusions at the finite-energy endpoint; its new inputs are the
+Wente estimate in place of \(W^{2,p}\) boundary regularity and
+an \(L^1\) limit of the radial Green derivative. We do not assert
+continuous boundary extension of the full map, boundedness or
+Jordan regularity of \(\Sigma\), simple boundary zeros, or
+orthogonality of nodal endpoints.
+
+\section{The stream and global inversion}
+
+Let \(J(x,y)=(-y,x)\). Disk Sobolev embedding gives \(W\in L^q(\D)\)
+for every \(1<q<2\), and \(j\in L^1(\D)\) by Cauchy--Schwarz.
+The zero extension of \(JW\) is curl-free on \(\R^2\).
+Consequently there is a potential \(\psi\in W^{1,q}_{\rm loc}(\R^2)\)
+with \(\nabla\psi=JW\). To see this, mollify the field, integrate each
+smooth curl-free field on the plane, and normalize the potential to
+have mean zero on a fixed disk outside \(\overline{\D}\). Anchored
+Poincar\'e on growing disks gives a local \(W^{1,q}\) limit.
+The exterior is connected, so the potential is zero there. In
+particular its restriction to \(\D\) has zero trace.
+
+Differentiation on the interior gives
+\begin{equation}\label{eq:stream}
+  -\Delta\psi=2j,\qquad Dv\,\nabla\psi=-jv .
+\end{equation}
+The first identity holds distributionally as well, as can be checked
+by testing on compact subsets, where the functions are smooth.
+The Dirichlet Wente estimate applied on the smooth \emph{disk} to the
+two \(H^1\) functions \(v_1,v_2\) supplies a solution of
+\(-\Delta\psi=2\det Dv\) in
+\(H^1_0(\D)\cap C(\overline{\D})\);
+see \cite[Theorem~1.1 and equation~(1.1)]{Ge} for the
+Wente--Br\'ezis--Coron result. The continuous representative has
+boundary value zero. It is the stream just constructed, by uniqueness
+in \(W^{1,q}_0(\D)\). Indeed, if \(h\) is a harmonic difference
+in that space, solve \(-\Delta\chi=\eta\) with zero boundary data
+for any \(\eta\in C^\infty_c(\D)\). Test the weak equation against
+\(\chi\) by \(W^{1,q'}_0\) density and integrate by parts against
+\(h\) by \(W^{1,q}_0\) density. This gives \(\int h\eta=0\).
+Now \(\psi>0\) in \(\D\) by the strong maximum principle, and
+all its positive superlevel sets are compact in \(\D\).
+
+For the smooth interior flow \(\dot z=\nabla\psi(z)/j(z)\),
+\[
+ v(z(t))=e^{-t}v(z(0)),\qquad
+ \frac{\mathrm d}{\mathrm dt}\psi(z(t))
+     =\frac{|\nabla\psi(z(t))|^2}{j(z(t))}\ge0 .
+\]
+The flow exists at all positive times since it stays in a compact
+positive superlevel set. An interior maximizer of \(\psi\) is a zero
+of \(v\). Zeros are isolated by local invertibility. In a compact
+superlevel set there are finitely many; since \(v(z(t))\to0\), the
+continuous trajectory eventually remains in one of their disjoint
+local inverse neighborhoods and converges to that zero.
+The basin of each zero is open: choose a local inverse neighborhood
+over a small disk centered at \(0\), invariant under the forward flow
+by the displayed formula, and use continuous dependence up to the
+time of entry. Since the disk is connected, there is only one basin
+and only one zero. If two initial points have the same image, both
+reach the same local inverse neighborhood at a common large time
+and coincide there. Backward uniqueness gives equality of the two
+initial points.
+
+This proves global analytic invertibility. The flow puts the whole
+segment from each image point to \(0\) in the image. The area formula
+gives \(|\Sigma|=\int_\D j\dd A<\infty\). The inverse image of a
+sufficiently small closed target disk about \(0\) is compact in \(\D\);
+its complement contains an outer annulus where \(|v|\ge c_0>0\).
+
+\section{The strong radial Green derivative}
+
+The Dirichlet Green function is
+\[
+   G(x,y)=\frac{1}{2\pi}\log\frac{|1-\bar yx|}{|x-y|}.
+\]
+For \(1<q<2\), its \(W^{1,q}_0(\D)\) norm in \(x\) is bounded uniformly
+in \(y\): the gradient is bounded by \(C/|x-y|\), using
+\(|1-\bar yx|\ge|x-y|\), and Poincar\'e bounds the function itself.
+The distributional identity and uniqueness above therefore give
+\[
+   \psi(x)=2\int_\D G(x,y)j(y)\dd A(y).
+\]
+Differentiation under this integral is valid locally. For precision,
+freeze a small disk strictly inside \(\D\) and split the density
+with a smooth cutoff equal to one on that disk. On its neighborhood
+the singular-gradient part is a convolution of the locally
+integrable gradient of the logarithmic potential with a smooth
+compactly supported density, so it gives the classical derivative.
+The remaining terms have gradients bounded uniformly in \(y\) on a
+smaller disk and are differentiated by domination against \(j\in L^1\).
+
+For \(r\ge 1/2\), explicit differentiation gives
+\begin{equation}\label{eq:radkernel}
+ -\partial_rG(re^{it},y)
+ =\frac{1}{4\pi r}\left(
+      \frac{r^2-|y|^2}{|re^{it}-y|^2}
+      +\frac{1-r^2|y|^2}{|1-re^{-it}y|^2}
+      \right).
+\end{equation}
+For \(|y|\ne r\) the first term in parentheses is a signed Poisson
+kernel with absolute integral \(2\pi\); the second has integral
+\(2\pi\) and is positive. Thus the \(L^1(\dd t)\) norm of
+\(-\partial_rG\) is at most \(1/r\). Each fixed \(y\) has uniform
+convergence in \(t\) to \(P_{e^{it}}(y)\) as \(r\uparrow1\).
+The exceptional circles \(|y|=r\) have area zero. Minkowski's
+inequality and dominated convergence against \(j(y)\dd A(y)\)
+now give
+\begin{equation}\label{eq:radlim}
+       -\partial_r\psi(re^{it})\longrightarrow Q(t)
+       \quad\text{in }L^1(\dd t).
+\end{equation}
+Fubini gives \(\int_0^{2\pi}Q(t)\dd t=2\int_\D j\dd A\).
+On any fixed smaller disk the Poisson kernel has a uniform
+positive lower bound, so \(Q\ge q_0>0\) a.e.
+
+\section{Boundary angle, radial identity, and nodal arcs}
+
+On an outer annulus the direction has winding number one, by the
+unique zero and positive Jacobian. Write a smooth angle lift there as
+\(t+\xi(r,t)\), with \(\xi\) periodic in \(t\).
+The local angular gradient is \(W/|v|^2\), which on the annulus
+has modulus at most \(c_0^{-1}|Dv|\). Thus \(\xi\in H^1\) on the
+annulus, using an inner circle as an anchor to control the function.
+The radial slices of both \(\xi\) and \(v\) converge in \(L^2(\dd t)\)
+and a.e.\ to their traces: apply the one-dimensional fundamental
+theorem on radial lines and Cauchy--Schwarz on the radial energy.
+In particular \(|v_*|\ge c_0\) a.e.
+
+By \eqref{eq:stream},
+\[
+   \partial_t\big(t+\xi(r,t)\big)
+        =-r\,\frac{\partial_r\psi(re^{it})}{|v(re^{it})|^2}.
+\]
+The inverse-square factors are uniformly bounded and converge a.e.
+Combining domination for the factor times \(Q\) with the strong
+limit \eqref{eq:radlim} gives convergence of the angular derivative
+in \(L^1\) to \(Q/|v_*|^2\).
+The mean of the periodic part converges by its \(L^2\) trace.
+The periodic fundamental theorem thus gives \(W^{1,1}\) and uniform
+convergence of the lifts to \(\alpha\). This proves angular extension
+and \eqref{eq:poisson}.
+Since \(\alpha'>0\) a.e.\ and the increment is \(2\pi\),
+the induced circle map is a homeomorphism. Its inverse is absolutely
+continuous: by monotone substitution it maps null sets to null sets,
+using \(\alpha'>0\) a.e., and the null-set characterization of absolute
+continuity applies to continuous monotone functions.
+
+For an arc \(I\) of arclength \(\ell\le1/2\), splitting the Fourier
+series of an \(H^{1/2}\) trace at \(N=\lceil1/\ell\rceil\) gives
+\[
+ \int_I |v_*|^2\dd t
+ \le C\,\ell\log(e/\ell)\,\|v_*\|_{H^{1/2}}^2.
+\]
+The squared supremum of the low modes costs \(O(\log(eN))\) by
+weighted Cauchy--Schwarz, and the high modes cost \(O(N^{-1})\) in
+squared \(L^2\) norm. Hence
+\[
+ \int_I\alpha'\dd t\ge q_0\int_I |v_*|^{-2}\dd t
+ \ge \frac{q_0\ell^2}{\int_I|v_*|^2\dd t}
+ \ge c\,\frac{\ell}{\log(e/\ell)} .
+\]
+Inverting this inequality gives the stated modulus of the inverse for
+small image arcs; uniform continuity of the inverse ensures their
+preimages are small.
+
+The positive radial function \(R\) is lower semicontinuous, since
+\(\Sigma\) is open, and has
+\(\int_0^{2\pi}R(\theta)^2\dd\theta=2|\Sigma|\).
+A finite radial limit \(v_*(e^{it})\) cannot lie in \(\Sigma\), by
+continuity of the global inverse, so it has modulus at least
+\(R(\alpha(t))\) a.e. Integrating with \(\alpha'\dd t\) and using
+\eqref{eq:poisson} and monotone substitution, both squared moduli have
+integral \(2|\Sigma|\). Since \(\alpha'>0\) a.e., equality holds
+a.e., as claimed.
+
+Finally, the image of each nodal set is the intersection of
+\(\Sigma\) with a line through zero, an open interval on that line
+with possibly infinite endpoints. Its preimage is one regular
+real-analytic arc. Near either radial endpoint the inverse points
+leave every compact subset of the disk. By continuous angular
+extension and the boundary angular homeomorphism, every boundary
+cluster point must be the unique point corresponding to the ray's
+angle. The two opposite angles give distinct points.
+
+\section{Verification for weak Neumann eigenfunctions}
+
+To prove Corollary~\ref{cor:neu}, take a conformal bijection
+\(F:\D\to\Om\), which exists since \(\Om\) has finite area, and
+write \(v_i=u_i\circ F\). Conformal invariance gives finite disk
+Dirichlet energy. It also gives
+\(\int_\D |F'|^2 |v_i|^2\dd A=\int_\Om |u_i|^2\dd A\).
+On a fixed inner disk \(|F'|\) is bounded below.
+Poincar\'e on increasing disks, with the mean pinned on this fixed
+inner disk, gives \(v_i\in H^1(\D)\); the anchored constants are
+uniform by the usual Poincar\'e inequality on these concentric disks.
+The interior Helmholtz equation gives analyticity.
+The nonvanishing of the gradient of every nonzero linear
+combination yields an invertible derivative everywhere, and after
+ordering the basis its determinant is positive.
+
+For each smooth compactly supported real \(\varphi\) on the plane,
+test the weak eigenvalue equation for \(u_2\) by
+\(u_1(\varphi\circ F^{-1})\), and that for \(u_1\) by
+\(u_2(\varphi\circ F^{-1})\). Both are \(H^1(\Om)\) tests:
+boundedness of \(\varphi\) handles the ordinary product terms, and
+the additional gradient term has squared norm
+\(\int_\D |v_i|^2|\nabla\varphi|^2\dd A<\infty\) by conformal
+invariance. The two right-hand sides are integrable by physical
+\(L^2\) and cancel. Subtracting and changing coordinates gives
+\(\int_\D W\cdot\nabla\varphi\dd A=0\).
+This is exactly the distributional zero-flux hypothesis of
+Theorem~\ref{thm:angle}; no classical boundary normal derivative is
+invoked. The prime-end interpretation follows via the conformal
+disk compactification.
+
+\begin{thebibliography}{9}
+\bibitem{companion}
+requirebuzz, \emph{No interior critical points at an attained Neumann bottom
+on finite-area simply connected planar domains},
+\href{https://requirebuzz.github.io/results/neumann-hot-spots-finite-area/}{companion preprint} (2026).
+\bibitem{Ge}
+Y. Ge, \emph{Estimations of the best constant involving the \(L^2\) norm in
+Wente's inequality and compact \(H\)-surfaces in Euclidean space},
+ESAIM Control Optim.\ Calc.\ Var.\ \textbf{3} (1998), 263--300.
+\href{https://numdam.org/item/COCV_1998__3__263_0/}{Numdam record}.
+\bibitem{Li}
+Y. Li, \emph{Strict hot spots and absence of interior critical points
+on simply connected planar H\"older domains},
+\href{https://arxiv.org/abs/2611.29324v3}{arXiv:2611.29324v3} (2026).
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

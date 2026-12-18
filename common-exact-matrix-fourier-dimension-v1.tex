@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\card}{\#}
+\newcommand{\avg}{\mathop{\mathrm{avg}}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dimFC}{\dim_{\mathrm{FC}}}
+\newcommand{\one}{\mathbf 1}
+\title{Compact Fourier Dimension of Common\\ Exact Approximation Sets of Matrices}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n\ge2$ and $m\tau\ge2n$. For every nonempty countable family of fixed inhomogeneous shifts, the intersection of the exact approximation sets of $m$ by $n$ matrices at order $|q|^{-\tau}$ has compact Fourier dimension $2n/(1+\tau)$. In every nonempty open region, a compact subset of the intersection carries a probability with Fourier decay at every prescribed power strictly below the dimension threshold (one measure for each power). The closed support, not only a set of full measure, consists of matrices of exact order for every chosen shift. The construction uses packed primitive directions and a smooth deletion of forbidden targets before the weak limit. For small $\tau$, a conditional estimate for pairs of resonant windows supplies the missing frequency bound.
+\end{abstract}
+
+\section{Definitions and statement}
+Use the maximum norm on vectors and matrices, and write $\|y\|_{\T^m}$ for distance to $\Z^m$. Let $E_\theta$ consist of $A\in \R^{m\times n}$ such that $\|Aq-\theta\|_{\T^m}\le |q|^{-\tau}$ for infinitely many $q\in\Z^n\setminus\{0\}$, whereas for every $0<c<1$ the bound $\|Aq-\theta\|_{\T^m}\le c|q|^{-\tau}$ holds for only finitely many such $q$. The compact Fourier dimension $\dimFC E$ is the supremum of $2a\in[0,mn]$ for which a probability with compact support contained in $E$ has $\widehat\mu(\xi)=O((1+|\xi|)^{-a})$. We set
+\[
+ b=1+\tau,\qquad s=n/b,\qquad d=m\tau-n .
+\]
+\begin{theorem}
+Let $m,n$ be positive integers, $n\ge2$, and $\tau>0$ satisfy $m\tau\ge2n$. Let $\mathcal D\subset\T^m$ be nonempty and at most countable. For every nonempty open $\mathcal O\subset\R^{m\times n}$,
+\[
+ \dimFC\left(\mathcal O\cap\bigcap_{\theta\in\mathcal D}E_\theta\right)=2s .
+\]
+For each $0<a<s$ the lower bound is witnessed by a probability on a compact subset of this intersection with $\widehat\mu(\xi)=o((1+|\xi|)^{-a})$.
+\end{theorem}
+He, Li and Wang \cite[Definition~1, Theorem~1.1 and Remarks~3--4]{HLW} obtain the ordinary Fourier dimension of a single exact approximation set, for general nonincreasing approximation functions under a wider exponent condition. Their measure gives full mass to the exact set but its closed support is only required to lie in the well-approximable set. The distinction is essential here: restricting a measure to a compact subset of a full-measure set need not preserve its Fourier decay. Our result deals with powers, compact support, and countably many shifts simultaneously. We use no estimate from \cite{HLW} as a black box, and make no assertion about the endpoint decay or $n=1$.
+
+\section{Upper bound and primitive directions}
+Suppose a probability has decay at an exponent $a_0>s$. Decrease $a_0$ if necessary so that $a_0<m$ and $ba_0>n$. For $|q|=Q$, a periodized smooth majorant of the target of radius $Q^{-\tau}$ has torus coefficients bounded by
+$C_N Q^{-m\tau}(1+|u|/Q^\tau)^{-N}$ at $u\in\Z^m$.
+Periodizing the measure and pulling back the majorant by $A\mapsto Aq$ gives
+\[
+ \mu\{\|Aq-\theta\|_{\T^m}\le Q^{-\tau}\}
+ \ll Q^{-m\tau}+Q^{-ba_0}.
+\]
+Indeed, for $u\ne0$ the frequency is $u\otimes q$ and the sum of $|u|^{-a_0}(1+|u|/Q^\tau)^{-N}$ is $O(Q^{\tau(m-a_0)})$ for large $N$. Both terms are summable over $q$ since the shell $|q|=Q$ has $O(Q^{n-1})$ points. Borel--Cantelli proves the upper bound.
+
+For large dyadic $Q$ there are $\asymp Q^n$ primitive vectors in $[Q,2Q)^n$: M\"obius inversion gives $(1/\zeta(n)+o(1))Q^n$, with counting error $O(Q^{n-1}\log(2Q))$. We retain a subset $\mathcal P_Q$ of order $Q^n$ with projective separation $c_0 Q^{-n/(n-1)}$. To see this, write $q=(a,u)$ and $q'=(a',u')$ in the first-coordinate chart. A close pair has all minors $|au_i'-a'u_i|\le H=Cc_0Q^{(n-2)/(n-1)}$. For distinct primitive positive vectors at least one of these minors is nonzero, so $g=\gcd(a,a')\le H$. For each coordinate there are $O(H/g)$ allowed minors and $O(g)$ solutions per minor in the box; the latter follows from the steps $a/g,a'/g$ in the two variables. Thus the number of close ordered pairs is $O(Q^2H^{n-1})=O(c_0^{n-1}Q^n)$. If $H<1$ there are none. Delete all their endpoints for sufficiently small $c_0$.
+
+Let $P_q$ be orthogonal projection in matrix frequency space orthogonal to $\{u\otimes q:u\in\R^m\}$. Separation gives, for $x=|\xi|>0$, $T\ge1$ and $N>n$,
+\begin{equation}\label{cap}
+ \avg_{q\in\mathcal P_Q}(1+|P_q\xi|_2/T)^{-N}
+ \ll Q^{-n}+\min(1,(T/x)^{n-1}).
+\end{equation}
+A row of norm comparable to $x$ forces the projective direction into a cap of radius $O(|P_q\xi|_2/x)$. By packing, the proportion in a cap of radius $r$ is $O(Q^{-n}+r^{n-1})$. Summing dyadic caps proves \eqref{cap}; for $x=0$ use the bound one.
+
+\section{Packets and a smooth sieve}
+We work on $\T^{m\times n}$. Fix a finite shift set $\mathcal D_*$, a selected shift $\theta_*\in\mathcal D_*$, and $0<c<1$. At one step the old smooth nonnegative density $H$ satisfies $\|\partial^jH\|_\infty\le A_0 S^{bj}$ to any fixed finite order used below. Choose dyadic $S<Q$ and an endpoint $S'>2Q$. Constants may depend on the fixed shifts, $c$ and the exponents, not on $S'$.
+
+For $q\in\mathcal P_Q$, start with a smooth probability density $f_0(y)$ compactly inside the layer $c|q|^{-\tau}<\|y-\theta_*\|_{\T^m}<|q|^{-\tau}$. Choose a fixed smooth profile scaled by $|q|^{-\tau}$. For any fixed $K_0$, its support avoids the forbidden events for $kq$, $0<|k|<K_0$, when $Q$ is large enough. If $k\theta_*\ne\theta$ the centers have positive fixed separation; if equal, the local distance is multiplied by $|k|$, without wrapping, and the lower layer bound exceeds $c|kq|^{-\tau}$.
+
+On each dyadic $K\ge K_0$ delete all remaining forbidden targets $c|kq|^{-\tau}$ for $K\le |k|<2K$, $|kq|<S'$. Use a mask $0\le U_K\le1$ in $y$ equal to zero near those targets and one away from enlarged targets. Explicitly convolve the complementary indicator of the target union thickened by twice the radius of a fixed smooth rescaled probability kernel of radius $\asymp (Q^\tau K^b)^{-1}$. Its derivatives cost $O_j((Q^\tau K^b)^j)$. For each $k$, at most $O((1+KQ^{-\tau})^m)$ inverse boxes meet the layer, each with volume $O((Q^{-\tau}K^{-b})^m)$. Thus the mass of the enlarged union in the layer, measured against $O(Q^{m\tau})\,dy$, is
+\[
+ O(K^{1-mb}+Q^{-m\tau}K^{1-m\tau})=O(K^{-\lambda}),\qquad \lambda=m\tau-1 .
+\]
+Choose $K_0$ large to keep total loss below $1/2$, then choose $Q$ for the finite exclusions. Normalizing $f_0\prod_K U_K$ gives $f_q$. Telescoping the product in increasing $K$ into pieces $f_{q,K}$, including its base at $K=1$, gives
+\begin{equation}\label{packet}
+ \|\partial^j f_{q,K}\|_1\ll K^{-\lambda}(Q^\tau K^b)^j .
+\end{equation}
+Each Leibniz term for a non-base piece contains its last-mask difference or a derivative of that difference, so the preceding contact-volume bound applies. Leibniz sums are controlled geometrically by the largest differentiated scale. Without telescoping this also gives $\|\partial^j(f_q(Aq))\|_\infty\ll Q^{m\tau}(S')^{bj}$, uniformly in $S'$.
+
+In each matrix shell $R\le |r|<2R$ with $S\le R<S'$, use the same convolution construction at spatial scale $T^{-1}$, $T=R^b$, to mask forbidden windows for $r$ nonparallel to $q$. Write the mask as $B_{q,R}$ and its enlarged contact union as $Z_{q,R}$. Its derivatives cost $O_j(T^j)$. For any integrable $g$,
+\begin{equation}\label{trans}
+ \int|g(Aq)|\one_{Z_{q,R}}\,dA\ll R^{-d}\|g\|_1 .
+\end{equation}
+For each $r$ the joint map $(Aq,Ar)$ takes Haar measure to product Haar by real rank two in each row, and the $Ar$ window has mass $O(R^{-m\tau})$. There are $O(R^n)$ denominators. Define
+\[
+ D_{q,R}=H(B_{q,R}-1)\prod_{S\le R'<R}B_{q,R'},\qquad V=Q^b .
+\]
+This is supported in $Z_{q,R}$ with derivatives $O_j(A_0T^j)$. The new density is $\avg_q Hf_q(Aq)\prod_R B_{q,R}$, so its deletion relative to $\avg_q H f_q(Aq)$ telescopes into averages of $D_{q,R}f_q(Aq)$.
+
+Choose $\rho>a$ with $b\rho<\lambda$; this is possible since $ab<n<\lambda$. Integration by parts a fixed $N>n$ times perpendicular to the $q$-subspace, and then $J>\rho$ times in the frequency direction, bounds the contribution of piece $K$ by
+\[
+ C A_0R^{-d}K^{-\lambda}
+ (1+|P_q\xi|_2/T)^{-N}(1+x/\max(T,VK^b))^{-J}.
+\]
+In the first direction derivatives hit only $D_{q,R}$; in the second they cost $\max(T,VK^b)$ on the product, using \eqref{packet} and \eqref{trans}. If a frequency is below the relevant scale omit those derivatives. Since $K^{b\rho-\lambda}$ is summable dyadically, averaging and \eqref{cap} bound the shell by
+\begin{equation}\label{ang}
+ C A_0R^{-d}\{Q^{-n}+\min(1,(T/x)^{n-1})\}(1+x/\max(T,V))^{-\rho}.
+\end{equation}
+All derivative orders may be fixed sufficiently large at the outset.
+
+\section{The frequency cost when the angular bound is insufficient}
+Write $\|F\|_a=\sup_{\xi\in\Z^{m\times n}}(1+|\xi|)^a|\widehat F(\xi)|$. Our goal is to bound the total deletion by
+\begin{equation}\label{goal}
+ C A_0\sum_{R\ge S} R^{ab-d}+o_{S,H}(1)\qquad(Q\to\infty),
+\end{equation}
+uniformly in $S'$. When $a<n-1$, \eqref{ang} suffices: its angular part costs $O(A_0R^{ab-d})$ per shell, and the $Q^{-n}$ part where $T<V$ costs $O(A_0R^{-d}Q^{ab-n})$. For $R\ge Q/4$, \eqref{ang} without angular decay costs $O(A_0R^{ab-d})$ for any $a<s$ because $\max(T,V)\ll T$.
+
+It remains to treat $0<\tau<1/(n-1)$; it suffices to prove decay for $n-1<a<s$, since a larger exponent implies a smaller one. Then $m\ge5$, $d\ge n$, $b<2$. Put $\gamma=(n-1)/n$ and $\kappa=1-\tau(n-1)\in(0,1)$. Fix
+\begin{equation}\label{alpha}
+ \frac{\kappa}{(n-1)d}<\alpha<\frac{d-\tau}{bn},\qquad 0<\alpha<1,
+\end{equation}
+and choose $\rho>s$ with $b\rho<\lambda$. At $d=n$, the interval is nonempty since $\kappa b<(n-1)(n-\tau)$: for $n=2$ this is $1-\tau^2<2-\tau$; for $n\ge3$ the left side is $<2$ and the right side $>2$. Increasing $d$ helps.
+
+\subsection{Small shells}
+For $R\le Q^\gamma$, $T\le Q$ and no vector of size $<2R$ is parallel to the primitive $q$, for all sufficiently large $Q$. Hence $D_{q,R}=D_R$ is independent of $q$. Take a row $i$ of $\xi$ with $|\xi_i|=x$. Fourier-expand only in this row. The partial coefficient of $D_R$ at $w$ is bounded pointwise in the other rows by
+\[
+ C A_0(1+|w|/T)^{-M}\int\one_{Z_R}(A)\,dA_i.
+\]
+Here $M$ is any fixed large derivative order, since all derivatives of the masks have the same closed contact bound. The partial coefficient of $f_q$ at $u$ in coordinate $i$ has $L^1$ norm over the other coordinates $O((1+|u|/Q^\tau)^{-\rho})$ by \eqref{packet} and a dyadic sum. In the row-volume factor, split the union by $r$. Each row-$i$ window has measure $O(R^{-\tau})$ and the remaining windows are independent of $A_jq$ row by row, because $r,q$ are nonparallel. Thus at $w=\xi_i-uq$ each term costs
+\begin{equation}\label{row}
+ C A_0 R^{-d}(1+|w|/T)^{-M}(1+|u|/Q^\tau)^{-\rho}.
+\end{equation}
+The term $u=0$ costs $O(A_0R^{ab-d})$ in $\|\cdot\|_a$.
+
+For $u\ne0$ group by dyadic radii $U\ge T$ for $|w|$. Since $uq$ is an injective parametrization of nonzero vectors in these selected rays, at most $O((1+U)^n)$ pairs occur. For $x\le2U$, divide by $\card\mathcal P_Q\asymp Q^n$, use $T\le Q$, and sum the rapid decay in $U/T$ to get $O(A_0R^{ab-d})$.
+For $x>2U$ put $l=x/Q$; then $|u|\asymp l\gg1$. If $l>U$, a maximum coordinate of $\xi_i$ selects a nonzero coordinate of $uq$. Factor that coordinate into $u$ and a coordinate of $q$; the divisor bound and the count for the other coordinates give
+\[
+ O_\epsilon((x+U+2)^\epsilon(1+U)(1+U/l)^{n-1}).
+\]
+The divisor bound follows from the prime factorization, bounding $j+1$ by $p^{\epsilon j}$ for all sufficiently large $p$, with a fixed constant for each remaining prime. With $\rho>a+\epsilon$ and $ab+b\epsilon<n$, the contribution is at most $C_\epsilon A_0R^{-d}Q^{ab-n+b\epsilon}T$ after summing in $U$ and taking the frequency supremum.
+If $l\le U$, counting $u$ first gives $O(U^n l^{1-n})$ pairs. Now \eqref{row} and $a>n-1$ give at most
+\[
+ C A_0R^{-d} Q^{a-n} T^n Q^{\tau(a+1-n)}
+ =C A_0 Q^{ab-n} R^{bn-d}Q^{-\tau(n-1)} .
+\]
+Indeed $l^{a+1-n}(1+l/Q^\tau)^{-\rho}$ is bounded by a constant times $Q^{\tau(a+1-n)}$. Since $bn-d\le n\tau$ and $R\le Q^\gamma$, the last two factors give at most one. Also $T R^{-d}\le1$. The two error estimates summed over $O(\log Q)$ shells tend to zero.
+
+\subsection{Conditional intersections on middle shells}
+Suppose $Q^\gamma<R<Q/4$ and $B$ is dyadic with $R^\alpha/2\le B\le R$. For $r,h$ in the $R$ and $B$ shells with distinct unsigned primitive directions, condition on any $Aq=y$ via Haar disintegration. The sum of conditional probabilities for pairs of their enlarged windows is
+\begin{equation}\label{pairs}
+ O\left(R^{-d}\left[B^{-d}+(R/Q)\log(2R)\right]\right).
+\end{equation}
+The number of centers per vector is fixed. For rank three the windows are conditionally independent. Otherwise there is a primitive integer relation $kh-pr=\ell q$, with $k>0$, $p,\ell\ne0$, and $\gcd(k,p)=1$ since $q$ is primitive. The image torus for $(Aq,Ar,Ah)$ is the full connected kernel of the primitive character, by equality of dimensions. Thus given $Aq=y$ and $Ar=z$, $Ah$ is uniform over the $k^m$ solutions of $kw=pz+\ell y$; the reverse statement has $|p|^m$ solutions. Each of $Ar,Ah$ separately is conditionally uniform. In each direction count a window against the corresponding uniform grid. The joint probability is bounded by
+\[
+ C R^{-m\tau}\left(B^{-m\tau}+
+        \min\{k^{-m},(R/B)^{m\tau}|p|^{-m}\}\right).
+\]
+The product term sums to $O(R^{-d}B^{-d})$.
+For $J\le\max(k,|p|)<2J$ dyadic, there are $O(JR/Q)$ possible nonzero $\ell$. Fixing $k,p,\ell$, reduction modulo the larger of $k,|p|$ fixes one vector in a residue class and the other is determined, leaving $O((1+R/J)^n)$ pairs. For $J\le R$ the sum of the minima over $k,p$ is $O(J)$ by $\sum k^{-m}<\infty$; after removing $R^n$ to match $R^{-d}$, the cost is $O((R/Q)J^{2-n})$. For $J>R$ put $X=(R/B)^\tau/J<1$. When $|p|\asymp J$, the sum is at most $C J\sum_{k\ge1}\min(k^{-m},X^m)\ll J X^{m-1}$. When $k\asymp J$, the bound $J^{2-m}\le J X^{m-1}$ suffices. Including the count of $\ell$ and dividing by $R^n$ gives $O((R/Q)R^{2-n}(J/R)^{3-m})$, using $\tau<1$. Both ranges sum to \eqref{pairs}.
+
+\subsection{Grouping by rays}
+For a middle shell put $P$ equal to the largest dyadic integer $\le R^\alpha$. We may assume $P\ge S$ by taking $Q$ large. The universal masks $B_B$ for $P\le B\le R$ are independent of $q$. Use the same thickening and same kernel to define directional masks $B_{p,B}$ restricted to windows with unsigned primitive direction $p$, and their closed contact unions $Z_{p,B}$. Each $B_{p,B}$ depends only on $Ap$. With $H_0=H\prod_{S\le B<P}B_B$, write
+\[
+ D_R=H_0\sum_p G_{p,R}+E_R,\qquad
+ G_{p,R}=(B_{p,R}-1)\prod_{P\le B<R}B_{p,B}.
+\]
+The derivatives of $H_0$ cost $O_j(A_0P^{bj})$. For each $j$, the derivatives of $E_R$ in absolute value are at most
+\[
+ C_j A_0 T^j \sum_{P\le B\le R}\sum_{p\ne p'}
+            \one_{Z_{p,R}}\one_{Z_{p',B}} .
+\]
+If there is no active direction at $R$, all terms vanish locally. If there is one and no other from $P$ to $R$, the restricted masks and universal masks agree on a neighborhood, with all derivatives. Otherwise the number of active summands plus one is bounded by a constant times the displayed pair count. The closed contact unions ensure these locality statements also control derivatives.
+
+Using \eqref{pairs} and summing over $B$, we may replace $R^{-d}$ in the derivation of \eqref{ang} for $E_R f_q(Aq)$ by $C R^{-d}(R^{-\alpha d}+(R/Q)\log^2(2R))$. Since $T<V$ and $a>n-1$, the weighted frequency supremum of the other factors in \eqref{ang} is bounded by
+\[
+ C\{Q^{-n} V^a + T^{n-1}V^{a-(n-1)}\}.
+\]
+At $a=s$ this yields the bound $C A_0(Q/R)^\kappa R^{-\alpha d}$ for the first error. It is uniformly polynomially small since $\gamma\alpha d>\kappa(1-\gamma)$. In the second error retain the actual exponent $a$ to gain $Q^{ab-n}$ in both summands. Its bound is $C A_0 Q^{ab-n}(R/Q)^{1-\kappa}\log^2(2R)$. Both sums over the middle range tend to zero.
+
+Fix one primitive $p$ with $h=|p|\le2R$. In $z=Ap$, the support of $G_{p,R}$ has volume $W_p=O((R/h)R^{-m\tau})$ by counting multiples in the shell. Its $z$-derivatives cost $O_j((T/h)^j)$: differentiate in a matrix column with $|p_i|=h$ and divide by the corresponding power of $h$. The partial coefficient in $z_i$ at $v$ has $L^1$ norm in the other $z$-coordinates at most $C W_p(1+|v|h/T)^{-M}$. In the other matrix rows $Ap$ and $Aq$ are independent. Expanding in the row $i$ with $|\xi_i|=x$, and using the uniform row-coefficient bound for $H_0$, gives
+\[
+ C A_0W_p\,\avg_q\sum_{u,v\in\Z}
+ (1+|u|/Q^\tau)^{-\rho}
+ (1+|v|h/T)^{-M}
+ (1+|\xi_i-uq-vp|/P^b)^{-M}.
+\]
+For $u=0$, do not expand $G_{p,R}$: the selected packet's row average is independent of that row and has integral one in the other $A_jq$ coordinates. Integrating by parts in that row of $H_0G_{p,R}$ and using independence in the other rows yields $C A_0 W_p(1+x/T)^{-M}$. Summed over $p$ this costs $O(A_0R^{ab-d})$.
+
+For $u\ne0$, extract $(1+x/V)^{-\rho}$ at the cost of reducing each of the last two powers by $\rho$, using the triangle inequality and $P^b,T\le V$. For fixed $v$ the frequencies $uq$ are distinct, and summing the last factor on the integer grid costs $O(P^{bn})$. The remaining $v$ sum costs $O(T/h)$ since $T/h$ is bounded below. After the $q$ average and weight the total is
+\[
+ C A_0 Q^{ab-n} R^{\alpha bn}
+   \sum_{h\le2R} h^{n-1}(R/h)R^{-m\tau}(T/h)
+ \ll A_0 Q^{ab-n} R^{\alpha bn-d+\tau}\log(2R).
+\]
+The logarithm covers $n=2$, and the exponent of $R$ is negative by \eqref{alpha}. The middle-range sum is $o(1)$. This completes \eqref{goal}.
+
+\section{Iteration and closed support}
+The unsieved insertion differs from $H$ by $H\avg_q(f_q(Aq)-1)$. Its averaged multiplier has zero constant coefficient and, at each nonzero matrix frequency, at most one $q$ contributes. By \eqref{packet} its coefficients are $O(Q^{-n}(1+x/V)^{-\rho})$. Convolution against fixed smooth $H$ gives weighted cost $O_H(Q^{ab-n})$, tending to zero. This estimate and \eqref{goal} are uniform in the future endpoint $S'$.
+
+Start with a smooth probability supported in a closed box contained in a lift of a torus chart inside the given open region. Use finite sets $\mathcal D_i$ increasing to $\mathcal D$, choices $\theta_i\in\mathcal D_i$ repeating every member infinitely often, and $c_i\uparrow1$. At step $i$ the old derivative bound has constant $A_0$ independent of the as yet unchosen starting shell $S_i$: after the preceding $Q$ is fixed, the uniform derivative estimate for its packet and geometric Leibniz sums for the nonparallel masks give this up to the preceding endpoint, which is precisely $S_i$. Choose $S_i$ large so that the sum in \eqref{goal} is smaller than $2^{-i-3}$. The old density is now fixed; choose $Q_i>S_i$ large to meet the finite parallel exclusions and make the remaining errors smaller than $2^{-i-3}$. The next endpoint $S_{i+1}>2Q_i$ is chosen by the same rule. This yields nonnegative densities whose increments in $\|\cdot\|_a$ are $<2^{-i-2}$.
+
+The densities have nested compact supports and masses bounded away from zero, so a subsequential weak limit is nonzero. At each step every point in the closed support hits the selected layer and avoids all the forbidden targets of that step for $S_i\le |r|<S_{i+1}$. This holds on closed supports because the layer bump is compactly inside its layer, every deleted closed window has an open zero neighborhood, and only finitely many $q$ are used in one step. Thus the final support is contained in every $E_\theta$: hits occur on infinitely many disjoint intervals, while for each $c<1$ its forbidden targets eventually lie among those deleted by $c_i$ with $\theta\in\mathcal D_i$. The coefficients converge in the weighted supremum norm from smooth densities, so they have the asserted little-$o$ decay on integer frequencies. For a real frequency $\xi=k+\delta$ with $k$ integer and $\delta$ bounded, multiply by a fixed chart cutoff, equal to one on the support box, times $e^{-2\pi i\delta\cdot A}$. Its periodic Fourier coefficients decay rapidly uniformly in $\delta$. Weighted convolution transfers the integer little-$o$ bound to real frequencies. Normalize the measure to finish.
+
+\begin{thebibliography}{9}
+\bibitem{HLW}
+Y.~He, B.~Li and B.~Wang, \emph{Fourier dimension for exactly approximable matrices},
+\href{https://arxiv.org/abs/2610.23680}{\mbox{arXiv:2610.23680}}, 2026.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

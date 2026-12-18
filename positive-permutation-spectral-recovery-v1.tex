@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=29mm}
+\hypersetup{pdftitle={Positive Permutation Tests for Generic Group-Algebra Spectra},
+  pdfauthor={requirebuzz}}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Ind}{Ind}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\title{Positive Permutation Tests for Generic Group-Algebra Spectra}
+\author{requirebuzz}
+\date{December 18, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite group, a suitably chosen permutation representation can recover the
+Galois-orbit characteristic polynomials of a generic group-algebra element from
+one characteristic polynomial. We characterize when this can be done without a
+regular orbit. The obstruction is given by an explicit order--Möbius class
+function; it distinguishes positive spectral separation from rational linear
+spanning. The group \(\mathrm{SL}_2(\F_{17})\) illustrates this distinction.
+For a finite abelian \(p\)-group, we also classify when the least degree of a
+permutation test equals the least dimension of an arbitrary rational test:
+this occurs precisely for cyclic groups at odd \(p\), and for
+\(C_{2^a}\times C_2^b\) at \(p=2\). For \(C_2^r\), optimal tests have a rigid
+form, and requiring no regular orbit adds exactly two points for \(r\ge2\).
+\end{abstract}
+
+\section{Generic spectra and the recovery criterion}
+
+Let \(G\) be finite, let \(K\) be a characteristic-zero splitting field
+containing the algebraic numbers, and let \(x=\sum_{g\in G}t_g g\) with the
+\(t_g\) independent over \(K\). For \(\chi\in\Irr(G)\), write \(P_\chi(T)\) for
+the characteristic polynomial on its absolutely irreducible representation.
+For each orbit \(\mathcal O\) under Galois conjugacy over \(\Q\), put
+\(Q_{\mathcal O}=\prod_{\chi\in\mathcal O}P_\chi\). The observed polynomial in
+a rational representation of \(G\) is
+\[
+              \prod_{\mathcal O}Q_{\mathcal O}^{\,w_{\mathcal O}},
+\]
+where \(w_{\mathcal O}\) is the multiplicity of each absolutely irreducible
+member of \(\mathcal O\). A representation is a \emph{test} if the coefficients
+of this single observed polynomial generate over \(K\) the coefficients of
+all the \(Q_{\mathcal O}\). Tests are permitted to be intransitive; for a
+permutation test the degree is the number of points.
+
+\begin{lemma}[Recovery criterion]
+A rational representation is a test if and only if the
+\(w_{\mathcal O}\) are positive and pairwise distinct.
+\end{lemma}
+\begin{proof}
+The split group-algebra isomorphism is a \(K\)-linear isomorphism onto the
+direct sum of all matrix blocks, so the matrices in those blocks are
+independent generic matrices. Their characteristic polynomial coefficients
+are algebraically independent, as can be seen by specializing all blocks
+to diagonal matrices. We may therefore compute with algebraically
+independent labeled roots. If the weights are positive and distinct,
+square-free decomposition groups the roots according to their known
+weight, recovering each orbit polynomial. A missing weight allows a root
+in that orbit to be changed independently without changing the observed
+polynomial. Two equal weights permit an interchange of two roots from
+different orbits. These operations are automorphisms of the field of
+labeled roots fixing the observed coefficients but not all the target
+coefficients, proving necessity.
+\end{proof}
+
+The recovery algorithm also works on the open locus where all the generic
+roots specialize to distinct roots. No claim is made at arbitrary
+specializations, where multiplicities of accidentally equal roots add.
+For example, on \(C_2^2\) use weights \(1,2,3,4\), realized by the minimum
+test below. The respective root assignments \((1,1,0,1)\) and
+\((0,0,1,1)\) give the same polynomial \(T^3(T-1)^7\) but different
+individual factors. This example can be realized over \(\Q\), since all
+characters of \(C_2^2\) are rational. The present results are unconditional
+for the generic group-algebra element, not assertions about specialized
+arithmetic operators.
+
+\section{Omitting the regular orbit}
+
+For a Galois orbit \(\mathcal O\), let
+\(\psi_{\mathcal O}=|\mathcal O|^{-1}\sum_{\chi\in\mathcal O}\chi\).
+With the Möbius function \(\mu\) and Euler function \(\varphi\), write
+\[
+ f_G(g)=\frac{\mu(\ord(g))}{\varphi(\ord(g))},\qquad
+ s(H)=\sum_{\substack{C\le H\\ C\ {\rm cyclic}}}\mu(|C|).
+\]
+A regular orbit is the orbit \(G/1\); unrelated notions of regularity
+of group actions are not meant here.
+
+\begin{theorem}\label{regularthm}
+Suppose \(G\ne1\).
+If some \(H\ne1\) has \(s(H)\ne0\), the nonregular permutation characters
+span the full rational permutation-character space over \(\Q\), and
+there is a test with no regular orbit.
+Otherwise the span has codimension one, with annihilator \(\Q f_G\).
+In this second case there is a test with no regular orbit exactly when
+\(f_G\) is not a nonzero scalar multiple of any \(\psi_{\mathcal O}\)
+or any difference \(\psi_{\mathcal O}-\psi_{\mathcal O'}\)
+for distinct orbits.
+In both cases it suffices to use nontrivial cyclic subgroup representatives
+and, in the first case, one witnessing \(H\).
+\end{theorem}
+\begin{proof}
+Work in the \(\Q\)-space of rational-valued class functions invariant
+under replacing each element by any generator of the same cyclic
+subgroup. The \(\psi_{\mathcal O}\) form a basis: in the complex
+irreducible-character basis the Galois action is the action induced by
+unit power maps on values; its orbit averages are independent and
+span the invariant complex space, and are themselves rational-valued.
+They thus span the rational space as well. For \(H\le G\), averaging
+\(u\) over \(H\) is its inner product with \(\Ind_H^G1\).
+In particular, for \(u=\psi_{\mathcal O}\) this is the fixed-space
+dimension of each member of \(\mathcal O\).
+
+Suppose the average of \(u\) over every nontrivial cyclic subgroup
+is zero. Divisor-lattice Möbius inversion within any cyclic
+subgroup \(C\) gives \(\sum_{\langle g\rangle=C}u(g)=\mu(|C|)u(1)\).
+Thus \(u=u(1)f_G\); conversely these cyclic measurements all annihilate \(f_G\). Summing \(f_G\) over a general \(H\) gives \(s(H)\)
+by partitioning its elements according to the cyclic subgroups they
+generate. The regular character supplies the functional \(u\mapsto u(1)\).
+These observations prove the asserted statements about the linear span.
+
+A fixed-space vector is zero precisely when its average character lies in
+the measurement kernel, and two vectors coincide precisely when the
+difference of their average characters lies there. With neither
+obstruction, using every orbit type under consideration with positive
+multiplicity gives all weights positive. To make them pairwise distinct,
+if there are \(v\) Galois orbits choose each copy count from
+\(1,\ldots,1+\binom v2\). Each forbidden equality is a nonzero linear
+equation and excludes at most a \(1/(1+\binom v2)\) fraction of this grid.
+The union does not fill the grid. The preceding lemma finishes the proof.
+\end{proof}
+
+If \(f_G\) is proportional to a single orbit average in the second case,
+the corresponding irreducibles have no fixed vector for any nonidentity
+element. Indeed a fixed vector for \(g\) is a fixed vector for
+\(\langle g\rangle\), and conversely. The obstruction from a difference
+instead concerns two indistinguishable fixed-space profiles.
+
+\begin{proposition}\label{SLex}
+For \(\mathrm{SL}_2(\F_{17})\), the nonregular span has codimension one.
+There is a nonregular test of degree \(2617\), whereas every regular
+orbit has degree \(4896\). The least degree of any test is at least
+\(1920\).
+\end{proposition}
+\begin{proof}
+Write \(z=-I\), the unique involution. In a subgroup containing \(z\),
+pair every odd-order cyclic subgroup \(C\) with \(C\langle z\rangle\);
+cyclic orders divisible by \(4\) contribute zero. Thus \(s(H)=0\).
+A subgroup not containing \(z\) has odd order. If \(17\) divides its
+order, its Sylow \(17\)-subgroup is unique since its Sylow number divides
+\(9\) and is \(1\bmod17\). Its normalizer in \(G\) is the upper triangular
+Borel (after conjugation), of order \(17\cdot16\), so this subgroup must
+have order \(17\). Otherwise a nontrivial odd subgroup is conjugate into
+a cyclic Sylow \(3\)-subgroup of order \(9\), in a nonsplit torus. All
+these nontrivial cyclic subgroups have \(s(H)=0\).
+
+Use the orbits \(G/C_3\), \(G/C_{17}\), \(G/Q_{32}\) and two copies of
+\(G/C_{18}\), with \(C_{18}\) the nonsplit torus and \(C_3\) its
+subgroup of order \(3\). The quaternion subgroup \(Q_{32}\) is generated
+by the split torus of order \(16\) and its Weyl reflection, of square
+\(z\). Its \(16\) elements outside the torus have order \(4\), all in
+the unique split semisimple conjugacy class of that order.
+Table~\ref{sl-table} gives multiplicities from the ordinary character table
+in \cite[Table 1]{BFL}. The parameter orders label Galois orbits because
+unit powers act transitively on torus characters of a given order.
+In each exceptional series the two characters are conjugate over
+\(\Q(\sqrt{17})\). For each column we average character values over
+the indicated subgroup; in the unipotent column the two nontrivial
+unipotent classes occur eight times each, so their square-root terms
+cancel. These eleven totals are positive and pairwise distinct.
+The degree is \(1632+288+153+2\cdot272=2617\).
+
+If a smaller test existed, it would omit the regular orbit, as would
+any test below \(4896\). A subgroup containing \(z\) contributes zero
+on a character on which \(z\) acts as \(-1\). On the faithful exceptional
+orbit the fixed-space dimensions for \(C_9\) and \(C_{17}\) are zero,
+so \(C_3\) is required. The faithful principal orbit of parameter order
+\(16\) and faithful discrete orbit of parameter order \(18\) have equal
+fixed-space dimensions \(2\) on \(C_9\) (and both have dimension \(6\)
+on \(C_3\)); only \(C_{17}\) separates them among the permitted subgroups.
+Thus any test without a regular orbit has degree at least
+\(1632+288=1920\).
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Galois orbit & \(C_3\) & \(C_{17}\) & \(Q_{32}\) & \(C_{18}\) & Total\\
+\midrule
+Faithful principal, order \(16\) & 6 & 2 & 0 & 0 & 8\\
+Faithful discrete, order \(18\) & 6 & 0 & 0 & 0 & 6\\
+Faithful discrete, order \(6\) & 4 & 0 & 0 & 0 & 4\\
+Faithful exceptional & 2 & 0 & 0 & 0 & 2\\
+Trivial & 1 & 1 & 1 & 1 & 5\\
+Steinberg & 5 & 1 & 2 & 1 & 10\\
+Principal, order \(8\) & 6 & 2 & 0 & 2 & 12\\
+Principal, order \(4\) & 6 & 2 & 2 & 2 & 14\\
+Discrete, order \(9\) & 6 & 0 & 1 & 2 & 11\\
+Discrete, order \(3\) & 4 & 0 & 1 & 2 & 9\\
+Central-trivial exceptional & 3 & 1 & 1 & 1 & 7\\
+\bottomrule
+\end{tabular}
+\caption{Fixed-space dimensions for \(\mathrm{SL}_2(\F_{17})\).
+The total uses the last subgroup twice. Rows called faithful have
+nontrivial central character.}
+\label{sl-table}
+\end{table}
+
+\section{Degree versus dimension for abelian prime-power groups}
+
+Let \(P(A)\) be the least degree of a permutation test and \(R(A)\) the
+least dimension of a rational test. For an abelian \(p\)-group, a
+character of order \(p^j\) has rational irreducible representation
+\(\Q(\zeta_{p^j})\), with the character acting by multiplication.
+Its rational dimension is \(\varphi(p^j)\), and each complex member
+occurs once. Thus all positive weights can be assigned independently in
+a rational test. If there are \(v\) orbits, the optimum uses the weights
+\(1,\ldots,v\), with smaller weights on strictly larger dimensions.
+Indeed sorted distinct positive integers are at least \(1,\ldots,v\)
+termwise, and rearrangement assigns them optimally. In a permutation
+test \(\bigsqcup A/H\) the weight \(w_\chi\) is the number of its orbits
+with \(H\le\ker\chi\), and \(w_0\) (the trivial weight) is largest.
+For a quotient \(G/N\), the permutation action on \(N\)-orbits is a
+quotient test on those characters: its module is the \(N\)-fixed space
+of the original permutation module, so all weights of representations
+factoring through \(G/N\) are unchanged.
+
+\begin{theorem}\label{class}
+For odd \(p\), \(P(A)=R(A)\) holds exactly when \(A\) is cyclic.
+For \(p=2\), it holds exactly when \(A\cong C_{2^a}\times C_2^b\)
+for some \(a,b\ge0\).
+For \(A=C_{2^a}\times C_2^b\) with \(a\ge1\), the common value is
+\[
+              (3\cdot 2^{a-1}-1)\,2^{2b}+2^{a-1+b}.
+\]
+\end{theorem}
+
+\subsection*{Odd \(p\): pencils of hyperplanes}
+
+Let \(V=C_p^r\), \(r\ge2\), and let \(H\) be a hyperplane. Set
+\(\delta=w_0-w_H\), where \(w_H\) is the weight of the nontrivial
+character orbit with kernel \(H\). For any codimension-one subspace
+\(L\) of \(H\), consider the \(p\) hyperplanes containing \(L\) other
+than \(H\). An orbit with stabilizer in \(H\) contributes equally to
+all of their weights, since its stabilizer lies in such a hyperplane
+exactly when it lies in \(L\). Each orbit with stabilizer not in \(H\)
+contributes to at most one. The \(p\) resulting excesses are distinct
+nonnegative integers, giving \(\delta\ge\binom p2\).
+
+A second bound for \(p\ge3\) is
+\[
+              \delta\ge r-1+\binom{p-1}{2}.
+\]
+Normalize a point of each outside stabilizer in an affine hyperplane
+\(\eta=1\), where \(\ker\eta=H\). Choose \(r-1\) such points, or all
+if there are fewer. Their pairwise differences span a space of
+dimension at most \(r-2\). A nonzero linear functional on \(H\) killing
+those differences defines a pencil in which all the selected points
+are in the same affine slice. The selected stabilizers can therefore
+contribute only to the same one of the \(p\) hyperplanes, and distinct
+excesses on the remaining \(p-1\) hyperplanes require at least
+\(\binom{p-1}{2}\) further orbits. This also rules out the case of fewer
+than \(r-1\) outside stabilizers. The bounds pass to any group with such
+an elementary abelian quotient.
+
+For noncyclic abelian \(A\) take \(V=A/pA\). At equality in the rational
+cost, the largest nontrivial weight belongs to a character of order
+\(p\) by the strict order of the rational dimensions, and has gap \(1\)
+from the trivial weight. This is impossible. More generally put
+\(D=\max\{\binom p2,r-1+\binom{p-1}{2}\}\). Then \(P(A)-R(A)\ge D-1\).
+To see this, list the nontrivial weights as \(a_1<\cdots<a_{v-1}\)
+and let \(a_s\) be the largest weight at order \(p\). Every weight
+above it has larger rational dimension. Sorting dimensions in the
+opposite direction to the weights eliminates at least \(v-1-s\)
+inversions of this type. Each adjacent strict swap lowers cost by
+at least \(1\). The nontrivial contribution exceeds the rational
+lower bound by at least \(v-1-s\). The trivial contribution
+exceeds its value \(v\) by at least \(s+D-v\), using
+\(w_0\ge a_s+D\ge s+D\). The two estimates give \(D-1\).
+For \(C_{p^a}\) take one orbit of each index \(1,p,\ldots,p^a\).
+The order-\(p^k\) weight is \(a-k+1\), giving \(P=R=\sum_{j=0}^a p^j\).
+
+For later comparison, \(A=C_p^2\), including \(p=2\), has
+\[
+      P(A)=\frac{p^2(p+3)}2,\qquad
+      P_{\rm noreg}(A)=\frac{p(p+1)(p+2)}2.
+\]
+Indeed with \(x\) regular orbits and \(y_H\) orbits for each of
+the \(p+1\) line stabilizers, the line weights are \(x+y_H\).
+If \(x=0\), the minimum positive choices are \(1,\ldots,p+1\);
+if \(x>0\), take \(x=1\) and \(y_H=0,\ldots,p\). In each case the
+sum makes the trivial weight strictly larger than every line weight,
+with no fixed points needed. These choices minimize each case;
+their costs differ by \(p\).
+
+\subsection*{At \(p=2\): peeling progressions}
+
+Suppose at least two cyclic factors have order \(4\) or more.
+Pass to \(B=A/4A=C_4^s\times C_2^b\), \(s\ge2\). In a putative
+optimal action, weights of the orbits of order at most \(4\) form a
+top interval, and within \(B\) order-four weights are below all
+order-one and order-two weights. We prove the stronger impossibility
+when the weights in \(B\) form any positive arithmetic progression
+of step \(d>0\) with that ordering.
+
+Use additive notation for the character group. Let \(\alpha\) be the
+character of order two with largest nontrivial weight, and put
+\(H=\ker\alpha\). Exactly \(d=w_0-w_\alpha\) orbits have stabilizers
+not contained in \(H\). For any \(\chi\), only these orbits can cause
+\(w_\chi-w_{\chi+\alpha}\) to differ from zero, and by at most \(d\).
+The pair belongs to distinct Galois orbits if and only if
+\(2\chi\ne\alpha\), since orbits consist of \(\chi\) and \(-\chi\).
+In that case equality of the absolute difference with \(d\) is
+forced. All outside stabilizers then contribute in the same direction,
+so \(\chi\) annihilates their intersections with \(H\).
+The characters satisfying \(2\chi\ne\alpha\) generate the full
+character group: they contain the kernel of doubling, and their
+images include all but at most one element of the \(s\)-dimensional
+binary image of doubling. Thus each outside stabilizer has trivial
+intersection with \(H\) and order two. Any of its nonidentity elements
+splits off a \(C_2\), and \(\alpha\notin 2\widehat B\), since squares of
+characters are trivial on elements of order two.
+
+If \(b=0\) this is impossible. Otherwise
+\(H\cong C_4^s\times C_2^{b-1}\). Discard the outside orbits and
+replace each remaining \(B/K\) by \(H/K\). Each Galois orbit on \(H\)
+has two distinct Galois extensions to \(B\), paired by translation
+by \(\alpha\), and its new weight is the smaller of the two old
+weights. All pairs were adjacent in the old progression; the smaller
+members form a progression of step \(2d\). The ordering by dimensions
+survives since the two extensions have the same character order.
+Iteration ends with \(b=0\), proving the impossibility.
+
+Conversely let \(A=\langle x\rangle\times\langle e_1,\ldots,e_b\rangle\),
+\(|x|=2^a\), \(|e_i|=2\), \(a\ge1\), and \(m=2^b\). Use one regular orbit,
+\(2^{i-1}\) orbits with stabilizer \(\langle e_i\rangle\), and \(m\)
+orbits with stabilizer \(\langle 2^j x\rangle\) for each \(0\le j<a\).
+An orbit of characters is specified by the order \(2^k\) on \(x\)
+and the signs on the \(e_i\). Its weight is
+\[
+            1+\sum_{\chi(e_i)=1}2^{i-1}+(a-k)m.
+\]
+These are successive bands of length \(m\), in the required dimension
+order (orders one and two share dimension one). The degree is
+\((3\cdot2^{a-1}-1)m^2+2^{a-1}m\), by summing the orbit sizes.
+The case \(a=0\) follows from the elementary abelian result below,
+and the trivial group has a one-point test. This completes the proof
+of Theorem~\ref{class}.
+
+\section{Elementary abelian 2-groups}
+
+\begin{theorem}
+For \(A=C_2^r\), \(q=2^r\), the minimum degree is \(q(q+1)/2\).
+Every minimum action consists of one regular orbit and, for some
+ordered basis \(e_1,\ldots,e_r\), \(2^{i-1}\) orbits with
+stabilizer \(\langle e_i\rangle\). For \(r\ge2\) the least degree
+without a regular orbit is \(q(q+1)/2+2\). For \(r=1\) no such
+test exists.
+\end{theorem}
+\begin{proof}
+The displayed actions have weights \(1,\ldots,q\) by binary subset
+sums, giving the absolute rational lower bound. To prove rigidity,
+apply the peeling argument with a positive progression of step \(d\):
+if the initial minimum is \(1\), it remains \(1\) after peeling.
+In an elementary abelian group \(\chi\) and \(\chi+\alpha\) are
+always distinct, so as above all outside stabilizers are lines.
+If two outside lines have distinct nonzero vectors, a character
+distinguishes the two vectors and makes the directions of contribution
+opposite, contradicting saturation of the gap \(d\). Thus there are
+\(d\) copies of a single outside line. Peeling passes to the
+hyperplane with step \(2d\), and the zero-dimensional action consists
+of exactly one orbit, since the surviving weight is \(1\).
+Reversing the peeling with initial step \(1\) gives the basis
+description. The same argument works with any initial step \(d\)
+and still forces one regular orbit.
+
+For the upper bound without a regular orbit, take the basis lines
+with respective multiplicities given by the first \(r\) terms of
+\(2,3,4,8,\ldots\).
+Their subset sums are \(0,2,3,\ldots,q-1,q+1\), each once:
+for \(r=2\) this is immediate, and the next step adjoins the translate
+by \(q\), with no overlap. The only zero weight is on the character
+\(\eta\) taking value \(-1\) on every basis vector. Add one orbit
+with stabilizer \(\ker\eta\), a nontrivial subgroup when \(r\ge2\).
+It increases precisely the zero and the trivial weights by one.
+The new weights are \(1,\ldots,q-1,q+2\), as required.
+
+If the degree exceeds the minimum by just one, the weights must be
+\(\{1,\ldots,q-1,q+1\}\). Let \(\alpha\) have the largest nontrivial
+weight, so exactly two outside stabilizers \(K_1,K_2\) occur for
+\(H=\ker\alpha\). Put \(L_i=K_i\cap H\) and take
+\(v_i\in K_i\setminus H\). For the two extensions
+\(\chi,\chi+\alpha\) of a character of \(H\), the difference from
+the \(i\)-th outside orbit is zero unless \(\chi\) is trivial on
+\(L_i\), in which case it equals \(\chi(v_i)\in\{-1,1\}\).
+Since no two weights coincide, the annihilators of \(L_1,L_2\)
+cover the character group of \(H\); a group is not the union of two
+proper subgroups, so take \(L_1=0\). On the annihilator of \(L_2\)
+the two signs must agree to avoid cancellation. Therefore
+\(|H|/|L_2|\) pairs have absolute difference two, and the rest have
+difference one.
+
+The trivial pair is \((q-1,q+1)\). The remaining integers
+\(1,\ldots,q-2\) have equal numbers of both parities. A difference-one
+pair exhausts one of each parity, and a difference-two pair exhausts
+two of one parity, so there are an even number of remaining
+difference-two pairs. Hence \(|H|/|L_2|\) is a power of two and an odd integer, so equals \(1\). Thus \(K_2=A\), a fixed point, and the remaining pairs
+are forced to be \((1,2),(3,4),\ldots,(q-3,q-2)\).
+Removing the two outside orbits and replacing the remaining \(A/K\)
+by \(H/K\) gives weights \(1,3,\ldots,q-1\).
+The previous peeling argument with initial step \(2\) forces a regular
+orbit for \(H\), so some original stabilizer was trivial. This excludes
+excess one without a regular orbit. Excess zero is excluded by rigidity.
+\end{proof}
+
+\section*{Relation to earlier results}
+Artin induction and the refinement by Lewis \cite[Theorems 5--6]{Lewis}
+concern the use of all cyclic subgroups, including the trivial subgroup,
+for rational spanning. Bartel and Dokchitser \cite[Theorems 1.1 and 4.6]{BD}
+study integral cokernels for virtual permutation representations. Neither
+operation imposes the positive, pairwise-distinct multiplicities needed
+by a test. The codimension-one calculation, the positive criterion, and
+the degree formulas above concern that additional constraint.
+
+\begin{thebibliography}{9}
+\bibitem{BD} A. Bartel and T. Dokchitser, \emph{Rational representations and
+permutation representations of finite groups}, arXiv:1405.6616.
+\bibitem{BFL} B. B{\"o}hmler, N. Farrell, and C. Lassueur,
+\emph{Trivial source character tables of \(\mathrm{SL}_2(q)\)},
+arXiv:2107.06241, version 3, Table 1.
+\bibitem{Lewis} M. L. Lewis, \emph{On a theorem of Artin and the dimension
+of the space spanned by the rational valued characters of a group},
+Beitr. Algebra Geom. (2026), \href{https://doi.org/10.1007/s13366-026-00876-4}{doi:10.1007/s13366-026-00876-4}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

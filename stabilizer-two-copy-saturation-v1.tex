@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\textwidth}{6.4in}
+\setlength{\textheight}{9in}
+\setlength{\topmargin}{-.35in}
+\setlength{\oddsidemargin}{.125in}
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\title{Two-copy saturation for the product overlap of stabilizer codes}
+\author{requirebuzz}
+\date{December 18, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a linear stabilizer code over a finite field and a fixed multipartite partition, the regularized product-overlap exponent is half the noncommutative rank of the local commutator forms. In characteristic two, the regularized exponent is already attained at two copies: the two-copy exponent is exactly that rank. An optimal product input for two copies can be chosen to be a stabilizer state in each party. We give a determinant certificate for the five-cycle example; on qubits its two-copy squared overlap is \(1/32\), strictly larger than the square of the one-copy overlap.
+\end{abstract}
+
+Let \(q\) be a prime power and \(P\) the projector of an \(\mathbb F_q\)-linear stabilizer code on \(n\) qudits, with isotropic label space \(L\le\mathbb F_q^{2n}\), and \(d=\dim L\). Use trace-paired Weyl labels. Fix a partition into parties. Denote the restriction to party \(i\) by \(\pi_i\), its symplectic form by \(\omega_i\), and the induced alternating form on \(L\) by \(B_i(u,v)=\omega_i(\pi_i u,\pi_i v)\). Set \(\mathcal B=\operatorname{span}_{\mathbb F_q}\{B_i\}\subset \operatorname{Hom}(L,L^*)\) and \(R=\operatorname{ncrk}\mathcal B\). Write \(F_k\) for the largest expectation of \(P^{\otimes k}\) on a unit product input across parties, with the \(k\) registers of each party taken jointly, and \(E_k=-\log_q F_k\).
+
+\begin{theorem}
+For every finite field, \(\lim_k E_k/k=R/2\). In characteristic two, or when \(-1\) is a square in odd characteristic,
+\[
+ E_{2m}=mR,\qquad E_{2m+1}=mR+E_1.
+\]
+For characteristic two the two-copy optimum admits a product of party-local pure stabilizer states.
+\end{theorem}
+
+\paragraph{Hyperbolic copy pairs.}
+The copy-index space has Gram matrix \(I_k\). For a basis change \(S\) in that space, the unitary permutation \(S^{-1}\) on the computational basis of the copy registers at each site acts by \(S^{-1}\) on \(X\)-labels and \(S^{\mathsf T}\) on \(Z\)-labels. Thus a vector of \(L\) placed in a basis direction \(Se_j\) has \(X\)-index \(e_j\) and \(Z\)-index \(S^{\mathsf T}Se_j\). This description is a local transformation for the specified partition. For a hyperbolic plane with Gram matrix \(\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)\), a Fourier transform on the second transformed copy turns the two independent families into pure \(X\)-labels \((x,z)\in L\) and pure \(Z\)-labels \((z,-x)\) with \((x,z)\in L\), after choosing the Fourier sign. Stabilizer phases for these labels differ from the canonical phases by a character on the additive label space: the common Pauli cocycle cancels. A physical Weyl operator, a product across parties, corrects that character by nondegeneracy of the trace symplectic pairing.
+
+The pair is therefore a zero-phase CSS code with \(X\)-subspace \(D=L\) and computational support \(C=L^{\perp_\omega}\). The induced map from \(D\) to the ambient quotient by \(C\), obtained by keeping only party \(i\)'s coordinates, is \(B_i\) under the pairing identification of that quotient with \(L^*\), up to a common sign. The fixed-partition CSS rank formula \cite{css} gives exponent \(R\). The normalized CSS projector is entrywise nonnegative, and its product-overlap exponent is strongly additive with an arbitrary density matrix by \cite[Theorem~5]{zch}. On restoring unnormalized projectors their logarithmic ranks cancel on both sides. Consequently each orthogonal hyperbolic summand adds exactly \(R\) to \(E_k\), even when the residue is not entrywise nonnegative.
+
+In odd characteristic, \(I_4\) is the sum of two hyperbolic planes. In fact \(a^2+b^2=-1\) is solvable, since the sets of squares and \(-1\) minus squares each have size \((q+1)/2\). This gives a nonzero isotropic vector \((a,b,1,0)\); choose a partner pairing to one, then subtract a multiple of the first vector to make the partner isotropic. The complementary binary form has determinant in the square class of \(-1\), hence splits as well. This yields \(E_{4m+s}=2mR+E_s\) for \(0\le s<4\). If \(-1\) is a square, \(I_2\) itself splits. In characteristic two, write \(w=(1,\ldots,1)\), so \(v\cdot v=(v\cdot w)^2\). For odd \(k\), \(\langle w\rangle\) is a nondegenerate copy of \(I_1\), and its orthogonal complement is alternating and split. For even \(k\), the vectors \(e_1,e_1+w\) span \(I_2\) with split alternating complement. This proves the rate formula and the odd-copy formula in characteristic two.
+
+\paragraph{An optimal two-copy witness in characteristic two.}
+The shrunk-space formula \cite{iqs} gives
+\[
+ R=d-\max_{W\le L} \bigl(\dim W-\dim\mathcal BW\bigr).
+\]
+Use simultaneous orthogonality \(W^\perp=(\mathcal BW)^\circ\) and put
+\(f(W)=\dim W+\dim W^\perp-d\). Alternation implies \(W\subseteq W^{\perp\perp}\), so \(f(W^\perp)\ge f(W)\). Moreover \(f\) is supermodular: the images add under a sum of spaces, and the image of an intersection lies in the intersection of the images. Thus, for a maximizing \(W\), the intersection \(W\cap W^\perp\) is still maximizing and is simultaneously isotropic. Replace \(W\) by this intersection. With \(U=W^\perp\),
+\[
+ M=\{(u+w,u):u\in U,\ w\in W\}\subset L\oplus L
+\]
+has dimension \(2d-R\). For every \(i\), \(B_i\oplus B_i\) vanishes on \(M\): the \(U\times U\) terms occur twice, the mixed terms vanish by orthogonality, and the \(W\times W\) term by isotropy. Extend the projected \(M\) locally to Lagrangians \(J_i\) in the two-copy physical label spaces. Their direct sum is a party-product pure stabilizer label space. A character adjustment on that direct sum can match the original code phases on its entire intersection \(H\) with \(L\oplus L\): any additive character of \(H\) extends by choosing a complement. Taking the Weyl expectation of the two-copy projector now gives \(q^{-2d}|H|\ge q^{-R}\). The opposite bound follows by repeating an optimal two-copy input and using the rate already proved: subadditivity gives \(\lim_k E_k/k\le E_2/2\). Thus \(E_2=R\), which fills the even-copy formula.
+
+\paragraph{The five-cycle certificate.}
+With indices modulo five, put \(M_i=e_i e_{i+1}^{\mathsf T}-e_{i+1}e_i^{\mathsf T}\). Restricting the graph-state symplectic labels \((x,\Gamma x)\) to one site gives forms \(M_i-M_{i-1}\) up to a common sign. The tensor sum \(\sum_{i=0}^4 M_i\otimes A_i\), with
+\[
+ (A_i)_{i=0}^4=
+ \left(
+ \begin{pmatrix}1&0\\0&0\end{pmatrix},
+ \begin{pmatrix}0&0\\0&1\end{pmatrix},
+ \begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \begin{pmatrix}1&0\\0&0\end{pmatrix},
+ \begin{pmatrix}-2&-1\\-1&-1\end{pmatrix}
+ \right),
+\]
+is in the size-two blow-up since \(\sum_i A_i=0\). Its determinant is \(1\): in row order starting at zero the unique nonzero permutation is \((2,9,0,5,7,3,8,4,6,1)\), with odd sign and product \(-1\). Consequently \(R=5\) even in characteristic two. For qubits, nonidentity five-cycle stabilizers have weight at least three: one \(X\)-site has two exterior neighbours, and neither adjacent nor nonadjacent pairs of \(X\)-sites exhaust the exterior \(Z\)-support. Hence the two-site reduced states are maximally mixed. In any local two-outcome projective product measurement, the constant and the five individual outcome signs form an orthonormal family in \(L^2\) of the outcome distribution. Bessel's inequality for one outcome of probability \(p\) gives \(6p^2\le p\). Any unit product vector can be a measurement outcome, so \(F_1\le1/6\), whereas \(F_2=1/32\).
+
+\paragraph{Scope and precedents.}
+The nonnegative-state additivity theorem and the shrunk-space formula are prior tools, and the CSS one-copy formula is the separate published input \cite{css}. The exact two-copy saturation statement here does not assume that the one-copy optimum is a stabilizer state. For related single-copy graph-state estimates, see \cite{ghh}; Diao \cite[Section~3 and Corollary~3.5]{diao} establishes related local conversion and normalization identities for pure stabilizer states, including catalytic and bounded-residue conversions to a subgroup code. Here the main finite-copy statement is the two-copy product-overlap equality for code projectors, obtained by a simultaneous isotropic shrunk space, not a claim of local equivalence or catalyst cancellation. This paper makes no two-copy saturation claim in the remaining odd-characteristic case.
+
+\begin{thebibliography}{9}
+\bibitem{css} requirebuzz, Product fidelity of CSS code spaces and noncommutative rank, initial preprint, December 18, 2026. \url{https://requirebuzz.github.io/results/css-product-fidelity-rank/}.
+\bibitem{iqs} G.~Ivanyos, Y.~Qiao, and K.~V. Subrahmanyam, Non-commutative Edmonds' problem and matrix semi-invariants. \href{https://arxiv.org/abs/1512.03531}{arXiv:1512.03531}.
+\bibitem{zch} H.~Zhu, L.~Chen, and M.~Hayashi, Additivity and non-additivity of multipartite entanglement measures. \href{https://arxiv.org/abs/1002.2511}{arXiv:1002.2511}.
+\bibitem{ghh} S.~Ghosh, D.~Hangleiter, and J.~Helsen, Random regular graph states are complex at almost any depth. \href{https://arxiv.org/abs/2412.07058}{arXiv:2412.07058}.
+\bibitem{diao} Z.~Diao, The tensor spectrum of stabilizer states and the failure of cancellation. \href{https://hexagonmath.org/2612.01744v1}{Hexagon 2612.01744v1}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

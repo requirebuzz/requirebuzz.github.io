@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\textwidth}{6.40in}
+\setlength{\oddsidemargin}{0.05in}
+\setlength{\textheight}{9.15in}
+\setlength{\topmargin}{-0.35in}
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\title{Identifying Heterogeneous Heat-Bath Products\\from R\'enyi Affinity Profiles}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a continuous-time product chain whose coordinates are refreshed independently, with different alphabet sizes and different rates. We identify an explicit finite measure on compactified rate--size space whose integral transform gives the limiting R\'enyi affinities. We show that a suitable family of affinity profiles determines this joint measure, including both size endpoints and the instantaneous high-rate boundary. For finitely many positive rate types and bounded finite sizes, two distinct R\'enyi orders suffice; one order has an exact endpoint ambiguity. In the unrestricted rate class, every finite list of orders fails, even when observed at every time including the reference time. We also give uniqueness conditions for orders that accumulate only at an endpoint.
+\end{abstract}
+
+\section{Model and main results}
+In row \(n\) of a triangular array, coordinate \(i\) has \(q_{ni}\geq 2\) states and is independently replaced by a uniform sample at rate \(a_{ni}>0\). The initial configuration is deterministic, and \(\pi_n\) is the uniform product stationary distribution. There is no restriction on the number of coordinates in each row. Choose reference times \(t_n\geq 0\) such that \(\max_i \epsilon_{ni}\to 0\), where \(\epsilon_{ni}=\exp(-a_{ni}t_n)\). Define
+\[
+ c_{ni}=\epsilon_{ni}q_{ni},\qquad
+ w_{ni}=\frac{\epsilon_{ni}^2(q_{ni}-1)}{1+c_{ni}},\qquad
+ W_n=\sum_i w_{ni}\,\delta_{(a_{ni},c_{ni})}.
+\]
+We regard \(W_n\) as a measure on \(K=[0,\infty]^2\), with the usual compact topology on each factor. For \(s\geq0\), let \(L_n(s)\) denote the density at time \(t_n+s\) relative to \(\pi_n\), and use the affinity convention
+\[
+ A_n(z,s)=\E_{\pi_n} L_n(s)^z,\qquad 0<z<1 .
+\]
+In particular this is the Hellinger affinity when \(z=1/2\); the R\'enyi divergence with this order convention is \(\log A_n(z,s)/(z-1)\).
+
+Put \(r_s(a)=e^{-as}\) for finite \(a\), with \(r_s(\infty)=0\) for \(s>0\) and \(r_0(a)=1\) for every \(a\in[0,\infty]\). Define
+\begin{equation}
+ \begin{split}
+ G_z(c,r)&=\frac{1+c}{c^2}\bigl((1+rc)^z-1-zrc\bigr),\qquad 0<c<\infty,\\
+ G_z(0,r)&=\tfrac12 z(z-1)r^2,\qquad G_z(\infty,r)=-zr,\\
+ \Lambda_W(z,s)&=\int_K G_z(c,r_s(a))\,W(da,dc).
+ \end{split}
+ \label{eq:kernel}
+\end{equation}
+
+\begin{theorem}[Limit and identification]\label{thm:inverse}
+If \(W_n\) converges weakly to a finite measure \(W\), then
+\(\log A_n(z,s)\to \Lambda_W(z,s)\) for every \(0<z<1\) and \(s\geq0\).
+Every finite nonnegative measure on \(K\) is realizable by a triangular array.
+
+Suppose the observed time set contains \(0\) and has an accumulation point in \((0,\infty)\), and the observed order set has an accumulation point in \((0,1)\). The values of \(\Lambda_W\) on the product of these two sets determine \(W\). If the \(a=\infty\) slice is known to vanish, time \(0\) is not needed for uniqueness. For convergence of a sequence \(W_n\), convergence of the observed affinities and a strictly positive limiting affinity at time \(0\) at one observed order suffice.
+\end{theorem}
+
+\begin{theorem}[Finite observations]\label{thm:finite}
+\leavevmode
+\begin{enumerate}
+\item For every finite set of times, even observing all orders at those times does not determine \(W\). This is true for two distinct smooth positive densities on a common open rectangle of finite positive rates and sizes.
+\item Suppose \(W\) is supported on finitely many positive finite rates and on sizes \([0,C]\cup\{\infty\}\) for some finite \(C\). Neither the rate set nor \(C\) needs to be specified. Two distinct orders identify \(W\) from their time profiles; a time set with any finite accumulation point in \([0,\infty)\) is enough. One order \(z\) already determines the restriction to \(0<c<\infty\). Its only ambiguity, for every \(u>0\), is splitting
+\[
+  \frac{1-z}{2}W(\{u/2\}\times\{0\})+W(\{u\}\times\{\infty\}).
+\]
+If the rate set is known and never contains a rate and its double, one order suffices.
+\item For every finite list of distinct orders in \((0,1)\), there exist two finite nonnegative measures with different interior rate--size laws but identical profiles at those orders for all \(s\geq0\). Their finite sizes are bounded, and their rates are bounded away from zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Endpoint orders]\label{thm:endpoint}
+The identification in Theorem~\ref{thm:inverse} also holds for any distinct orders accumulating at \(0\), or for a sequence \(z_j\uparrow1\) with \(\sum_j(1-z_j)=\infty\). If the finite size support is bounded, arbitrary distinct orders accumulating at \(1\) suffice as well. No new time assumption is needed.
+\end{theorem}
+
+\section{Coordinate normalizations and realizability}
+Fix one coordinate and suppress the indices. Let \(h_z(x)=(1+x)^z-1-zx\).
+At time \(t_n+s\) its likelihood ratio is \(1+r\epsilon(q-1)\) at the initial state, and \(1-r\epsilon\) at the other states. The stationary probabilities of these two cases are \(1/q\) and \(1-1/q\), respectively. Since the coordinate likelihood ratio has mean \(1\), its affinity increment \(\Delta=\E_{\pi}L_i^z-1\) satisfies the exact identity
+\begin{equation}
+ \frac{\Delta}{w}=
+ \frac{1+c}{c(c-\epsilon)}h_z\bigl(r(c-\epsilon)\bigr)
+ +\frac{1+c}{\epsilon c}h_z(-r\epsilon),
+ \qquad c=q\epsilon,\quad w=\frac{\epsilon(c-\epsilon)}{1+c}.
+ \label{eq:coordinate}
+\end{equation}
+If \(c\to0\), divide \(h_z(x)\) by \(x^2\) and extend that quotient to \(x=0\) with value \(z(z-1)/2\). In \eqref{eq:coordinate} the weights of the two extended quotients are
+\((1+c)r^2(1-\epsilon/c)\) and \((1+c)r^2\epsilon/c\). Their sum is \((1+c)r^2\); in particular, a bounded \(q\) does not justify dropping the second term. This proves the size-zero limit. If \(c\) tends to a finite nonzero limit, the second term tends to zero and the first converges directly. If \(c\to\infty\) and \(r\to r_*>0\), use \(h_z(x)/x\to-z\). At the corner \(c\to\infty,\ r\to0\), the first term is \(O_z(r)\) and the second is \(O_z(r^2\epsilon)\), using \(|h_z(x)|\le C_z\min(x^2,x)\) for \(x\geq0\) and \(|h_z(-r\epsilon)|\le C_z(r\epsilon)^2\) for small \(\epsilon\). Compactness of \([0,\infty]\times[0,1]\) now gives \(\Delta/w-G_z(c,r)=o(1)\) uniformly over the coordinates and \(r\in[0,1]\).
+
+For every fixed \(s\geq0\) the kernel is continuous on \(K\). In particular the convention at \(a=\infty\) poses no continuity problem for a fixed strictly positive time; the section at time \(0\) is defined separately. By independence the affinities multiply. Since \(w\le\epsilon\), under a bound on the total mass of \(W_n\) the error in replacing \(\sum_i\log(1+\Delta_i)\) by \(\sum_i\Delta_i\) tends to zero. This proves the asserted limit for a weakly convergent sequence.
+
+For a fixed \(z\in(0,1)\), \(G_z(c,1)\) is continuous and strictly negative on the whole compact interval \([0,\infty]\), by strict concavity in the interior and the two formulas at the endpoints. Thus for all sufficiently large \(n\) one has \(\log A_n(z,0)\le -c_z W_n(K)\) for some \(c_z>0\). A positive limiting affinity at that section bounds the masses, giving relative weak compactness. The uniqueness assertion below then identifies all subsequential limits.
+
+To realize a finite atomic measure, take \(t_n\) large, approximate each specified rate \(a\in(0,\infty)\) by itself, take \(a_n=t_n^{-1/2}\) for \(a=0\), and take \(a_n=t_n\) for \(a=\infty\). For each group use \(q_n\) nearest to \(c/\epsilon_n\), with a minimum of \(2\), for \(0<c<\infty\); take \(q_n=2\) for \(c=0\), and \(\lceil\epsilon_n^{-2}\rceil\) for \(c=\infty\). Use a number of copies nearest to the desired atomic mass divided by \(w_n\). The rounding error goes to zero because \(w_n\le\epsilon_n\to0\). Approximating a finite measure by finite atomic measures and choosing rows diagonally proves realizability of every such measure, with the largest coordinate \(\epsilon_{ni}\) still tending to zero.
+
+\section{Recovery from a family of orders}
+For fixed \(s\), the integral in \eqref{eq:kernel} is holomorphic in \(z\) on \(\operatorname{Re}z<1\). On each compact \(z\)-set in this half-plane the small-\(c\) estimate follows from the Taylor expansion of \((1+rc)^z\) at \(rc=0\), with a bound uniform in \(r\in[0,1]\). For \(c\geq1\), use \(|(1+rc)^z|=(1+rc)^{\operatorname{Re}z}\le 1+rc\), and the boundedness of \(|z|\) on the compact set. The endpoint integrands themselves are polynomials in \(z\).
+
+Fix positive \(s\). On \(0<c<\infty,\ a<\infty\), set \(u=\log c\), put
+\[
+ \nu(da,du)=\frac{1+c}{c^2}W(da,dc),\qquad
+ y=\log(1+e^{u-as}).
+\]
+Here the first expression is understood as a weighted pushforward to the \(u\)-coordinate. The measure \(\nu\) need not be finite. In the strip \(0<\operatorname{Re}z<1\), differentiation twice gives
+\begin{equation}
+ \partial_z^2\Lambda_W(z,s)=
+ \int_{y>0}e^{zy}y^2\,d(\nu\circ y^{-1})(y)
+ +\int_{a<\infty}e^{-2as}\,W(da,\{0\}).
+ \label{eq:ztransform}
+\end{equation}
+The second summand can be read as an atom at zero in the first transform. At small \(c\) the factor \(y^2\) cancels the possible \(c^{-2}\) singularity; at large \(c\) the integrand against \(W\) is dominated on compact substrips by a constant times \(c^{\operatorname{Re}z-1}\log^2(1+c)\). These bounds justify differentiation and imply finiteness after any fixed exponential tilt with \(z_0\in(0,1)\). The values of the original transform on an order set with an interior accumulation point determine \eqref{eq:ztransform} by holomorphic uniqueness. On the line \(z=z_0+i\xi\), uniqueness of Fourier transforms for finite measures recovers the tilted measure and hence the original one. Removing \(y^2\) on \(y>0\) and taking the inverse transformation recovers the measure projected by \((a,u)\mapsto u-as\), as well as the zero-size coefficient in \eqref{eq:ztransform}. This method does not treat the infinite-size affine term as a finite jump intensity.
+
+We next prove that the positive-time projections identify the interior measure, even when it has infinite total mass. For the difference \(\Delta\nu\) of two candidates, let \(s_0>0\) be the time accumulation point, put \(v=u-a s_0\), and keep this change of variables in the integrals below. For every smooth compactly supported \(\varphi\),
+\[
+ I_\varphi(s)=\int\varphi(v-a(s-s_0))\,d\Delta\nu
+\]
+is smooth near \(s_0\). On the support of the integrand and its derivatives one has \(u\ge a s_0/2-C_\varphi\). The original weight is \(e^{-u}+e^{-2u}\); it gives a uniform exponential bound in \(a\) there, allowing all differentiations. The zeros of \(I_\varphi\) at a sequence accumulating at \(s_0\) force all its derivatives there to vanish: a first nonzero Taylor term would exclude such zeros.
+
+It follows that the locally finite signed measure \(\mu_j(dv)=\int a^j\,d\Delta\nu(a,v)\) satisfies \(D_v^j\mu_j=0\), with \(\mu_0=0\) for \(j=0\). A distribution on \(\R\) annihilated by \(D^j\) is a polynomial density of degree less than \(j\): the case \(j=1\) follows by testing against smooth functions of integral zero, each a derivative of a compactly supported smooth function, and induction follows by subtracting polynomial primitives. On \(v>0\), \(e^{-u}+e^{-2u}\le2e^{-v-a s_0}\), so each \(\mu_j\) has finite variation on the positive half-line. A nonzero polynomial density cannot have this property. Therefore all \(\mu_j=0\). For each compactly supported smooth \(\varphi(v)\), the signed measure \(\int\varphi(v)d\Delta\nu(a,v)\) in \(a\) has a positive exponential moment by the same bound, and every integer moment is zero. Its Laplace transform is analytic near zero with zero Taylor series, and Fourier uniqueness after continuation gives the zero measure. Product tests then show \(\Delta\nu=0\).
+
+For \(s>0\), the zero-size coefficients in \eqref{eq:ztransform} form the Laplace transform of the finite-rate zero-size boundary, evaluated at \(2s\). After removing that boundary and the interior, the remaining section is
+\(-z\int_{a<\infty}e^{-as}W(da,\{\infty\})\). Both finite-rate boundary measures are unique by the analyticity of the Laplace transform at positive arguments and uniqueness after an exponential tilt. The infinite-rate slice was invisible at all strictly positive times. At time \(0\), after subtracting the finite-rate contribution, the remaining transform is \(\int G_z(c,1)W(\{\infty\},dc)\). Formula \eqref{eq:ztransform}, now with \(y=\log(1+c)\), recovers its finite sizes including zero, and the remaining linear term gives its infinite-size atom. This completes the proof of Theorem~\ref{thm:inverse}.
+
+For Theorem~\ref{thm:endpoint}, accumulation at \(0\) suffices by the already proved extension to \(\operatorname{Re}z<1\). When the finite size support is bounded the same expansion on compact \(z\)-sets gives an entire function; the infinite-size term remains linear. For general sizes and accumulation at \(1\), take a disk tangent at \(1\) and otherwise inside \(0<\operatorname{Re}z<1\). The small- and large-size bounds above are uniform on the disk, including as \(\operatorname{Re}z\) increases to \(1\), so the section difference is bounded holomorphic there. An affine map to the unit disk puts the real zeros at distances from its circle proportional to \(1-z_j\). Jensen's formula implies that the zeros of a nonzero bounded holomorphic function satisfy the Blaschke summability condition: \(\sum -\log |w_j|<\infty\), after removing a possible finite zero at the origin. Thus divergence of \(\sum(1-z_j)\) forces equality of the sections. The general unbounded-size case with a summable approach to \(1\) is not decided here.
+
+\section{Finitely many times and finitely many rate types}
+For a finite time set \(s_1,\ldots,s_m\), take a smooth compactly supported function \(f\) in an open rectangle of finite positive rates and finite logarithmic sizes. Choose \(f\) such that \(h=\prod_{j=1}^m(\partial_a+s_j\partial_u)f\ne0\); locally one may take \(f=(a-a_0)^m\) and use a smooth cutoff. Integration by parts shows that \(h\,da\,du\) has zero pushforward under every \(u-s_j a\). In these coordinates the affinity transform of the corresponding weighted measure depends only on that pushforward, since \(h_z(rc)\) depends on \(u-s_j a\). Adding and subtracting a small multiple of \(h\) from a smooth positive dominating density produces the two distinct measures, after undoing the weight in \(\nu\). This proves Theorem~\ref{thm:finite}(1).
+
+For finitely many positive rate types and finite sizes bounded by \(C\), each fixed-order time profile is analytic in a neighborhood of the real axis. For example \(|\operatorname{Im}s|<\pi/(2a_{\max})\) keeps the argument of \(1+c e^{-as}\) in the open right half-plane, and the endpoint formulas and Taylor expansion give locally uniform bounds. Equality on the stated time set therefore implies equality for all sufficiently large real \(s\). For rate \(a\), the large-time expansion of its finite-size part is
+\begin{equation}
+ \sum_{j\geq2}\binom zj e^{-j a s}\int_{[0,C]}(1+c)c^{j-2}\,dW_a(c),
+ \label{eq:frequency}
+\end{equation}
+where \(W_a\) is the slice at that rate, and \(c^0=1\), including at \(c=0\). The infinite-size part is \(-z e^{-as}W_a(\{\infty\})\). The frequencies \(ja\) have no finite accumulation point. After an exponential tilt at a sufficiently large reference time the absolute sum of coefficients is finite, so Laplace uniqueness identifies each grouped frequency coefficient.
+
+For two same-profile candidates, consider their difference and the union of their finite rate sets. Process the rates increasingly, keeping the size endpoints aside. At the currently smallest unprocessed rate \(a\), an equality \(ja=ka'\) with a larger rate \(a'\) occurs only if \(a'/a=p/q\) is rational in lowest terms and \(p\geq2\) divides \(j\). Take \(P\) to be the least common multiple of all such numerators, or \(1\) if there are none. For sufficiently large indices \(j\equiv1\pmod P\), the frequency meets neither a larger rate's series nor one of the finitely many endpoint frequencies. The previously processed interior terms vanish. Since \(\binom zj\ne0\) for \(0<z<1\), the moments in \eqref{eq:frequency} for this subsequence vanish for the difference. Start at \(j_0>2\) in the progression; the finite signed measure \(c^{j_0-2}(1+c)d(\Delta W_a)(c)\), pushed forward by \(c\mapsto c^P\), has every nonnegative integer moment zero. Polynomial approximation on its compact support gives the zero measure. Its weight is positive on \(c>0\), proving equality in this rate's interior. Induction proves all the interior equality. The only remaining grouped coefficient at frequency \(u\) is
+\[
+ -z\left(\frac{1-z}{2}W_{u/2}(\{0\})+W_u(\{\infty\})\right).
+\]
+At two different orders the two coefficients are independent linear equations. If the rates and their doubles never interact in the known set, each frequency corresponds to at most one endpoint mass. If both rates \(a,2a\) are allowed, placing mass \(p\) at \((a,0)\) or mass \(p(1-z)/2\) at \((2a,\infty)\) produces the identical single-order transform \(-p z(1-z)e^{-2as}/2\). This proves all parts of Theorem~\ref{thm:finite}(2).
+
+\section{Exact counterexamples for every finite order list}
+Let the observed orders be \(z_1,\ldots,z_m\) and set
+\(b_j=(\binom{z_\ell}{j})_{\ell=1}^m\) for every \(j\geq1\).
+The vectors \(b_1,\ldots,b_m\) form a basis: a linear combination which vanishes at all \(z_\ell\) is a polynomial of degree at most \(m\) vanishing also at \(0\), hence zero, and the binomial polynomials have distinct degrees.
+
+At any desired frequency \(u>0\), the vector \(b_1e^{-us}\) is realized by signed mass \(-1\) at \((u,\infty)\); if \(m\ge2\), \(b_2e^{-us}\) is realized by mass \(1\) at \((u/2,0)\). For each \(3\le j\le m\), choose \(j-1\) distinct nodes \(\xi_l\in(0,1)\) and coefficients \(d_l\) satisfying
+\[
+ \sum_l d_l\xi_l^k=0\ (0\leq k<j-2),\qquad
+ \sum_l d_l\xi_l^{j-2}=1,
+\]
+using an invertible square Vandermonde matrix. For a common \(0<\delta<1/2\), place at rate \(u/j\) and sizes \(c_l=\delta \xi_l\) the signed masses \(\delta^{-(j-2)}d_l/(1+c_l)\). Their vector of profiles has no series terms before \(j\), has precisely \(b_je^{-us}\) at term \(j\), and has later terms at frequencies \(nu/j>u\), with coefficient
+\[
+ b_n\,\delta^{n-j}\sum_l d_l\xi_l^{n-2}\qquad (n>j).
+\]
+Their coefficient norms sum to \(O(\delta)\), uniformly in \(u\), since the nodes lie in \((0,1)\) and \(|\binom zn|\le1\) for \(0<z<1\). Each realization has finite variation bounded by a constant depending only on the fixed orders, \(\delta\), and the nodes. After change of basis, an arbitrary vector \(v\) at frequency \(u\) can be generated with total variation \(O_\delta(\|v\|)\) and a higher-frequency tail of coefficient norm sum \(\le C\delta\|v\|\), with \(C\) independent of \(\delta\) and \(u\).
+
+More formally, work in the \(\ell^1\) space of vector-valued coefficients indexed by \(u>0\), with at most countable support. Summing the signed realizations of the preceding paragraph gives a bounded linear map \(C\) into finite signed measures. Its profile coefficients are \(g+Tg\) when applied to \(g\), with \(\|T\|\le C_0\delta<1/2\) after fixing a small enough \(\delta\). Coincident frequencies are grouped, which cannot increase the norm bound. Start with one positive atom \(W_*\) at \(a_*>0\) and \(\delta<c_*<1\), let \(g_0\) be its absolutely summable profile coefficient sequence, and recursively put \(g_{n+1}=-Tg_n\). Then
+\[
+ \Delta W=W_*-\sum_{n\geq0}C(g_n)
+\]
+converges in total variation and has zero profile at every one of the chosen orders: the residual coefficient sequence after the \(n\)-th subtraction is \(g_{n+1}\), tending to zero. Absolute summability makes this uniform for all \(s\geq0\), including \(s=0\). All corrections are at sizes \(c\leq\delta\) or \(c=\infty\), so the interior atom of size \(c_*\) remains. Every correction has rate at least \(2a_*/m\), since the starting sequence has minimum frequency \(2a_*\), tails only increase frequency, and a conversion divides by at most \(m\). The positive and negative Jordan parts of \(\Delta W\) give the two required nonnegative measures. The realization in Section 2 then gives examples from actual arrays.
+
+\section*{Scope and related work}
+Chen and Kumagai~\cite{ChenKumagai} used product factorization of Hellinger affinity (Proposition 2.2) and developed forward cutoff comparisons for heterogeneous products. Hora~\cite{Hora} found the Gaussian and Poisson cutoff-window regimes for homogeneous Hamming graph walks with varying graph growth. Neither the one-coordinate product identity nor these individual regimes are asserted to be new here. The identification in Section 3 is related to probability recovery from projections~\cite{CFR}, but the tilted law \(\nu\) in that argument can have infinite mass and need not satisfy the usual global moment hypotheses. The argument here uses the positive-time support localization and a one-sided decay estimate instead. The finite-order obstruction concerns the stated limiting affinities, not full transition laws or total variation profiles. This paper considers only independent continuous-time coordinate refreshment.
+
+\begin{thebibliography}{9}
+\bibitem{ChenKumagai}
+G.-Y. Chen and T. Kumagai,
+\emph{Cutoffs for product chains},
+Stochastic Processes and their Applications \textbf{128} (2018), 3840--3879.
+\href{https://doi.org/10.1016/j.spa.2018.01.002}{doi:10.1016/j.spa.2018.01.002}.
+\bibitem{Hora}
+A. Hora,
+\emph{The cut-off phenomenon for random walks on Hamming graphs with variable growth conditions},
+Publications of the Research Institute for Mathematical Sciences \textbf{33} (1997), 695--710.
+\href{https://doi.org/10.2977/prims/1195145152}{doi:10.2977/prims/1195145152}.
+\bibitem{CFR}
+J. A. Cuesta-Albertos, R. Fraiman and T. Ransford,
+\emph{A sharp form of the Cram\'er--Wold theorem},
+Journal of Theoretical Probability \textbf{20} (2007), 201--209.
+\href{https://doi.org/10.1007/s10959-007-0060-7}{doi:10.1007/s10959-007-0060-7}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
