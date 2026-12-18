@@ -1,0 +1,123 @@
+
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Gm}{\mathbb G_{\mathrm m}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\title{When all return sets on a semiabelian variety are eventually periodic}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(G\) be a semiabelian variety over an algebraically closed field of positive characteristic strictly containing the algebraic closure of the prime field. All orbit return sets for all regular self-maps of \(G\) are eventually periodic exactly when its torus rank and its supersingular elliptic multiplicity are both at most one. We also classify the corresponding property for integral linear recurrence sequences. In particular, a split product of a one-dimensional torus and a supersingular elliptic curve satisfies the orbit property but fails the recurrence property.
+\end{abstract}
+
+Throughout, \(\N\) includes zero. An eventually periodic set is a finite union of arithmetic progressions in \(\N\) and a finite set. We write all group operations additively except when using explicit multiplicative coordinates. Let \(E\) denote any supersingular elliptic curve up to isogeny.
+
+\begin{theorem}\label{orbit}
+Let \(0\to T\to G\to A\to0\) be semiabelian over \(K=\overline K\), where \(\operatorname{char}K=p>0\) and \(K\ne\overline{\mathbb F}_p\). Let \(t=\dim T\) and let \(s\) be the multiplicity of \(E\) in \(A\) up to isogeny. The following are equivalent:
+\begin{enumerate}
+\item For every regular self-map \(f:G\to G\), every \(x\in G(K)\) and every closed \(V\subseteq G\), the return set \(\{n:f^n(x)\in V\}\) is eventually periodic.
+\item The same assertion holds for translations.
+\item \(t\le1\) and \(s\le1\).
+\end{enumerate}
+\end{theorem}
+\begin{theorem}\label{rec}
+For the same \(K,G\), all return sets of monic integral linear recurrence sequences in \(G(K)\) are eventually periodic if and only if no connected semiabelian subgroup of \(G\) surjects onto any of \(\Gm^2,E^2,\Gm\times E\), or onto a semiabelian variety isogenous to one of them.
+\end{theorem}
+When \(K=\overline{\mathbb F}_p\), the orbit and recurrence assertions always hold: the pertinent finitely generated point groups are finite and the sequences obey deterministic recurrences. Regular self-maps are translations of group endomorphisms by rigidity. An endomorphism preserves \(T\); its induced maps on \(T\) and \(A\) together determine it since \(\Hom(A,T)=0\). Their integral annihilating polynomials give one on \(G\). First differences of an orbit evolve by the endomorphism, so the orbit satisfies a monic integral recurrence as well.
+
+\section{Two arithmetic lemmas}
+Call a characteristic-zero expression \(\sum c_i\lambda_i^n\) pure exponential. Finite initial terms may always be removed.
+
+\begin{lemma}\label{height}
+Fix a number field \(L\), a finite set of places \(S\) containing the infinite places, and a fixed length. If a nondegenerate zero sum \(\sum_i a_i u_i=0\) has \(S\)-units \(u_i\ne0\) and nonzero \(a_i\in L\) with \(h(a_i)=O(\log(n+2))\), then \(h(u_i/u_j)=O(\log(n+2))\) for every pair. Nondegenerate means no nonempty proper subsum vanishes.
+\end{lemma}
+\begin{proof}
+Suppose otherwise and set \(x_i=a_i u_i\). Along a sequence of counterexamples \(H=h([x_1:\cdots:x_l])\) satisfies \(H/\log(n+2)\to\infty\), since every pair-ratio height is at most \(H\). Pass to a subsequence on which all normalized pair-ratio heights converge, and choose a fixed \(L\)-linear subspace of minimal dimension containing infinitely many of these tuples. Work with a subsequence in that subspace.
+
+For a circuit of its coordinate forms, absorb the fixed dependence coefficients to get \(z_1+\cdots+z_{d+1}=0\); any \(d\) of these forms are independent on their image. Let \(H'\) be their projective height. A two-term circuit has bounded ratio height. Otherwise, if \(H'\gg H\) on a subsequence, at each \(v\in S\) omit a largest term, fixing these choices after taking a subsequence. The remaining \(d\) terms define independent \(L\)-linear forms in \(d\) coordinates. The product over \(v\in S\) of their absolute values has logarithm \(-H'+O(\log(n+2))\): the product of all terms is controlled by the product formula and the coefficients outside \(S\), and the omitted product supplies the projective height up to \(O(\log(n+2))\). Dividing at each place by the \(d\)-th power of the coordinate norm yields an upper bound \(\exp(-(d+1)H'+o(H'))\). Omitting one globally fixed coordinate when computing that norm changes projective height by at most \(O(1)\), by the dependence. The \(S\)-adic Subspace Theorem now gives a new fixed dependence on an infinite subsequence, contradicting minimality. Thus each circuit has height \(o(H)\).
+
+The circuits connect all coordinate forms. Otherwise the spans of the components are in direct sum, and the original all-coordinate dependence separates into proper zero subsums. Along paths of circuits, pair-ratio heights are therefore \(o(H)\). This contradicts \(H\le\sum_i h(x_i/x_1)\).
+\end{proof}
+
+\begin{lemma}\label{nonscalar}
+Suppose \(\alpha\) is an algebraic number with all conjugates of the same absolute value \(>1\) and a multiplicatively independent conjugate \(\beta=\sigma(\alpha)\). Let the \(\lambda_i\ne0\) have pairwise ratios not roots of unity. If
+\[
+\sum_i P_i(n)\lambda_i^n=\sum_j b_j\alpha^{m_j},
+\qquad m_j\in\N ,
+\]
+has solutions for infinitely many \(n\), where coefficients are algebraic and \(P_i\ne0\) are polynomials, then all \(P_i\) are constant.
+\end{lemma}
+\begin{proof}
+Use a number field containing all terms and conjugates. After discarding finitely many polynomial zeros, partition the equation into nondegenerate subsums and fix the partition along an infinite subsequence. Lemma~\ref{height} excludes two distinct left terms in one block, since their ratio has height growing linearly in \(n\) up to \(O(\log(n+2))\). Each left term belongs to a block with at least one right term. The estimate \(h(\lambda_i^n/\alpha^{m_j})=O(\log(n+2))\) implies multiplicative dependence: independent elements give linearly independent vectors in the logarithmic \(S\)-unit lattice and hence height \(\gg n\) for all \(m_j\). Thus \(\lambda_i^D=\alpha^a\) for integers \(D>0,a\); fixing \(n=Dh+r\) expresses
+\[
+P_i(n)=\sum_j c_j\alpha^{z_j},\qquad z_j=m_j-ah\in\Z.
+\]
+If \(P_i\) is nonconstant, the pair \((P_i(n),P_i^\sigma(n))\) lies on an irreducible plane curve. The inverse image under the linear coordinate sums of \((\alpha^{z_j},\beta^{z_j})_j\) gives a subvariety of a torus. Laurent's theorem expresses its intersection with this finitely generated subgroup as finitely many lattice cosets. On a line \(z=z_0+h v\) in one coset, the two sums are \(R(\alpha^h)\) and \(S(\beta^h)\) for conjugate Laurent polynomials. If they are nonconstant, density of the powers of \((\alpha,\beta)\) makes the image dense in the plane, contradicting the curve equation. Otherwise both are constant. Taking the line through any two points of a coset shows that each coset supplies a single value. This contradicts nonconstancy on infinitely many \(n\).
+\end{proof}
+
+Frobenius eigenvalues of an abelian variety over a finite field without a supersingular elliptic isogeny factor meet Lemma~\ref{nonscalar}. If all conjugate ratios for a root were roots of unity, a power would be rational and a further even power would be a positive integral power of the field cardinality of the required weight. After a finite field extension the corresponding factor would then be a supersingular elliptic power by Tate's isogeny theorem \cite{Tate}. If a conjugate ratio is not a root of unity, equal complex absolute values \(>1\) imply multiplicative independence.
+
+\section{Reduction to independent Frobenius exponents}
+Let \(\Gamma\) be the finitely generated group of a recurrence. A sequence's membership in a coset of a subgroup becomes an eventually periodic condition: project to the finitely generated quotient, use Skolem--Mahler--Lech on its free coordinates and eventual periodicity of the finite part.
+
+For each irreducible component of the closure of \(V(K)\cap\Gamma\), use Hrushovski's theorem \cite[Theorem 2.1]{XY} for the dense intersection. The component is \(x_0+u^{-1}(V_0)\) as a closed set, with \(u:G_1\to G_0\) onto, \(G_1\) a semiabelian subgroup and \(G_0,V_0\) over a finite field. First restrict to the eventually periodic times landing in \(x_0+G_1\), and translate and project on each progression. Enlarge the projected group to be Frobenius-invariant; this stays finitely generated because Frobenius satisfies a monic integral equation. The Moosa--Scanlon theorem \cite[Theorem 2.4]{XY} now gives finitely many sets \(S+\Lambda\), where \(S\) consists of a constant plus a sum of independently iterated Frobenius terms and \(\Lambda\) is a subgroup.
+
+For \(H=\overline{\Lambda}^{\,0}\), the union of the finitely many cosets of \(H\) meeting \(\Lambda\) together with \(S\) remains in \(V_0\). Absorb the representatives in the constants and pass to \(G_0/H\). The entire inverse image of the closure of the projected \(S\) is still contained in \(V_0\), because quotient maps are open. This closure may be used to certify additional return times, but never to exclude actual ones.
+
+Over finite fields the extension of the abelian part by the torus splits up to isogeny: enlarge the field to split the torus and use the torsion extension classes in the dual abelian variety over a finite field. Connected semiabelian subgroups descend to finite extensions, since their torus data are integral and abelian homomorphisms between varieties defined over \(\overline{\mathbb F}_p\) descend to \(\overline{\mathbb F}_p\) by rigidity. Splitting powers of Frobenius into finitely many residue classes, take a sufficiently large field power and an onto isogeny
+\[
+U=\Gm^{t'}\times E^{s'}\times B'\longrightarrow G_0/H,
+\]
+with \(B'\) having no supersingular elliptic factor, and \(t'\le t,\ s'\le s\). Frobenius \(D\) acts as \([Q^2]\) on the torus and \([Q]\) on \(E^{s'}\) for a power \(Q>1\) of \(p\), and semisimply on \(B'\). Lift the recurrence by lifting its initial values and using its monic recurrence. Lift the finitely many Frobenius points as well. Absorbing the finite geometric kernel in the constants, each branch has equation
+\begin{equation}\label{branch}
+z_n=b_0+\sum_{i=1}^l D^{m_i}b_i .
+\end{equation}
+All closures used below project back into \(V_0\).
+
+Take finitely generated \(D\)-stable groups in the factors, separate torsion, and diagonalize \(D\) on their rational free parts after extending scalars. Torsion conditions on time and exponent variables are eventually periodic, including finitely many singleton choices: applying the chosen torsion-coordinate projection to any monic recurrence still gives a recurrence on a finite group. Split into these finitely many branches. On \(B'\), Lemma~\ref{nonscalar} makes every surviving coordinate pure exponential whenever the branch has infinitely many times \(n\). Here roots with root-of-unity ratios have first been grouped by taking progressions. A term with zero coefficient is omitted.
+
+In all pure coordinates the constant-coefficient unit equation theorem \cite{ESS} fixes finitely many ratio patterns after partition into nondegenerate zero subsums. In a coordinate, right terms share the same base. A fixed right/right ratio fixes \(m_i-m_j\). A fixed right/left ratio fixes \(m_i=r_i n+c_i\) on a progression unless it permits only finitely many \(n\): compare any two solutions using that the common right base is not a root of unity. A left/left ratio imposes a period or a singleton. Combining the ratio constraints gives finitely many time progressions and finitely many singleton times. On each progression, an exponent either is fixed affinely in \(n\) or belongs to a free group \(m_i=h_j+c_i\), with each \(h_j\) ranging independently in an infinite progression. Nonnegativity, congruences and the fixed choices only trim initial terms or further split progressions. Once ratios are fixed, each selected zero subsum vanishes identically under the resulting restrictions; no nondegeneracy inequalities are needed. A free group's contributions in the processed coordinates are constant. In particular on unprocessed torus and supersingular free coordinates its contributions are respectively \(Q^{2h_j}U_j\) and \(Q^{h_j}W_j\), with fixed rational vectors. This describes the solution branch in the processed coordinates; all unprocessed coordinates still have to be considered.
+
+\section{The recurrence classification}
+If no forbidden quotient exists in Theorem~\ref{rec}, the reduced \(U\) has \(t'+s'\le1\); otherwise the quotient and an isogeny in the reverse direction would yield one. If no unprocessed coordinate remains, the branch has already been solved. Otherwise the only unprocessed geometric factor is one-dimensional. With no nonzero free contribution, the remaining equality is an ordinary characteristic-zero recurrence equation on a progression and is handled by Skolem--Mahler--Lech. A nonzero free contribution gives infinitely many points in that factor while the others stay fixed. The closure therefore contains its full fibre, certifying the entire time progression. These finitely many certified progressions and singleton times cover precisely the return set.
+
+Conversely, on each forbidden quotient the following explicit recurrences violate eventual periodicity, and lift by lifting their initial values. On \(\Gm^2\) take \(P=(u,1-u)\) with \(u\) transcendental and target \(x+y=1\). The multiples \([p^j]P\) return, but any infinite progression of multiples is dense in the torus: a proper subtorus would impose a multiplicative relation, excluded by the valuations at \(u=0,1\). On \(E^2\) take a geometrically irreducible smooth ample curve \(C\) over a finite field (a sufficiently high very ample system over \(\overline{\mathbb F}_p\) and Bertini suffice) and its generic point \(P\) over that constant field embedded into \(K\). It is nontorsion since torsion points are algebraic over the constants. The sequence \([n]P\) returns at \(n=Q^j\) by Frobenius. An infinite progression in \(C\) gives a positive-dimensional group coset in \(C\) by closing the corresponding cyclic group; a curve that is an elliptic coset in an abelian surface is not ample (its self-intersection is zero).
+
+For \(\Gm\times E\), take a nonconstant rational function \(g\) on \(E\) over the constants, a generic point \(P\), and \(u=g(P)\). Use the closed graph inside \(\Gm\times E\) where \(g\) is finite and nonzero. The recurrence \((u^{n^2},[n]P)\) has vanishing third differences and returns at \(n=Q^j\). A return for \(n>0\) means equality of rational functions \(g\circ[n]=g^{n^2}\). If \(n_{p'}\) is the prime-to-\(p\) part of \(n\), the left zero support has cardinality \(n_{p'}^2\) times that of \(g\), since the multiplication by the \(p\)-part is purely inseparable on a supersingular elliptic curve. The right has the original support. Hence \(n_{p'}=1\). No infinite arithmetic progression is contained in the powers of \(p\). The torus and \(E^2\) examples are translations, so they also prove necessity in Theorem~\ref{orbit}.
+
+\section{The orbit case at the mixed boundary}
+Suppose \(t,s\le1\). Only the reduction with \(t'=s'=1\) is not covered by the preceding one-dimensional argument. We first show that each of the two projected orbit components, modulo torsion, is pure exponential or affine in time.
+
+Write \(w_n\) for the original orbit restricted to the current progression, of common difference \(b\), and let \(\psi=\phi^b\), where \(\phi\) is the endomorphism part of the self-map. Its first differences \(d_n\) satisfy \(d_n=\psi^n d_0\). They lie in \(G_1\). The identity component \(L\) of the closure of the group generated by them lies in \(G_1\) and is \(\psi\)-stable. A fixed integer \(N>0\) kills the finite component group, so \(Nd_n\in L\). Compose the quotient map, a rational inverse of the isogeny, and projection to \(J=\Gm\) or \(E\), and clear denominators to get a homomorphism \(a:L\to J\). If it vanishes, the component is constant modulo torsion. Otherwise \(\Hom^0(L,J)\) has left dimension at most one over \(\End^0(J)\). For \(J=\Gm\) restriction to the torus is injective since an abelian variety has no nonzero torus homomorphism; for \(J=E\) factor through the abelian quotient and use the supersingular multiplicity bound and Poincar\'e reducibility. Thus \(a\psi=c a\). The algebra \(\End^0(J)\) is a division algebra, so the minimal polynomial of \(c\) over \(\Q\) is irreducible and separable. If \(c\ne1\) summing the differences yields a pure exponential after ignoring initial zero-root terms. If \(c=1\) it yields an affine expression. The projections of the lifted recurrence agree in the rational point groups; finite kernels do not affect this argument. No invariance of \(G_1\) or \(H\) under the original self-map is needed.
+
+If either component is pure, process it with the pure coordinates and use the one-dimensional argument. If both are nonconstant affine, the remaining equalities are
+\begin{align*}
+An+B-R(n)&=\sum_j Q^{2h_j}U_j,\\
+Cn+D_0-S(n)&=\sum_j Q^{h_j}W_j,
+\end{align*}
+where \(A,C\ne0\) and \(R,S\) are pure expressions with positive real bases (they come from fixed affine exponents of \(Q\)); all equalities are in rational free coordinates. A free group of zero contribution on both sides is fixed harmlessly. If a group contributes nontrivially only on one side, its orbit fills that factor in the closure. If a remaining group varies the other factor, the closure is the product; otherwise the remaining recurrence equation is settled by Skolem--Mahler--Lech. If at least two groups vary both factors, each closure is either the full surface or contains an irreducible curve with both projections nonconstant. The sum of two such curves is dense: if its closure were a curve, the translates of one curve by points of the other would coincide and yield a positive-dimensional stabilizer. The only proper positive-dimensional connected subgroups of \(\Gm\times E\) are the coordinate groups, inconsistent with both projections being nonconstant. These closures certify the full time progression.
+
+No remaining free group is again an ordinary recurrence equation. In the last case exactly one free group contributes on both sides. Apply linear functionals with \(U\mapsto1\), \(W\mapsto1\) and \(C\mapsto c\ne0\) on the second side. Subtract the square of the second scalar left side from the first. The result is a finite sum of positive-base exponential polynomials; the coefficient of base \(1\) has nonzero quadratic term \(-c^2 n^2\), since all other terms of degree two are absent. Comparing the largest base with a nonzero polynomial coefficient shows that only finitely many zeros are possible. All branches are now accounted for. This proves Theorem~\ref{orbit}.
+
+\begin{thebibliography}{9}
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, \emph{Linear equations in variables which lie in a multiplicative group}, Ann. of Math. 155 (2002), 807--836.
+\bibitem{Hr} E. Hrushovski, \emph{The Mordell--Lang conjecture for function fields}, J. Amer. Math. Soc. 9 (1996), 667--690.
+\bibitem{L} M. Laurent, \emph{\'Equations diophantiennes exponentielles}, Invent. Math. 78 (1984), 299--327.
+\bibitem{MS} R. Moosa and T. Scanlon, \emph{\(F\)-structures and integral points on semiabelian varieties over finite fields}, Amer. J. Math. 126 (2004), 473--522.
+\bibitem{Tate} J. Tate, \emph{Endomorphisms of abelian varieties over finite fields}, Invent. Math. 2 (1966), 134--144.
+\bibitem{XY} J. Xie and S. Yang, \emph{On the dynamical Mordell--Lang conjecture in positive characteristic}, \href{https://arxiv.org/html/2403.09181v3}{arXiv:2403.09181v3}, in particular Section 2.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

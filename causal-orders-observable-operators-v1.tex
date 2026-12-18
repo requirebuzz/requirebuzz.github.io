@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\R}{\mathbb R}
+\title{Causal Orders and Compelled Ancestry from Observable Operators}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize all acyclic causal orders compatible with population
+covariance and cumulant data in linear structural equation models with
+a shared coefficient matrix and independent scalar noises. One directed
+graph of observable matrix entries suffices: its acyclicity exactly
+characterizes compatibility, its topological orders are precisely the
+legal orders, and its reachability relation is the intersection of
+their ancestral relations. When model existence is promised, we also
+recover the entire full-law class from log-characteristic Hessians on
+coordinate rays, with only finite variances. Further consequences
+include a cycle-based measure of misspecification and an exact set-cover
+formulation for retaining a cheapest menu of measured environments.
+\end{abstract}
+
+\section{The order theorem}
+Let $X^{(e)}=A\varepsilon^{(e)}$, $A=(I-B)^{-1}$, in finitely many
+environments indexed by $e$, with reference $0$. All $p$ variables are
+observed. The same structural coefficient matrix $B$ is used in every
+environment and is strictly lower triangular in some variable order.
+In each environment the scalar noises are centered, mutually
+independent, and have positive finite variances. Write $\Omega_e$
+for their diagonal covariance and $\Sigma=\Sigma_0$ for the observed
+reference covariance, which is positive definite. We also consider
+testing actual centered laws not known to have such a representation.
+Assume their covariance matrices are positive definite, and that
+each selected cumulant order has the requisite finite absolute moments.
+
+Construct a matrix $K_e=\Sigma_e\Sigma^{-1}$ from each covariance.
+For a selected symmetric cumulant tensor $T$ of order $r\geq3$ in
+environment $e$ and coordinate tuple $I=(k_3,\ldots,k_r)$, form
+\[
+ (C_I)_{ab}=T_{abk_3\cdots k_r},\qquad K_I=C_I\Sigma^{-1}.
+\]
+The graph $D$ has an arc $i\to j$ for $i\ne j$ when some $K$ has
+$K_{ji}\ne0$. All graphs and orders use the original variable labels.
+
+\begin{theorem}\label{thm:order}
+For moment data from actual laws as above, compatibility is equivalent
+to acyclicity of $D$. The compatible causal orders are exactly the
+topological orders of $D$. For each such order there is exactly one
+compatible $B$ respecting the order; if $\Sigma=LL^{\mathsf T}$ is the
+Cholesky decomposition in that order and $J=\diag(L)$ is its
+positive diagonal matrix, then $B=I-JL^{-1}$.
+For formal symmetric inputs instead of actual laws, require in a
+candidate order that each list of diagonal transformed cumulants
+and variance be realizable by a centered univariate law with the
+required moments. This extra check is automatic if the only
+higher-order data are third cumulants.
+\end{theorem}
+\begin{proof}
+In a compatible model, with $a_i$ column $i$ of $A$, independence gives
+$\Sigma_e=A\Omega_e A^{\mathsf T}$ and
+\[
+ T_{e,r}=\sum_i\kappa_{e,r,i}a_i^{\otimes r},
+\]
+where $\kappa_{e,r,i}$ is the noise cumulant. All operators are
+$K=A D_K A^{-1}$ for diagonal $D_K$. For covariance $D_K$ has entries
+$\Omega_{e,ii}/\Omega_{0,ii}$; for a slice it has entries
+\[
+ (D_K)_{ii}
+   =\frac{\kappa_{e,r,i}}{\Omega_{0,ii}}
+       \prod_{\ell=3}^{r}(a_i)_{k_\ell}.
+\]
+Thus each $K$ is lower triangular in any compatible causal order.
+
+Conversely choose an order with all $K$ lower triangular. For every
+$K=R\Sigma^{-1}$ we have $R=R^{\mathsf T}$ and
+$L^{-1}KL=L^{-1}R L^{-\mathsf T}$. This is both lower triangular and
+symmetric, hence diagonal. In particular $L^{-1}\Sigma_e L^{-\mathsf T}$
+is positive diagonal. For a tensor this calculation removes all
+unequal first-two-index entries when transforming the first two modes
+by $L^{-1}$. Applying $L^{-1}$ in the remaining modes preserves those
+zeros. The fully transformed tensor is symmetric, so its only possibly
+nonzero entries have all indices equal.
+
+In each environment take an independent vector $Z^{(e)}$ whose
+marginals are those of $L^{-1}X^{(e)}$. The covariances and selected
+cumulants of $LZ^{(e)}$ are the given ones, since the retained marginal
+cumulants match and all transformed mixed entries vanish. Set
+$\varepsilon^{(e)}=JZ^{(e)}$ and $A=LJ^{-1}$. This gives the same
+coefficient matrix in all environments. For formal inputs use a
+univariate law for each prescribed list instead. If only variance and
+third cumulant are prescribed, scaling a standardized Bernoulli
+variable suffices: its skewness $(1-2u)/\sqrt{u(1-u)}$, $0<u<1$, ranges
+over all real numbers. For a compatible ordered matrix, the reference
+factor $A\Omega_0^{1/2}$ is lower triangular with positive diagonal
+and must equal $L$ by Cholesky uniqueness, so there are no further
+matrices in that order.
+\end{proof}
+
+\section{Ancestry, signatures and effects}
+For acyclic $D$ let $P$ be the strict partial order of its reachability.
+For any compatible $B$, the off-diagonal support of $A$ and $A^{-1}$
+is contained in ancestry for the DAG of $B$, by the finite path
+expansion and $A^{-1}=I-B$. This support pattern, including the diagonal,
+is closed under matrix products. It therefore contains the support of
+every $K=A D_K A^{-1}$. Consequently every compatible ancestral order
+contains $P$. For any ordered pair $(i,j)$ not in $P$ there is a
+linear extension placing $j$ before $i$, and hence a compatible $B$
+with no path from $i$ to $j$. Thus $P$ equals compelled ancestry, not
+the set of compelled direct arrows.
+
+Full $B$ is identifiable exactly when all nonzero arrows of one
+retrieved $B$ respect $P$: in that case the matrix is compatible in
+every extension, and uniqueness per order applies; if an arrow is
+incomparable in $P$, some extension reverses it. In particular one
+mathematical solution and the uniqueness decision require only
+polynomial linear algebra and graph operations in the size of the
+finite input. For an ideal $S$ of $P$ containing the strict
+predecessors of $i$ but not $i$, place $i$ immediately after the prefix
+$S$. If $r_i$ is the baseline linear regression residual of $X_i$
+on $X_S$, the effect from $i$ to $j$ in this order is
+$\Cov(X_j,r_i)/\Cov(r_i,r_i)$. The innovation equals $r_i$, giving this
+formula without interpreting the regression as a conditional expectation.
+Varying $S$ yields all possible effects.
+
+The \emph{color} of index $i$ is the vector of its diagonal entries
+in the observed operators. In a compatible order these entries equal
+the ordered diagonal entries of $D_K$. For finite moment data two
+distinct indices share a color exactly when their covariance ratio
+profiles agree and all their selected higher-order noise cumulants
+vanish. Indeed the contractions against a repeated vector $v$ at
+order $r$ have diagonal values proportional to
+$\kappa_{e,r,i}(a_i^{\mathsf T}v)^{r-2}$. Two distinct columns give
+independent linear forms, so these polynomials cannot agree if either
+cumulant is nonzero.
+
+For each color $c$ the joint spectral projector equals
+$P_c=A\,\diag(1_{\{\text{color}=c\}})\,A^{-1}$. It belongs to the
+operator algebra: for each other color pick a feature distinguishing
+it from $c$, take the degree-one polynomial in that feature equal to
+$1$ on $c$ and $0$ on that other color, and multiply. Each $P_c$
+is supported on the diagonal and $P$, and every $K$ is a linear
+combination of these projectors. If $i\prec j$ is a cover of $P$, it
+must be a direct $D$-arc, so some $P_c$ has nonzero $(j,i)$ entry.
+There is no intermediate index for the product $P_c^2$ in that
+position. Hence idempotence gives
+\[
+ (P_c)_{ji}
+   =\big((P_c)_{ii}+(P_c)_{jj}\big)(P_c)_{ji}.
+\]
+Its diagonal entries are color indicators, so cover endpoints have
+different colors. Conversely every finite colored poset with this
+property occurs. Put $B_{ji}=1$ on covers, $\Omega_0=I$, and use a second
+Gaussian environment with $\Omega_1=D_1$ taking distinct positive
+diagonal values on distinct colors. Here $A D_1 A^{-1}$ is supported
+on the given poset plus the diagonal, and on a cover its entry is
+$(D_1)_{ii}-(D_1)_{jj}\ne0$. This gives exactly the prescribed covers
+and colors.
+
+A singleton projector identifies the whole column $a_i$ and the
+$i$th row of $A^{-1}$: they are its $i$th column and row because
+$A,A^{-1}$ have unit diagonals. Alternatively, given a nonzero selected
+noise cumulant at $i$, take the ratio of the $i$th diagonal entry in
+the slice with one of $k_3,\ldots,k_r$ replaced by $j$ to the slice with
+all slots $i$. The ratio gives $(a_i)_j$. Then
+\[
+ (A^{-1})_{i,\bullet}
+   =\frac{a_i^{\mathsf T}\Sigma^{-1}}
+          {(a_i^{\mathsf T}\Sigma^{-1})_i},
+ \qquad (a_i^{\mathsf T}\Sigma^{-1})_i=\Omega_{0,ii}^{-1}.
+\]
+Thus the parents, corresponding coefficients, baseline variance and
+total effects out of $i$ are identified. The whole contribution
+$P_cX^{(e)}$ of any color is also identified, and distinct colors give
+independent contributions.
+
+\section{Full laws from local coordinate rays}
+Now assume the law tuple is known to arise from the stated shared-$B$
+model, with no moment restrictions beyond finite variance. Let $\phi_e$
+denote the characteristic functions and for $t$ near zero set
+\[
+ K_e(t)=-\nabla^2\log\phi_e(t)\,\Sigma^{-1}.
+\]
+A branch of the logarithm vanishing at zero exists locally and is twice
+continuously differentiable, since $\phi_e(0)=1$ and second moments are
+finite. Use only $t=0$ and sufficiently small $t$ on each positive
+coordinate ray. Define $D$ by the same nonzero-entry rule over this
+family. All matrices may be complex; symmetry means transpose.
+
+\begin{theorem}\label{thm:law}
+Under the model-existence assumption, this ray graph has as its
+topological orders exactly the causal orders compatible with the
+full observed laws. Its reachability is again compelled ancestry.
+No faithfulness, distinct variance profiles, or nonzero cumulants
+are needed.
+\end{theorem}
+\begin{proof}
+For the true model, define $h_{e,i}(s)=-(\log\phi_{e,i})''(s)$
+using the scalar noise characteristic functions on a neighborhood
+of zero. The product factorization gives
+\[
+ K_e(t)=A\,\diag\!\left(
+         \frac{h_{e,i}(a_i^{\mathsf T}t)}{\Omega_{0,ii}}
+         \right)_{i=1}^p A^{-1}.
+\]
+In particular the covariance contrasts occur at $t=0$ and every
+compatible order triangularizes the family.
+
+If $h_{e,i}$ is constant on a neighborhood, integration and
+centering identify the noise characteristic function with its Gaussian
+counterpart there, and really imply a Gaussian law. To see the last
+step, let $Y$ have that characteristic function. For each integer $m\geq1$,
+expanding $\E|e^{isY}-1|^{2m}$ gives a finite combination of the
+characteristic-function values at integer multiples of $s$, so it
+agrees with the Gaussian quantity for small $s$. Fatou's lemma after
+dividing by $|s|^{2m}$ shows finite moments of every even order.
+Differentiating at zero identifies all moments. Monotone convergence
+applied to the power series for $\cosh(tY)$ bounds $\E e^{t|Y|}$
+by twice the finite Gaussian $\cosh$ expectation for every $t\geq0$,
+so the moments determine the law. A function $h_{e,i}$ constant only
+on a positive interval adjoining zero is also constant on a two-sided
+one, by characteristic-function conjugate symmetry.
+
+In the true causal order, let $i$ precede $j$. Then $(a_i)_j=0$.
+If $j$ is non-Gaussian in one environment, the corresponding probe along
+coordinate $j$ distinguishes $j$ from $i$, since $(a_j)_j=1$ and
+$h_{e,j}$ is nonconstant arbitrarily near zero. If only $i$ is
+non-Gaussian, probe along coordinate $i$; the Gaussian $h_{e,j}$
+is constant. If both are Gaussian in all environments, their full
+signatures coincide exactly when their variance-ratio profiles do.
+Therefore the joint eigenspaces are the non-Gaussian singleton
+indices and groups of all-Gaussian noises having identical
+variance ratios. A finite choice of at most $p-1$ probes suffices
+in principle to separate the distinct signatures: each probe can
+strictly refine the partition until no two distinct signatures
+remain together. No guaranteed finite-query search is asserted.
+
+For any order respecting $D$, let $L$ be its ordered baseline
+Cholesky factor. The same triangular-symmetry argument makes
+$L^{-1}K_e(t)L$ diagonal for every selected ray point. The real
+matrix $Q=L^{-1}A\Omega_0^{1/2}$ is orthogonal and conjugates the
+diagonal true-signature family to these diagonals. Each row of $Q$ is
+a joint eigenvector of the diagonal family, hence is supported on
+one signature block. A singleton only acquires a sign and coordinate
+relabeling. In a nonsingleton block the standardized old noises are
+independent Gaussian with covariance $c_e I$ in each environment;
+orthogonal mixing preserves independence. Independence between
+distinct blocks is also preserved. Thus $L^{-1}X^{(e)}$ has independent
+coordinates in every environment. Rescaling by $J=\diag(L)$ gives
+the compatible full-law model, rather than only moment matching.
+Cholesky uniqueness and the ancestry argument apply unchanged.
+\end{proof}
+
+The promise cannot be dropped. Take an even positive density
+$f(u)=c(1+u^2)^{-3}$ and a nonzero real Schwartz function $g$ on
+$\R^2$ whose Fourier transform is smooth, compactly supported, real,
+even under joint inversion, and supported away from both coordinate
+axes. The perturbation $f(u)f(v)+\delta g(u,v)$ is a positive density
+for sufficiently small real $\delta\ne0$, since
+$|g(u,v)|/(f(u)f(v))$ is bounded. The perturbation changes neither
+marginal, has zero integral, and does not change the characteristic
+function in open strips around both axes, including all local Hessian
+data and the covariance. Yet it is dependent. With diagonal covariance
+the only candidate structural matrix in either order is $B=0$, which
+would require independence. This is not a counterexample to the
+finite-moment test, which matches only the supplied moments.
+
+\section{A cycle bound on moment misspecification}
+Fix the positive definite baseline $\Sigma$ and finite moment inputs
+as in Theorem~\ref{thm:order}, or formal positive definite covariances
+and formal third cumulants. Write $w(i\to j)=\max_K |K_{ji}|$ for
+$i\ne j$, and set $b$ equal to the largest minimum arc weight on a
+directed simple cycle (zero if no positive cycle). For any order one
+arc per cycle is backward. Conversely, the graph of arcs of weight
+strictly greater than $b$ is acyclic, so an order of that graph has
+no backward arc heavier than $b$. This proves that $b$ is exactly
+the minimum achievable largest backward weight; sorting weights
+and testing acyclicity computes it.
+
+\begin{proposition}\label{prop:dist}
+Let $\Delta$ be the infimum, over compatible moment tuples with
+the same $\Sigma$, of the maximum Frobenius discrepancy over the
+supplied covariances and tensors. Set $s=\|\Sigma\|_{\op}^{1/2}$ and
+$h=\|\Sigma^{-1}\|_{\op}^{1/2}$. With $R$ the finite set of supplied
+orders, including $2$, one has
+\[
+ \frac{b}{\|\Sigma^{-1}\|_{\op}}\leq\Delta
+ \leq b\max_{r\in R} \sqrt r\,s^r h^{r-2}(s h)p^{r/2}.
+\]
+\end{proposition}
+\begin{proof}
+For the lower bound, any compatible tuple has zero backward
+coefficients in its own order. Each such operator entry changes
+by at most the data error times $\|\Sigma^{-1}\|_{\op}$, because
+a tensor slice has Frobenius norm no larger than the tensor itself.
+
+For the upper bound, choose an order achieving $b$ and its Cholesky
+factor $L$. For a slice operator $K=R_0\Sigma^{-1}$ with symmetric
+$R_0$, let $E$ be its strictly upper part. The strictly upper entries
+of $L^{-1}R_0L^{-\mathsf T}$ equal those of $L^{-1}EL$, since
+$L^{-1}(K-E)L$ is lower triangular. Since the former matrix is
+symmetric, the Frobenius norm of its off-diagonal part is at most
+$\sqrt{2}\,s h\|E\|_F$. For an order-$r$ tensor this bounds the squared
+mass of unequal first-two-index entries in
+$U=(L^{-1})^{\otimes r}T$ by
+\[
+ 2(s h)^2 h^{2r-4}\sum_I\|\operatorname{Up}(K_I)\|_F^2.
+\]
+Here the factors $h$ for the other $r-2$ modes follow from the
+operator norm of their Kronecker product. For a symmetric tensor,
+the total squared off-diagonal mass is at most $r/2$ times the
+unequal-first-two-index mass: in any nonconstant index multiset,
+at least $2/r$ of its permutations have distinct first two entries,
+with equality for multiplicities $(r-1,1)$. Each upper entry is
+at most $b$ and there are at most $p^r$ across slices. Keep only
+the all-equal entries of $U$ and transform back by $L$ in every mode.
+Its norm costs at most $s^r$, proving the displayed bound; the
+covariance case is included with $r=2$.
+The correction leaves the baseline untouched and is jointly
+realizable: independently resample each marginal of $L^{-1}X^{(e)}$
+or use the scalar Bernoulli construction for formal third-order data.
+\end{proof}
+
+A simpler deterministic consequence is exact recovery of $P$ if each
+operator entry is estimated within $\eta$ and each true cover has
+some entry of magnitude strictly above $2\eta$. Thresholding at
+$\eta$ retains every cover and adds no false arc. This is a population
+stability statement, not a sample-complexity claim.
+
+\section{Selecting a menu of measured environments}
+Suppose a finite menu of jointly compatible environments is measured,
+with cost for retaining each optional environment and a free reference.
+Require the same set of compatible coefficient matrices; the noise
+parameters of omitted environments are not part of this comparison.
+Then the exact minimum-cost problem is weighted set cover on the
+Hasse covers of $P$ that are not already witnessed by the reference.
+A menu environment covers $i\prec j$ precisely if one of its operators
+has nonzero $(j,i)$ entry. Indeed the retained graph is a subgraph of
+the full one; a cover can only be realized by its own arc, and retaining
+all covers suffices to retain the entire reachability order. Equality
+of coefficient-matrix sets implies equality of compelled ancestry and
+hence of $P$; the converse follows from the characterization of
+orders and their matrices. The same conclusion holds under the
+full-law promise with the full ray families.
+
+Every finite weighted set-cover instance with its universe covered
+by the complete menu is realized by independent pairs
+$U_a=\xi_a,\ V_a=U_a+\zeta_a$, with standard Gaussian noises
+at reference. For menu set $S_e$, double the variance of $\xi_a$
+exactly for $a\in S_e$. On pair $a$ the covariance contrast is
+$\left(\begin{smallmatrix}d&0\\d-1&1\end{smallmatrix}\right)$,
+with $d=2$ or $1$. Thus each covered element witnesses its one
+Hasse arc and nothing else; all pairs are identified by the complete
+menu. Costs are unchanged. Consequently the decision problem for
+rational finite signatures is NP-complete and the weighted greedy
+set-cover bound applies. This is selection of already measured
+environments, not design of future interventions to identify an effect.
+
+\section{Relation to previous work}
+Gamella et al.\ \cite[Assumption 1, Theorem 1 and Appendix D]{gnies}
+use faithfulness and different variance ratios for pairs of
+changed noise terms to characterize the \emph{sparsest}
+distribution-equivalent DAGs in their Gaussian setting. Here we
+describe all compatible ordered coefficient matrices, including
+nonsparsest ones, even when ratios coincide. We do not give a
+polynomial-time minimum-edge procedure. Hoyer et al.\ \cite[Theorem
+1]{hoyer} give a graphical distribution-family equivalence with
+mixed Gaussian and non-Gaussian disturbances in a different,
+faithfulness-based identification setting. Our full-law result is
+pointwise for a tuple of laws and uses an observable ray graph.
+Schneider et al.\ \cite[Assumption 2.1, Theorems 2.2 and 2.5]{sgu}
+identify LiNGAM via a tensor decomposition when all third cumulants
+are nonzero; their independent-source tensor expression also applies
+with zero entries, and is the input used here. We do not claim
+the all-marked uniqueness itself as new. Intervention design with
+other information interfaces has known covering and complexity
+connections \cite{aek,lind}. The formulation above concerns Hasse
+witnesses in a fixed menu. No results here assume changing structural
+coefficients, hidden confounders, or singular reference covariance.
+
+\begin{thebibliography}{9}
+\bibitem{gnies} J. L. Gamella, A. Taeb, C. Heinze-Deml and P. B\"uhlmann,
+\emph{Characterization and greedy learning of Gaussian structural
+causal models under unknown interventions}, JMLR 27 (2026),
+\href{https://www.jmlr.org/papers/v27/22-1365.html}{Article 22-1365}.
+\bibitem{hoyer} P. O. Hoyer, A. Hyv\"arinen, R. Scheines, P. Spirtes,
+J. Ramsey, G. Lacerda and S. Shimizu,
+\emph{Causal discovery of linear acyclic models with arbitrary
+distributions}, UAI (2008),
+\href{https://www.cs.helsinki.fi/u/ahyvarin/papers/Hoyer08UAI.pdf}{paper}.
+\bibitem{sgu} M. Schneider, A. Grosdos and A. Uschmajew,
+\emph{Causal discovery in linear models via principal skewness analysis},
+\href{https://arxiv.org/abs/2612.24921v1}{arXiv:2612.24921v1} (2026).
+\bibitem{aek} S. Akbari, J. Etesami and N. Kiyavash,
+\emph{Optimal experiment design for causal effect identification},
+\href{https://www.jmlr.org/papers/v26/22-1516.html}{JMLR 26(28) (2025)}.
+\bibitem{lind} E. Lindgren, M. Kocaoglu, A. G. Dimakis and S. Vishwanath,
+\emph{Experimental design for cost-aware learning of causal graphs},
+\href{https://proceedings.neurips.cc/paper/2018/hash/ba3e9b6a519cfddc560b5d53210df1bd-Abstract.html}{NeurIPS 31 (2018)}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

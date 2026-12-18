@@ -1,0 +1,270 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\title{Sums of Two Commuting Invertible Matrix Powers over Finite Fields}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite field, dimension and positive exponent, we classify the
+matrices that are sums of two $k$th powers of commuting invertible matrices.
+The test is a finite additive semigroup condition on each elementary-divisor
+multiplicity vector, and every successful certificate constructs a pair.
+For scalar targets we also solve the unrestricted problem: allowing
+noncommuting summands does not enlarge the representable scalar class. If
+the characteristic is prime to $k$, the same conclusion holds when each
+root is only required to centralize the target.
+\end{abstract}
+
+\section{Statement and construction}
+Let $q=p^a$, with $p$ prime, and write $k=Dh$ with $D=p^s$ and $p\nmid h$.
+For a monic irreducible $f\in\F_q[T]$ of degree $r$, fix a root
+$\alpha\in\F_{q^r}$. Define
+\[
+ E(f)=\{e\geq 1:\ \alpha=x^k+y^k\text{ for some }x,y\in
+             \F_{q^{re}}^\times\}.
+\]
+Applying a power of the base-field Frobenius shows that this set is
+independent of the chosen root. For $t=DL+u$, with $0\leq u<D$,
+let $B_D(t)$ be the multiplicity vector of the list made of $u$ copies of
+$L+1$ and $D-u$ copies of $L$, omitting zeros. Vectors are indexed by
+positive block size. Let $m_j(f)$ be the multiplicity of the elementary
+divisor $f^j$ of a given $A\in M_n(\F_q)$.
+
+\begin{theorem}\label{thm:main}
+There exist $X,Y\in\GL_n(\F_q)$ with $XY=YX$ and $A=X^k+Y^k$ if and only if,
+for every irreducible primary polynomial $f$ of $A$,
+\[
+ (m_j(f))_{j\geq1}\ \in\ 
+ \left\langle e B_D(t): e\in E(f),\ t\geq1\right\rangle_{\N_0}.
+\]
+Only generators with $ret\leq n$ are needed, and every successful
+semigroup certificate gives explicit commuting representatives.
+\end{theorem}
+
+\begin{proof}
+Suppose first that a pair exists. The algebra $\F_q[X,Y]$ is finite and
+commutative. Both $X$ and $Y$ are units in it: Cayley--Hamilton expresses
+each inverse as a polynomial in the corresponding matrix. Decompose
+the algebra into local Artinian factors and use their idempotents to
+decompose the underlying vector space.
+
+Consider a local factor with residue field $\F_{q^d}$ and nilpotent
+maximal ideal $\mathcal{M}$. Each residue class has a unique lift solving
+$z^{q^d}-z=0$: lift successively modulo the powers of $\mathcal{M}$,
+using the derivative $-1$ to solve the linear correction at each step.
+The roots form a subfield $E$ because Frobenius is additive and
+multiplicative in the commutative ring. Reduction identifies $E$ with
+$\F_{q^d}$. Identify the residues $x,y$ of $X,Y$ with their lifts in $E$;
+both are nonzero.
+Then $N=X^h+Y^h-(x^h+y^h)$ lies in $\mathcal{M}$ and acts as an
+$E$-linear nilpotent. Frobenius gives
+\[
+ A=(X^h+Y^h)^D=\beta+N^D,\qquad \beta=x^k+y^k.
+\]
+If $f$ is the minimal polynomial of $\beta$ over $\F_q$, its degree $r$
+divides $d$, and $e=d/r$ belongs to $E(f)$.
+
+An $E$-Jordan chain of length $t$ for $N$ splits into chains for $N^D$
+according to position modulo $D$, giving exactly $B_D(t)$. After
+restricting scalars from $E$ to $\F_q$, a size-$j$ block at $\beta$
+contributes $e$ copies of $f^j$: over an algebraic closure each
+embedding of $E$ gives one such block, and each conjugate of $\beta$
+occurs in exactly $e$ embeddings. Sum these contributions.
+
+Conversely, to realize one generator $eB_D(t)$, take $E=\F_{q^{re}}$ and
+choose $x,y\in E^\times$ witnessing $\alpha=x^k+y^k$. Let $N$ be the
+nilpotent size-$t$ block on $E^t$. In the commutative algebra $E[N]$
+there is a solution $v$ to $v^h=x^h+N$ reducing to $x$ modulo $(N)$:
+the unit $h x^{h-1}$ gives all corrections successively modulo powers
+of $(N)$. In particular $v$ is a unit. The two commuting operators
+$v,yI$ now have
+\[
+ v^k+(yI)^k=(x^h+N+y^h)^D=\alpha+N^D.
+\]
+Restriction of scalars, block sums and conjugation realize the target.
+Finally the total dimension of one generator is $ret$.
+\end{proof}
+
+For the bounded field tests one may form the set of nonzero $h$th powers
+in each required field: it is the same as the set of nonzero $k$th powers,
+because $z\mapsto z^D$ is a field automorphism. Each generator belongs
+to one size or two consecutive sizes. For each smallest occupied size,
+compute the attainable pairs of contributions at that size and the next,
+truncating at the target multiplicities. Sweep upward, carrying the
+possible contributions to the next size and requiring exact completion
+of the present size. This gives a finite integer-vector test without
+enumerating matrices.
+
+\section{Scalar targets and centralizing roots}
+For $a\in\F_q$ write
+\[
+ S(a)=\{e\geq1:\ a=x^k+y^k\text{ for some }x,y\in
+                          \F_{q^e}^\times\}.
+\]
+\begin{theorem}\label{thm:scalar}
+For a scalar target $aI_n$, the following are equivalent:
+\begin{enumerate}
+\item it is the sum of two $k$th powers of arbitrary invertible matrices;
+\item it is the sum of two $k$th powers of commuting invertible matrices;
+\item $n$ belongs to the additive semigroup generated by $S(a)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Multiplication operators on extensions of the indicated degrees give
+(3)$\Rightarrow$(2), and (2)$\Rightarrow$(1) is immediate.
+For (1)$\Rightarrow$(3) put $W=X^k$, so $Y^k=aI-W$.
+The two roots individually commute with $W$ and preserve its primary
+summands. For a primary summand of dimension $M$ fix a root $\lambda$ of
+its primary polynomial. Both $\lambda$ and $a-\lambda$ are nonzero.
+
+For any nonzero algebraic $\gamma$ put
+\[
+ b(\gamma)=\ord(\gamma)
+         \prod_{\ell\mid\ord(\gamma)}\ell^{v_\ell(k)},\qquad
+ d(\gamma)=\ord_{b(\gamma)}(q)
+\]
+with $d(\gamma)=1$ if $b(\gamma)=1$; the product is over primes. If
+$\eta^k=\gamma$, the identity
+$\ord(\eta^k)=\ord(\eta)/\gcd(\ord(\eta),k)$ gives
+$b(\gamma)\mid\ord(\eta)$. Conversely, in the cyclic group of order
+$b(\gamma)$ the $k$th-power image has exactly $\ord(\gamma)$ elements,
+so contains $\gamma$; any root there has order $b(\gamma)$.
+It follows that all extension degrees over $\F_q$ of $k$th roots of
+$\gamma$ are multiples of $d(\gamma)$, and degree $d(\gamma)$ is attained.
+
+The eigenvalues of the restriction of $X$ are roots of conjugates of
+$\lambda$; all their degrees are multiples of $d(\lambda)$.
+Using the characteristic polynomial of that restriction shows
+$d(\lambda)\mid M$. Apply the same argument to $Y$ with $a-\lambda$
+to obtain $d(a-\lambda)\mid M$. The field of degree
+$\lcm(d(\lambda),d(a-\lambda))$ contains roots for both quantities,
+so its degree belongs to $S(a)$ and divides $M$. Summing the primary
+dimensions proves the necessary semigroup condition.
+\end{proof}
+
+\begin{corollary}\label{cor:zero}
+If $q$ is even or $k$ is odd, zero is representable in every dimension.
+Otherwise put $e_0=\ord_{2^{v_2(k)+1}}(q)$. Then the zero matrix is
+representable exactly when $e_0\mid n$, even without any restriction on
+commutation.
+\end{corollary}
+\begin{proof}
+In the first case take $I,-I$. In odd characteristic and even exponent,
+the scalar equation for zero holds exactly when $-1$ is a $k$th power
+in $\F_{q^e}^{\times}$. Its cyclic description gives
+$2^{v_2(k)+1}\mid q^e-1$, equivalent to $e_0\mid e$.
+Apply Theorem~\ref{thm:scalar}.
+\end{proof}
+
+\begin{theorem}\label{thm:central}
+If $p\nmid k$, a representation by invertible roots that individually
+commute with $A$ exists if and only if a representation by commuting
+invertible roots exists.
+\end{theorem}
+\begin{proof}
+The reverse direction is immediate, since commuting roots commute with
+their powers and their sum. For the forward direction restrict to the
+$f$-primary summand of $A$ and write $T=f(A)$ on that summand. For $j\geq1$
+the quotient
+\[
+ V_j=\frac{\ker T^j}{\ker T^{j-1}+T\ker T^{j+1}}
+\]
+is annihilated by $f(A)$, and is therefore a vector space over
+$\F_q[Z]/(f)\cong\F_{q^r}$. On a cyclic elementary divisor $f^l$,
+the first denominator term removes the contribution when $l<j$ and
+the second removes it when $l>j$. When $l=j$, the contribution is one
+dimension over the residue field. Thus $\dim_{\F_{q^r}} V_j=m_j(f)$.
+Both roots and their inverses descend, and the induced target is
+$\alpha I$ over that field. For nonzero $V_j$, Theorem~\ref{thm:scalar}
+forces its dimension into the semigroup generated by $E(f)$. For zero
+$V_j$ this condition holds as well. When $D=1$, these independent
+conditions are exactly Theorem~\ref{thm:main}.
+\end{proof}
+
+\section{Consequences and finite checks}
+When $p\mid k$, no single $J_n(\lambda)$ of size $n\geq2$ is
+representable by commuting invertible roots: in the required
+single-block vector the only generator must have $e=1$ and
+$\min(D,t)=1$, hence $t=1$. When $q=2$ and $k=1$, the exact obstruction
+is a Jordan size at eigenvalue $1$ occurring once. Indeed $1=x+y$ has
+nonzero witnesses in every proper finite extension of $\F_2$, but not
+in $\F_2$ itself; every other primary type has $1\in E(f)$.
+
+For a fixed dimension $n\geq2$, every matrix over $\F_q$ has a
+commuting representation if and only if $p\nmid k$ and every element
+of exact degree $r$ over $\F_q$, for $1\leq r\leq n$, is a sum of two
+nonzero $k$th powers in $\F_{q^r}$. To see necessity in the
+prime-to-$p$ case, place one simple $f$-block and fill the remaining
+dimension with a different primary type; the corresponding multiplicity
+can only be obtained from $e=1$. Sufficiency holds block by block.
+For $n=1$ this is just the field equation, without a prime-to-$p$ requirement.
+
+Write $B(1)=2$, $B(2)=5$, $B(3)=16$, $B(4)=41$, and
+$B(h)=(h-1)^2(h-2)^2+3h-1$ for $h\geq5$.
+Luo--Yang--Cao \cite[Thm.~1.1]{lyc} in dimension one shows that
+if $q>B(h)$, then every nonzero primary type has $1\in E(f)$.
+For the zero primary type the admissible degrees are exactly the
+positive multiples of $e_0$ from Corollary~\ref{cor:zero}, taking
+$e_0=1$ in its easy cases. Thus the field searches in
+Theorem~\ref{thm:main} can be omitted in this range. In particular,
+if $p\nmid k$, the only obstruction in this range is divisibility
+of each zero-primary Jordan multiplicity by $e_0$. For odd $q\geq7$
+and $k=2$, this is an even-multiplicity condition when $q\equiv3\bmod4$
+and no condition when $q\equiv1\bmod4$.
+A different small-field illustration is $J_2(0)$ over $\F_3$ for
+$k=2$: \cite[Thm.~1.1]{lyc} applies without a commutation condition
+since $3^2>5$ and the target is nonzero, but
+Theorem~\ref{thm:central} and Corollary~\ref{cor:zero} exclude roots
+centralizing the target.
+
+We checked every $2\times2$ matrix in the following examples by
+enumerating all ordered pairs of invertible matrices and also by
+testing Theorem~\ref{thm:main} on each target. Each entry records the
+number of represented targets (commuting, unrestricted).
+\[
+\begin{array}{c@{\qquad}rrrrrr}
+\toprule
+ & k=1&k=2&k=3&k=4&k=6&k=12\\
+\midrule
+ q=2&(7,16)&(4,4)&(4,7)&(4,4)&(1,1)&(1,1)\\
+ q=3&(81,81)&(29,81)&(57,81)&(11,37)&(21,33)&(3,3)\\
+\bottomrule
+\end{array}
+\]
+The computation is only a spot-check, not an input to the proofs.
+
+\paragraph{Scope.}
+The unrestricted works \cite{lyc,kvz} concern a different root
+constraint. Single-root Jordan splitting and nonnegative-integer
+criteria are classical; see \cite{otero,ozturk}. Here the generators
+are weighted by independent residue-extension degrees on which the
+two-summand field equation is solvable. The unrestricted nonscalar
+problem below general existence bounds is not classified here.
+
+\begin{thebibliography}{9}
+\bibitem{lyc} G. Luo, Y. Yang and X. Cao,
+\emph{Matrices as sums of two $k$-th powers of invertible matrices over
+finite fields}, \href{https://arxiv.org/abs/2612.00639v1}{arXiv:2612.00639v1} (2026).
+\bibitem{kvz} K. Kishore, A. Vasiu and S. Zhan,
+\emph{Waring problem for matrices over finite fields},
+J. Pure Appl. Algebra (2024), \href{https://arxiv.org/abs/2306.06588}{arXiv:2306.06588}.
+\bibitem{otero} D. E. Otero, \emph{Extraction of $m$th roots in matrix
+rings over fields}, Linear Algebra Appl. (1990),
+\href{https://www.sciencedirect.com/science/article/pii/002437959090279L}{publisher record}.
+\bibitem{ozturk} S. \"Ozt\"urk, \emph{On $m$-th roots of nilpotent
+matrices}, Electron. J. Linear Algebra 37 (2021),
+\href{https://open.metu.edu.tr/handle/11511/95012}{author manuscript}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

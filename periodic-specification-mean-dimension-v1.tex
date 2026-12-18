@@ -1,0 +1,67 @@
+
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\mdim}{\operatorname{mdim}}
+\newcommand{\htop}{h_{\mathrm{top}}}
+\title{A periodic-specification envelope preserving mean dimension}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every scalar subshift embeds into a scalar subshift with periodic specification without changing topological mean dimension. The quotient collapsing the embedded subsystem is zero dimensional, and the equality of dimensions follows from preservation of refinement order for each open cover. Applied to the Li--Shi example, this gives a topologically mixing subshift of mean dimension zero whose lower metric mean dimension is at least one for every compatible metric, with equality in a product metric. We also describe the finite-entropy separation relation and a dense increasing family of mixing shifts of finite type.
+\end{abstract}
+
+\section{The envelope}
+Let \(Z\subseteq[0,1]^{\mathbb Z}\) be a nonempty closed invariant subshift and put \(Z_0=\frac12 Z\). Use the isolated symbol \(\#=1\) as a delimiter. Choose finite grids \(E_j\subset[0,1/2]\) and maps \(Q_j:[0,1/2]\to E_j\) with \(\sup_x|Q_j(x)-x|\le2^{-j}\). The payload for a genuine word \(x_1,\ldots,x_l\) of \(Z_0\) has \(i\)-th symbol \(Q_{\min(i,l+1-i)}(x_i)\). The empty payload is allowed. A periodic encoding repeats a finite concatenation of blocks, each consisting of a payload followed by one delimiter. Define \(Y\) as the closure of all translates of these encodings.
+
+\begin{theorem}\label{main}
+The no-delimiter subsystem of \(Y\) is exactly \(Z_0\). The quotient \(Y/Z_0\) is zero dimensional. The indicator of a delimiter is an onto factor to the full binary shift, with zero fibre \(Z_0\) and all other fibres zero dimensional. For each \(p\ge1\), there are only finitely many points fixed by \(\sigma^p\) outside \(Z_0\).
+\end{theorem}
+\begin{proof}
+To approximate \(z\in Z_0\), repeat the payload of a long central interval of \(z\) with a delimiter at its seam. The quantizer depth at each fixed coordinate tends to infinity. Conversely, if \(y\in Y\) has no delimiter, take periodic approximants without delimiters on \([-2n,2n]\). This interval lies in a single payload. On \([-n,n]\) every depth is at least \(n\), hence the approximant differs by at most \(2^{-n}\) from a genuine word on that interval. Choose the approximant additionally within \(2^{-n}\) of \(y\) there. Extending each genuine word to \(Z_0\) then gives a sequence converging to \(y\).
+
+For each \(i\), the cylinder \(C_i=\{y:y_i=\#\}\) is clopen. Its \(j\)-th coordinate, if \(j\ne i\), belongs to the finite set \(\{\#\}\cup\bigcup_{r=1}^{|j-i|}E_r\): this holds on periodic approximants with a delimiter at \(i\), hence in the limit. Thus \(C_i\) is zero dimensional. Every point outside \(Z_0\) has a clopen basis of neighborhoods disjoint from \(Z_0\), and these sets descend to the collapse quotient. The compact complement of a neighborhood of the collapsed point is covered by a finite union of such clopens avoiding it. Taking the complement gives a clopen basis there too. The collapse is compact metrizable because it collapses a closed subset of a compact metric space.
+
+Every finite binary pattern is realized by selecting genuine payloads for its runs of zeros and repeating a padded pattern. The factor is therefore onto by compactness. A nonzero binary fibre lies in a \(C_i\). A \(\sigma^p\)-fixed sequence with a delimiter uses only the first \(p\) grids and the delimiter, giving finiteness.
+\end{proof}
+
+\section{Periodic specification}
+Use \(d(y,z)=\frac13\sum_{j\in\mathbb Z}2^{-|j|}|y_j-z_j|\). Given \(\varepsilon>0\), take \(R,H=O(\log(1/\varepsilon))\) so that the weight tail beyond \(R\) is \(<\varepsilon/8\) and the sum of two quantizer errors of depth at least \(H\) is \(<\varepsilon/4\).
+For a required orbit interval \([a,b]\), approximate its model on \([a-R,b+R]\) by a periodic encoding to coordinate error \(<\varepsilon/4\). Cut the encoding on \([a-R-H,b+R+H]\) and place delimiters at both new ends. Re-encode each truncated payload by restricting its same genuine word and using the depth rule for the retained word. If both cuts fall in one payload, re-encode its common retained word just once. Interior full payloads stay unchanged. At every position of the inner interval, either the quantizer is unchanged or the two depths are at least \(H\). Thus the coordinate error on the inner interval is \(<\varepsilon/2\) and the orbit error on \([a,b]\) is \(<\varepsilon\).
+
+For separated intervals put these pieces in their assigned positions, fill unused slots with delimiters, and repeat. A gap \(2(R+H)+3\) suffices, including across the closing seam of any prescribed sufficiently large period. Period \(p\) means fixed by \(\sigma^p\), not necessarily least period \(p\). Taking two required orbit points at any sufficiently large separation shows topological mixing.
+
+The rate can be made arbitrarily slowly divergent in a suitable product metric. Given an eventually monotone \(g(\varepsilon)\to\infty\) as \(\varepsilon\downarrow0\), choose decreasing \(\varepsilon_n\to0\) such that \(g(\varepsilon)\ge n\) for \(\varepsilon\le\varepsilon_n\). Choose all levels at least \(n\) to have error at most \(\varepsilon_n/32\), and choose positive summable weights of total one whose tail beyond \(n\) is at most \(\varepsilon_n/32\). For example use a sufficiently small multiple of \(2^{-|j|}\varepsilon_{|j|}\) off the origin and put remaining mass at zero. For \(\varepsilon\in[\varepsilon_{n+1},\varepsilon_n]\) the proof uses \(R=H=n+1\), so the gap is bounded by a constant times \(g(\varepsilon)+1\).
+
+\section{Refinement orders and the metric obstruction}
+Write \(D_K(\mathcal U)\) for the least order of a finite open refinement of \(\mathcal U\) on a compact space \(K\). For every finite open cover of \(Y\),
+\[
+D_Y(\mathcal U)=D_{Z_0}(\mathcal U|_{Z_0}).
+\]
+Restriction proves one inequality. For the reverse, take an optimal relative refinement \(V_i\) of order \(m\), assign each \(V_i\) to \(U_i\in\mathcal U\), and shrink to a subordinate closed cover \(F_i\) of \(Z_0\). Choose ambient open \(O_i\) around \(F_i\) with \(\overline{O_i}\subset U_i\) and \(\overline{O_i}\cap Z_0\subset V_i\). Remove all intersections of \(m+2\) distinct closures from \(\bigcup_i O_i\); the remaining neighborhood of \(Z_0\) is covered by the \(O_i\) with order at most \(m\). Theorem~\ref{main} gives a clopen neighborhood \(H\) of \(Z_0\) contained there. Use the \(O_i\) on \(H\) and a disjoint clopen refinement on \(Y\setminus H\), homeomorphic to a clopen subset of the quotient. This yields the equality. Applying it to time joins gives \(\mdim(Y)=\mdim(Z_0)=\mdim(Z)\); arbitrary relative covers extend to ambient covers.
+
+For the input of Li--Shi~\cite[Theorem C]{LS}, the topological mean dimension is zero, the infimum of lower metric mean dimensions is one, and there is no nontrivial finite-entropy factor. Restriction to the invariant \(Z_0\) of a compatible metric and its Bowen covers gives
+\[
+\underline{\mdim}_{\mathrm M}(Y,\sigma,d)\ge
+\underline{\mdim}_{\mathrm M}(Z_0,\sigma,d|_{Z_0})\ge1
+\]
+for every compatible \(d\). With the product metric, at fixed \(\varepsilon\) choose padding \(R(\varepsilon)\) for the tail and cover each coordinate of \([-R,N-1+R]\) by \(O(1/\varepsilon)\) intervals of suitably small diameter. There are at most \((C/\varepsilon)^{N+2R}\) boxes of \(N\)-Bowen diameter \(<\varepsilon\). Taking \(N\to\infty\) then \(\varepsilon\to0\) shows that the upper metric mean dimension is at most one. This also holds with the fast weights just described. Thus both dimensions are exactly one in a product metric. The gap is inherited from Li--Shi, while the construction places it in the mixing, periodically specifying scalar class.
+
+\section{Factors and finite-alphabet subsystems}
+For the Li--Shi input, every finite-entropy factor of \(Y\) is constant on \(Z_0\) by restriction and \cite[Theorem C]{LS}. Hence it descends through \(Q=Y/Z_0\). Conversely, distinct classes in \(Q\) are separated by a clopen set, whose indicator orbit defines a binary factor separating the points. If it has positive entropy, apply \cite[Corollary 1.4(ii)]{LS} to its factor onto a point and to the two image points, choosing positive entropy below both the source entropy and any prescribed \(\delta>0\). If it has zero entropy there is nothing to do. Thus \(Z_0\) is the only nonsingleton class inseparable by every finite-entropy factor, or by factors of arbitrarily small entropy. The quotient itself is an inverse limit of finite-entropy factors by taking growing finite joins of a countable clopen basis's binary observables. It is not claimed to have finite entropy.
+
+For each \(L\ge1\), use only payloads of length at most \(L\) to define \(Y_L\). Its finite-alphabet local rules require a delimiter in every block of length \(L+1\), and that every framed payload belong to the finite allowed list. Any sequence satisfying them is approximated by periodic repetitions cut at delimiters, so this is exactly \(Y_L\), a mixing shift of finite type. Mixing follows by joining framed words by an arbitrarily long delimiter string. The \(Y_L\) increase and their union is dense.
+
+Also \(\htop(Y)=\sup_L\htop(Y_L)\), even if infinite. Fix \(\varepsilon\) and its padding constants \(R,H\). Choose bookended approximants to \(K_N\) maximal \(4\varepsilon\)-separated \(N\)-orbit models. Their payload lengths are at most \(N+2(R+H)\). Concatenate any sequence of \(j\) chosen approximants into slots of length \(q_N=N+2(R+H)+3\), filling with delimiters, and repeat. Distinct choices are \((j q_N,2\varepsilon)\)-separated by comparing the first model on which they differ; the shadowing errors cost \(<2\varepsilon\). This gives \(\htop(Y_{N+2(R+H)})\ge\log(K_N)/q_N\) by letting \(j\to\infty\). Take \(\limsup_N\) and then \(\varepsilon\downarrow0\); the reverse inequality follows from subsystem monotonicity.
+
+\begin{thebibliography}{1}
+\bibitem{LS} X. Li and R. Shi, \emph{Mean Dimension, Optimal Metrics, and Small-Entropy Factors}, arXiv:2612.24062v1 (2026), \href{https://arxiv.org/html/2612.24062v1}{preprint}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

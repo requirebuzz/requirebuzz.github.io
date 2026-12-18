@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Det}{\operatorname{Det}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\F}{\mathcal{F}}
+\title{A canonical discrete Gauss valuation and stable Smith factors}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(K\) be a discretely valued commutative field. We construct a discrete Gauss valuation on its free skew field by showing that, at all sufficiently large generic matrix sizes, all Smith exponents of a nonzero free rational function coincide. The residue division ring is the free skew field over the residue field. The same method yields stable Smith factors for integer matrix pencils, with a deterministic polynomial-time algorithm using no integer factorization.
+\end{abstract}
+\section{Uniform generic evaluations}
+Let \(O\) be the valuation ring of \(K\), \(\pi\) a uniformizer of value \(1\), and \(k\) the residue field. Denote the free skew field by \(\F_K\). Write \(X_i^{(d)}\) for \(d\times d\) matrices with independent commuting indeterminate entries. On the rational function field in these entries use the commutative Gauss valuation \(v_{\rm g}\) extending the valuation of \(K\): on polynomials it is the minimum coefficient valuation.
+
+\begin{lemma}\label{uniform}
+For any full \(n\times n\) affine linear matrix \(L=A_0+\sum_i A_i x_i\) over \(K\), there are \(P,Q\in\mathrm{GL}_n(K)\) such that \(PLQ\) is coefficientwise integral and its reduction is full over \(\F_k\). For every \(d\ge n+1\),
+\[
+ v_{\rm g}(\det L(X^{(d)}))=d\theta(L),\qquad
+ \theta(L)=-v(\det P)-v(\det Q).
+\]
+Here \(\theta(L)\) maximizes the displayed lattice objective among all changes with integral coefficients.
+\end{lemma}
+\begin{proof}
+For the homogeneous case, start with an integral presentation, scaling all coefficients if needed. If the reduction is not full, the Fortin--Reutenauer zero-rectangle criterion gives residue bases with an \(a\times b\) coefficientwise zero rectangle, \(a+b>n\). Lift the bases to \(O\). Divide the first \(a\) rows by \(\pi\) and multiply the last \(n-b\) columns by \(\pi\). Integrality is preserved and the objective increases by \(a+b-n\). One nonzero generic determinant over \(K\), guaranteed by fullness, bounds the normalized objective from above. Thus the integer ascent terminates. This is the valuation-lattice update of Hamada--Hirai \cite[Section 4]{hh}.
+
+For a full residue pencil the generic \(d\)-blow-up has full rank for all \(d\ge n+1\). Indeed the rank is divisible by \(d\) in this range by generic blow-up regularity \cite[Proposition 1.7]{dm}; extension to an algebraic closure does not change polynomial ranks. There is an invertible blow-up at some size and hence at arbitrarily large sizes by taking block copies. Descending from a full size \(d+1\) to size \(d\) loses at most \(2n\) ranks by deleting \(n\) rows and \(n\) columns, leaving rank at least \(n(d-1)>(n-1)d\) for \(d>n\). Divisibility then gives rank \(nd\). For the integral terminal presentation its generic determinant has valuation zero, so equality in the lattice bound follows.
+
+For the affine case homogenize with \(A_0 z\). At generic matrices \(Z\) factor \(I_n\otimes Z\) on the right and replace \(X_i\) by \(X_iZ^{-1}\). This is an automorphism of the rational function field with inverse \(X_i\mapsto X_iZ\). It preserves the Gauss valuation: it and its inverse have integral coordinate expressions with unit denominators, and reduce to inverse automorphisms. The determinant of \(Z\) is a unit. Over the residue field the same argument equates fullness of the affine and homogeneous presentations. Thus the same bases work.
+\end{proof}
+
+\section{The valuation and its residue}
+\begin{lemma}\label{threshold}
+If a matrix \(C\) over a commutative discretely valued field has Smith exponents \(e_1,\dots,e_m\), including infinity for zero factors, then for independent generic \(Y\) and every integer \(a\),
+\[
+ v_{\rm g}\bigl(\det(C+\pi^aY)\bigr)=
+ \sum_{i=1}^m\min(e_i,a).
+\]
+\end{lemma}
+\begin{proof}
+Integral invertible Smith basis changes induce an integral invertible linear substitution on the entries of \(Y\). After \(C\) is diagonal, extract the stated power from each row. In the reduction, rows with \(e_i<a\) have fixed unit pivots. The complementary principal minor has as a nonzero coefficient the product of its diagonal \(Y\)-variables. Hence the remaining determinant is a unit.
+\end{proof}
+\begin{theorem}\label{gauss}
+There is a discrete valuation \(w\) on \(\F_K\) with value group \(\mathbf Z\), extending the coefficient Gauss valuation on \(K\langle X\rangle\). The residue division ring is naturally \(\F_k\). For every full affine \(L\), \(w(\Det L)=\theta(L)\), with \(\theta\) as in Lemma~\ref{uniform}.
+\end{theorem}
+\begin{proof}
+For \(f\ne0\) use a linear realization \(f=\ell A^{-1}b\) with \(A\) a full affine pencil and \(\ell,b\) constant. This is obtained from the elementary realizations of variables by constant block sums, block products, and Schur complements for inverses. Equivalence of rational expressions is respected by sufficiently large generic evaluations \cite[Section 2]{kvv}. Put
+\[
+ B=\begin{pmatrix} A&b\\-\ell&0\end{pmatrix},
+ \qquad
+ B_a=\begin{pmatrix} A&b\\-\ell&\pi^a y\end{pmatrix},
+\]
+where \(y\) is a new variable. Both are full; for \(B_a\) this follows already from the highest degree in the generic entries for \(y\), since \(A\) is full. At any fixed \(d\ge\operatorname{size}(B)+1\) Schur complementation and Lemmas~\ref{uniform}--\ref{threshold} show that
+\[
+ \frac{1}{d}\sum_i\min(e_i(f(X^{(d)})),a)
+ =\theta(B_a)-\theta(A)\in\mathbf Z .
+\]
+The threshold on \(d\) is independent of \(a\). Subtract consecutive integers \(a\); the number of exponents greater than \(a\) is always a multiple of \(d\). All \(d\) exponents therefore agree, and their integer value is \(w(f)=\theta(B)-\theta(A)\) for all sufficiently large \(d\). Products add these values and sums obey the valuation inequality, by multiplying or adding integral matrix representatives after removing the relevant powers of \(\pi\). For a free polynomial normalized to have least coefficient valuation zero, the reduced polynomial is nonzero at sufficiently large generic sizes: a longest word can be read along a chain of independent superdiagonal edges. Thus its value is zero. Constants show that all integers are attained.
+
+To identify the residue, invert over \(O\langle X\rangle\) all affine matrices whose reductions are full and let \(R\) be the image of this universal localization in \(\F_K\). Their generic inverses are integral, so \(R\subseteq O_w\). Reduction of the defining localization modulo \(\pi\) gives \(\F_k\): Higman linearization reduces inversion of full polynomial matrices to that of full affine matrices. The resulting unital map from this division ring into \(O_w/\pi O_w\) is injective. In particular an element of \(R\) of positive value is in \(\pi R\), by lifting it to the universal localization and reducing there.
+
+Conversely, for \(w(f)\ge0\), apply Lemma~\ref{uniform} to its realization matrix \(A\). After clearing the scalar denominators in \(\ell Q\) and \(Pb\), one has \(\pi^N f\in R\) for some \(N\). The preceding divisibility removes \(\pi\) repeatedly, so \(f\in R\). This proves the residue identification. Finally, Gaussian elimination over \(O_w\) using minimal-value pivots diagonalizes any full square matrix into uniformizer powers with invertible integral basis changes. At sufficiently large generic matrix sizes the changes and their inverses are integral. Their determinant valuations are zero, so Lemma~\ref{uniform} identifies the sum of diagonal exponents, namely \(w(\Det L)\), with \(\theta(L)\).
+\end{proof}
+Theorem~\ref{gauss} constructs one specified extension, characterized by the generic blow-ups. It neither asserts uniqueness of all valuation extensions nor an MVMP identity for every extension agreeing on free polynomials. Earlier valuation extension and the lattice calculation are distinguished from the uniform Smith argument \cite[Remark 4.6]{hh}; see also Cohn \cite{cohn}.
+
+\section{Stable Smith factors over the integers}
+For an integer homogeneous pencil \(M=\sum_i M_i x_i\) of size \(n\) and noncommutative rank \(r\), apply Lemma~\ref{threshold} to \(M+p^aY\) with an independent free variable for each entry of \(Y\). Lemma~\ref{uniform} applies to the perturbed full pencil. At each prime \(p\), for all \(d\ge n+1\), the generic Smith exponents are the repetitions \(d\) times each of
+\[
+ 0\le\lambda_{1,p}\le\cdots\le\lambda_{r,p}<\infty
+\]
+and \(n-r\) infinite exponents. Indeed, the consecutive differences of the normalized threshold sums are the same integers for every such \(d\), and the generic rank is \(rd\) by regularity and the characterization of noncommutative rank. Rank for smaller blow-ups is at most \(rd\).
+
+For each individual prime this complete finite list is realized by one integer blow-up, with repetition in the new size. At \(d=n+1\) select a minor attaining the minimum valuation in every order \(1,\dots,rd\). The product of their normalized reductions is nonzero. Evaluate outside its zero set over a sufficiently large finite extension, lift to the unramified extension of \(\mathbf Q_p\), and restrict scalars. Over the extension the selected minima are attained; on restriction to \(\mathbf Z_p\) their Smith exponents repeat the extension degree. Approximation of matrix inputs by integers to sufficient \(p\)-adic accuracy preserves the finite minima.
+
+\begin{theorem}
+Let \(c_0=1\) and \(c_j=\prod_p p^{\sum_{i\le j}\lambda_{i,p}}\) for \(1\le j\le r\). These products are finite. The integers \(c_j/c_{j-1}\) are a divisibility chain and can be computed in deterministic polynomial bit complexity without factoring any integer.
+\end{theorem}
+\begin{proof}
+First consider a full integer pencil \(L\). By the algorithm of Ivanyos--Qiao--Subrahmanyam \cite[Theorem 1.5 and Corollary 1.7]{iqs}, a full rational evaluation of polynomial size and bit length can be found; clearing denominators supplies a nonzero integer determinant \(C\) at size \(d_0\). Hence \(0\le\theta_p(L)\le v_p(C)/d_0\). No prime outside \(C\) contributes.
+
+Compute \(\prod_p p^{\theta_p(L)}\) without factoring \(C\) by running the valuation-lattice procedure modulo a base \(u\), initially \(|C|\). The finite-field linear algebra and rational building-coordinate steps of the uniform maximum vanishing subspace algorithm \cite[Section 3]{hh} can be run simultaneously modulo \(u\). Check each field zero test or pivot by its gcd with \(u\). A unit or zero modulo \(u\) gives a common valid branch for all \(p\mid u\). On an intermediate gcd, replace \(u\) by pairwise coprime gcd-free bases of that gcd and its quotient in \(u\), and restart the original pencil separately on each base. This use of gcd refinement follows standard dynamic evaluation; gcd-free decomposition itself is classical \cite{bernstein}. Also check the reduced rectangle coefficientwise by the same gcd test to ensure divisibility by \(u\).
+
+If a run does not split, divide rows and multiply columns by \(u\) rather than by \(p\) in the integer update. Each \(p\mid u\) then has the same lattice increase measured in units of \(v_p(u)\). At terminal full reduction the optimal values are \(q v_p(u)\) with a common integer \(q\); multiply the answer by \(u^q\). Fullness at termination and the upper bounds are certified by Lemma~\ref{uniform}. A split into multiple children increases the number of pairwise coprime active supports; a split into just one child decreases its base by a factor at least two. Each type occurs at most \(O(\log |C|)\) times, since the product of active bases never increases. Each run makes at most \(O(\log |C|)\) updates, using matrices with polynomial bit growth. This proves the bit complexity claim for the full stable determinant content.
+
+For general \(M\), at each \(1\le j\le r\) use a full framed matrix
+\[
+ \mathcal B_j=\begin{pmatrix}M&Z\\W&0\end{pmatrix},
+\]
+where \(Z\) has \(n-j\) columns, \(W\) has \(n-j\) rows, and their entries are independent new free variables. At a generic size \(d\ge2n+1\) expansion in the framing shows that its determinant valuation is at least the smallest valuation of a \(jd\)-minor of \(M\). Conversely, any selected minor is the determinant after filling the frame with complement coordinate vectors, up to sign, so its valuation bounds the generic valuation above. The normalized valuation of \(\mathcal B_j\) is therefore \(\sum_{i\le j}\lambda_{i,p}\). Apply the full-pencil procedure to \(\mathcal B_j\) and divide successive answers. Fullness, polynomial input growth, finite support, and the divisibility chain follow from these identities. For \(r=0\) the list is empty.
+\end{proof}
+
+For an elementary boundary example, \(M=\diag(x,y,x+y)\) has a factor \(2\) in every scalar integral determinant. Taking \(X=I_2\) and \(Y=\left(\begin{smallmatrix}0&-1\\1&1\end{smallmatrix}\right)\) instead yields an odd determinant (equal to \(3\)), so the stable content is \(1\). A single evaluation attaining all primes at once, and the minimum such size, are not claims of this note.
+
+\begin{thebibliography}{9}
+\bibitem{cohn} P. M. Cohn, Valuations on free fields, \emph{Algebra. Some Current Trends}, Lecture Notes in Math. 1352 (1988), 75--87. \href{https://doi.org/10.1007/BFb0082018}{DOI}.
+\bibitem{hh} M. Hamada and H. Hirai, Computing the nc-rank via discrete convex optimization on CAT(0) spaces, \href{https://arxiv.org/abs/2012.13651}{arXiv:2012.13651}.
+\bibitem{dm} H. Derksen and V. Makam, Polynomial degree bounds for matrix semi-invariants, \href{https://arxiv.org/abs/1606.06701}{arXiv:1606.06701}.
+\bibitem{iqs} G. Ivanyos, Y. Qiao and K. V. Subrahmanyam, Non-commutative Edmonds' problem and matrix semi-invariants, \href{https://arxiv.org/abs/1512.03531}{arXiv:1512.03531}.
+\bibitem{kvv} D. Kaliuzhnyi-Verbovetskyi and V. Vinnikov, Noncommutative rational functions, their difference-differential calculus and realizations, \href{https://arxiv.org/abs/1003.0695}{arXiv:1003.0695}.
+\bibitem{bernstein} D. J. Bernstein, Factoring into coprimes in essentially linear time, \emph{J. Algorithms} 54 (2005), 1--30. \href{https://doi.org/10.1016/j.jalgor.2004.04.009}{DOI}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

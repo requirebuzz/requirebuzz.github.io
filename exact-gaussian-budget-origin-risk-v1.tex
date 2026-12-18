@@ -1,0 +1,292 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Qtail}{\overline\Phi}
+\newcommand{\mills}{\mathcal M}
+\allowdisplaybreaks[2]
+\title{The origin-risk exponent under an exact Gaussian minimax budget}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We estimate a Gaussian mean with arbitrary known positive semidefinite covariance and squared-error loss. Subject to an exact global risk budget between one and a fixed multiple of the noise trace, we determine the optimal risk at the origin as the effective rank tends to infinity. The logarithm of the optimal risk has a Chernoff term and a normal Mills-ratio correction, with a remainder of order \(d^{11/24}\) uniform in the spectrum. The result permits zero eigenvalues and concentration of the lower-bound prior in a few directions. It extends to trace-class Gaussian shifts and diagonal inverse problems. A non-atomic spectral limit gives an explicit example.
+\end{abstract}
+
+\section{Statement}
+
+Let \(X\sim N(\mu,\Sigma)\), \(\mu\in\mathbb R^n\), and use ordinary squared Euclidean loss. Divide \(X,\mu\) by the square root of the original largest eigenvalue \(L>0\); throughout Sections 1--4, \(\Sigma\) is the normalized covariance. Write its eigenvalues as \(\lambda_j\in[0,1]\), let \(d=\tr\Sigma\), let \(B\) be the original risk budget divided by \(L\), and define
+\[
+   e=\inf_{g:\,\sup_\mu \E_\mu\|g(X)-\mu\|^2\le B}
+              \E_0\|g(X)\|^2 .
+\]
+Thus \(Le\) is the original optimal risk. Assume \(d\to\infty\) and \(d\le B\le Cd\) for a fixed \(C\ge1\). No relation between \(n\) and \(d\) is needed. If \(\Sigma\) is singular, restriction of \(\mu\) to the noisy subspace gives a lower bound; for an upper bound use the noisy-subspace rule when the noiseless coordinates are zero and the identity otherwise. The latter risk is \(d\). We therefore work on the noisy subspace and allow zero eigenvalues in the formulas.
+
+For \(E>0\) define \(\eta(E)\in(0,1/2)\), \(p_j(E)\), and \(J(E)\) by
+\begin{align}
+ p_j(E)&=\frac{2\eta(E)\lambda_j^2}{1-2\eta(E)\lambda_j},
+ &\sum_j p_j(E)&=E, \label{eq:power}\\
+ J(E)&=\eta(E)(d+E)+\tfrac12\sum_j\log(1-2\eta(E)\lambda_j).
+ \label{eq:J}
+\end{align}
+Existence and uniqueness follow from strict increase and an eigenvalue \(1\).
+Write \(\eta_*=\eta(B)\), \(p_j^*=p_j(B)\), and set
+\[
+ \sigma_*^2=2\sum_j\lambda_j^2+4\sum_j\lambda_jp_j^*,\quad
+ \gamma_*=\frac{1}{B}\sum_j\frac{(p_j^*)^2}{p_j^*+\lambda_j},\quad
+ \kappa_*=\frac{2\sqrt B}{\sigma_*}.
+\]
+A term with \(\lambda_j=0\) is interpreted as zero. For the standard normal density \(\phi\), tail \(\Qtail\), and Mills ratio \(\mills(z)=\Qtail(z)/\phi(z)\), define
+\[
+ R_*=\frac{2}{\gamma_*\kappa_*\sqrt B},\qquad
+ \phi(\beta_*)=R_*,\quad \beta_*>0,\qquad z_*=\beta_*+\mills(\beta_*).
+\]
+These definitions apply for sufficiently large \(d\).
+
+\begin{theorem}\label{th:main}
+Uniformly in the covariance spectra and in \(d\le B\le Cd\),
+\[
+       -\log e=J(B)+\eta_*\sigma_* z_*+O_C(d^{11/24}).
+\]
+The upper bound on \(e\) is achieved by an explicit rule satisfying the budget exactly as an inequality, not only to leading order. In particular, if \(q=\sqrt{\log B}\) and
+\(c_*=1+\log(\gamma_*\kappa_*/(2\sqrt{2\pi}))\), then
+\[
+     z_* = q+\frac{c_*}{q}-\frac{1+c_*^2}{2q^3}+O_C(q^{-5}).
+\]
+The formula with \(z_*\) resolves every fixed inverse-logarithmic correction at the \(\sqrt d\) scale.
+\end{theorem}
+
+We use the Gaussian integration by parts of Stein \cite{stein} and a local normal approximation under an exponential tilt. Brown and Low \cite{brownlow} give the classical constrained-risk context. Sharp large deviations for Gaussian quadratic forms, such as \cite{bercu}, concern tail probabilities themselves; here the required tail also contains the recoverable posterior energy and a strict risk-budget condition. No lower bound on the individual eigenvalues is used.
+
+\section{Uniform estimates}
+
+All unspecified constants may depend on \(C\). Write
+\[
+ G(E)=\sum_j\frac{p_j(E)^2}{p_j(E)+\lambda_j}
+     =E-2\eta(E)\sum_j\lambda_j^2
+     =2\eta(E)\sum_j\lambda_jp_j(E).
+\]
+When \(E=B+O(\sqrt d\,q)\), \(\eta(E)\) is bounded below: for small \(\eta\), \(\sum_jp_j\le 2\eta d/(1-2\eta)\). The coefficient of \(E\) in the dual formula \(J(E)=\sup_\eta[\eta(d+E)-K_0(\eta)]\), \(K_0(\eta)=\log\E_0 e^{\eta\|X\|^2}\), gives \(J'=\eta\). Since
+\(\partial_\eta p_j=p_j/[\eta(1-2\eta\lambda_j)]\ge2p_j\),
+we have \(0<J''\lesssim d^{-1}\). Also the \(p_j\) are increasing in \(E\), with \(\sum_j \partial_Ep_j=1\). The coordinates with \(\lambda_j\le1/3\) carry at most \(d/2\) of the input energy, since \(p_j\le\lambda_j/2\) there. Thus \(\sum_j\lambda_jp_j(E)\asymp d\), \(\sigma_*\asymp\sqrt d\), and \(\gamma_*,\kappa_*\asymp1\). Quantities \(G(E)\) and \(\sum_j\lambda_jp_j(E)\) are Lipschitz in \(E\) with bounded constants. Throughout \(z_*,\beta_*\asymp q\).
+
+\begin{lemma}[Thin band and noncentral moderate deviations]\label{lem:tails}
+If \(\theta_j\) are independent \(N(0,p_j(E))\), then
+\(\PP(|\|\theta\|^2-E|\le1)\gtrsim d^{-1}\). For a deterministic \(\mu\), put \(E_\mu=\|\mu\|^2\), \(T=\|X\|^2\) and
+\(\sigma_\mu^2=2\sum_j\lambda_j^2+4\sum_j\lambda_j\mu_j^2\).
+Uniformly for \(E_\mu=O(d)\), \(\sigma_\mu^2\asymp d\), and \(q/3\le z\le2q\),
+\[
+ \PP_\mu(T>d+E_\mu+\sigma_\mu z)
+    =\Qtail(z)\bigl(1+O(qd^{-1/12})\bigr).
+\]
+For any diagonal weights between zero and one, the centered weighted sum of \(X_j^2\) has tails at deviation \(h>0\) bounded by
+\(2\exp[-c\min(h^2/(d+E_\mu),h)]\). The same bound holds for centered Gaussian squares whose nonnegative weights are bounded and sum to \(O(d)\), with \(E_\mu=0\).
+\end{lemma}
+
+\begin{proof}
+For the band let \(v^2=2\sum p_j^2\) and \(a_j=p_j/v\). The high-eigenvalue group has at most \(3d\) coordinates and contains energy \(\gtrsim d\), hence \(v\gtrsim\sqrt d\), while \(v=O(d)\). For \(a=\max a_j\) tending to zero the characteristic function of \(\sum a_j(Z_j^2-1)\) converges pointwise to \(e^{-t^2/2}\) by Taylor expansion. Its modulus is bounded by
+\((1+4a^2t^2)^{-1/(8a^2)}\), by concavity of \(\log(1+4xt^2)\) in \(x\) and \(\sum a_j^2=1/2\). For \(|t|\le1/a\) this is bounded by \(e^{-ct^2}\); with \(s=a|t|\ge1\), \(1+4s^2\ge5s^{8/5}\) makes the remaining integral tend to zero. Fourier inversion yields uniform density convergence to \(\phi\). For \(a\) below a fixed small constant the density is therefore uniformly bounded below near zero. For \(a\) above that constant, let \(V\) be the centered sum omitting a largest coordinate of variance \(p_{\max}\). Cantelli's inequality and a sufficiently large constant \(A\) give
+\(\PP(-Av\le V\le p_{\max}/2)\ge c>0\):
+the upper cutoff has a probability bound separated from zero since \(p_{\max}\gtrsim v\), and the negative tail can be removed by Chebyshev's inequality. On this event the density of \(p_{\max}(Z^2-1)\) throughout \([-1,1]-V\) is at least \(c/v\); the corresponding \(Z^2\) arguments lie in a fixed compact subinterval of \((0,\infty)\). The band bound follows.
+
+For the moderate deviation, the log moment generating function of
+\(\xi=(T-d-E_\mu)/\sigma_\mu\) is \(K_\mu(w)=w^2/2+R(w)\), with
+\(|R'(w)|\lesssim |w|^2/\sqrt d\) on a complex disk \(|w|\le c\sqrt d\).
+This follows by expanding
+\(-\frac12\log(1-2s\lambda_j)+s\mu_j^2/(1-2s\lambda_j)\)
+at \(s=w/\sigma_\mu\) and subtracting its linear term; the sum of third-order coefficient bounds is \(O(\sum\lambda_j^3+\sum\lambda_j^2\mu_j^2)=O(d)\) before scaling. Under the tilt \(e^{z\xi-K_\mu(z)}\), the log characteristic function of \(\xi-z\) at real \(u\) is
+\(-u^2/2+O(|u|(q+|u|)^2/\sqrt d)\).
+For \(|u|\le d^{1/12}\) the last term is uniformly \(o(1)\). Esseen's smoothing inequality bounds the Kolmogorov distance to the normal by \(O(d^{-1/12}+q^2/\sqrt d)\): its Fourier integral is bounded by a constant times \(\int e^{-u^2/2}(q+|u|)^2du/\sqrt d\). To undo the tilt integrate \(e^{-zy}\mathbf1_{y>0}\), a function of total variation at most two, against the tilted law. Its normal integral is \(e^{z^2/2}\Qtail(z)\asymp 1/z\). The Kolmogorov error induces relative error \(O(qd^{-1/12})\); the additional factor \(e^{K_\mu(z)-z^2/2}=1+O(q^3/\sqrt d)\) is smaller. Finally, at a fixed small real radius the same single-coordinate formula bounds the centered log moment generating function of a weighted quadratic by \(O(s^2(d+E_\mu))\). Optimizing the Markov bound over that radius gives the stated rough tails.
+\end{proof}
+
+\section{A lower bound for every estimator}
+
+Put \(\Delta=d^{-1/24}\), \(u_*=\mills(\beta_*)\), and
+\(E=(\sqrt B+u_*/\kappa_*)^2\). Give \(\theta\) the independent Gaussian prior with powers \(p_j(E)\), and condition the prior on \(H=\{|\|\theta\|^2-E|\le1\}\). Write \(Q_G,Q\) for the unconditioned and conditioned observation laws, and \(m_G,m\) for their posterior means. The Gaussian covariance identity
+\(\lambda_j+p_j(E)=\lambda_j/(1-2\eta(E)\lambda_j)\) gives
+\[
+ \frac{dQ_G}{dP_0}=\exp\{\eta(E)T-K_0(\eta(E))\},\qquad
+ \frac{dQ}{dQ_G}=\frac{\PP_G(H\mid X)}{\PP_G(H)}\le C_1d .
+\]
+Under the conditioned prior, the variable
+\(\sum_j(1-\lambda_j)\theta_j^2\) differs from \(\sum_j(1-\lambda_j)p_j(E)\) by \(O(d^{3/4})\) outside an event of probability \(O(d e^{-c\sqrt d})\). Indeed \((1-\lambda_j)p_j(E)\le\lambda_j^2\), and conditioning costs at most \(C_1d\). Together with the band this bounds the noncentral variance by \(\sigma_*^2+O(d^{3/4})\) there.
+For \(F_0=\{T\le d+B+\sigma_*(z_*+\Delta)\}\), the standardized threshold on that typical set is \(\beta_*+\Delta+O(qd^{-1/4}+q^2/\sqrt d)\), since \(E-B=\sigma_*u_*+O(1)\). Lemma~\ref{lem:tails} and \(\beta_*\Delta=o(1)\) show that
+\begin{equation}
+ Q(F_0^c)=R_*u_*-R_*\Delta(1+o(1)).
+ \label{eq:prior-tail}
+\end{equation}
+In particular the relative normal-tail error times \(\Qtail(\beta_*)\asymp R_*/q\) is \(o(R_*\Delta)\). The bad set is negligible on this scale.
+
+The unconditioned posterior has mean \(m_G=2\eta(E)\Sigma X\) and covariance \(2\eta(E)\Sigma^2\), of operator norm at most one. Under \(Q\), the event
+\(\PP_G(H\mid X)<e^{-d^{1/4}}\) costs at most \(C_1 d e^{-d^{1/4}}\).
+Off this event exponential Jensen applied to any unit direction of the Gaussian posterior gives
+\(\|m-m_G\|^2\le2\log(1/\PP_G(H\mid X))\le2d^{1/4}\):
+for a mean shift \(a\) in that direction, use
+\(ta\le t^2/2+\log(1/\PP_G(H\mid X))\) and optimize \(t\).
+By the band and the rough tails \(T=d+E+O(d^{3/4})\) except with exponentially small probability. The variable
+\(X^\top[I-(2\eta(E)\Sigma)^2]X\) under \(Q_G\) is a central quadratic with weights
+\(\lambda_j(1+2\eta(E)\lambda_j)\le2\lambda_j\) and mean
+\(d+2\eta(E)\sum_j\lambda_j^2\). The estimate
+\(Q\le C_1 d Q_G\) transfers its exponential concentration at deviation \(d^{3/4}\). Subtracting this quadratic from \(T\), and then using the posterior shift bound, yields
+\[
+ \|m(X)\|^2=\gamma_*B+O(d^{3/4})
+\]
+except with probability \(O(d e^{-c d^{1/4}})\); always \(\|m(X)\|^2\le E+1\).
+
+Let \(V=\E\|\theta-m(X)\|^2\) for the conditional joint model. Its Bayes-risk identity implies \(\E_Q\|g-m\|^2\le B-V\) for every admissible \(g\). Also \(\E_Q\|m\|^2=\E\|\theta\|^2-V=E-V+O(1)\).
+By \eqref{eq:prior-tail} and \(\gamma_*BR_*=\sigma_*\),
+\[
+ \E_Q[\|m\|^2\mathbf1_{F_0}]-(B-V)
+          =\gamma_*BR_*\Delta(1+o(1)).
+\]
+The error \(O(d^{3/4}Q(F_0^c))+O(1)\) is smaller than this gap. The triangle inequality in \(L^2(Q;F_0)\) and division by the sum of the two norms, bounded by \(O(\sqrt d)\), now give
+\(\E_Q[\|g\|^2\mathbf1_{F_0}]\gtrsim\Delta^2\).
+On \(F_0\), the log likelihood ratio to \(P_0\) is bounded above by
+\(J(B)+\eta_*\sigma_*(z_*+\Delta)+O(\log d)\).
+To check this, write its Gaussian part as
+\(J(E)+\eta(E)(B-E+\sigma_*(z_*+\Delta))\), use \(J'=\eta\),
+\(J''=O(d^{-1})\) and \(E-B=O(\sqrt d/q)\), and add \(\log(C_1d)\).
+This proves \(-\log e\le J(B)+\eta_*\sigma_*z_*+O(d^{11/24})\).
+
+\section{Attainment under the exact budget}
+
+Let \(M=I-2\eta_*\Sigma\), \(a_0=\tr(\Sigma M)\), \(a=a_0-4\),
+\(S_X=X^\top M^2X\), and \(c_X=\min(1,a/(1+S_X))\). Define
+\(g_0(X)=(I-c_XM)X\). Here \(a_0\asymp d\) since
+\(d^2\le(\sum\lambda_jM_j)(\sum\lambda_j/M_j)=a_0(d+B)\).
+The shrinkage never increases \(\|X\|\), and \(g_0\) is uniformly Lipschitz:
+the derivative correction from \(c_X\), where it is not constant, has norm
+at most \(2aS_X/(1+S_X)^2\le2\).
+Stein integration by parts bounds its risk difference from \(d\) by the expectation of \(S_X-2a_0\) on \(c_X=1\), and elsewhere by the expectation of
+\[
+ \frac{a^2S_X+4aX^\top M^2\Sigma M X}{(1+S_X)^2}
+       -\frac{2aa_0}{1+S_X}
+ \ \le\ -\frac{aa_0}{1+S_X}.
+\]
+Here \(X^\top M^2\Sigma M X\le S_X\) and \(a+4=a_0\). Both cases are at most
+\(-aa_0/(1+S_X+a)\). Jensen's inequality yields
+\begin{equation}\label{eq:stein}
+ R_0(\mu)\le d-c_0 d^2/(d+E_\mu).
+\end{equation}
+For the loss \(\ell_0=\|g_0(X)-\mu\|^2\), Gaussian Poincar\'e and the Lipschitz bound give \(\Var_\mu\ell_0\lesssim\E_\mu\ell_0\le d\).
+
+Put \(D_X=X^\top(I-\Sigma)X\), \(D_*=\sum(1-\lambda_j)(\lambda_j+p_j^*)\),
+\(\omega=d^{11/12}\), and \(h=c_h\omega^2/d\) with a sufficiently small fixed \(c_h>0\).
+Output \(g_0\) when either \(T>d+B+\sigma_*(z_*-\Delta)\), or both
+\[
+       T>d+B-h,\qquad
+       \max\{|D_X-D_*|,\ |S_X-a_0|\}>\omega ,
+\]
+and output zero otherwise. Denote this gate event by \(A\). We verify the budget, writing the risk either as \(E_\mu+\E_\mu[(\ell_0-E_\mu)\mathbf1_A]\) or as a quantity at most \(R_0(\mu)+E_\mu\PP_\mu(A^c)\).
+
+If \(E_\mu\le B-c_1d\), the covariance bound \(O(\sqrt d)\) for the loss and gate indicator and \eqref{eq:stein} suffice: both constant choices have risk \(\le B-cd\) for a small fixed \(c>0\). When \(B-c_1d\le E_\mu\le2B\), put \(Z=X-\mu\). Outside an event of probability \(O(e^{-c\sqrt d})\),
+\(\|Z\|^2=d+O(d^{3/4})\),
+\(\langle MX,Z\rangle=a_0+O(d^{3/4})\), and \(S_X=O(d)\).
+The first and last assertions follow from rough quadratic tails; the middle one also includes the centered Gaussian linear term \(\langle M\mu,Z\rangle\).
+Since \(\ell_0=\|Z\|^2-2c_X\langle MX,Z\rangle+c_X^2S_X\),
+\(c_X S_X\le a\), and \(c_X\gtrsim1\), this implies
+\(\ell_0-E_\mu\le-c_2d\) if \(c_1\) is small enough.
+The bad-set integrated loss is exponentially small by Gaussian fourth moments. This proves the budget through \(E_\mu=B-1\), even for an arbitrary gate.
+
+Next let \(E_\mu\ge B-1\) and \(x=q(\sqrt{E_\mu}-\sqrt B)\le4q^2/\kappa_*\).
+If either \(|\E_\mu D_X-D_*|>2\omega\) or \(|\E_\mu S_X-a_0|>2\omega\), the auxiliary gate holds with probability \(1-o(1)\): here \(h\gg\sqrt d\) and the quadratic rough tails apply. Equation~\eqref{eq:stein} gives the budget. Otherwise
+\(\sigma_\mu^2=\sigma_*^2+O(\omega)\), from the expectation of \(D_X\), and on the previous good event augmented by concentration of \(S_X\) around its expectation,
+\[
+     c_X=1+O(\omega/d),\qquad
+     \ell_0-E_\mu=-\gamma_*B+O(\omega).
+\]
+The last equality uses \(d-a_0-B=-\gamma_*B\) and \(E_\mu-B=O(\sqrt d q)\).
+The main gate threshold in standard units is
+\[
+       z_*-\Delta-\kappa_*x/q+O(q\omega/d+q^2/\sqrt d).
+\]
+The last error is \(o(\Delta)\). For bounded \(x\), set \(u=\kappa_* x/q\).
+The function \(u\mapsto\Qtail(z_*-u)\) is convex near \(u=0\), and its tangent at
+\(u=u_*\) is \(R_*u\) because \(z_*-u_*=\beta_*\). Lowering the threshold by \(\Delta\) gains at least \(cR_*\Delta\) for bounded \(x\).
+The extra recovered energy \(\gtrsim\sqrt d\,\Delta\) exceeds all errors:
+the moderate-deviation relative error, the threshold error, and the
+\(O(\omega)\) recovery error times a probability of order \(1/(\sqrt d q)\).
+The tangent term recovers \(E_\mu-B\), since \(\gamma_*BR_* u=\sigma_*u=2\sqrt B x/q\), up to the harmless quadratic \((x/q)^2\).
+
+For a sufficiently large fixed \(M_0\) and \(M_0\le x\le q^2/(2\kappa_*)\),
+the normal Mills bound gives main-gate probability
+\(\gtrsim(\sqrt B q)^{-1}e^{\kappa_*x/2}\):
+on this interval \(z\) is of order \(q\), and expanding its square in the normal density shows the stated exponential gain. It recovers the \(O(\sqrt B x/q)\) excess once \(M_0\) is large. For
+\(q^2/(2\kappa_*)\le x\le4q^2/\kappa_*\), the standardized threshold is at most
+\(q/2+O(q^{-1})\), giving probability \(\gtrsim B^{-1/8}/q\), using a higher reference threshold if necessary to stay in the range of Lemma~\ref{lem:tails}. This also more than recovers the excess. Any auxiliary detection improves these bounds on the good set because \(\ell_0-E_\mu<0\) there. Finally, for \(x\ge4q^2/\kappa_*\) with \(E_\mu\le2B\) the main-gate miss probability is \(o(1)\) by the rough tails; for \(E_\mu\ge2B\) it is \(e^{-cE_\mu}\) up to a constant. Equation~\eqref{eq:stein} then bounds \(R_0(\mu)+E_\mu\PP_\mu(A^c)\le B\). All cases give an exact \(B\) bound for sufficiently large \(d\).
+
+At the origin tilt by \(\eta_*\). Its covariance eigenvalues are \(\lambda_j/M_j\); their sum is \(d+B\), and \(\E_{\rm tilt}T^2=O(d^2)\).
+The effective weights for \(D_X,S_X\) under this tilt are
+\((1-\lambda_j)\lambda_j/M_j\le\lambda_j\) and \(\lambda_j M_j\le\lambda_j\), with means exactly \(D_*,a_0\), respectively.
+Thus the directional part of the auxiliary gate has tilted probability
+\(O(e^{-c\omega^2/d})\). Undoing the tilt on \(T>d+B-h\) costs at most
+\(e^{-J(B)+\eta_*h}\), and Cauchy--Schwarz controls the weight \(T\).
+For small \(c_h\) the auxiliary origin risk is at most
+\(\exp[-J(B)-c'\omega^2/d+O(\log d)]\).
+The main gate similarly costs at most
+\(\exp[-J(B)-\eta_*\sigma_*(z_*-\Delta)+O(\log d)]\), since
+\(\|g_0(X)\|^2\le T\).
+Now \(\omega^2/d\gg\sqrt{d\log d}\) and
+\(\sigma_*\Delta=O(d^{11/24})\). This is the matching bound.
+The expansion in Theorem~\ref{th:main} follows by expanding
+\(\beta_*^2=\log B+2\log(\gamma_*\kappa_* /(2\sqrt{2\pi}))\) and
+\(\mills(\beta)=\beta^{-1}-\beta^{-3}+O(\beta^{-5})\), by normal-tail integration by parts.
+
+\section{Trace-class shifts and a continuous spectral example}
+
+Let \(\Sigma\) be nonzero, positive semidefinite and trace class on a real separable Hilbert space. The parameter set is the full space, or contains all finitely supported vectors of an eigenbasis on the noisy subspace. Define the normalized quantities by the same formulas with convergent sums. The theorem holds for the Hilbert-space optimal risk with the same \(O_C(d^{11/24})\) error. To see this, keep a finite spectral subspace containing an eigenvector of eigenvalue \(1\) and discard trace \(\tau\le e^{-Kd}\), where \(K>10(C+1)\). Restriction of the parameter and conditional averaging over the independent pure-noise tail gives \(e_{\rm Hilbert}\ge e_{\rm finite}(B)\). The finite-dimensional rule with budget \(B-\tau\) together with the identity on the tail gives the reverse achievable bound up to the added risk \(\tau\). It is exponentially negligible since \(J(B)\le B/2\) and the correction is \(O(\sqrt{d\log d})\).
+The omitted power in \eqref{eq:power} is \(O(\tau^2)\) uniformly in \(\eta<1/2\), and the omitted log term is \(O(\tau)\). The dual formula bounds the change of \(J\) by \(O(\tau)\) at either finite budget. The power derivative is \(\gtrsim d\) between the two roots, so the \(\eta\)-change is \(O(\tau/d)\), the retained powers change in \(\ell^1\) by \(O(\tau)\), and the corresponding change of \(\eta_*\sigma_*z_*\) is \(O(\tau\sqrt{\log d})\) or smaller. This gives the claimed comparison without infinite-dimensional integration by parts.
+
+For an inverse problem \(Y_j=a_j\theta_j+\epsilon Z_j\), target \(u_j=t_j\theta_j\) and squared Hilbert loss, assume \(a_j,t_j\ne0\) and \(\sum_j\epsilon^2(t_j/a_j)^2<\infty\). The coordinatewise invertible transformation \(X_j=(t_j/a_j)Y_j\) gives a trace-class Gaussian shift for \(u\). If the parameter set contains all finitely supported targets and is contained in the Hilbert space, the preceding result applies.
+
+For a non-atomic spectral example, take eigenvalues proportional to
+\((1+(j/N)^u)^{-1}\), \(j\ge1\), with \(u>1\), and let \(B=b\,d_N\) for fixed \(b\ge1\).
+Put \(C_u=\int_0^\infty(1+x^u)^{-1}dx\), \(n_0=NC_u\),
+\[
+ a_b=(1+b)^{-u/(u-1)},\quad \eta_b=(1-a_b)/2,\quad f_u=1-1/u,\quad
+ S_b^2=4b/(1-a_b)-2f_u ,
+\]
+\[
+ \gamma_b=1-(1-a_b)f_u/b,\qquad
+ \kappa_b=2\sqrt b/S_b,\qquad
+ \phi(\widehat\beta_N)=2/(\gamma_b\kappa_b\sqrt{b n_0}),\quad
+ \widehat\beta_N>0 .
+\]
+Then the normalized optimal risk satisfies
+\[
+ -\log e_{\rm Hilbert}
+ =n_0\!\left(\eta_b(1+b)+\tfrac u2(a_b^{1/u}-1)\right)
+  +\eta_b S_b\sqrt{n_0}\,[\widehat\beta_N+\mills(\widehat\beta_N)]
+  +O_{b,u}(n_0^{11/24}).
+\]
+Indeed the tilted trace integral is \(C_u a^{1/u-1}\) with \(a=1-2\eta\),
+the log integral is \(uC_u(a^{1/u}-1)\) by differentiation in \(a\), and
+the squared-eigenvalue integral is \(C_u f_u\). Normalization by the largest eigenvalue changes the sums by \(O(N^{1-u})\) in a fixed neighborhood of \(\eta_b\). Monotone Riemann sums give uniform \(O(1)\) errors there; the power derivative is \(\gtrsim N\) and hence \(\eta_*=\eta_b+O(N^{-1})\). The identities for \(G\) and
+\(\sigma_*^2=2B/\eta_*-2\sum\lambda_j^2\) give the stated constants. The resulting \(O(N^{-1})\) relative change in the Mills density equation alters its positive root by \(O(1/(N\sqrt{\log N}))\). In this example the finite-spectrum sums can therefore be replaced by explicit integrals at the stated precision.
+
+\begin{thebibliography}{9}
+\bibitem{brownlow}
+L. D. Brown and M. G. Low,
+A constrained risk inequality with applications to nonparametric functional estimation,
+\emph{Annals of Statistics} \textbf{24} (1996), 2524--2535.
+\bibitem{bercu}
+B. Bercu, F. Gamboa and M. Lavielle,
+Sharp large deviations for Gaussian quadratic forms with applications,
+\emph{ESAIM Probability and Statistics} \textbf{4} (2000), 1--24.
+\bibitem{stein}
+C. Stein, Estimation of the mean of a multivariate normal distribution,
+\emph{Annals of Statistics} \textbf{9} (1981), 1135--1151.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

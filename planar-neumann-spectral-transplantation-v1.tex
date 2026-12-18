@@ -1,0 +1,486 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ess}{\operatorname{ess}}
+\newcommand{\ac}{\operatorname{ac}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spclass}{\mathfrak S}
+\title{Universal Spectral Transplantation into Planar Neumann Laplacians}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every nonnegative self-adjoint operator on a separable Hilbert space can be
+transplanted, after adjoining a compact-resolvent summand, into the Neumann
+Laplacian of a bounded planar rectifiable Jordan domain. In suitable unitary
+coordinates the difference of the first resolvents is in every Schatten
+class and has arbitrarily small trace norm. This gives simultaneous
+prescription of an arbitrary closed essential spectrum in the nonnegative
+half-line and an arbitrary measurable absolutely continuous multiplicity
+on it. The construction realizes positive Jacobi blocks by rooms and
+passages. An oblique form decomposition handles unbounded direct sums
+and avoids imposing Sobolev regularity on a Hilbert-space orthogonal
+projection.
+\end{abstract}
+
+\section{Result and context}
+
+For a domain $\Omega$, the Neumann Laplacian $A=-\Delta_\Omega^N$ is the
+operator of the closed form $Q_\Omega(u)=\int_\Omega|\nabla u|^2$ on
+$H^1(\Omega)$. Here $\spclass_p$ denotes the compact operators with
+$p$-summable singular values, including $0<p<1$ with the usual
+quasi-norm interpretation.
+
+\begin{theorem}\label{thm:main}
+Let $H\ge0$ be a self-adjoint operator on a separable Hilbert space
+$\HH$, and let $\epsilon>0$. There are a bounded rectifiable Jordan
+domain $\Omega\subset\R^2$, a nonnegative compact-resolvent
+operator $D$ on a separable Hilbert space $\KK$, and a unitary
+$U:\HH\oplus\KK\longrightarrow L^2(\Omega)$ such that
+\[
+ U^*(A+1)^{-1}U-\big((H\oplus D)+1\big)^{-1}
+ \in \bigcap_{p>0}\spclass_p
+\]
+and the difference has trace norm less than $\epsilon$.
+In particular, $\sigma_{\ess}(A)=\sigma_{\ess}(H)$ and the
+absolutely continuous parts of $A$ and $H$ are unitarily equivalent.
+\end{theorem}
+
+Hempel, Seco and Simon \cite[Theorem~3.6 and Corollary~3.7]{HSS}
+already realized every closed essential set in the nonnegative
+half-line on a bounded connected planar domain. Their comparison
+uses a trace-class difference of squared resolvents and their
+models have no absolutely continuous spectrum. Simon's bounded
+jelly-roll domain has absolutely continuous spectrum
+$[0,\infty)$ of constant multiplicity two \cite[Theorem]{Simon};
+Davies and Simon constructed explicit absolutely continuous
+spectra on unbounded horns \cite{DaviesSimon}. Evans and Sait\={o}
+compared essential spectra of domains and associated
+Sturm--Liouville operators on trees \cite[Theorem~5.12 and
+Section~6]{EvansSaito}. The assertion here is the simultaneous
+specification of absolutely continuous multiplicity and the
+first-resolvent comparison for an arbitrary input operator, with
+a compact-resolvent summand and a rectifiable Jordan boundary.
+
+\section{The Jacobi model and its geometry}
+
+Replace $H$ on $\ker H$ by a positive diagonal operator whose
+entries are summable in every positive power and whose sum is
+as small as desired. The first resolvents differ there by the
+diagonal entries $b_j/(1+b_j)$ up to sign. It therefore suffices
+to construct the domain for the modified $H$ and add the error
+at the end.
+
+By the cyclic spectral theorem, decompose the modified operator
+into cyclic multiplication operators. Restrict each cyclic
+measure to the dyadic intervals $[2^k,2^{k+1})$, $k\in\mathbf Z$,
+discarding zero measures. Each resulting cyclic multiplication
+operator has a compact spectral support bounded away from zero.
+Polynomials are dense in the corresponding $L^2$ space; the
+orthonormal polynomial basis gives a Jacobi matrix, and alternating
+the signs of the basis vectors makes the off-diagonal entries negative.
+Finite support gives a finite matrix. Thus the modified operator
+is unitarily equivalent to
+\[
+ J_*=\bigoplus_{i\ge1} J_i,\qquad
+ 0<\delta_i I\le J_i\le M_i I,\quad M_i\ge1 ,
+\]
+with a finite or countable index set. A block is finite or
+one-sided infinite and its off-diagonal entries are $-a_{i,n}$,
+where $a_{i,n}>0$ whenever the next entry exists.
+
+Write $g_i=J_i^{-1}e_0$ and $q_i=1-\delta_i/M_i<1$.
+The operator $I-J_i/M_i$ has nonnegative entries and norm at
+most $q_i$. The first term of its Neumann series that can reach
+the $n$th position is the $n$th power, and the connecting
+product is positive. Consequently
+\[
+ g_{i,n}>0,\qquad
+ g_{i,n}\le \delta_i^{-1}q_i^n,\qquad
+ g_{i,0}\ge M_i^{-1}.
+\]
+For a scalar block one can simply take $M_i>\delta_i$ if necessary.
+
+Place a rectangular hub $R_H=(-1,0)\times(-1,1)$. At heights
+$2^{-i}$ on its right side use disjoint horizontal lanes of
+half-width $2^{-i-5}$. In lane $i$, a succession of rooms and
+necks is centered on the horizontal axis of the lane. Choose
+$q_i<\nu_i<1$. For a parameter $\ell_i>0$ the $n$th room and
+its outgoing neck both have horizontal length $\ell_i\nu_i^n$.
+The attachment neck from the hub to the root has length $\ell_i$.
+A scalar or finite block ends in the last room.
+
+Let $m_x$ denote room area, $l_x$ room length, and $w_x$ room
+half-width. Write $L_e$ for neck length and $z_e$ for neck
+half-width. For a small parameter $\zeta_i>0$ set
+\[
+ \begin{aligned}
+ m_{i,n}&=\zeta_i g_{i,n}^2,&
+ k_{i,n}&=\zeta_i a_{i,n}g_{i,n}g_{i,n+1},&
+ k_i^{\rm att}&=\zeta_i g_{i,0},\\
+ w_x&=\frac{m_x}{2l_x},&
+ z_e&=\frac{k_e L_e}{2}. &&
+ \end{aligned}                                                    \tag{2.1}\label{eq:geo}
+\]
+Here $k_e$ is the edge conductance. At every nonhub end $x$
+of a neck in branch $i$, the ratios $k_e/m_x$ are at most $M_i$.
+Indeed, $J_i g_i=e_0$ expresses the diagonal entry at each
+node as the sum of the adjacent positive rates, including
+$1/g_{i,0}$ at the root. Thus
+$z_e/w_x=(k_e/m_x)L_el_x$ is less than $1/4$ when
+$M_i\ell_i^2<1/4$. Choose $\ell_i$ also with
+$\ell_i/(1-\nu_i)<2^{-i-4}$. Next shrink $\zeta_i$ to ensure
+$w_x\le l_x$, the lane restrictions, and
+$\sum_n w_{i,n}<2^{-i-6}$. These are possible since
+\[
+ w_{i,n}\le
+ \frac{\zeta_i}{2\ell_i\delta_i^2}(q_i^2/\nu_i)^n,\qquad
+ \frac{w_{i,n}}{l_{i,n}}\le\frac{\zeta_i}{2\ell_i^2\delta_i^2}.
+\]
+The opening at the hub is also made smaller than the lane.
+
+Include all open room and neck interiors and all open matching
+apertures. The result is open (every interior aperture point
+has a disk in this union). On each branch the upper and lower
+external step arcs have monotone horizontal progress and are
+joined only at the last cap or at the limiting tip. In the
+infinite case the widths tend to zero and the lengths are summable.
+Replace the hub apertures on the right edge by these external
+arcs. Disjoint lanes give injectivity off the common endpoint
+that closes the curve. The arcs have diameters tending to zero,
+so the only interbranch accumulation point is $(0,0)$ and the
+replacement is a continuous simple closed curve. Its length
+is at most the hub perimeter plus a constant times
+$\sum_i(\ell_i/(1-\nu_i)+\sum_n w_{i,n})$, which is finite.
+The union of the interiors and apertures is its bounded interior:
+every external arc is a boundary arc, and the only possible further
+boundary points of the union are the tips and $(0,0)$, all on the curve.
+This proves the asserted Jordan and rectifiability properties.
+The rectangular decomposition is locally finite inside $\Omega$.
+
+\section{Trace controls and summable end coefficients}
+
+For a room $R=(0,l)\times(-w,w)$ with $l\ge w$ and central
+aperture $\Gamma=\{0\}\times(-z,z)$ with $z\le w/4$,
+\[
+ |\av_\Gamma u-\av_R u|^2\le D_{ex}Q_R(u),\qquad
+ D_{ex}=C\{l/w+(1+\log(w/z))^2\}.                         \tag{3.1}\label{eq:trace}
+\]
+To see this, start in the collar $(0,z)\times(-z,z)$.
+After scaling the trace and Poincar\'e inequalities on a fixed
+rectangle, its average differs from $\av_\Gamma u$ by at most
+$C\|\nabla u\|_{L^2(R)}$. Increase the collar scale by factors
+at most two until it reaches $w$. At consecutive scales the
+average difference is bounded by the same quantity, using
+Poincar\'e and the fact that their area ratio is uniformly bounded.
+The number of stages is $O(1+\log(w/z))$. Comparing the final
+collar average to the whole room average, apply the one-dimensional
+Cauchy--Schwarz inequality to transverse averages along the length.
+This gives the factor $\sqrt{l/w}$. The opposite end is obtained
+by reflection. At the hub, all apertures are a fixed positive
+distance from the corners. One can enlarge the collars to a
+fixed scale and then use the fixed hub's Poincar\'e inequality,
+obtaining $D_{eH}=C(1+\log(1/z_e))^2$.
+
+There are two pertinent end coefficients:
+\[
+ c^{(1)}_{e,x}=\sqrt{k_eD_{ex}},\qquad
+ c^{(2)}_{e,x}=L_e\sqrt{k_e/(3m_x)}.
+\]
+For a nonhub end in branch $i$, put $\rho=k_e/m_x\le M_i$.
+Then $z_e/w_x=\rho L_e l_x$, so
+\[
+ c^{(1)}_{e,x}
+ \le C\left[\sqrt{M_i}\,l_x+
+ \sqrt{m_x}\left\{1+\sqrt{M_i}
+       \big(1+\log^+(1/(L_e l_x))\big)\right\}\right].       \tag{3.2}\label{eq:alpha}
+\]
+Here $\sqrt{\rho}\log^+(1/\rho)$ is bounded. In deriving the first
+term one uses $w_x=m_x/(2l_x)$. The first term in
+\eqref{eq:alpha} is $O(\sqrt{M_i}\ell_i\nu_i^n)$ and
+the second is $O_i(\sqrt{\zeta_i}(1+n)q_i^n)$, with fixed
+$\ell_i,\nu_i,\delta_i,M_i$. The adjacent indices differ by
+at most one. The second coefficient is bounded by
+$\sqrt{M_i}L_e/\sqrt3$. At the hub both coefficients tend to
+zero as $\zeta_i$ tends to zero with $\ell_i$ fixed.
+
+Fix a small $\vartheta\in(0,1)$. For branch $i$ make the sum
+of the $1/i$ powers of its end coefficients less than
+$\vartheta 2^{-i}$, first shrinking $\ell_i$ and then shrinking
+$\zeta_i$. The preceding geometric bounds justify these two
+choices in that order. Also require
+\[
+ \sum_i\left(k_i^{\rm att}+
+       k_i^{\rm att}/\sqrt{m_{i,0}}\right)<\vartheta .
+                                                               \tag{3.3}\label{eq:small}
+\]
+Both summands tend to zero for fixed $i$ as $\zeta_i$ decreases.
+All geometric conditions are compatible with these choices.
+The coefficients have total sum less than $\vartheta$ and are
+$p$-summable for every $p>0$: for $i\ge1/p$ the $p$ powers
+are bounded by the $1/i$ powers, while finitely many other branches
+are individually geometrically summable.
+
+We will repeatedly use the following consequence. A series of
+rank-one operators with norms bounded by such coefficients
+converges in trace norm with norm at most their sum, and belongs
+to every $\spclass_p$. Indeed, the decreasing rearrangement
+of a sequence that is in $\ell^q$ for every $q>0$ decays faster
+than any prescribed reciprocal power. The first $r$ rank-one
+terms in that order approximate the sum in operator norm with
+error at most the coefficient tail. Thus its singular values
+also decay faster than every prescribed reciprocal power.
+The same property is preserved by bounded left and right
+multiplication, adjoints, and finite sums, by rank approximation.
+
+\section{The graph and the oblique decomposition}
+
+Use room values $c_x$ in $\ell^2(m)$ and set
+\[
+ q_G(c)=\sum_{e=(x,y)} k_e|c_y-c_x|^2 .
+\]
+In the normalized coordinates $\sqrt{m_x}\,c_x$, the internal
+edges of branch $i$ alone produce the bounded operator
+$J_i-g_{i,0}^{-1}P_{e_0}$: the off-diagonals follow from
+\eqref{eq:geo}, and the diagonals follow from $J_i g_i=e_0$.
+The root diagonal missing from the internal edges is restored
+exactly by the attachment neck, since
+$k_i^{\rm att}/m_{i,0}=g_{i,0}^{-1}$.
+The hub diagonal and hub-to-root couplings are the only
+remaining modification of $0_{\rm hub}\oplus J_*$.
+They form a self-adjoint operator $V$ of rank at most two:
+the off-diagonal terms are a single vector and its adjoint,
+and the hub diagonal acts in their two-dimensional span,
+or in the hub line alone if that vector vanishes.
+Its trace norm is $O(\vartheta)$ by \eqref{eq:small}.
+The form domains coincide: expansion over finitely many
+branches gives the stated identity with bounded correction,
+whose matrix sums converge absolutely on any $\ell^2$ vector,
+and the nonnegative form sums increase to their limits.
+It follows that the graph form is closed and its operator $G$ is
+$0_{\rm hub}\oplus J_*+V$. The first-resolvent identity gives
+a difference of rank at most two and trace norm $O(\vartheta)$.
+
+Let $R:\ell^2(m)\to L^2(\Omega)$ be the isometry taking each
+value to a room constant and zero on the necks. Put
+$K_0=(\operatorname{ran}R)^\perp$. Instead of projecting onto
+the interpolated functions, use $Bc=Rc+Ec$, where $Ec$ on each
+neck is the linear interpolation of its two endpoint room
+constants. A single end interpolation has rank one and norm
+$(2z_e L_e/(3m_x))^{1/2}=c^{(2)}_{e,x}$. Thus
+$E\in\bigcap_{p>0}\spclass_p$ with $\|E\|_1<\vartheta$.
+The map
+\[
+ T:\ell^2(m)\oplus K_0\to L^2(\Omega),\qquad T(c,v)=Bc+v,
+\]
+is bounded and invertible: recover $c$ by the room averages
+and then set $v=u-Bc$. In contrast, $T_0(c,v)=Rc+v$ is unitary.
+Hence $W=T^*T$ satisfies $W-I\in\bigcap_{p>0}\spclass_p$ and
+$\|W-I\|_1=O(\vartheta)$.
+
+\begin{lemma}\label{lem:domains}
+The inverse image of the Neumann form domain under $T$ is
+\[
+ T^{-1}H^1(\Omega)=D(q_G)\oplus(K_0\cap H^1(\Omega)).
+\]
+The form norm of $T(c,v)$ is equivalent to the sum form norm
+of this decomposition. The restriction of $Q_\Omega$ to
+$K_0\cap H^1(\Omega)$ defines an operator $D_0$ on $K_0$
+with compact resolvent.
+\end{lemma}
+
+\begin{proof}
+For $u\in H^1(\Omega)$ write $c_x$ for the room averages and
+$b_{e,x}(u)$ for the aperture averages. Transverse averaging
+and axial Cauchy--Schwarz give
+$k_e|b_{e,y}(u)-b_{e,x}(u)|^2\le Q_{N_e}(u)$. Thus by the
+end estimates,
+\[
+ q_G(c)\le
+ 3\sum_e Q_{N_e}(u)+3\sum_{e,x} k_e D_{ex} Q_{R_x}(u)
+ \le C Q_\Omega(u).
+\]
+The last step uses the summability of the end coefficients;
+it does not assume finite graph degree at the hub.
+Moreover $\|c\|_{\ell^2(m)}\le\|u\|_2$. Conversely, for
+$c\in D(q_G)$, the pieces of $Bc$ have matching traces at all
+interior apertures, and their energies sum to $q_G(c)$.
+Gluing is local, since a compact subset of $\Omega$ meets
+only finitely many pieces; global square integrability and
+finite energy then give $Bc\in H^1(\Omega)$. Subtracting this
+function gives the stated form domain, and the same estimates
+prove the equivalence of the two form norms.
+
+The restricted form is closed. It is dense in $K_0$ since
+one may approximate in each room by an interior smooth
+function and adjust its integral with a fixed interior bump
+to make it zero. On the necks one uses smooth functions
+supported in their interiors. Finite sums of these functions
+are dense.
+
+For compactness let $v\in K_0\cap H^1(\Omega)$. Each
+room has mean zero and hence
+$\|v\|_{L^2(R_x)}^2\le C l_x^2 Q_{R_x}(v)$,
+with the hub retained among the fixed rectangles. On a neck
+write $b(t)$ for its transverse average. Transverse Poincar\'e
+and the elementary estimate for the integral of $|b(t)|^2$
+in terms of $b(0)$ and $\|b'\|_2^2$ give
+\[
+ \|v\|_{L^2(N_e)}^2
+ \le C(L_e^2+z_e^2)Q_{N_e}(v)
+       +C k_e L_e^2 D_{ex}Q_{R_x}(v).
+\]
+Take the end $x$ to be a nonhub end; its room average is zero
+and \eqref{eq:trace} applies. Each nonhub room is used at most
+twice. All coefficients outside finitely many rooms and necks
+tend to zero. Thus the $L^2$ mass in the tails is uniformly
+small on bounded form sets. Rellich compactness on the finitely
+many retained rectangles proves compactness of the full
+form embedding.
+\end{proof}
+
+The mixed part of the pulled-back energy has no contribution
+on rooms. With the form polarized to be linear in the first
+variable it is exactly
+\[
+ Q_\Omega(Bc,v)=
+ \sum_{e=(x,y)}k_e(c_y-c_x)\,
+          \overline{b_{e,y}(v)-b_{e,x}(v)}.                  \tag{4.1}\label{eq:mix}
+\]
+Indeed the axial derivative of $Bc$ is constant on a neck,
+and transverse integration followed by the fundamental
+theorem of calculus gives the aperture difference.
+In the graph form norm with $1$ added, the functional
+$\sqrt{k_e}(c_y-c_x)$ has norm at most one. In the restricted
+form norm with $1$ added, the functional $\sqrt{k_e}b_{e,x}(v)$
+has norm at most $c^{(1)}_{e,x}$ by \eqref{eq:trace}, since the room
+averages of $v$ vanish. The mixed form and its adjoint therefore
+become a rank-one series in the direct sum of these form
+coordinates, with trace norm $O(\vartheta)$ and membership in every
+$\spclass_p$.
+
+\section{First-resolvent comparison}
+
+Set $A_0=G\oplus D_0$ and $S=(A_0+1)^{-1/2}$.
+In the $S$ coordinates the pullback under $T$ of the form of
+$A+1$ is represented by $I+C$, where $C$ is the sum of the
+mixed form operator in \eqref{eq:mix} and $S(W-I)S$.
+Thus $C$ belongs to every $\spclass_p$ and
+$\|C\|_1=O(\vartheta)$. The form-norm equivalence makes $I+C$
+positive and boundedly invertible; one may also choose
+$\vartheta$ so small that $\|C\|<1/2$. The weak inverse identity is
+\[
+ T^{-1}(A+1)^{-1}(T^*)^{-1}=S(I+C)^{-1}S .
+\]
+For instance, the right side applied to $f$ has the required
+pulled-back form pairing against $Sh$ for every $h$.
+The polar unitary $TW^{-1/2}$ then conjugates $(A+1)^{-1}$
+to
+\[
+ W^{1/2}S(I+C)^{-1}S W^{1/2}.
+\]
+Both $(I+C)^{-1}-I=-(I+C)^{-1}C$ and
+$W^{1/2}-I=(W-I)(W^{1/2}+I)^{-1}$ belong to every $\spclass_p$
+and are $O(\vartheta)$ in trace norm. Expanding the last displayed
+operator about $S^2$ proves the comparison with $A_0$.
+In particular, no derivative or form-domain invariance of
+$W^{1/2}$ is required: it occurs outside the resolvent.
+The rank-two hub comparison and the preliminary perturbation on
+$\ker H$ give Theorem~\ref{thm:main} with
+$D=0_{\rm hub}\oplus D_0$, after reordering the direct sum.
+Choose $\vartheta$ and then the zero-space perturbation small
+enough for the prescribed trace norm. If $\HH=\{0\}$ the
+hub rectangle on its own suffices.
+
+The compact-resolvent summand has neither finite essential
+spectrum nor an absolutely continuous part. The compact
+difference of the bounded first resolvents preserves their
+essential spectra by Weyl's theorem; their trace-class
+difference preserves the absolutely continuous parts up to
+unitary equivalence by the Kato--Rosenblum theorem
+\cite{Kato,Rosenblum}. The map $t\mapsto(1+t)^{-1}$ and its inverse
+are locally bi-Lipschitz on their finite and positive ranges,
+respectively, so essential spectral points at finite energy
+and the absolutely continuous spectral measures and
+multiplicities translate back. The resolvent has no eigenvector
+at zero, which corresponds to energy escaping to infinity.
+
+\section{Prescribing the essential set and the multiplicity}
+
+\begin{corollary}\label{cor:mult}
+Let $F\subset[0,\infty)$ be closed, and let
+$m:F\to\{0,1,2,\ldots,\infty\}$ be Lebesgue measurable.
+A bounded rectifiable Jordan domain $\Omega$ can be chosen
+so that $\sigma_{\ess}(-\Delta_\Omega^N)=F$ and the
+absolutely continuous multiplicity equals $m$ almost everywhere
+on $F$ and vanishes almost everywhere outside it.
+\end{corollary}
+
+\begin{proof}
+If $F$ is empty, use a rectangle. Otherwise take a countable
+dense list in $F$ and repeat every listed point infinitely often
+to form the diagonal of a nonnegative self-adjoint operator $P$.
+Its essential spectrum is $F$ and it has no absolutely continuous
+part. For $j\ge1$ put $F_j=\{t\in F:m(t)\ge j\}$. The operator
+\[
+ P\ \oplus\ \bigoplus_{j\ge1}
+         M_t\big|_{L^2(F_j,dt)}
+\]
+has essential spectrum $F$ and absolutely continuous multiplicity
+$m$, since the multiplicity at $t$ counts the sets $F_j$ that
+contain $t$. Null sets can be discarded. Apply
+Theorem~\ref{thm:main}.
+\end{proof}
+
+In particular the essential set can be unbounded, can contain
+isolated points, and can have infinitely many gaps. One may require
+absolutely continuous spectral measure on a positive-measure subset
+with empty interior, with the specified multiplicity, not merely a
+specified closed support. This statement makes no arbitrary
+prescription of singular continuous spectrum or embedded
+eigenvalues. The kernel of the connected domain's Neumann form
+consists only of constants; the result is a resolvent comparison,
+not an identification of the entire pure point part.
+
+\begin{thebibliography}{9}
+\bibitem{DaviesSimon}
+E.~B. Davies and B. Simon, Spectral properties of the Neumann
+Laplacian of horns, \emph{Geom. Funct. Anal.} \textbf{2}
+(1992), 105--117.
+\bibitem{EvansSaito}
+W.~D. Evans and Y. Sait\={o}, Neumann Laplacians on domains and
+operators on associated trees, \emph{Quart. J. Math.}
+\textbf{51} (2000), 313--342.
+\href{https://doi.org/10.1093/qjmath/51.3.313}{doi:10.1093/qjmath/51.3.313}.
+\bibitem{HSS}
+R. Hempel, L.~A. Seco, and B. Simon, The essential spectrum of
+Neumann Laplacians on some bounded singular domains,
+\emph{J. Funct. Anal.} \textbf{102} (1991), 448--483.
+\href{https://doi.org/10.1016/0022-1236(91)90130-W}{doi:10.1016/0022-1236(91)90130-W}.
+\bibitem{Kato}
+T. Kato, Perturbation of continuous spectra by trace class operators,
+\emph{Proc. Japan Acad.} \textbf{33} (1957), 260--264.
+\href{https://doi.org/10.3792/pja/1195525063}{doi:10.3792/pja/1195525063}.
+\bibitem{Rosenblum}
+M. Rosenblum, Perturbation of the continuous spectrum and unitary
+equivalence, \emph{Pacific J. Math.} \textbf{7} (1957), 997--1010.
+\bibitem{Simon}
+B. Simon, The Neumann Laplacian of a jelly roll,
+\emph{Proc. Amer. Math. Soc.} \textbf{114} (1992), 783--785.
+\href{https://math.caltech.edu/SimonPapers/221.pdf}{Author's copy}.
+\end{thebibliography}
+
+\par\bigskip\noindent AI tools used: ChatGPT
+\end{document}
+

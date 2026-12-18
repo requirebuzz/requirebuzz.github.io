@@ -1,0 +1,536 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\textwidth}{6.35in}
+\setlength{\oddsidemargin}{0.075in}
+\setlength{\textheight}{8.85in}
+\setlength{\topmargin}{-0.40in}
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\la}{\lambda_{\min}}
+\title{Gaussian clock experiments for heterogeneous reset chains}
+\author{requirebuzz}
+\date{December 18, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider finitely many types of updates of a heterogeneous random-scan reset
+chain, and suppose that only the terminal state is observed. We determine the
+local statistical experiment for the vector of update counts. If the smallest
+eigenvalue of the residual count covariance in the Poisson model diverges, the
+fixed-count experiment is equivalent in both directions in total variation to
+a Gaussian shift. Its information matrix is explicit and may be singular or
+vary with the array. Coordinate loads and covariance condition numbers need
+not be bounded. The proof uses a conditional, anisotropic lattice local limit
+theorem and parameter-independent reconstruction kernels.
+\end{abstract}
+
+\section{The reset experiment}
+
+Let the number of colors \(d\) be fixed. Each array row has finitely many
+coordinates \(i\) and an initial symbol \(0_i\) at coordinate \(i\).
+For color \(j\), an update independently draws coordinate \(i\) with
+probability \(p_{ij}=\lambda_{ij}/\Lambda_j\), where
+\(\lambda_{ij}\geq 0\) and \(\Lambda_j=\sum_i\lambda_{ij}>0\).
+It replaces the symbol by a fresh draw from a known coordinate-specific
+distribution. That distribution is the same for every color and gives
+probability \(r_i\in[0,1]\) to \(0_i\). Conditional on the coordinate choices,
+the last draw at each visited coordinate is independent of the other last
+draws. Thus the law of the terminal state does not depend on the order of the
+colors given their counts. We denote it by \(P_k\), \(k\in\Z_{\geq0}^d\).
+
+In the Poisson experiment \(Q\), the coordinate-color counts \(N_{ij}\) are
+independent \(\operatorname{Pois}(\lambda_{ij})\) random variables. Write
+\(N_i=(N_{ij})_{j=1}^d\), \(N=\sum_iN_i\), and \(K_i=\sum_jN_{ij}\).
+Let \(B_i\) indicate that the final symbol at coordinate \(i\) differs from
+\(0_i\), so \(B_i\) is the product of \(1_{\{K_i>0\}}\) and an independent
+Bernoulli coin of mean \(1-r_i\). Conditional on \(B=(B_i)_i\), the actual
+noninitial symbols can be drawn by parameter-independent kernels; we may work
+with \(B\) instead of the full terminal state. The relation
+\(P_k=Q(\,\cdot\mid N=k)\) follows from independent Poisson splitting.
+
+Use the notation
+\[
+\begin{gathered}
+ a_i=\sum_j\lambda_{ij},\quad
+ b_i=(\lambda_{ij}/a_i)_j,\quad M_i=\diag(\lambda_{ij})_j,\quad
+ D=\diag(\Lambda_j)_j,\\
+ T_i(B_i)=\E_Q(N_i\mid B_i),\quad W_i(B_i)=\Cov_Q(N_i\mid B_i),
+ \quad T=\sum_i T_i(B_i),\quad V=\sum_i\E_Q W_i(B_i).
+\end{gathered}
+\]
+Rows with \(a_i=0\) can be omitted. Total variance gives \(0\preceq V\preceq D\).
+For a compact parameter set \(H\subset\R^d\) define, coordinatewise,
+\[
+ k(h)=\left\lfloor\Lambda+V^{1/2}h\right\rfloor,\qquad
+ C=D^{-1/2}V^{1/2},\quad I_* = I_d-C^{\mathsf T}C .
+\]
+The matrix \(I_*\) is positive semidefinite. Symbols depending on the array
+row, including \(C\) and \(I_*\), usually have their index \(n\) suppressed.
+
+\begin{theorem}\label{thm:main}
+Suppose that \(\la(V)\to\infty\). The experiments
+\[
+ \{P_{k(h)}:h\in H\}
+ \quad\hbox{and}\quad
+ \big\{\mathcal N_d(I_*^{1/2}h,I_d):h\in H\big\}
+\]
+are asymptotically equivalent in both directions in total variation:
+there are Markov kernels in both directions, independent of \(h\), whose
+errors uniformly in \(h\in H\) tend to zero. Equivalently, the Gaussian
+experiment may be written as
+\(\{\mathcal N_d(I_*h,I_*):h\in H\}\).
+No bound on \(\max_i a_i\), no comparison of the color loads, and no
+limit for \(I_*\) are required. In the saturated case
+\(\|D^{-1/2}VD^{-1/2}\|\to0\), the Gaussian experiment simplifies to
+\(\{\mathcal N_d(h,I_d):h\in H\}\).
+\end{theorem}
+
+Here and below, all matrix comparisons are in the order of quadratic forms.
+The premise implies \(\min_j\Lambda_j\to\infty\).
+Moreover \(\left|(V^{1/2}h)_j\right|\leq
+\|h\|\sqrt{V_{jj}}\leq \|h\|\sqrt{\Lambda_j}\).
+Thus the clocks in the theorem are eventually nonnegative, and
+\(k_j(h)/\Lambda_j\to1\) uniformly on \(H\).
+
+\section{One-coordinate bounds}
+
+For \(B_i=1\), \(K_i\) is a zero-truncated Poisson of mean parameter \(a_i\).
+For \(B_i=0\), its unnormalized mass at zero is \(e^{-a_i}\), and its
+positive masses are those of \(\operatorname{Pois}(a_i)\) multiplied by
+\(r_i\). Division is by
+\(\pi_{i0}=r_i+(1-r_i)e^{-a_i}\); set
+\(\pi_{i1}=(1-r_i)(1-e^{-a_i})\).
+Conditional on \(K_i\) the vector \(N_i\) is multinomial with cell
+probabilities \(b_i\), independently of the bit.
+Let \(\mu_{ib}\), \(v_{ib}\) denote the conditional mean and variance
+of \(K_i\), and set \(G_i=\diag(b_i)-b_ib_i^{\mathsf T}\). Then
+\begin{equation}\label{eq:Wi}
+ W_i(b)=v_{ib}b_ib_i^{\mathsf T}+\mu_{ib}G_i .
+\end{equation}
+On impossible bits take the corresponding explicit conditional formulas;
+this convention does not affect any probability statement.
+
+For \(a_i\le L\) with fixed \(L\), the conditional laws give
+\[
+ \mu_{i1}\asymp_L 1,\quad v_{i1}\asymp_L a_i,\qquad
+ \mu_{i0}\asymp_L r_i a_i,\quad v_{i0}\asymp_L r_i a_i .
+\]
+For \(b=1\), the masses at \(1,2\) are bounded below by
+\(c_L,c_La_i\), respectively, and for \(b=0\) the masses at \(0,1\)
+are bounded below by \(c_L,c_L r_i a_i\).
+These pairs give the lower bounds on variances. For the upper bounds,
+the Poisson series gives
+\(\E(|K_i-1|^j\mid B_i=1)\le C_La_i\) for \(j=1,2,3\),
+and \(\E(K_i^j\mid B_i=0)\le C_Lr_i a_i\) for those same \(j\).
+In particular the third centered absolute moment of \(K_i\) is
+\(\le C_Lv_{ib}\). Equation \eqref{eq:Wi} gives
+\begin{equation}\label{eq:lowmatrix}
+ W_i(1)\asymp_L a_i\diag(b_i)+G_i,\qquad
+ W_i(0)\asymp_L r_i a_i\diag(b_i).
+\end{equation}
+For every \(x\in\R^d\) the conditional third centered moment of
+\(x^{\mathsf T}N_i\) is at most \(C_L\|x\|\,x^{\mathsf T}W_i(b)x\).
+Indeed, conditional on \(K_i\), subtract the mean \(b_i^{\mathsf T}x\)
+from each categorical draw. The sum of the draws is then bounded in absolute
+value by \(2K_i\|x\|\) and its conditional variance is \(K_i x^{\mathsf T}G_i x\).
+Use \(\E(K_i^2\mid b)\le C_L\mu_{ib}\). The other summand is
+\((K_i-\mu_{ib})b_i^{\mathsf T}x\) and has the required third moment by
+the scalar bound. The same argument for the unconditioned Poisson total
+gives the unconditioned third centered bound \(C_L\|x\|\,x^{\mathsf T}M_i x\).
+
+The high-load comparison follows from total variance. In fact
+\(\mu_{i1}=a_i/(1-e^{-a_i})\), \(\mu_{i0}=r_i a_i/\pi_{i0}\), and
+\[
+ \sigma_i^2:=\Var_Q(\mu_{iB_i})
+ =\frac{a_i^2(1-r_i)e^{-2a_i}}{(1-e^{-a_i})\pi_{i0}}
+ \le \frac{a_i^2}{e^{a_i}-1},\qquad
+ \E_Q W_i(B_i)=M_i-\sigma_i^2b_ib_i^{\mathsf T}.
+\]
+Since \(b_ib_i^{\mathsf T}\preceq\diag(b_i)\), for \(a_i\ge1\) we have
+\(\E_QW_i(B_i)\succeq cM_i\) with absolute \(c>0\). It follows that
+\begin{equation}\label{eq:highmatrix}
+ \sum_{a_i\ge1}M_i\preceq C_0 V,\qquad
+ 0\preceq\sum_{a_i>L}(M_i-\E_QW_i(B_i))\preceq C_0 Le^{-L} V
+ \quad(L\ge2).
+\end{equation}
+The bounds are independent of the eigenvalue ratios of \(V\).
+
+\section{Conditioning on the exact color totals}
+
+Define under \(Q\)
+\[
+ Z_i=N_i-T_i(B_i),\quad U=D^{-1/2}(N-\Lambda),\quad
+ W=V^{-1/2}\sum_i Z_i,\quad S=V^{-1/2}(T-\Lambda).
+\]
+Then \(\Cov_Q(U)=\Cov_Q(W)=I_d\) and \(\Cov_Q(U,W)=C\).
+Along any subsequence with \(C\to C_\infty\), the pair \((U,W)\)
+converges in distribution to a centered Gaussian with these limiting
+covariances, including when singular. To see this, fix test vectors \(s,t\).
+For \(a_i\le L\) the sum of the third absolute moments in this direction
+is \(O_L(\|D^{-1/2}s\|+\|V^{-1/2}t\|)=o(1)\), by the preceding bounds
+and the total variances. On \(a_i>L\) replace \(Z_i\) by
+\(N_i-\E_QN_i\) only in \(W\). The squared \(L^2\) error after normalization
+is at most \(C_d Le^{-L}\) by \eqref{eq:highmatrix}; here independence under
+\(Q\) and centering give additivity. The high rows after replacement are
+independent Poisson sums at the combined frequency
+\(y=D^{-1/2}s+V^{-1/2}t\). Their third-order exponent error is bounded by
+\(O(\|y\|\sum_{a_i>L}y^{\mathsf T}M_i y)=o(1)\), using both
+\(\sum_iM_i=D\) and \eqref{eq:highmatrix}. Thus the low-row Taylor
+expansion and high-row Poisson formula give a Gaussian characteristic
+function with the covariance of the replaced vector, up to \(o(1)\) for
+fixed \(L\). Cauchy--Schwarz compares that covariance to the original
+with error \(O((Le^{-L})^{1/2})\). Taking \(L\) arbitrarily large proves
+the joint limit.
+
+We need a uniform bound on the frequencies to condition on the exact
+integer totals. Write
+\(A_i(u)=\sum_j\lambda_{ij}(1-\cos u_j)\). We first give a high-row estimate
+also used in Section~\ref{sec:llt}. Put \(\theta_i(b)=Q(K_i=0\mid B_i=b)\).
+Given the bit, the vector is a mixture of zero (weight \(\theta_i\)) and
+an independent-color Poisson vector conditioned on nonzero total.
+The latter characteristic function is
+\[
+ \psi_i(u)=\frac{e^{-A_i(u)+\mathrm{i}\,\sum_j\lambda_{ij}\sin u_j}
+                         -e^{-a_i}}{1-e^{-a_i}} .
+\]
+If \(A_i(u)\le1\), writing \(D_i'=\sum_j\lambda_{ij}\sin u_j\) gives
+\((D_i')^2\le2a_i A_i(u)\).
+Consequently \(1-e^{-A_i(u)}\cos D_i'\le(1+a_i)A_i(u)\), and direct expansion gives
+\[
+ 1-|\psi_i(u)|^2=
+ \frac{1-e^{-2A_i(u)}-2e^{-a_i}(1-e^{-A_i(u)}\cos D_i')}
+ {(1-e^{-a_i})^2}\ge c A_i(u)
+\]
+for \(a_i\) above a fixed large threshold.
+For \(A_i(u)\ge1\),
+\(|\psi_i(u)|\le(e^{-A_i(u)}+e^{-a_i})/(1-e^{-a_i})\).
+Thus if \(a_i>L_0\) with \(L_0\) sufficiently large and
+\(\theta_i(b)\le e^{-a_i/4}\), the original bit-conditional
+characteristic function satisfies
+\begin{equation}\label{eq:good}
+ |\varphi_{i,b}(u)|\le e^{-c A_i(u)}
+\end{equation}
+with an absolute \(c>0\). For small \(A_i\) use the linear bound above and
+\(1-\theta_i\ge1/2\); on \(1\le A_i\le A_0\) the bound stays uniformly
+below one. For \(A_i\ge A_0\), use \(A_i\le2a_i\) to bound the mixture
+by \(5e^{-A_i/8}\), then enlarge \(A_0\).
+
+For \(v=V^{-1/2}t\) we claim, for fixed \(t\),
+\begin{equation}\label{eq:firstaxis}
+ \left|\prod_i\E_Q e^{\mathrm{i}u^{\mathsf T}N_i+
+                         \mathrm{i}v^{\mathsf T}Z_i}\right|
+ \le \exp\!\left(-c_0\sum_j\Lambda_j\sin^2(u_j/2)+C_1\|t\|^2\right)
+ \quad (u\in[-\pi,\pi]^d).
+\end{equation}
+On \(a_i\le L_0\), let \(A=u^{\mathsf T}N_i\), \(F=v^{\mathsf T}Z_i\);
+an independent primed copy gives
+\[
+ 1-|\E e^{\mathrm{i}(A+F)}|^2
+ \ge \tfrac12(1-|\E e^{\mathrm{i}A}|^2)-\Var F.
+\]
+Indeed \(2(1-|\E e^{\mathrm{i}(A+F)}|^2)=
+\E|e^{\mathrm{i}(A-A'+F-F')}-1|^2\).
+Split the difference as the change from \(e^{\mathrm{i}(A-A')}\) plus its
+difference from \(1\); use \(|z+w|^2\ge |z|^2/2-|w|^2\) and
+\(|e^{\mathrm{i}(F-F')}-1|\le|F-F'|\).
+The first term bounds \(c_{L_0}A_i(u)\) and the total variance error is
+at most \(\|t\|^2\).
+On \(a_i>L_0\), condition on \(B_i\) and take absolute values; the remaining
+frequency is \(u+v\). Here \(\E_Q\theta_i=e^{-a_i}\), so the bad-bit
+probability in \eqref{eq:good} is at most \(e^{-3a_i/4}\).
+The bit-averaged absolute value is \(\le e^{-c'A_i(u+v)}\):
+use linear decay for \(A_i\le1\), a uniform gap on bounded intervals
+above \(1\), and \(A_i\le2a_i\) to absorb the bad probability at large \(A_i\).
+The inequality
+\(\sin^2((u_j+v_j)/2)\ge\tfrac12\sin^2(u_j/2)-C_2v_j^2\)
+and \eqref{eq:highmatrix} bound the frequency shift by \(O(\|t\|^2)\).
+Taking the product proves \eqref{eq:firstaxis}.
+
+Fourier inversion on the \(N\) coordinates now yields the conditional
+limit at \(N=k(h)\). Set \(u=D^{-1/2}s\) in the inversion integral.
+Since \(|u_j|\le\pi\), \eqref{eq:firstaxis} is bounded by a constant
+depending on \(t\) times \(e^{-c\|s\|^2}\); the rescaled torus expands to
+\(\R^d\). Along any subsequence with \(C\to C_\infty\) and \(h\to h_\infty\),
+we have \(D^{-1/2}(k(h)-\Lambda)\to C_\infty h_\infty\).
+The numerator converges by the joint limit, and the rescaled denominator
+\(Q(N=k(h))\) converges to the positive standard Gaussian density there,
+by the product Poisson Stirling formula. The ratio is the characteristic
+function of the conditional Gaussian law of \(W\) given
+\(U=C_\infty h_\infty\). For example, integrating the joint Gaussian
+characteristic function in \(s\) gives mean
+\(C_\infty^{\mathsf T}C_\infty h_\infty\) and covariance
+\(I_d-C_\infty^{\mathsf T}C_\infty\) for \(W\).
+Because \(S=V^{-1/2}(k(h)-\Lambda)-W\) on this event, we conclude
+\begin{equation}\label{eq:scorelimit}
+ S\ \Longrightarrow\ \mathcal N_d(I_{*,\infty}h_\infty,I_{*,\infty})
+ \quad\hbox{under }P_{k(h)},\qquad
+ I_{*,\infty}=I_d-C_\infty^{\mathsf T}C_\infty .
+\end{equation}
+This argument also proves tightness uniformly in \(h\in H\) by compactness
+and the bound \(\|C\|\le1\).
+
+\section{The anisotropic posterior lattice limit}\label{sec:llt}
+
+We show the following assertion, uniformly for the fixed clocks in the theorem:
+\begin{equation}\label{eq:llt}
+ \sup_{\ell\in\Z^d}\left|
+ \sqrt{\det V}\,Q(N=\ell\mid B)
+ -\phi_d\!\left(V^{-1/2}(\ell-T)\right)
+ \right|\ \longrightarrow 0\quad\hbox{in }P_{k(h)}\hbox{-probability},
+\end{equation}
+where \(\phi_d\) is the standard Gaussian density. All posterior probabilities
+refer to the independent-row Poisson law \(Q\); their random values are being
+evaluated under the fixed-count experiments.
+
+\subsection*{Low-load covariance concentration}
+Fix \(L\). Uniformly on \(a_i\le L\),
+\[
+ |P_k(B_i=1)-Q(B_i=1)|=o(1)a_i(1-r_i).
+\]
+Indeed \(P_k(B_i=1)=(1-r_i)(1-\prod_j(1-p_{ij})^{k_j})\).
+Here \(\max_j p_{ij}\le L/\min_j\Lambda_j\to0\);
+the first-order exponent differs from \(-a_i\) by \(o(a_i)\) as
+\(k_j/\Lambda_j\to1\), and the sum of the quadratic errors is
+\(O(a_i L/\min_j\Lambda_j)\). This proves the stated bound.
+
+For a fixed unit vector \(y\), put \(x=V^{-1/2}y\) and
+\(d_i=x^{\mathsf T}(W_i(1)-W_i(0))x\) on the low rows.
+Then \(\max|d_i|\le C_L/\la(V)=o(1)\) and
+\(\sum_{a_i\le L}a_i(1-r_i)|d_i|\le C_L\).
+For the latter, \(a_i(1-r_i)\le C_L\min(\pi_{i0},\pi_{i1})\) and
+\(\sum_i x^{\mathsf T}\E_QW_i(B_i)x=1\).
+Hence \(\sum_{a_i\le L}x^{\mathsf T}W_i(B_i)x\) has bias \(o(1)\)
+relative to its \(Q\) mean. Its variance is at most
+\(C\sum_{a_i\le L}a_i(1-r_i)d_i^2=o(1)\).
+To prove this, use the independent color draws and the independent
+visibility coins as inputs. Replacing one draw can flip only the old
+and new coordinate bits, and a flip requires its coin to equal one.
+Their squared contributions are bounded by twice the corresponding
+\(d_i^2\); summing over draws gives \(C\sum_j k_jp_{ij}(1-r_i)d_i^2\).
+Replacing a coin has effect only on an occupied coordinate, whose
+probability is at most \(\sum_j k_jp_{ij}\), and the coin changes with
+probability at most \(2(1-r_i)\). The independent replacement variance
+bound used here follows by writing the centered function as a martingale
+sum over its independent inputs and using conditional Jensen on each
+increment (Efron--Stein). Because \(d\) is fixed, polarization proves
+concentration in normalized matrix norm.
+
+\subsection*{High-load comparison at bounded rescaled frequencies}
+For \(a_i>L\ge2\), the bit-zero probability in the fixed-clock model satisfies
+\[
+ P_k(B_i=0)\le r_i+(1-r_i)e^{-a_i/2}.
+\]
+This follows by bounding the probability of no visit by
+\(\exp(-\sum_j k_j p_{ij})\le e^{-a_i/2}\).
+Since \(\theta_i(1)=0\) and \(\theta_i(0)=e^{-a_i}/\pi_{i0}\),
+\begin{equation}\label{eq:theta}
+ \E_{P_k}\theta_i(B_i)\le e^{-a_i}+e^{-a_i/2}.
+\end{equation}
+Couple the posterior row with the independent-color Poisson row by taking
+the same Poisson draw when nonzero, repairing a zero draw by an independent
+zero-truncated draw, and then independently overwriting by zero with
+probability \(\theta_i(B_i)\). Conditional on the bit, the variance of the
+centered difference in direction \(x\) is at most
+\[
+ C(1+a_i)(e^{-a_i}+\theta_i(B_i))\,x^{\mathsf T}M_i x.
+\]
+Indeed the second moment of the Poisson draw in that direction is
+\(x^{\mathsf T}M_ix+(\lambda_{i,\cdot}^{\mathsf T}x)^2
+ \le(1+a_i)x^{\mathsf T}M_ix\); zero truncation multiplies this
+by at most \((1-e^{-a_i})^{-1}\).
+The two replacement events have probabilities \(e^{-a_i}\) and
+\(\theta_i(B_i)\), and centering each marginal only decreases the second
+moment of their difference. Independent centered row couplings and
+\eqref{eq:highmatrix}--\eqref{eq:theta} give an expected squared error
+after normalization by \(V^{-1/2}\) of at most \(C_d(1+L)e^{-L/2}\).
+Only a centered \(L^2\) approximation is used; there is no
+determinant penalty at this step.
+
+The covariance of the replacement sum is
+\(C_{B,L}=\sum_{a_i\le L}W_i(B_i)+\sum_{a_i>L}M_i\).
+The concentration above and \eqref{eq:highmatrix} give
+\[
+ V^{-1/2}C_{B,L}V^{-1/2}=I_d+O(Le^{-L})+o_{P_k}(1).
+\]
+For \(u=V^{-1/2}t\) with \(t\) bounded, the moment bounds for low
+rows give a third-order Taylor remainder \(o_{P_k}(1)\)
+for fixed \(L\) and their maximal normalized row variance tends to zero.
+The high-row Poisson sum has remainder \(O(\|V^{-1/2}t\|\|t\|^2)\)
+in its characteristic exponent. It follows, by the centered coupling
+and then taking \(L\) arbitrarily large, that the original centered
+posterior characteristic function converges in probability to
+\(e^{-\|t\|^2/2}\), uniformly on compact sets of \(t\).
+
+\subsection*{The original posterior has a controlled torus tail}
+Associate a grounded weighted graph to each posterior row with vertices
+\(0,1,\ldots,d\), with \(0\) grounded. For a low row with \(B_i=1\),
+use edges \(0j\) of weight \(a_ib_{ij}\) and edges \(j\ell\) of weight
+\(b_{ij}b_{i\ell}\); for \(B_i=0\), use only edges \(0j\) with weights
+\(r_i a_i b_{ij}\). Its quadratic form on \(u_0=0\) is comparable to
+\(W_i(B_i)\) by \eqref{eq:lowmatrix}. The original conditional modulus
+is bounded by the exponential of minus a constant times
+the weighted sum of \(\sin^2((u_j-u_\ell)/2)\) over these edges.
+For \(B_i=1\), the pairs \((e_j,e_\ell)\) of single counts contribute
+the color edges, and the pairs \((e_\ell,e_\ell+e_j)\) contribute the
+ground edges. Their mass products are at least
+\(c_L b_{ij}b_{i\ell}\) and \(c_L a_i b_{ij}b_{i\ell}^2\), respectively;
+use \(\sum_\ell b_{i\ell}^2\ge1/d\).
+For \(B_i=0\) the pairs \((0,e_j)\) give the ground edges.
+All bounds follow from the independent-difference expansion of
+\(1-|\varphi|^2\); constants absorb the finite dimension.
+For high rows satisfying \eqref{eq:good}, use edges \(0j\) of weight
+\(\lambda_{ij}\). Discard the remaining high rows. By \eqref{eq:theta},
+the expected normalized trace of the discarded \(M_i\) is at most
+\(C_d e^{-L/4}\). The total graph matrix \(L_B\) is therefore comparable
+to \(V\) on events of probability arbitrarily close to one, by first
+choosing \(L\) large and then using the concentration of \(C_{B,L}\)
+and Markov's inequality. Crucially, this graph controls the
+\emph{original} posterior characteristic function.
+
+Here is the torus estimate with no condition-number assumption.
+For any positive definite grounded graph matrix \(L'\) in fixed
+dimension, choose a maximum-product spanning tree among positive edges.
+A nontree edge cannot have weight larger than any edge in its tree path;
+replacing that edge would increase the product. Cauchy--Schwarz on
+paths and finiteness of the graph give \(L_{\rm tree}\preceq L'\preceq
+C_d L_{\rm tree}\). Every tree edge has weight at least
+\(c_d\la(L')\): use its cut, all of whose edges are no heavier,
+and test the cut with the indicator of the side not containing the root.
+The tree difference map on the torus preserves Haar measure, because its
+grounded incidence matrix is unimodular. Its determinant also gives
+\(\det L_{\rm tree}=\prod_{e}w_e\).
+Outside a fixed small cube around the origin at least one tree edge
+angle has circular distance bounded below, by the triangle inequality
+along a path to the root. Integration in tree angles, dropping nontree
+terms, bounds each full edge integral by \(O(w_e^{-1/2})\)
+and an edge integral away from zero by \(O(e^{-c_\varepsilon w_e})\).
+Thus the tail tends to zero after multiplication by \(\sqrt{\det L'}\)
+as \(\la(L')\to\infty\). Inside a cube of radius \(\pi/4\), comparison
+of the sine squares to squares gives \(e^{-c u^{\mathsf T}L'u}\).
+
+On the graph-comparability events set \(t=V^{1/2}u\). The central
+region has an integrable bound \(e^{-c_L\|t\|^2}\) and the outside
+torus tail is \(o(1)\) after the determinant normalization. The compact
+frequency convergence and posterior Fourier inversion prove
+\eqref{eq:llt}; uniformity in \(\ell\) follows because the extra phase
+has modulus one. More explicitly, for any prescribed exceptional
+probability one first fixes \(L\) so that graph comparability holds
+with that probability, then uses the fixed-\(L\) tail estimate and
+lets the central truncation in \(t\) grow. The exceptional probability
+can be arbitrarily small. This order of limits imposes no restriction
+on the divergence rate of \(\la(V)\).
+
+\section{Reconstruction of the local experiment}
+
+Let \(P_0=P_{k(0)}\). On the support of \(P_0\) the likelihood of the
+absolutely continuous part of \(P_{k(h)}\) is, by Bayes' rule,
+\[
+ L_h(B)=\frac{Q(N=k(h)\mid B)}{Q(N=k(0)\mid B)}
+              \frac{Q(N=k(0))}{Q(N=k(h))}.
+\]
+The \(P_0\)-singular mass tends to zero uniformly in \(h\):
+under \(P_{k(h)}\), the score is uniformly tight by \eqref{eq:scorelimit},
+and \eqref{eq:llt} at \(\ell=k(0)\) then implies
+\(Q(N=k(0)\mid B)>0\) with probability tending to one.
+Under \(P_0\), the same tightness and \eqref{eq:llt} show that the
+posterior ratio is
+\(\exp(h^{\mathsf T}S-\|h\|^2/2)+o_{P_0}(1)\), uniformly on \(H\).
+The product Poisson Stirling expansion gives
+\[
+ \frac{Q(N=k(0))}{Q(N=k(h))}
+ =\exp\!\left(\tfrac12 h^{\mathsf T}C^{\mathsf T}Ch\right)+o(1).
+\]
+Rounding changes the normalized coordinates by \(o(1)\), and
+\(D^{-1/2}(k(h)-\Lambda)=Ch+o(1)\) uniformly.
+Consequently
+\begin{equation}\label{eq:likelihood}
+ L_h=\exp\!\left(h^{\mathsf T}S-\tfrac12 h^{\mathsf T}I_*h\right)
+              +o_{P_0}(1).
+\end{equation}
+
+By \eqref{eq:scorelimit}, the weak distance of the baseline score law
+to \(\mathcal N_d(0,I_*)\) tends to zero. Indeed every subsequence has a
+further subsequence on which \(C\) converges and the two laws have the
+same weak limit. Couple the baseline observation \(B\) with a vector
+\(G_0\sim\mathcal N_d(0,I_*)\) such that \(\|S-G_0\|\to0\) in probability.
+One may use the coupling characterization of the Prokhorov metric, or
+match mass on a finite grid with zero limiting boundary mass on each
+convergent subsequence and refine. The construction applies also to a
+singular covariance. Conditional laws in the baseline coupling define
+the forward and reverse kernels.
+
+Write \(g_h(G_0)=\exp(h^{\mathsf T}G_0-\tfrac12 h^{\mathsf T}I_*h)\).
+We have \(\E|L_h(B)-g_h(G_0)|\to0\) uniformly on \(H\).
+To check this claim, take any subsequence \(h_n\in H\) and extract a
+further subsequence on which \(h_n\) and \(C\) converge.
+The difference converges to zero in probability by
+\eqref{eq:likelihood} and the coupling. The nonnegative \(L_{h_n}\)
+converges in distribution to the corresponding possibly constant
+lognormal variable, with mean one, while its own expectation tends
+to one by the vanishing singular mass. This gives uniform integrability
+along the subsequence by truncation at continuity levels. The Gaussian
+likelihoods have bounded second moments on \(H\), since \(I_*\preceq I_d\).
+This proves the \(L^1\) claim by the subsequence criterion.
+Tilting the joint baseline law respectively by \(L_h(B)\) or \(g_h(G_0)\)
+changes its marginals to the fixed-count law up to its singular mass
+and to \(\mathcal N_d(I_*h,I_*)\), respectively.
+The \(L^1\) bound and contraction of total variation under marginals
+give the claimed errors for both kernels, accounting separately for
+the \(o(1)\) singular mass. The full terminal symbol can be reintroduced
+by the exact conditional kernel given the bits.
+
+Finally, on the image of \(I_*\) apply the inverse square root of \(I_*\)
+to the Gaussian output and fill its kernel with independent standard
+Gaussian noise. The reverse map is multiplication by \(I_*^{1/2}\).
+These are exact kernels between the two Gaussian formulations.
+Under saturation \(I_*\to I_d\); the unit-covariance shift laws then
+converge uniformly in total variation on \(H\) to the full Gaussian shift.
+This proves Theorem~\ref{thm:main}.
+
+\section{Boundaries and context}
+
+The divergence condition cannot simply be omitted. Take one color,
+\(\Lambda=n\), \(n^2\) coordinates of equal probability, and \(r_i=0\).
+Then \(a_i=1/n\) and
+\(V=n^2(a_i-a_i^2/(e^{a_i}-1))\to 1/2\), while \(I_*\to1\).
+The clocks at \(h=0\) and \(h=1\) are both \(n\) for all large \(n\).
+They are therefore indistinguishable in the original experiment,
+whereas their proposed Gaussian laws remain separated in total variation.
+Thus even a positive bounded residual variance does not justify the
+conclusion at this scale. Conversely, an extreme nonsaturated example
+is \(r_i=1\) for all rows, where \(V=D\), \(I_*=0\), and all terminal laws
+are identical. The theorem concerns fixed \(d\) and compact local
+parameters; it makes no claim about a further magnification of directions
+in which the Gaussian information vanishes.
+
+The univariate occupancy local limit theorem of Hwang and Janson
+\cite[Theorem 2.1]{HJ} concerns a marginal occupancy number.
+Janson's conditional limit theorem \cite[Theorem 2.1]{J}
+uses row-wise identically distributed pairs. Neither result is used
+as a black box here. The local limit proved above concerns the hidden
+vector of color totals given the heterogeneous terminal observations,
+and is combined with reconstruction in both directions.
+
+\begin{thebibliography}{9}
+\bibitem{HJ} H.-K. Hwang and S. Janson, Local limit theorems for finite and
+infinite urn models, \emph{Ann. Probab.} \textbf{36} (2008), 992--1022.
+\href{https://doi.org/10.1214/07-AOP350}{doi:10.1214/07-AOP350}.
+\bibitem{J} S. Janson, Moment convergence in conditional limit theorems,
+\emph{J. Appl. Probab.} \textbf{38} (2001), 421--437.
+\href{https://doi.org/10.1239/jap/996986753}{doi:10.1239/jap/996986753}.
+\end{thebibliography}
+
+\medskip
+\noindent AI tools used: ChatGPT
+\end{document}
+

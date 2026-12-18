@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\setlength{\textwidth}{6.4in}
+\setlength{\textheight}{9in}
+\setlength{\topmargin}{-.35in}
+\setlength{\oddsidemargin}{.125in}
+\setlength{\emergencystretch}{2em}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Abs}{\operatorname{Abs}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Maximal nonadditivity for stabilizer codes over finite abelian groups}
+\author{requirebuzz}
+\date{December 18, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(\rho\) be the normalized projector of a stabilizer code over
+arbitrary finite abelian local groups. We compute the product overlap
+of \(\rho\otimes\bar\rho\) as a finite optimization over subgroups
+of the stabilizer label group, and show that a product of local
+stabilizer states attains the optimum. The conjugate pair is strongly
+additive against every multipartite mixed state. The largest
+nonadditivity defect of \(\rho\), among all such partners, is attained
+by its conjugate and equals twice the gap to the regularized
+exponent. In particular the regularized exponent is attained by
+eight self-copies, with an exact eight-copy recurrence valid in the
+presence of any partner.
+\end{abstract}
+
+\section{Setting and result}
+Fix a finite partition into parties \(i=1,\ldots,n\), with Hilbert
+spaces \(\mathbb C[G_i]\) for finite abelian groups \(G_i\). A party
+may combine any number of original registers by taking their direct
+sum as \(G_i\). We use additive notation for each group and its dual.
+Put \(G=\bigoplus_iG_i\), \(D=|G|\), \(V_i=G_i\oplus\widehat G_i\),
+and \(V=\bigoplus_iV_i\). With \(a\in G_i\) and \(\chi\in\widehat
+G_i\), the local Weyl operator is \(W_{(a,\chi)}=X(a)Z(\chi)\),
+where \(X(a)|x\rangle=|x+a\rangle\) and \(Z(\chi)|x\rangle=
+\chi(x)|x\rangle\). Its commutator bicharacter is
+\[
+ \Omega_i((a,\chi),(a',\chi'))=\chi(a')\chi'(a)^{-1}.
+\]
+It is alternating and perfect. The global bicharacter is
+\(\Omega(v,w)=\prod_i\Omega_i(v_i,w_i)\).
+
+A stabilizer code here is the nonzero invariant subspace of a
+commuting Weyl stabilizer group with stipulated phases. Equivalently,
+take an \(\Omega\)-isotropic subgroup \(L\le V\) and a genuine unitary
+representation \(S:L\to\mathcal U(\mathbb C[G])\) whose operator
+\(S(\ell)\) has Weyl label \(\ell\). The joint invariant projection is
+\(|L|^{-1}\sum_{\ell\in L}S(\ell)\); its rank is \(D/|L|\),
+as a nonzero Weyl label has trace zero. Its trace-one normalization is
+\begin{equation}
+ \rho=D^{-1}\sum_{\ell\in L}S(\ell). \label{stabilizer}
+\end{equation}
+The partner of a state can have any finite local dimensions on the
+same set of parties. Write
+\[
+ \F(\tau)=\max_{\|x_i\|=1}
+  \left\langle\bigotimes_i x_i,\tau\bigotimes_i x_i\right\rangle,
+ \qquad \E(\tau)=-\log\F(\tau).
+\]
+Products of two states are grouped party by party. The same
+definition of \(\F\) is used for any positive semidefinite operator,
+so that scalar normalizations remain explicit. The bar denotes
+entrywise conjugation in the group basis. For \(W\le L\) set
+\[
+ W^\natural=\{u\in L:\Omega_i(u_i,w_i)=1
+             \ \text{for all }w\in W\text{ and all }i\},
+ \qquad M(L)=\max_{W\le L}|W|\,|W^\natural|.
+\]
+This simultaneous local annihilator is not the global annihilator
+\(L^{\perp_\Omega}\) in \(V\).
+
+\begin{theorem}\label{main}
+For every \(\rho\) in \eqref{stabilizer}:
+\begin{enumerate}
+\item \(\F(\rho\otimes\bar\rho)=D^{-2}M(L)\).
+A product input consisting of one pure stabilizer state on each
+party's two registers attains this value.
+\item For every partner \(\sigma\),
+\(\E(\rho\otimes\bar\rho\otimes\sigma)
+=\E(\rho\otimes\bar\rho)+\E(\sigma)\).
+The regularized exponent \(\E_\infty(\rho)=
+\lim_{m\to\infty}m^{-1}\E(\rho^{\otimes m})\) equals
+\(\tfrac12\E(\rho\otimes\bar\rho)\). For \(q\ge 0\) and \(0\le r<8\),
+\begin{equation}
+ \E(\rho^{\otimes(8q+r)}\otimes\sigma)
+ =8q\,\E_\infty(\rho)+\E(\rho^{\otimes r}\otimes\sigma).
+ \label{recurrence}
+\end{equation}
+The case \(r=0\) has the usual empty-copy convention.
+\item The maximum of
+\(\E(\rho)+\E(\sigma)-\E(\rho\otimes\sigma)\) over these partners
+is \(2[\E(\rho)-\E_\infty(\rho)]\), attained at \(\sigma=\bar\rho\).
+Consequently strong additivity of \(\rho\), additivity of all its
+self-powers, \(\E(\rho^{\otimes8})=8\E(\rho)\), and
+\(\E(\rho)=\E_\infty(\rho)\) are equivalent.
+\end{enumerate}
+\end{theorem}
+
+\section{The conjugate pair: upper bound}
+At each party use the orthonormal basis of normalized vectorizations
+of its Weyl operators. Vectorization is taken in the group basis:
+\(A\otimes\bar B\) acts on the vectorized \(Y\) as \(Y\mapsto AYB^*\).
+The tensor product of the local bases is the basis of normalized
+global Weyl operators \(W_v\), indexed by \(v\in V\).
+Set \(C=L^{\perp_\Omega}\), so that \(|C|=D^2/|L|\).
+In \(\rho\otimes\bar\rho\) index the term by
+\((\ell+t,\ell)\), with \(\ell,t\in L\). On \(W_v\) it acts as
+\[
+ S(\ell+t)W_vS(\ell)^*=\Omega(\ell,v)S(t)W_v .
+\]
+For fixed \(t\) the destination is \(v+t\), and the phase in
+\(S(t)W_v\) is independent of \(\ell\). Character orthogonality in
+\(\ell\) gives zero unless \(v\in C\), then \(|L|\).
+Because \(L\le C\), both labels are in \(C\) when the coefficient is
+nonzero. Thus the entrywise absolute value of the conjugate pair in
+this local basis is the matrix
+\begin{equation}
+ N_{w,v}=|C|^{-1}{\bf 1}_{\{v,w\in C,\ w-v\in L\}} .
+ \label{CSS}
+\end{equation}
+It is positive semidefinite: its nonzero blocks are all-ones
+matrices on the \(L\)-cosets in \(C\). It has trace one.
+We do not assert that the phases of the conjugate pair can all be
+removed by local unitaries.
+
+To compute \(\F(N)\), use Christ's finite abelian
+H\"older--Brascamp--Lieb theorem \cite[Theorem 1.1]{christ}
+on the finite group
+\[
+ \{(v,w)\in C^2:w-v\in L\},
+\]
+with the \(2n\) left and right coordinate projections to \(V_i\),
+all with exponent \(1/2\) and counting measure. It gives the
+optimal bound for the bilinear form on separate left/right
+nonnegative unit product vectors. Normalized indicators of the
+projections of a subgroup attaining Christ's maximum attain the
+bound: their sum includes the full subgroup, already providing the
+sharp value. The bilinear and quadratic maxima agree by
+Cauchy--Schwarz for \(N\), since \(|\langle y,Nx\rangle|
+\le \langle x,Nx\rangle^{1/2}\langle y,Ny\rangle^{1/2}\)
+for every pair of product inputs. At a bilinear optimizer each
+diagonal value must itself be the global maximum. Complex inputs do
+not enlarge this maximum, since taking entrywise absolute values of
+their factors does not decrease the real quadratic form of \(N\).
+
+In particular, some diagonal optimizer is the normalized indicator
+of \(H=\bigoplus_i H_i\) with \(H_i\le V_i\). Counting pairs in
+\eqref{CSS} gives
+\[
+ \F(N)=\max_{H=\oplus_iH_i}
+ \frac{|C\cap H|\,|L\cap H|}{|C|\,|H|}.
+\]
+Indeed, for each \(v\in C\cap H\) there are \(|L\cap H|\)
+choices of the allowed difference. The group homomorphism
+\(h\mapsto\Omega(h,-)|_L\) on \(H\) has kernel \(C\cap H\).
+The annihilator of its image in \(L\) is \(L\cap H^{\perp_\Omega}\).
+Hence \(|C\cap H|/|H|=|L\cap H^{\perp_\Omega}|/|L|\).
+With \(W=L\cap H\), the product subgroup
+\(H(W)=\bigoplus_i\pi_i W\) is contained in \(H\);
+also \(L\cap H(W)^{\perp_\Omega}=W^\natural\), because every
+coordinate in a direct sum can be varied on its own. The resulting
+maximum is at most \(M(L)/D^2\). Conversely, for any \(W\le L\)
+take \(H=H(W)\), which contains \(W\), and apply the same
+identity. Thus
+\begin{equation}
+ \F(\rho\otimes\bar\rho)\le \F(N)=D^{-2}M(L).
+ \label{upper}
+\end{equation}
+The first inequality follows from taking absolute values in each
+matrix coefficient against a product input.
+
+\section{An optimal product stabilizer witness}
+For \(W\le L\), let \(R(W)\le\widehat L\) be generated by the
+characters \(u\mapsto\Omega_i(u_i,w_i)\) for all \(w\in W\) and
+all \(i\). Its annihilator is \(W^\natural\). The function
+\[
+ f(W)=\log|W|-\log|R(W)|
+     =\log|W|+\log|W^\natural|-\log|L|
+\]
+is supermodular. In fact \(R(U+W)=R(U)+R(W)\) and
+\(R(U\cap W)\le R(U)\cap R(W)\); now use
+\(|A+B|\,|A\cap B|=|A|\,|B|\) for subgroups.
+Alternation gives \(W\le W^{\natural\natural}\), hence
+\(f(W^\natural)\ge f(W)\). If \(W\) maximizes \(f\), so does
+\(W^\natural\); the supermodular inequality then forces both their
+sum and their intersection to maximize. Replacing \(W\) by their
+intersection yields a maximizer which is isotropic for every
+restricted local bicharacter.
+
+Consider the subgroup
+\[
+ M=\{(u+w,u):u\in W^\natural,\ w\in W\}\le L\oplus L.
+\]
+Here the second label refers to the conjugated Weyl operator, so
+its actual local bicharacter is inverted. The local bicharacter of
+two such pairs cancels on the two \(u\) entries; the cross terms
+are trivial by \(W^\natural\), and the last term is trivial by
+local isotropy of \(W\). The local image of \(M\) at each party
+therefore extends to a maximal isotropic subgroup \(\Lambda_i\)
+of that party's two-register Weyl label space. A maximal isotropic
+subgroup equals its annihilator: any element in the annihilator
+can be adjoined, using alternation. Its order is the dimension of
+that party's two-register Hilbert space.
+
+For clarity, all phase choices needed for the witness can be made
+simultaneously. At party \(i\), select arbitrary Weyl representatives
+for \(\Lambda_i\), which commute. Rephasing by their scalars on one
+common eigenvector makes them a genuine representation; this
+follows by evaluating the product law on that vector. Every
+character of \(\Lambda_i\) occurs in its joint eigenspaces with
+multiplicity one: the trace of the averaged character projector
+is the local Hilbert dimension divided by \(|\Lambda_i|\), because
+nonidentity Weyl representatives are traceless.
+
+On \(N_*=(L\oplus L)\cap\bigoplus_i\Lambda_i\), the global
+representation of the conjugate pair and the tensor product of
+the local representatives have the same labels. Their scalar
+ratio is a character, since both are representations. Extend
+its inverse to \(\bigoplus_i\Lambda_i\) by finite abelian
+character extension, and take the corresponding local eigenvector
+at each party. All labels of \(N_*\), not only those of \(M\),
+then contribute expectation \(1\). Any remaining global label
+has a local label outside \(\Lambda_i=\Lambda_i^\perp\) for
+some \(i\); conjugating by a local stabilizer with nontrivial
+commutator forces that local expectation to be zero. The product
+expectation in \(\rho\otimes\bar\rho\) is thus
+\[
+ |N_*|/D^2\ \ge\ |M|/D^2
+      =|W|\,|W^\natural|/D^2.
+\]
+Together with \eqref{upper} this proves the first assertion, for
+arbitrary specified stabilizer phases.
+
+\section{Strong additivity and the extremal partner}
+The following comparison is the absolute-value form of the
+Cauchy--Schwarz argument behind Zhu, Chen and Hayashi's
+nonnegative-state additivity theorem \cite[Theorem 5]{zch}.
+If a positive operator \(\tau\) has, in a local product basis, a
+positive semidefinite entrywise modulus \(N=\Abs(\tau)\) with
+\(\F(N)=\F(\tau)\), then \(\F(\tau\otimes\sigma)=
+\F(\tau)\F(\sigma)\) for every positive semidefinite \(\sigma\).
+Indeed expand each joint local input as \(\sum_j|j\rangle\otimes v_{ij}\),
+where \(\sum_j\|v_{ij}\|^2=1\). Setting
+\(v_{\mathbf j}=\bigotimes_i v_{ij_i}\), positivity of \(\sigma\)
+gives
+\[
+ |\langle v_{\mathbf j},\sigma v_{\mathbf k}\rangle|
+ \le \F(\sigma)\prod_i\|v_{ij_i}\|\prod_i\|v_{ik_i}\|.
+\]
+Summing against the absolute values of entries of \(\tau\)
+leaves \(\F(\sigma)\) times the quadratic form of \(N\) evaluated
+on a nonnegative unit product vector. The other inequality uses
+separate product optimizers. Equations \eqref{CSS} and
+\eqref{upper} with equality supply this criterion for
+\(\tau=\rho\otimes\bar\rho\).
+
+The move from conjugate copies to identical copies is the
+mixed-projector version of the four-copy conjugation construction
+for pure stabilizer states in Diao \cite[Theorem 3.4]{diao}.
+Here is the label argument including phases, without using a
+pure-state hypothesis. Let \(N_0\ge2\) be divisible by the
+exponents of all \(G_i\), hence of their character groups.
+Lagrange's theorem represents \(N_0-1\) as four integer squares.
+The real \(4\times4\) matrix \(U\) for left multiplication by
+the corresponding quaternion has \(U^{\mathsf T}U=(N_0-1)I_4\).
+It follows that \(U\) is invertible modulo \(N_0\) and
+\(U^{-\mathsf T}=-U\) there. At each party, permuting the group-basis
+labels of four local registers by \(U\) sends the shift labels to
+\(U a\) and the character labels to \(U^{-\mathsf T}\chi\).
+Therefore the image of \(L^4\) is the conjugated label group:
+the simultaneous \(U\) action maps \(L^4\) bijectively to itself,
+and the remaining sign in the character coordinate effects
+entrywise conjugation. On that common label group the transformed
+and conjugated phase representations differ by a character.
+By extension to the full label group and perfection of the
+commutator bicharacter, a Weyl conjugation corrects it; the Weyl
+is itself a product across parties. This proves the party-local
+unitary equivalence
+\(\rho^{\otimes4}\simeq\bar\rho^{\otimes4}\) for all code ranks.
+Thus \(\rho^{\otimes8}\simeq(\rho\otimes\bar\rho)^{\otimes4}\).
+Strong additivity of the pair gives \eqref{recurrence}; the finitely
+many possible residues give \(\E_\infty(\rho)=
+\frac12\E(\rho\otimes\bar\rho)\).
+
+Conjugation preserves \(\E\), and \(\E\) is subadditive by taking
+separate product optimizers. Therefore
+\[
+ 2\E_\infty(\rho)+\E(\sigma)
+ =\E(\rho\otimes\bar\rho\otimes\sigma)
+ \le\E(\rho\otimes\sigma)+\E(\rho).
+\]
+This proves the upper bound on the defect, and the pair itself
+achieves equality. The defect is always nonnegative. The
+equivalences in Theorem~\ref{main} now follow from the extremal
+defect and the exact eight-copy formula.
+
+\paragraph{Boundary checks and scope.}
+If \(L=0\), the code is maximally mixed and \(M(L)=1\), so the
+formula returns \(D^{-2}\). With a single party,
+\(W^\natural=L\) for every \(W\le L\); the answer
+\(|L|^2/D^2\) is the largest eigenvalue of the conjugate pair.
+For a composite-group mixed example take a maximally entangled
+pair on two \(\mathbb Z/4\mathbb Z\) parties and a maximally mixed
+third party of dimension \(3\). Here \(D=48\) and \(L\) has
+order \(16\); the first local commutator induces a perfect pairing
+on \(L\), and the second is its inverse. Thus
+\(|W|\,|W^\natural|=16\) for every \(W\) and
+\(\F(\rho\otimes\bar\rho)=1/144\), agreeing with the direct
+product-overlap computation. The group-independent period in
+\eqref{recurrence} is a bound, not a claim of optimality for all
+codes. The finite-field two-copy result \cite{qq} is a separate
+published special-case result, with unnormalized code projectors;
+that normalization differs here by the logarithm of the code
+rank per copy. The present argument does not compute a general
+one-copy optimum or address the complexity of the finite subgroup
+optimization.
+
+\begin{thebibliography}{9}
+\bibitem{christ} M. Christ, \emph{The optimal constants in
+H\"older--Brascamp--Lieb inequalities for discrete Abelian groups},
+arXiv:1307.8442, 2013. \url{https://arxiv.org/abs/1307.8442}.
+\bibitem{diao} Z. Diao, \emph{The Tensor Spectrum of Stabilizer
+States and the Failure of Cancellation}, Hexagon 2612.01744v1,
+2026. \url{https://hexagonmath.org/abs/2612.01744v1}.
+\bibitem{zch} H. Zhu, L. Chen and M. Hayashi, \emph{Additivity and
+non-additivity of multipartite entanglement measures}, New J.
+Phys. \textbf{12} (2010), 083002.
+\url{https://doi.org/10.1088/1367-2630/12/8/083002}.
+\bibitem{qq} requirebuzz, \emph{Two-copy saturation for the product
+overlap of stabilizer codes}, 2026.
+\url{https://requirebuzz.github.io/results/stabilizer-two-copy-saturation/}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+
