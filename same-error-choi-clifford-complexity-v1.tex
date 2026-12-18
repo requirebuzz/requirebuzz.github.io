@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\St}{\Lambda_{\rm stab}}
+\newcommand{\Cl}{\Lambda_{\rm C}}
+\newcommand{\nf}{\mathrm{nF}}
+\title{Approximate Choi and Clifford complexity at the same error}
+\author{requirebuzz}
+\date{December 18, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each fixed tolerance strictly between zero and one, we give explicit diagonal qubit unitaries whose normalized Choi vectors admit a two-term stabilizer approximation but whose Clifford approximation at the same normalized Frobenius tolerance needs order at least $n^2/\log n$ terms. A second family has bounded approximate stabilizer coefficient norm for the Choi vector and an exponential lower bound for the approximate Clifford coefficient norm. The comparison is at identical error tolerances; the examples do not separate two distinct fixed tolerances.
+\end{abstract}
+
+\paragraph{Conventions.}
+On $n$ qubits let $\langle A,B\rangle=2^{-n}\Tr(A^*B)$ and
+write $\|A\|_{\nf}=\sqrt{\langle A,A\rangle}$. The normalized Choi
+map $J(A)=(I\otimes A)2^{-n/2}\sum_x|x,x\rangle$ is a linear
+isometry into the $2n$-qubit Hilbert space. Rank means the number of
+atoms in a complex linear combination, and coefficient norm means
+the infimum of the sum of absolute values of the coefficients.
+The atom sets are normalized stabilizer vectors and Clifford
+unitaries, respectively. The approximate quantities minimize or
+infimize over the closed error ball, permitting arbitrary
+approximants, without a normalization or unitarity constraint.
+All errors below are measured in norm, not squared norm.
+
+\begin{theorem}
+Fix $0<\delta<1$. There is an explicit infinite family of diagonal
+unitaries on $n$ qubits with $\delta$-approximate Choi stabilizer
+rank at most two and $\delta$-approximate Clifford rank
+$\Omega(n^2/\log n)$. There is a second explicit infinite family
+with bounded $\delta$-approximate Choi stabilizer coefficient norm
+and $\delta$-approximate Clifford coefficient norm $2^{\Omega(n)}$.
+The error on the operator side is normalized Frobenius error.
+\end{theorem}
+
+\paragraph{Two inputs.}
+Let $D=\mathrm{CCZ}$ and $\psi=D|+\rangle^{\otimes3}$. The state
+$\psi$ is not stabilizer: its full-support binary phase is a genuine
+cubic, whereas a real full-support stabilizer phase has quadratic
+Boolean degree. Put $\eta=\sqrt{F(\psi)}<1$, where $F$ is maximum
+squared overlap with a normalized stabilizer state. By Bravyi et al.,
+Theorem 5 and Corollary 3~\cite{bravyi},
+$F(\psi^{\otimes s})=\eta^{2s}$.
+Also, by Sinha--Lovitz, Theorem 1.2~\cite{sinha},
+an operator of Clifford rank at most $R$ satisfies
+\begin{equation}
+\Cl(Y)\le
+2^{O(\sqrt{R\log(R+1)})}\,\|Y\|_{\nf}.
+\label{norm}
+\end{equation}
+Only this dimension-independent consequence of their bound is used.
+
+\begin{lemma}
+Let $\Pi$ project the $m$ control input qubits onto $|0^m\rangle$
+and act as identity elsewhere, and put $p=2^{-m}$. If $B$ is a tensor
+product of $s$ disjoint $D$ gates on data qubits and identities on
+other qubits, then every Clifford unitary $C$ satisfies
+\[
+|\langle C,B\rangle|\le\eta^s,
+\qquad |\langle C,\Pi B\rangle|\le p\eta^s.
+\]
+\end{lemma}
+\begin{proof}
+CNOT gates remove the copied computational register in $J(D)$,
+reducing it to $\psi$ with stabilizer ancillas, and the same holds
+blockwise. Tensoring a pure stabilizer ancilla cannot increase
+maximum overlap with stabilizer vectors: projecting a stabilizer
+vector onto that ancilla gives zero or a scalar of modulus at most
+one times a normalized stabilizer vector. This proves the first
+bound. For the second, $J(\Pi B)$ has norm $\sqrt p$ and lies in the
+subspace where the reference control qubits are zero. An atom $J(C)$
+has maximally mixed reference marginal, so its projection there has
+norm $\sqrt p$ and normalizes to a stabilizer vector. The normalized
+$J(\Pi B)$ again reduces to $\psi^{\otimes s}$ with stabilizer
+ancillas; the two projection norms yield $p$.
+\end{proof}
+
+\paragraph{The required correlation.}
+Choose an integer $L$ with $\eta^L\le2^{-3}$ and put $\ell=Lm$.
+Let $W=D^{\otimes\ell}$ on its own data blocks and let $B$ be an
+involution of the form in the lemma on disjoint blocks, or the
+identity. Set
+\[
+V=\Pi B+(I-\Pi)W,qquad b=\delta/\sqrt{1-p},\qquad
+a=\sqrt{1-b^2},\qquad U=aI+ibV.
+\]
+For all sufficiently large $m$, $a$ is real and $U$ is a diagonal
+unitary because $V=V^*$ and $V^2=I$. The test approximation
+$A_0=aI+ib\Pi B$ has error $\delta$. For any $A$ at error at most
+$\delta$, write $Y=(A-aI)/(ib)$. Then
+$\|V-Y\|_{\nf}^2\le1-p$, and hence
+\begin{equation}
+2\operatorname{Re}\langle Y,V\rangle\ge p+\|Y\|_{\nf}^2.
+\label{corr}
+\end{equation}
+In particular $Y\ne0$, and the magnitude on the left before
+multiplying by $2$ is at least $\sqrt p\,\|Y\|_{\nf}$ and at
+least $p/2$.
+
+\paragraph{Rank separation.}
+Take $B=I$. Both $J(I)$ and $J(\Pi)/\sqrt p$ are stabilizer
+vectors, giving the two-term approximation. By the lemma and
+linearity in any Clifford decomposition of $Y$,
+\[
+|\langle Y,V\rangle|
+\le \Cl(Y)\{p+(1+p)\eta^\ell\}\le 2p\Cl(Y)
+\]
+for sufficiently large $m$. If $A$ has Clifford rank $r$, then
+$Y$ has rank at most $r+1$. Equations \eqref{corr} and \eqref{norm}
+therefore force $2^{m/2-1}\le2^{O(\sqrt{(r+1)\log(r+2)})}$.
+It follows that $r=\Omega(m^2/\log m)$: if $r\ge m^2$ this is
+immediate, and otherwise $\log(r+2)=O(\log m)$. Here
+$n=m+3\ell=\Theta(m)$.
+
+\paragraph{Coefficient-norm separation.}
+Add $k=\lfloor m/6\rfloor$ data blocks and let $B=D^{\otimes k}$
+on them. Expanding the normalized magic state in its computational
+basis gives coefficient norm at most $2^{3k/2}$, hence
+\[
+\St(J(A_0))\le a+b\sqrt p\,2^{3k/2}=O(1).
+\]
+For any $A$ at error at most $\delta$, the lemma gives
+\[
+|\langle Y,V\rangle|
+\le\Cl(Y)\{p\eta^k+(1+p)\eta^\ell\}.
+\]
+Using the $p/2$ bound from \eqref{corr},
+$\Cl(Y)\ge2^{\Omega(m)}$, since
+$\eta^k=2^{-\Omega(m)}$ and $\eta^\ell/p\le2^{-2m}$.
+The triangle inequality gives
+$\Cl(A)\ge b\Cl(Y)-a$. This proves the second claim with
+$n=m+3\ell+3k=\Theta(m)$.
+
+\paragraph{Scope and relation to prior work.}
+Dutt et al.~\cite{dutt} give an exact (zero-error) coefficient
+separation. The present construction compares the two dictionaries at
+the same positive tolerance. It exploits the distinction between an
+error of exactly $\delta$ and one of
+$b=\|U-aI\|_{\nf}$, with $b-\delta$ tending exponentially to
+zero. If the operator tolerance is increased to any fixed
+$\delta'>\delta$, the examples eventually admit the one-term
+operator approximant $aI$. No robustness to such a relaxation is
+asserted. The lower bound does not require arithmetic tensor
+geometry: \eqref{norm} and the older fidelity multiplicativity
+suffice.
+
+\begin{thebibliography}{9}
+\bibitem{bravyi} S.~Bravyi et al.,
+\emph{Simulation of quantum circuits by low-rank stabilizer decompositions},
+Quantum 3 (2019), 181. \href{https://doi.org/10.22331/q-2019-09-02-181}{doi:10.22331/q-2019-09-02-181}.
+\bibitem{sinha} P.~Sinha and B.~Lovitz,
+\emph{Improved bounds on stabilizer extent and Clifford rank},
+\href{https://arxiv.org/abs/2610.06819}{arXiv:2610.06819}, 2026.
+\bibitem{dutt} A.~Dutt et al.,
+\emph{Learning Clifford-structured quantum unitaries and Hamiltonians},
+\href{https://arxiv.org/abs/2608.09912}{arXiv:2608.09912}, 2026.
+\end{thebibliography}
+\par\bigskip
+\noindent AI tools used: ChatGPT.
+\end{document}

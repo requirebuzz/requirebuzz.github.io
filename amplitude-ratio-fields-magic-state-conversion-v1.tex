@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\title{Amplitude-ratio fields and exact postselected magic-state conversion}
+\author{requirebuzz}
+\date{Preprint draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify finite-copy, positive-probability conversion of a known pure
+nonstabilizer state by stabilizer operations, for multiqubit inputs and
+single-qudit inputs of odd prime dimension. A pure target of arbitrary width
+over the same local dimension is reachable exactly when its amplitude-ratio
+field is contained in that of the input. If a chosen pure catalyst need only
+be returned on success, the degree of the compositum over the input field
+determines exactly how many catalyst qudits are necessary and sufficient.
+The classification is existential and makes no efficiency claim.
+\end{abstract}
+
+\section{Model and statement}
+Fix a prime $p$. Allowed operations are Clifford unitaries, stabilizer
+ancillas, Pauli measurements with classical control, and postselection on
+a finite branch of positive probability. All physical systems use the
+same local dimension $p$. Discarding systems is permitted; no approximation
+or limiting operation is allowed. Write $\omega=e^{2\pi i/p}$ and set
+$k=\mathbb Q(i)$ for $p=2$, and $k=\mathbb Q(\omega)$ otherwise. For a
+nonzero vector $v$ with computational coordinates $v_j$, put
+$K(v)=k(v_j/v_a:j)$ using any $v_a\ne0$. Changing the pivot or rescaling
+$v$ leaves this subfield of $\mathbb C$ unchanged.
+
+\begin{theorem}\label{t:main}
+Let $\psi$ be a known pure nonstabilizer state on any number of qubits if
+$p=2$, or on one qudit if $p$ is odd. Let $\phi$ be any finite-width pure
+target, and let $K=K(\psi)$ and $L=K K(\phi)$, the compositum inside
+$\mathbb C$.
+\begin{enumerate}
+\item Some finite number of copies of $\psi$ gives $\phi$ exactly on a
+successful branch if and only if $K(\phi)\subseteq K$.
+\item With a freely chosen finite pure catalyst $\kappa$ required back
+unchanged and in product with $\phi$ on success, a conversion exists if and
+only if $r=[L:K]$ is finite. The least number of catalyst qudits is then
+$\lceil\log_p r\rceil$ (zero when $r=1$).
+\end{enumerate}
+\end{theorem}
+There is no restriction on the catalyst's amplitudes, ancillary stabilizer
+space, or finite number of copies. There is no guarantee about failure
+branches. Neither the optimal success probability nor optimal copy complexity
+is asserted. In particular this is not a deterministic reusable-catalyst
+theorem.
+
+\section{A subset-state primitive}
+\begin{lemma}\label{l:subset}
+From fresh copies of $\psi$ as above, any nonempty
+$T\subseteq\Fp^m$, $m\ge1$, admits a positive-probability branch producing
+$\sum_{t\in T}\ket t$ up to a scalar.
+\end{lemma}
+\begin{proof}
+For a multiqubit input use the exact reduction to a pure non-Pauli
+single-qubit state in Reichardt~\cite[Sec.~1.2, preceding Cor.~2]{reichardt}
+on fresh copies. Only this preliminary primitive uses the reduction: the
+original input, with its full field $K$, remains available afterward.
+We can therefore start with a pure one-qudit nonstabilizer. Some Pauli
+eigenbasis has a nonuniform distribution: otherwise all nonidentity Pauli
+expectations vanish by Fourier inversion, contradicting purity since these
+operators span the traceless matrices. Such a basis is a Clifford image of
+the computational basis, and the distribution cannot be a point mass.
+
+First suppose its amplitudes $f(x)$ all are nonzero. Prepare uniform
+registers $x\in\Fp$, $y\in\Fp^m$ and fresh $f$-states. For every
+$t\in T$, $b\in\Fp^m$, impose the equality between a separate input index and
+$x+b\cdot(y-t)$ by subtracting this affine form and postselecting the
+resulting index on zero. These are Clifford affine operations on basis labels.
+Postselect $x$ on a Fourier bra. The resulting coefficient at $y$, up to a
+global nonzero normalization, is
+\[
+  \sum_{x\in\Fp}\omega^{ux}
+        \prod_{t\in T}\prod_{b\in\Fp^m} f\bigl(x+b\cdot(y-t)\bigr).
+\]
+If $y\notin T$ each inner multiset visits every label $p^{m-1}$ times, so
+the expression is zero for $u\ne0$. If $y\in T$ it equals
+\[
+ \left(\prod_{z\in\Fp}f(z)\right)^{(|T|-1)p^{m-1}}
+       \sum_x\omega^{ux} f(x)^{p^m}.
+\]
+Some nonzero $u$ works by Fourier inversion since $|f(x)|$ is nonconstant.
+
+It remains to arrange full support when $2\le |S|<p$,
+$S=\{x:f(x)\ne0\}$ (necessarily $p$ odd). For each $t\notin\{0,1\}$,
+there are $a,b\in S$ with $(1-t)a+tb\notin S$. Otherwise every affine
+bijection $h_a(z)=(1-t)a+tz$ with $a\in S$ would preserve $S$ by finiteness.
+The composition $h_a h_{a'}^{-1}$ would preserve $S$ and translate it by
+$(1-t)(a-a')\ne0$ for $a\ne a'$, impossible in the additive group of prime
+order. Choose $\ell_t(y)=a+(b-a)y$ for these witnesses. The same
+affine-index operation prepares amplitudes
+$\prod_{t\notin\{0,1\}} f(\ell_t(y)) f(\ell_t(1-y))$.
+They agree and are nonzero at $0,1$, and vanish elsewhere. A Fourier
+transform now gives amplitudes proportional to $1+\omega^x$, full support and
+nonuniform in modulus for odd $p$. Repeat this preparation on disjoint
+copies as needed and apply the previous paragraph. All chosen branches have
+nonzero resulting vector and hence positive probability.
+\end{proof}
+
+\section{Fields of implementable tensors}
+A fine-grained stabilizer branch has matrix entries in $k$ up to one
+common scalar. Indeed the prime-dimensional Clifford generators are Fourier,
+quadratic phase (qubit $S$), Pauli displacements and modular controlled
+addition. The Fourier normalization is global. Pauli spectral projectors
+are character sums in $k$, using Hermitian Pauli representatives for
+qubits. Ancilla preparation and computational projections have the same
+property. Discarded outputs can be measured in the computational basis:
+a nonzero component of a pure reduced output still gives that same pure
+output. Thus it suffices to reason about individual Kraus matrices even if
+a protocol declares several outcomes successful.
+
+Conversely every projective finite tensor over $k$ can be prepared on an
+additional block using Lemma~\ref{l:subset}. Clear a common rational
+denominator in its power basis. For odd $p$ represent each entry as a sum
+of roots of unity with nonnegative multiplicities: replace $-\omega^j$
+by $\sum_{h\ne j}\omega^h$. For qubits use $i^j$ and
+$-i^j=i^{j+2}$. At each output label give the terms distinct auxiliary
+labels consisting of a phase index and a multiplicity counter. Form their
+uniform subset state, multiply by the indicated phase (qudit $Z$; for
+qubits write $j=b_0+2b_1$ and apply $S$ and $Z$), and project all auxiliary
+labels onto uniform bras. This sums exactly the desired entries with one
+common scale. Zero entries have no labels.
+
+More generally, every nonzero finite tensor $B$ over $K$ can be prepared
+up to scale. Its entries are rational functions in the original input ratios
+$\psi_j/\psi_a$ with denominators nonzero there. Clear one common denominator
+at that point, then homogenize all polynomials to a common degree $n$ using
+$\psi_a$. The entries are projectively
+$\sum_I A_{x,I}\psi_{i_1}\cdots\psi_{i_n}$ with $A_{x,I}\in k$.
+Prepare the tensor $A$ by the construction just given and contract its
+$I$-indices against $n$ unaltered copies of $\psi$ using maximally
+entangled stabilizer bras. The computational Bell bra contracts
+bilinearly, without conjugating either input vector's coordinates. The
+output is nonzero by construction. Applying this same argument to a
+matrix regarded as a vector of its entries and using another Bell bra
+implements that matrix up to a nonzero common scalar on any input not
+annihilated by it.
+
+\section{The classification}
+An uncatalyzed successful branch applies a projective $k$-matrix to
+$\psi^{\otimes n}$. Its nonzero output has amplitude ratios in $K$.
+Conversely, if $K(\phi)\subseteq K$, choose a projective $K$-vector for
+$\phi$ and apply the tensor construction. This proves part~1.
+
+For part~2 normalize only the projective coordinates of $\psi$ and $\phi$,
+setting a nonzero coordinate of each to~1. A successful fine-grained branch,
+with the input copies plugged in, is a matrix over $K$ up to global scale.
+Let $V\subset\mathbb C$ be the $K$-linear span of the $d=p^q$ catalyst
+coordinates. The exact output condition implies
+$\lambda\phi_i V\subseteq V$ for all $i$ with one $\lambda\ne0$.
+For the pivot $i$, multiplication by $\lambda$ is injective on
+finite-dimensional $V$ and hence $\lambda V=V$. Thus $\phi_i V\subseteq V$.
+The stabilizing scalars $\{z\in\mathbb C:zV\subseteq V\}$ form a field:
+a nonzero such multiplier is likewise surjective and its inverse preserves
+$V$. This field contains $L$. For $v\in V\setminus\{0\}$ the injection
+$L\to V,\ z\mapsto zv$, gives $[L:K]\le\dim_K V\le p^q$.
+
+If $r=[L:K]<\infty$, choose a $K$-basis $b_1,\ldots,b_r$ of $L$.
+Take the normalized ket with this coordinate column padded with zeros
+to $p^q$ entries, $q=\lceil\log_p r\rceil$. Define the rows of matrices
+$M_i$ over $K$ by $\phi_i b_j=\sum_\ell (M_i)_{j\ell}b_\ell$.
+Padding these matrices with zeros yields $M_i b=\phi_i b$ for the padded
+column $b$. Stack the $M_i$ as output blocks of one matrix; its action is
+exactly $b\mapsto\phi\otimes b$ projectively. The preceding construction
+implements the matrix up to one scalar, not separate scales on the different
+blocks. Its action here is nonzero. This achieves the lower bound.
+
+\paragraph{Context.}
+Beverland et al.~\cite{beverland} give field-based qubit obstructions and
+catalytic examples. Rizzo and Leone~\cite{rizzo} give copy-efficient exact
+qubit concentration into a fixed target. Amy et al.~\cite{amy} study
+catalytic embeddings of gate sets. The problem here is exact conversion
+between two specified pure states with success-only return. For example,
+the ratio fields of the CCZ and $T$ resource states are $\mathbb Q(i)$ and
+$\mathbb Q(i,\sqrt2)$ respectively, so the former cannot produce the latter
+without a catalyst; one catalyst qubit suffices. This example is not a
+priority claim.
+
+\begin{thebibliography}{9}
+\bibitem{reichardt} B. W. Reichardt, Quantum universality by state
+distillation, Quantum Inf.\ Comput.\ \textbf{9} (2009), 1030--1052.
+\href{https://arxiv.org/abs/quant-ph/0608085}{arXiv:quant-ph/0608085}.
+\bibitem{beverland} M. Beverland, E. Campbell, M. Howard and V. Kliuchnikov,
+Lower bounds on the non-Clifford resources for quantum computations,
+\href{https://arxiv.org/abs/1904.01124}{arXiv:1904.01124}.
+\bibitem{rizzo} J. Rizzo and L. Leone, Universal magic state concentration,
+\href{https://arxiv.org/abs/2608.13376}{arXiv:2608.13376}.
+\bibitem{amy} M. Amy, M. Crawford, A. N. Glaudell, M. L. Macasieb,
+S. S. Mendelson and N. J. Ross, Catalytic embeddings of quantum circuits,
+\href{https://arxiv.org/abs/2305.07720}{arXiv:2305.07720}.
+\end{thebibliography}
+
+\noindent AI assistance was used.
+\end{document}

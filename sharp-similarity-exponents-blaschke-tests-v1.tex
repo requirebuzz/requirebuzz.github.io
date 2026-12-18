@@ -1,0 +1,265 @@
+\documentclass[10pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\D}{\mathbb D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\si}{\operatorname{sim}}
+\title{Sharp similarity exponents for finite Blaschke tests}
+\author{requirebuzz}
+\date{December 18, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n$ nonconstant finite Blaschke products jointly embed the
+closed disk without a common critical point, and let $m$ be their
+least degree. If each test of a Hilbert space operator is similar
+to a contraction with condition number at most $K$, the operator
+is similar to a contraction with condition number
+$O(K^{\min(n,1+\lfloor\log_2 m\rfloor)})$, provided its spectrum
+lies in the closed disk. The exponent is sharp among admissible
+families of each possible size and least degree. With one
+least-degree test already contractive, a filtration of its finite
+fiber algebras gives the exact exponent for the fixed family.
+\end{abstract}
+
+\paragraph{Setup.}
+Here $\si(A)$ is the infimum of the condition numbers of invertible
+similarities taking $A$ to a contraction, with infimum $+\infty$
+when none exist. Let $B_1,\ldots,B_n$ be the test functions and
+$\deg B_1=m=\min_j\deg B_j$. Joint embedding means injectivity of
+$z\mapsto(B_1(z),\ldots,B_n(z))$ on $\overline{\D}$ and absence of
+a simultaneous zero of the $B_j'$ there. The qualitative testing
+criterion is due to Badea~\cite[Theorem 7.3]{badea}; the subject
+here is the size of the similarity constants. For related
+complete spectral-set tests and their use of function-algebra
+generation see~\cite{dey}.
+
+Write $B_1=\eta N/D$ as a quotient of the standard polynomials
+$N(z)=\prod_{i=1}^m(z-a_i)$ and
+$D(z)=\prod_{i=1}^m(1-\overline{a_i}z)$, with $|\eta|=1$.
+Let $P_w$ be $\eta N-wD$ divided by its leading coefficient.
+The coefficient is nonzero near $\overline{\D}$ in $w$, since the
+degree-$m$ coefficient of $D$ has modulus less than one.
+By Rouch\'e on the circle and continuity, all roots of $P_w$ are
+in $\overline{\D}$ for $|w|\le1$, and are in $\D$ when $|w|<1$.
+On $|w|=1$ the roots lie on the circle and are simple: there
+$zB_1'(z)/B_1(z)=\sum_i(1-|a_i|^2)/|z-a_i|^2>0$.
+
+Define $R_w=\C[z]/(P_w)$. For $j\ge2$ the class $b_j$ of $B_j$
+is defined by inverting its denominator, and $V_j=\C[b_j]$.
+Let $W_s(w)$ be the span of products of elements from at most
+$s$ distinct $V_j$, with $W_0=\C1$, and put
+\[
+r_* = \max_{|w|\le1}\min\{s:W_s(w)=R_w\}.
+\]
+The following argument establishes that the maximum is defined.
+
+\begin{theorem}
+For $\sigma(A)\subseteq\overline{\D}$ put
+$L_j=\max_{0\le e<m}\|B_j(A)^e\|$. If $\si(B_1(A))<\infty$, then
+\[
+\si(A)\le C_B\si(B_1(A))
+ \max_{\substack{J\subseteq\{2,\ldots,n\}\\|J|\le r_*}}
+ \prod_{j\in J}L_j,\qquad
+r_*\le\min(n-1,\lfloor\log_2m\rfloor).
+\]
+In particular the common bound $K$ gives $\si(A)\le C_B K^{1+r_*}$.
+For a fixed family with $B_1(A)$ contractive and the other
+similarities at most $K$, the worst possible $\si(A)$ is
+$\Theta_B(K^{r_*})$ as $K\to\infty$.
+\end{theorem}
+
+\begin{proof}
+Decompose $R_w$ into local factors $\C[t]/(t^{m_\lambda})$ at its
+distinct roots. The coordinates $b_j$ separate distinct roots.
+If $m_\lambda>1$, then $B_1'(\lambda)=0$ and some $B_j'(\lambda)$
+is nonzero. Its first-order Taylor term is a unit times $t$,
+so its powers generate that local factor by a triangular change of
+basis. The idempotent of each set of roots on which one $b_j$ has a
+given value belongs to $V_j$, by polynomial interpolation modulo
+sufficiently large powers at its distinct values. Products of
+these idempotents isolate a single root, and one coordinate
+generates there. Thus $W_{n-1}=R_w$.
+
+More precisely, a nonzero functional killing $W_s$ must have
+total multiplicity at least $2^{s+1}$ among its nonzero local
+restrictions. At $s=0$ a single simple root cannot kill $1$.
+For $s\ge1$ a single active root cannot occur by local
+generation. A single-coordinate idempotent $e$ separates two
+active roots. The two nonzero functionals obtained by multiplying
+by $e$ and $1-e$ still kill $W_{s-1}$ and have disjoint active
+supports. Indeed a product already using that coordinate absorbs
+the idempotent into its own factor. Induction gives the bound.
+
+By Cayley--Hamilton each $V_j$ is spanned by the powers
+$0,\ldots,m-1$. Thus finitely many fixed monomials
+$M_\alpha=\prod_{j\ge2}B_j^{\alpha_j}$, supported on at most
+$r_*$ coordinates, span every fiber. The $m$ rows of their
+coefficient matrix $F(w)$ are obtained by remainder modulo
+$P_w$. This matrix is rational and holomorphic near
+$\overline\D$: the companion multiplication matrix depends
+rationally on $w$ and the denominators of the $B_j$ are units on
+every fiber. Its maximal minors have no common zero there.
+Clearing a common denominator, their numerator polynomials have
+a greatest common divisor nonvanishing on the closed disk.
+Bezout and the adjugate matrices of the maximal submatrices give
+a rational right inverse $G$ holomorphic near the closed disk.
+
+For a matrix polynomial $f$, let $R_f(w)$ be its column of
+remainder coefficients. At $|w|=1$ the roots are simple
+and uniformly separated, so Lagrange interpolation bounds every
+coefficient of $R_f$ by $C\sup_{\D}\|f\|$, independently of the
+matrix size. Scalarizing against unit vectors and applying the
+maximum principle extends this bound to $|w|\le1$. Thus the
+entries $g_\alpha$ of $GR_f$ have the same uniform bound up to
+another family constant, and evaluating on the fiber
+$w=B_1(z)$ gives the exact identity
+\[
+ f(z)=\sum_\alpha g_\alpha(B_1(z))M_\alpha(z).
+\]
+This is an identity of rational functions holomorphic near the
+spectrum. Applying the complete von Neumann inequality after a
+similarity of $B_1(A)$, and taking the infimum over similarities,
+gives the claimed complete polynomial bound. Paulsen's
+similarity theorem~\cite{paulsen} gives the estimate for $\si(A)$.
+
+For sharpness with $B_1(A)$ contractive, choose a fiber attaining
+$r=r_*>0$. Equip it with a fixed Hilbert space norm, split
+$W_i=W_{i-1}\oplus U_i$ orthogonally ($U_0=W_0$), and let $D_t$
+multiply $U_i$ by $t^i$ for $t\ge1$. Put
+$A_t=D_t M_zD_t^{-1}$, with $M_z$ multiplication by $z$.
+Then $B_1(A_t)=wI$. Each polynomial of $M_{b_j}$ takes
+$W_i$ into $W_{i+1}$, so conjugation increases each of its
+possibly nonzero blocks by at most $t$. The unscaled
+$M_{b_j}$ is similar to a contraction: if $|w|<1$ this follows
+from the convergent Lyapunov sum
+$\sum_{k\ge0}(M_{b_j}^*)^kM_{b_j}^k$; if $|w|=1$ the fiber
+is simple and diagonalizable. The block estimate applied at
+every matrix level and Paulsen's theorem give
+$\si(B_j(A_t))\le C_Bt$. A fixed polynomial $f$
+representing a vector with nonzero $U_r$ component has
+$\|f(A_t)1\|\ge c_Bt^r$, proving $\si(A_t)\ge c_B't^r$
+by von Neumann. Take $t=K/C_B$ for large $K$. For $r=0$ the
+lower bound is simply $1$.
+\end{proof}
+
+\begin{theorem}
+Among families of $n$ such tests of least degree $m$, the
+universal exponent $\min(n,1+\lfloor\log_2m\rfloor)$ is sharp
+whenever such families exist. The possible pairs are $m=1$
+with any $n\ge1$, and $m\ge2$ with $n\ge3$.
+\end{theorem}
+\begin{proof}
+For $m=1$ take every test to be $z$ and a scaled size-two
+nilpotent shift, whose norm and similarity constant are both
+$t\ge1$. Suppose $m\ge2$, $n\ge3$, and set
+$h=\min(n,1+\lfloor\log_2m\rfloor)$ and $N=2^h$.
+Choose $0<r_0<r_1<1$ and $\zeta=e^{2\pi i/m}$.
+Index $N$ points by $\omega\in\{0,1\}^h$; take
+$\lambda_\omega=r_{\omega_1}\zeta^{j(\omega_2,\ldots,\omega_h)}$.
+The assignment $j$ bijects the even-parity tails onto the first
+half of $\{0,\ldots,2^{h-1}-1\}$ and the odd-parity tails onto
+the second half. These points are all distinct. Take $B_1=z^m$;
+its values on them depend on the first bit only, with distinct
+values. Interpolate $B_i(\lambda_\omega)=\varepsilon\omega_i$
+for $2\le i\le h$, and zero for $i>h$.
+
+Here are details that ensure the extension is globally an
+embedding with exactly $n$ tests. In finite Schur interpolation,
+remove the constraint $(z_1,v_1)$ by changing each remaining
+target $v_i$ to $b_{v_1}(v_i)/b_{z_1}(z_i)$, where
+$b_a(z)=(z-a)/(1-\bar az)$. For sufficiently small
+$\varepsilon>0$, iterating through our fixed nodes keeps all
+targets strictly inside the disk by continuity at zero.
+Every finite Blaschke parameter $g$ at the last step gives a
+solution by iterating the inverse
+$b_{v_1}^{-1}(b_{z_1}g)$; this adds exactly one to the degree
+at every step. At a non-node $z$, the resulting map $F_i(z,g(z))$
+is a nondegenerate fractional linear function of $g(z)$.
+
+For $B_2$ choose the last parameter $g(z)=\xi zH(z)$, with
+$|\xi|=1$ and $H$ a finite Blaschke product of degree $m$
+nonzero at zero. The derivative $B_2'(0)$ is affine in $\xi$ with
+nonzero coefficient (zero is not a node), so make it nonzero.
+For each nontrivial $m$th root of unity $\zeta'$,
+$B_2(z)-B_2(\zeta'z)$ is then a nonzero rational function.
+It leaves only finitely many distinct pairs on the closed disk
+that collide under both $B_1$ and $B_2$. Pairs of nodes are already
+separated by the prescribed values on the first $h$ coordinates.
+For each remaining pair choose the last parameter of $B_3$
+from $g=H_3 a$, where $H_3$ has degree $m$ and is nonzero at
+all the finitely many points, and $a$ varies over disk
+automorphisms. A collision equality is real analytic and not
+identical in the connected automorphism parameter space:
+if only one point is a node, rotate the output of $a$ at the
+non-node; if neither is a node, fix the first point using the
+rotation subgroup conjugated to it (interior), or a conjugated
+translation group (boundary), and move the second. In either
+case nondegeneracy of $F_3$ removes the equality. A finite union
+of the resulting closed sets with empty interior cannot cover
+the parameter space. Choose $B_3$ outside it and arbitrary
+parameters of degree at least $m$ for later tests. Now the family
+embeds; $B_1'$ only vanishes at zero, where $B_2'$ is nonzero,
+and every subsequent test has degree greater than $m$.
+
+Use the Walsh basis $\chi_S$ on the uniform cube, and let
+$D_t\chi_S=t^{|S|}\chi_S$. For
+$A_t=D_tM_\lambda D_t^{-1}$ each test is multiplication by a
+function of one bit (or a constant) before conjugation.
+The Walsh basis splits into pairs indexed by toggling that bit;
+after dividing each pair's diagonal similarity by its smaller
+scale, the condition number over all pairs is at most $t$.
+Thus $\si(B_j(A_t))\le t$. The coefficient of the full Walsh
+character in $\lambda$ is
+\[
+ \frac{(r_0-r_1)(1-\zeta^{2^{h-2}})^2}{2^h(1-\zeta)}\ne0
+quad (h\ge2),
+\]
+computed by summing over the two parity halves.
+It follows that $\|A_t\|$, and thus $\si(A_t)$, is at least a
+positive constant times $t^h$.
+
+It remains to exclude two tests of degrees at least two.
+For finite Blaschke products $B,C$ of degrees $m,d$, assume
+joint injectivity on the circle and let $z_i(w)$ be the roots
+of the $B$-fiber with multiplicity. Form
+\[
+Q(w)=\prod_{i<j}
+\left(\frac{C(z_i(w))-C(z_j(w))}{z_i(w)-z_j(w)}\right)^2,
+\]
+using $C'$ at coincident roots. This is holomorphic near the
+closed disk: the divided difference is holomorphic, the
+symmetric product has only removable possible singularities
+at interior branch points, and the boundary roots are simple.
+It is nonzero on the circle by injectivity. For distinct
+unit complex numbers $u,v$, $(u-v)^2/(uv)=-|u-v|^2$.
+Consequently on the circle the argument of $Q$ is that of
+$\prod_i(C(z_i)/z_i)^{m-1}$. In traversing the $w$ circle, the
+inverse branches collectively traverse the $z$ circle once,
+positively. Thus the argument principle gives exactly
+$(m-1)(d-1)$ zeros. Joint injectivity and no common critical
+point in the disk would give no zeros, so at least one degree
+is one. With only one test, injectivity on the disk also
+forces degree one.
+\end{proof}
+
+\paragraph{Limits.}
+The universal exponent is a worst-family statement; the exact
+exponent for a specific family with all tests moving is not
+determined here. We do not claim uniformity of the prefactor
+over families or priority for the argument-principle obstruction.
+
+\begin{thebibliography}{9}
+\bibitem{badea} C.~Badea, Transfer of similarity to Hilbert space
+contractions through inner functions: a proof of Douglas's conjecture,
+\href{https://arxiv.org/abs/2611.01703}{arXiv:2611.01703}, 2026.
+\bibitem{dey} M.~Dritschel, M.~Est\'evez, and D.~Yakubovich,
+Tests for complete $K$-spectral sets,
+\href{https://arxiv.org/abs/1510.08350}{arXiv:1510.08350}.
+\bibitem{paulsen} V.~I.~Paulsen, Every completely polynomially bounded
+operator is similar to a contraction, J. Funct. Anal. 55 (1984), 1--17.
+\end{thebibliography}
+\par\bigskip\noindent AI assistance was used.
+\end{document}

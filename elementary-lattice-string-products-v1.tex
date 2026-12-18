@@ -1,0 +1,224 @@
+\documentclass[10pt]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdfauthor={requirebuzz},pdftitle={Hearing the factors of products of elementary lattice strings}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\AP}{\mathrm{AP}}
+\title{Hearing the factors of products\\of elementary lattice strings}
+\author{requirebuzz}
+\date{Preprint}
+\begin{document}
+\maketitle
+\begin{abstract}
+An elementary lattice string consists of $M^n$ intervals of length
+$\ell q^{-n}$ for each $n\ge0$, where $2\le M<q$. We show that the
+Dirichlet spectrum of any finite Cartesian product of such strings, even
+after an arbitrary finite modification, determines the entire multiset
+of factor triples $(M,q,\ell)$. No separation of scales or periods is
+required. The proof retains an exponentially small remainder of the
+heat trace; its first exponential scale fixes the otherwise ambiguous
+length in the log-periodic coefficients. This is an exact uniqueness
+statement, not a stability result.
+\end{abstract}
+
+\section{The model and the inverse problem}
+Realize each string as a disjoint union of open intervals in a bounded
+subset of $\R$, with Dirichlet boundary conditions on every component.
+We assume $M$ is an integer, $q$ is real and $\ell>0$; the total length is
+$\ell/(1-M/q)$. The placement of the intervals is not part of the
+parameters. A finite Cartesian product carries the ordinary Dirichlet
+Laplacian, the sum of the factor Laplacians on tensor products. Indeed
+the product domain is the disjoint union of rectangles whose eigenfunctions
+are products of interval sine modes. Hence the product heat trace
+is the product of the factor heat traces.
+
+\begin{theorem}\label{thm}
+For finite nonempty lists of elementary lattice strings, the following
+are equivalent: their multisets of triples $(M,q,\ell)$ are equal;
+their product Dirichlet spectra agree with multiplicities; their product
+Dirichlet spectra agree with multiplicities above some finite threshold.
+\end{theorem}
+In particular the number of factors is not supplied. This differs
+from the one-dimensional inverse question relating a spectral second
+term to Minkowski measurability investigated by Lapidus and Maier
+\cite{LM}. We do not treat arbitrary strings, infer the arrangement of
+intervals, or assert that finite noisy samples determine the answer.
+
+\section{One factor, including the term beyond all powers}
+Put $L=\log q$, $D=(\log M)/L$, $d=D/2$, $w=\pi/L$ and $x=\log(1/t)$.
+Here $0<d<1/2$. Write
+\begin{align*}
+H(t)&=\sum_{n\ge0}\sum_{k\ge1} M^n
+ \exp\!\left[-\pi^2 k^2 q^{2n}t/\ell^2\right],\\
+A&=\frac{\ell}{2\sqrt{\pi}(1-M/q)},\qquad E=\frac{1}{2(M-1)}.
+\end{align*}
+\begin{lemma}\label{one}
+One has $H=P+F$ with
+\[
+P(t)=At^{-1/2}+t^{-d}G(x)+E,\qquad
+G(x)=\sum_{k\in\Z}g_k e^{ikwx}
+\]
+where $G$ is periodic and its Fourier series is absolutely
+convergent. For $s_k=d+ikw$,
+\[
+g_k=\frac{\Gamma(s_k)(\ell/\pi)^{2s_k}\zeta(2s_k)}{2L},\qquad
+F(t)=-\frac{\ell}{\sqrt{\pi t}}
+ \sum_{r,k\ge1}(q/M)^r\exp[-(k\ell q^r)^2/t].
+\]
+If $a=(q\ell)^2$ and $C=\ell q/(M\sqrt{\pi})$, some $\epsilon>0$ satisfies
+\[
+F(t)=-t^{-1/2}Ce^{-a/t}
+   +O\!\left(t^{-1/2}e^{-(a+\epsilon)/t}\right)\quad(t\downarrow0).
+\]
+\end{lemma}
+\begin{proof}
+On $\Re s>1/2$, termwise Mellin transformation gives
+$\Gamma(s)(\ell/\pi)^{2s}\zeta(2s)/(1-Mq^{-2s})$ by absolute
+convergence. Shift the inverse Mellin contour left to
+$\Re s=-N-1/2$ for any integer $N\ge0$. The simple poles at
+$1/2$ and $0$ contribute $At^{-1/2}$ and $E$, using
+$\zeta(0)=-1/2$. The denominator zeros at $s_k$ give the displayed
+Fourier coefficients (a removable pole contributes zero). The
+negative-integer gamma poles are canceled by the trivial zeta zeros.
+For the shift, take horizontal sides at $\Im s=\pm(m+1/2)w$:
+there the denominator has modulus $1+Mq^{-2\Re s}$. On the new
+vertical line it is bounded away from zero. Standard fixed-strip
+polynomial bounds for $\zeta$ and Stirling's formula give exponential
+decay on the horizontal sides, an absolutely integrable vertical
+integrand, and absolute summability of the residues. Thus
+$H-P=O_N(t^{N+1/2})$ for every $N$.
+
+Let $I$ be the single-interval trace for length $\ell$. Removing the
+first generation gives $H(t)-MH(q^2t)=I(t)$.
+Poisson summation for a Gaussian gives
+\[
+I(t)=\frac{\ell}{2\sqrt{\pi t}}-\frac12+K(t),\qquad
+K(t)=\frac{\ell}{\sqrt{\pi t}}\sum_{k\ge1}e^{-(k\ell)^2/t}.
+\]
+Since $G$ has period $2L$, the first two terms equal
+$P(t)-MP(q^2t)$. Iterating gives
+\[F(t)=M^{-r}F(t/q^{2r})-\sum_{j=1}^r M^{-j}K(t/q^{2j}).\]
+The first term vanishes as $r\to\infty$, proving the exact series.
+Only $(r,k)=(1,1)$ realizes $a$; the next action is
+$a\min(4,q^2)>a$. For $a+\epsilon$ strictly between these two,
+the series of all remaining terms after removal of
+$e^{-(a+\epsilon)/t}$ is bounded for $0<t\le1$ by its convergent
+value at $t=1$. This proves the estimate.
+\end{proof}
+
+\section{What the spectrum determines}
+A uniform limit of trigonometric polynomials is Bohr almost periodic.
+These functions are bounded and closed under finite sums and products.
+If such a function tends to zero at $+\infty$, it vanishes identically:
+evaluate it at arbitrarily large translates of each fixed point along
+its $\epsilon$-almost periods, then let $\epsilon\downarrow0$.
+Consequently, if $\alpha$ ranges over a finite set of nonnegative
+reals, $B_\alpha$ are almost periodic, and
+$\sum_\alpha e^{\alpha x}B_\alpha(x)=o(1)$ as $x\to+\infty$, all
+$B_\alpha$ vanish. Divide by the largest exponential and proceed
+downward.
+
+For two lists, use subscripts $1,2$ on products, writing $\mathcal H_i$
+and $\mathcal P_i$ for the products of $H$ and $P$. Each
+$\mathcal P_i$ has the preceding finite-exponent form.
+By Lemma~\ref{one} each difference $\mathcal H_i-\mathcal P_i$ is
+$O_N(t^N)$ for every $N$: there are finitely many factors, and their
+individual traces grow at most as a power. Suppose the spectral tails
+agree. Each spectrum is locally finite because at fixed energy the
+active generations and interval modes in each coordinate are finite.
+Then $\mathcal H_1-\mathcal H_2=U(t)$ is a finite signed sum of
+$e^{-\lambda t}$ with $\lambda>0$. Subtract $U(0)$ from
+$\mathcal P_1-\mathcal P_2$ and apply the preceding observation to
+obtain $\mathcal P_1-\mathcal P_2=U(0)$ identically. The entire function
+$U-U(0)$ is flat at zero, hence identically zero. Since $U$ tends to
+zero at infinity, $U=0$.
+
+Cancel all common triples, using $H(t)>0$. For the reduced lists the
+traces are still equal, so their principal products again agree, by the
+same almost-periodic argument with $U=0$. If only one list is empty,
+the other has leading term $(\prod A_j)t^{-m/2}$ with $m>0$, a
+contradiction. Suppose both reduced lists are nonempty. For either
+list $\mathcal P>0$ at small $t$. The common ratio
+$\mathcal H/\mathcal P$ has logarithm $\sum_j\log(1+F_j/P_j)$.
+
+Take $a$ to be the smallest $(q_j\ell_j)^2$ on either side, and let
+$J$ be the factors on the side being considered which realize $a$.
+Write $\delta_j=(1-D_j)/2$, $B_j=G_j/A_j$, $b_j=E_j/A_j$ and
+$c_j=C_j/A_j=2(q_j/M_j-1)>0$. Lemma~\ref{one} yields
+\[
+-e^{a/t}\log(\mathcal H/\mathcal P)=
+\sum_{j\in J}\frac{c_j}{1+t^{\delta_j}B_j(x)+b_jt^{1/2}}
++O(e^{-\eta/t}).
+\]
+Indeed the denominators tend uniformly to one; the next actions and
+those of the other factors have a positive gap above $a$. The
+quadratic logarithm error has exponent at least $2a$ before scaling.
+Choose $\eta>0$ strictly smaller than all applicable gaps and $a$.
+The two limits $\sum_J c_j$ agree, so $J$ is nonempty on both sides.
+
+Let $\delta$ be the smallest $\delta_j$ among these $J$ on the two
+sides. Subtract the equal constants and divide by $t^\delta$. Since
+$0<\delta<1/2$, the $b_j$ terms and all quadratic errors are
+$o(1)$ after division. The difference of the sums of $c_jB_j(x)$ over
+$j\in J$ with $\delta_j=\delta$ therefore tends to zero. By almost
+periodicity the sums agree identically.
+
+\section{Isolating a single lattice}
+Among the factors in these last sums take the least spacing $w$. The
+values $a,D=1-2\delta$ are already common. For any larger spacing
+$v$, a frequency $kw$ with positive integer $k$ cannot occur on its
+lattice if $v/w$ is irrational. If $v/w=p/r$ in lowest terms, it
+can occur only if $p\mid k$, where $p\ge2$. Take $Q$ to be the least
+common multiple of all those numerators, or $1$ if none occur. Thus
+every $k=1+Qn$, $n\ge1$, isolates the spacing $w$.
+
+For at least one such $k$ the number $\zeta(D+2ikw)$ is nonzero.
+For $D>1/2$, the fixed-strip zero-density bound of Ingham \cite{I}
+gives $o(T)$ zeros to the right of any fixed line strictly between
+$1/2$ and $D$ up to height $T$, while the progression has positive
+linear counting density. For $D<1/2$ reflect the zeros by the zeta
+functional equation and conjugation and apply the same argument at
+$1-D$. For $D=1/2$, Li and Radziwi\l{}\l{}
+\cite[Thm.~4]{LR} give a positive proportion of nonzeros on every
+critical-line progression of ordinates $\alpha n+\beta$ with
+$\alpha>0$ and $\beta$ real; take $\alpha=2wQ$ and $\beta=2w$.
+
+Compare the Fourier means of the two equal almost-periodic sums
+at this $kw$: the mean is obtained by multiplying by $e^{-ikwx}$
+and averaging on $[0,T]$ as $T\to\infty$. Absolute convergence
+justifies termwise averaging. Exactly the spacing-$w$ factors
+contribute. All these factors have the \emph{same} triple, because
+$q=e^{\pi/w}$, $M=q^D$, and $\ell=\sqrt{a}/q$. Their coefficients
+$c_jg_k/A_j$ are therefore identical and nonzero, so the multiplicity
+of that triple is equal on both sides. This contradicts cancellation
+of all common factors. Both reduced lists must be empty, proving
+Theorem~\ref{thm}; the forward implications follow directly from
+separation of variables.
+
+For a concrete resonance, the triples $(2,4,1)$ and $(4,16,1/4)$
+both have $D=1/2$ and $a=16$, and their spacings have ratio two.
+The odd multiples of the smaller spacing separate the lattices even
+at this critical dimension. Repeated copies of a triple are also
+allowed: they multiply its isolated coefficient by the copy number,
+not by an unknown phase. The theorem assumes complete multisets
+above a threshold, not arbitrary sparse subsets of high eigenvalues.
+
+\begin{thebibliography}{9}
+\bibitem{I} A. E. Ingham, On the estimation of $N(\sigma,T)$,
+\emph{Q. J. Math.} os-11 (1940), 201--202.
+\href{https://doi.org/10.1093/qmath/os-11.1.201}{doi:10.1093/qmath/os-11.1.201}.
+\bibitem{LM} M. L. Lapidus and H. Maier, The Riemann hypothesis and
+inverse spectral problems for fractal strings, \emph{J. Lond. Math.
+Soc.} 52 (1995), 15--34.
+\href{https://doi.org/10.1112/jlms/52.1.15}{doi:10.1112/jlms/52.1.15}.
+\bibitem{LR} X. Li and M. Radziwi\l{}\l{}, The Riemann zeta function
+on vertical arithmetic progressions, \emph{Int. Math. Res. Not.}
+2015 (2015), 325--354. \href{https://arxiv.org/abs/1208.2684}{arXiv:1208.2684}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

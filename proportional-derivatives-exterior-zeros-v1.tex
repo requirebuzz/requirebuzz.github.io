@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\He}{\operatorname{He}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\G}{G_n}
+\newcommand{\Ph}{\Phi_{n,t}}
+\title{Exterior zeros of proportional derivatives:\\ confinement and Hermite splitting}
+\author{requirebuzz}
+\date{18 December 2026 \quad $\cdot$ \quad Unrefereed preprint draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+For monic polynomial arrays with a rotationally invariant limiting root law and no initial outliers, we bound every zero after a positive fraction of differentiations. Adding finitely many fixed exterior roots produces exactly their multiplicities of outlying derivative zeros. Around an empirical center, each multiple root splits according to the zeros of a Hermite polynomial, without any rate assumption on the convergence of the input measures. For a simple root we identify the next-order interaction with the other spikes. An i.i.d. radial background gives a common Gaussian displacement for the branches of each cluster.
+\end{abstract}
+
+\section{The exterior theorem}
+Write $Q_n(z)=\prod_{j=1}^n(z-x_{nj})$ and $\nu_n=n^{-1}\sum_j\delta_{x_{nj}}$.
+Assume $\max_j|x_{nj}|\le R+o(1)$ and $\nu_n\Rightarrow\nu$, where $\nu$ is a rotation-invariant probability measure on $\{|z|\le R\}$, $R\ge0$.
+Let $J\subset(0,1)$ be a compact interval and let $t=k/n\in J$ vary over derivative orders. All limits below are uniform in these orders.
+Put
+\[
+ S(z)=\prod_{a=1}^{\ell}(z-\rho_a)^{m_a},\quad
+ P_n=S Q_n,\quad
+ \G(s)=\frac{Q'_n(s)}{nQ_n(s)},\quad
+ \Ph(s)=s-\frac{t}{\G(s)}.
+\]
+The $\rho_a$ are fixed distinct points with $|\rho_a|>R$, the $m_a$ are fixed positive integers, and the empty product is allowed. The degree used in $t$ is always $n$, not $\deg P_n$. Denote the increasing simple zeros of the probabilists' Hermite polynomial $\He_m$ by $h_{m,1},\ldots,h_{m,m}$.
+\begin{theorem}\label{main}
+For every $\epsilon>0$ and all sufficiently large $n$, every zero of $P_n^{(k)}$ belongs to the union of $\{|z|\le(1-t)R+\epsilon\}$ and the disks $|z-(1-t)\rho_a|<\epsilon$. For all sufficiently small fixed $\epsilon$, the disks are disjoint from one another and from the central disk; each contains exactly $m_a$ zeros, counting multiplicities. Their labels can be chosen so that
+\[
+ Z_{n,k,a,j}=\Ph(\rho_a)+
+ \frac{\rho_a\sqrt{t(1-t)}}{\sqrt n}\,h_{m_a,j}+o(n^{-1/2}).
+\]
+If $m_a=1$, the more precise formula is
+\[
+ Z_{n,k,a,1}=\Ph(\rho_a)+\frac{t}{n}
+ \left(\rho_a+\rho_a^2\sum_{b\ne a}\frac{m_b}{\rho_a-\rho_b}\right)+o(n^{-1}).
+\]
+\end{theorem}
+H\"agg and Shapiro \cite[Thm.~3.1, Cor.~3.7]{hs} already prove transport and conservation of outlying multiplicities for finite limiting root clusters (including fixed polynomial factors). Their result includes the macroscopic drift and count in the point-background example. The statement here concerns general radial limiting arrays with confinement of all nonspike zeros and the microscopic splitting about a finite-array center. We do not assert a deterministic bulk limit.
+
+\section{A single saddle on the whole integration circle}
+Fix a compact $K\Subset\{|s|>R\}$. All estimates on $K$ can also be made on a fixed compact neighborhood there. Uniformly on $K$, $\G(s)\to1/s$, with convergence of all fixed-order derivatives, and $U_n(s):=n^{-1}\log|Q_n(s)|\to\log|s|$.
+Indeed the kernels and their derivatives are equicontinuous away from the root disk; weak convergence on a finite net gives uniform convergence, and rotation invariance kills all positive complex moments. Expanding the logarithm outside the disk gives the last limit.
+
+For every $R_1>R$ and compact $D\subset\C$ one further has
+\begin{equation}\label{upper}
+ U_n(w)\le\log\max(R_1,|w|)+o(1)\qquad(w\in D).
+\end{equation}
+To see this, replace $\log|w-x|$ by its maximum with $-M$. The truncated potential converges uniformly on $D$ for each $M$. Its limit decreases as $M\to\infty$ to $\int\log\max(|w|,|x|)\,\dd\nu(x)$ by circular averaging (allowing $-\infty$). This limit is bounded above by the continuous right-hand side of \eqref{upper} without the error. If a uniform positive excess persisted, a convergent subsequence of offending points would give that excess at its limit for every fixed $M$, a contradiction.
+
+Set $b=t/\G(s)$, $z=s-b$, $w(\theta)=z+b e^{i\theta}$. Eventually $b\ne0$ on $K$. For any fixed polynomial $T$, Cauchy's formula gives
+\begin{equation}\label{cauchy}
+ \frac{(TQ_n)^{(k)}(z)}{k!}
+  =\frac{Q_n(s)}{2\pi b^k}\!\int_{-\pi}^{\pi}
+      \frac{Q_n(w(\theta))}{Q_n(s)} e^{-ik\theta}T(w(\theta))\,\dd\theta .
+\end{equation}
+On a fixed small arc $|\theta|\le\delta$ the ratio has a continuous logarithm vanishing at $0$. For $\psi=n^{-1}\log(Q_n(w)/Q_n(s))-it\theta$ we have $\psi(0)=\psi'(0)=0$, $\psi''(0)=-A$, and $\psi'''(0)=-iC$, where
+\[
+ A=t+b^2\G'(s)=t\Ph'(s),\qquad
+ C=t+3b^2\G'(s)+b^3\G''(s).
+\]
+Thus $A=t(1-t)+o(1)$ and $C=t(1-t)(1-2t)+o(1)$. Bounded higher derivatives, uniformly in $s,t$, imply $\Re\psi\le-c\theta^2$ there. On $\delta\le|\theta|\le\pi$ the limiting factor $1-t+t e^{i\theta}$ has modulus bounded strictly below one. Since $w=s(1-t+t e^{i\theta})+o(1)$, choose $R<R_1<\min_K|s|$ in \eqref{upper}; then $\max(R_1,|w|)/|s|\le1-c_1$. The ratio in \eqref{cauchy} is exponentially small on this arc, even when the arc intersects the original root support.
+
+Denote the integral in \eqref{cauchy} by $I_T$. Changing variables $\theta=x/\sqrt n$ on the small arc gives
+\begin{equation}\label{ratio}
+ I_1=n^{-1/2}\{\sqrt{2\pi/A}+o(1)\},\qquad I_S/I_1=S(s)+o(1).
+\end{equation}
+For bounded $x$ the error in $n\psi+A x^2/2$ is $O(|x|^3/\sqrt n)$; the remaining small arc is controlled by a Gaussian tail. Gaussian integration uses the square root positive on the positive real axis, continued to $\Re A>0$. These estimates prove uniformity and nonvanishing of $Q_n^{(k)}(\Ph(s))$.
+
+\section{Counting and resolving exterior zeros}
+Gauss--Lucas bounds all zeros in a common compact disk. If $|z|\ge (1-t)R+\epsilon$ in that disk, $s_0=z/(1-t)$ stays in a compact exterior annulus. On the circle $|s-s_0|=\epsilon/4$, the function $\Ph(s)-z$ differs uniformly from $(1-t)(s-s_0)$ by $o(1)$. Rouch\'e's theorem gives a preimage $s=s_0+o(1)$ (the error follows by substitution). Therefore \eqref{ratio} excludes background derivative zeros at every such $z$. With $S$ present the same ratio excludes zeros unless $s$ tends to the root set of $S$.
+
+For each $a$, choose a small closed disk about $\rho_a$ in the exterior, disjoint from the others. On its boundary the ratio tends uniformly to $S$; its denominator does not vanish anywhere in the disk. Hence the ratio has $m_a$ zeros there. The map $\Ph$ is injective on this convex disk since $\sup|\Ph'-(1-t)|=o(1)<1-t$, as seen by integration along each chord. The zeros map with their multiplicities to the $z$-plane. They approach $(1-t)\rho_a$ uniformly; conversely every zero in a sufficiently small $z$-disk about that center has its exterior preimage in this $s$-disk (shrink the $z$-radius using $\inf_J(1-t)>0$). This proves the localization and count.
+
+Write $S=(z-\rho)^m S_0$, where $\rho=\rho_a$, $m=m_a$. Set $s=\rho+u/\sqrt n$. For $u,x$ in compact sets, $\sqrt n(w(x/\sqrt n)-\rho)=u+it\rho x+o(1)$, while on the entire small arc its modulus is bounded by $|u|+|b||x|$. Applying Gaussian domination to the numerator of \eqref{ratio} now gives
+\[
+ n^{m/2}I_S/I_1=S_0(\rho)\,\E[(u+it\rho X)^m]+o(1)
+  =S_0(\rho)\,\sigma^m\He_m(u/\sigma)+o(1),
+\]
+where $X$ is real normal of variance $[t(1-t)]^{-1}$ and $\sigma=\rho\sqrt{t/(1-t)}$. This is uniform on compact $u$-sets and for all $t\in J$; the far-arc error times $n^{m/2}$ still decays exponentially. The polynomial identity follows from the generating function $\exp(uy-\sigma^2y^2/2)$. The Hermite zeros are real and simple by Gaussian orthogonality. Since $\sigma$ is bounded and bounded away from zero, small circles about the zeros $\sigma h_{m,j}$ give uniformly separated Rouch\'e contours. Each contains one zero $u=\sigma h_{m,j}+o(1)$. Since $\Ph'(s)=1-t+o(1)$, mapping back gives the stated $n^{-1/2}$ formula.
+
+\section{The correction for a simple spike}
+In the numerator subtract $S(s)I_1$. Write $\theta=x/\sqrt n$ and take $|x|\le n^{1/20}$. With derivatives of $S$ at $s$,
+\begin{align*}
+ S(w)-S(s)&=ibS'x/\sqrt n-(bS'+b^2S'')x^2/(2n)
+              +O(n^{-3/2}|x|^3),\\
+ e^{n\psi}&=e^{-Ax^2/2}\left[1-\frac{iCx^3}{6\sqrt n}
+            +O\!\left(n^{-1}(|x|^4+|x|^6)\right)\right].
+\end{align*}
+A fourth-order phase remainder controls the second expansion; all constants are uniform. All omitted small-arc tails are superpolynomially small after integration. Odd terms integrate to zero, and the normalized second and fourth Gaussian moments are $A^{-1}$ and $3A^{-2}$. The denominator has relative error $O(n^{-1})$ by the same expansion. Thus
+\begin{align*}
+ I_S/I_1 &= S(s)+B_n(s,t)/n+O(n^{-3/2}),\\
+ B_n &=\tfrac12\left[-(bS'+b^2S'')/A+bS'C/A^2\right].
+\end{align*}
+Here $B_n$ has uniformly bounded derivative on each fixed smaller exterior compact set. For a simple zero $\rho$ the unique nearby zero in the $s$-plane lies at $\rho-B_n(\rho,t)/(nS'(\rho))+O(n^{-3/2})$, by the preceding expansion and the nonvanishing of $S'(\rho)$. Substitution yields
+\[
+ B_n(\rho,t)=-\frac{t}{1-t}
+   \left(\rho S'(\rho)+\tfrac12\rho^2 S''(\rho)\right)+o(1).
+\]
+Use $\Ph'(\rho)=1-t+o(1)$ and $S''(\rho)/(2S'(\rho))=\sum_{b\ne a}m_b/(\rho-\rho_b)$ to conclude the proof of Theorem~\ref{main}.
+
+\paragraph{Exact checks and scope.}
+For $Q_n=z^n$ and $S=z-\rho$, the transported root is exactly $(1-k/(n+1))\rho$. If $S=(z-\rho)^2$, differentiation of its three terms gives the two roots
+\[
+ \rho\,\frac{n-k+2}{n+2}
+ \left(1\pm\sqrt{\frac{k}{(n+1)(n-k+2)}}\right).
+\]
+These give the predicted first-order shift and the $\He_2$ splitting, respectively. For $Q_n=z^n-R^n$, $R>0$, the initial zeros approach uniform measure on the circle, yet all derivative zeros are zero as soon as $k\ge1$. Thus exterior confinement does not give deterministic convergence to a filled disk. Nothing here concerns colliding spikes, growing multiplicities, or differentiation ratios near $0$ or $1$.
+
+\section{Consequences for independent radial zeros}
+Suppose $x_{nj}=X_j$, with i.i.d. law $\nu$ as above, and let $R$ be the true support radius. The deterministic hypotheses hold almost surely by the law of large numbers for empirical measures. Write $M_{n,k}$ for the maximum modulus of a zero of $Q_n^{(k)}$. Then
+\[
+ \sup_{k/n\in J}|M_{n,k}-(1-k/n)R|\longrightarrow0
+ \quad\text{in probability}.
+\]
+Indeed, the upper estimate is almost sure. For the lower estimate, O'Rourke's Theorems 1--2 \cite{or} give weak convergence in probability at fixed $t$; compact support gives the required finite logarithmic moment. The limiting radial quantile is
+$Q_0(t+(1-t)v)(1-t)v/(t+(1-t)v)$, where $Q_0$ here denotes the radial quantile of $\nu$, not a polynomial. Its limit at $v\uparrow1$ is $(1-t)R$. Positive mass above every smaller radius gives the lower estimate by a nonnegative continuous test function, with the case $R=0$ immediate. A finite mesh in $t$ and monotonicity of $M_{n,k}$ by Gauss--Lucas give uniformity. Under $\int |\log|w||^{2+\delta}\,\dd\nu(w)<\infty$ for some $\delta>0$, Jalowy's Theorem 1.5 \cite{ja} gives almost sure convergence on countably many meshes and hence an almost sure uniform conclusion. In particular for uniform circle law, at fixed $t$ the limiting measure has full disk support by the quantile formula. A finite net of balls of positive limiting mass and the exterior bound then give Hausdorff convergence to that disk almost surely.
+
+For any fixed exterior spikes, the functions obtained by linear interpolation of
+$\sqrt n\,[Z_{n,k,a,j}-(1-t)\rho_a]$ converge jointly in distribution in $C(J)$ to
+\[
+ tL_a+\rho_a\sqrt{t(1-t)}\,h_{m_a,j},
+\]
+where $L$ is a centered complex Gaussian vector with zero pseudo-covariance and
+\[
+ \E L_a\overline{L_b}=\rho_a\overline{\rho_b}
+   \sum_{r\ge1}\frac{\E |X_1|^{2r}}{(\rho_a\overline{\rho_b})^r}.
+\]
+One can extend the functions constantly from the nearest grid point to an endpoint of $J$. To prove the claim, set $\Delta_a=\G(\rho_a)-1/\rho_a$. The summands are bounded, and the finite-dimensional central limit theorem applied to real and imaginary parts shows that $(\sqrt n\rho_a^2\Delta_a)_a$ converges to $L$. Expand $\rho_a^2\big[(\rho_a-X_1)^{-1}-\rho_a^{-1}\big]=\sum_{r\ge1}X_1^r/\rho_a^{r-1}$; geometric convergence and rotation invariance give the moments displayed above. The expansion $\Ph(\rho_a)=(1-t)\rho_a+t\rho_a^2\Delta_a+O_P(n^{-1})$ is uniform in $t$. Apply Theorem~\ref{main} on its almost sure event and the continuous mapping theorem. The random translation is shared by all branches from the same spike.
+
+\begin{thebibliography}{9}
+\bibitem{hs} C. H\"agg and B. Shapiro, \emph{The full shadow of a polynomial II. Vanishing root masses and holes}, \href{https://arxiv.org/abs/2610.40842v1}{arXiv:2610.40842v1} (2026).
+\bibitem{or} S. O'Rourke, \emph{Repeated differentiation of random polynomials with i.i.d. rotationally invariant roots}, \href{https://arxiv.org/abs/2609.23909v1}{arXiv:2609.23909v1} (2026).
+\bibitem{ja} J. Jalowy, \emph{Heat flow and repeated differentiation of polynomials with i.i.d. roots}, \href{https://arxiv.org/abs/2609.24867v2}{arXiv:2609.24867v2} (2026).
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
