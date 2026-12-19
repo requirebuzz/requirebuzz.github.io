@@ -1,0 +1,669 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Linear color bounds for one-dependent colorings of sparse graphs}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every forest of maximum degree \(d\) admits a one-dependent proper
+coloring with \(100d\) colors, invariant under graph isomorphisms
+and color permutations and consistent under induced restriction.
+Every finite proper pattern has positive probability. On the
+\(d\)-regular tree, this matches the order of the known lower bound
+for the minimum number of colors under both symmetries. The proof
+uses a coordinate recursion for word tensors and a uniform bound
+on rooted messages. For fixed bounded outdegree, a separate
+absolute expansion gives linear color bounds for sparse graphs
+and an exponential-tail finitary construction. We also obtain
+prescribed marginals under a local weighted condition and an
+absolute-contraction obstruction on hypercubes.
+\end{abstract}
+\begin{theorem}
+For \(d\ge1\) and integer \(q\ge100d\), every finite or countable
+forest of maximum degree at most \(d\) has a proper \(q\)-coloring
+whose law is a consistent isomorphism-invariant assignment to
+forests, is invariant under simultaneous color permutations, and
+gives positive probability to each finite proper pattern. Two sets
+of vertices at graph distance at least two have independent color
+vectors. In particular, for \(d\ge2\), the minimum number \(q_*(d)\)
+of colors under these two symmetries on the infinite \(d\)-regular
+tree satisfies
+\[
+  \frac{d^d}{(d-1)^{d-1}}\le q_*(d)\le100d.
+\]
+\end{theorem}
+\section{Local word tensors}
+Let \(\mathcal W\) be the words on \([q]\) with no equal successive
+letters, including the empty word \(o\); also use \(o\) for its
+coordinate vector. On a function of a word let \(Q_c\) evaluate
+the function after deleting an initial \(c\), if present.
+For \(k\) legs set \(U_c=Q_c^{\otimes k}\) and
+\(A_L=|L|^{-1}\sum_{c\in L}U_c\).
+If \(m=|L|>k\), the solution of \(A_Lu=o^{\otimes k}\)
+is given by the recursion
+\begin{equation}\label{eq:rec}
+ u(\boldsymbol o)=1,\qquad
+ u(W)=-\frac{\sum_{c\in H(W)}u(W/c)}{m-|H(W)|}
+ \quad(W\ne\boldsymbol o).
+\end{equation}
+Here \(H(W)\) consists of the distinct initial letters in \(L\);
+\(W/c\) removes the initial \(c\) in every relevant leg. This is
+immediate on separating the \(m-|H(W)|\) unchanged terms;
+the total word length decreases at each recursive step. In particular
+an empty numerator gives zero even when some words are nonempty.
+
+At a vertex of fixed visible color \(x\), use
+\(T_x=U_x A_{[q]}^{-1}o^{\otimes k}\), where the inverse notation
+denotes the recursion. The mean over \(x\) is \(o^{\otimes k}\).
+For an edge, pair the two coordinates using
+\(\sum_{w\in\mathcal W}(-1)^{|w|}f(w)g(w)\).
+An endpoint tensor is unchanged by the involution toggling
+its visible color at the start of its word. Hence, when the two
+visible colors agree, the two terms in each pair cancel in an
+absolutely convergent contraction.
+
+Write \(b_i=o+e_i\) with \(e_i\) the one-letter coordinate, and
+\(f_i(z)=z(o)-z(i)\). Then \(f_iQ_c=1_{\{c\ne i\}}f_i\).
+For a set of child legs assigned \(b_i\), let \(F\) be their
+combined evaluation by the \(f_i\) and \(D_0\) the set of their
+visible colors. If \(L=[q]\setminus D_0\), the identity
+\(F A_{[q]}=(|L|/q) A_L F\) holds, the last \(A_L\) acting on the
+remaining legs. Thus the tensor after these pairings, for
+\(x\notin D_0\), is
+\begin{equation}\label{eq:elim}
+  F T_x=\frac{q}{|L|} U_x A_L^{-1}o^{\otimes k'},
+\end{equation}
+where \(k'\) is the number of remaining legs. The formula is a
+coordinate identity involving only finite sums in the removed legs.
+
+\section{Uniform message bound}
+A message from a rooted subtree to its parent is a function of
+the connecting word. For proper colors in that subtree we prove
+that once normalized to value \(1\) at \(o\), a message at color
+\(i\) is \(b_i+r_i\), with \(r_i(o)=r_i(i)=0\),
+\(r_i(iw)=r_i(w)\) for \(w\) not starting with \(i\), and
+\begin{equation}\label{eq:tail}
+  |r_i(w)|\le(2/q)^{|w|}
+    \quad(w\ne o,\ w\text{ not starting with }i).
+\end{equation}
+The normalization factor will be strictly positive.
+Scalar factors from descendants can be restored by multiplication.
+
+Fix \(x\) at the new vertex. Expand each incoming message into its
+\(b_i\) and \(r_i\) alternatives, and remove the \(b_i\) legs via
+\eqref{eq:elim}. Let \(Y\) be the unnormalized output; the argument
+also covers a root with no output leg by taking the empty output.
+For an output word \(w\) of length \(n\) not starting in \(x\),
+put
+\[
+ M=(1+4/q)^d,\qquad D=q-d-1,\qquad
+ A=\frac{q(M-1)+d}{D}.
+\]
+All denominators in \eqref{eq:rec} after elimination are at least
+\(D\) (the removed colors and the remaining legs total at most
+\(d+1\)). We claim that the sum of absolute values of the scalar
+expansion terms after eliminating the \(b_i\) legs is at most
+\begin{equation}\label{eq:bound}
+ \frac{qM}{q-d}\sum_{h\ge n}\binom{h}{n}
+       (M/D)^n A^{h-n}
+  =P\left(\frac{M}{D(1-A)}\right)^n,\qquad
+ P=\frac{qM}{(q-d)(1-A)} .
+\end{equation}
+
+Here is the counting justification. An error leg has a nonempty
+paid word, with the option of a single free initial copy of its
+visible color. Record the times at which its successive paid
+letters are removed, including time zero if applicable. The
+letters are determined by the chosen removal colors at those
+times; the optional free initial letter gives at most two choices
+per such leg, absorbed by charging \(4/q\) for each paid letter
+instead of \(2/q\). The removal times of the free letters are
+determined by the full word and removal sequence, because a
+removal acts at every matching initial letter simultaneously.
+A leg with no paid letters is not an error leg, so this record
+also determines which legs were removed in \eqref{eq:elim}.
+At time zero, \(U_x\) fixes the removal color, and the sum over
+possible subsets of paid legs costs at most \(M\).
+Among the following \(h\) removals the \(n\) output removal times
+have at most \(\binom hn\) choices; at these times the removal
+color is fixed by \(w\), with paid-leg cost at most \(M\).
+At another time with paid removals, the sum over the nonempty
+subset of paid legs and the color costs at most \(q(M-1)\).
+At a time without paid or output removals, a free initial letter
+of a child must be removed, giving at most \(d\) choices of color.
+These records determine all the words and the recursive
+summand, and allowing impossible records only increases the
+bound. The prefactor \(q/|L|\le q/(q-d)\), and the \(h\)
+denominators, now give \eqref{eq:bound}.
+
+For \(q\ge100d\), \(M\le e^{.04}<1.041\),
+\(D\ge .98q\), and \(A<.053\). Hence \(P<1.12\) and
+\(qM/[D(1-A)]<1.13\).
+For \(w=o\) the term with no error legs and no removals
+is \(q/|L|\ge1\), positive. The sum of absolute values of all
+other terms is at most \(P-q/|L|\le P-1\). Thus \(Y(o)>.88\).
+Since \((1.12/.88)(1.13)^n\le2^n\) for every integer \(n\ge1\),
+dividing the bound \eqref{eq:bound} by \(Y(o)\) proves
+\eqref{eq:tail}. The required initial-letter symmetry is that
+of \(T_x\). This starts the induction at leaves and proves it
+throughout the tree.
+
+\paragraph{Local absolute convergence and re-rooting.}
+For these same input messages, the raw sum at the vertex
+\emph{before} the \(b_i\) elimination is absolutely convergent.
+Indeed, choose each \(b_i\) word to be empty or the singleton \(i\)
+and count its singleton as free. There are at most \(2^d\) choices;
+at an unforced step with no paid removals, the set of free colors
+from the pure and error legs together still has at most \(d\)
+elements. The preceding record bound, with the extra factor \(2^d\)
+and without the optional prefactor \(q/|L|\), therefore bounds this
+absolute sum by a constant times \((1.13/q)^n\). This bound does
+not assume that \(x\) differs from every child color. The root
+or an outgoing word starting in \(x\) is handled by removing
+that initial \(x\) first. In particular, if \(x\) equals a child
+color then local pairing cancels, and an improper coloring
+can consistently be assigned total weight zero.
+
+To move the root across an edge for a proper coloring, first
+compute all messages on the other branches at its two ends.
+After this, summing the raw terms of the two endpoints and
+the shared word is absolutely convergent: for word length \(n\)
+each endpoint's absolute sum is bounded by a constant times
+\((1.13/q)^{\max(0,n-1)}\), and there are at most \(q^n\) words.
+Fubini for this \emph{local} double contraction shows that the
+root can move across the edge without changing the scalar.
+No absolute-convergence claim for a single simultaneous
+multisum over all edges is needed.
+
+\section{The probability law and dependence}
+For a proper coloring let \(Z_G(x)\) be the product of the
+positive rooted totals of the components; set it to zero on
+improper colorings. Use mass \(q^{-|V|}Z_G(x)\).
+To delete a vertex, root its component there and sum over
+its \(q\) colors. If a child subtree is already improper,
+the two sides are zero. Otherwise the inputs to the root
+are independent of its visible color; the local absolute
+bound permits their pairing with the averaged root tensor
+\(o^{\otimes k}\). Only empty words remain, precisely the
+rooted totals of the components after the deletion.
+This proves consistency under deletion, normalization by
+induction from the empty graph, and isomorphism invariance
+by the symmetry of the rules and independence of root choice.
+On an induced union with no cross edges the law factorizes,
+which proves one-dependence for finite vertex sets.
+For countable forests the consistent finite marginals define
+a process and the same independence extends to the generated
+sigma-fields. A global relabeling of colors preserves every
+step, and positivity for finite proper patterns has already
+been proved.
+
+\paragraph{Relation to earlier work.}
+Holroyd and Liggett, \href{https://arxiv.org/abs/1403.2448}
+{\emph{Finitely dependent coloring}}, Proposition~7(ii), give the
+displayed lower bound on the regular tree under equal one-point
+marginals. Jin's \href{https://github.com/MColbrook/AIM/blob/a153f469ee0ea64e876b2ad97c79d252c19a3e22/research/solutions/583-regular-tree-one-dependent-coloring/paper/main.tex}
+{public manuscript}, Theorem~1.1, gives an exponential-in-degree
+construction with both symmetries. The word setup used here follows
+the \href{https://requirebuzz.github.io/results/one-dependent-coloring/}
+{earlier public note on bounded-degree graphs}; the rooted recursion
+and estimates above are what yield the linear bound on forests.
+The linear bound here is not a bound for arbitrary bounded-degree graphs.
+
+\section{Linear color bounds at bounded outdegree}
+A graph has bounded outdegree \(k\) here if some orientation gives
+every vertex at most \(k\) outgoing edges; that orientation is
+only a counting device. Put \(D_k=16e^4 20^k\).
+\begin{theorem}\label{thm:sparse}
+For maximum degree \(d\ge1\), outdegree bound \(k\) and \(\lambda\ge0\),
+let \(q\ge (4e^{\lambda+1}D_k)^2d\). The conclusions about the
+law in Theorem 1 hold for this graph class. The law also has an
+isomorphism-equivariant finitary construction from independent
+identically distributed vertex labels. Its coding radius satisfies
+\[\sup_v\mathbb E e^{\lambda R_v}<\infty.\]
+\end{theorem}
+
+\paragraph{Activity representation.}
+Fix a proper visible coloring. On an edge with colors \(x,y\)
+let an endpoint tensor, as a function of its edge coordinate,
+be \(u=u(o)b_x+r\), and the other \(v=v(o)b_y+s\).
+They are invariant under toggling the respective first letters.
+By bilinearity the signed contraction is
+\[
+ K(u,v)=f_y(u) f_x(v)+K'(u,v),\qquad
+ K'(u,v)=\sum_{w\ne o}(-1)^{|w|}r(w)s(w)-r(y)s(x).
+\]
+The identity follows by expanding both sides and using \(x\ne y\).
+An edge using the first term is dormant; one using \(K'\) is active.
+At a vertex the dormant evaluations delete their distinct forbidden
+colors by \eqref{eq:elim}. The all-dormant background factor is
+\(B_v=q/|L_v^0|\), where \(L_v^0\) excludes all forbidden colors
+from neighbors. For any active set, the new vertex prefactor
+divided by \(B_v\) is at most one. After dividing by all \(B_v\),
+the sum over active edges separates over their vertex-disjoint
+connected components. If \(w(S)\) sums the resulting contributions
+of components supported on \(S\), the remaining partition function is
+\[
+ Z_U=\sum_{\mathcal F}\prod_{S\in\mathcal F} w(S),
+\]
+where \(\mathcal F\) ranges over disjoint supports contained in \(U\).
+A support of size one has zero activity. The activity depends on
+the induced graph on \(S\) and the colors and adjacencies at its
+incident boundary, not on more distant vertices.
+
+\paragraph{Encoding an absolute contribution.}
+At an active vertex \(v\) expand the recursion as a sequence of
+\(h_v\) removals after the visible-color deletion \(U_x\).
+The first letter deleted by \(U_x\), when it is present on a leg,
+is free; all remaining word letters are paid. Every error leg has
+at least one paid letter because \(r(o)=r(x)=0\).
+Write \(H=\sum_v h_v\) and \(s_0=|S|\); each \(h_v\ge1\).
+For a common word on an active edge its paid occurrences match
+in order. At most one endpoint strips an initial free letter
+because the visible colors differ; in that case the corresponding
+paid letter on the other side is fixed to that free letter.
+There is at least one binary match, since a singleton stripped
+word would give zero. In the correction term \(-r(y)s(x)\)
+there is one paid letter at each end. Encode these by a binary
+relation given by swapping the two fixed distinct labels, and
+one unary pin; this is equivalent to fixing both letters.
+
+Make the \(H\) removal events vertices of an auxiliary graph,
+putting an edge for each binary match and a mark for each unary
+pin. Each event is either joined or pinned, as it removes a paid
+letter from at least one leg. Choose a spanning tree \(T\) of the
+active component on its original vertices and reserve one
+binary match on each tree edge. These reserved matches are a
+forest in the auxiliary graph, because their images are distinct
+edges of the tree. Extend them to a spanning forest of the
+auxiliary graph and retain one pin in each pinned component.
+The retained number \(r_0\) of relations and pins has
+\(r_0\ge s_0-1\) and \(r_0\ge H/2\): an unpinned component
+has at least two events, and a pinned component loses no free
+label. Any consistent assignments of labels to events number
+at most \(q^{H-r_0}\), because each binary relation is a partial
+bijection, with at most one free root label per unpinned component.
+
+For explicit enumeration, there are at most \(5^{ks_0}\) choices
+of edge modes inside \(S\): dormant, common word with neither end
+stripped or one of the two stripped, or correction. Choose the
+reserved tree match incidences in at most
+\(\prod_v h_v^{\deg_T(v)}\) ways. For each remaining selected
+binary relation choose its tail event incidence using a bitset
+of outgoing edge incidences, at cost at most \(2^{kH}\).
+Use a second slot list to record the head event incidences of
+these relations and the endpoint incidences of any retained unary
+pins. There are at most \(2dH\) head-or-pin slots overall;
+a slot includes the original edge, the event, and the type
+(head or pin). There are
+\(\ell=r_0-s_0+1\) selected slots. Pair the selected tail and
+head events in order edge by edge. This is unambiguous even
+after removing the reserved matches, since restriction preserves
+the order. A correction's relation is the known bijection
+specified by its mode. This reconstructs all retained constraints.
+Finally, given the event colors, record the complete set of
+paid times used at the tail of each active edge, using another
+\(2^{kH}\) choices. In a common-word mode these colors,
+in order, determine the shared word, after prepending the known
+tail visible color if the mode strips it; in correction mode
+its two words are fixed. Given these words, the simultaneous
+deletion rule determines the timing on every remaining leg.
+Thus the records bound the number of terms, regardless of
+inconsistent records or multiple allowed choices of retained forest
+for one term (one such choice per term suffices).
+
+The denominator at each event is at least \(q-d\). With \(q\ge2d\)
+the label and denominator factor is at most \(2^Hq^{-r_0}\), and
+\[
+ q^{-r_0}\le (d/q)^{H/2}d^{-(s_0-1)}d^{-\ell},\qquad
+ \sum_{\ell\ge0}\binom{2dH}{\ell}d^{-\ell}\le e^{2H}.
+\]
+Consequently the absolute sum for fixed \(T,(h_v)\) is at most
+\begin{equation}\label{eq:activity}
+ 5^{ks_0}4^{kH}2^He^{2H}
+ (d/q)^{H/2}d^{-(s_0-1)}
+ \prod_v h_v^{\deg_T(v)}.
+\end{equation}
+The unrestricted original word contraction also converges
+absolutely: use the same records without tree matches, allow
+\(h_v=0\), and use the four possibilities for whether the two
+ends strip a letter of a common word. If both strip, the common
+first letter is fixed and creates no paid event. An event still
+participates in a match or pin. For each fixed \((h_v)\) the
+bound is \(4^{|E|}(2e^2 4^k\sqrt{d/q})^H\), by the slot count with
+\(\ell=r_0\). For a fixed finite graph the number of count vectors
+of total \(H\) grows polynomially, so the displayed series is
+summable under the theorem's hypothesis. This argument also covers
+improper visible colorings and justifies order changes, pairing
+cancellation at a forbidden edge, and finite averaging.
+
+\paragraph{Uniform majorants and positivity.}
+Define \(a(S)\) by summing \eqref{eq:activity} over its spanning
+trees and count vectors; it is zero for a singleton or disconnected
+support. This nonnegative majorant depends only on the underlying
+induced graph on \(S\), \(d,k,q\), and not on colors or on other
+vertices retained. For a fixed root \(v_0\), order the neighbors
+locally for the following count. Rooting and ordering a spanning
+tree of \(S\) by those orders gives a plane root tree, with at
+most \(\prod_v d^{b_v}/b_v!\) embeddings, where \(b_v\) is the
+number of children. The factor \(d^{s_0-1}\) cancels because
+\(\sum_v b_v=s_0-1\). At every vertex,
+\(h_v^{\deg_T(v)}/b_v!\le h_v e^{h_v}\le e^{2h_v}\).
+There are at most \(4^{s_0-1}\) plane trees and, over all sizes,
+at most \(2^{H-1}\) positive count vectors of total \(H\).
+Hence
+\begin{equation}\label{eq:maj}
+ \sum_{S\ni v_0}a(S)e^{(\lambda+1)|S|}
+ \le\sum_{H\ge2}(D_k e^{\lambda+1}\sqrt{d/q})^H\le1/12 .
+\end{equation}
+If \(w(S)\) is replaced by a formal variable \(z_S\), the identity
+\[
+ Z_U/Z_{U-v}=1+\sum_{S\subseteq U:\,v\in S}
+                    z_S Z_{U\setminus S}/Z_{U-v}
+\]
+holds. Evaluated at the original activities, induction gives
+\(|Z_U/Z_{U-v}-1|\le1/12\): the last ratio is at most
+\(2^{|S|-1}\) in absolute value by telescoping smaller ratios.
+All ratios are positive starting at the empty graph. The
+positive dormant background and the averaged tensor identity
+then yield the law, normalization, induced consistency,
+one-dependence and symmetry just as in Theorem 1.
+
+\section{Finitary sampling}
+For clarity we construct a sampler, not merely an existence
+argument based on closeness of local conditional probabilities.
+Let \(\mu=\lambda+1/2\). Give a formal power series the absolute
+coefficient norm obtained by assigning \(|z_S|=a(S)e^{\mu|S|}\).
+The norm is submultiplicative. In this norm, inductively
+\(\|\log Z_U-\log Z_{U-v}\|<1/2\): telescope the ratio
+\(Z_{U\setminus S}/Z_{U-v}\) into the exponential of at most
+\(|S|-1\) previous log ratios. The perturbation of
+\(Z_U/Z_{U-v}\) from one has norm at most
+\(\sum_{S\ni v}a(S)e^{\mu|S|+(|S|-1)/2}\le1/12\),
+and the power series of \(\log(1+x)\) gives the claim.
+The coefficient of a log monomial depends only on its list
+of supports and their intersections; indeed set other variables
+to zero. It vanishes if the overlap graph on those supports
+is disconnected, by multiplicativity of the partition function.
+
+Fix a vertex \(v\) and a coloring of earlier vertices \(F\).
+For an available color \(c\), the conditional mass is
+\[
+ p(c)=g(c)\exp\big(\log Z_{F+v}-\log Z_F\big),
+ \qquad 1/q\le g(c)\le G:=2^{d+1}/q .
+\]
+Here \(g\) is the dormant background ratio times \(1/q\)
+and is determined within distance two: adding \(v\) can only
+shrink the lists of earlier neighbors, each by at most one
+color. Only log monomials whose union meets \(N[v]\) survive
+the difference, since other activities do not change.
+The absolute sum of those monomials in either log, in the
+weighted norm, is at most \((d+1)/2\), by telescoping removal
+of \(N[v]\) and taking precisely the monomials that touch it.
+Thus \(p(c)\ge b=e^{-(d+1)}/q\).
+
+Use a common \emph{structure-only} catalogue for both logs by
+allowing all supports in the full graph, setting absent support
+activities to zero. The entries for the log difference are the
+connected anchored monomials, with separate plus and minus copies;
+their coefficients and weights depend only on the catalogue and
+the \(a(S)\), not on the set or colors of earlier vertices.
+Exponentiating gives a catalogue of finite ordered lists of
+these entries, including the empty list, with the usual inverse
+factorial. If \(\alpha\) is such a term and \(n(\alpha)\) its total
+support size with repetition, an envelope \(b_\alpha\) is \(G\)
+times its absolute formal coefficient times the product of
+all its \(a(S)\) with repetition. The bound above applies to the
+catalogue on the full graph, first for finite restrictions and
+then by increasing limits. It gives
+\[
+ \sum_\alpha b_\alpha e^{\mu n(\alpha)}\le Ge^{d+1}.
+\]
+For fixed size \(n\) there are only finitely many catalogue
+entries, all inside distance \(n+2\) of \(v\). Evaluating one term
+requires only the colors of its support and the incident boundary,
+at most \((d+1)n\) vertices, and the background in distance two.
+Its local numerical value is determined by convergent series
+with geometric tail bounds coming from the absolute estimates.
+No color information is used to enumerate the catalogue or
+choose the term.
+
+Let \(p_N\) be the exact conditional distribution retaining only
+earlier vertices within distance \(N\), and write
+\(p-p_N=\sum_\alpha\Delta_\alpha\) using the same catalogue.
+The available colors are the same for \(N\ge2\).
+If \(n(\alpha)+2\le N\) the term difference vanishes, by locality.
+Center each difference by subtracting its average over the
+available colors to obtain \(\widehat\Delta_\alpha\) with zero
+color sum. Their sum is still \(p-p_N\), and
+\(|\widehat\Delta_\alpha(c)|\le4b_\alpha\).
+Set \(B_n=4Ge^{d+1}e^{-\mu n}\) and choose a fixed \(N\ge2\)
+so that \(B=\sum_{n>N-2}B_n<b\). Sample \(n\) with probability
+\(B_n/B\), and then \(\alpha\) of that size with probabilities
+\(4b_\alpha/B_n\), leaving a remainder for a null draw.
+On a null draw sample \(p_N\); otherwise sample
+\[
+ p_N+\frac{B}{4b_\alpha}\widehat\Delta_\alpha .
+\]
+This is nonnegative by the uniform lower bound, has total one,
+and averages to \(p\), by construction. Each of the finitely
+many real-valued probabilities in a given call can equivalently
+be evaluated until a fresh continuous uniform threshold is
+resolved; equalities have probability zero and this evaluation
+does not inspect additional vertices.
+
+Assign independent continuous priority labels, separate independent
+tie-order labels, and separate independent sampling seeds at each
+vertex. Conditionally on all tie-order labels and the graph, all
+term selections use only their independent per-vertex seeds;
+they are independent of the priorities. The possible requested
+candidate vertices \(Q_v\) are in \(B_N(v)\) plus the selected
+term's support and its boundary. Before querying a color, only
+its priority needs inspection, and the recursion follows strictly
+decreasing priority. Let \(D_v\) be the radius needed to inspect
+the structure and candidate priorities. With \(n+2\) as a bound
+for the selected term and fixed \(N\), the geometric law of
+\(n\) and \(\mu>\lambda\) give finite uniform conditional bounds
+\(C\) for \(\mathbb E e^{\lambda D_v}\) and \(K\) for
+\(\mathbb E\sum_{u\in Q_v}e^{\lambda\,\mathrm{dist}(u,v)}\).
+A path of \(j\) distinct vertices beyond its start is decreasing
+with probability \(1/(j+1)!\). Repetitions cannot decrease.
+The expected sum over all decreasing paths of the exponential
+of the total jump length plus the last inspection radius is
+therefore at most \(C\sum_{j\ge0}K^j/(j+1)!\), by conditional
+independence of different vertices' choices along a simple path.
+At \(\lambda=0\) this also proves finite exploration almost
+surely. The same sum for \(\lambda>0\) bounds
+\(\mathbb E e^{\lambda R_v}\). Finite graph sampling has the
+desired law by the ordinary conditional chain rule. Finite
+induced exhaustions agree for each fixed vertex eventually
+almost surely, because its exploration is finite and all
+accepted inspections are local. Induced consistency therefore
+identifies the resulting infinite law. The tie-order labels
+ensure the construction is equivariant without using any
+chosen orientation.
+
+\section{Nonuniform marginals and partial correspondence constraints}
+\begin{theorem}\label{thm:weighted}
+Suppose vertices have finite color sets with positive marginal
+weights \(p_v(c)\). On edge \(e=uv\) the forbidden pairs form a
+partial matching between the two color sets. Let \(b_e\) be the
+maximum of either marginal over the matched pairs, zero for an
+empty matching, and set \(\eta=\sup_v\sum_{e\ni v}b_e\).
+If an orientation has outdegree at most \(k\), and
+\(\eta\le(4e^{\lambda+1}D_k)^{-2}\), there is an
+induced-consistent one-dependent law satisfying all constraints
+with the prescribed marginals. It is equivariant under
+isomorphisms of the weighted constraint data. If maximum degree
+is bounded it has the finitary construction and exponential
+moment of Theorem~\ref{thm:sparse}. No bounded maximum degree
+is needed for the assertion about the law alone.
+\end{theorem}
+
+Assign the pairs of an edge a common alphabet, so each endpoint
+color acts on that leg by its matched letter, or by the identity
+if unmatched. The visible \(b_i\) at an unmatched endpoint is
+just \(o\), and its forbidden-color evaluation is evaluation
+at \(o\). With this convention the activity decomposition is
+unchanged, omitting a cross correction term if either named
+letter is absent; in the common-word term an unmatched endpoint
+never strips a free letter. On each finite graph replace
+\(A_{[q]}\) by \(\sum_cp_v(c)U_{v,c}\). After dormant removal, if
+\(D_0\) is the set of excluded colors and \(J\) the set of distinct
+remaining initial colors available for a removal, the coefficient
+for removing \(a\in J\) is
+\(-p_v(a)/(1-p_v(D_0)-p_v(J))\).
+The denominator is at least \(1-\eta\): assign each distinct
+dormant forbidden color to a dormant edge yielding it and each
+distinct \(a\in J\) to an active leg on which it is a first letter.
+These representatives use different legs and each weight is
+bounded by the corresponding \(b_e\). The dormant prefactor
+is \(1/p_v(L_v)\), whose ratio to the all-dormant prefactor
+is again at most one. These formulas include the zero-leg case.
+
+Use the same auxiliary forest encoding as in the uniform case.
+In an unpinned component choose a root event; its color weights
+sum to at most one. Every other event color is then determined
+by its parent's color via a partial matching on a recorded edge,
+and its weight is at most that edge's \(b_e\). In a pinned
+component use its pin as root; the root's fixed participating
+label similarly weighs at most \(b_e\). For the artificial
+correction relation, the known two participating endpoint colors
+define a singleton bijection, so the same argument applies.
+Thus the sum of the products of event weights is at most
+\(\prod_{\text{retained}}b_e\). For \(\eta>0\), write
+\(t_e=b_e/\eta\), so \(\sum_{e\ni v}t_e\le1\).
+The last product is bounded by
+\(\eta^{H/2}\prod_{\text{retained}}t_e\).
+Use the factor \(t_e\) for each extra retained relation or pin
+on its head-or-pin slot. Summing over these slots, no fixed
+cardinality restriction is needed, and the resulting factor
+is bounded by
+\[
+  \prod_{v}\prod_{e\ni v}(1+t_e)^{2h_v}\le e^{2H}.
+\]
+For the reserved spanning-tree matches retain their factors
+\(t_e\) on their tree edges. When assigning the \(b_v\) children
+of a vertex their total product weight is at most
+\(1/b_v!\) by expanding the \(b_v\)-th power of the incident
+weight sum and keeping distinct neighbors. This replaces the
+embedding bound of the uniform proof. All other factors are
+unchanged, including \((1-\eta)^{-H}\le2^H\).
+This gives \eqref{eq:maj} with \(d/q\) replaced by \(\eta\).
+For explicit structure-only envelopes on \(S\), use the
+corresponding pre-embedding bound with \(e^{2H}\) and the exact
+tree-edge product \(\prod_{e\in T}t_e\); it depends only on
+the edge-weight data of \(S\) and the global bound \(\eta\).
+The unrestricted raw sum is bounded in the same way without
+tree factors, so all operations on every finite graph are
+justified. If \(\eta=0\), independent sampling works.
+Positive proper weights and consistency follow as before, with
+the color average weighted by \(p_v\), and in particular the
+single-vertex law is exactly \(p_v\). A countable graph, even
+with infinite degrees, uses only these consistent finite laws
+for the existence assertion.
+
+For the finitary construction work instead with the conditional
+density \(p(c)/p_v(c)\) on available colors. Its background is
+at least one and at most \(G=2^{d+1}\), since adding a neighbor
+removes mass at most \(\eta\) and all retained lists have mass
+at least \(1-\eta\ge1/2\). The log envelopes are unchanged.
+Center each density difference with respect to the restriction
+of \(p_v\) normalized on the available set, so corrected densities
+remain normalized against \(p_v\). Their uniform lower bound is
+\(e^{-(d+1)}\), and the same one-term draw works with this
+lower bound and \(G\). Multiplying the chosen density by \(p_v\)
+gives the actual conditional law. The locality, tail bounds and
+priority argument only require bounded maximum degree.
+
+\section{A limitation of absolute word contraction}
+The following result concerns the tensor representation, not
+a lower bound on the number of colors of the hypercube.
+\begin{theorem}\label{thm:obstruction}
+Let \(q>d\ge2\), \(q\ge6\), and color the two bipartition classes
+of the \(d\)-dimensional hypercube with distinct visible colors.
+The original word contraction fails to be absolutely summable if
+\[
+ (q-2)(q-1)^3\le (2^d-2)/3^{d/2}.
+\]
+In particular it fails for any fixed polynomial upper bound on \(q\)
+as \(d\) grows, subject to \(q>d\).
+\end{theorem}
+Choose four letters \(a,b,z,t\) disjoint from the visible colors.
+Let \(u=A_{[q]}^{-1}o^{\otimes d}\). Prepending \(zt\) and then
+\(a\) to all legs of a tuple \(W\) whose initial letters are empty
+or in \(\{a,b,z\}\) yields a tuple \(W''\) with
+\(|u(W'')|=|u(W)|/(q-1)^3\): remove the three uniform fronts.
+For a nonempty proper subset \(J\) of the legs, prepend instead
+\(bazt\) on \(J\) and \(azt\) on its complement, giving \(P_J\).
+Let \(Q_J\) omit the complement's first \(a\).
+Then \((q-2)u(P_J)+u(W'')+u(Q_J)=0\) by \eqref{eq:rec}.
+The triangle inequality gives
+\[
+ |u(P_J)|+|u(Q_J)|\ge |u(W)|/[(q-2)(q-1)^3].
+\]
+The blocks \(bazt,azt,zt\) are prefix free. Across different
+\(J\) these two types of tuples have no duplicates,
+and the previous tuple is recoverable by stripping one block.
+The set \(\mathcal W_n\) of \(n\)-block words therefore has
+size \(3^n\), and induction gives
+\[
+ \sum_{W\in\mathcal W_n^d}|u(W)|
+ \ge \left(\frac{2^d-2}{(q-2)(q-1)^3}\right)^n.
+\]
+On these words \(T_x=u\) for either visible color.
+Put independent uniform \(\mathcal W_n\)-words on all edges,
+and take \(f=|u|\) at a vertex applied to its incident edge
+words in coordinate order. For a \(j\)-dimensional coordinate
+subcube, let \(F_j\) be the expectation of the product of
+\(f\) over its vertices, with all incident variables present.
+Bisect the next subcube and condition on edges crossing the cut.
+The two conditional factors are independent and have identical
+conditional means by reflection in the new coordinate. Jensen
+gives \(F_{j+1}\ge F_j^2\). Thus \(F_d\ge(\mathbb E f)^{2^d}\),
+and multiplying by \(3^{n d2^{d-1}}\) gives the following lower
+bound on the absolute sum restricted to \(\mathcal W_n\):
+\[
+ \left(
+ \frac{2^d-2}{3^{d/2}(q-2)(q-1)^3}
+ \right)^{n2^d}.
+\]
+It is at least one under the hypothesis. Distinct \(n\) give
+disjoint word sets and so force divergence.
+
+\paragraph{The obstruction is representation-specific.}
+For \(q=d^2\) and all sufficiently large \(d\), permit one blank
+color to repeat across edges while forbidding equal ordinary
+colors. There is a one-dependent law with uniform marginals on
+every graph of degree at most \(d\). Nevertheless the original
+word contraction diverges for the all-blank visible pattern on
+the hypercube, by the same amplification using four ordinary
+letters: the blank acts as the identity and does not change
+the recursion denominators on these words.
+
+For existence let \(p=1-q^{-1/(q-1)}\le1/(4d)\) for large \(d\).
+For a finite induced vertex set use
+\(I(U)=\sum_{J\subseteq U\ {\rm independent}}(-p)^{|J|}\).
+The deletion recursion
+\(I(U)=I(U-v)-pI(U\setminus N[v])\), induction and
+\((1-1/(2d))^{-d}\le2\) show \(I(U)/I(U-v)\ge1-1/(2d)\).
+M\"obius inversion of joint occupancy probabilities
+\(p^{|J|}1_{\{J\text{ independent}\}}\) then gives nonnegative
+point masses: for an independent \(J\), its exact-set probability
+is \(p^{|J|}I(U\setminus N[J])\); other masses are zero.
+The moments give normalization, induced consistency and
+one-dependence. Take \(q-1\) independent copies, one for each
+ordinary color, and choose uniformly from the occupied colors
+at a vertex using independent local randomness, or output blank
+if none is occupied. Each ordinary color has independent support
+in the graph-theoretic sense of no adjacent occupants.
+The blank probability is \((1-p)^{q-1}=1/q\) and by symmetry all
+ordinary marginals are \(1/q\). This does not give a proper
+coloring when blanks also have to differ.
+
+
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}

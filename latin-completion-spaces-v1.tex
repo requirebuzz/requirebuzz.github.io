@@ -1,0 +1,582 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Three-symbol universality for Latin-square completion spaces}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct ordinary partial Latin squares whose entire labelled
+completion complex, with intercalate flips and cubical cells for
+independent flips, has the homotopy type of any prescribed real
+moment-angle complex on a finite flag complex. Each cell takes at most
+three symbols across all completions, and each row and column has
+at most seven blanks. At this palette size, exact computation of
+either of the first two Betti numbers is \(\#\mathrm P\)-hard even
+when one completion is supplied and the homotopy type is at most
+two-dimensional. For the constructed squares we also classify
+geodesics between distinguished completions up to endpoint-fixed
+homotopy, by acyclic orientations of an induced graph. We give exact
+prescribed torsion in degree two, a double-exponential torsion
+order example, and a split middle torsion linking form for the
+closed real moment-angle manifold models.
+\end{abstract}
+\section{Definitions and statement}
+A partial Latin square of order \(n\) is a partially filled
+\(n\)-by-\(n\) array from \(n\) symbols with no repeats in any row or
+column. All completions are labelled. Join two completions when they
+differ by a flip of a two-symbol \(2\)-by-\(2\) intercalate, and fill
+a cube for each family of pairwise disjoint flip supports and all
+completions obtained from one of its vertices by those flips. This gives
+the completion complex \(X(P)\). Distinct simultaneous flips commute
+because each preserves all row and column symbol sets, including
+when two flips share a row but no cell.
+
+For a graph \(H\), write \(K=\mathrm{Ind}(H)\) for the complex of
+independent vertex sets. For a pair \((D,F)\), the polyhedral
+product \((D,F)^K\) is the union of the products in which the
+coordinates outside a face of \(K\) are in \(F\).
+
+\begin{theorem}\label{thm:main}
+For any simple graph \(H\) with \(v\ge1\) vertices and \(e\) edges
+and any \(n\ge8v+10e\), there is an ordinary partial Latin square
+\(P\) of order \(n\), with at most seven blanks in every row and
+column and at most three realized symbols at each cell across all
+labelled completions, such that
+\[
+X(P)\simeq ([0,1],\{0,1\})^{\mathrm{Ind}(H)}.
+\]
+In particular every finite flag complex on a nonempty vertex set
+occurs as the indexing complex of such a realization. The completion
+complex is connected.
+\end{theorem}
+
+\section{Local gadgets}
+Use row-major cell indices starting at zero. The center gadget \(D\)
+fixes cells \(1,3,4,5\) to \(1,3,1,2\). Its six completions, numbered
+from zero, are given by
+\[
+\begin{array}{c|cccc}
+0&0123&1230&2301&3012\\
+1&0123&1230&3012&2301\\
+2&2103&1230&0312&3021\\
+3&2103&1230&0321&3012\\
+4&2103&1230&3012&0321\\
+5&2103&1230&3021&0312
+\end{array}
+\]
+Its flip edges are \(03,14,23,24,35,45\): a filled square
+\(2,3,5,4\) with a leaf at each of two opposite corners. The two
+square directions have disjoint supports. The terminal cell is \(0\)
+and its neutral symbol is \(0\), realized by precisely the two
+leaf states \(F=\{0,1\}\). The pair \((D,F)\) retracts by a strong
+deformation onto an interval with its two endpoints. For example,
+retract the square to its diagonal by orthogonal projection,
+fixing the leaves.
+
+The distributor fixes cells \(0,1,2,5,8\) to \(0,1,2,0,2\).
+Its three completions are
+\[
+\begin{array}{c|c|ccc}
+ &\text{rows}&p&q&r\\ \hline
+U&0123/1032/2310/3201&3&0&3\\
+M&0123/1032/2301/3210&3&1&3\\
+V&0123/3012/2301/1230&1&1&1
+\end{array}
+\]
+The flip graph is \(U-M-V\). The terminal indices \(p=6\),
+\(q=11\), \(r=12\) have mutually different rows, columns, and
+neutral symbols \(1,0,3\), respectively. The input \(p\) is
+neutral just at \(V\); the output \(q\) is nonneutral at \(M,V\);
+the output \(r\) is nonneutral just at \(V\). All assertions
+about the two gadgets follow by listing the 24 possible
+permutation rows, retaining those respecting the pins and column
+distinctness. Two Latin completions at Hamming distance four
+necessarily differ by an intercalate. In either gadget, each cell
+has at most three realized symbols and each terminal has two.
+
+\section{Gluing and exact decoding}
+For each vertex \(i\) put one center followed by a chain of
+\(\deg(i)\) distributors. Connect the center terminal to the first
+\(p\), then each \(q\) to the next \(p\); leave the final \(q\) unused.
+Assign the distributors one-to-one to the edges incident to \(i\).
+For each edge, connect its two assigned \(r\) terminals.
+A connection identifies the row, column and neutral symbol of the
+two terminals. Apart from these identifications all names are initially
+disjoint. No terminal is pinned, and within a block the used
+terminal rows, columns and neutral symbols are all distinct. Every
+identifier class has at most two elements. Two adjacent blocks share
+exactly one row, column, symbol and cell; other pairs share none.
+The block graph is triangle-free: chains are disjoint paths, and
+the cross-chain edges form a matching on the blocks. A triangle
+cannot use only one cross-chain edge, nor can it use two or three.
+
+A state vector is allowed if no connected pair of terminals
+is simultaneously nonneutral. Place each local state in its block,
+using at the shared cell its unique nonneutral value if any,
+and otherwise the common neutral value. In a shared row (or column)
+the union of the two block alphabets has seven symbols, each appearing
+once. This follows by inspecting whether zero or one of the two
+shared terminals is nonneutral. Thus the allowed vector with every
+center a leaf and every distributor \(U\) gives a valid partial array.
+There are \(v+2e\) blocks and \(3e\) connections, hence a common number
+\(T=4v+5e\) of rows, columns and symbols. Embed this array in a Latin
+square of order \(n\ge2T\) by Evans's embedding theorem. Fix the
+complement of the blocks there, and within the blocks fix only the
+pins, producing \(P\). The rows, columns and symbol positions
+can be relabelled so that the embedded array has the given labels.
+
+In any completion, the residual row and column alphabets are
+exactly those of their block unions because the outside is frozen.
+At a nonshared cell of block \(i\), the row alphabet can include a
+second block \(j\) and the column alphabet a second block \(k\).
+If both exist, they differ, since the cell is nonshared. They are
+nonadjacent by triangle-freeness at \(i\); thus their alphabets are
+disjoint. Either way the intersection of the two residual alphabets
+at that nonshared cell is in the alphabet of \(i\).
+At a shared cell, if the actual value is neutral, read it as neutral
+on both sides; otherwise read the actual value on its own side
+and neutral on the other. The three nonshared cells on each side
+of the shared row are restricted to their own alphabet, and the
+seven values occur once, so this is the only decoding that creates
+a local Latin row. The column argument is identical. This recovers
+exactly the allowed state vectors. At a shared cell the union of
+its two terminal palettes has three values, proving the palette
+bound. The seven-blank bound follows from the size of each row
+and column block union.
+
+A flip changes four actual cells. If it changed \(b\) local states,
+at least \(4b\) virtual cells would change. Each actual cell affects
+at most two virtual ones, so \(b\le2\). Two changing blocks meet
+in at most one cell, requiring at least seven actual changes,
+so \(b=1\). Conversely, a local flip whose two states are allowed
+gives an actual flip: at each changed terminal the other side must
+be neutral whenever the local side is nonneutral; the other side
+does not change. This gives exactly four actual changes.
+Parallel edges of a completion cube have the same four-cell
+support; by the uniqueness just shown they change the same
+block. Within a block the projected edges form a local cube.
+Conversely in a product of local cubes with all vertices allowed,
+two different factors cannot move the same terminal cell: one
+could pick nonneutral values on both sides simultaneously.
+The supports are disjoint, so the product is an actual cube.
+Thus \(X(P)\) is identified with the allowed cubical subcomplex
+of the product of the local gadgets.
+
+\section{Homotopy type}
+Forget all distributors. If a center is not a leaf, all distributors
+in its chain must be \(V\): this follows first at \(p\), then by \(q\).
+Two adjacent centers then cannot both be outside \(F\). On product
+cells apply the same argument to any simultaneous choice of
+vertices; the image is in \(B=(D,F)^K\). Each closed cell of \(B\)
+can be lifted by opening the chains of all center factors that
+are not contained in \(F\), and leaving all others at \(U\).
+
+For any closed product cell \(C\) of \(B\), the inverse image of
+\(C\) is contractible. Collapse each center coordinate to a fixed
+vertex of its factor of \(C\), choosing its leaf if it meets \(F\).
+No closed center cell meets both leaves. This collapse can be done
+by straight lines in the closed cell. For a center initially
+outside \(F\), its chain is already fully open and stays so during
+the motion; for an initial leaf its chosen vertex is itself.
+Thus the homotopy stays in the allowed complex. For coordinates
+now at leaves, collapse the distributors to \(U\) in root-to-tip
+order along \(V-M-U\). After the earlier distributor is at \(U\)
+its output no longer restricts this motion; the two outgoing
+restrictions only weaken. Chains whose centers are not leaves
+remain fully open. The argument is valid on cell interiors by
+checking the vertices of each minimal product cell. This
+contracts the entire inverse image of \(C\).
+
+Apply the finite-poset fiber theorem to the cellular face map.
+The inverse image of the lower ideal of \(C\) is the face poset
+of the just-contracted subcomplex, so the map on barycentric
+subdivisions is a homotopy equivalence. The relative deformation
+retraction of \(D\) to an interval now establishes
+Theorem~\ref{thm:main}; connectedness also follows since the target
+contains all cube edges on its vertex set.
+
+\section{Exact Betti numbers}
+\begin{theorem}\label{thm:hard}
+Computing either the first or second integral Betti number of
+\(X(P)\) is \(\#\mathrm P\)-hard under a polynomial-time one-query
+function reduction. This holds under the bounds in
+Theorem~\ref{thm:main} even with a completion supplied and with
+\(X(P)\) homotopy equivalent to a connected cubical complex of
+dimension at most two and with torsion-free homology.
+\end{theorem}
+\begin{proof}
+Use a simple bipartite graph \(J\) as the flag complex, by taking
+\(H=\overline J\). For \(W\subseteq V(J)\) let
+\(f(W)=\max(c(J[W])-1,0)\) with \(c\) the component count. In the
+integral cellular complex of \(([0,1],\{0,1\})^J\), take in each
+coordinate the left vertex, the difference of the vertices, and
+the oriented edge. Differential preserves the support \(W\) of
+the difference or edge factors. For each nonempty \(W\) the
+summand is the shifted augmented complex of \(J[W]\), with the
+edge factors specifying its simplicial face. Thus the first
+Betti number is \(B(J)=\sum_Wf(W)\) and all homology is torsion
+free. For \(N\) vertices and \(m_J\) edges the Euler characteristic
+is \(2^N-N2^{N-1}+m_J2^{N-2}\). Since the target is connected
+and at most two-dimensional, its second Betti number gives the
+first by this known Euler characteristic.
+
+Start with an instance \(G=(U,V,E)\) of exact bipartite
+independent-set counting, put \(a=|U|,b=|V|,m=a+b\), and add two
+nonadjacent endpoints joined respectively to all of \(U,V\).
+Write \(B_{ij}\) for the sum of \(f\) over subsets with the two
+endpoint indicators fixed to \(i,j\). Then \(B_{11}\) is exactly
+the independent-set count, because an induced edge of \(G\)
+is precisely what connects the two endpoints. Replace each
+endpoint by \(k=2m+6\) independent twins with the same neighbors
+to obtain \(J\). Let
+\[
+M=2^k-1,\qquad D=k2^{k-1}-M,\qquad
+Q=2^kD(2^a+2^b).
+\]
+Collapsing nonempty twin selections to their original endpoint
+keeps their connected component if a neighbor is present.
+If no neighbor is present, a selection of \(h>0\) twins adds
+\(h-1\) components; its total excess over all choices is \(D\).
+The two groups' corrections add, giving
+\(B(J)-Q=B_{00}+M(B_{10}+B_{01})+M^2B_{11}\).
+The lower digits are each less than \(M\), since
+\(0\le B_{ij}\le(m+2)2^m\); division by \(M^2\) and taking the
+floor yields \(B_{11}\). Exact counting is \(\#\mathrm P\)-hard
+by the bipartite vertex-cover counting theorem of Provan and
+Ball, taking complements. No membership in \(\#\mathrm P\) is
+claimed for the Betti-number problem.
+
+To construct \(P\) and a completion polynomially, take \(n=2T\).
+Fill the unfilled locations of the \(T\)-by-\(T\) base array
+greedily using \(2T\) symbols; at most \(2T-2\) are forbidden in
+any one cell. The bipartite graph of rows versus their missing
+symbols has row degree \(T\) and maximum symbol degree \(T\).
+Add \(T\) dummy rows and fill degree deficits by parallel edges
+to make a \(T\)-regular bipartite multigraph. The \(T\) disjoint
+perfect matchings give the next \(T\) columns in the original
+rows. Complete the Latin rectangle by one row at a time, using
+a perfect matching between columns and unused symbols; the
+residual graph is regular. This yields the required completion
+and \(P\) by freezing the complement and pins.
+\end{proof}
+
+\section{Geodesics between corner completions}
+\begin{theorem}
+Choose the distinguished completions with every center at a leaf
+and every distributor at \(U\), and index them by bit vectors.
+If two vectors differ on \(S\subseteq V(H)\), their graph distance is
+\(4\sum_{i\in S}(1+\deg_H(i))\). The endpoint-fixed homotopy
+classes of shortest paths are indexed by the acyclic orientations
+of \(H[S]\). Within each class shortest paths are related by
+square moves without increasing the length.
+\end{theorem}
+\begin{proof}
+At each changed center a path must use four flips, and all of
+its distributors visit \(V\), requiring four moves each to go
+from \(U\) and return. All moves affect individual blocks.
+The lower bound is attained by processing one center at a time:
+open its chain from its tip, switch the center, close the chain
+from its root. Consequently a shortest path satisfies equality
+in every local bound and never moves the unchanged chains.
+
+The sequence of moves in one chain is forced, apart from the
+two equivalent routes across the center square. Indeed every
+parent at \(M,V\) requires its child at \(V\), and a center in
+the square requires its root at \(V\). Across an edge \(ij\)
+the two designated distributors' \(V\) intervals are disjoint
+and each contains the corresponding center traversal.
+Orient the edge by this temporal order. The center times
+give an acyclic orientation, and any acyclic orientation is
+realized by processing the centers in a topological ordering.
+
+Any intervening moves between the center's two square edges
+commute with those edges. The own chain stays open and all
+compatibility with other chains depends on these distributors,
+not on the intermediate vertex of the square. Thus one may
+use the square to choose a common center route. Then paths for
+a fixed orientation are the linear extensions of the partial
+order generated by the forced local orders and the constraints
+that the first distributor leaves \(V\) before the second
+enters \(V\) at each oriented edge. Constraints are sufficient,
+since they exactly express all allowed vertices along the path.
+Any two linear extensions are connected by adjacent swaps of
+incomparable events. Each applicable swap is an allowed product
+square, hence an actual square move.
+
+If two orientations disagree on an edge, project onto its
+two center coordinates, contracting each center square to
+the midpoint of its leaf interval. No adjacent centers can
+have nonendpoint coordinates simultaneously, so this is a map
+to the boundary of a square. The two projected paths traverse
+different half-circles between opposite corners. Their
+difference has winding number one in absolute value, so an
+endpoint-fixed homotopy is impossible.
+\end{proof}
+
+It follows by Stanley's \href{https://doi.org/10.1016/0012-365X(73)90108-8}{acyclic-orientation formula}
+that the class count is \(\lvert\chi_{H[S]}(-1)\rvert\).
+The labelled corner metric determines only the labelled degree
+sequence: to recover the full labelled graph, compare the class
+counts for pairs differing in exactly two bits, equal to two
+for an edge and one for a nonedge.
+
+\section{Prescribed torsion and torsion of large order}
+For any flag complex \(K\), the coordinate chain basis used above
+gives
+\[
+H_j(([0,1],\{0,1\})^K;\mathbb Z)
+=\bigoplus_{\varnothing\ne W\subseteq V(K)}
+\widetilde H_{j-1}(K[W];\mathbb Z)
+\]
+for \(j>0\). This is the existing real moment-angle additive
+decomposition. We use it together with the sparse Latin
+realization, and enforce or exclude induced summands as needed.
+
+\begin{theorem}
+Every finite abelian group \(A=\bigoplus_i\mathbb Z/q_i\)
+is the entire torsion subgroup of \(H_2(X(P);\mathbb Z)\) for
+squares obeying the bounds of Theorem~\ref{thm:main}, at every
+order \(n\ge C(1+\sum_i\log^2 q_i)\).
+For a cyclic group of odd order or order a power of two, the construction
+also makes all other integral homology torsion-free at this bound.
+For arbitrary cyclic order \(q\) the same additional restriction
+is possible for \(n\ge C(1+\log^4 q)\).
+\end{theorem}
+\begin{proof}
+A pure two-dimensional flag complex \(K\) has no proper induced
+subcomplex with \(H_1\)-torsion if the following holds:
+for each prime \(p\) the group of \(2\)-cycles over \(\mathbb F_p\)
+is either zero or a one-dimensional space whose generator has
+nonzero coefficient on every triangle. Indeed any proper
+induced subcomplex omits a triangle by purity; its \(2\)-cycles
+inject into the global cycles, and hence vanish over every
+\(\mathbb F_p\). The integral universal coefficient theorem
+precludes torsion in its first homology. In degrees zero and
+two of every induced complex there is no integral torsion.
+Thus the corresponding real moment-angle space has only the
+full \(H_1(K)\)-torsion in degree two.
+
+For a cyclic order \(q\), choose a coprime base \(b\ge2\),
+and let \(d_1,\ldots,d_\ell\) be its digits, most significant
+first. Start with a wedge of the length-three loops
+\(h,g_0,\ldots,g_\ell\). Attach two disks along \(g_0,g_\ell\),
+and for each \(i\) a disk with boundary word
+\(g_i g_{i-1}^{-b}h^{-d_i}\).
+Subdivide every attached disk into sectors by one private
+center. The boundary vertices of each sector are distinct,
+so their closures are embedded after gluing. Radial edges
+remain distinct cells even when their endpoints coincide.
+This is a finite regular CW structure and its face poset
+gives the barycentric triangulation \(K\), a pure flag
+two-complex on \(O(b\ell)\) vertices. Purity follows because
+each original loop occurs in a word, including \(h\) since
+at least one digit is positive. Eliminating the \(g_i\) by
+unit relations leaves \(q h=0\), so \(H_1(K)=\mathbb Z/q\).
+
+In any cellular \(2\)-cycle over \(\mathbb F_p\), coefficients
+on a disk are forced equal by its interior edges, with uniformly
+oriented sectors. Write \(c_i\) for the digit-disk coefficients,
+and \(a,z\) for the endpoint disks. The boundary equations
+give \(a=b c_1\), \(c_i=b c_{i+1}\), \(z=-c_\ell\), and
+\(\sum_i d_i c_i=q c_\ell=0\).
+For \(p\nmid q\) the only cycle is zero; otherwise \(b\)
+is a unit and the space is one dimensional with full support.
+Subdivision preserves this observation: the internal edges of
+each subdivided triangle force agreement up to orientation.
+The criterion proves the torsion claim. Apply
+Theorem~\ref{thm:main} with the graph of missing edges of \(K\),
+yielding order bound \(O((b\ell)^2)\).
+
+If \(q\) is odd choose \(b=2\); if \(q\) is a power of two
+choose \(b=3\). For general \(q\) and no other torsion allowed,
+take the least prime not dividing \(q\); it is \(O(\log(q+1))\)
+by the classical Chebyshev bound for the sum of logs of primes.
+For the degree-two-only specification, split \(q=2^a u\) into
+coprime factors and omit trivial ones. Take the join of the flag
+complexes for all resulting odd and power-of-two cyclic factors.
+The moment-angle space of a join is the product. K\"unneth
+in degree two contributes only the factor \(H_2\)'s and the
+free pair products of the \(H_1\)'s. Missing-edge graphs of joins
+are disjoint unions, so their edge sizes, and hence the order
+bounds \(O(\log^2 q_i)\), add.
+\end{proof}
+
+\begin{theorem}
+For all sufficiently large \(n\), one square obeying
+Theorem~\ref{thm:main}'s sparsity bounds has an element of order
+at least \(\exp(\exp(c\sqrt n))\) in its \(H_2\), with an
+absolute \(c>0\). More precisely, there is
+\(M\ge\exp(c'\sqrt n)\) such that its \(H_2\) contains
+\(\bigoplus_{q=2}^M(\mathbb Z/q)^M\) as a direct summand.
+Its minimal homotopy dimension is three.
+Conversely in every such square the order of each torsion
+element of \(H_2\) is at most \(\exp(\exp(Cn))\).
+\end{theorem}
+\begin{proof}
+In the digit construction use \(b=2\) and include both possible
+digit disks at each position of an \(m\)-digit word, as well as
+both fixed disks and \(m\) isolated vertices. Use a simplicial
+model for the disks: for a boundary word \(b_0,\ldots,b_r=b_0\),
+introduce private vertices \(t_j\) for \(0\le j<r\) and \(z\);
+triangulate by
+\(\{t_j,b_j,b_{j+1}\},\{t_j,t_{j+1},b_{j+1}\},
+\{z,t_j,t_{j+1}\}\) with cyclic indices. Each word has bounded
+length. This is the mapping cylinder of the boundary walk
+capped with a cone on the private top circle: the two strip
+triangles over each boundary edge are embedded, and their
+intersections are the specified vertical or base faces.
+Distinct strips with no common top vertex overlap only at
+base faces. Distinct disks have disjoint private vertices.
+Thus the complex has \(O(m)\) faces.
+
+Its barycentric triangulation is flag. Choosing a digit disk
+at each position, the two fixed disks, the base wedge, and any
+subset of the \(m\) isolated vertices produces a subcomplex.
+Its barycentric subdivision is induced on the vertices
+corresponding to its faces. By the unit-elimination argument
+each \(q=2,\ldots,M=2^m-1\) occurs as \(\mathbb Z/q\) in
+the first homology of at least \(2^m\) distinct supports.
+Hence the moment-angle \(H_2\) has a summand of \(M\)
+copies of \(\mathbb Z/q\) for each such \(q\).
+One element has order \(\operatorname{lcm}(1,\ldots,M)\),
+which is at least \(2^M/(M+1)\): every binomial coefficient
+\(\binom Mj\) divides that least common multiple by the
+base-prime carry count. The Latin order bound is \(O(m^2)\),
+so choose \(m\) a sufficiently small constant times \(\sqrt n\).
+The moment-angle model has dimension three; \(H_2\) torsion
+precludes a two-dimensional CW model, whose top homology is free.
+
+For the upper bound the sparse square has at most \(3^{7n}\)
+completions, and at most \(n^{12}\) incident three-cubes at
+each, by bounding the choices of three flip supports by
+\((n^4)^3\). So the three-cell count is \(T\le3^{7n}n^{12}\).
+Each column of the cellular third boundary has norm at most six.
+A nonzero rank-order minor has determinant at most \(6^T\)
+by Hadamard; the torsion order of the cokernel equals the
+greatest common divisor of the rank-order minors. The torsion
+in \(H_2\), a subgroup of the cokernel, is thus bounded by \(6^T\).
+\end{proof}
+
+\section{Closed-manifold models and the middle linking form}
+Let \(L\) be a finite PL \((d-1)\)-sphere and
+\(M=([0,1],\{0,1\})^L\). The vertex links are \(L\), so \(M\)
+is a connected closed PL \(d\)-manifold. Its integral top
+homology is \(\mathbb Z\) by the support decomposition (only
+the full support has a top cycle), giving orientability.
+If \(L\) is flag then the cubical link criterion makes the
+universal cover CAT(0), hence \(M\) is aspherical.
+Alexander duality on \(L\), whose complement of \(L[W]\)
+retracts onto \(L[V\setminus W]\) by normalizing the
+complementary barycentric coordinates, pairs support-\(W\)
+torsion in \(H_i(M)\) with dual complementary support torsion
+in \(H_{d-i-1}(M)\), by universal coefficients.
+Consequently in this class the least possible manifold
+dimension with torsion is at least five. At \(d=5\)
+only \(H_2\) can have torsion and its torsion group is
+\(B\oplus B\), with complementary supports carrying dual groups.
+
+Dimension five is attained and any \(A\oplus A\) for finite
+abelian \(A\) can occur as a direct summand. For \(\mathbb Z/q\),
+rotate a disk by \(2\pi/q\), giving a mapping torus of the
+disk (an ordinary solid torus). The mapping torus of \(q\)
+equally spaced radial spokes retracts to the core circle.
+The trajectory of their outer endpoints is a single boundary
+circle mapping onto the core by degree \(q\). Embed in \(S^3\)
+and cap that boundary circle with a PL cone in one of the
+four-balls bounded by this \(S^3\) inside \(S^4\).
+The cone intersects the spoke torus only in its base, and
+the attaching degree gives first homology \(\mathbb Z/q\).
+Do this in disjoint four-balls of \(S^4\) for all cyclic
+factors and triangulate the resulting finite PL pair.
+Barycentric subdivision makes the ambient \(4\)-sphere
+flag and realizes the subdivided subcomplex as induced
+on its face vertices. Its first homology is \(A\), and the
+support and its complement contribute \(A\oplus A\).
+Theorem~\ref{thm:main} supplies the sparse Latin homotopy model.
+No exact equality of the full torsion group in this
+manifold construction is asserted.
+
+\begin{theorem}
+For any such PL sphere of even dimension \(2m\) with \(m\ge1\),
+the middle torsion linking form of its real moment-angle
+manifold is hyperbolic. For any specified vertex \(v\), the
+pullback of the middle cohomology torsion along deletion of
+coordinate \(v\) can be kept as one of the isotropic
+summands. This includes the \(2\)-primary part.
+\end{theorem}
+\begin{proof}
+In dimension \(2m+1\) let \(T=\operatorname{Tor}H^{m+1}(M;\mathbb Z)\)
+and write \(\lambda\) for its nonsingular
+\(\varepsilon\)-symmetric linking form, \(\varepsilon=(-1)^{m+1}\).
+Torsion decomposes by the same supports as the dual chain
+complex. Every support summand is a coordinate pullback.
+If \(W\cup W'\) is proper, the linking value of these
+two support summands is zero: both coclasses and a
+Bockstein lift of the first are pulled back from the subcomplex
+on the union. This subcomplex has zero integral top homology
+because no proper induced subcomplex of the sphere contains
+its fundamental cycle; hence top cohomology with the
+injective coefficient group \(\mathbb Q/\mathbb Z\) is zero.
+The cup representation of linking therefore vanishes.
+In particular every individual torsion support is isotropic
+(the full sphere and empty support supply no torsion).
+
+Let \(E\) be the sum of supports not containing \(v\), and
+\(F\) the other half. Complementary duality gives
+\(|E|=|F|\), and \(E\) is isotropic. Thus \(\lambda\) identifies
+\(E\) with the Pontryagin dual of \(F\) by cross-evaluation.
+Take cyclic generators \(f_i\) of \(F\) supported individually.
+For each \(i\), the homomorphism on \(F\) which takes value
+\(-\lambda(f_i,f_j)\) on \(f_j\) for \(j>i\), and zero
+otherwise, is well defined and killed by the order of \(f_i\).
+Let \(t_i\in E\) represent it. The graph complement generated
+by the \(f_i+t_i\) is isotropic: entries above the diagonal
+cancel, the diagonal remains zero by the single-support
+vanishing, and the rest follows by symmetry. Cross-evaluation
+is unchanged and perfect. No division by two was used.
+\end{proof}
+
+The torsion constructions use known torsion presentations and the
+known moment-angle support decomposition. For nearby results see
+A.~Newman, \href{https://arxiv.org/abs/1707.09271}{Small simplicial
+complexes with prescribed torsion in homology};
+G.~Wang and X.~Li, \href{https://arxiv.org/abs/1705.05531}{A
+moment-angle manifold whose cohomology is not torsion free};
+and Han--Li, \href{https://doi.org/10.1093/imrn/rnag024}{IMRN,
+rnag024}, for related torsion occurrence in moment-angle
+manifolds. Occurrence of torsion in moment-angle models itself
+is not a novelty claim here. The Latin transfer, control of
+unwanted induced torsion summands, and coordinate-preserving
+splitting are the particular statements proved above.
+
+\section*{Scope and references}
+The realizations concern the full complex of labelled completions,
+not choices of a selected subcomplex. The result is about homotopy
+type, not cubical isomorphism to the moment-angle model.
+The two Betti numbers are already zero at local palette size two:
+a flippable cell then determines the exchange uniquely from its
+current and only possible alternative symbols, and the positions
+of the alternative in its row and column. So different flips have
+disjoint supports. After flipping, the only flip meeting that
+support is its inverse, and all disjoint flips are unchanged.
+Every component is a filled cube. This is a palette threshold
+for these nonzero homology and exact hardness examples. For
+the geodesic statement no claim is made about arbitrary endpoints.
+
+See T.~Evans, \emph{Embedding incomplete Latin squares},
+\href{https://doi.org/10.1080/00029890.1960.11992032}{Amer. Math. Monthly (1960)};
+J.~A. Barmak, \emph{On Quillen's Theorem A for posets},
+\href{https://doi.org/10.1016/j.jcta.2011.06.008}{J. Combin. Theory Ser.~A};
+L.~Cai, \emph{On products in a real moment-angle manifold},
+\href{https://doi.org/10.2969/jmsj/06920503}{J. Math. Soc. Japan};
+and J.~S. Provan and M.~O. Ball, \emph{The complexity of counting cuts and
+of computing the probability that a graph is connected},
+\href{https://doi.org/10.1137/0212053}{SIAM J. Comput. (1983)}.
+
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}

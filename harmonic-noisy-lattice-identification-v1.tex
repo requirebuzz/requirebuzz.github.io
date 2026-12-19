@@ -1,0 +1,224 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Identifying unlabeled superpositions of noisy lattices by harmonic cumulants}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider superpositions of bilateral lattices whose sites are
+independently thinned and displaced, with unknown lattice-specific
+retention and displacement, plus homogeneous Poisson noise. The full
+law identifies the lattice lengths, their associated noise laws and
+multiplicities. For a known finite length catalog we give a finite
+sufficient moment order without requiring connected Fourier support.
+In the connected-band case with unknown lengths, the necessary and
+sufficient orders agree up to universal constants. Exact identification
+at fixed order need not be uniformly stable over a fixed observation window.
+\end{abstract}
+Each lattice of length \(\ell>0\) has sites \(n/\ell\), \(n\in\mathbb Z\).
+Keep each with probability \(p\in(0,1]\) and add an independent
+displacement of law \(F\) with left median zero. There are finitely
+many lattices, repetitions allowed. All random choices and the
+homogeneous Poisson process of intensity \(\lambda\ge0\) are independent.
+We retain multiplicities when recording coincident points, and the
+coordinate origin is known. A type is \(\theta=(p,F)\); its
+characteristic function is \(\phi_\theta(t)=\int e^{-2\pi itx}\,dF(x)\).
+
+\begin{theorem}\label{thm:main}
+The full sequence of factorial moment measures identifies all
+\((\ell,p,F)\) with multiplicity and the Poisson intensity.
+If lengths belong to a known finite nonempty catalog \(L\), the
+number of types is at most \(M\), and all \(\phi_\theta\) are
+nonzero on \((-B,B)\), a finite order suffices. Partition \(L\)
+into classes \(C\) by rational length ratio, and for each class take
+a positive integer multiple \(d_C\) of every \(\ell\in C\).
+It suffices to observe through order
+\[
+ \max_C\bigl[q_C+(2M-1)\max(3,q_C)\bigr],
+ \qquad q_C=1+\lfloor d_C/B\rfloor.
+\]
+No connectedness, absolute continuity or moments of \(F\) are assumed.
+\end{theorem}
+\begin{theorem}\label{thm:connected}
+Suppose lengths lie in \([a,b]\), \(0<a<b\), with at most \(M\)
+types, and each nonzero set of \(\phi_\theta\) is an interval
+containing \((-B,B)\). Put \(r=\lceil b/B\rceil\). Then order
+\(\max(6M-1,r+3(M-1))\) suffices without a length catalog.
+The minimum sufficient order is at least \(\max(r,2M+1)\) when
+\(B\le b\), and at least \(2M\) when \(B>b\).
+\end{theorem}
+
+\section{Factorial cumulants on harmonic planes}
+The expected number of points from one lattice in a bounded
+interval \(I\) is at most \(1+\ell |I|\): integrate the number
+of sites in a translate of \(I\) over \(F\). Independence then gives
+finite local factorial moments of every order. This also makes the
+counting measure almost surely locally finite.
+
+Define normalized order-\(j\) factorial cumulants by dividing the
+ordinary factorial cumulants by \((-1)^{j-1}(j-1)!\).
+Expanding the logarithm of the generating functional for one
+retained site shows that its normalized order-\(j\) term is
+\(p^j(T_{n/\ell}F)^{\otimes j}\), with \(T_a F\) the translate.
+Consequently, on the plane of total Fourier frequency \(s\), the
+normalized density in the Dirac-comb convention for the variable \(s\) is
+\begin{equation}\label{eq:planes}
+ \sum_{(\ell,\theta)}
+ \ell\,1_{\{s\in\ell\mathbb Z\}}\,p_\theta^j
+       \prod_{i=1}^j\phi_\theta(t_i),\qquad
+ s=\sum_{i=1}^jt_i.
+\end{equation}
+There is an additional term \(\lambda\) only at \(j=1,s=0\).
+For general \(F\), first translate by fixed displacement coordinates
+and apply the lattice summation formula to a Schwartz test function
+in the diagonal direction. The sum of absolute values of the
+Schwartz test along these translates is bounded uniformly in the
+displacement coordinates by summing its decay in one coordinate.
+On the Fourier side the absolute integral of the test on the
+parallel harmonic planes is summable; phases from the fixed
+translations have modulus one. Integration over independent
+displacements therefore proves \eqref{eq:planes} without
+multiplication by a nonsmooth test function.
+There are locally only finitely many parallel planes, and their
+densities are continuous. They can thus be evaluated at individual
+coordinates, including prescribed tuples on their intersections
+with lower-dimensional subspaces. The cumulants and moments up to
+a given order are equivalent by the moment--cumulant formula.
+
+\section{Extracting a type without connected Fourier support}
+Fix \(d>0\), \(q=1+\lfloor d/B\rfloor\), \(h=\max(3,q)\). For one
+type let its coordinates be the products \(p^j\prod_i\phi(t_i)\)
+for \(1\le j\le h\) and \(\sum_i t_i\in d\mathbb Z\). Restriction
+to nonnegative total frequencies does not lose coordinates, by
+complex conjugation. We show these coordinates determine the type.
+Order three at zero gives \(p\), and order two at \((t,-t)\)
+gives the modulus. If two types have the same coordinates, their
+ratio on \((-B,B)\) is continuous of modulus one and satisfies
+\(R(t+u)=R(t)R(u)\) wherever all three arguments are in this interval,
+by order three. The continuous local Cauchy equation and subdivision
+give \(R(t)=e^{-2\pi i\tau t}\) there. Using \(q\) entries \(d/q\)
+shows \(e^{-2\pi i\tau d}=1\).
+For any real \(t\), choose the nearest multiple \(nd\) and divide
+\(nd-t\) into \(k=\lfloor d/(2B)\rfloor+1\) equal entries of
+absolute value below \(B\). The resulting tuple has order \(1+k\le h\):
+this is immediate for \(d/B<2\), and for \(d/B\ge2\) follows from
+\(\lfloor d/(2B)\rfloor+1\le\lfloor d/B\rfloor\).
+The known near-zero ratios hence force the same linear phase wherever
+the modulus is nonzero. At all other points both functions vanish.
+The laws differ by a translation in \(d^{-1}\mathbb Z\), and the
+left-median normalization makes the translation zero.
+
+To prove Theorem~\ref{thm:main}, compare two candidates and fix a length
+class \(C\), writing \(d=d_C\) and using the coordinates above.
+For any particular type \(\theta_0\) among the at most \(2M\) pooled
+types in this class, select, for each other type, a coordinate
+\(J\) at which it differs from \(\theta_0\). Multiplying the factors
+\((J-J(\theta))/(J(\theta_0)-J(\theta))\) gives a polynomial
+equal to one at \(\theta_0\) and zero at all the others.
+For each \(s\in C\), use \(q\) anchor coordinates \(s/q\), then append
+the coordinates from each polynomial monomial as blocks. The total
+frequency becomes \(s+nd>0\), where \(n\) is a nonnegative integer.
+All lattices outside \(C\) are absent from this plane. For a lattice
+inside \(C\), the condition \(s+nd\in\ell\mathbb Z\) is equivalent
+to \(s\in\ell\mathbb Z\) because \(d/\ell\) is an integer. Hence
+linear combination of the observed densities gives, for each type,
+\[
+   \left(\sum_{\ell:\,s/\ell\in\mathbb Z}
+                   \ell\, m_{\ell,\theta_0}\right)
+        [p_{\theta_0}\phi_{\theta_0}(s/q)]^q .
+\]
+Here \(m_{\ell,\theta_0}\) is its multiplicity. The bracket is nonzero
+since \(0<s\le d\) and \(d/q<B\). Ascending through \(s\in C\)
+and subtracting contributions from smaller lengths gives each
+multiplicity. The first cumulant at zero then identifies \(\lambda\).
+For the full-moment claim without a known catalog, use the union of
+the two candidates' finite catalogs; by continuity at zero their
+finitely many characteristic functions share some band \((-B,B)\).
+The empty model, if allowed, can be compared in exactly this way
+to a nonempty model.
+
+\section{Connected bands and matching order bounds}
+Let \(H_\theta(t,u)=p_\theta^3\phi_\theta(t)\phi_\theta(u)
+\phi_\theta(-t-u)\). As above this determines \(p\), modulus and
+linear phase on an interval about zero. When the nonzero set is
+one interval, subdivision extends the phase to its whole support.
+The median fixes translation. Put \(W_\theta=\sum_\ell
+\ell m_{\ell,\theta}\). The zero plane with two zero coordinates
+and \(j\) zero-sum triple blocks gives all moments
+\(\sum_\theta W_\theta p_\theta^2\prod_{i=1}^j H_\theta(t_i,u_i)\)
+for \(j\le2M-1\). The same separating polynomial on pooled
+types identifies every type and its \(W_\theta\).
+For every \(0<s<b\), use \(r\) entries \(s/r\) and at most \(M-1\)
+triple blocks to isolate the sum of lengths of that type dividing
+\(s\). At each length below \(b\) subtract shorter lengths, or
+equivalently argue from the smallest discrepancy between two
+candidates. The contribution at \(b\) follows from \(W_\theta\),
+which also handles the strict central-band boundary when \(b/B\)
+is an integer. The orders used are no larger than stated.
+
+For the \(M\) lower bound, use length \(b\), common displacement with
+\(\phi(t)=(1-|t|/B)_+\), and \(2M\) distinct rational probabilities
+\(p_i\in(0,1)\). Let \(w_i=1/\prod_{h\ne i}(p_i-p_h)\).
+Interpolation gives \(\sum_i w_ip_i^j=0\) for \(0\le j<2M-1\)
+and value \(1\) at \(2M-1\). Take signed multiplicities proportional
+to \(w_i/p_i^2\) when \(B\le b\), and to \(w_i/p_i\) otherwise,
+clearing denominators. Alternating signs give \(M\) types per
+candidate. In the former case orders \(2,\ldots,2M\) agree and
+all nonzero first-order harmonics vanish; adjust two nonnegative
+Poisson intensities to match the first-order constant. In the
+latter case orders \(1,\ldots,2M-1\) agree with the same intensity.
+For the other lower bound, let \(k<r\), so \(kB<b\).
+Use a single common type with the same triangular function and
+compare lengths \(\{b-\eta,b-4\eta\}\) with
+\(\{b-2\eta,b-3\eta\}\) for small positive \(\eta\).
+Each length is above \(\max(a,kB)\), so nonzero harmonics through
+order \(k\) vanish. Equal total length makes the zero planes equal.
+
+\section{A fixed-order instability with a fixed support}
+Fix a positive order \(k\), length \(d\), and \(B>0\). Choose
+\(w<\min(B,d/(2k))\), \(D=(n+1/2)d>3B\), and \(0<\rho<1\).
+Write \(g_v\) for the even probability density with triangular
+characteristic function of half-width \(v\). Define
+\[
+ f^\pm_\delta(x)=\big((1-\delta)g_w(x)+\delta g_B(x)\big)
+           (1\pm\rho\cos(2\pi D x)),\qquad 0<\delta<1.
+\]
+They are smooth median-zero densities with identical three-band
+nonzero sets of half-width \(B\) and centers \(0,\pm D\).
+Their total variation distance is at least \(\rho/2\) since
+\(|\cos|\ge\cos^2\) and the characteristic function of the base
+density vanishes at \(2D\). At \(\delta=0\), an odd number of
+side-band arguments through order \(k\) cannot lie on a harmonic
+plane: the sum is within \(kw<d/2\) of a half-integer multiple of \(d\).
+With an even number the sign cancels. Thus the two zero-parameter
+models agree through order \(k\). The Fourier density differences
+for positive \(\delta\) are \(O(\delta)\) uniformly in harmonic
+coordinates, by telescoping bounded products.
+For any bounded window \(I\), couple each perturbed process to
+its own zero-parameter process by changing each displacement
+independently with probability \(\delta\) using its mixture
+representation. The probability that a changed site contributes
+an old or new point in \(I\) is at most \(2\delta(1+d|I|)\)
+after summation. The window point counts have uniformly bounded
+\(2k\)-moments by the Bernoulli-sum bound on their means.
+Cauchy--Schwarz thus bounds the restricted factorial moment
+differences in total variation by \(O(\sqrt{\delta})\).
+This is a statement about moments, not equality of full window laws.
+
+\paragraph{Relation to earlier methods.}
+\href{https://nyjm.albany.edu/j/2003/9-12.pdf}{Jaming and Kolountzakis,
+Section 2} discuss phase and recovery from the ordinary triple
+correlation. \href{https://arxiv.org/abs/1502.06644}{Vandermeulen and
+Scott} study mixture identifiability with grouped samples. The
+separating interpolation and the local phase argument are not
+the novelty claims here; the harmonic anchors separate types and
+lattice lengths with no group labels, including disconnected bands
+in Theorem~\ref{thm:main}. The result makes no claim of a uniform
+order for unknown length catalogs and disconnected bands.
+
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}

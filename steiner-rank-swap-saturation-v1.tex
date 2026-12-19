@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A path limit for random saturation of partial Steiner triple systems under rank swaps}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A uniformly random ranking of the points of a partial Steiner triple
+system evolves by random transpositions. We prove a Skorokhod
+\(J_1\) limit for the number of initial ranks needed to saturate all
+points, on every fixed time window. The limit is the maximum height
+of a stationary Poisson population whose particle lifetimes depend on
+the extreme degree distribution. Independent mark refresh gives the
+same threshold limit. The limiting maximum retains memory; even
+with only one particle type, it is not Markov.
+\end{abstract}
+A partial Steiner triple system has at most one triple containing
+any given pair. A set saturates if every point outside the set lies
+in a triple with two of its members. Let \(d_x\) be the number of
+triples through \(x\), \(r=(n-1)/2\), \(L=\log n\), and \(b_x=d_x/r\).
+In the random permutation model begin with a uniform ranking and
+transpose a uniformly chosen unordered pair at total rate \(n/(2L)\).
+Let \(K_n(t)\) be the first size of a saturated prefix at time \(t\).
+
+\begin{theorem}\label{thm}
+Assume that all \(b_x\in[\gamma,1]\) for a fixed \(\gamma>0\) and that
+\(\nu_n=\sum_x n^{-b_x}\delta_{b_x}\) converges weakly to a finite
+nonzero measure \(\nu\). For every finite \(T\),
+\[
+ r(K_n(t)/n)^2-L,\quad t\in[0,T],
+\]
+converges in the Skorokhod \(J_1\) topology to a stationary maximum
+process \(M(t)\). Particles of type \(b\) and height \(z\) arrive on
+the whole real time line with intensity
+\(2b^2e^{-bz}\,dt\,dz\,\nu(db)\) and have independent exponential
+lifetimes of rate \(2b\). At time \(t\), \(M(t)\) is the greatest
+height of the living particles. The convergence holds jointly for
+any fixed finite collection of deficit counts defined using
+continuous marks as in the proof.
+\end{theorem}
+
+\section{Finite-dimensional convergence}
+Give points independent uniform marks initially and swap those marks.
+Their ranks follow the desired ranking process. Write
+\(p(c)=\sqrt{(L+c)/r}\). At level \(c\) select all marks at most
+\(p(c)\); an unselected point is deficient if no pair in its link
+matching has both ends selected. For a finite set of observation
+times and levels, impose at each of a fixed number of distinct
+centers \(x_i\) a nonempty subset \(J_i\) of the requests.
+Write \(C_i=\max_{j\in J_i}c_j\) and
+\(\Delta_i=\max_{j\in J_i}t_j-\min_{j\in J_i}t_j\).
+
+Condition on the exchange history. Pull each requested matching back
+to time-zero point labels. We claim that the number of edges in the
+union for center \(x_i\) is
+\begin{equation}\label{eq:union}
+ d_{x_i}+2d_{x_i}\Delta_i/L+o_{\Pr}(n/L),
+\end{equation}
+and different centers have \(o_{\Pr}(n/L)\) common edges, uniformly
+over fixed-size choices of centers. To prove this, begin the clock
+at the earliest observation in the full family. A point is touched
+at rate \(1/L\). Drop all transpositions at vertices touched twice
+or more. The expected number dropped is \(O(n/L^2)\), by the
+second factorial moment of the touch count. Deleting a single
+transposition changes the pullback at any fixed time by a conjugate
+transposition and changes a matching by \(O(1)\) edges. The error for
+all requested matchings is thus \(o_{\Pr}(n/L)\).
+Also discard original matching edges whose two ends are touched at
+some time in the full window. The probability per edge is
+\(O(L^{-2}+(nL)^{-1})\): distinguish a single transposition involving
+both ends from two distinct transpositions. The number removed,
+including their images at the fixed list of times, is \(o_{\Pr}(n/L)\).
+
+The remaining swaps are disjoint, and on each remaining edge at least
+one end \(w\) never moves. The original edge \(\{v,w\}\) yields two
+images if \(v\) swaps strictly between the first and last requests of
+its matching, and one otherwise. A changed edge \(\{v',w\}\) can
+coincide with an original edge of any requested matching only if
+\(v'\) is one of a bounded number of partners of \(w\). The expected
+number of such transpositions, summed over the original edges, is
+\(O(1/L)\). Two changed edges coincide only if their untouched end
+and the moved end coincide, hence also their original edges coincide.
+Original edges of distinct centers are distinct by the Steiner
+condition. This includes edges that changed before their first
+request. Finally the count of touches in the specified span across
+the \(2d_{x_i}\) original ends has mean \(2d_{x_i}\Delta_i/L\)
+and variance \(O(n/L)\), as a compound Poisson count with each
+jump at most two. The discarded edges and swaps affect it by
+\(o_{\Pr}(n/L)\): after discarding repeated-touch swaps each dropped
+edge accounts for at most two touches, and the discarded swaps
+themselves contribute at most two each. This proves \eqref{eq:union}.
+
+For a pulled-back edge use the greatest level at which it is
+forbidden and write its endpoint threshold as \(p_e\).
+The graph of distinct pulled-back edges has bounded degree. In
+independent uniforms, the probability of a forbidden event is
+\(p_e^2\), and for two incident distinct edges their intersection
+has probability at most \(p_*^3\), \(p_*=\max_e p_e\).
+For clarity, the logarithm of the probability of avoiding all these
+events is \(-\sum_e p_e^2+O(n p_*^3+n p_*^4)\).
+To see this, expose the event exclusions in a fixed order.
+Harris's inequality gives an upper bound \(p_e^2\) on the
+conditional probability of the next forbidden event. For a lower
+bound, first condition on avoiding earlier nonincident edges,
+which is independent of the next event. Subtract the union bound
+over intersections with earlier incident edges. Their conditional
+probabilities are at most their unconditioned probabilities, again
+by Harris, since all forbidden events are increasing in the same
+ordering of the marks and the conditioning is decreasing.
+Dividing by the conditional probability of avoiding incident edges
+can only increase the resulting nonnegative conditional bound.
+A bounded number of intersections suffice. Expanding the logarithm
+now proves the formula, and its error goes to zero.
+
+At most a fixed number of pulled-back labels correspond to the
+centers' own marks; their incident edges can first be removed.
+Requiring these mark labels to be above \(p_*\) then costs a
+factor \(1-O(p_*)\) independently of the remaining graph, and
+ensures that no deleted edge violates a request. Conversely the
+remaining edge avoidance is necessary. Hence these exclusions
+change the probability by a relative factor \(1+o(1)\).
+By \eqref{eq:union}, using \(p_e^2=(L+c_e)/r\), the exponent is
+\[
+ \sum_i b_{x_i}(L+C_i+2\Delta_i)+o_{\Pr}(1).
+\]
+For this level correction, all but \(O_{\Pr}(n/L)\) edges of each
+matching are untouched and receive the greatest level \(C_i\);
+changing levels costs \(O(1/r)\) each. Inter-center overlap costs
+\(o_{\Pr}(n/L)O(L/r)=o_{\Pr}(1)\).
+On the event that the number of exchanges is at most a sufficiently
+large constant times \(n/L\), the avoidance probability divided by
+\(\prod_i n^{-b_{x_i}}\) is bounded by a constant: the union differs
+from the original family of matchings by \(O(n/L)\) edges.
+The complement has exponentially small probability in \(n/L\)
+and the denominator is at least \(n^{-m}\), with \(m\) centers.
+It follows that the unconditional joint probability of the requests is
+\begin{equation}\label{eq:joint}
+ (1+o(1))\prod_i n^{-b_{x_i}}e^{-b_{x_i}(C_i+2\Delta_i)} .
+\end{equation}
+All errors used here are uniform over the designated centers.
+
+Classify centers by the exact nonempty subset of requests they
+satisfy. By inclusion--exclusion and \eqref{eq:joint}, their
+counts have mixed factorial moments converging to those of
+independent Poisson variables. In the factorial sums, repeated
+centers can be discarded because \(\nu_n\) has bounded total mass
+and each weight is at most \(n^{-\gamma}\). The limiting mean
+of types containing a subset \(J\) is
+\(\int e^{-b(\max_{j\in J}c_j+2\operatorname{span}(J))}\nu(db)\).
+These moments determine the corresponding Poisson vector.
+In the particle model a survivor at the earliest time has
+height--type intensity \(be^{-bz}\,dz\,\nu(db)\), and chance
+\(e^{-2b\operatorname{span}(J)}\) of remaining through the last.
+Thus the same means arise by splitting the Poisson process by its
+observable types. In particular the finite-dimensional laws of the
+deficit counts and the maximum of the normalized mark thresholds
+converge. For the continuous maximum, its distribution at fixed
+times follows by expressing all height comparisons as deficit-count
+events; there are no atoms at any fixed level.
+
+\section{Path convergence for the mark thresholds}
+Fix \(a\), put \(p=p(a)\), and let
+\(q_x=(1-p)(1-p^2)^{d_x}\), the stationary probability of deficiency.
+Conditional on deficiency, each link pair is independently
+conditioned not to be doubly selected. A given partner already
+selected has probability \(p/(1+p)\); conditional on that partner,
+an outside swapping point distinct from \(x\) and the pair has
+selection probability \(p/(1+p)\) or \(p\), depending on whether it
+belongs to another link pair. Counting ordered recipients within
+the \(2d_x\) link endpoints gives conditional mean exit rate
+\[
+ (2d_xp^2/L)(1+O(p+n^{-1}))+O(p/L).
+\]
+In this count a swap can move a selected mark into at most one
+endpoint, so the witness-producing contributions are disjoint.
+Swapping the center itself contributes at most \(O(p/L)\);
+exclude such swaps from the link calculation. Reversibility
+makes entrance and exit intensities equal. Hence the expected number
+\(S_n\) of switches, counted with center multiplicity, converges to
+\(4T\int b e^{-ba}\nu(db)\), the limiting particle switch count
+expectation at level \(a\).
+
+If a center is deficient on both sides of a swap and its mark threshold,
+truncated above at height \(B>a\), changes, a swapped point is either
+the center or an endpoint of a witness pair with maximal mark in
+\((p(a),p(B)]\), before or after the swap. Given deficiency, the
+expected number of such pairs is at most
+\(d_x(p(B)^2-p(a)^2)/(1-p(a)^2)\).
+Each endpoint is touched at rate \(1/L\), and reversibility gives the
+same bound for evaluating after the swap. Summing over centers yields
+expected number \(O(T(1+B-a)\sum_x q_x/L)=o(1)\).
+Between level-\(a\) switches all the clipped heights of surviving
+deficient centers therefore stay fixed, with high probability.
+
+On a fixed dyadic time grid let \(V_n\) be the sum of the absolute
+changes of deficit counts at level \(a\). Finite-dimensional
+convergence and uniform second-moment bounds from \eqref{eq:joint}
+give convergence of \(\mathbb E V_n\). In the particle process,
+the grid statistic increases under refinement to its total
+level-\(a\) switch count, which is almost surely finite and
+has the mean displayed above. Thus \(S_n-V_n>0\) has vanishing
+probability in the iterated limit. The probability of a grid cell
+having absolute change at least two also tends to zero, by
+finite-dimensional convergence followed by refinement of the
+grid, since the particle jumps are simple. The last cell and
+endpoint exceptions can be excluded at cost \(O(\text{grid width})\)
+by the expected switch intensity. Consequently with high probability
+there is at most one switch per cell. On this event the
+maximum clipped to \([a,B]\), and any fixed deficit counts
+at levels in \((a,B)\), can all move only at that cell's switch.
+A common piecewise linear time change moves these jumps to their
+grid endpoints, with uniform time error at most the grid width.
+This proves joint \(J_1\) convergence by finite-grid approximation.
+
+Above level \(B\), the probability of ever seeing a deficient point is
+bounded by the expected initial count plus births; its limiting bound
+is \(\int (1+2bT)e^{-bB}\nu(db)\), which tends to zero.
+For the lower cutoff, the process of counts at level \(a\)
+itself converges in \(J_1\); its minimum is continuous as a functional
+of an integer-valued path in this topology. In the particle limit
+the probability of an empty population above \(a\) at some time is
+at most
+\[
+ e^{-\Lambda_a}(1+T D_a),\qquad
+ \Lambda_a=\int e^{-ba}\nu(db),\quad
+ D_a=\int2b e^{-ba}\nu(db).
+\]
+Indeed it is initially empty or a last particle dies, and the
+mean intensity of such deaths is \(D_a e^{-\Lambda_a}\) by Poisson
+independence of the other particles. This bound vanishes as
+\(a\to-\infty\), since \(\nu\ne0\), \(b\ge\gamma\), and \(D_a\le2\Lambda_a\).
+Both cutoffs can now be removed.
+
+\section{From marks to ranks}
+The empirical distribution \(F_n\) of the initial marks is unchanged
+by transpositions. If \(u_n(t)\) is the first mark cutoff giving
+saturation, then \(K_n(t)/n=F_n(u_n(t))\) almost surely.
+For \(u=p(c)\) at a fixed level \(c\), the binomial variance bound
+gives \(r|F_n(u)^2-u^2|=o_{\Pr}(1)\); the linear fluctuation bound
+is \(O(n^{-1/4}L^{3/4})\). On \(c\in[a,B]\) the bound is uniform
+in probability by monotonicity and a finite grid in \(c\),
+followed by refinement. The preceding cutoff estimates imply that
+this interval contains the entire normalized mark-threshold path
+with probability tending to one as the cutoffs expand. Uniform
+error between the two paths therefore vanishes in probability.
+This proves Theorem~\ref{thm}.
+
+\section{Independent resampling and memory of the limit}
+There is an independent-refresh counterpart to Theorem~\ref{thm}.
+Keep the same marks at time zero, but refresh each point to a new
+independent uniform at rate \(1/L\). Under the same hypotheses the
+continuous mark threshold (normalized by \(ru^2-L\)) and the fixed
+collection of deficit counts converge jointly to the same limits in
+\(J_1\) on \([0,T]\). This is a claim about the continuous threshold;
+we did not couple the empirical distributions over all times for a
+rank process with independent refresh.
+
+For one link pair and request set \(J\), let \(\Delta\) be the span
+and \(p_*\) the largest threshold. The two refresh clocks together
+ring at rate \(2/L\). Conditional on no refresh in the span, the
+probability of seeing the pair selected somewhere is \(p_*^2\).
+With exactly one refresh, the pre- and post-refresh requests each
+form a nonempty set except on a null endpoint event. If the greatest
+thresholds in those two sets are \(u,v\), the union probability is
+\(u^2+v^2-uv\min(u,v)=2p_*^2+O(r^{-1}+p_*^3)\).
+Conditional on two or more refreshes it is at most
+\(|J|p_*^2\) by the union bound and stationarity under specified
+clock rings. Thus the unconditional probability is
+\((L+\max_{j\in J}c_j+2\Delta+o(1))/r\).
+Here the graph itself does not move. Use the union of the
+edge events over each pair's assigned requests. Point trajectories
+are independent, so nonincident events are independent.
+The adjacent intersection bound is \(O(p_*^3)\), by the three
+distinct endpoints and the union bound over their requested times.
+For the logarithmic avoidance bound, Harris on trajectories need
+not be assumed: the following bounded-dependence argument works.
+
+Let \(A_i\) be events on independent objects indexed by vertices, each
+depending only on the two objects at the ends of one edge, with
+dependency degree \(\le D\), probabilities \(\le a\), and neighboring
+intersection probabilities \(\le h\). For small \(a\) (fixed \(D\)),
+for every \(i\) and finite set \(S\) not containing \(i\),
+\(\Pr(A_i\mid\bigcap_{j\in S}A_j^c)\le 2a\).
+Prove by induction on \(|S|\), splitting off the neighbors \(N\)
+of \(i\). Against the remaining exclusions \(T=S\setminus N\),
+\(A_i\) is independent. If \(N\ne\emptyset\), a union bound using
+the induction hypothesis gives \(\Pr(\bigcap_{j\in N}A_j^c\mid
+\bigcap_{j\in T}A_j^c)\ge 1-2Da\); the case \(N=\emptyset\)
+is exactly independence. This yields the sharper upper bound
+\(\Pr(A_i)/(1-2Da)=\Pr(A_i)+O(a^2)\).
+For the lower bound, subtract the intersections
+\(\Pr(A_i\cap A_j\mid\bigcap_{l\in T}A_l^c)\) for \(j\in N\)
+from \(\Pr(A_i)\). For each intersection, split off from \(T\)
+the neighbors of \(j\); the rest is independent of the union of
+the two supports, and the denominator is again at least \(1-2Da\)
+by the previously proved upper bound. Each intersection is therefore
+\(O(h)\). This proves
+\(\log\Pr(\bigcap_i A_i^c)=-\sum_i\Pr(A_i)+O(n(a^2+h))\).
+Use \(a=O(p_*^2)\), \(h=O(p_*^3)\). Remove the designated centers'
+trajectories before avoidance; requiring them to be unselected
+at the finite requests costs a factor \(1-O(p_*)\).
+This gives the same finite-dimensional estimate \eqref{eq:joint}.
+
+For the refresh dynamics the stationary exit rate conditioned on
+deficiency is exactly \((p+2d_xp^2/(1+p))/L\): the center refreshes
+into a selected mark at rate \(p/L\), and each link endpoint opposite
+a selected mark does so at rate \(p/L\). The same mean switch
+limit follows. Refreshes are reversible and the expected number
+of truncated height changes during continued deficiency satisfies
+the same bound as under swaps. All path and cutoff arguments in
+the preceding section now apply to the normalized mark threshold.
+
+\paragraph{Memory is retained by the maximum.}
+For any nonzero \(\nu\), the stationary limit \(M\) is not Markov
+in its own history. Here is an explicit demonstration which
+also applies if all types are the same. Conditional on \(M(0)=z\),
+its unique leading particle has type distribution
+\(w_z(db)\) proportional to \(be^{-bz}\nu(db)\). Lower particles
+alive at zero are an independent Poisson population with intensity
+\(\mu(dh,db)=be^{-bh}\,dh\,\nu(db)\) restricted to \(h<z\).
+These conditional laws follow from the Poisson density of one
+leading point at height \(z\) and the absence of points above.
+For a type \(b\) particle living at time zero the backward age and
+forward residual lifetime are independent exponentials of rate
+\(2b\): the stationary age density is proportional to \(e^{-2bu}\)
+and the future residual law is independent of age.
+
+For \(x<z\), \(t>0\), put \(a_b=e^{-2bt}\) and compare the joint
+probability of \(M(-t),M(t)\le x\) with the product of those
+probabilities, conditional on \(M(0)=z\). For the leading particle,
+the ratio is
+\(\mathbb E_{w_z}(1-a_b)^2/[\mathbb E_{w_z}(1-a_b)]^2\ge1\).
+For the lower particles in \(x<h<z\) the Poisson void ratio is
+\(\exp(\int_{x<h<z} a_b^2\,\mu(dh,db))>1\).
+Particles not alive at zero cannot contribute to both earlier and
+later time; their disjoint Poisson restrictions are independent
+and the ratio is one. The product is strictly greater than one.
+Since \(z>x\) has positive probability, conditional independence of
+past and future given \(M(0)\) fails. This argument is separate from
+the max-stable Markov classification of
+\href{https://arxiv.org/abs/1302.3041}{Dombry and Eyi-Minko};
+the type mixture need not be max-stable.
+
+The identity of the leader persists throughout \([0,t]\), conditional
+on height \(z\) and type \(b\) at zero, with probability
+\[
+ \exp\{-t(2b+D_z)\},\qquad D_z=\int 2u e^{-uz}\nu(du).
+\]
+This requires both that the incumbent lives and that no higher
+particle arrives. For \(\nu=m\delta_\beta\), averaging over the
+leading height gives \(e^{-2\beta t}/(1+2\beta t)\), since
+\(m e^{-\beta M(0)}\) is an \(\operatorname{Exp}(1)\) variable.
+The probability that the leaders agree merely at the two endpoints
+is instead \(\alpha/(2-\alpha)\), \(\alpha=e^{-2\beta t}\):
+the common survivors have height intensity \(\alpha\mu(dh)\),
+and the union of the endpoint populations has intensity
+\((2-\alpha)\mu(dh)\). The highest point of the union belongs
+to the common survivors with exactly that probability.
+
+\paragraph{Scope.}
+Earlier work on static spreading and saturation includes
+\href{https://arxiv.org/abs/2103.00922}{Nagy and Szemer\'edi}
+and \href{https://arxiv.org/abs/1701.01379}{Nagy}.
+The assertion here is a dynamical path limit for one-step saturation,
+under global uniform rank swaps or independent mark refreshes.
+It does not cover local exchanges, iterated closure, or time windows
+growing with \(n\).
+
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}

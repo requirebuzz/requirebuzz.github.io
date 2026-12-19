@@ -1,0 +1,411 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=.90in,vmargin=.77in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathcal F}
+\title{The same rational cogrowth series for finite and infinite rank}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct finitely generated subgroups of free groups whose entire
+rational cogrowth series also occurs for infinitely generated subgroups
+of every membership Turing degree. The construction applies to a
+class of bipartite finite graphs with a simple, isolated dominant pole.
+The growth exponents of these pairs are dense in the interior of the
+free-group spectrum. A signed-letter version has the entire frequency
+simplex as its set of asymptotic frequency vectors. At the largest
+exponent, rationality instead forces finite index.
+\end{abstract}
+
+Write \(F_m\) for the free group on \(m\ge2\) generators, with the
+standard signed alphabet, and \(C_H(z)=\sum_{h\in H}z^{|h|}\),
+where \(|h|\) is reduced length. The exponent \(\alpha(H)\) is the
+reciprocal of the radius (zero for the trivial subgroup).
+A rooted folded labelled graph determines a subgroup: labels of
+reduced closed walks are exactly its elements, and each reduced word
+can follow at most one path from the root. In this paper graphs are
+undirected with each edge available in two inverse orientations;
+a reduced path forbids immediately taking the reverse edge. The
+first and last edges of a based closed path are not compared.
+
+\begin{theorem}\label{thm:matching}
+Let \(G\) be a finite connected bipartite graph of maximum degree
+at most four, with a distinguished vertex \(u\) of degree at most
+three. Write \(R_G(t)\) for the series of nonempty reduced closed
+walks based at \(u\), with \(t\) marking half-length. Suppose
+\[
+ R_G(t)=\frac{L_0}{1-k_0t}+E_0(t),\qquad 1<k_0<2,\quad L_0>0,
+\]
+where \(E_0\) is analytic on a disk of radius greater than \(1/k_0\).
+Join \(u\) by a path of length \(N\) to a new root. For every
+sufficiently large \(N\), the resulting folded graph gives a finitely
+generated \(K\le F_2\). There is an injective family
+\((H_x)_{x\in\{0,1\}^{\mathbb N}}\) of infinitely generated
+subgroups with \(C_{H_x}=C_K\) and
+\(\deg_T(\operatorname{Mem}(H_x))=\deg_T(x)\).
+The two types of graphs can be labelled to leave any prescribed
+outgoing letter unused, simultaneously at both roots and for all \(x\).
+\end{theorem}
+Every finite graph of maximum degree four admits a folded \(F_2\)
+labelling: use two disjoint copies, adding edges between corresponding
+vertices to make the graph four-regular. Orient an Euler tour in each
+component, giving indegree and outdegree two. The bipartite incidence
+graph of tails and heads is two-regular and splits into two matchings;
+use those as the two generator labels. Restrict to the original graph.
+In particular, the theorem's finite graph, after adding its bridge,
+admits such a labelling. Its walk series is independent of the labelling.
+
+\section{Contour estimates and the tree construction}
+We retain the earlier note's excursion recurrence, but use it here
+to match the series of a finite graph with a prescribed pole.
+At a tree vertex with one or two children, optionally attach a finite
+rooted auxiliary graph through one edge. Let \(R_v\) count nonempty
+reduced closed walks from \(v\) in its descendants and auxiliary
+branches, and \(V_v\) count single excursions into its auxiliary
+branch. Set
+\[
+ M_v=\frac{R_v}{1+tR_v},\quad S_v=\frac{V_v}{1+V_v},\quad
+ P(M)=\frac{M}{1+(1-t)M}.
+\]
+Successive excursions from \(v\) must use different branches;
+each single excursion into a child \(w\) has series \(tR_w\).
+For a branch with excursion series \(U\), the series of walk
+sequences starting with that branch is \(U(1+R_v)/(1+U)\).
+Adding over branches and dividing by \(1+R_v\) gives
+\begin{equation}\label{rec}
+ P(M_v)=S_v+t\sum_{w\text{ child of }v} M_w.
+\end{equation}
+This has a unique coefficientwise solution with no constant terms:
+\(P(M)=M+O(M^2)\) and the child terms carry \(t\), so induction
+on the degree determines every coefficient at every vertex.
+
+Use a full binary tree as auxiliary branch, with \(Q\) leaves at
+distance \(d\) from \(v\), so \(Q=2^{d-1}\). Attach at most one
+cycle at each leaf. To match nonnegative even coefficients at
+\(n,n+1\), use one cycle of length \(2(n-d)\) or \(2(n+1-d)\)
+per coefficient unit of two. The first-lap series \(V_1\) is
+exactly the requested polynomial; it omits all walks with more
+than one full lap, including walks using several leaves.
+Throughout, \(n\) is large compared with \(d\).
+For fixed \(r<1\), denote weighted coefficient norm by
+\(\|U\|_r=\sum_j |[t^j]U|r^j\).
+The norm of \(V_v-V_1\) is \(O_Q(r^{2n-2d})\), and its
+valuation is at least \(2(n-d)\). Indeed a reduced walk
+is determined by its sequence of oriented full laps;
+the travel between them in the tree is unique. With \(j\)
+laps there are at most \((2Q)^j\) such choices and half-length
+is at least \(j(n-d)\), so sum from \(j=2\).
+As \(\|V_v\|_r=O_Q(r^n)\), replacing \(V_v\) by \(S_v\)
+preserves both error bounds. The cases with no cycles can omit
+the entire auxiliary branch.
+
+Choose \(1/k_0<r<1\) strictly within the analyticity disk of \(E_0\).
+For \(F=L/(1-kt)+E\), consider \(P(t^nF)/t^n\) for \(k,L,E\)
+in a bounded set with \(k\ge a>1/r,\ L\) bounded away from zero
+and \(\|E\|_r\) bounded. Uniformly as \(n\to\infty\), it has
+one simple pole \(1/\tilde k\) inside the circle \(|t|=r\), with
+positive amplitude \(\tilde L\), and
+\begin{equation}\label{shift}
+ 0<k-\tilde k=O(r^n),\qquad
+ |\tilde L-L|+\|\tilde E-E\|_r=O(nr^n),
+ \qquad
+ P(t^nF)/t^n=\frac{\tilde L}{1-\tilde kt}+\tilde E .
+\end{equation}
+For detail, put \(A(t)=L+(1-kt)E(t)\). The denominator is
+\(D(t)=1-kt+(1-t)t^nA(t)\) and the numerator is \(A(t)\).
+On the contour the perturbation is \(O(r^n)\), while \(|1-kt|\)
+is uniformly bounded below. Rouch\'e gives one simple root
+\(\tau=1/k+O(r^n)\), real by symmetry. Here \(A(\tau)>0\) and
+\(1-k\tau=-(1-\tau)\tau^nA(\tau)<0\); thus \(\tilde k=1/\tau<k\).
+Differentiating shows \(\tilde L=-A(\tau)/(\tau D'(\tau))=L+O(nr^n)\);
+bounds on \(A'\) follow from Cauchy's estimate away from the contour.
+In the absolute Laurent coefficient norm on the circle, the inverse
+\((1-kt)^{-1}\) has norm \(1/(kr-1)\); for \(\tilde k\) use the
+uniform floor \(b=(a+1/r)/2>1/r\) for large \(n\), not the input floor
+\(a\). The geometric expansion of \(F/(1+(1-t)t^nF)\) differs
+from \(F\) by \(O(r^n)\) in this norm, and the resolvent identity
+bounds the change in the pole terms by \(O(nr^n)\).
+After subtraction the result is analytic within the contour, so
+the Laurent and Taylor coefficient norms agree. This proves \eqref{shift}
+even for tails only assumed absolutely summable at \(r\).
+The same estimates for the initial transform \(R/(1+tR)\) follow
+with \(1-t\) replaced by \(t\), with the same sign of the shift.
+
+Here are the invariant and parameter choices. Fix
+\(1/r<b<a<k_0<k_+<2\) with \(b=(a+1/r)/2\);
+take \(0<\eta<1/10\).
+Fix \(0<\epsilon<1/10\) so small that
+\((1+\epsilon)k_+/2<1\), \((1-\epsilon)b^2>1\), and
+\(br(1-\epsilon)>1\). The states will have the form
+\[
+ M=t^n\left(\frac{L}{1-kt}+E\right),\quad
+ k\in[a,k_+],\quad L\in[L_{\min},L_{\max}],\quad
+ \|E\|_r\le\eta L
+\]
+with even integer coefficients. Therefore its leading coefficient is
+in \([(1-\eta)L,(1+\eta)L]\), and all subsequent coefficients are
+positive. Fix \(L_{\min}\) large enough to absorb rounding below
+and let \(T_0=\lceil3L_{\min}/b\rceil\).
+An auxiliary branch removes the first one or two coefficients of
+\(P(M)\). Those low coefficients are those of \(M\) for \(n\ge2\),
+and are nonnegative even integers. For fixed \(L_{\max}\),
+\(Q\) can be chosen large enough that at most \(Q\) leaves are
+needed for both coefficients.
+
+After removing the first \(\ell\) coefficients and dividing by \(t\)
+as in \eqref{rec}, the remaining series has valuation at least
+\(n+\ell-1\), pole amplitude \(\tilde L\tilde k^\ell\), and
+normalized remainder norm at most
+\[
+ r^{-\ell}\bigl(\|E\|_r+\xi L\bigr),
+\]
+for any prescribed \(\xi>0\) once the starting valuation is large.
+This follows by Taylor truncation of \eqref{shift} and of the auxiliary
+tail; coefficient removal is exact, and the weighted norm of the
+shifted tail after removing \(\ell\) terms scales by \(r^{-\ell}\).
+The factor \(\tilde L/L\) is within \(1\pm\epsilon\).
+If the first coefficient is \(>T_0\), remove just that coefficient
+and split every residual coefficient \(v\in2\mathbb Z\) into
+\(2\lfloor v/4\rfloor\) and its complement. The corresponding two
+children have amplitude \(L'=\tilde L\tilde k/2\), unchanged valuation,
+and each differs from the equally halved remainder by a series of
+norm at most \(1/(1-r)\) after dividing out the valuation. Hence
+\[
+ \frac{\|E'\|_r}{L'}\le
+ \frac{\eta+\xi}{br(1-\epsilon)}+
+ \frac{2}{(1-\epsilon)bL_{\min}(1-r)}<\eta .
+\]
+The strict inequality is ensured by first choosing \(\xi\) small and
+then \(L_{\min}\) large. Because \(L>T_0/(1+\eta)\),
+\(L'\ge (1-\epsilon)bL/2>L_{\min}\), and \(L'\le L(1+\epsilon)k_+/2<L\).
+The residual coefficients are positive by their pole/remainder bounds,
+and the same is true for each rounded child.
+If the first coefficient is \(\le T_0\), remove both coefficients,
+use a single child, and make no split. Its valuation increases by one;
+\(L'=\tilde L\tilde k^2\) is greater than \(L\) and at most
+\(2k_+^2T_0\); the remainder ratio is bounded by
+\((\eta+\xi)/((br)^2(1-\epsilon))<\eta\).
+
+To enter the invariant, start with \(R=t^N R_G\), \(M=R/(1+tR)\),
+and take a fixed number \(s\) of single-child steps without the
+threshold test. At these steps the first two coefficients,
+before removal, are those of \(R_G\) at indices \(2j,2j+1\)
+at step \(j<s\). All nonlinear and multi-lap corrections start
+at least at \(2(N-d)-s\), which exceeds these degrees
+for all sufficiently large \(N\). Thus the required low coefficients
+are nonnegative even when some vanish. For fixed \(s\)
+and \(N\to\infty\), the shifted amplitude and exponent converge
+to \(k_0^{2s}L_0\) and \(k_0\), and the relative remainder norm is
+at most \((k_0r)^{-2s}\|E_0\|_r/L_0+o(1)\) by \eqref{shift}.
+Take \(s\) so large that the limiting amplitude exceeds
+\(2L_{\min}\) and the limiting ratio is below \(\eta/2\).
+Then choose \(L_{\max}>\max(2k_+^2T_0,2k_0^{2s}L_0)\), and
+finally fix \(Q,d\) to cover both the invariant and this
+finite initial sequence. The constants in \eqref{shift} can
+be chosen uniformly for the invariant and for the finitely
+many warm-up states by using positive lower amplitude bounds
+and sufficiently large finite upper norm bounds.
+
+Every consecutive sequence of splitting steps has bounded length
+along a path, since their amplitude contracts by a fixed factor
+in \((0,1)\) and the amplitude stays in the fixed interval.
+Each valuation therefore occurs a bounded number of times before
+the next increase, including the finite warm-up. By \eqref{shift},
+the total pole decrement on any such path is \(O(\sum_{n\ge N}r^n)\).
+Taking \(N\) sufficiently large ensures that the first pole exit
+below \(a\) cannot occur. The output floor \(b\) above makes this
+argument valid also for the putative first exit. Thus the invariant
+actually holds everywhere. All steps, including the threshold
+test and coefficient splitting, can be carried out using integer
+series arithmetic, with fixed finite integer parameters.
+The tree with its cycles is computable and has degree at most four.
+Equation \eqref{rec} proves equality at the root to the prescribed
+\(M\), and hence to \(t^NR_G(t)\) for \(R\). Every invariant vertex
+has a cycle in its auxiliary branch, so the graph has infinite rank.
+
+For explicit membership coding, reserve one cycle at each successive
+vertex on the leftmost invariant ray. Label the underlying rooted
+tree by assigning distinct outgoing letters to children, avoiding the
+inverse of the incoming label. All such assignments are fixed and
+computable. At the base of a cycle with incoming label \(r_1\), use
+an oriented word \(p q^{l-1}\) for a cycle of length \(l\), with
+\(p\ne r_1^{-1}\), \(q\ne p^{-1}\), \(q\ne r_1\).
+There are at least two choices for \(q\), and these determine
+distinct second letters at the vertex after the first edge.
+Choose between them according to the corresponding bit. The folded
+condition holds at the base and at every interior vertex, with
+\(l\ge3\) ensured by making \(N\) large. A test word going along
+the known tree path, then the first candidate cycle word, and back
+along the tree path is accepted exactly for the designated choice:
+the other choice has no outgoing edge with the test second letter.
+Thus the bits are computable from membership, while membership
+is evaluated by tracing a finite word with oracle access to the bits.
+This proves Theorem~\ref{thm:matching}; the root has at most
+two outgoing edges and these can avoid any named letter.
+
+\section{Small exponents, dense exact matches}
+For \(s\ge1\), take the theta graph on three paths of lengths
+\(2s-1,2s+1,2s+1\) with a junction as root. To see its pole,
+let \(w_i=z^{l_i}\), \(D=\operatorname{diag}(w_i)\),
+\(A=\mathbf1\mathbf1^\top-I\), and \(T=DA\).
+The nonempty based series is
+\(\mathbf1^\top (I-T^2)^{-1}DAD\mathbf1\), since paths alternate
+junctions and consecutive path indices must differ.
+The factors of \(\det(I-T^2)\) are
+\[
+ 1-2z^{4s}-z^{4s+2}\mp2z^{6s+1}.
+\]
+The factor with minus signs has its unique positive root \(z_s\)
+in \((2^{-1/2},1)\), as the sum at the left endpoint is \(<1\).
+At modulus at most \(z_s\), equality in the triangle inequality
+forces \(z^2=z_s^2\) by the two powers \(4s,4s+2\). The root
+\(z_s\) occurs in one factor and \(-z_s\) in the other, both simple.
+At \(z_s\), \(T^2\) is positive and the numerator pairs positively
+with its positive eigenvectors, so the pole is not cancelled.
+In \(t=z^2\) this is one simple pole with positive amplitude.
+Also \(1<k_s=z_s^{-2}<2\) and \(k_s<5^{1/(2s)}\);
+thus the matched-pair exponent \(\sqrt{k_s}\) tends to one.
+
+\begin{theorem}
+In \(F_m\), the exponents of families as in Theorem~\ref{thm:matching}
+(finite/infinite rank with exact rational equality and all Turing
+degrees) are dense in \((1,2m-1)\).
+\end{theorem}
+\begin{proof}
+Use the ordinary density theorem of Louvaris, Wise and Yehuda.
+See also Tim\'ar's alternate proof
+(\href{https://arxiv.org/html/2601.12620v1}{Theorem 1}),
+which gives a formulation for finitely generated subgroups.
+For a target exponent strictly inside the interval, choose a
+finite core \(\Gamma_0\) with exponent \(\alpha_0>1\) just below
+the target. The exponent here agrees with the one defined using
+balls because \(\alpha_0>1\). The core has a vertex with an unused
+letter: a fully labelled finite core would be a finite cover
+of the rose and have maximal exponent. Reroot there; this
+conjugates the subgroup and preserves its exponent because lengths
+change by at most twice the conjugating length.
+Take a theta pair of exponent \(<\alpha_0\) and graft it by a
+long bridge to this deficient vertex. Use the same unused
+outgoing letter \(\sigma\) at the old root for both grafts,
+and keep \(\sigma^{-1}\) vacant at the attachment root of the pair,
+as allowed by Theorem~\ref{thm:matching}. The bridge can use
+the same letter \(\sigma\) all the way, including when this
+letter does not belong to the pair's chosen rank-two alphabet.
+
+At the base of the bridge, each closed walk is an alternating
+sequence of nonempty local loops and bridge excursions. Their
+series are \(R_0\) and \(U=z^{2N}(C_K-1)\), respectively, where
+\(N\) is the new bridge length. Therefore the new common nonempty
+series is \((R_0+U+2R_0U)/(1-R_0U)\).
+For any \(z_0<1/\alpha_0\) sufficiently near that value,
+both \(R_0(z_0)\) and \(C_K(z_0)\) are finite, and \(R_0(z_0)U(z_0)<1\)
+for large \(N\). The resulting exponent belongs to
+\([\alpha_0,1/z_0]\), an arbitrarily small interval around the
+target as \(\alpha_0\) varies. The finite graph stays finite, the
+infinite graphs keep their infinite rank, and the conjugated cycle
+tests still recover the bits.
+\end{proof}
+
+\section{Signed-letter weights and endpoint constraints}
+With commuting variables \(X_\sigma\) for each signed letter,
+there are matched pairs with equal rational multivariate series
+and all signed-frequency vectors as limits of reduced words whose lengths tend to infinity. In the rank-two
+pair just constructed, replace the two generator letters \(a,b\)
+by the reduced blocks
+\[
+ a b a^{-1} b a^{-1} b^{-1} b^{-1} a,\qquad
+ b a b^{-1} a b^{-1} a^{-1} a^{-1} b.
+\]
+Both have two of each signed letter and begin and end with their
+respective generator. Substitution has no cancellation on reduced
+words, is injective, and multiplies the contribution of every
+letter by the same monomial \((X_aX_{a^{-1}}X_bX_{b^{-1}})^2\)
+in the counting series. This gives equality of rational
+multivariate series before any additional branches.
+The block substitution itself was already used in the
+\href{https://requirebuzz.github.io/results/rational-cogrowth/}{earlier note};
+the distinction here is a finite graph sharing this series
+with the infinite family.
+
+Over \(F_m=\langle a_1,\ldots,a_m\rangle\), take \(a=a_1,b=a_2\)
+and leave \(a_1\) unused at the pair's root. After substitution
+add a new root with edge labelled \(a_1^{-1}\) into the pair.
+For each \(i\) attach a fresh vertex by an edge \(a_{i+1}\),
+indices cyclic modulo \(m\), and put a loop \(a_i\) there.
+These labels are folded at all vertices. For each branch its
+single-excursion series \(U_i\) is rational and identical in
+all graphs: the \(i\)th new branch permits a positive or negative
+nonempty run of \(a_i\), and the old pair is entered by one edge
+and supplies the common substituted series minus \(1\).
+By the same branch counting as \eqref{rec}, the full series is
+\((1-\sum_i U_i/(1+U_i))^{-1}\).
+For any probability vector on the signed alphabet, choose runs of
+lengths approximating its coordinates times an increasing integer.
+To separate two successive runs on the same branch insert a bounded,
+fixed excursion on another branch, preventing immediate reversal.
+The run words therefore have the desired limiting frequencies,
+including the boundary. No assertion is made about the distribution
+of these directions under random sampling. The bit tests survive
+substitution and grafting; in particular a missing old edge at the
+place of a divergent bit still blocks the subdivided test.
+
+For completeness, the small endpoint \(\alpha(H)\le1\) holds
+exactly for cyclic \(H\): cyclic powers have at most two elements
+of each positive length, and a free pair of reduced lengths
+at most \(L\) supplies \(4\cdot3^{j-1}\) distinct elements in
+the radius \(jL\) ball. At the upper endpoint, if \(H\) has
+finite index then its Schreier graph is finite and the cogrowth
+series is rational. Pigeonholing the reduced words of length \(n\)
+over the finitely many cosets and multiplying by a coset representative
+of bounded length shows that its exponent is \(2m-1\).
+
+Conversely, suppose \(H\) has infinite index. On directed edges of
+the infinite Schreier graph nonbacktracking transition is a Markov
+matrix \(P\) with each row and column sum one. There is no finite
+closed class. Indeed, if a finite set is closed under successors,
+double stochasticity makes it closed under predecessors. From an
+edge in it, use two distinct successors at its head to force
+all incoming edges at that vertex, hence all outgoing edges too.
+Connectedness then propagates to the entire infinite graph.
+A class containing a positive recurrent state would be closed,
+and no edge could enter this class from its complement: summing
+the stationary probability is not needed, since if an outside
+edge entered, backward transitions under \(P^\top\) would have
+positive chance not to return, contradicting recurrence
+(\((P^\top)^n(e,e)=P^n(e,e)\)).
+Thus counting measure would be invariant on that class, which
+is incompatible with positive recurrence on an infinite irreducible
+class by uniqueness up to scale of invariant measures for
+irreducible recurrent chains. Standard Markov-chain convergence
+(now only transient or null recurrent states) gives
+\(P^n(e,f)\to0\) for every fixed pair. Summing over the finitely
+many possible first and last edges at the base shows
+\[
+ c_n(H)/(2m(2m-1)^{n-1})\longrightarrow0 .
+\]
+If \(\alpha(H)=2m-1\), set \(R=(2m-1)^{-1}\).
+Then \(c_n R^n\to0\) implies
+\((1-u)C_H(uR)\to0\) as \(u\uparrow1\), by splitting off
+finitely many terms. But Pringsheim's theorem gives a singularity
+at \(R\), which for a rational function would be a pole of order
+at least one, a contradiction. This endpoint proof is included
+to delimit the result, not as a priority assertion.
+
+\paragraph{Context.}
+Darbinyan, Grigorchuk and Shaikh
+(\href{https://arxiv.org/abs/2106.11552}{arXiv:2106.11552})
+study regular languages of finitely generated subgroups and ask
+about the converse to rationality. The earlier note gives infinite
+rank at one rational series, with all membership degrees.
+Here the same series also occurs in finite rank and the collection
+of growth exponents with that stronger property is dense.
+Neither ordinary density nor the original rational counterexample
+is claimed again. No statement of density at fixed signed-letter
+frequencies other than the existence theorem above is implied.
+
+\medskip\noindent AI tools used: Gemini, ChatGPT
+\end{document}

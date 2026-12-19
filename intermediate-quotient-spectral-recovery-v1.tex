@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\title{What intermediate quotient spectra and zeta functions determine}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a character-span criterion for determining a quotient invariant from prescribed intermediate quotient invariants. The criterion applies to scalar Laplace spectra of connected unramified hyperbolic surface covers, absolute Dedekind zeta functions, and curve zeta functions over each fixed finite field. When the target character is outside the span, arbitrarily many covers over one base agree on all observations but disagree pairwise on every such target. In the finite-field case the first point-count disagreement can occur at any specified extension degree.
+\end{abstract}
+\begin{theorem}\label{main}
+Let \(G\) be a finite group, \(\mathcal O\) a family of subgroups containing \(G\), and \(K\le G\). For each of the following settings, the invariant of the \(K\)-quotient is universally determined by the \(\mathcal O\)-labeled quotient invariants if and only if
+\[
+ \chi_{G/K}\in W:=\operatorname{span}_{\mathbb Q}\{\chi_{G/J}:J\in\mathcal O\}.
+\]
+The settings are scalar Laplace spectra of connected regular covers of closed hyperbolic surfaces, absolute Dedekind zeta functions of intermediate fields of a \(G\)-Galois extension, and Hasse--Weil zeta functions of intermediate quotients of a finite \'etale \(G\)-torsor of smooth projective geometrically connected curves over a fixed \(\mathbb F_q\).
+
+For any \(h\ge2\) there are \(h\) witnesses over a common base, agreeing on the observed invariants, that are pairwise distinct at every target outside \(W\). In the number field case the witnesses can all be totally real. In the finite-field case the witnesses can be chosen to have equal point counts at all degrees below any prescribed \(D\ge1\) for every target, and to differ pairwise at degree \(D\) for all targets outside \(W\).
+\end{theorem}
+The base of the witnesses is chosen as part of the construction. No claim is made about a preassigned base, fixed genus, or reconstruction of quotient maps. The criterion allows arbitrary nonlinear use of the full invariant.
+
+\section{A simultaneous finite-group construction}
+For \(g\in G\), its rational class means the conjugacy class of \(\langle g\rangle\), or equivalently the set of generators of all conjugates of that cyclic subgroup. Write \(\mathcal A\) for the rational classes. If \(g_a\) represents \(a\), then
+\[
+ f_J(a)=\Pr_{u\in G}(ug_au^{-1}\in J)
+       =\frac{\chi_{G/J}(g_a)}{[G:J]} .
+\]
+We regard \(W\) as a subspace of \(\mathbb Q^{\mathcal A}\); the normalization does not change it.
+
+\begin{lemma}[Realizing colors by cycle type]
+Let \(H\) be a finite group of exponent \(e>1\). Arbitrarily color the rational classes of order \(e\) in finitely many colors. There exists a faithful finite permutation action of \(H\) whose cycle types on elements of order \(e\) correspond precisely to the colors, and whose cycle types on all elements of smaller order depend only on their order.
+\end{lemma}
+\begin{proof}
+For a cyclic subgroup \(C\), the permutation action \(H/C\) has zero fixed points for every element of order greater than \(|C|\). Among rational classes of order \(|C|\), it is nonzero only on the class of generators of conjugates of \(C\), with value \([N_H(C):C]\). Work in decreasing order and add nonnegative rational multiples of these actions. At each order choose a target fixed-point count at least as large as all counts already present; at order \(e\) choose a distinct target for each color. This changes only the desired coordinate at its order, and does not alter higher orders. Clear denominators and add one regular action. The result is faithful, and fixed-point counts of all powers determine cycle type by the divisor relation between fixed points and cycles. For an element of order \(e\) a power of the same order has the same rational class, and all other powers have prescribed counts by order. Faithfulness prevents cycle types from coinciding across orders.
+\end{proof}
+
+Choose an integer basis \(v_1,\ldots,v_s\) of the rational orthogonal complement of \(W\) in the sense of a rational basis consisting of integer vectors. The constant function belongs to \(W\), so every \(v_j\) has coordinate sum zero. If \(s=0\), there is no unobserved direction and no counterexample to construct; suppose \(s>0\), and let \(e=\exp G>1\).
+Take
+\[
+ H=G^h\times C_e\times(C_e)^t
+\]
+and let \(\pi_i:H\to G\) be projection to the \(i\)-th factor. For each \(j\) select an integer vector \(b_j\) with \(b_j+i v_j\ge0\) coordinatewise for \(1\le i\le h\). Interpret these vectors as lists of rational classes, all of the same length. Align the lists into rows of \(h\) entries. For a row \((a_1,\ldots,a_h)\), consider the rational class of
+\[
+ (g_{a_1},\ldots,g_{a_h},z,u),
+\]
+where \(z\) generates \(C_e\) and \(u\) is a label in \((C_e)^t\).
+Its size is \(\varphi(e)\prod_i|\operatorname{cl}_G(g_{a_i})|\): the powers prime to \(e\) give distinct \(z\)-coordinates, and each such power has the same centralizer as its original entry. Its fraction in \(\pi_i^{-1}(J)\) is \(f_J(a_i)\), since membership in \(J\) is unchanged by any power coprime to the element order.
+
+Choose a common multiple \(B\) of the sizes of all row classes and repeat each row enough to contribute \(B\) elements. Increase \(t\) and use different labels on all repetitions. Their rational classes are disjoint since the only unit power taking \(z\) back to \(z\) is the identity modulo \(e\). Color all classes from row family \(j\) by \(j\), and the other order-\(e\) classes by zero. In the faithful embedding \(H\le M=\mathfrak S_N\) of the lemma, color \(j\) lies in a single conjugacy class \(m_j^M\), with
+\[
+ |m_j^M\cap \pi_i^{-1}(J)|=B\langle b_j+i v_j,f_J\rangle .
+\]
+The intersection counts in each smaller order class are independent of \(i\) by symmetry of \(G^h\). The count at color zero follows by subtraction from the total order-\(e\) count, also independent of \(i\) before removing positive colors.
+
+Let \(\Phi_{i,J}=\chi_{M/\pi_i^{-1}(J)}\). Its value at \(m_j\) is the above count times \(|C_M(m_j)|/(|H|/[G:J])\). Thus for any real coefficients \(c_J\),
+\[
+ \sum_J c_J(\Phi_{i,J}-\Phi_{i',J})(m_j)
+ =\frac{B|C_M(m_j)|}{|H|}(i-i')
+   \left\langle v_j,\sum_J c_J\chi_{G/J}\right\rangle.
+\]
+At the other classes the differences vanish, except color zero where the difference follows by subtraction. Consequently \(\Phi_{i,J}\) is independent of \(i\) for \(\chi_{G/J}\in W\), and is pairwise distinct otherwise. The same argument tests arbitrary real linear combinations, which are independent of \(i\) precisely when the combination of \(G\)-characters is in \(W\otimes_{\mathbb Q}\mathbb R\).
+
+\section{Hyperbolic spectra and number fields}
+For the surface case, choose a closed oriented surface with one handle for each \(m\in M\), adding handles if necessary. Send one standard generator of the \(m\)-handle to \(m\) and every paired generator to \(1\). This is a surjection to \(M\). The distinguished loops are disjoint and extend to a pants decomposition. Give them distinct geodesic lengths between \(\epsilon\) and \(3\epsilon/2\), taking all other cuffs of length \(1\). For sufficiently small \(\epsilon\), these are the only closed geodesics of length below \(2\epsilon\), up to reversing orientation. Indeed the thin-part bound excludes self-intersections at these lengths, the collar lemma excludes crossing the cuffs, and a simple closed curve inside a pair of pants is peripheral. No repeated orbit has length below \(2\epsilon\).
+
+Let \(X\) be the regular \(M\)-cover of this surface, and take the \(h\) covers \(X/\ker\pi_i\) over the common \(X/H\). The \(J\)-quotient multiplicity at each eigenvalue is the multiplicity of the permutation representation \(\Phi_{i,J}\) paired with the corresponding eigenspace upstairs. This gives equality on the observed subgroups. To see inequality, use the unitary-twisted Selberg trace formula downstairs: the permutation-twisted spectrum is the ordinary spectrum of the corresponding quotient. A test supported around the distinguished length for \(m\), including the opposite sign, isolates \(\Phi_{i,J}(m)+\Phi_{i,J}(m^{-1})=2\Phi_{i,J}(m)\) up to a nonzero geometric factor. The identity term cancels for equal-dimensional differences. Hence unequal permutation characters produce unequal spectra on this one marked base. On any \(G\)-cover, multiplicities are linear in \(\chi_{G/J}\), which gives the universal positive assertion.
+
+For the arithmetic realization, enlarge the symmetric degree by fixed points if needed so \(N\ge4\). Choose distinct primes larger than \(N\) and separable monic residue polynomials of factor types \((N),(N-1,1),(2,1,\ldots,1)\). Correct the nonleading coefficients of \(\prod_{i=1}^N(x-iT)\) by bounded integers using the Chinese remainder theorem to attain these residues. For large \(T\), rescaling the variable and polynomial gives coefficients close to \(\prod_i(x-i)\), so there are \(N\) distinct real roots. Its splitting field \(X/\mathbb Q\) has transitive Galois group containing an \((N-1)\)-cycle and a transposition, hence is \(\mathfrak S_N\): the stabilizer of the fixed point of the first cycle acts transitively on the remaining points, and double transitivity transports the transposition to every pair. Take \(X^{\ker\pi_i}/X^H\). Artin induction sends each \(\Phi_{i,J}\) to the absolute zeta function of its fixed field. Distinct characters differ at a Frobenius class realized by Chebotarev; the coefficient of the associated unramified rational prime in the Dirichlet series is the fixed-point count, so zetas differ. In any \(G\)-extension a rational relation of permutation characters gives a relation of logarithms of zeta on the real line \(s>1\), giving the converse recovery. No Artin holomorphy assumption is needed.
+
+\section{Local profiles over a fixed finite field}
+\begin{lemma}\label{profile}
+Fix a finite field \(\mathbb F_q\), a group \(M\), an integer \(D\ge1\), and arbitrary nonnegative integer counts for every pair consisting of a degree \(1\le n\le D\) and a conjugacy class of \(M\).
+There is a finite \'etale \(M\)-torsor \(Z\to Y\) of smooth projective geometrically connected curves over \(\mathbb F_q\) whose base closed points of these degrees have precisely the prescribed Frobenius counts.
+\end{lemma}
+\begin{proof}
+Form the prescribed disjoint union \(T\) of \(\operatorname{Spec}\mathbb F_{q^n}\), and a torsor \(E\) over it with the given Frobenius class in each fiber. This descent datum is realized by taking the geometric fiber to be the regular right \(M\)-set, with the degree-\(n\) Frobenius acting by the chosen left multiplication. Write \(A=\Gamma(E,\mathcal O_E)\); using the evaluation coordinates embeds \(E\) equivariantly into \(A^\vee\). Embed that space in the first affine chart of \(\mathbb P(\mathbf1\oplus A^\vee\oplus\mathbb F_q[M]^{\oplus t})\), omitting \(A^\vee\) if \(E\) is empty. The fixed locus of each nonidentity element in the regular representation copies is a union of eigenspaces, each of dimension at most \(t|M|/\operatorname{ord}(m)\). This holds also in bad characteristic, by the cycles of the regular permutation action. With \(t\) large, the nonfree locus of the projective action has codimension at least two.
+
+The finite projective quotient \(P\to Q=P/M\) is obtained from the invariant graded ring. Over the open free locus the quotient map is an \'etale torsor for the constant finite group; hence this open \(Q_0\) is smooth. The images of \(E\) are precisely the disjoint embedded \(T\) in \(Q_0\), with the prescribed fibers. Choose a projective embedding of \(Q\) and cut by \(m-1\) positive-degree hypersurfaces, \(m=\dim Q\). At every cut require smoothness on the current smooth open and prescribe a nonzero tangent differential at points of \(T\) while passing through them. At the first cut exclude every other point of degree at most \(D\) in \(Q\). At every cut exclude one closed point from each remaining boundary component, so its dimension strictly drops. The exclusion points are outside \(T\); all these constraints are finite compatible Taylor conditions. Poonen's Bertini theorem with Taylor conditions, Theorem~1.2, supplies each cut. The final section lies wholly in \(Q_0\). Its preimage in \(P\) is a complete intersection of \(m-1\) homogeneous equations of positive degrees, since the pullback of the embedding line bundle is a positive power of \(\mathcal O_P(1)\). It is nonempty by projective dimension, pure of dimension one by smoothness downstairs and finiteness, and geometrically connected by the connectedness of positive-dimensional projective complete intersections (equivalently by the Koszul resolution and cohomology of projective space). Both curves are smooth, and the construction gives exactly the desired profiles.
+\end{proof}
+For a class function \(f\) on \(M\), put
+\[
+ A_k(f)=\sum_{d\mid k}d\!\!\sum_{\deg y=d}f(\mathrm{Fr}_y^{k/d}) .
+\]
+For permutation characters this is the quotient point count by counting fixed points in each fiber; more generally it is the logarithmic derivative coefficient of the Artin series. This proves the positive recovery direction. Apply Lemma~\ref{profile} to the group \(M\) from Section~1, giving no points below degree \(D\). At degree \(D\), choose class counts \(1,N,N^2,\ldots\) for an integer \(N\) avoiding the zeros of the finitely many nonzero polynomials obtained from differences \(\Phi_{i,J}-\Phi_{i',J}\) outside \(W\). Then \(A_D\) separates all the required pairs. The observed characters coincide at every class and therefore so do the observed zeta functions at all degrees. The covers are \(Z/\ker\pi_i\) over \(Z/H\), establishing the theorem.
+
+\begin{corollary}
+For a finite group \(M\) with \(u\) conjugacy classes, prescribe \(u\) distinct positive integers \(k_1<\cdots<k_u\). Over each fixed finite field one can choose a single geometrically connected \'etale \(M\)-torsor such that the coefficients \(A_{k_j}\) determine every complex class function.
+\end{corollary}
+Place \(b_j\) points of class \(j\) at degree \(k_j\), no other points below or at \(k_u\), and choose \(k_jb_j>\sum_{i<j}k_ib_i\). Lemma~\ref{profile} then realizes a strictly diagonally dominant measurement matrix. Its kernel is zero by inspecting a maximal-coordinate entry of a kernel vector. The same argument applies after any specified finite collection of constant-field extensions by taking degrees divisible by their common multiple; \(A_k\) after extension of degree \(d\) is \(A_{dk}\) before extension.
+
+\section{An exact measurement count for elementary abelian deck groups}
+Let \(V=\mathbb F_p^d\), \(d\ge2\), take the target subgroup \(0\), include the base for free, and allow observations at nonzero proper subspaces. The minimum universally sufficient number of such observations is \(p+1\) for \(d=2\) and \(p+2\) for \(d\ge3\). If only one-dimensional subspaces may be observed, all \((p^d-1)/(p-1)\) are necessary and sufficient.
+
+Indeed the normalized characters are subgroup indicator functions. A two-dimensional subspace \(U\) gives \(\sum_{\ell\le U,\,\dim\ell=1}1_\ell-1_U=p\,1_{\{0\}}\), and \(1_U\) is free if \(U=V\). For the lower bound write a putative representation of \(1_{\{0\}}\) with at most \(p+1\) observed subspaces and all their coefficients nonzero. If the coefficient of \(1_V\) is zero, a maximal observed subspace must be covered by its intersections with the others, since every nonzero vector lying only in it is impossible. At most \(p\) proper subspaces cannot cover it (count points, noting that the origin is repeated). If the coefficient of \(1_V\) is nonzero, the subspaces cover \(V\). Enlarge each to a hyperplane. Counting the points outside the first hyperplane forces exactly \(p\) others, and their exterior parts must be disjoint. Hence they are the pencil through a fixed codimension-two subspace \(W_0\): for each of the other hyperplanes its intersection with the second one must lie in the first and so equal the intersection of the first and second. The original subspaces are the full hyperplanes, since their exclusive parts outside \(W_0\) span their respective hyperplanes. If \(d\ge3\), any nonzero point of \(W_0\) has precisely the same indicators as the origin, a contradiction. If measurements are restricted to lines, a missing line first forces the \(1_V\) coefficient to vanish and then forces every line coefficient to vanish. Conversely summing all the lines and subtracting \(1_V\) yields a positive multiple of \(1_{\{0\}}\). Theorem~\ref{main} turns these linear lower bounds into impossibility of nonlinear reconstruction.
+
+\section*{Connections and boundaries}
+Sunada's method, Artin formalism, and the scalar Brauer relation criterion are classical. In particular, if all proper intermediate data are observed, Funakura's criterion as stated in Biasse--Fieker--Hofmann--Page, Theorem~2.9, says that the regular character lies in the span exactly when \(G\) contains a noncyclic subgroup of order \(p\ell\) for primes \(p,\ell\), possibly equal. Theorem~\ref{main} supplies common-base counterexamples on the other side, not a new group-theoretic classification. Similarly, if \(d\) is the minimum number of observations that must be deleted to lose the target span (retaining the known base), then \(d\) is the exact minimum Hamming distance of two observation lists with different targets. The lower bound follows from recovery on the agreeing coordinates; the upper bound follows by applying the theorem after a minimizing deletion. The conventions \(d=0\) and \(d=\infty\) describe failure without corruptions and recovery from the base alone, respectively. Error/erasure recovery has the strict condition \(2b+t<d\) for \(b\) replacement errors and \(t\) erasures, by the usual splitting of a distance-\(d\) difference.
+
+\section{Distinguishing quotient Jacobians by one degeneration}\label{ranksec}
+The following statement is over characteristic zero. We use it as a separate geometric realization, not a statement about the reduction of the previously constructed finite-field covers.
+
+\begin{theorem}
+Let \(M\) be a finite group. For any finite list of pairs of distinct rational permutation characters of transitive \(M\)-sets, there exists a single connected finite \'etale \(M\)-torsor of smooth projective curves over \(\mathbb C((t))\) whose intermediate quotient Jacobians for each listed pair are not isogenous over \(\overline{\mathbb C((t))}\).
+\end{theorem}
+\begin{proof}
+Take a smooth projective complex curve \(B_0\) of genus at least two and sufficiently large to surject onto \(M\) from its topological fundamental group. For example map the first entries of the standard handle pairs to generators of \(M\), and the other entries to \(1\). The corresponding connected topological cover is a finite \'etale algebraic \(M\)-torsor by the Riemann existence theorem. Form a stable nodal curve by attaching elliptic tails one at a time to distinct points of \(B_0\), and optionally identifying disjoint pairs of further points of \(B_0\) to make \(b_0\) self-nodes. For each tail choose a cyclic subgroup \(C_j\le M\) and a connected \'etale cyclic cover with group \(C_j\) of that elliptic curve, using an isogeny with cyclic kernel over \(\mathbb C\). Induce that cover to \(M\). At each attachment or self-node glue the two free fibers by an equivariant bijection. The resulting map is finite \'etale, since locally over each node the two smooth branches have been glued sheet for sheet, with trivial completed local extensions. It is connected because the center cover is connected and each tail component meets it. Equivalently the gluing can be made by the standard normalization pushout at the identified points; the \(\mathbb C\) points and the free transitive actions make this data effective.
+
+Take an algebraic smoothing over \(\mathbb C[[t]]\) whose nodes have local smoothing parameters \(t\). Indeed the stable complex curve has an unobstructed deformation space, the node smoothing parameters are independent, and the projective formal deformation algebraizes. Equivalently use the local-to-global deformation sequence: \(H^2\) of the tangent sheaf and \(H^1\) of the sheaf of local node deformations vanish, so the deformations of the split nodes lift independently; then use a relative ample power of the dualizing sheaf for algebraization. Proper henselian specialization for finite \'etale covers (Stacks Project, Tag \texttt{0A48}) extends the torsor and all action identities uniquely from the nodal fiber, by its equivalence of categories. The total family and every intermediate quotient are semistable, and their generic fibers are smooth and geometrically connected. Here the last assertion follows also from semicontinuity of \(H^0(\mathcal O)\) for the proper flat family: each special fiber is connected and reduced over \(\mathbb C\), so has \(h^0=1\); geometric generic \(h^0\) is at most one by base change for \(H^0\) over fields. The \'etale family over the smoothing is regular since the base smoothing is regular.
+
+Write \(S=M/J\) for the chosen transitive \(M\)-set, and denote by \(r(S)\) the toric rank of the semistable reduction of the Jacobian of the intermediate quotient by \(J\). The normalization of its special fiber has one central component and \(\lvert C_j\backslash S\rvert\) components above tail \(j\) (double cosets, interchanging right and left by inversion if needed). Each tail attachment has \(|S|\) edges in the dual graph, and each self-node contributes \(|S|\) loops at the central vertex. The generalized Jacobian torus has character lattice the first integral homology of the dual graph: this follows by gluing the nonzero fiber identifications of line bundles along edges modulo scalar changes at vertices. By the semistable Picard--N\'eron comparison, its rank is consequently
+\[
+ r(S)=b_0|S|+\sum_j\bigl(|S|-|C_j\backslash S|\bigr).
+\]
+Under finite extension of the fraction field resolving a thickened node only subdivides the corresponding edge, so this rank does not change. An isogeny over the algebraic closure would be defined after a finite extension. It and a dual isogeny up to multiplication extend by the N\'eron property; on torus parts their composites are multiplication by a nonzero integer, hence isogenies of those tori. The two ranks must be equal.
+
+Finally \(|C\backslash S|=\langle\chi_S|_C,1\rangle_C\). The degree and the averages over cyclic subgroups separate rational permutation characters: after smaller orders are accounted for, subtract the contributions of all proper subgroups from the sum over \(C\) and divide by the number of its generators to obtain the value on a generator of \(C\). For a finite list of pairs, the vectors of differences in degree and the coordinates \(|S|-|C\backslash S|\) are therefore nonzero. Assign the self-node count and tail multiplicities in order to \(1,N,N^2,\ldots\), with \(N\) a positive integer avoiding the finitely many roots of the nonzero difference polynomials. Then one rank simultaneously distinguishes every listed pair. This does not claim that a single numerical rank distinguishes all rational virtual characters.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{sun} T. Sunada, \emph{Riemannian coverings and isospectral manifolds}, Ann. of Math. 121 (1985), 169--186.
+\bibitem{poo} B. Poonen, \emph{Bertini theorems over finite fields}, Ann. of Math. 160 (2004), 1099--1127, Theorem~1.2.
+\bibitem{b} J.-F. Biasse, C. Fieker, T. Hofmann, A. Page, \emph{Norm relations and computational problems in number fields}, arXiv:2002.12332, Theorem~2.9.
+\bibitem{st} The Stacks Project, \emph{Finite \'etale covers of proper schemes}, Lemma 58.9.1, \href{https://stacks.math.columbia.edu/tag/0A48}{Tag 0A48}.
+\bibitem{blr} S. Bosch, W. L\"utkebohmert, M. Raynaud, \emph{N\'eron Models}, Springer, 1990, Section 9.5.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

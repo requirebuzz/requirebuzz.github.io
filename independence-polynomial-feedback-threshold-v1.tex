@@ -1,0 +1,814 @@
+\documentclass[11pt]{article}
+\usepackage[left=1in,right=1in,top=.95in,bottom=.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title{Sharp feedback bounds for deep peaks of independence polynomials}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the minimum feedback vertex number and cycle rank
+needed to produce \(s\) peaks of depth \(K\) in the independence
+sequence at a fixed maximum degree bound \(D\ge6\).
+Write \(d=\min(D-1,75)\), let \(q=(1-q)^{d+1}\) be the
+unique root in \((0,1)\), and set \(p=\log d/\log(1/q)\).
+For \(n\ge C_D s^2\log K\), both minima have order
+\(n^{1-p/2}(s^2\log K)^{p/2}\), even within connected bipartite
+graphs. For plain nonunimodality, the exponent saturates at the \(d=75\) value even without a degree bound. The key ingredients are a critical tree potential that
+controls the change of mean under vertex deletion, and equal-odds
+trees which amplify the separation of two phase means.
+\end{abstract}
+\section{Statement and conventions}
+Let \(i_k(G)\) count size-\(k\) independent sets. Write \(f(G)\)
+for the least number of vertices whose deletion makes a forest,
+and \(r(G)=|E|-|V|+\#\mathrm{components}\) for cycle rank.
+One can delete one endpoint of each edge off a spanning forest,
+so \(f\le r\).
+There are \(s\) peaks of depth \(K\) when there exist support
+indices \(u_1<v_1<u_2<\cdots<v_{s-1}<u_s\) with
+\(K i_{v_j}\le\min(i_{u_j},i_{u_{j+1}})\) for all \(j\).
+The ordinary hard-core law has activity one; at activity \(\lambda\)
+a set \(I\) has weight \(\lambda^{|I|}\), with size mean \(\mu\).
+
+\begin{theorem}
+Fix an integer \(D\ge6\), set \(d=\min(D-1,75)\),
+let \(q_d=(1-q_d)^{d+1}\) in \((0,1)\), and put
+\(p_d=\log d/\log(1/q_d)\), \(\beta_d=1-p_d/2\).
+For \(s\ge2\), \(K\ge2\), \(n\ge C_Ds^2\log K\), the minimum of
+\(f(G)\) and the minimum of \(r(G)\) among \(n\)-vertex graphs
+of maximum degree at most \(D\) with \(s\) peaks of depth \(K\)
+are both
+\[
+\Theta_D\big(n^{\beta_d}(s^2\log K)^{1-\beta_d}\big).
+\]
+The same orders hold for connected simple bipartite graphs.
+The constants do not depend on \(s,K,n\).
+For mere nonunimodality the two analogous minima are
+\(\Theta_D(n^{\beta_d})\). Without a maximum-degree bound, the same ordinary nonunimodality minima are \(\Theta(n^{\beta_{75}})\), even within connected simple bipartite graphs.
+\end{theorem}
+The quantitative bound with adjustable \(s,K\) is asserted only at fixed \(D\).
+Write \((q,p,\beta)=(q_d,p_d,\beta_d)\).
+
+\section{Critical potentials on trees}\label{pot}
+Use descendant odds \(r_v=\lambda_v\prod_i(1+r_i)^{-1}\)
+for a rooted forest, with children \(i\), and put
+\(t_v=\log(1+r_v)\), \(q_v=1-e^{-t_v}\), \(y_v=\sum_i t_i\).
+At first assume \(0<\lambda_v\le1\), so
+\(y_v\le Y(t_v)=-\log(e^{t_v}-1)\) and \(t_v\le\log2\).
+We construct an increasing positive potential \(J(y)\), with
+a positive floor and polynomial growth, such that
+\begin{equation}\label{eq:crit}
+\sum_{i\text{ child}}q_i^pJ(y_i)\le J(y_v).
+\end{equation}
+
+For \(5\le d<75\) root each tree at a leaf, so the number of
+children is at most \(d=D-1\). Let \(t_0=-\log(1-q)\),
+\(y_0=dt_0\), and \(c=(dq+1)/(p(1-q))-y_0\).
+Here \(J(y)=y+c\) and \(c>0\).
+For \(u=1-e^{-t}\), let \(g(t)=u^p(Y(t)+c)\).
+Direct differentiation gives \(g(t_0)=t_0+c/d\),
+\(g'(t_0)=1\), and the sign of \(g''\) is the sign of
+\(p((p-1)e^{-t}-u)(Y+c)+1-2p\).
+The latter is strictly decreasing as long as the first factor
+in the product is positive and is negative thereafter.
+Since \(g'(0+)=0\) and \(g(t_0)-t_0>0\), the stationary point
+\(t_0\) is the unique maximum of \(g(t)-t\) on \([0,\log2]\).
+Hence \(g(t)\le t+c/d\), proving \eqref{eq:crit}.
+
+For \(d=75\) we need no child cap in the potential argument.
+With \(t_0,y_0\) as above, set
+\[
+b=0.016,\qquad
+a=\frac{p/(e^{t_0}-1)-1/(q y_0)-1/t_0}{75+1/q},
+\quad A=ay_0,\quad
+H(y)=y[1+a(y-y_0)+b(y-y_0)^2].
+\]
+For \(g(t)=(1-e^{-t})^pH(Y(t))\), \(g(t_0)=t_0\),
+\(g'(t_0)=1+A\). We detail the certificate for
+\[
+g(t)\le
+\begin{cases}
+t+A(t-t_0)-(t-t_0)^2,&0.038\le t\le0.046,\\
+(1-0.0003)t,&\text{otherwise on }[0,\log2].
+\end{cases}
+\]
+Put \(z=e^{-t}\), \(u=1-z\).
+The polynomial is increasing, with \(H'>0.94\) and
+\(H(y)\ge(1-2\cdot10^{-7})y\).
+Writing \(H(y)=byR^2(1+((y-h)/R)^2)\) with
+\(h=y_0-a/(2b)\) and \(R^2=1/b-(a/(2b))^2\) proves its
+log-concavity: for \(x=(y-h)/R\), \(m=h/R<0.4\), the
+inequality is \((1+x^2)^2-2(x+m)^2(1-x^2)\ge0\).
+For \(|x|\le1\) this is at least
+\(0.68-1.6(2/(3\sqrt3))>0\); outside this interval it is immediate.
+Thus \(u(\log(g/t))'=pz-u/t-H'/H\) is decreasing, using
+\((u/t)'\ge-1/2\) and \(pz>1/2\).
+At the two respective endpoints \(0.038,0.046\) this derivative
+expression is in \((0.010,0.011),(-0.010,-0.009)\), and
+\(g/t\) is in \((0.9994,0.9995),(0.9995,0.9996)\).
+For the inner estimate,
+\[
+g''=u^{p-2}\{pz((p-1)z-u)H+(1-2p)zH'+H''\}.
+\]
+On each of the four intervals of width \(0.002\) between
+those endpoints, bound the positive first and third terms at
+the left and the negative second term at the right, then
+multiply the negative result by \(u_{\rm right}^{p-2}\).
+The resulting upper bounds are \(-2.08,-2.23,-2.37,-2.49\)
+respectively. The first term decreases there because all
+three nonnegative factors \(z,(p-1)z-u,H(Y)\) decrease;
+the third because \(H'''>0\); the second because \(zH'(Y)\)
+decreases there. Taylor expansion gives the displayed bound.
+
+We claim \(\sum_i g(t_i)\le H(\sum_i t_i)\).
+If it fails, \(y=\sum_i t_i\) lies in \((3.13,3.17)\),
+as \(g(t)\le (1+9\cdot10^{-7})t\) by completing the square,
+and \(H(y)/y\) exceeds that factor outside this interval.
+Let \(j\) count the inner terms, \(x_i=t_i-t_0\) among those,
+\(U\) be the sum of the outer terms and \(w=y-y_0\).
+Using \(b y>0.05\), the difference is at least
+\[
+ A(j-75)t_0+(A+0.0003)U+0.05w^2+\sum_i x_i^2 .
+\]
+It is nonnegative if \(j\ge75\). Otherwise let
+\(M=(75-j)t_0\), so that \(w-\sum_i x_i=U-M\).
+The two square terms sum to at least \((U-M)^2/94\) by
+Cauchy--Schwarz. Completing the square in \(U\) gives
+\(0.0003M-(94/4)(A+0.0003)^2>0\), a contradiction.
+Replacing \(H\) by \(J=\max(H,0.01)\) preserves this inequality:
+no inner term changes; when an outer term changes the new
+term is at most \(0.01t\); the right side only increases.
+This proves \eqref{eq:crit}. The finite endpoint inequalities,
+the \(d=5,\ldots,74\) parameter checks, and the strict margin in
+the last square completion may be reproduced with the
+accompanying interval arithmetic script.
+
+For \(\lambda_v\le L\) where \(L\ge1\) is sufficiently close
+to one, \eqref{eq:crit} remains valid with exponent
+\(p_L=p+C_0\log L<2\), and constants uniform in \(L\).
+In fact \(y_v\le Y(t_v)+\log L\) for \(t_v\le\log2\).
+The derivative of \(\log J\) is bounded where differentiable
+and \(\log J\) is Lipschitz. Use \(q_v\le2/3\) and choose \(C_0\)
+large to absorb this change. For \(t_v>\log2\) we have
+\(0\le y_v\le\log L\); the outer-interval bound for the cubic
+case (the floor then applies), or the strict margin at
+\(t=\log2\) in the linear case and continuity, covers these
+terms too.
+
+\section{Mean change under deletion}\label{mean}
+For \(u\) a descendant of \(v\), write \(Q_v(u)\) for the
+product of the \(q\)'s along the path excluding \(v\)
+and including \(u\). Equation \eqref{eq:crit} bounds the
+sum of \(Q_v(u)^{p_L}J(y_u)\) over any antichain by \(J(y_v)\).
+A dyadic level of \(Q_v(u)\) contains at most two vertices of
+any chain because \(q_u\le2/3\); partition it into two
+antichains. As \(J\) has a positive floor, summing the
+geometric series of dyadic bounds and integrating level sets
+gives for any set \(E\) of descendants
+\[
+\sum_{u\in E}Q_v(u)\le C J(y_v)^{1/p_L}|E|^{1-1/p_L}.
+\]
+Put \(z_v=\sum_u Q_v(u)\). For a set \(W\) of vertices,
+interchange the order of summation in \(\sum_{v\in W}q_vz_v\).
+For each \(u\), contributions are at most three times
+the contribution of its nearest ancestor in \(W\), including
+itself if appropriate, since farther ones form a series
+with ratio at most \(2/3\). Assign \(u\) to that nearest
+ancestor and use the last display and H\"older over the
+disjoint descendant sets. Since \(q_v^{p_L}J(y_v)\le Cq_v\)
+by the exponential decay of \(q_v\) in \(y_v\),
+\[
+ \sum_{v\in W}q_v z_v
+ \le C n^{1-1/p_L}(\sum_{v\in W}q_v)^{1/p_L}.
+\]
+
+If \(B h(v)=\sum_i q_i h(i)\), then revealing vertices in
+root-to-leaf order gives
+\[
+\operatorname{Cov}(X_f,X_g)=
+\sum_v \Pp(\mathrm{parent\ unoccupied})q_v(1-q_v)
+ [(1+B)^{-1} f](v)[(1+B)^{-1} g](v)
+.
+\]
+Here \(X_f=\sum_{v\in I} f(v)\).
+Indeed the conditional mean difference for the subtree upon
+changing \(v\)'s status obeys \(\delta_f=f-B\delta_f\);
+when the parent is occupied no increment occurs. Orthogonality
+of the reveal martingale increments proves the formula.
+For a deletion set \(D_0\), bound the two factors with
+\(|(1+B)^{-1}1|\le z\) and
+\(|(1+B)^{-1}1_{D_0}|\le h=(1-B)^{-1}1_{D_0}\).
+One has \(\sum q_v h(v)\le3\sum_{D_0}q_v\) by geometric
+summation over ancestors. Also
+\(\|h\|_{\ell^2(q)}\le C\|1_{D_0}\|_{\ell^2(q)}\).
+To see this use weights \(q_v^2/t_v\asymp q_v\). The
+weighted Cauchy--Schwarz factor for \(B\) at a parent is
+\(y_vq_v^2/t_v\le\rho<1\) by Fang et al.\ Lemma 4.2
+(their bound depends only on \(\lambda_v\le12\) and hence
+allows nonconstant activities in this local inequality).
+Summation over parents uses each child once. The \(\ell^1\)
+and \(\ell^2\) bounds control the \(q\)-measure of
+\(\{h>t\}\) by \(C\sum_{D_0}q_v\min(t^{-1},t^{-2})\).
+Apply the preceding bound with this level set and integrate
+in \(t\). The integral is finite uniformly for \(p_L\) in a
+fixed compact subset of \((1,2)\). Hence
+\[
+|\operatorname{Cov}(X,X_{D_0})|
+\le C n^{1-1/p_L}(\E X_{D_0})^{1/p_L},
+\]
+since parent vacancy is at least \(1/(1+L)\),
+so \(\sum_{D_0}q_v\le(1+L)\E X_{D_0}\).
+
+Scale activities on \(D_0\) by \(e^{-t}\), call its size
+mean \(m(t)\), and put \(H_0=\log(Z_F/Z_{F-D_0})\).
+Then \(H_0=\int_0^\infty m(t)\,dt\).
+A bipartition and conditioning on first one and then the other
+shore show \(-m'(t)=\operatorname{Var}X_{D_0}\ge
+m(t)/[2(1+L)]\), because allowed same-shore vertices are
+independent Bernoulli variables. Monotonicity gives
+\(m(t)\le H_0/t\) for \(t>0\) and the differential inequality
+gives exponential decay for \(t\ge1\). Integrating the
+covariance bound yields
+\begin{equation}\label{del}
+|\mu_F-\mu_{F-D_0}|\le C n^{1-1/p_L}H_0^{1/p_L}.
+\end{equation}
+We also use the same bound with some fixed \(1<p_0<2\)
+for activities up to 12, without the sharp exponent.
+Indeed Fang et al.\ Lemma 4.2 gives
+\(y_v q_v^{p_0}/t_v\le\rho<1\). For each \(b=p_0,p_0/(p_0-1)\)
+with conjugate \(b'\), the weights \(q_v^b/t_v^{b-1}\asymp q_v\)
+give the H\"older bound
+\[
+(q_v^b/t_v^{b-1})|Bf(v)|^b
+\le(y_v q_v^{b'}/t_v)^{b-1}\sum_i (q_i^b/t_i^{b-1})|f(i)|^b.
+\]
+Both \(b'\ge p_0\); sum and use the resolvent and covariance
+formula, then integrate as above.
+
+\section{The feedback lower bound}
+Let \(S\) be a minimum feedback set of size \(f\).
+With \(F=G-S\), conditioning on \(I\cap S=A\) gives the
+hard-core law on \(H=F-N(A)\) with the size shifted by
+\(j=|A|\). We first show that \(f\le c n^\beta\) ensures
+unimodality for a sufficiently small fixed \(c>0\).
+Throughout this case \(|H|\ge n-(D+1)f\sim n\), and
+\(H_0\le Df\log13\) at all \(0<\lambda\le12\) by summing
+over subsets of deleted vertices. Fix a sufficiently small
+positive \(\eta\). On \([\eta,L_n]\), \(L_n=e^{1/\log n}\),
+equation \eqref{del} gives
+\[
+ |j+\mu_H-\mu_F|\le f+C n^{1-1/p_{L_n}}(Df\log13)^{1/p_{L_n}} .
+\]
+The ratio to \(\sqrt n\) is uniformly small as \(c\downarrow0\)
+since \(n^{1/2+(\beta-1)/p_{L_n}}=e^{C_0/(2p_{L_n})}\).
+Use Fang et al.\ Proposition 5.1 and Lemma 6.1, valid on the
+compact activity range \([\eta,12]\), for the forest \(H\):
+\(\sigma_H^2\asymp |H|\), uniform standardized Gaussian
+limit, and characteristic function bound
+\(\exp(-c|H|\sin^2(t/2))\). At \(k=\mu_F(\lambda)\in\mathbb Z\),
+put \(u=(k-j-\mu_H)/\sigma_H\); take \(c\) small so \(|u|\le1/2\).
+For the shifted size probabilities \(P_k\), Fourier inversion
+gives uniformly
+\[
+\sigma_H^3(2P_k-P_{k-1}-P_{k+1})
+=(1-u^2)e^{-u^2/2}/\sqrt{2\pi}+o(1)>0.
+\]
+Indeed the centered normalized integrand consists of
+\(2\sigma_H^2(1-\cos(t/\sigma_H))e^{-itu}\) times the
+standardized characteristic function, dominated by
+\(Ct^2e^{-c't^2}\). Averaging over \(A\) preserves positivity,
+yielding strict log-concavity of \(i_k(G)\) at each integer
+from \(\mu_F(\eta)\) to \(\mu_F(L_n)\).
+
+For \(k\le\eta n\), all conditional forests have size \(\sim n\),
+and the extension count gives
+\((l+1)i_{l+1}(H)\ge(|H|-(D+1)l)i_l(H)\) at \(l=k-j\ge0\).
+The sequence increases there for small \(\eta\); negative
+shift indices have zero denominators and never give a negative
+contribution. The \(A=\varnothing\) term is strictly increasing.
+Since \(\mu_F(\eta)<\eta n\), this joins the curvature range.
+If \(k\ge 2\alpha(F)/3+f\), each conditional sequence is
+nonincreasing at \(l=k-j\): in the eligible induced bipartite
+graph of one-point extensions, the independence number is at
+most \(\alpha(H)-l\) and the extension count at most
+\(2(\alpha(H)-l)\). This gives
+\((l+1)i_{l+1}(H)\le2(\alpha(H)-l)i_l(H)\) within support.
+For the intermediate range
+\(\mu_F(L_n)\le k<2\alpha(F)/3+f\), choose
+\(\lambda\in[L_n,12]\) with \(\mu_F(\lambda)=k\), using
+Fang et al.\ Proposition 7.1:
+\(\mu_F(12)>17\alpha(F)/25\) and \(\alpha(F)\ge|F|/2\).
+Put \(\lambda_*=\sqrt{L_n}\). The coarse deletion bound
+gives \(|j+\mu_H(\lambda)-k|=o(n/\log n)\),
+whereas \(\mu_H(\lambda)-\mu_H(\lambda_*)\ge c'n/\log n\)
+by integrating the variance. Hence \(l=k-j>\mu_H(\lambda_*)\).
+If \(l\ge2\alpha(H)/3\) use the previous extension bound.
+Otherwise find \(z\in[\lambda_*,12]\) with \(\mu_H(z)=l\).
+Inversion at the mean gives \(P_l\asymp n^{-1/2}\) and
+\(|P_{l+1}-P_l|=O(n^{-1})\) by inserting a first-difference
+multiplier in the dominated integral. Thus
+\(i_{l+1}/i_l=z^{-1}(1+O(n^{-1/2}))<1\).
+All conditional coefficient sequences decrease there.
+The two monotone ranges and the strict middle curvature
+show unimodality and prove \(f\ge c n^\beta\) for nonunimodality.
+
+Now suppose there are \(s\) peaks of the specified type
+with \(s-1\) separating indices. At any fixed degree bound
+the necessary order \(n\ge c_Ds^2\log K\) follows from a
+one-vertex deletion argument: \(M_j=\E_j e=(j+1)i_{j+1}/i_j\)
+obeys \(M_j\ge M_{j-1}-(D+1)\) by size bias after deletion.
+For a weak maximum \(k\ge(n-1)/(D+2)\), \(M_{k-1}\ge k\);
+the distance \(L\) to a valley at factor \(K\) therefore
+satisfies \(\log K\le C_D L^2/n\), by multiplying the bound
+\(i_{k+t+1}/i_{k+t}\ge1-(D+2)(t+1)/(k+t+1)\) for
+\(L\le k/[2(D+2)]\), and by \(\log K\le n\log2\) otherwise.
+If \(f\ge n/[2(D+1)]\), this already gives the required
+feedback lower bound. Otherwise all conditional forests
+have at least \(n/2\) vertices and
+\[
+|j+\mu_H(1)-\mu_F(1)|\le C_D n^{1-1/p} f^{1/p}.
+\]
+Each forest size law is unimodal for sufficiently large order
+(Fang et al.\ Theorem 1.1), with variance \(O(n)\).
+Every mode is within \(O(\sqrt n)\) of its mean: Chebyshev
+gives an index within \(O(\sqrt n)\) of the mean with probability
+\(\gtrsim n^{-1/2}\); all indices between it and a mode have
+at least that probability. Thus every shifted law, and
+hence their mixture outside the central band, has monotone
+left and right tails beyond distance
+\(W=C_D(n^{1-1/p}f^{1/p}+\sqrt n)\) from \(\mu_F(1)\).
+The maxima between successive valley indices can be chosen
+in this band (up to rounding), since their height exceeds
+both enclosing valleys. Outer peak intervals are treated by
+monotonicity on the exterior tail. All but at most a boundary
+rounding error the separating valleys lie between these maxima.
+The separation estimate gives \(s\sqrt{n\log K}\le C_D W\).
+Absorb \(\sqrt n\) by the already proved \(f\ge c n^\beta\);
+rearrange to get the lower bound in the theorem.
+
+\section{No degree bound for ordinary nonunimodality}
+Without a degree bound we assert only the ordinary nonunimodality
+threshold from the theorem, with \(d=75\), for both feedback
+measures and all sufficiently large orders. The upper bound is
+already given by the degree-76 construction. For the lower bound
+use the cubic potential of Section~\ref{pot}, which has no child
+cap, and write \(\beta=1-p_{75}/2\).
+We show that \(f\le c n^\beta\) implies unimodality for a sufficiently
+small fixed \(c>0\).
+
+Use a feedback set \(S\) and \(F=G-S\). At any activity \(\lambda\le12\),
+a fixed independent choice \(A\subseteq S\), with \(j=|A|\), has
+relative weight \(\lambda^j e^{-H_0}\) against the empty choice,
+where \(H=F-N(A)\) and \(H_0=\log(Z_F(\lambda)/Z_H(\lambda))\).
+For \(T=f\log13+5\log n\), the total relative weight of
+\(H_0>T\) is at most \((1+\lambda)^f e^{-T}\le n^{-5}\).
+For the remaining components and fixed \(\eta\le\lambda\le12\),
+\[
+|H|\log 13\ \ge\
+|F|\log(1+\eta)/2-T .
+\]
+Indeed \(F\) has an independent shore of size at least \(|F|/2\),
+and \(Z_H\le13^{|H|}\). Therefore all retained components have
+\(|H|\gtrsim_\eta n\). On \([\eta,L_n]\) the critical deletion
+estimate gives the small normalized shifts used in the previous
+curvature proof, now with \(H_0\le T\) and
+\(T=O(cn^\beta+\log n)\).
+The curvature of each retained probability component is at least
+\(c' n^{-3/2}\) and the omitted mass changes it in absolute value
+by at most \(2n^{-5}\). Hence the same strict log-concavity
+holds between the endpoint means of \(F\).
+
+For \(1\le k\le\eta n\), use the degree-free forest extension
+bound of Fang et al.\ Lemma 8.1 and Proposition 8.2:
+\((l+1)i_{l+1}(H)\ge(|H|-3l)i_l(H)\).
+Whenever \(|H|\ge 5k+2\), this yields at least a factor of
+two increase for \(0\le l=k-j\le k\).
+The bad components \(|H|\le5k+1\) contribute to \(i_k(G)\) at
+most
+\[
+ 2^{5k+1}\sum_{j\le k}\binom f j
+ \le 2^{5k+1}\binom{f+k}k
+ \le 2^{5k+1}\big(e(f+k)/k\big)^k .
+\]
+The middle inequality assigns to each subset of size \(j\)
+its union with the first \(k-j\) of \(k\) additional vertices.
+The \(A=\varnothing\) summand of \(i_k(G)\) is at least
+\((n/(3k))^k\) for large \(n\) by the independent shore of \(F\),
+and it is among the good components. For small fixed \(\eta\)
+the bad bound is less than this summand, since their ratio is
+at most \(2[96e(f+k)/n]^k<1\).
+Thus the total sequence increases early; \(k=0\) is immediate.
+
+For \(k\ge 2\alpha(F)/3+f\), the final-tail bound above was
+already degree-free. For \(\mu_F(L_n)\le k<2\alpha(F)/3+f\),
+choose \(\lambda\) with \(\mu_F(\lambda)=k\) as before.
+For all retained components the coarse deletion error is
+\(O(n^{1-1/p_0}T^{1/p_0}+f)=o(n/\log n)\) because \(\beta<1\).
+The earlier intermediate-tail argument gives a nonincrease
+for each of them, and in the empty component an explicit
+relative decrease \(\gtrsim1/\log n\). The omitted components'
+contribution to \(i_{k+1}(G)\) is at most
+\(n^{-5}Z_F(\lambda)\lambda^{-k-1}\); the empty contribution
+to \(i_k(G)\) is \(\asymp Z_F(\lambda)\lambda^{-k}/\sqrt n\)
+by inversion at its mean. The strict decrease thus absorbs
+the entire omitted contribution. This covers both tails and
+the central interval. Hence \(f\gtrsim n^\beta\) for ordinary
+nonunimodality with no degree restriction, and \(r\ge f\)
+has the same lower bound. We do not assert the simultaneous
+sharp dependence on \(s,K\) without a fixed degree bound.
+
+\section{Equal-odds trees and the feedback upper bound}
+Write \(B=dq\), \(R=(dq^2)^{-1}\). The parameter checks give
+\(1<B<\sqrt d\), \(R>1\). We construct two rooted trees
+\(L_h,R_h\) of order \(\Theta_D(d^h)\) whose root odds are
+exactly equal, tending to \(q/(1-q)\), and whose root
+conditional mean differences are separated by \(\Theta_D(B^h)\).
+Use the trees \(A,C\) from Appendix A.2.
+Put a new parent over either tree and \(k\) single-vertex
+children, for \(k\in\{1,2,3,4\}\). Each corresponding pair
+has common odds \((2/3)2^{-k}\) and mean difference separation
+\(1/12\), with the same sign for all pairs. The fixed-point odds
+\(r_*=q/(1-q)\) lie strictly between \(1/24\) and \(1/3\),
+by testing \(r(1+r)^d\) at the endpoints. Select the two
+adjacent odds types bracketing it.
+From any two bracketing types at height \(i\) form all
+\(d\)-child mixtures, using the same selection of type for
+each member of a pair. Their extreme root odds bracket \(r_*\)
+because the \(d\)-fold identical-child update is decreasing
+and fixes \(r_*\). Keep adjacent bracketing types. The gap
+in log odds contracts at least by \(1/2\), by the single-child
+change estimate in the appendix. Thus every retained odds
+has \(q_i=q+O(2^{-i})\). At each step the differences of the
+two conditional means change sign and their absolute values
+lie between the previous minimum times \(d q_i^-\) and
+previous maximum times \(d q_i^+\), with \(q_i^\pm\) the
+lower and upper of the retained \(q_i\). Both products are
+\(\Theta_D(B^h)\). Each individual conditional mean difference
+is \(O_D(B^h)\), since the affine recurrence for \(\delta\)
+has additive term one and its reciprocal cumulative multipliers
+are summable. Each level has exactly \(d\) children above the
+fixed finite seed, and seed and attachment degrees obey the
+maximum degree bound.
+
+Use the fixed two-phase base from Appendix A, with \(A,C\)
+now replaced by \(L_h,R_h\). Thus the common factors at
+\(a,b\) have limiting activity \(1-q\) before adjustment.
+In selecting the open parameter rectangle use
+\(w=(1-q)/(1+r)\) and \(v=1/(1+r')\) with \(r,r'\) in
+the open interval \((1/5,2/5)\). Choose adjustment trees
+once using density and the open two-phase condition.
+The actual activity \(w_h=1/[(1+r_h)(1+r)]\) lies near the
+good pair for all sufficiently large \(h\).
+All phase and lift-selection estimates of the appendix are
+then uniform: the two Hessians remain uniformly negative,
+the complement of fixed interior neighborhoods retains a
+positive gap, the Stirling constants are bounded near the two
+maxima, and the \(a\)-coordinate separation is bounded below.
+In particular the fixed tilt witnessing both phases can
+be chosen sufficiently large uniformly.
+
+A block has order \(mJ_h\), \(J_h\asymp_D d^h\).
+Conditional on the center, its mean is \(mT_h(x)\) for
+an affine function with gradient \(O_D(B^h)\), by the bound
+on individual root mean differences. The two mirror-rate
+means differ by
+\[
+m|x_a^+-x_b^+|q_h|\delta(L_h)-\delta(R_h)|\asymp_D mB^h.
+\]
+All symmetric tree and center contributions cancel in this
+difference. Within a phase the center concentrates with
+tail \(C\exp(-c u^2/(mB^{2h}))\) in its mean contribution.
+Conditional on the center the remaining vertices are a forest
+on at most \(mJ_h\) vertices. Fang et al.\ Proposition 5.1
+bounds its variance uniformly by \(C mJ_h\) for common
+activities in a fixed neighborhood of one, including all
+of its induced conditioning forests. Apply Taylor expansion
+of the log partition function and Chernoff as for paths to
+obtain the size tail \(C\exp(-c u^2/(mJ_h))\) around
+its conditional mean. Because \(B^2<d\), the combined
+phase tail has this scale about the mirror-rate mean.
+The two bounded reweightings at entrance and exit preserve
+both phase mass bounds and the tail scale, changing the
+phase means by at most \(O_D(\sqrt{mJ_h})\) from their centers.
+When \(mB^{2h}/J_h\) is large, the phase mean gap is thus
+\(\asymp_D mB^h\).
+
+Take \(l=4s\). For a large fixed \(A_D\), let \(h\) be the
+largest integer with \(nq^{2h}\ge A_D l^2\log K\).
+Taking \(C_D\) large enough ensures \(h\) exceeds the lower
+threshold of the two-phase argument. Join the \(l\) blocks
+by paths as in the appendix, with \(J_h\) in place of \(J\)
+in defining \(m\) and absorbing excess in the end path.
+Indeed \(n/(lJ_h)\gtrsim_D A_D l(\log K)R^h\) is large and
+the paths of initial length \(O(\log l)\) use a small fraction
+of \(n\). Hence \(m\asymp_D n/(ld^h)\). We have
+\[
+ (mB^h)^2/n\asymp_D nq^{2h}/l^2\ge c_D A_D\log K .
+\]
+The binomial phase-count and valley proof in the appendix
+works with subgaussian scale \(\sqrt{mJ_h}\) per block,
+since \(lmJ_h\le n\). For large \(A_D\) it produces the required
+depth-\(K\) peaks and also guarantees the needed scale for
+separation of the two phase means. Trees and connecting paths
+create no new cycle rank. The number of center edges is \(O(lm)\),
+so \(r(G)=O_D(n d^{-h})\). From maximality of \(h\) and
+\(d=q^{-p}\) this is
+\(O_D(n^{1-p/2}(s^2\log K)^{p/2})\). The same follows for
+\(f(G)\le r(G)\), proving the upper bound. The case \(s=2,K=2\)
+is a nonunimodality witness and gives the asserted plain
+nonunimodality order together with the earlier guarantee.
+
+\appendix
+\section{Two-phase base, lift selection, and gluing}
+The following details are included to make the construction
+independent of a companion preprint. Its fixed-order variant
+uses small equal-odds trees; the preceding section specifies
+what to replace to achieve the sharp feedback order.
+\subsection{A fixed base with two stable phases}
+Let \(P\) be a finite connected bipartite multigraph with a
+positive activity \(w_v\) at each vertex. The allowed rate
+vectors satisfy \(x_v\ge0\) and \(x_u+x_v\le1\) on edges.
+For binary and ternary entropy \(H_2,H_3\) put
+\[
+I(x,y)=H_2(x)+H_2(y)-H_3(x,y,1-x-y),\quad
+\Phi(x)=\sum_v[H_2(x_v)+x_v\log w_v]-\sum_{uv}I(x_u,x_v).
+\]
+In a uniform random \(m\)-lift (each multiedge gets its own
+independent matching), the expected weight at a fixed rate
+vector is
+\[
+\prod_v\binom m{mx_v}w_v^{mx_v}
+\prod_{uv}\frac{\binom{m-mx_u}{mx_v}}{\binom m{mx_v}}
+=\exp(m\Phi(x)+O_P(\log m)).
+\]
+For every lift \(G\), \(Z(G)\ge \exp(m\max\Phi)\), even after
+arbitrary positive changes of the base activities. This follows
+by applying Ruozzi's log-supermodular cover inequality to
+a random \(k\)-lift of \(G\) and using the expected weight at
+the lifted rate vector rounded down to multiples of \(1/k\).
+The cover inequality applies after reversing bits on the
+right, so each edge constraint becomes an ordered-pair indicator,
+a nonnegative log-supermodular factor. Take \(k\to\infty\).
+Parallel edges are counted as factors and may later be merged
+without changing the independent sets.
+
+Construct \(P\) on two cyclic shores of a fixed large size \(N\),
+with four parallel edges between matching indices and one edge
+in each of the shifts \(+1,-1\). Replace one parallel edge
+by a path of length five with internal vertices \(c,a,b,d\) in
+that order; \(a,b\) have equal activity \(w\), \(c,d\) equal
+activity \(v\), all others activity one. Reflection exchanges
+the shores and the path ends. For \(w,v\) in any fixed compact
+positive rectangle in \((0,1]^2\), sufficiently large \(N\)
+ensures that no maximizer of \(\Phi\) is reflection symmetric.
+Indeed put \(F(x,y)=H_2(x)+H_2(y)-6I(x,y)\). On the diagonal,
+the unique maximum occurs where \(q=x/(1-x)\) satisfies
+\(q=(1-q)^6\), so \(q>1/5\); there
+\(F_{xx}-F_{xy}=-1/x+5/(1-x)>0\), so the unrestricted maximum
+\(M\) exceeds the diagonal maximum \(M_0\).
+The untouched regular base potential is the sum of \(F/6\) over its
+edges. In a reflection-symmetric point at least \(4N\) of those
+terms are diagonal; the modification contributes \(O(1)\).
+In contrast, uniformly assigning the two unrestricted maximizing
+rates to the shores, with all path coordinates zero, attains
+\(NM-O(1)\).
+
+All maximizers are interior. If a coordinate is one, its
+neighbors are zero and decreasing it increases the entropy.
+If a saturated edge involves a coordinate
+strictly between zero and one, decreasing it produces a positive
+entropy term of order \(\epsilon\log(1/\epsilon)\) from at
+least one saturated edge and no adverse term of that order.
+After excluding these cases, a zero coordinate can be increased
+for the same gain at the vertex entropy.
+Reverse right rate coordinates by \(x\mapsto1-x\).
+The domain is closed under pointwise min and max, and every
+edge has strictly positive mixed derivative in the reversed
+ordering. Integration over coordinate rectangles shows that
+the min and max of two maximizing points also maximize.
+If ordered maxima share one coordinate, the stationarity equation
+there and the strict edge derivatives force all neighboring
+coordinates equal, and then all coordinates by connectivity.
+Hence all maxima are totally ordered (compare each with their
+max), with distinct values at every coordinate unless identical.
+In particular \(x_a\ne x_b\) at every maximum, by reflection.
+
+At each maximum the Hessian is negative semidefinite and the
+off-diagonal entries are nonnegative, strictly positive on
+edges in the reversed coordinates. Every proper principal
+submatrix is negative definite: otherwise a vector zero on some
+coordinate has zero quadratic form. Taking absolute values
+cannot lower it; the resulting nonnegative kernel vector must
+vanish at all neighbors of any zero coordinate and hence vanish.
+Thus the kernel has dimension at most one and any nonzero
+kernel vector has no zero coordinate. The maxima are finite
+at fixed parameters: projection to any one coordinate is
+injective and has compact image \(E\); at any accumulation
+point the stationary equations in all other coordinates yield
+an analytic branch. The potential along it equals its maximal
+value on an accumulating set, hence on a neighborhood.
+The set of accumulation points would be open and compact
+in the line, so is empty.
+
+Let \(S=x_a+x_b,T=x_c+x_d\), and use the parameters
+\((\log w,\log v)\). A hypothetical nonzero Hessian null
+direction orthogonal to the two parameter derivatives of
+the gradient must satisfy \(\dot S=\dot T=0\). The stationarity
+equations at \(a,b\) are
+\[
+x_c=1-x_a-\frac{x_a(1-x_a)}{w(1-S)},\qquad
+x_d=1-x_b-\frac{x_b(1-x_b)}{w(1-S)}.
+\]
+Differentiating their sum along the null direction would imply
+\((x_a-x_b)\dot x_a=0\), impossible. Thus the stationary
+equations have full rank in the joint space of rates and two
+parameters near every maximizing point. Sard's theorem for
+the projection of this stationary submanifold to the parameter
+plane shows that almost every parameter has only nondegenerate
+maxima; a Hessian kernel would be in the differential kernel
+of this projection. Countably many local charts suffice.
+Also the maximal value is convex locally Lipschitz in the
+log-parameters, and at every differentiability point all
+maximizers share \(S,T\), as each rate vector defines a supporting
+affine function. Summing the two equations fixes
+\(\{x_a,x_b\}\), so injectivity of projection and reflection give
+exactly two maxima, with negative definite Hessians. The
+two-maxima property persists on an open neighborhood by
+nondegeneracy, the strict gap outside their neighborhoods,
+and reflection symmetry.
+
+\subsection{Unweighting and choosing one lift}
+For a rooted tree write \(r\) for root odds, and \(\delta\)
+for conditional mean size when the root is occupied minus
+when it is unoccupied, at activity one. For child trees,
+\(r=\prod_i(1+r_i)^{-1}\) and
+\(\delta=1-\sum_i [r_i/(1+r_i)]\delta_i\).
+Let \(U\) be a single vertex and parentheses place a new root
+over their entries. For \(A=(U),H=(U,A),C=(A,H)\) the pairs
+\((r,\delta)\) are \((1/2,1/2),(1/3,1/3),(1/2,3/4)\).
+Attach \(A\) at each \(a\)-vertex and \(C\) at each \(b\).
+Forbidding their roots multiplies the partition function
+by the same \(2/3\), but lowers their means by \(1/6\) and
+\(1/4\), respectively.
+
+Trees with at most five children per vertex have odds dense
+on \([1/5,2/5]\). Start with odds \(1/8,1/4,1/2\) and
+iterate all five-child mixtures from the previous finite set.
+Both extremes of each new range contain the target interval,
+since \((1+1/5)^{-5}>2/5\) and \((1+2/5)^{-5}<1/5\).
+In logarithmic coordinates a chain of adjacent single-entry
+changes from one extremum to the other has gaps at most half
+the previous maximum gap, since all odds are at most \(1/2\)
+and the derivative of \(\log(1+r)\) with respect to \(\log r\)
+is at most \(1/2\). Hence the claimed density.
+Attach an identical extra adjustment tree to \(a,b\), with
+odds \(r\), and an identical one to \(c,d\), with odds \(r'\).
+This gives \(w=(2/3)/(1+r)\), \(v=1/(1+r')\). Use their
+open range as the parameter rectangle above, then choose
+two finite trees realizing parameters in the good open set.
+Degree stays at most six. The two pure rates \(x^+,x^-\)
+are mirror images. The mean full sizes per fiber at the two
+rates differ by \(|x_a^+-x_b^+|/12>0\): all symmetric
+contributions cancel and the trees \(A,C\) contribute the
+difference of the two exclusion costs.
+
+Put \(\phi=\max\Phi\) and \(\Delta(x)=\operatorname{dist}
+(x,\{x^+,x^-\})\). Then \(\Phi(x)\le\phi-2c\Delta(x)^2\)
+for some \(c>0\), by the two strict Hessians and compactness.
+The expected weighted sum of \(e^{cm\Delta(x)^2}\) is
+at most \(C e^{m\phi}\). Near the maxima use Stirling with
+the prefactor \(O(m^{-|V(P)|/2})\), summing a lattice
+Gaussian; the square-root powers in an edge ratio cancel.
+The complement of fixed neighborhoods has a fixed exponential
+gap, absorbing polynomial factors. A uniform lift is
+connected with probability tending to one: after making
+spanning-tree matchings identities, there are at least two
+independent uniform permutations for cotree edges. The
+probability of a common invariant proper subset is at most
+\(\sum_{j=1}^{m-1}\binom mj^{-1}=O(1/m)\).
+Markov's inequality gives a connected lift whose weighted sum
+is at most \(C_0e^{m\phi}\).
+
+On this same lift both phases have positive probability.
+Classify rates into the closer of the two maxima and let the
+two total weights be \(Z_+,Z_-\). Choose the labels so
+\(x_a^+>x_a^-\). Apply the deterministic lower bound to the
+tilt \(e^{t/m}\) on the \(a\)-fiber, testing at \(x^+\):
+\[
+ e^{m\phi+t x_a^+}\le
+ e^{t x_a^+}Z_++e^{t x_a^-}Z_-+O_t(e^{m\phi}/\sqrt m).
+\]
+The error comes from the weighted Gaussian bound and
+\(\sup_x\Delta(x)e^{-cm\Delta(x)^2}=O(m^{-1/2})\).
+For fixed sufficiently large \(t>0\), it follows that
+\(Z_+\ge e^{m\phi}/2\); use \(-t\) for \(Z_-\).
+Each phase has a uniform Gaussian-scale rate tail. Restoring
+the attached trees, condition on the center configuration:
+the resulting total size has an affine conditional mean in
+the rate vector multiplied by \(m\), with independent bounded
+tree contributions. Hoeffding therefore gives phase tails
+\(C e^{-c u^2/m}\) around centers separated by \(\delta_0 m\)
+for some \(\delta_0>0\). Reweighting any fixed two designated
+vertices by fixed positive vertex activities preserves the
+tail bounds up to constants, as well as phase masses bounded
+away from zero and one. It changes the conditional mean
+in a phase by at most \(O(\sqrt m)\) from its center.
+
+\subsection{Joining blocks and separating valleys}
+Take \(l=4s\) copies of the same lift with trees restored.
+Each contains \(Jm\) vertices with fixed \(J\).
+Designate separate entrance and exit vertices in each
+block (two copies of \(a\), each of degree at most four).
+Connect successive blocks by paths of \(L=\lceil A\log(l+1)\rceil+3\)
+new vertices, with two end paths of the same length, and choose
+\(m=\lfloor(n-(l+1)L)/(Jl)\rfloor\). Extend one end path
+by the remainder to obtain exactly \(n\) vertices.
+The graph is simple, connected and bipartite, and the maximum
+degree is at most six. For \(n\ge C s^2\log K\),
+\(m\asymp n/l\), large enough to use the preceding construction.
+
+For a path joining indicators \(x,y\in\{0,1\}\), with one
+indicator zero at a free end, the number of available
+independent sets is \(F_{h-x-y+2}\), with \(h\) new vertices
+and \(F_0=0,F_1=1\). By the Fibonacci formula this is
+\(\varphi^{h+2}\varphi^{-x-y}/\sqrt5\) up to a factor
+\(1+O(\varphi^{-2h})\), where \(\varphi=(1+\sqrt5)/2\).
+Thus the true joint law is within fixed multiplicative
+constants of the product law on blocks reweighted by
+\(\varphi^{-1}\) on the two designated vertices (take \(A\)
+large enough). In the product comparison sample the paths
+from their true conditional law given the blocks; the same
+density bound holds for the extended experiment.
+
+Under this product law the number of higher-mean phases
+is binomial \((l,p)\) with \(p\) bounded away from zero and one.
+Let \(b_j\) be its probabilities, let \(D_m=\mu_+-\mu_-
+=\delta_0 m+O(\sqrt m)\) be the gap between true tilted
+phase means, and let \(M_0\) be the sum of free path means.
+Conditional on \(j\) higher phases, the full size has tail
+\(A_0e^{-a_0u^2/n}\) around
+\(z_j=M_0+l\mu_-+jD_m\).
+For blocks, centered Gaussian tails imply the subgaussian
+moment bound \(e^{Cmt^2}\) by symmetrizing with an independent
+copy and integrating its even moments. Apply the product bound
+after fixing the phase assignment. For paths use
+\[
+Z_h(\lambda)=
+\frac{\rho_+^{h+2}-\rho_-^{h+2}}{\rho_+-\rho_-},
+\qquad \rho_\pm=(1\pm\sqrt{1+4\lambda})/2 .
+\]
+For \(\lambda\) in a fixed neighborhood of one the log-activity
+second derivative is \(O(h+1)\) by \(|\rho_-/\rho_+|<1\)
+uniformly. The mean changes by \(O(1)\) under either endpoint
+condition, by subtracting the first derivatives at two lengths
+differing by at most two. Thus path fluctuations also have
+Gaussian tails at scale \(\sqrt n\), by Chernoff with bounded
+tilts (\(u\le n\) suffices). Their conditional means sum to
+\(M_0+O(l)\), and \(l=O(\sqrt n)\).
+
+Use the \(s\) consecutive centers \(j=s,\ldots,2s-1\).
+A fixed large radius \(B\sqrt n\) around \(z_j\) contains a
+coefficient with probability \(\ge c b_j/\sqrt n\):
+a fixed fraction of its own conditional phase mass lies
+in that interval, and its length is \(O(\sqrt n)\).
+For an equally wide midpoint interval between \(z_j,z_{j+1}\),
+take \(D_m^2/n\) a sufficiently large multiple of \(\log K\), so \(B\sqrt n\le D_m/8\). In the fixed-order variant this follows from \(D_m^2/n\ge c n/l^2\); the amplified variant was proved above.
+Writing \(r=\min(|i-j|,|i-j-1|)\), monotonicity of successive
+binomial ratios and their fixed bounds on the middle indices
+give \(b_i\le C_1^{r+1}\min(b_j,b_{j+1})\).
+The distance from the midpoint interval to \(z_i\) is at least
+\((r+3/8)D_m\). Summing the corresponding Gaussian bounds gives
+midpoint mass \(\le C_2 e^{-c_2 D_m^2/n}\min(b_j,b_{j+1})\),
+since each \(r\) contributes at most two indices. The
+density comparison only changes constants. Some midpoint
+index has at most \(O(n^{-1/2})\) times this mass, by averaging.
+Its coefficient lies in the support since there is a nonzero
+coefficient at the chosen larger index. Taking the constant in
+\(n\ge C s^2\log K\) large enough makes this coefficient
+smaller than both adjacent chosen ones by a factor of at least
+\(K\). This proves the block gluing assertion.
+
+\section*{Sources and scope}
+We use Fang--Lu--Nevo--Yao--Zheng,
+\href{https://arxiv.org/abs/2609.20961}{\emph{Unimodality of
+Independence Polynomials for Sufficiently Large Forests}, v1},
+Theorem 1.1, Lemma 4.2, Proposition 5.1, Lemma 6.1 and
+Proposition 7.1. The deterministic lift bound is
+\href{https://arxiv.org/abs/1202.6035}{Ruozzi, Theorem 4.1}.
+The prior public candidate
+\href{https://doi.org/10.5281/zenodo.24733204}{Anonymous,
+Evidence Press v0.1.0-candidate} asks about bounded-degree
+independent-set peaks and provides the same necessary order of
+\(n\); the present paper credits that prompt and its phase-count
+comparison idea. We do not claim the lower bound on \(n\), the
+forest Gaussian approximation, or the graph-cover inequality
+as new. The sharp feedback exponent comes from the critical
+integer tree potential, its deletion consequences, and the
+matching equal-odds amplification.
+
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}

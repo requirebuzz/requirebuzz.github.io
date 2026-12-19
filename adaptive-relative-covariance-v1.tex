@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp adaptive relative covariance estimation from one projection per sample}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We estimate a positive definite covariance matrix from one adaptively
+chosen linear measurement per independent sample. In fixed dimension,
+under a uniform directional \(2q\)-moment bound for \(1<q\le2\), the
+minimax sample count for relative Loewner error \(\varepsilon\) and
+constant success probability is of order
+\(\log\kappa+\varepsilon^{-q/(q-1)}\), where \(\kappa\) bounds the
+condition number. The upper bound constructs a coarse whitening basis
+by stochastic Schur elimination. The condition-number lower bound is
+already present in a Gaussian family with one hidden low-variance
+direction.
+\end{abstract}
+\begin{theorem}
+Fix \(d\ge2\), \(1<q\le2\) and \(K>\mathbb E\|Z\|^{2q}\), where
+\(Z\sim N(0,I_d)\). Suppose that \(X\) has unknown mean and positive
+definite covariance \(\Sigma\) of condition number at most a known
+\(\kappa\ge2\), and that for all \(v\in\mathbb R^d\)
+\[
+\mathbb E|\langle v,X-\mathbb EX\rangle|^{2q}
+ \le K(v^\top\Sigma v)^q.
+\]
+Each independent sample is observed through one unit direction, chosen
+before that sample using the prior history and independent randomness.
+For \(0<\varepsilon\le1/8\), the minimax number of samples for
+\((1-\varepsilon)\Sigma\preceq\widehat\Sigma\preceq
+(1+\varepsilon)\Sigma\) with probability at least \(0.9\) is
+\(\Theta_{d,q,K}(\log\kappa+\varepsilon^{-q/(q-1)})\).
+\end{theorem}
+\section{The variance and cross-term oracles}
+A direction need not be unit in the proof: normalize it and rescale the
+reported scalar. The zero direction needs no measurement. For the upper
+bound one may assume centering: two fresh samples in the same direction,
+differenced and divided by \(\sqrt2\), simulate a centered sample with
+the same covariance and moment constant at most \(2^qK\). This only
+doubles the count.
+
+Let \(A\) be the average of \(m\) squared projections in a fixed
+direction of variance \(F\). Then
+\begin{equation}\label{eq:moment}
+ \mathbb E|A-F|^q\le C_q K m^{1-q} F^q.
+\end{equation}
+Indeed, subtract independent copies of the \(m\) centered summands
+by Jensen's inequality, introduce independent random signs by symmetry,
+and bound the conditional \(q\)-moment by the second moment to
+power \(q/2\). The inequality
+\((\sum_i z_i^2)^{q/2}\le\sum_i |z_i|^q\) finishes the estimate.
+
+\begin{lemma}\label{lem:cross}
+Let \(W\) have \(r\) columns and
+\(I/2\preceq W^\top\Sigma W\preceq2I\).
+For each fixed \(\eta>0\), a constant number of fresh one-projection
+samples suffices to estimate \(g=W^\top\Sigma x\) with
+\(\mathbb E\|\widehat g-g\|^2\le\eta x^\top\Sigma x\).
+The constant is uniform in \(x,W,\Sigma\) under these hypotheses.
+\end{lemma}
+\begin{proof}
+For \(F=x^\top\Sigma x>0\), first estimate \(F\) by \(A\) from
+\(m_0\) samples. If \(A=0\) return zero. Otherwise set \(h=\sqrt A\).
+For each column \(w_i\), take the difference of independent variance
+estimates based on \(m_1\) new samples along each of \(x+hw_i\) and
+\(x-hw_i\), and divide by \(4h\). Project the resulting vector \(U\)
+onto the ball of radius \(2\sqrt A\).
+On \(F/2\le A\le2F\), the ball contains \(g\), since
+\(\|g\|^2\le2F\) by Cauchy--Schwarz. The two variances are at most \(9F\).
+By \eqref{eq:moment}, conditionally on \(A\) in this interval,
+\(\mathbb E\|U-g\|^q\le C m_1^{1-q}F^{q/2}\).
+Projection is nonexpansive and the final error is bounded by
+\(C\sqrt F\) there, so its second moment is at most \(C m_1^{1-q}F\).
+On the complementary event \(B\), the squared error is at most
+\(8A+4F\), including the case \(A=0\). By \eqref{eq:moment},
+\(\Pr(B)\le C m_0^{1-q}\) and
+\(\mathbb E[A1_B]\le F\Pr(B)+(2/F)^{q-1}\mathbb E|A-F|^q\).
+Taking both sample counts large enough proves the lemma. The case
+\(F=0\) follows by returning zero for the zero direction.
+\end{proof}
+
+\section{Upper bound by stochastic Schur elimination}
+Construct a basis \(W\) of each successive coordinate subspace
+such that \(H=W^\top\Sigma W\) has eigenvalues in \([1/2,2]\).
+For the first coordinate rescale by an estimate of its standard
+deviation obtained from \eqref{eq:moment}. For the extension let \(b\)
+be the next coordinate vector and set \(F(z)=(b+Wz)^\top\Sigma(b+Wz)\).
+Its minimum has value \(D\) at \(z_*\), with
+\[
+ F(z)=D+(z-z_*)^\top H(z-z_*),\qquad
+ D\ge\lambda_{\min}(\Sigma),\qquad \|z_*\|^2\le 2\kappa D .
+\]
+Indeed \(b\) is Euclidean orthogonal to the columns of \(W\), and
+\(F(0)\le\lambda_{\max}(\Sigma)\).
+
+Starting at zero set \(z'=z-\widehat g/2\), applying
+Lemma~\ref{lem:cross} to \(x=b+Wz\) so that \(g=H(z-z_*)\).
+With \(\|I-H/2\|\le3/4\) and
+\(\|a+b\|^2\le(4/3)\|a\|^2+4\|b\|^2\), the conditional expected
+squared distance at the next step is at most
+\((3/4+2\eta)\|z-z_*\|^2+\eta D\).
+For a sufficiently small fixed \(\eta\), after \(O_d(1+\log\kappa)\)
+steps this yields \(\|z-z_*\|^2\le10^{-4}D\) except with probability
+\(1/(100d)\), by Markov's inequality. This is an estimate on the
+final iterate, not a requirement that every update be accurate.
+
+Take a fresh estimate \(L\) of \(F(z)\) within relative error \(1/4\)
+with failure probability \(1/(100d)\) and append
+\(y=(b+Wz)/\sqrt L\). Its squared covariance norm is between \(4/5\)
+and \(4/3\); the cross block has norm at most \(0.024\).
+Thus the enlarged Gram matrix \(G\) has spectrum in \([0.4,2.1]\).
+Use squared projections along the basis columns and pairwise sums
+to estimate \(G\) by polarization. All these variances are bounded;
+\eqref{eq:moment} gives operator error at most \(0.05\) with the same
+failure bound and with a constant count. Multiplication of the basis
+on the right by \(\widehat G^{-1/2}\) puts the true Gram matrix
+back in \([I/2,2I]\). On exceptional histories where an inverse
+or scale is undefined, return an arbitrary positive definite matrix.
+
+In the final basis, obtain a new estimate with operator error at
+most \(\varepsilon/2\) using
+\(O_{d,q,K}(\varepsilon^{-q/(q-1)})\) samples by \eqref{eq:moment}.
+Since the Gram matrix is at least \(I/2\), this is relative error
+\(\varepsilon\); conjugation by the inverse basis gives the advertised
+covariance estimate. The sum of failure probabilities is below \(0.1\).
+
+\section{Lower bounds}
+\paragraph{Accuracy.}
+Compare \(Z\sim N(0,I_d)\) with \(SZ\), where \(S\) is independent and
+\(S^2=1\) except with probability \(\tau\), when it is
+\(1+4\varepsilon/\tau\). The covariances are \(I_d\) and
+\((1+4\varepsilon)I_d\), with disjoint relative-error sets.
+For \(\tau=C\varepsilon^{q/(q-1)}\), with \(C\) sufficiently large
+and \(\varepsilon\) sufficiently small, the directional moment condition
+holds: the excess in \(\mathbb E S^{2q}\) is bounded by
+\(C_q(\tau+\varepsilon^q\tau^{1-q})\), and the second term tends to
+zero as the choice of \(C\) grows. Coupling even the full samples gives
+total variation at most \(n\tau\). Thus \(n\ge0.8/\tau\).
+For the remaining fixed range of \(\varepsilon\), the constant
+in the lower bound may be reduced, since zero samples cannot
+give a uniform relative approximation over all scales.
+
+\paragraph{Condition number.}
+Put \(\lambda=1/\kappa\), take \(\theta\) uniform on \([0,1]\), and set
+\[
+ a(t)=(1,t,0,\ldots,0)^\top/\sqrt{1+t^2},\qquad
+ \Sigma_s(t)=I_d-(1-s)P(t),
+\]
+where \(P(t)\) projects onto the line in the first two coordinates
+perpendicular to \(a(t)\). Use \(s=\lambda\) or \(s=4\lambda\)
+with equal prior weights and \(\lambda\) sufficiently small.
+The least eigenvalue separates the relative-error sets.
+In the comparison model \(s=0\), a direction \(u=(v,w)\) gives
+standard deviation
+\[
+ \sigma(t)=\sqrt{(v_1+v_2t)^2/(1+t^2)+\|w\|^2}.
+\]
+Uniformly in \(u\) and intervals \(I\subset[0,1]\), if
+\(B=\max_I\sigma\), then
+\begin{equation}\label{eq:small}
+ \big|\{t\in I:\sigma(t)\le\delta B\}\big|
+ \le C\delta |I| \qquad(0<\delta\le1).
+\end{equation}
+To see this, the numerator \(N=\sigma^2(1+t^2)\) is a polynomial
+of degree at most two and its maximum controls \(B^2\) up to
+a factor two. From any measurable subset of relative measure \(r>0\)
+choose three points separated by a constant times \(r|I|\).
+Interpolation bounds \(\sup_I |N|\) by \(Cr^{-2}\) times the
+maximum over these points. On the displayed sublevel set this is
+at most \(Cr^{-2}\delta^2\sup_I |N|\), proving the bound.
+On \([0,1]\) the maximum of \(\sigma\) is bounded below over all
+unit \(u\) by compactness and because no such \(\sigma\) is
+identically zero.
+
+Stop the comparison simulation at the first query with
+\(\sigma(\theta)\le h=\lambda^{1/4}\). The simulated transcript can
+be generated using an independent random tape and a binary message
+of expected length at most \(Cn\) for \(n\) queries. Here are the
+details. Conditionally on the tape and all messages so far, \(\theta\)
+is uniform in an interval; the next direction is known. Send the
+monotonicity branch of \(\sigma\) within that interval, and the bit
+for whether the threshold was hit. There are a bounded number of
+branches, by differentiation of the rational expression for
+\(\sigma^2\). On a nonhit branch, let \(B\) be its interval maximum
+(or supremum), and send the dyadic shell index of \(\sigma\) relative
+to \(B\), in unary. The tail is geometric by \eqref{eq:small}.
+On the shell of upper endpoint \(b\), sample uniform proposals on
+\([0,b]\) from fresh tape and send the decisions of
+whether each proposal is at most \(\sigma(\theta)\) up to the
+first acceptance. At fixed \(\theta\) the mean length is at most two.
+All disclosures only intersect the prior interval with another
+interval. The accepted proposal is uniform on \([0,\sigma(\theta)]\)
+conditional on \(\theta\) and the previous history. Multiplying it
+by an independent symmetric sign and independent \(\chi_3\) radius
+produces the desired Gaussian: a signed uniform coordinate is one
+coordinate of a uniform unit vector in three dimensions. Fresh tape
+is independent of the branch and existing history when used to
+generate these proposals. This establishes the simulation and its
+expected code length.
+
+For a fixed tape the message is prefix-free, since parsing and the
+stopping condition are known. Thus the message and tape reveal at
+most \(Cn\) bits about \(\theta\). On a hit, the posterior is supported
+in a set of Lebesgue measure at most \(Ch\) for the recorded final
+query, by \eqref{eq:small} on the entire parameter interval.
+The relative entropy of any such posterior to the uniform prior
+is at least \(\log_2(1/(Ch))\). Therefore the hit probability is
+at most \(Cn/\log_2(1/(Ch))\) for small \(h\).
+
+Until the first hit the true variance is
+\(\sigma^2+s(1-\sigma^2)\); its ratio to the comparison variance
+differs from \(1\) by at most \(4\lambda/h^2\).
+The Gaussian KL formula and Pinsker's inequality bound the
+total variation for that step by \(C\sqrt{\lambda}\). Couple
+the observations in sequence. Each of the true transcripts
+differs from a common comparison transcript, with padding after
+a hit, with probability at most the hit probability plus
+\(Cn\sqrt{\lambda}\). For \(n\) below a sufficiently small
+multiple of \(\log(1/\lambda)\), this precludes \(0.9\) success
+in the two-point test. The Gaussian subfamily satisfies the
+moment assumption. The bounded range of \(\kappa\) is absorbed
+by the accuracy lower bound, and the maximum of the two lower
+bounds is at least half their sum.
+
+\section*{Scope and related work}
+Azizyan, Krishnamurthy and Singh
+(\href{https://arxiv.org/abs/1506.00898}{arXiv:1506.00898},
+Theorem 2 and Corollary 1) study absolute norm error under random
+projections. Their absolute bounds do not give the stated logarithmic
+dependence for relative error by division by the least eigenvalue.
+Saad-Falcon, Ancelin and Romberg
+(\href{https://proceedings.mlr.press/v306/saad-falcon26a.html}{PMLR 306})
+study recovery of a principal eigenvector with paired measurements.
+Here the directions are adaptive, each sample supplies just one
+scalar, and the target is a relative approximation of the whole
+covariance. The constants in this work need not be uniform in
+dimension; the theorem concerns a fixed success probability and
+assumes a supplied condition-number bound.
+
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}
