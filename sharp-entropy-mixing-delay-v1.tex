@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1.05in}
+\title{Sharp Gaussian Bounds for Total Variation and Entropy Mixing}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For nonnegatively curved heat flow with positive spectral gap, we obtain a sharp Gaussian upper envelope for total variation and relative entropy after a fixed total-variation mixing time. The maximal entropy delay has a logarithmic correction and an explicit limiting profile. One family of reflected drifted intervals attains both bounds.
+\end{abstract}
+
+\section{Statement}
+Let $(X,d,\mu)$ be a full-support $\mathrm{RCD}(0,\infty)$ probability space with heat semigroup $P_t$ (generator $\Delta$ in Euclidean space), spectral gap $\gamma>0$, and nonempty set $S$ of allowed starting points. Let $d_S(t)$ and $H_S(t)$ be the suprema over $o\in S$ of the total variation distance and relative entropy of $P_t(o,\cdot)$ from $\mu$. Fix $0<\delta<1$, set $T=\inf\{t:d_S(t)\le\delta\}\in(0,\infty)$, and consider sequences along which $m=\gamma T\to\infty$. For standard normal distribution and density $\Phi,\varphi$, put $\bar\Phi=1-\Phi$, $z_\delta=\bar\Phi^{-1}(\delta)$, $\Psi(x)=\mathbb E(Z-x)_+$ for $Z$ standard normal, and
+\[
+ t(x)=T+\sqrt{T/(2\gamma)}(x-z_\delta).
+\]
+
+For fixed $x>z_\delta$, $\limsup d_S(t(x))\le\bar\Phi(x)$; for fixed $x<z_\delta$, $\liminf d_S(t(x))\ge\bar\Phi(x)$. In particular the time from precision $\delta$ to any fixed TV precision $\varepsilon<\delta$ is at most $\sqrt{T/(2\gamma)}(z_\varepsilon-z_\delta+o(1))$. For $x\to\infty$ with $x\le C\sqrt{\log m}$ for a fixed $C$,
+\[
+ d_S(t(x))\le(1+o(1))\bar\Phi(x),\qquad
+ H_S(t(x))\le(1+o(1))\,2\sqrt{2m}\,\Psi(x).
+\]
+In particular, if $x^2=\log(4m)-2\log\log(4m)+c$ with $c$ fixed and $x>0$, then $\limsup H_S(t(x))\le e^{-c/2}/\sqrt\pi$. Thus for fixed $\alpha>0$ the entropy mixing time is at most
+\[
+ T+\sqrt{\frac{T}{2\gamma}}
+ \left[\sqrt{\log(4m)-2\log\log(4m)-2\log(\alpha\sqrt\pi)}-z_\delta\right]
+ +o\!\left(\sqrt{\frac{T}{\gamma\log m}}\right).
+\]
+One sequence of drifted reflected intervals attains these bounds.
+
+\section{Heat-kernel enlargement}
+For $\nu=P_u(o,\cdot)$ and $f:X\to[0,1]$ Lipschitz, the local Bobkov inequality of Ambrosio--Mondino~\cite{am}, Theorem 3.1 with $K=\alpha=0$, gives
+\[
+ I(\nu f)\le\nu\sqrt{I(f)^2+2u\Gamma(f)},\qquad I=\varphi\circ\Phi^{-1}.
+\]
+Here $\Gamma$ is the squared weak gradient. Heat-semigroup regularization~\cite{li} makes both sides continuous in $o$, so the almost-everywhere inequality holds everywhere by full support. If $\nu(A)\ge\beta>0$, put $r=d(\cdot,A)$ and $F(v)=\nu(r\le v)$. Apply the inequality to the ramp equal to $1$ for $r\le v$, $0$ for $r\ge v+h$, and linear in between. Locality bounds $\Gamma$ by $h^{-2}$ in the open transition band, and it vanishes elsewhere. Thus, as $h\downarrow0$,
+\[
+ I(F(v))\le\sqrt{2u}\liminf_{h\downarrow0}\frac{F(v+h)-F(v)}h.
+\]
+On the range $F<1$, the nondecreasing function $\Phi^{-1}(F)$ has almost-everywhere derivative at least $1/\sqrt{2u}$, and its increments are at least the integral of its derivative. It follows that $r$ is stochastically dominated by $\sqrt{2u}(Z-\Phi^{-1}(\beta))_+$.
+
+\section{Exponential-moment decay}
+Let $F$ be bounded with $\mu e^F\le1$; set $q=\gamma s\ge1$, $F_0=F\vee(-q)$, $v_a=P_aF_0$, $G_p(v)=e^{v_+/p}-1$, and $M_p(a)=\mu G_p(v_a)^p$ for dyadic $p\ge2$. For $0\le a\le s$,
+\begin{equation}
+ M_p(a)\le \exp[C_0p\log(2+q)-4(1-1/p)\gamma a].\label{mom}
+\end{equation}
+Indeed $\mu F_0\le e^{-q}$ and $\mu F_0^2\le C(1+q)^2$ since $\mu e^{F_0}\le1+e^{-q}$. Jensen and spectral-gap decay then give $\mu e^{(v_a)_+}\le3$ and $\mu(v_a)_+^2\le C(1+q)^2 e^{-2\gamma a}$ (use $e^{-q}\le e^{-\gamma a}$). Differentiation shows $(G_p^p)''\ge4(1-1/p)((G_p^{p/2})')^2$ off zero; the first derivative of $G_p^p$ is locally Lipschitz and locality discards the zero level. The Dirichlet chain rule and Poincar\'e inequality yield
+\[
+ M_p'\le-4(1-1/p)\gamma[M_p-(\mu G_p(v_a)^{p/2})^2].
+\]
+For $p=2$, the squared mean is at most $\mu(v_a)_+^2\mu e^{(v_a)_+}/4$ by $e^w-1\le we^w$ and Cauchy--Schwarz. Integrating gives $M_2(a)\le C(1+q)^3e^{-2\gamma a}$. For $p\ge4$ the squared mean is at most $M_{p/2}^2$. The exponent gap $8(1-2/p)-4(1-1/p)$ is at least $1$, so the prefactors may be chosen $A_p=3+4A_{p/2}^2$, using $M_p(0)\le3$. Each dyadic increase adds only $O(1/p)$ to $p^{-1}\log A_p$; summing proves \eqref{mom}. For TV the same argument applies to $F_0=f-\mu f$ with $0\le f\le1$.
+
+\section{Gaussian propagation}
+Take $s=t(x)-T$, with $x-z_\delta$ bounded below by a positive constant, $a=b=s/2$, $p$ the least dyadic integer at least $m^{1/4}$, and $\kappa=1-1/p$. Markov's inequality and \eqref{mom} give a set $A$ of $\mu$-measure at least $1-1/m$ on which $P_b(G_p(v_a)^p)\le m e^{C_0p\log(2+q)-2\kappa q}$. By Jensen and Li's dimension-free Harnack inequality~\cite{li}, Theorem 3.1 at $K=0$,
+\begin{equation}
+ (P_sF_0(z))_+\le p\log\!\left(1+\exp
+ \frac{-2\kappa q+d(z,A)^2/(2\kappa s)+E}{p}\right),
+ \quad E=\log m+C_0p\log(2+q).\label{harn}
+\end{equation}
+Specifically, apply $(P_bg(z))^p\le P_b(g^p)(y)e^{d(z,y)^2/(4\kappa b)}$ to $g=G_p(v_a)$ and infimize over $y\in A$. Positive-time kernels are absolutely continuous~\cite{li}; the semigroup law and $L^1(\mu)$ strong continuity imply right continuity for each point-started TV distance. This applied separately at each start gives $d_S(T)\le\delta$. Hence $P_T(o,A)\ge1-\delta-1/m$. With $z_m=\Phi^{-1}(1-\delta-1/m)$, heat-kernel enlargement bounds the integral of \eqref{harn} by the expectation of $p\log(1+e^{B(Z)/p})$, where
+\[
+ B(z)=-2\kappa q+\frac{m}{\kappa q}(z-z_m)_+^2+E.
+\]
+The entropy variational formula takes the supremum over all bounded $F$ with $\mu e^F\le1$. For TV use $F_0=f-\mu f$ and also bound the integrand by $1$.
+
+Choose $K>C^2+10$ and $y>z_m$ such that $B(y)=-Kp\log m$. Since $q=\sqrt{m/2}(x-z_\delta)$ and $p\log m=o(q)$,
+\[
+ y=z_m+\kappa\sqrt{2/m}\,q
+ \sqrt{1-(E+Kp\log m)/(2\kappa q)}
+ =x+O_{C,\delta}(m^{-1/4}\log m).
+\]
+For $Z\le y$ the integrand is at most $pm^{-K}$. For $Z>y$, $B'(y)\le2\sqrt{2m}$ and $p\log(1+e^{w/p})\le w_++p\log2$. Thus
+\begin{align*}
+ d_S(t(x))&\le pm^{-K}+\bar\Phi(y),\\
+ H_S(t(x))&\le pm^{-K}+p\log2\,\bar\Phi(y)+2\sqrt{2m}\,\Psi(y)
+                 +\frac m{\kappa q}\mathbb E(Z-y)_+^2 .
+\end{align*}
+For $j=0,1,2$, the substitution $w=yv$ gives
+$\int_0^\infty v^j\varphi(y+v)\,dv\sim j!\varphi(y)y^{-j-1}$ as $y\to\infty$. Since $x|y-x|\to0$, the extra Gaussian terms in the entropy bound have relative size $O(px/\sqrt m)$ and $O(\sqrt m/(qx))$, respectively; both tend to zero. This proves the stated positive-side estimates. Substituting the normal tail equivalent yields the entropy profile. For the mixing upper bound choose $c=-2\log(\alpha\sqrt\pi)+\eta$ for arbitrary fixed $\eta>0$ and then let $\eta\downarrow0$.
+
+If for fixed $x<z_\delta$ we had $d_S(t(x))\le\delta'<\bar\Phi(x)$ on a subsequence, the positive-side argument could start from $u=t(x)$ at precision $\delta'$; it used only the upper bound on TV at the reference time. At $T-\eta\sqrt{T/(2\gamma)}$ its normal argument tends to $z_{\delta'}+z_\delta-x-\eta>z_\delta$ for small fixed $\eta>0$. This would give $d_S<\delta$ before $T$, a contradiction. The fixed-precision TV window follows by evaluating at $x=z_\varepsilon+\eta$ and sending $\eta\downarrow0$.
+
+\section{An attaining family}
+On $[0,D]$, use the Neumann generator $Lf=f''-f'$ and invariant density $e^{-u}/(1-e^{-D})$. The interval with affine potential is $\mathrm{RCD}(0,\infty)$: one-dimensional monotone transport gives displacement convexity of entropy, and the weighted-gradient energy is quadratic. With $f=e^{u/2}v$, the conjugate of $-L$ is $-v''+v/4$ with $v'+v/2=0$ at the endpoints. For a nonzero eigenvalue $w=v'+v/2$ is a nonzero Dirichlet eigenfunction; conversely $v=-w'+w/2$ maps such a mode back. The gap is $1/4+\pi^2/D^2$.
+
+Drive all starts with one Brownian path. Solutions stay ordered and coalesce on meeting. Let $U_t=\sqrt2 B_t-t$, $G_t=D+U_t$, and $M_t=\sup_{r\le t}U_r$. For the process started at $D$, if $K_t$ is the nondecreasing lower regulator, then
+$X_t^D=G_t+K_t-\sup_{r\le t}(U_r+K_r)\ge G_t-M_t$.
+Before its first hit of zero it also satisfies $X_t^D=G_t-M_t\le G_t$. At the first such hit all starts have coalesced, including a stationary one. Therefore, for either $S=\{D\}$ or $S=[0,D]$,
+\[
+ \mathbb P(G_t>2L)-e^{-L}-\mu((L,D])\le d_S(t)\le\mathbb P(G_t>0).
+\]
+The lower bound tests $(L,D]$ and uses $\mathbb P(M_t>L)\le e^{-L}$ from the exponential martingale. Taking $L=2\log D$ gives $T=D+\sqrt{2D}z_\delta+O_\delta(\log D)$ by straddling the threshold at offsets of sufficiently large multiples of $\log D$. Thus $m=D/4+O_\delta(\sqrt D)$ and
+$(t(x)-D)/\sqrt{2t(x)}=x+O_{C,\delta}(\log D/\sqrt D)$ throughout the stated ranges. Taking $L=(\log D)^2$ now makes both the error probabilities and the change of Gaussian argument negligible for the TV equivalents.
+
+For entropy take $\lambda=1-1/\log D$ and $F(u)=\lambda(u-L)_+$. Direct integration gives $\log\mu e^F\le C e^{-L}\log D$. The reflection bound implies $(X_t^D-L)_+\ge(G_t-2L)_+-(M_t-L)_+$ and $\mathbb E(M_t-L)_+\le e^{-L}$. Thus
+\[
+ H_S(t)\ge\lambda\sqrt{2t}\,\Psi\!\left(\frac{t-D+2L}{\sqrt{2t}}\right)
+                   -C'e^{-L}\log D .
+\]
+Since $\sqrt{2t}\sim2\sqrt{2m}$, this gives the matching entropy equivalent. Evaluating the resulting profile at $c=-2\log(\alpha\sqrt\pi)\pm\eta$ also gives the matching mixing time.
+
+\paragraph{Relation to prior work.}
+Salez~\cite{salez}, Theorem 1 and Corollary 1, proves the product-condition TV cutoff and a fixed-precision TV window of order $\sqrt{T/\gamma}+1/\gamma$ in his nonnegatively curved diffusion setting. The present claims concern the sharp Gaussian envelope and the relative-entropy delay for the heat flows specified above; they do not assert that all such sequences converge to the extremal profiles.
+
+\begin{thebibliography}{9}
+\bibitem{am} L. Ambrosio and A. Mondino, Gaussian-type isoperimetric inequalities in $\mathrm{RCD}(K,\infty)$ probability spaces for positive $K$, \href{https://cvgmt.sns.it/media/doc/paper/3036/IsopRCDKinf.pdf}{author manuscript}.
+\bibitem{li} H. Li, Dimension-free Harnack inequalities on $\mathrm{RCD}(K,\infty)$ spaces, \href{https://arxiv.org/abs/1308.6129}{arXiv:1308.6129}.
+\bibitem{salez} J. Salez, Cutoff for non-negatively curved diffusions, \href{https://arxiv.org/abs/2501.01304}{arXiv:2501.01304}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

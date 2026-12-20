@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\M}{\mathcal M_G(X)}
+\DeclareMathOperator{\ri}{ri}
+\DeclareMathOperator{\aff}{aff}
+\title{Entropy Approximation by Finitely Dependent Processes with Exact Statistics}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a strongly irreducible subshift of finite type over a countable amenable group admit a stationary finitely dependent process. We show that every invariant measure can be approximated weakly and in entropy by finitely dependent measures while matching exactly any finite vector of continuous statistics whose target lies in the relative interior of its rotation set. If the given finitely dependent process has full support, the approximants may have full support. This yields a constrained strengthening of Chandgotia and Thorat's weak density theorem for finite-extension shifts over the integer lattice, with additional applications to zero-extension shifts over countable amenable groups and finite-extension shifts over countable locally virtually nilpotent groups. The construction separates existence of a finitely dependent process from the approximation problem.
+\end{abstract}
+
+\section{Statement and context}
+All groups below are discrete and countable. Write $(g x)(s)=x(g^{-1}s)$ for the left shift on $A^G$, where $A$ is finite. A stationary process is \emph{finitely dependent} if there is a finite set $E\subset G$ such that restrictions to $U,V\subset G$ are independent whenever $U^{-1}V\cap E=\varnothing$. An SFT is a subshift given by finitely many forbidden patterns and their left translates. Strong irreducibility means that some finite symmetric $E\ni e$ permits simultaneous realization of any two globally admissible patterns on finite $U,V$ with $UE\cap V=\varnothing$.
+
+For a vector $\Phi:X\to\mathbb R^m$ of continuous functions define
+\[
+ R_\Phi=\left\{\int\Phi\,d\lambda:\lambda\in\M\right\},
+\]
+where $\M$ denotes the invariant probability measures on $X$. This rotation set is compact and convex. We use entropy per site $h$ for the coordinate partition, which is generating; for finite $G$ put $h(\lambda)=H_\lambda(A^G)/|G|$.
+
+\begin{theorem}\label{main}
+Let $G$ be amenable, and let $X\subset A^G$ be a strongly irreducible SFT admitting a stationary finitely dependent process $\xi$. Given $\mu\in\M$ with $b=\int\Phi\,d\mu\in\ri R_\Phi$, there are stationary finitely dependent measures $\nu_j$ on $X$ such that
+\[
+ \int\Phi\,d\nu_j=b,\qquad \nu_j\longrightarrow\mu\quad\text{weakly},
+ \qquad h(\nu_j)\longrightarrow h(\mu).
+\]
+If $\xi$ has full support, the $\nu_j$ can have full support. If $\xi$ is a bounded-window factor of iid, so can be the $\nu_j$.
+\end{theorem}
+
+In particular, the supremum of $h(\mu)+\int\psi\,d\mu$ over any such fiber is unchanged by restricting it to the designated class of approximants, for every continuous $\psi$. This does not imply the maximizing measure is finitely dependent.
+
+Chandgotia and Thorat \cite{ct} prove unconstrained weak density on $\mathbb Z^d$ under finite extension (Theorem 1.6); their Remark 4.2 also discusses unconstrained entropy density for strongly irreducible shifts in dimension one. Our conclusions concern a fixed fiber, not merely nearby statistics. The precise interior hypothesis is necessary in general: in the binary full shift on $\mathbb Z$, enforcing $\Pr(X_0\ne X_1)=0$ confines a stationary law to mixtures of the two constant configurations. A nontrivial mixture cannot be approximated within this fiber by finitely dependent laws, because each such law in the fiber is deterministic.
+
+\section{A continuous local approximation}
+We prove the main statement first for infinite $G$. Choose a finite symmetric set $W\ni e$ such that $xW$ contains the support of any forbidden-pattern occurrence touching $x$, and let $E$ witness strong irreducibility. For each prescribed finite observation set $D\ni e$ and $0<\epsilon<1$, choose a finite nonempty left F\o lner window $F$ with
+\[
+ \frac{|\bigcap_{x\in D E W} x F|}{|\bigcup_{x\in D E W} x F|}>1-\epsilon.
+\]
+Indeed, the proportions of the symmetric differences with $F$ can each be chosen arbitrarily small.
+
+Take iid continuous priorities $U_a$ at sites $a\in G$. The anchor of $x$ is the unique minimizer of $U_a$ over $a\in xF$. Let $C_a$ be its cell, possibly empty. All cells are uniformly finite because $C_a\subset aF^{-1}$. The probability that all points of a nonempty finite set $B$ have the same anchor is the ratio of intersection to union of the sets $xF$, $x\in B$: this is the probability the minimum in the union belongs to the intersection. In particular, $D E W$ lies in one cell with probability greater than $1-\epsilon$.
+
+Within each cell define
+\[
+ J_a=\{x:xW\subset C_a\},\qquad I_a=\{x:xE W\subset C_a\}.
+\]
+Then $I_aE\subset J_a$. Take an independent copy of the process $\xi$ as background, and independently at each anchor $a$ declare its cell active with probability $1-\theta$, where $0\le\theta<1$. In an active cell write on $I_a$ the translated restriction of an independent sample of the input law $\lambda\in\M$, seeded by iid randomness at $a$. There is an extension agreeing with the background off $J_a$: every finite restriction off $J_a$ can be joined to the pattern on $I_a$ by strong irreducibility, and compactness joins all of those requirements. Among the finitely many fillings on $J_a\setminus I_a$ avoiding forbidden occurrences touching $J_a$, choose uniformly, using independent randomness at the anchor. Such fillings exist by the preceding extension; determining the permissible fillings uses only the background on $C_a\setminus J_a$. No forbidden occurrence touches $J_a$ and a different cell, by the definition of $W$. Therefore the simultaneous modifications are compatible, and the result lies in $X$.
+
+Write $Q(\lambda)$ for the output law. The construction is equivariant and depends at each site on inputs from a deterministic finite translated set: one finds the anchor, reconstructs its entire cell inside $aF^{-1}$, and reads bounded additional data as above. In particular, selecting a filling via a uniform variable and an order on finite patterns in anchor-relative coordinates is equivariant. The product of the seed and the iid fields is finitely dependent, and a bounded-window factor of it is finitely dependent. The same argument gives the asserted closure for bounded-window iid factors. More generally, if the seed is a finitary iid factor over a finitely generated group with a tower-decaying coding-radius tail, the same is true of the output: only a fixed finite translated set of seed coordinates is queried, so a union bound transfers the estimate after an additive shift and a fixed multiplicative factor.
+
+If $\theta>0$ and $\xi$ has full support, then $Q(\lambda)$ has full support. For any finite $B$, all cells meeting $B$ are inactive with conditional probability at least $\theta^{|B|}$ given geometry; the background is independent of those choices and assigns positive probability to every admissible pattern. Moreover the output law on $D$ differs in total variation from $\lambda|_D$ by at most $\epsilon+\theta$. On the event that $DEW$ lies in a single active cell its restriction comes from one sample of $\lambda$, and the event depends only on priorities and activation. This bound holds for every input law.
+
+Fix the geometry parameters and $\theta$. On any finite-dimensional family $\lambda=\sum_i t_i\lambda_i$ of mixtures of fixed invariant measures, $Q(\lambda)$ varies continuously in the weak topology. Indeed a given output cylinder depends on a bounded number of sampled finite patterns; conditional on geometry, background and activations, its probability is a finite sum of products of the input marginal probabilities and input-independent filling probabilities. These products are continuous in the weights $t_i$; bounded convergence removes conditioning.
+
+\section{Entropy and the exact fiber}
+For a finite nonempty $S\subset G$ let $H_\lambda(S)$ denote the entropy of the coordinate restriction. We recall why $H_\lambda(S)\ge |S|h(\lambda)$. Along a right F\o lner sequence $B_n$, the translates $g S$ with $g\in B_n S^{-1}$, intersected with $B_n$, cover every point of $B_n$ exactly $|S|$ times. Shearer's entropy inequality gives
+\[
+ H_\lambda(B_n)\le |B_nS^{-1}|\,H_\lambda(S)/|S|.
+\]
+The normalized left side tends to the entropy per site after division by $|B_n|$, by the amenable entropy limit. Right F\o lner sequences for left-translated entropy are the equivalent right-invariant convention after group inversion. This also proves $h(\lambda)=\inf_{\varnothing\ne S\subset G\text{ finite}} H_\lambda(S)/|S|$, so $h$ is upper semicontinuous.
+
+Condition on geometry, activations and background. In any finite $B$, seeing the entire output reveals in particular the pieces $B\cap I_a$ of the active cells. Under that conditioning these pieces are independent and carry total entropy at least $h(\lambda)$ times their total size. The expected size is at least $(1-\epsilon)(1-\theta)|B|$ by stationarity and the same anchor estimate at $e$. Dropping conditioning and taking the entropy infimum yields
+\[
+ h(Q(\lambda))\ge (1-\epsilon)(1-\theta) h(\lambda).
+\]
+This is a uniform lower bound, not a consequence of weak approximation.
+
+For calibration let $k=\dim R_\Phi$. If $k=0$, every output is in the fiber already. Otherwise take a $k$-simplex with vertices $b_i\in R_\Phi$ and $b$ in its relative interior. Choose $\kappa_i\in\M$ with $\int\Phi\,d\kappa_i=b_i$. For $\eta\in(0,1)$ put
+\[
+ \lambda_{\mathbf t}=(1-\eta)\mu+\eta\sum_{i=0}^k t_i\kappa_i,
+ \qquad t_i\ge0,\quad \sum_i t_i=1.
+\]
+These inputs converge uniformly weakly to $\mu$ as $\eta\to0$, and $h(\lambda_{\mathbf t})\ge(1-\eta)h(\mu)$ by concavity (also directly from the entropy infimum). Their statistic $x=(1-\eta)b+\eta\sum_i t_i b_i$ parametrizes a shrunk simplex $S_\eta$. The map $f(x)=\int\Phi\,dQ(\lambda_{\mathbf t(x)})$ is continuous with values in $\aff R_\Phi$. Uniform approximation on cylinders and uniform approximation of $\Phi$ by cylinder functions allow us to choose $D,\epsilon,\theta$ so $\sup_{S_\eta}\|f(x)-x\|<\operatorname{dist}(b,\partial S_\eta)$, taking the boundary relative to its affine hull. Thus the straight-line homotopy from the identity to $f$ avoids $b$ on the boundary. By Brouwer degree, $f$ takes the value $b$ inside $S_\eta$. Let $\eta,\epsilon,\theta$ tend to zero and include an increasing exhaustion of observation sites in $D$. The chosen outputs converge to $\mu$ and the entropy lower bound and upper semicontinuity imply entropy convergence.
+
+For finite $G$, every process is finitely dependent and an invariant law is itself a bounded-window factor of iid: select a common anchor by the minimum among iid continuous marks on $G$, and translate to that anchor a sample from the invariant law using a separate iid mark there. If full support is requested, choose any full-support invariant law $\xi$. For small $\delta>0$ the vector $b'=(b-\delta\int\Phi\,d\xi)/(1-\delta)$ is in the shrunk simplex around $b$ used above. The corresponding $\lambda_{\mathbf t}$ mixed with weight $\delta$ of $\xi$ has full support and statistic exactly $b$. Choosing $\delta=o(\eta)$ makes these mixtures tend to $\mu$; entropy is continuous for finite $G$. For $k=0$ calibration is automatic. This proves Theorem~\ref{main}.
+
+\section{Extension shifts and the group hypothesis}
+Use the following finite-set formulation of the finite extension property. For some forbidden list and finite symmetric $L\ni e$, a pattern on finite $S$ is globally admissible whenever it extends to a locally admissible pattern on $SL$. Zero extension means one may take $L=\{e\}$. This property implies strong irreducibility: extend each of two globally admissible patterns to its $L$-collar using a witness configuration; sufficient separation makes the two collars disjoint with no forbidden occurrence meeting both. Infinite admissible partial patterns can be handled by compactness.
+
+\begin{corollary}\label{fep}
+Fully supported finitely dependent measures are weakly and entropy dense in every relative-interior statistic fiber in either case:
+\begin{itemize}
+ \item a zero-extension shift over a countable amenable group;
+ \item a finite-extension shift over a countable locally virtually nilpotent group. This includes finite-extension shifts over $\mathbb Z^d$.
+\end{itemize}
+\end{corollary}
+\begin{proof}
+For an infinite finitely generated group in the zero-extension case the full-support seed is supplied by \cite[Theorem~5.1]{ct}. For an infinite finitely generated virtually nilpotent group, use the polynomial-growth adaptation of their $m$-net construction \cite[Theorem~3.3 and Remark~5.7]{ct}. For clarity, only its existence part is needed and can be seen as follows.
+
+In a polynomial-growth group the word metric has uniformly doubling balls. Consequently for a separated, covering $m$-net the number of nearest-anchor cells meeting a ball of radius $m$ is bounded by a constant $C$ independent of $m$ (pack the separated centers in a ball of radius $2m$; finitely many small $m$ can be absorbed). Use a stationary finitely dependent net and iid tie-breaking priorities. Bound the forbidden-pattern diameters and collar radii by $N$ and $g$ respectively. Fix $r>2gC+N$ and $m>r(C+1)$. Color each point by the greatest $i\le C$ such that the ball of radius $ri$ meets at least $i$ cells. At a point of color $i$ this ball meets exactly $i$ cells (maximality, or the uniform bound if $i=C$). Whenever two same-color points are within $r$, their two cell lists coincide; otherwise a ball of radius $r(i+1)$ meets at least $i+1$ cells. Hence each monochromatic $r$-component lies in a fixed union of at most $C$ bounded cells. More precisely it is contained in that union, since the cell of each component point is in its list. Its diameter is uniformly bounded: each listed cell has diameter at most $2m$ and intersects the ball of radius $rC$ around any chosen point of the component.
+
+At step $i$, the already processed colors carry a globally extendible labeling on their $g(C-i+1)$-neighborhood. Add the $g(C-i+1)$-neighborhoods of the color-$i$ components. Fill their previously unlabeled portions independently and uniformly among extensions locally admissible with the preexisting values. Each choice set is nonempty by global extendibility; no forbidden pattern can meet two such new portions by the separation. After shrinking to the $g(C-i)$-neighborhood of processed colors, finite extension makes the retained labeling globally extendible, by compactness when that neighborhood is infinite. After $C$ steps all sites are labeled. Each step reads a fixed-radius neighborhood, so the output is finitely dependent. For a finite admissible pattern fix an admissible global extension. Given the net and tie-breakers, each of the finitely many steps and components on which that pattern depends has positive conditional chance of choosing the values of this extension, if the preceding relevant choices agree with it. This proves full support.
+
+For the countable case choose a finitely generated subgroup $H$ containing $L$ and all forbidden supports after translating each support to contain $e$. The constraints live separately on left cosets of $H$. The restricted shift over $H$ inherits the extension property: a test pattern and its collar on $H$ pass the identical local test on $G$, and the resulting extension can be restricted to $H$. Conversely every configuration on $G$ whose restrictions to the left cosets are allowed is admissible. Apply the finitely generated construction on $H$ (or choose a full-support invariant law if $H$ is finite). Independent stationary copies on the left cosets define a stationary full-support seed on $G$; its finite dependence set in $H$ also works on $G$. This uses stationarity on $H$ to make the result independent of the representatives. In the locally virtually nilpotent case $G$ is amenable, as a directed union of amenable subgroups. Apply Theorem~\ref{main}. The target law need not have independent coset restrictions.
+\end{proof}
+
+Remark~5.7 of \cite{ct} separates existence of a seed on polynomial-growth groups from density on general countable amenable groups. The corollary addresses the stated subclasses; existence of a finitely dependent seed for arbitrary finite-extension shifts over arbitrary countable amenable groups is not proved here.
+
+\begin{theorem}\label{amenable}
+For an infinite finitely generated $G$, amenability is equivalent to weak density of stationary finitely dependent measures on the binary full shift. It suffices that the fair mixture of the two constant configurations be weakly approximable by such measures. For amenable $G$, bounded-window iid factors suffice, and the fair mixture can be approximated with its one-site marginal fixed.
+\end{theorem}
+\begin{proof}
+In the amenable case use the anchor construction without collars (there are no forbidden patterns), sampling the input law on each cell. The one-site marginals are unchanged and any fixed finite observation lies in one cell with probability tending to one. For the converse take a stationary finitely dependent binary field $Y$ with $m=\mathbb EY_e\in(0,1)$. Its normalized covariance $\varphi(g)=\operatorname{Cov}(Y_e,Y_g)/(m(1-m))$ has finite support, is positive definite and equals $1$ at $e$. The matrix $T(x,y)=\varphi(x^{-1}y)$ defines a bounded positive operator on $\ell^2(G)$, commuting with the left regular representation $L$. Thus $v=T^{1/2}\delta_e$ has unit norm and $\langle v,L_gv\rangle=\varphi(g)$. In an approximating sequence for the constant mixture, $m\to1/2$ and $\varphi(g)\to1$ for each $g$. The probability masses $|v|^2$ are therefore asymptotically invariant under each left translation, since $\||L_gv|^2-|v|^2\|_1\le2\|L_gv-v\|_2$. The Reiter criterion gives amenability.
+
+For a symmetric generating probability $p$ on a finite set and $P=\sum_g p(g)L_g$, let $\rho=\sup\sigma(P)$. The same covariance identity gives the quantitative obstruction
+\[
+ \sum_g p(g)\Pr(Y_e\ne Y_g)
+ \ge 2m(1-m)(1-\rho).
+\]
+The classical spectral criterion gives $\rho<1$ for nonamenable $G$. This is an application of the regular representation, not a separate new criterion for amenability.
+\end{proof}
+
+\begin{thebibliography}{1}
+\bibitem{ct}
+N. Chandgotia and A. Thorat,
+\emph{Finitely Dependent Processes on Subshifts},
+\href{https://arxiv.org/abs/2605.02226v2}{arXiv:2605.02226v2}, 2026.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

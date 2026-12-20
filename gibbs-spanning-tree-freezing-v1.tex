@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The freezing window and low-energy spectrum of Gibbs spanning trees}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the exact transition for equality of a Gibbs spanning tree and the minimum spanning tree in their common random environment on the complete graph. In the uniform model, at inverse temperature asymptotic to $c\binom n2$, the number of differing edges tends to a Poisson variable of mean $(\log 2)/c$. More generally, costs with a derivative regularly varying at zero have a modified intensity determined by the Erd\H{o}s--R\'enyi giant component. The whole bounded-energy spectrum converges to the subset sums of a Poisson process, with the subset cardinalities recorded.
+\end{abstract}
+
+Write $m=\binom n2$. The independent edge labels $U_e$ are uniform on $(0,1)$. Costs are $Q(U_e)$, where $Q$ is finite and strictly increasing on $(0,1)$, is $C^1$ near zero, and has positive derivative there with
+\[
+\frac{Q'(tx)}{Q'(x)}\longrightarrow t^\alpha\qquad(x\downarrow0),\qquad \alpha>-1.
+\]
+Let $T$ be the MST, $L$ the sum of costs, $a_n=m/Q'(1/n)$, and let $T_\beta$ be sampled conditionally on the labels with probability proportional to $e^{-\beta L}$. Put $D(S)=|S\setminus T|$. For $t>1$ let $\rho(t)>0$ solve $\rho=1-e^{-t\rho}$, and put $\rho(t)=0$ for $t\le1$. Let $\mu$ have cdf $\rho^2$ and write $\kappa=\int t^{-\alpha}\,\mu(dt)$.
+
+\begin{theorem}
+The point measure of $(a_n(L(S)-L(T)),D(S))$, over all spanning trees $S$, converges on bounded energy windows to all finite subset sums of a rate-$\kappa$ Poisson process on $(0,\infty)$, marked by the subset sizes. This convergence is asymptotically independent of any convergent statistic measurable in the MST and its tree-edge labels.
+
+If $\beta/a_n\to c\in(0,\infty)$, then $D(T_\beta)$ converges in distribution to $\operatorname{Pois}(\kappa\log(2)/c)$, and $\mathbb P(T_\beta=T)\to 2^{-\kappa/c}$. The latter probability tends to 1 when $\beta/a_n\to\infty$ and to 0 when $\beta/a_n\to0$ (with $\beta\ge0$). The conditional law of $D(T_\beta)$ given the entire environment converges in distribution, as a random law, to the law of the sum of independent Bernoulli variables given Poisson points $y$, with success probabilities $(1+e^{cy})^{-1}$.
+\end{theorem}
+
+For $Q(u)=u$, $a_n=m$ and $\kappa=1$. Thus $\beta\sim b n^2$ gives agreement $2^{-1/(2b)}$. This addresses the model-agreement portion of K\'usz's Problem~2 (Theorem~1.5), not the order of the Prim and Aldous--Broder algorithms. For $Q(u)=u^\gamma$ and the scale $m n^{\gamma-1}$ instead of $a_n$, the intensity is $\gamma^{-1}\int t^{1-\gamma}\mu(dt)$.
+
+\section*{Isolation in the uniform labels}
+For $e\notin T$, let $f(e)$ denote the unique largest edge on its tree path, and put $b_e=U_{f(e)}$. Conditional on $\mathcal F_n=\sigma(T,(U_f)_{f\in T})$, the labels $U_e$, $e\notin T$, are independent uniforms on $(b_e,1)$: the cycle criterion reduces the defining event for $T$ to these independent inequalities. This statement follows by disintegrating the joint density for each fixed labeled tree.
+
+\begin{lemma}
+Fix $K\ge1$ and put $\delta=(\log n)^K/m$. With probability tending to one, all edges with $U_e-b_e\le\delta$ have distinct $f(e)$, and on each such path every other edge has label less than $b_e-\delta$.
+\end{lemma}
+\begin{proof}
+Take $\epsilon=(\log n)^{-K-2}$, $p_0=(1+\epsilon)/n$, $p_1=5\log n/n$, $B=\lceil(\log n)^{2K+8}\rceil$. Let $G(t)$ contain labels at most $t$. Nachmias--Peres, Theorem~2, gives a largest component at $p_0$ of size $(2+o_{\mathbb P}(1))\epsilon n$ and second size $O_{\mathbb P}(\epsilon^{-2}\log n)$, which is $o(B)$. At $p_0+2\delta$ it also gives maximum size $O(\epsilon n)$ with high probability. The usual connectivity union bound gives connectivity at $p_1$.
+
+Outside the descendant of the largest component at $p_0$, no component reaches size $B$ at any later time, with high probability. Otherwise a merger first produces size $k\in[B,2B]$. For a fixed set and spanning tree the probability of its appearing as a component at a time $t\ge p_0$ is at most
+\[
+p_0^{k-1}e^{-Np_0}+\int_{p_0}^1(k-1)t^{k-2}e^{-Nt}\,dt,\qquad N=k(n-k).
+\]
+This conditions on the maximum tree label and excludes all external edges up through the later of that label and $p_0$. The integrand is bounded by $(k-1)/p_0$ times the first term because $t^{k-1}e^{-Nt}$ is decreasing there. Multiplication by $\binom nk k^{k-2}$ gives at most a polynomial in $n$ times
+\[
+\big[e(1+\epsilon)e^{-(1+\epsilon)(1-2B/n)}\big]^k
+\le e^{-\epsilon^2 k/3}.
+\]
+Here the displayed inequality applies to the bracketed power; the polynomial is harmless since $\epsilon^2 B\ge(\log n)^4$. Summing proves the assertion.
+
+Kruskal's algorithm gives the same component partition for $G(t)$ and the tree edges at most $t$. Thus $O(\epsilon n^2)$ pairs have $b_e\le p_0+2\delta$ on the high probability event just described. This count is $\mathcal F_n$-measurable. Given $\mathcal F_n$ with maximum tree label at most $p_1$, each pair that is not a tree edge has probability at most $2\delta$ of being active, so no early edge is active with high probability.
+
+Use overlapping grid windows of width $2\delta$ and step $\delta$ starting at $p_0$, up to $p_1+2\delta$. There are $O(n(\log n)^{O(1)})$ windows, and each contains at most $L=C(\log n)^K$ fresh edges with high probability by the binomial tail and a union bound, with $C$ sufficiently large. At a window start $a$, contract the components of $G(a)$. If no two distinct fresh edges meet the same small component, then any tree path using at least two fresh edges has both endpoints in touched small components: in the contracted graph these components have fresh degree at most one, and only the large component can be internal. There are at most $(2LB)^2$ such vertex pairs. If two fresh edges meet a small component, at least one endpoint is still in a touched small component, giving at most $2nLB$ pairs. Conditional on $G(a)$, unexposed labels are independent truncated uniforms. On the start-of-window size event the collision probability is at most
+\[
+(3\delta)^2\sum_{A\text{ small}}(n|A|)^2\le9\delta^2n^3B.
+\]
+Consequently the expected sum of the pair counts over windows, restricted to the high probability events above, is $O(n(\log n)^{O(1)})$. In this expectation only the measurable start-of-window event is needed to bound the collision probability. Markov gives at most $n^{3/2}$ bad pairs with high probability. Every late pair whose largest two path labels differ by at most $\delta$ is counted in some window. The bad-pair set itself is $\mathcal F_n$-measurable; conditional activation and $2\delta n^{3/2}=o(1)$ now give the separation.
+
+For a late joining edge $f$, the pairs with $f(e)=f$ have one endpoint in each of its two Kruskal components at the merger. Their number $s_f$ is at most $nB$, and $\sum_f s_f\le m$. These bounds are measurable in $\mathcal F_n$. Conditional independence gives collision probability at most $4\delta^2\sum_f s_f^2\le4\delta^2 nBm=o(1)$.
+\end{proof}
+
+\section*{The marked Poisson process}
+Set $t_e=nb_e$, $y_e=a_n(Q(U_e)-Q(b_e))$. The empirical distribution of $t_e$ over non-tree pairs, weighted by $1/m$, converges in probability to $\mu$: by Kruskal the cdf counts pairs in the same component of $G(t/n)$, and the classical fixed-parameter giant-component theorem gives $\rho(t)^2$. For $t=1$ this follows by monotonicity and $\rho(1+)=0$.
+
+For $0<a<R<\infty$ and bounded $y$, the conditional $y$ density, uniformly over $a\le t_e\le R$, is $m^{-1}(t_e^{-\alpha}+o(1))$. Indeed the inverse derivative is $1/((1-b_e)a_n Q'(U_e))$; uniform convergence of regularly varying functions on compact ratios gives $U_e/b_e=1+O(1/n)$ in the specified range and the claimed density. Conditional independence and the product formula for Laplace functionals yield a marked Poisson limit of intensity $dy\,t^{-\alpha}\mu(dt)$.
+
+Here are bounds to remove the cutoffs, also for sums of $e^{-c' y_e}$ with any fixed $c'>0$. For $a<1/4$, the probability of a cycle in $G(2a/n)$ is $O(a^3)$, by summing expected simple cycles. Otherwise non-tree edges with $t_e<a$ have $U_e>2a/n$, and their energies are at least a positive constant times $n$ for fixed $a$, by integrating $Q'$ over $[a/n,2a/n]$. On the event $b_e\le p_1$ for all $e$, for $R\le t_e\le 5\log n$ and $U_e\le2b_e$, Potter bounds give conditional density at most $C(1+t_e)^{|\alpha|+1}/m$. For $U_e>2b_e$ the energy is at least $n/(\log n)^{O(1)}$ by integrating over $[b_e,2b_e]$. For the moment tail of the empirical marks, a disconnected pair at parameter $v/n$ has an endpoint in a component of size at most $n/2$. The probability that a fixed endpoint has size $k$ is at most
+\[
+\binom{n-1}{k-1}k^{k-2}(v/n)^{k-1}e^{-vk/2}
+\]
+for $2\le k\le n/2$, with the separate bound $e^{-v/2}$ for $k=1$. Summing gives $Ce^{-v/2}$ for $10\le v\le n$ (use $ev e^{-v/2}<1$); larger $v$ give zero. Integration of this tail controls the polynomial moment uniformly. Thus the discarded marks have negligible count on bounded energy intervals and negligible exponentially weighted mass as $a\downarrow0$, $R\uparrow\infty$. On a fixed mark interval the large-energy tail is bounded in conditional expectation by a constant times $e^{-c'H}$ above energy $H$; one can use the same density bound for $U_e\le2b_e$ and the exponentially negligible contribution otherwise. The unmarked rate is $\kappa$, finite and strictly positive. These estimates and conditional Markov's inequality also yield conditional Laplace convergence in probability.
+
+\section*{From individual exchanges to all trees}
+For each fixed $M>0$, on a high probability event any edge with $y_e\le M\log n$ is active for the isolation lemma, and any other tree edge $f$ on its path satisfies
+\[
+a_n(Q(U_{f(e)})-Q(U_f))>M\log n.
+\]
+Indeed $G(1/(n\log n))$ is a forest with high probability, so every non-tree edge has $U_e>1/(n\log n)$. If $y_e\le M\log n$ this forces $b_e\ge 1/(2n\log n)$ and $U_e\le2p_1$: the fixed-interval increments at these endpoints, by Potter bounds, are at least $n/(\log n)^{O(1)}$ in scaled units. On $[1/(4n\log n),2p_1]$, $Q'(u)/Q'(1/n)\ge C(\log n)^{-|\alpha|-2}$. Choose $K>|\alpha|+4$. An interval of length $\delta$ in this range has scaled cost increment greater than $M\log n$. In the separation claim one can integrate just over the final interval of length $\delta$ below $b_e$.
+
+Orient all edges and let $P$ be the matrix of signed fundamental tree paths (rows are tree edges, columns non-tree edges). A simultaneous exchange with removed rows $F$ and added columns $E$ gives a tree exactly when $\det P_{F,E}\ne0$, in which case the determinant is $\pm1$: invert the reduced incidence matrix of the tree and apply the reduced-incidence determinant criterion. Any nonzero term of this minor matches each $e\in E$ to a distinct edge on its path. All matched energy increments are nonnegative. For bounded total scaled increment, isolation forces the matching to use each $f(e)$. Conversely every subset of the active columns gives a valid exchange using those respective rows: in increasing order of the maxima the minor is triangular with diagonal $\pm1$, since any off-diagonal entry refers to a strictly smaller edge. Thus bounded-energy trees are exactly the subset sums, including their size marks. The Poisson process has almost surely no subset sum at a specified positive endpoint (use its diffuse intensity and the finite number of points below that endpoint). The conditional form of the Poisson convergence passes through this mapping. In particular the conditional expectation of any bounded continuous local test converges in probability to its nonrandom limiting expectation; multiplying by any bounded $\mathcal F_n$-measurable statistic gives the asserted asymptotic independence.
+
+\section*{The Gibbs law}
+Let $C_{fe}=P_{fe}\exp(-\beta(Q(U_e)-Q(U_f))/2)$. Cauchy--Binet and the incidence-minor criterion give
+\[
+\sum_S z^{D(S)}e^{-\beta(L(S)-L(T))}=\det(I+zCC^*).
+\]
+On the isolation event retain only the entries $(f(e),e)$ with $y_e\le M\log n$ in $C_0$. Taking $M>50/c$ makes every discarded entry $O(n^{-10})$ for large $n$. Since there are $O(n^3)$ entries and $\|C_0\|_F\le\sqrt m$, the nuclear norm $\|CC^*-C_0C_0^*\|_1=o(1)$. Indeed $\|AB^*\|_1\le\|A\|_F\|B\|_F$. For positive semidefinite $X,Y$ and $z\in[0,1]$, integrating the derivative along their line segment gives
+$|\log\det(I+zX)-\log\det(I+zY)|\le\|X-Y\|_1$.
+The retained matrix has different rows for all retained entries. Thus the normalized generating function is within a factor $e^{o(1)}$ of
+\[
+\prod_e\frac{1+ze^{-(\beta/a_n)y_e}}{1+e^{-(\beta/a_n)y_e}},
+\]
+where returning discarded column factors costs only $O(m e^{-(\beta/a_n)M\log n})$. The convergent Poisson process and the exponential tail bounds give the claimed random limiting generating function, jointly for finite sets of $z$. They also give tightness of the random laws (or use continuity at $z=1$ of the averaged generating functions). Poisson thinning then gives the averaged Poisson law with mean
+$\kappa\int_0^\infty (1+e^{cy})^{-1}\,dy=\kappa\log(2)/c$.
+Use $z=0$ for agreement. For the endpoint regimes the agreement probability is nondecreasing in $\beta$ for each environment; comparison to fixed positive $c$ and taking $c\downarrow0$ or $c\uparrow\infty$ completes the proof.
+
+\begin{thebibliography}{9}
+\bibitem{kusz} \'A. K\'usz, \emph{The diameter of random spanning trees interpolating between the UST and the MST of the complete graph}, arXiv:2410.18269, Theorem 1.5 and Problem 2.
+\bibitem{np} A. Nachmias and Y. Peres, \emph{Component sizes of the random graph outside the scaling window}, arXiv:math/0610466, Theorem 2.
+\bibitem{er} P. Erd\H{o}s and A. R\'enyi, \emph{On the evolution of random graphs}, Publ. Math. Inst. Hungar. Acad. Sci. 5 (1960), 17--61.
+\bibitem{bgt} N. H. Bingham, C. M. Goldie and J. L. Teugels, \emph{Regular Variation}, Cambridge University Press, 1987, Theorems 1.2.1 and 1.5.6.
+\end{thebibliography}
+AI tools used: ChatGPT
+\end{document}

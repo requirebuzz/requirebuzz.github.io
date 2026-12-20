@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[margin=28mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\W}{\mathcal W}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ind}{\mathbf 1}
+\allowdisplaybreaks[1]
+\title{Universal Minimizer Spaces for Finite Tree-Density Functionals}
+\author{requirebuzz}
+\date{Preprint draft, December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite list of trees of diameter at most ten suffices to define graphon optimization problems whose entire minimizer spaces range over all nonempty compact metrizable spaces. The objective depends quadratically on one real parameter, with fixed rational coefficients multiplying tree homomorphism densities. Every minimizer has a zero--one countable-step representative, and the density of the four-vertex path reads a designated coordinate of the represented space. The construction uses exact degree mass constraints rather than forcing with cycle densities.
+\end{abstract}
+
+\section{Statement and context}
+We work in the compact graphon space \(\W\) modulo cut distance zero, with homomorphism density \(t(T,W)\). Graphons are symmetric measurable kernels on the unit square with values in \([0,1]\). The path \(P_4\) has four vertices. All trees in the objective are ordinary simple unweighted trees.
+
+\begin{theorem}\label{thm:main}
+There are three rational linear combinations \(A,B,C\) of densities of a fixed finite set of trees of diameter at most ten, and rational numbers \(a,b\) with \(b\ne0\), with the following properties. For every real \(p\),
+\[
+ F_p(W)=A(W)+pB(W)+p^2 C(W)\ge0\qquad(W\in\W).
+\]
+For every closed \(K\subseteq[0,1]^{\N}\), some \(p\in[0,1]\) gives a homeomorphism \(x\mapsto W_x\) from \(K\) onto the full zero set of \(F_p\), with
+\[
+ t(P_4,W_x)=a+b x_0.
+\]
+Each zero has a zero--one countable-step representative. The distribution of degrees is the same for all zeros, even across parameters. For an effectively closed \(K\), if \(e\) indexes an enumeration of its complement by basic rational open boxes in the fixed coding in the proof, one can take \(p=3^{-(e+1)}\).
+\end{theorem}
+
+For nonempty \(K\) the zero set is precisely the set of minimizers. Every compact metrizable space embeds as a closed subset of the Hilbert cube, for instance by normalized distances to a countable dense set. This theorem concerns the topology of the \emph{entire} optimizer set. The classical finite-forcibility theorem concerns a unique graphon determined by finitely many densities \cite{LS}; the universality results of \cite{CKM,KLNS} embed a given graphon as part of a finitely forcible graphon. The characterization of fractional isomorphism in \cite[Theorem~1.2]{GR} concerns agreement of all tree densities. Our constraints use a fixed finite list; within each encoded solution the relevant blocks are saturated at zero or one.
+
+\section{A fixed local verifier}
+\begin{lemma}\label{lem:machine}
+There are finitely many registers per site of \(\N^2\) and a fixed finite list of rational polynomial equalities on fixed rightward and downward translates of a site, imposed either everywhere, on one coordinate axis, or at the origin. The parameter occurs only in a single equation \(s_0=p\) at the origin. The solution arrays at a suitable \(p\) are in continuous bijection with \(K\), and one distinguished register everywhere equals \(x_0\). The effective parameter can be chosen as in Theorem~\ref{thm:main}.
+\end{lemma}
+\begin{proof}
+Let the free data on the initial tape be \(x_m\in[0,1]\), and give it a read-only digit track satisfying
+\[
+ s_{m+1}=3s_m-2b_m,\qquad b_m(1-b_m)=0,\qquad
+ 0\le s_m,b_m\le1.
+\]
+The branches for \(s_m\) are disjoint, so valid digits and remainders are unique. Initial digit one means that the remaining digits select the excluded boxes from a fixed enumeration. Initial digit zero means that the number of initial zeros minus one selects an ordinary program enumerating excluded boxes. If no one is encountered it keeps scanning. For \(p=3^{-(e+1)}\) the digits are \(e+1\) zeros followed by ones. Dyadic endpoints suffice for a basis; an arbitrary enumerator of rational boxes can be converted effectively by enumerating the dyadic boxes inside each of its boxes. Relative boxes at 0 and 1 use endpoints outside the interval, with those vacuous conditions omitted.
+
+A fixed deterministic tape machine runs the chosen enumeration (or reads the digit mask), pauses to examine each emitted box, then resumes. For a box prescribed by finitely many strict constraints \(u_j<x_{m_j}<v_j\), the machine computes the minimum of the nonnegative margins \((x_{m_j}-u_j)_+\), \((v_j-x_{m_j})_+\), omitting vacuous sides. For the entire cube the minimum is defined to be one. Empty boxes are ignored. It requires this minimum to be zero at each completed check. No branch of the machine depends on an equality or inequality between real data: membership is enforced by that final equation. Positive parts are computed by the unique pair \(r,s\in[0,1]\) such that \(r-s=z,rs=0\), and minimum by subtraction of a positive part. Dyadic endpoints are built by digit-wise halvings, and tape data are copied as needed.
+
+Encode finite symbol and head states by one-hot Boolean registers. Each transition is selected by a product of three neighboring cells' discrete indicators and executes a fixed finite list of the real operations above. One polynomial system per local rule suffices, using new bounded auxiliary registers for the operations: inactive branches have all auxiliaries zero, and active branches impose their defining equalities. The initial row fixes a unique head at the origin and blanks elsewhere, plus the free input and digit/remainder tracks above; the latter tracks are copied vertically. All interior updates can be written at time \(n+1\), position \(m+1\), from time \(n\), positions \(m,m+1,m+2\); position zero uses a separate fixed boundary rule. Cells of the initial row beyond the origin can be initialized at translate \(m+1\). Thus all stencil offsets are nonnegative. If the enumerator stops, its state idles. The output register is initialized to \(x_0\) at the origin and constrained to agree across adjacent pairs in both directions. This neither creates nor removes free variables. Determinism and uniqueness of each real operation give one history for each passing input, and each cell depends continuously on finitely many \(x_m\) for a fixed parameter. Passing is exactly avoidance of every excluded box.
+\end{proof}
+
+\section{The intended graphons}
+We use a cell at \((n,m)\) of relative mass
+\[
+ w_{n,m}=2^{-n}3^{-m}/3 .
+\]
+These masses are pairwise distinct and sum to one. For each register \(j\), create a copy \(\alpha=(j,h,k)\) for each stencil offset that reads it, including \((0,0)\). The construction has main color \(G\), synchronizing color \(H\), four direction colors \(I_2,I_3,O_2,O_3\), and four private colors \(B_\alpha,B'_\alpha,C_\alpha,D_\alpha\) per copy. They divide total mass \(1/2\) equally, each with mass \(\eta\). Each color is partitioned into the cells of relative masses \(w_{n,m}\).
+
+Between distinct colors the default tile \(E\) is the union of complete blocks joining equal cells. In particular every tile incident to \(H\) and a different color is of type \(E\). A shift \(X\to Y\) of offset \((h,k)\) replaces \(E\) by the complete blocks from cell \((n,m)\) to cell \((n+h,m+k)\). It multiplies cell mass by \(r=2^{-h}3^{-k}\). Include shifts \(G\to O_i\) and \(I_i\to G\) with \(r=1/i\) for \(i=2,3\), and \(G\to C_\alpha,D_\alpha\) for the offset of \(\alpha\). Directions specify cell correspondence, not directed edges. Color self-tiles are zero except the origin cell of \(G\), whose self-block is one.
+
+For a copy \(\alpha\) replace the four tiles from \(B_\alpha,B'_\alpha\) to \(C_\alpha,D_\alpha\) by a data pattern supported on equal cells. In a cell let \(v=v_\alpha(n,m)\) denote its stored value. A proportion \(v\) of \(B_\alpha\) sees all of \(C_\alpha\) and none of \(D_\alpha\); the remainder sees just \(D_\alpha\). On \(B'_\alpha\) the proportions are reversed. Each point in any of the four colors therefore has relative degree \(w_{n,m}\) to the union of its two partners, when measured in units of \(\eta\).
+
+Put a universal set \(U\) of mass \(1/4\) in the graphon. The last \(1/4\) is divided into positive rational marker masses, with all individual masses distinct. Each marker is complete within itself, is anticomplete to all other markers, and sees its designated color completely and no other color. Write \(c_X\) for the total mass of the markers of color \(X\). For each non-output copy require \(c_{C_\alpha}=c_{D_\alpha}\); for one designated copy of the output register require both \(c_B\ne c_{B'}\) and \(c_C\ne c_D\). These demands are compatible: for a pair requiring equality use three distinct masses in ratio \(3:1:2\), assigned as \(3\) versus \(1+2\), using a distinct power of four as a multiplier for each block of markers. Single markers for remaining colors use unused powers of four. Normalize all masses together.
+
+\section{Forcing the intended geometry by trees}
+\subsection{Recovering all colors without assuming the model}
+Write \(d(x)=\int W(x,y)\,dy\). In the intended graphon the degree in each colored cell is constant even in a split data cell. It is \(1/4+c_X+\eta S_X(n,m)\), where \(S_X\) adds \(w=w_{n,m}\) for each ordinary neighboring cell, \(rw\) or \(w/r\) for a forward or an existing backward shift, \(w\) for a data block's two partners combined, and \(w\) for the \(G\) origin loop when applicable. The degree distribution has infinitely many values on every color, since in the interior it is a strictly increasing affine function of \(w\). All its integral moments are rational: finitely many rectangular regions determined by the offsets give affine degree formulas, and the weighted powers of \(w\) sum by geometric series. Marker degrees are \(1/4+\eta\) plus that marker's own mass; they distinguish the markers and are below the degree of \(U\), which is one.
+
+Let \(R\) count all colors, markers and \(U\). Use the rooted expression
+\[
+ D_*(x)=\det\left(\int W(x,y)d(y)^{i+j}\,dy\right)_{0\le i,j\le R}.
+\]
+At a colored vertex the neighbor degree measure is supported on at most \(R\) points, at most one from each class; thus the determinant vanishes. At a marker or in \(U\) the support is infinite, so the quadratic form obtained by integrating the square of a nonzero polynomial of degree at most \(R\) is positive. The determinant is then a fixed positive rational constant for that class. Multiplying \(D_*\) by a Lagrange polynomial in \(d(x)\) on the marker and \(U\) degree list, and dividing by the corresponding determinant, recovers that class's indicator in the intended model. These are linear combinations of rooted tree densities of height at most two. The indicators and their one-edge averages distinguish all classes: a color sees its own marker(s), and every marker and \(U\) is already individually distinguished. A rational linear combination \(P\) takes distinct rational values \(p_i\) on all classes.
+
+In a general graphon impose the nonnegative condition \(\int\prod_i(P-p_i)^2=0\). Define the tags
+\[
+ T_i(x)=\frac1{\mu_i}\prod_{j\ne i}
+       \left(\frac{P(x)-p_j}{p_i-p_j}\right)^2,
+ \qquad
+ \int_i f=\int T_i(x)f(x)\,dx ,
+\]
+where \(\mu_i\) is the prescribed mass of class \(i\). After this condition the tags are scaled indicators. Impose the conditions
+\[
+ \int_U(d-1)^2=0,\qquad
+ \int\left(\int_U W(x,y)\,dy-1\right)^2dx=0,\qquad
+ \int_U\left(\int_i W(x,y)\,dy-1\right)^2dx=0
+\]
+for every \(i\). These are ordinary tagged integrals, with the first root variable and the inner integration variables independent. The second condition ensures \(U\) has positive mass; the first makes it universal; the second now fixes its mass, and the third fixes every other mass. In particular no declaration that a marker has its intended shape has been used to infer this partition for an arbitrary zero. Enforce its zero or one tiles, and all other specified constant tiles, by squaring the difference between the tagged row sum and that constant. Saturation in \([0,1]\) fixes each such tile almost everywhere.
+
+\subsection{The cell spectrum and saturation}
+For a row of color \(X\) let \(d_Y(x)=\int_Y W(x,y)\,dy\). Select for every \(X\) one \(E\)-neighbor (possible using \(H\)) and let \(\delta(x)\) be that row sum for \(X\). For every \(E\)-tile impose in both directions the row sum \(\delta\), and the support condition
+\[
+ \int_X\int_Y W(x,y)\bigl(\delta(x)-\delta(y)\bigr)^2\,dy\,dx=0.
+\]
+For a shift of ratio \(r\) impose the forward row sum \(r\delta(x)\) and the analogous support equation with \(\delta(y)-r\delta(x)\). Rooted row equations are squared and integrated against the appropriate tag.
+
+On the exceptional \(G\)-self tile impose a support equation with \(\delta(x)-1/3\), and \(\int_G d_G=1/9\); impose the latter via
+\[
+ \int_U\left(\int_G W(u,x)d_G(x)\,dx-1/9\right)^2du=0 .
+\]
+Universality of \(U\) identifies this expression with the required scalar equality. Symmetry ensures both endpoints of nonzero self-tile edges have \(\delta=1/3\). Its prescribed positive density forces a positive-measure \(1/3\) level.
+
+A positive-measure level \(s>0\) in one color induces a level of relative mass at least \(s\) in each \(E\)-neighbor, because a row of mass \(s\) supported in that level requires volume at least \(s\). The \(E\) color graph is connected, and each vertex has an \(E\)-neighbor, so this lower bound holds for every color including the starting one. The shifts from \(G\) to \(O_2,O_3\) generate positive-measure levels \(s/2,s/3\) from every such level. All \(w_{n,m}\) therefore occur in every color with relative mass at least \(w_{n,m}\). They are distinct and sum to one, so all these lower bounds are equalities and no mass is left over. The row of an \(E\)-edge or a shift is now supported on a cell of exactly its own prescribed row mass; it must be one on that cell and zero elsewhere. The \(G\) self-tile has total normalized mass \(1/9=(1/3)^2\) and is saturated as well.
+
+For the four data tiles in a copy first enforce equal-level support. On both \(B\) and \(B'\) impose
+\[
+ d_C+d_D=\delta,\qquad d_C(d_C-\delta)=0.
+\]
+On \(C\) impose \(d_B+d_{B'}=\delta\). The two allowed \(C\)-row sums on the \(B\) side are zero and the full cell mass. Thus each row is connected to exactly one partner cell, fully. The constraint on \(C\) makes the two fractions going to \(C\) add to one, so the fraction in \(B\) determines all four tiles up to partitions of the same measures. Every vertex of a data subcell has all its other incidences fixed. These equations leave exactly one real value per cell and copy, not an arbitrary kernel in any block.
+
+\section{Reading the data and closing the proof}
+For a root of color \(X=H\) or \(G\), put
+\[
+ L_{\alpha,X}(x)=
+ \int_{C_\alpha} W(x,y)d_{B_\alpha}(y)\,dy .
+\]
+At an \(H\)-cell of mass \(w\) this equals \(w^2 v_\alpha(n,m)\); at a \(G\)-cell it equals \(r^2w^2 v_\alpha(n+h,m+k)\). Use the first formula to equate all copies of the same register at the same cell. Use the second in the stencil tests of Lemma~\ref{lem:machine}; clear the positive denominators \(r^2\delta(x)^2\) in each polynomial before squaring it. Axis-only equations are multiplied, before squaring, by \(2\delta-d_{I_2}\) or \(3\delta-d_{I_3}\), respectively. These factors are zero where the corresponding predecessor exists and positive otherwise. At the origin use both.
+
+Take \(F_p\) to be the sum of the nonnegative expressions imposing the equalities above; a support test is nonnegative without an outer square. Each product of rooted expressions uses fresh vertices apart from the common root. Tag height is at most three; a tagged row has height four; the data read and the \(U\)-rooted self-tile test have height at most five. Products at one root, including outer squares, have diameter at most ten. In an edge-supported test, attach at most height four to either end of one edge; the diameter is at most nine. Thus expansion yields only tree densities. All coefficients are rational except for the polynomial dependence on \(p\); only the squared origin input equation contains \(p\), to degree at most two. No connected component notion beyond the root-gluing construction is used here.
+
+Each solution array gives the intended graphon, meeting every constraint. Conversely the class and cell arguments and data reading recover a solution array from every zero. Measurable rearrangement within each cell and split part gives the same graphon class. To verify injectivity in that quotient, for each copy and \(i\ge0\) the integral \(\int_H\delta(x)^i L_{\alpha,H}(x)\,dx\) is a linear combination of ordinary tree densities (its diameter need not be bounded for this argument). These are the moments of the finite measure with atom \(w_{n,m}^3v_\alpha(n,m)\) at \(w_{n,m}\). Compact-interval moment uniqueness recovers every array entry, since the positive atom locations are known and pairwise distinct. Equality of all homomorphism densities on weakly isomorphic graphons gives injectivity. For continuity, place the cells on fixed intervals and use split parts given by initial subintervals. On any finite set of cells, changes of the split fractions give \(L^1\) convergence; the complement has uniformly vanishing total mass. Lemma~\ref{lem:machine} and compactness now give a homeomorphism onto the full zero set.
+
+For the last assertion, \(t(P_4,W)=\int d(x)W(x,y)d(y)\,dx\,dy\). Total degrees do not change with the data. In one cell of a copy, the coefficient of \(v\) in this integral is
+\[
+ 2\eta^2 w^2(d_B-d_{B'})(d_C-d_D)
+   =2\eta^2w^2(c_B-c_{B'})(c_C-c_D).
+\]
+Both pairs have the same contributions except for their own marker masses, including at the shift boundaries. The first factor of two counts the two orientations. Every copy but the designated output vanishes from this coefficient. The output value is always \(x_0\) and \(\sum_{n,m}w_{n,m}^2=1/6\), so \(b\ne0\). All remaining integrals sum rationally by geometric series, splitting by the finitely many boundary indices as for the degree moments. This proves Theorem~\ref{thm:main}.
+
+\section{Effective consequences}
+\begin{corollary}
+In the fixed rational family \(F_{3^{-(e+1)}}\), nonemptiness of the zero set is \(\Pi^0_1\)-complete, and, on inputs with a zero, uniqueness is \(\Pi^0_2\)-complete. Noncountability of the minimizer set is \(\Sigma^1_1\)-complete. Some rational members have zeros but no zero with computable \(P_4\) density.
+\end{corollary}
+\begin{proof}
+For any fixed finite list of test graphs, the compact density image admits effective finite nets. A random \(N\)-vertex sample approximates the vector for each \(W\) at an effective \(N\): the expectation errors and covariances are bounded by the probabilities of collisions or overlap of at most twice the largest test size, and Chebyshev's inequality and the union bound apply. Enumerating every \(N\)-vertex simple graph gives an internal net. In particular a strictly positive minimum for a rational polynomial objective is semidecidable. In the countable product of all graph-density coordinates the same finite-list construction gives effective nets for the product metric (truncate a geometric tail). On that compact image, asking for any fixed finite number of weak inequalities with computable continuous left sides and effective moduli to hold exactly is \(\Pi^0_1\): minimize the sum of positive-part violations and test for zero. The global minimum of \(F_p\) is computable for rational \(p\).
+
+For nonemptiness reduce the complement of halting by excluding the whole cube if a given program stops. For uniqueness in the nonempty case, two zeros have a nonzero gap in some density coordinate; fixing the coordinate and a positive rational separation gives a \(\Pi^0_1\) condition on pairs, and taking a countable union gives the complementary \(\Sigma^0_2\) upper bound. For hardness, put \(x_j=0\) for \(j>0\) and always allow \(x_0=0\). Allow the isolated point \(x_0=2^{-s-1}\) until a new element is enumerated in a given c.e.\ set after stage \(s\), at which time effectively remove it. This is effectively closed and is a singleton exactly when the c.e.\ set is infinite.
+
+For noncountability, a closed subset of the compact density image is uncountable exactly when it contains a Cantor set. Equivalently one can exhibit nested rational closed boxes in the ambient product metric along a full binary tree, with disjoint siblings, vanishing diameters and a minimizer in each box. Individual box feasibility is arithmetical by the effective nets (finite-coordinate boxes suffice); existence of the sequence of boxes is analytic. For hardness use a computable tree of finite sequences of natural numbers. Encode a branch in binary by unary blocks \(1^j0\), adding one freely chosen bit directly after each delimiter; test membership in the tree after every completed block with its bit. Prefix violations are effectively open. If there is an infinite branch, arbitrary free bits give uncountably many points. Otherwise each passing string is eventually all ones after finitely many blocks, so there are at most countably many. Put this closed set, embedded by ternary Cantor coding, in \(x_0\), and fix all other coordinates. The standard completeness of ill-foundedness for computable trees gives the lower bound.
+
+Finally, use the effective closed set of binary sequences whose \(i\)-th bit disagrees with the output, if it halts with a bit, of program \(i\) on input \(i\). The set is nonempty and has no computable point. The ternary embedding into \(x_0\) has a computable inverse on its image because the digit branches have a gap. A computable \(P_4\) value would make this coordinate and thus a binary sequence computable.
+\end{proof}
+
+The construction uses graphon minimizers, not exact finite-graph optimizers. It does not bound the number of test trees, their maximum degree, or distance to the minimizer set in terms of the objective error.
+
+\begin{thebibliography}{9}
+\bibitem{CKM} J. Cooper, D. Kr\'al' and T. L. Martins. \emph{Finitely forcible graph limits are universal}. Adv. Math. 340 (2018), 819--854. \href{https://arxiv.org/abs/1701.03846}{arXiv:1701.03846}.
+\bibitem{GR} J. Greb\'ik and I. Rocha. \emph{Fractional isomorphism of graphons}. Combinatorica 42 (2022), 365--404. \href{https://arxiv.org/abs/1909.04122}{arXiv:1909.04122}.
+\bibitem{KLNS} D. Kr\'al', L. Lov\'asz, J. A. Noel and J. Sosnovec. \emph{Finitely forcible graphons with an almost arbitrary structure}. \href{https://arxiv.org/abs/1809.05973}{arXiv:1809.05973}.
+\bibitem{LS} L. Lov\'asz and B. Szegedy. \emph{Finitely forcible graphons}. J. Combin. Theory Ser. B 101 (2011), 269--301. \href{https://arxiv.org/abs/0901.0929}{arXiv:0901.0929}.
+\end{thebibliography}
+\par\noindent AI tools used: ChatGPT
+\end{document}
+

@@ -1,0 +1,294 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1.05in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Mesoscopic permutation limits: interval fields and counterexamples}
+\author{requirebuzz}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We represent the limits of width-restricted permutation patterns at all constant multiples of a mesoscopic scale by stationary, consistent fields of interval permutons. Ordinary random permutons do not suffice at a fixed scale. They do suffice for scalable limits, but random tiered permutons do not. For a residual set of sampling permutons, every attainable scale limit occurs along subsequences at any one fixed mesoscopic scale. We also give a non-tiered permuton whose samples converge to its own global pattern laws uniformly over widths.
+\end{abstract}
+\section{Definitions and a consistency obstruction}
+For a permutation $\sigma$ of length $n$, let $Q_\sigma(w,\pi)$ be
+the probability of pattern $\pi$ in a uniformly chosen set of $k=|\pi|$
+distinct positions of width $\max i-\min i+1\le w$. The number of
+admissible sets is $N(n,w,k)\sim n w^{k-1}/(k-1)!$ when $k$ is fixed,
+$w\to\infty$ and $w/n\to0$. Indeed for each first position at least
+$w-1$ positions from the right end, there are $\binom{w-1}{k-1}$
+choices; all other first positions have at most this many.
+A scale is mesoscopic when it obeys those two limits. A limit is
+scalable if the same permutation sequence has the same limit at
+every mesoscopic scale. These conventions are those of Bevan \cite{bevan}.
+
+A permuton is a probability measure on the unit square with uniform
+marginals. Its pattern laws use independent points sorted horizontally;
+the vertical rank ties have probability zero. A random permuton means
+a probability mixture of such laws. Its pattern laws commute with
+deletion of a uniformly chosen point. The converse holds for any
+abstract collection of distributions on the finite symmetric groups:
+draw the length-$n$ permutation from the proposed $n$-point law
+and put uniform mass on its $n$ permutation squares. Independent
+$k$-samples from distinct squares occur with probability at least
+$1-\binom{k}{2}/n$ and their permutation has the proposed $k$-law
+by deletion. The permuton space and the space of probability laws
+on it are weakly compact. A subsequential limit of those laws represents
+every $k$ simultaneously, since pattern probabilities are continuous
+(no equal horizontal or vertical coordinates in a finite independent sample).
+
+This consistency fails for mesoscopic limits. Take $m$ decreasing
+blocks of length $m$ in direct sum, and width $m$. Ignoring a terminal
+fraction $O_k(1/m)$ of first positions, the first position is uniform
+and the other $k-1$ positions are a uniform subset from the next $m-1$.
+After dividing offsets by $m$, the remaining length of the first block
+is asymptotically an independent uniform variable. Its rank among it
+and the $k-1$ other offsets is uniform. There are therefore $k$
+patterns, each of mass $1/k$: two decreasing blocks of lengths
+$j,k-j$ in direct sum for $1\le j\le k$. The $2$-point inversion
+probability is $1/2$. For $k=3$ the laws are uniform on $132,213,321$;
+deleting one point gives inversion probability $5/9$. Thus the first
+part of Question~2.1 has a negative answer.
+
+\section{Scalable limits and tiers}
+\begin{theorem}
+Every scalable limit is represented by a random permuton. There is
+a scalable limit not represented by any mixture of tiered permutons
+in Bevan's sense.
+\end{theorem}
+\begin{proof}
+Sample a uniformly placed window of width $w$ and draw $k$ points
+from its empirical permuton. The repeated-square error is $O_k(1/w)$.
+Away from the endpoints, each admissible set of width $r$ lies in
+$w-r+1$ windows. Endpoint errors in the normalized count are
+$O_k(w/n)$: there are $O(w)$ relevant first positions, at most
+$\binom{w-1}{k-1}$ sets per position and weight at most $w$.
+The weighted statistic is the average of $Q_\sigma(t,\pi)$ over
+$t\le w$ with weights $N(n,t,k)$, because
+$w-r+1=\sum_{t=1}^w{\bf1}_{r\le t}$. At every fixed $u\in(0,1]$
+the width $\lfloor uw\rfloor$ has the common scalable limit.
+The normalized weights converge, in the scaled Riemann-sum form,
+to density $ku^{k-1}$; the mass below $u=\epsilon$ is $O_k(\epsilon^k)$.
+Bounded convergence on $[\epsilon,1]$ and then $\epsilon\downarrow0$
+give the common limit. Taking a subsequential law of window permutons
+represents it.
+
+For the second assertion use the recursive separable model \cite{fr}, expressed with independent continuous priorities and
+fair signs on the $n-1$ gaps. Recursively split at the highest-priority
+gap, taking direct or skew sum according to its sign. On $k$ selected
+positions the law depends only on the maxima in the $k-1$ successive
+gap groups and their signs. Given the width, the positive group
+lengths are a uniform composition of width minus one, so the maxima
+have exchangeable distinct priorities. Their ranks are uniform and
+the signs independent. Thus the expectation $\Lambda_k$ of the pattern
+law is independent of width for all $w\ge k$.
+
+For every pattern coordinate the variance is at most $4w/n$ for
+$w\le n/2$: two sampled position spans with disjoint gaps give
+independent indicators, and the chance of overlap is at most
+$(2w-1)/(n-w+1)$ by the bound $1/(n-w+1)$ on the mass of each first
+position. For each $j\ge1$ work on widths $\lfloor(1+1/j)^h\rfloor$,
+discarding duplicates. Chebyshev gives a total failure probability
+at most $C_j/A^2$ for the error threshold $A(w/n)^{1/4}$ on that grid,
+by summing its geometric series. Choose $A$ for each pattern and $j$
+so that the sum over these countably many demands is less than one.
+Select for each $n$ a realization meeting all of them. At any
+mesoscopic width, neighboring grid widths bound the difference by
+the lost proportion of admissible sets, with limit at most
+$1-(1+1/j)^{-(k-1)}$. Letting $j\to\infty$ proves scalability of
+this same deterministic sequence.
+
+Every sample is separable: a direct or a skew sum cannot first
+create $2413$ or $3142$ across a split, since neither pattern
+admits such a split. But $\Lambda_4(2143)\ge1/24$ by the event
+that the middle gap leads with a direct sum and both side signs
+are negative. A hypothetical mixture of tiered permutons must
+almost surely avoid the two forbidden patterns. A positive-area
+uniform tier does not. Two descending tiers permit $2413$ by
+interleaving their horizontal orders; two ascending tiers permit
+$3142$. At most one tier of each orientation remains. Then a
+pattern splits into an increasing subsequence and a decreasing
+subsequence, which $2143$ cannot do: both descending pairs would
+require a point in the decreasing subsequence, and all points
+of the second pair are higher than all points of the first.
+This contradicts its positive probability.
+\end{proof}
+
+\section{Sampling at a fixed scale}
+Given a permuton $\mu$ let $D_\delta(\mu,\pi)$ be the conditional
+pattern probability for $k$ points of horizontal span at most $\delta$.
+For the permutation $\sigma_n$ sampled from $\mu$ and any
+mesoscopic $w$, uniformly in $\mu$,
+\begin{equation}\label{eq:transfer}
+ \mathbb E|Q_{\sigma_n}(w,\pi)-D_{w/n}(\mu,\pi)|=o(1).
+\end{equation}
+To prove this, put $\delta=w/n$ and
+$p=k\delta^{k-1}-(k-1)\delta^k$. The U-statistic $U$ for both
+coordinates' pattern and horizontal span has mean $pD_\delta$.
+Two $k$-subsets sharing $s\ge1$ have combined horizontal span at
+most $2\delta$ on joint success. Their total variance contribution
+to $U/p$ is bounded by $O_k(n^{-s}\delta^{1-s})$; over all $s$
+this is $O_k(1/n)$. The proportion of admissible rank-width subsets
+is the deterministic $N(n,w,k)/\binom nk\sim p$. Given a coordinate
+span $r$, the rank width of a fixed $k$-subset is $k+\mathrm{Bin}(n-k,r)$.
+For $r\le(1-w^{-1/4})\delta$, Chernoff bounds the conditional failure
+by $o(1)$ uniformly, and the probability of that interior span
+is $(1-o(1))p$. Hence the expected symmetric difference of the
+two admissible sets has proportion $o(p)$. This and the variance
+bound prove \eqref{eq:transfer}.
+
+Let $\mathcal S$ denote all attainable mesoscopic limit vectors.
+Fix a mesoscopic function $w(n)$ and an open cylinder $B$ in pattern
+coordinates meeting $\mathcal S$. For any open neighborhood $V$
+of a permuton, choose a length-$L$ permutation $\alpha$ such that
+every permuton supported with mass $1/L$ in each of its squares
+belongs to $V$. Such square models are dense (by empirical
+approximation), and changing a measure within its squares moves
+mass by at most $\sqrt2/L$. Choose a finite template $\tau$ of
+length $m$ and width $b$ whose pattern vector is well inside $B$,
+with $1/b$ and $b/m$ as small as required. In each $\alpha$ square
+insert $q$ copies of $\tau$ in direct sum, using increasing
+diagonals within the tiny permutation cells. Take $q$ closest to
+$b/(Lm\delta)$, $\delta=w(n)/n$. This gives $\mu_n\in V$ and the
+tiny cells have width $1/M$, $M=Lqm$ and $M\delta=b+o(1)$.
+
+Given the horizontal span constraint, the density of the first
+coordinate is bounded by $k\delta^{k-1}/p$; the chance of crossing
+a template boundary is consequently $O_k(b/m)$. Within a template,
+rounding horizontal coordinates to cell indices changes the
+span test only within an absolute-width band around $b$, of
+relative probability $O_k(1/b)$ by the uniform-span formula.
+Repeated cells have conditional probability $O_k(1/b)$ as well:
+choose the repeated pair, requiring one point in its same unit cell
+and all others within distance $b+3$. This bounds the unconditioned
+probability by $O_k(m^{-1}(b/m)^{k-2})$, to divide by a quantity
+of order $(b/m)^{k-1}$. With distinct cells the pattern is that of
+$\tau$. Thus \eqref{eq:transfer} shows that for any fixed $t$ there
+are $\mu_n\in V$ and $n\ge t$ with
+$\mathbb P(Q_{\sigma_n}(w(n),\cdot)\in B)>1-1/t$.
+The set of such $\mu$ is open by continuity of each fixed-size
+pattern probability, and dense by construction. Intersect over a
+countable cylinder basis meeting $\mathcal S$ and over $t$.
+For each resulting $\mu$ and each cylinder, choose a subsequence
+with summable miss probabilities. Borel--Cantelli gives visits
+arbitrarily late almost surely, without independence across sizes.
+Every limit of the sampled sequence is itself in $\mathcal S$,
+by its definition. Thus the cluster set is exactly $\mathcal S$,
+and any fixed countable collection of scales can be treated by
+another countable intersection. In particular this gives a negative
+answer to Conjecture~2.4.
+
+\section{Stationary interval fields}
+For each bounded positive-length interval with rational endpoints
+let $P_I$ be a random permuton in a joint field. Require consistency
+on $J\subset I$ by restricting horizontal coordinates to $J$,
+normalizing the mass and horizontal interval, and transforming the
+conditional vertical coordinate by its CDF. Require stationarity
+of the joint law under rational translations. The restricted vertical
+marginal is atomless and the transform preserves sampled ranks a.s.
+
+\begin{theorem}
+For any fixed mesoscopic scale $f(n)$, the functions $q_\pi(t)$ that
+arise as the simultaneous limits of $Q_\sigma(\lfloor tf(n)\rfloor,\pi)$
+for all real $t>0$ are exactly the profiles of such stationary fields:
+\[
+ q_\pi(t)=\frac{H_\pi'(t)}{kt^{k-1}},\qquad
+ H_\pi(t)=t^k\mathbb E\,t_\pi(P_{[0,t]})\quad(t\text{ rational}),
+\]
+where $t_\pi$ is the ordinary permuton density. Here $H_\pi$ has a
+unique continuously differentiable extension with a locally Lipschitz derivative.
+\end{theorem}
+\begin{proof}
+For $k$ labeled uniform-marginal points from $P_I$, take the measure
+of their horizontal coordinates on the event of pattern $\pi$,
+scaled from $I$ and multiplied by $|I|^k$. Consistency patches these
+measures on $I^k$ into a measure on $\mathbb R^k$; their sum over $\pi$
+is Lebesgue measure. Push forward to the minimum $a$ and span $r$.
+For each bounded Borel range of $r$, the measure in $a$ is locally
+finite and invariant under rational translations, hence under real
+translations by testing continuous compactly supported functions.
+It is a constant multiple of Lebesgue measure. This yields a product
+$da\,\nu_\pi(dr)$ by rectangle uniqueness, with
+$\sum_\pi\nu_\pi(dr)=k(k-1)r^{k-2}dr$, counting which labeled
+coordinates are the two extremes. Therefore
+$H_\pi(t)=\int (t-r)_+\nu_\pi(dr)$ and
+$H_\pi'(t)=\nu_\pi([0,t])$; domination gives all stated regularity.
+
+For necessity turn each permutation into its diagonal-cell model,
+with horizontal cell width $1/f(n)$, repeat the block periodically
+in increasing vertical order, and translate by a uniformly random
+phase. Restrict and rerank on each interval. This gives exact
+stationarity and consistency. Take a weak limit of its laws on
+the countable compact product of permuton spaces. Restriction
+and CDF reranking are continuous: boundaries have zero mass, the
+restricted vertical marginals are atomless with density at most
+$|I|/|J|$, and their CDFs converge uniformly. Hence the two structural
+properties survive the limit. The mass with $a\in[0,1]$, $r\le t$
+is continuous under this weak limit: one sufficiently large rational
+interval contains all relevant sites and all equality boundaries
+have zero mass (including the vertical rank ties). In the periodic
+model the normalized mass agrees up to $o(1)$ with the width statistic:
+the proportion of starting positions near a join is $O_k(tf(n)/n)$,
+and repeated cells and the fixed-width rounding boundary contribute
+$O_k(1/(tf(n)))$ by the same span count used above. The normalization
+is $kt^{k-1}$, the total diameter measure of $[0,t]$. This proves necessity.
+
+For sufficiency let $w=\lfloor f(n)\rfloor$, $T=\lfloor\sqrt{n/w}\rfloor$,
+use blocks of size $Tw$, and independently draw each block from
+a copy of $P_{[0,T]}$, with unused positions filled arbitrarily.
+Take the direct sum. The fraction crossing a block join is
+$O_k(t/T)$, and the leftover fraction is $o(1)$. Each block has
+mean statistic within $o(1)$ of
+\[
+\frac{\int_0^t (T-r)\nu_\pi(dr)}
+     {\int_0^t (T-r)k(k-1)r^{k-2}dr}
+\]
+by the uniform transfer estimate. This ratio tends to $q_\pi(t)$.
+The averages concentrate since the number of independent blocks
+tends to infinity. Diagonal selection gives deterministic
+permutations approximating each finite collection of rational
+widths and patterns. Numerators are monotone in width, denominators
+have the stated uniform fixed-ratio asymptotics, and
+$\nu_\pi$ is atomless; squeeze to extend to all real $t>0$.
+\end{proof}
+
+\section{A single non-tiered sampling example}
+Let $C\subset[0,1]$ be a closed nowhere dense set of positive measure.
+For independent uniform $X,U$, take $Y=U$ if $U\in C$, and
+$Y=a+(b-a)X$ if $U$ lies in a complementary interval $(a,b)$.
+The law of $(X,Y)$ is a permuton: mixing the independent part on
+$C$ with the uniform vertical marginals of the gap diagonals gives
+a uniform vertical marginal. A countable tier partition would have
+some tier interior meeting $C$ in positive measure. The same interior
+contains a subinterval of a gap, so it has positive singular mass
+and positive absolutely continuous mass. It can be neither
+area-uniform nor supported on one diagonal. This is the strict
+finite or countable tier definition, not its weak closure.
+
+After sampling and sorting by $X$, the labels $U_i$ remain independent
+uniforms. Relative vertical order is the order of the labels, except
+that points in the same complementary gap use position order.
+Thus each fixed $k$ positions has expected pattern law equal to
+the ordinary sampling law. Changing one label affects only $k$-sets
+containing that position. Their fraction among admissible sets is
+$O_k(1/n)$, using $\binom{2w}{k-1}$ for the numerator when $w\le n/2$
+and $\binom{n-1}{k-1}$ otherwise. The bounded differences inequality
+and a union over at most $n$ widths give summable failure probabilities
+for every fixed tolerance. Borel--Cantelli and a countable intersection
+prove a.s.\ uniform convergence over all widths, even to the global
+law of the given permuton. This answers Conjecture~2.2 under its
+stated definition, and does not purport to exclude generalized tiers
+with a dust component. The underlying ordered paintbox construction
+predates this use \cite{go}.
+\begin{thebibliography}{9}
+\bibitem{bevan} D.~Bevan, \emph{Independence of permutation limits at infinitely many scales}, J.\ Combin.\ Theory Ser.\ A 186 (2022), 105557.
+\href{https://arxiv.org/abs/2005.11568}{arXiv:2005.11568}.
+\bibitem{fr} V.~F\'eray and K.~Rivera-Lopez, \emph{The permuton limit of random recursive separable permutations}.
+\href{https://doi.org/10.5802/cml.92}{doi:10.5802/cml.92}.
+\bibitem{go} A.~Gnedin and G.~Olshanski, \emph{Coherent permutations with descent statistic and the boundary problem for the graph of zigzag diagrams}, IMRN (2006), 51968.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+
