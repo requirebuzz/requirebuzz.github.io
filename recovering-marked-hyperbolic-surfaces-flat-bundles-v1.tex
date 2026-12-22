@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\GL}{\mathrm{GL}}
+\title{Recovering marked hyperbolic surfaces and flat bundles from finitely many twists}
+\author{requirebuzz}
+\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider the simultaneous recovery of a marked closed hyperbolic surface and an unknown flat unitary bundle from the spectra of its connection Laplacian twisted by fixed probes. On a prescribed compact set of marked metrics, a single finite-image unitary probe and a uniform finite initial segment of its spectrum suffice. On the entire Teichm\"uller space, a fixed collection of at most \(4gn^2+1\) rank-\(5n\) unitary probes suffices when their full labelled spectra are available, where \(g\) is the genus and \(n\) the rank of the unknown bundle. No simple-length-spectrum or irreducibility assumption is needed. A finite family of finite-image probes cannot distinguish all markings, even for a fixed underlying unmarked surface and a trivial unknown bundle.
+\end{abstract}
+
+\section{Setting and spectral shell coefficients}
+Fix a closed connected oriented surface \(S\) of genus \(g\ge 2\), put \(\Gamma=\pi_1(S)\), and use markings up to isotopy. A pair \((h,\rho)\) consists of a marked hyperbolic metric and a homomorphism \(\rho:\Gamma\to U(n)\). We ask for uniqueness up to a marking-preserving isometry of the metrics and unitary conjugacy of the representations. All spectra include zero and are counted with multiplicity. For an oriented nonidentity conjugacy class \(v\), write \(\ell_h(v)\) for its length and \(k(v)\) for its exponent relative to the unique oriented primitive root. Unique roots follow since the centralizer of any nonidentity element is infinite cyclic: conjugate the torsion-free cocompact group into \(\mathrm{PSL}_2(\mathbb R)\) and restrict the centralizer to translations on the element's axis.
+
+For a fixed unitary probe \(\sigma\) and positive length \(t\), the trace formula for the scalar connection Laplacian with unitary twist \cite[Theorem 3.7.1, weight zero]{BFS} determines
+\[
+ \sum_{\ell_h(v)=t}\frac{\Tr\rho(v)\Tr\sigma(v)}{k(v)}.
+ \tag{1}\label{eq:shell}
+\]
+Indeed this is the coefficient at \(t\) on the geometric side after division by the common positive factor \(t/(2\sinh(t/2))\), up to the same Fourier convention for both metrics. The sum uses oriented classes, including inverse classes. There are finitely many such classes of bounded length. For example, conjugate each class to have its axis meet a fixed compact fundamental region and then use properness to bound the number of representatives of bounded displacement. To compare two spectra, an even smooth Fourier test supported in sufficiently small neighbourhoods of \(t,-t\) isolates the length from both lists; choosing such a compactly supported Fourier test gives the required holomorphy and decay on the spectral side. The identity contribution is known from genus and the twisted rank. Missing shells are interpreted as zero.
+
+If \(B\) is an invertible \(n\)-by-\(n\) matrix, some \(\Tr B^k\), \(1\le k\le n\), is nonzero: otherwise Newton's identities force every elementary symmetric function of its eigenvalues, including the determinant, to vanish. We use this observation to detect a length even when the trace of its primitive class vanishes.
+
+\section{Compact families and finite-image probes}
+\begin{lemma}\label{lem:finitewords}
+For two \(m\)-dimensional complex representations of a finitely generated group, equality of traces of all words of length at most \(2m^2-1\) implies equality of their characters.
+\end{lemma}
+\begin{proof}
+In the algebra of two \(m\)-by-\(m\) diagonal blocks, let \(L_j\) be the span of their simultaneous word evaluations through length \(j\) in a fixed finite symmetric generating set. It starts with dimension \(1\) and has dimension at most \(2m^2\). As soon as consecutive spaces coincide, the smaller space is stable by right multiplication by every generator and thus contains all word evaluations. Therefore \(L_{2m^2-1}\) contains all words. The difference of traces is a linear functional on this space.
+\end{proof}
+
+\begin{lemma}\label{lem:compactfull}
+For any compact set \(K\) of marked metrics there exists one finite quotient \(q:\Gamma\to Q\) such that the labelled full spectra for the probes \(\{\tau\circ q:\tau\in\Irr(Q)\}\) identify \((h,\rho)\) on \(K\times\Hom(\Gamma,U(n))\).
+\end{lemma}
+\begin{proof}
+Let \(W\) be the nonidentity classes of words of length at most \(\max(17,2n^2-1)\), and \(L=n\max_{h\in K,w\in W}\ell_h(w)\). The empty-family case is vacuous. The set \(\mathcal B\) of all classes of length at most \(L\) at some metric in \(K\) is finite: locally the marked metrics admit continuously varying representatives and hence locally uniform bilipschitz bounds relative to a reference metric. Compactness makes the bound uniform, reducing finiteness to the bounded-length assertion above. Conjugacy separability of closed surface groups \cite{Wilton} gives a finite quotient separating each distinct pair of classes in \(\mathcal B\); take the image of their product. For every \(0<t\le L\), the irreducible character table of \(Q\), which is invertible over \(\mathbb C\), recovers each individual shell coefficient after extending it by zero at the other conjugacy classes of \(Q\). The independence here uses the complex characters, not just real characters. The columns of an inverse pair need not merge: a complex probe is allowed even though the total shell coefficient is real.
+
+For each \(w\in W\) choose \(1\le k\le n\) with \(\Tr\rho(w^k)\ne0\). Its coefficient at \(k\ell_h(w)\le L\) is nonzero, forcing the same length for that class at any pair with equal data. Hence the lengths on \(W\) match. For the three-dimensional adjoint representations of the two Fuchsian holonomies, the character at \(w\) equals \(1+2\cosh \ell_h(w)\). Lemma~\ref{lem:finitewords} now gives agreement of the entire marked length spectra, so Otal's rigidity theorem \cite{Otal} identifies the metrics. At those metrics the same recovered coefficients give equality of the traces on \(W\); the lemma gives full character equality. For unitary representations this gives unitary equivalence, by viewing both representations as continuous representations of the compact closure of their joint image and applying the compact-group character theorem.
+\end{proof}
+
+\begin{theorem}\label{thm:compact}
+On any prescribed compact \(K\), for every \(n\ge1\) there exist one finite-image unitary probe \(\sigma\) and an integer \(T\) such that the first \(T\) eigenvalues of the \(\rho\otimes\sigma\) connection Laplacian determine \((h,\rho)\).
+\end{theorem}
+\begin{proof}
+Choose a finite union of compact coordinate boxes \(D\) in Teichm\"uller space whose interior contains \(K\), and apply Lemma~\ref{lem:compactfull} on \(D\). We first find a fixed finite prefix for each member of that labelled family.
+
+\emph{Local analyticity.} Marked hyperbolic metrics can locally be represented by a real analytic family of smooth metrics. One construction takes local Beltrami coordinates, builds a representative in each conformal class, and solves the curvature equation for the conformal factor. In these coordinates the linearization at curvature \(-1\) is the nonnegative scalar Laplacian plus \(2\), hence invertible; the analytic implicit function theorem applies in H\"older spaces, with elliptic regularity giving the smooth coefficients. Only finitely many coefficient norms, sufficient for \(H^2\to L^2\), are needed below.
+
+The representation parameter set is a real algebraic subset of \(U(n)^{2g}\). Even at its singular points, the twisted operators embed locally into a real analytic self-adjoint family on a fixed Hilbert space with common \(H^2\) domain. Here are details. Take a finite good cover with local flat frames and smooth real functions \(\chi_i\) supported in the corresponding open sets, with \(\sum_i\chi_i^2=1\). Write \(G_{ij}\) for the transition matrices for the chosen twist. On overlaps these are evaluations of fixed group words. On the representation locus, the block matrix \(P_{ij}=\chi_i\chi_jG_{ij}\) is an orthogonal projection into a common trivial bundle, and its image with connection \(P\,d\) is the given flat bundle: in frame \(j\), the columns of the isometric embedding have blocks \(\chi_iG_{ij}\), whose connection form is \(\sum_i\chi_i\,d\chi_i=0\). Off the locus choose the upper triangular word evaluations and use their adjoints below the diagonal, retaining the diagonal \(\chi_i^2 I\). The resulting self-adjoint matrix is real analytic in the ambient parameter near the base point. Its spectrum at every point of the surface is uniformly close to that of the base projection, so the contour projection around \(1\) extends the bundle analytically in the smooth coefficient norms. The unitary from polar decomposition identifying nearby projection ranges with the base range, followed by the usual square root of the volume density ratio, returns the operators to the fixed space. The extension uses a metric connection, so the real-parameter family is self-adjoint, elliptic and nonnegative with compact resolvent. Its coefficients are analytic \(H^2\to L^2\). In particular ordered eigenvalues are continuous by min--max and uniform local form comparison.
+
+\emph{Finite determination.} The argument adapts the analytic finite-determination principle of Chang and DeTurck \cite{ChangDeTurck}. Take a pair of parameters in \(K\times\Hom(\Gamma,U(n))\) with identical full labelled data. For each probe and each isolated eigenvalue cluster at the pair, the differences of coefficients of the two cluster characteristic polynomials are analytic germs; use the Riesz spectral projections to form the finite-dimensional restrictions. The ideal generated by all those germs in the real analytic local ring is finitely generated by a subset of those germs. Matching prefixes through the ends of the selected clusters forces those finite generators to vanish in a sufficiently small neighbourhood, by continuity and the gaps bounding each selected cluster.
+
+Suppose there were arbitrarily nearby inequivalent pairs with these generators zero. This locus is locally semianalytic: the two parameters belong to the representation loci, while inequivalence is a metric coordinate inequality or a difference of one of the finitely many traces in Lemma~\ref{lem:finitewords}. For this argument use the ambient open neighbourhood in the interior of \(D\), not the possibly non-semianalytic set \(K\). Real analytic curve selection gives an analytic arc through the base pair lying in the inequivalent zero locus for all small positive parameter values. Each cluster coefficient difference vanishes on its own germ of that arc because it belongs to the ideal. Apply the one-parameter Rellich theorem to the two operator curves on one common real interval through zero \cite[Theorem (A)]{KM}; both have compact resolvent and common domain. Their eigenvalues can be enumerated by analytic branches there. At any base cluster the characteristic polynomials agree as germs; the lists of branches therefore agree as germs up to a permutation, since \(\mathbb R\{s\}\) is an integral domain and linear factors can be matched and cancelled there. Each matched branch agrees throughout the common interval by analyticity. The branches enumerate all eigenvalues, so full labelled data agree on the positive arc, contradicting Lemma~\ref{lem:compactfull}. This does not assume one common radius for high-frequency Riesz clusters. Pairs with different full data are distinguished in a neighbourhood by one differing finite index. Compactness of the whole pair space gives, from the finite subcover of these neighbourhoods, a single prefix length \(J\) for all probes on \(K\).
+
+\emph{Packing the labels into one probe.} Let \(E\) exceed the maximum of all the \(J\)th eigenvalues on the compact parameter space, and let \(M\) be a uniform upper bound on the number at most \(E\) for any probe. Such a bound follows from pointwise compact resolvent, continuity of each ordered eigenvalue, and a finite neighbourhood cover. Index the \(r\) probes by \(i=0,\dots,r-1\), choose an integer \(b>M\), and take the direct sum containing \(b^i\) copies of probe \(i\). It is a finite-image representation. For each distinct eigenvalue \(\nu\le E\) its new multiplicity is \(\sum_i b^i m_i(\nu)\), and the multiplicities \(m_i(\nu)\le M\) are recovered as base-\(b\) digits. The first \(T=M\sum_i b^i\) ordered eigenvalues contain all multiplicities up to \(E\), so they recover every required labelled prefix.
+\end{proof}
+
+\section{The full Teichm\"uller space}
+\begin{theorem}\label{thm:global}
+Fix \(g\ge2\) and \(n\ge1\). There exist \(N=4gn^2+1\) fixed probes \(\sigma_1,\dots,\sigma_N:\Gamma\to U(5n)\) such that their labelled full spectra determine \((h,\rho)\) on the entire Teichm\"uller space.
+\end{theorem}
+
+For an inverse-symmetric finite set \(A\) of oriented nonidentity conjugacy classes, and another such set \(A'\), define
+\[
+ D(f)=\sum_{v\in A}\frac{\Tr\rho(v)f(v)}{k(v)}
+ -\sum_{v\in A'}\frac{\Tr\rho'(v)f(v)}{k(v)}.
+ \tag{2}\label{eq:D}
+\]
+For actual shells this is the difference of \eqref{eq:shell} at a common \(t\). 
+Write \(m=5n\) and \(V=\Hom(\Gamma,\GL_m(\mathbb C))\).
+
+\begin{lemma}\label{lem:sample}
+A fixed \(N\)-tuple of rank-\(m\) unitary probes can be chosen so that for every \(A,A',\rho,\rho'\) in \eqref{eq:D}, vanishing on their \(N\) characters implies vanishing on every character from \(V\).
+\end{lemma}
+\begin{proof}
+By Rapinchuk, Benyash-Krivetz and Chernousov \cite[Theorem 1]{RBKC}, \(V\) is irreducible of complex dimension \(d=(2g-1)m^2+1\). Its unitary locus contains a connected smooth semialgebraic patch \(P_0\) of real dimension \(d\), which is Zariski dense in \(V\). To see this, use surface generators \(a_i,b_i\) with the product-of-commutators relation. Put each \(b_i=I\), take \(a_1\) diagonal with distinct unit-modulus entries and \(a_2\) a cyclic permutation matrix, and put all remaining \(a_i=I\). The derivative in the \(b_i\) variables has image \(\sum_i(\operatorname{Ad}a_i-I)\mathfrak u(m)=\mathfrak{su}(m)\): its orthogonal complement under the invariant real inner product is the common centralizer, exactly the scalars in \(\mathfrak u(m)\). The same holds after complexification. Thus the point is smooth on both loci. The unitary patch is an open fragment of the fixed real form for the antiholomorphic involution \(B\mapsto(B^\ast)^{-1}\) in each coordinate. A regular function vanishing there vanishes first on a complex neighbourhood by uniqueness on a maximal totally real analytic submanifold, then on all of the irreducible variety.
+
+Fix \(A,A'\). For a pair \(\rho,\rho'\), let \(F(\alpha)=D(\Tr\alpha)\) on \(V\), a regular function, since products with inverses are regular on \(\GL_m\). If \(F\) is not identically zero on \(V\), it does not vanish identically on \(P_0\); its zero set there has dimension at most \(d-1\). The incidence of pairs \(\rho,\rho'\) with \(F\not\equiv0\) and \(N\) selected zeros in \(P_0\) is semialgebraic. In particular nonvanishing is expressed by the existence of a point in \(P_0\) where a real or imaginary component is nonzero, and elimination of this quantifier preserves semialgebraicity. The space of pairs of unknown representations has real dimension at most \(4gn^2\), by inclusion in two copies of \(U(n)^{2g}\). The image of the bad incidence in \(P_0^N\) thus has dimension at most \(4gn^2+N(d-1)<Nd\), hence zero measure. There are countably many finite shell pairs \(A,A'\), irrespective of how the metrics vary. Avoid their countable union of bad sets.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+Given equal labelled spectra for the sampled probes, for each \(t>0\) interpret \eqref{eq:D} using the length-\(t\) shells of the two metrics. Equation~\eqref{eq:shell} and Lemma~\ref{lem:sample} show that \(D\) vanishes on all rank-\(m\) complex characters. It vanishes on the constant character \(1\) by taking \(m\) trivial summands, so trivial padding gives the same conclusion for every smaller rank.
+
+Let \(a(v)=1+2\cosh\ell_h(v)\) and \(c=1+2\cosh t\). For the holonomy of \(h\), let \(\chi_2,\chi_4\) be the characters of the second and fourth symmetric powers of the defining two-dimensional representation. These even powers descend to \(\mathrm{PSL}_2\), so no choice of lift is required. We have \(a=\chi_2\), and the Clebsch--Gordan identity gives
+\[
+ (a-c)^2=\chi_4+(1-2c)\chi_2+(1+c^2)1.
+\]
+After multiplication by \(\Tr\overline{\rho'}\), each term is a multiple of a character of rank at most \(5n\). Hence
+\[
+ 0=D\big(\Tr\overline{\rho'}(a-c)^2\big)
+   =-\sum_{v\in A'}\frac{|\Tr\rho'(v)|^2(a(v)-c)^2}{k(v)}.
+\]
+The \(A\) summands vanish because \(\ell_h(v)=t\). All remaining squared quantities are nonnegative. Thus any class of length \(t\) for \(h'\) with nonzero \(\rho'\)-trace also has length \(t\) for \(h\). For arbitrary \(w\ne1\), apply this to a power \(1\le k\le n\) having nonzero trace and divide the resulting length equality by \(k\). Otal's theorem gives equality of the marked metrics. Now \(A=A'\); applying \(D\) to \(\Tr\bar\rho-\Tr\overline{\rho'}\) shows \(\sum_{v\in A}|\Tr\rho(v)-\Tr\rho'(v)|^2/k(v)=0\). This proves equality of characters and, as above, unitary conjugacy.
+\end{proof}
+
+\begin{theorem}[Finite-image obstruction]
+No fixed finite family of finite-image probes determines the marking globally, even if the unknown bundle is trivial and all the labelled full spectra are observed.
+\end{theorem}
+\begin{proof}
+Factor the probes through a common finite quotient \(q:\Gamma\to Q\). A representative automorphism of a Dehn twist about a nonseparating simple curve permutes the finite set \(\Hom(\Gamma,Q)\) by precomposition. Some positive power fixes \(q\), thus fixes all probes. Such a power has infinite order in the mapping class group and cannot stabilise a marked metric, whose stabiliser is finite. Pullback by that power matches the twisted Laplacians for the original and new markings when the unknown representation is trivial. These two metrics represent the same unmarked surface.
+\end{proof}
+
+\section{Scope}
+The compact result has no stated effective bound for \(T\) or the rank of the single probe. The global result has bounded probe rank but uses full spectra; the finite determination argument still gives a finite prefix on each prescribed compact set, not one uniform prefix on the entire space. We do not assert a general variable-curvature result or recovery from unlabelled spectra of the global multi-probe family. Finite spectral determination in analytic metric families is classical \cite{ChangDeTurck,BuserCourtois}; finite twist comparisons with common-cover hypotheses and related open problems are discussed by Cornelissen and Peyerimhoff \cite{CP}. The two theorems above combine finite determination with joint marked-metric and flat-holonomy recovery; the global argument uses bounded-rank unitary probe sampling and the positive character-square identity.
+
+\begin{thebibliography}{9}
+\bibitem{BFS} L. B\'enard, J. Frahm and P. Spilioti, The twisted Ruelle zeta function on compact hyperbolic orbisurfaces and Reidemeister--Turaev torsion, \emph{J. \'Ec. polytech. Math.} 10 (2023), 1391--1439.
+\bibitem{Wilton} H. Wilton, Virtual retractions, conjugacy separability and omnipotence, \emph{J. Algebra} 323 (2010), 323--335.
+\bibitem{Otal} J.-P. Otal, Le spectre marqu\'e des longueurs des surfaces \`a courbure n\'egative, \emph{Ann. of Math.} 131 (1990), 151--162.
+\bibitem{ChangDeTurck} P.-K. Chang and D. DeTurck, On hearing the shape of a triangle, \emph{Proc. Amer. Math. Soc.} 105 (1989), 1033--1038, \href{https://doi.org/10.2307/2047071}{doi:10.2307/2047071}.
+\bibitem{KM} A. Kriegl and P. W. Michor, Differentiable perturbation of unbounded operators, \emph{Math. Ann.} 327 (2003), 191--201.
+\bibitem{RBKC} A. S. Rapinchuk, V. V. Benyash-Krivetz and V. I. Chernousov, Representation varieties of the fundamental groups of compact orientable surfaces, \emph{Israel J. Math.} 93 (1996), 29--71.
+\bibitem{BuserCourtois} P. Buser and G. Courtois, Finite parts of the spectrum of a Riemann surface, \href{https://graphsearch.epfl.ch/en/publication/c746ccfa-e5f5-4ee4-8d49-99ae48b041ee}{bibliographic record}.
+\bibitem{CP} G. Cornelissen and N. Peyerimhoff, \emph{Twisted Isospectrality, Homological Wideness, and Isometry}, Springer, 2023, \S12.2.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

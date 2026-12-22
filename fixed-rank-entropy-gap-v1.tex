@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage[a4paper,margin=28mm]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{A fixed-rank entropy gap for closure systems}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer \(R\ge2\) and \(t\ge1\) we construct an explicit finite closure system with rank and Shannon relaxation both equal to \(R\), but with almost-entropic exponent at most \(1+R(23/24)^t\). This proves Conjecture 11.10 of Kupavskii and Terekhov. The construction combines an exact multiplicative composition with a tuple-coordinate extension that reduces rank and nearly divides the almost-entropic exponent.
+\end{abstract}
+\section{Definitions and result}
+A closure system \(\mathcal M\) on a finite set \(U\) is an intersection-closed family containing \(U\). Its rank is the minimum size of a set whose closure is \(U\). Let \(m(n,\mathcal M)\) denote the largest size of a family in \([n]^U\) in which each equality set of two distinct words belongs to \(\mathcal M\). The logarithmic exponent is \(\alpha(\mathcal M)=\lim_{n\to\infty}\log_n m(n,\mathcal M)\).
+A compatible \(1\)-polymatroid is a normalized, monotone, submodular set function \(f\) with singleton values at most \(1\) and \(f(\cl(A))=f(A)\). The maximum of \(f(U)\) is \(\rho(\mathcal M)\). Restricting to the closed cone of almost-entropic functions gives \(\eta(\mathcal M)\). These maxima exist by compactness. Kupavskii and Terekhov \cite[Corollary 6.5]{KT} prove \(\alpha=\eta\). Also \(\rho\le\rk\), by subadditivity on a generating set. If the rank is positive, one obtains \(n\) valid words by putting the same symbol in all coordinates outside \(\cl(\varnothing)\), and a fixed symbol in the remaining coordinates. Thus \(\alpha\ge1\).
+\begin{theorem}\label{thm:main}
+For integers \(R\ge2\) and \(t\ge1\), there is an explicit closure system \(\mathcal K_{R,t}\) on \(R8^t+\binom{R8^t}{4^t}\) coordinates for which
+\[
+\rk(\mathcal K_{R,t})=\rho(\mathcal K_{R,t})=R,\qquad
+1\le\eta(\mathcal K_{R,t})=\alpha(\mathcal K_{R,t})
+\le 1+R(23/24)^t.
+\]
+Consequently, with \(\chi=\log_4(24/23)>0\), every fixed real \(\rho_0\ge1\) satisfies
+\[
+1\le \eta_\rho(k,\rho_0)\le
+1+O_{\rho_0}\bigl((\log\log k/\log k)^\chi\bigr)
+\quad(k\to\infty).
+\]
+Here \(\eta_\rho(k,\rho_0)\) is the minimum of \(\eta\) over systems with at most \(k\) coordinates and \(\rho\ge\rho_0\).
+\end{theorem}
+
+\section{Composition}
+For closure systems \(\mathcal M,\mathcal N\) on \(U,V\), respectively, define \(\mathcal M[\mathcal N]\) on \(U\times V\): each row \(C_i\) of a closed set \(C\) is \(\mathcal N\)-closed and the set of complete rows is \(\mathcal M\)-closed. Intersections preserve both conditions. To close a set, close each row, close the resulting set of complete rows in \(\mathcal M\), then fill those rows. The output is closed and is contained in every closed superset.
+\begin{lemma}
+Rank, \(\rho\), and \(\eta\) are multiplicative under this composition.
+\end{lemma}
+\begin{proof}
+To generate the whole product, the initially completed rows must generate \(U\), and within each such row at least \(\rk(\mathcal N)\) points are needed. Choosing minimum generating sets attains this product. The same reasoning covers rank zero.
+
+For counting, each row projection of a valid word family is an \(\mathcal N\)-family: for two distinct projected words take preimages and use the row condition. Encode the projected words in each row injectively by at most \(m(n,\mathcal N)\) labels; the agreement set of these encoded words consists of their equal rows, so is \(\mathcal M\)-closed. Conversely an optimal \(\mathcal M\)-family over that alphabet becomes a valid product family by replacing each symbol by one word of an optimal \(\mathcal N\)-family. Hence
+\[
+m(n,\mathcal M[\mathcal N])=m(m(n,\mathcal N),\mathcal M).
+\]
+Taking logarithmic exponents proves the \(\eta\) identity using \(\alpha=\eta\). If one rank is zero, the corresponding family size is identically one and the conclusion still holds.
+
+For the relaxation, restricting a compatible function on the product to a single row is \(\mathcal N\)-compatible. Restricting to unions of whole rows is \(\mathcal M\)-compatible, with singleton values at most \(d=\rho(\mathcal N)\). Scaling by \(1/d\) yields the upper bound for \(d>0\); if \(d=0\) subadditivity across the rows gives zero.
+
+For the lower bound, choose optimizers \(f,h\) on \(U,V\) respectively and put \(d=h(V)\). Define
+\[
+G(A)=\min_{B\subseteq U}\left[d f(B)+\sum_{i\notin B}h(A_i)\right].
+\]
+This function is normalized and monotone, and the choice \(B=\varnothing\) shows its singleton bound. For two input sets \(A,A'\) with minimizing subsets \(B,B'\), use \(B\cup B'\) and \(B\cap B'\) as candidates for \(A\cup A'\) and \(A\cap A'\). For a row in neither of \(B,B'\) the row cost inequality is submodularity of \(h\); for a row in just one it is monotonicity of \(h\); for a row in both it holds with zero row cost. Together with the submodularity of \(f\), this proves the required inequality for \(G\).
+
+Closing rows leaves all \(h(A_i)\) unchanged. Let \(D_0\) be the resulting complete rows. Inserting a row from \(D_0\) into \(B\) does not increase the cost, since the increase in \(df(B)\) is at most \(d\) and the removed row costs \(d\). Take a minimizer containing \(D_0\). Adding \(\cl_{\mathcal M}(D_0)\) to that minimizer leaves \(f(B)\) unchanged, by compatibility. Thus after all rows in \(\cl_{\mathcal M}(D_0)\) are filled, the new minimum is at most the old one, and monotonicity gives equality. This is compatibility of \(G\). At the whole product one may take \(B=U\) as a minimizer, giving \(G(U\times V)=df(U)\).
+\end{proof}
+
+For a direct sum on disjoint ground sets, the word count is the product of the component counts: restrictions give the upper bound, and the Cartesian product gives equality. Thus \(\alpha\) and \(\eta\) are additive. Rank is additive by independent generation, and \(\rho\) is additive by restricting to components for the upper bound and adding optimal component functions for the lower bound.
+
+\section{Tuple coordinates}
+Fix \(1\le s\le |U|\). For each \(s\)-subset \(S\) of \(U\) add one new coordinate \(y_S\). Give \(y_S\) support \(S\), and an old coordinate \(u\) support \(\{u\}\). Lift each old closed set to the set of all coordinates whose supports it contains. The resulting closure system is \(T_s(\mathcal M)\); to close a set of coordinates, take the union of their supports, close it in \(\mathcal M\), then lift.
+\begin{lemma}\label{lem:tuple}
+For \(T=T_s(\mathcal M)\),
+\[
+\rk(T)=\left\lceil\rk(\mathcal M)/s\right\rceil,\quad
+\rho(T)\ge\rho(\mathcal M)/s,\quad
+\eta(T)\le 1+\eta(\mathcal M)/s .
+\]
+\end{lemma}
+\begin{proof}
+Each support has size at most \(s\), giving the rank lower bound. Split an old minimum generating set into groups of at most \(s\) and pad the final group to size \(s\) within \(U\). The corresponding new coordinates generate the lift. An old compatible optimizer \(f\) for \(\rho\) defines a compatible function on new coordinate sets by taking \(1/s\) of its value on the union of supports. The support of a union is a union, while the support of an intersection is contained in the intersection of supports. Hence submodularity follows from monotonicity and submodularity of \(f\). Each singleton costs at most one, proving the second claim.
+
+For the last claim take an almost-entropic feasible function for \(T\) and restrict it to the old ground set, obtaining \(g\). Its full value is \(g(U)\), since \(U\) generates the lift. The restriction is compatible with \(\mathcal M\). The set \(S\) and \(\{y_S\}\) have the same closure, so \(g(S)\le1\) for every \(s\)-subset. Greedily choose \(s\) points into \(A\), each with maximum marginal increment. By submodularity the increments are nonincreasing, and sum to \(g(A)\le1\). Every remaining singleton has increment at most \(1/s\) conditional on \(A\). Thus \(u(B)=g(A\cup B)-g(A)\) has singleton values at most \(1/s\), and is compatible since \(\cl(A\cup B)=\cl(A\cup\cl(B))\). It is almost entropic: on entropy vectors this linear transformation is the average of the entropy vectors conditional on each value of the tuple on \(A\), and the almost-entropic cone is convex and closed. Scaling \(u\) by \(s\) gives a feasible function for \(\eta(\mathcal M)\); hence \(g(U)=g(A)+u(U)\le1+\eta(\mathcal M)/s\).
+\end{proof}
+
+\section{A quantitative seed}
+Partition eight elements into pairs \(A,B,C,D\). Let the bases be all four-element subsets except the five unions of two pairs other than \(AB\). Two excluded sets intersect in at most two elements. In an exchange between bases, all candidate replacements share three elements, so at most one is excluded; if there is only one candidate it equals the second base. The basis exchange axiom therefore holds. Every three-element set extends to a basis and every five-element set contains one, by the same intersection property. This is the V\'amos matroid; let \(\mathcal V\) be its flats. Then \(\rho(\mathcal V)=\rk(\mathcal V)=4\), since its rank function is feasible.
+
+For a compatible almost-entropic \(1\)-polymatroid \(g\), put \(e=4-g(U)\) and \(d_X=\rk_{\mathcal V}(X)-g(X)\), where the rank on sets is the matroid rank. Every \(d_X\ge0\) by choosing a basis of \(X\). If \(Y\) extends \(X\) by one rank, then a single point suffices to generate \(Y\) over \(X\), implying \(d_Y\ge d_X\).
+
+Apply the Zhang--Yeung inequality to the four pair-tuples \cite[Theorem 1]{DFZ}. Its nonnegative slack is
+\[
+L=I(A;B)+I(A;CD)+3I(C;D\mid A)+I(C;D\mid B)-2I(C;D).
+\]
+It remains valid on almost-entropic vectors by linearity and continuity. As \(AB,ACD,BCD\) span, expansion gives
+\begin{multline*}
+L=-g(A)-6g(U)+3g(CD)+3g(AC)+3g(AD)\\
+{}+g(BC)+g(BD)-2g(C)-2g(D).
+\end{multline*}
+At the rank function this equals \(-1\); consequently
+\begin{multline*}
+L+1=d_A+6e+2d_C+2d_D-3d_{CD}\\
+{}-3d_{AC}-3d_{AD}-d_{BC}-d_{BD}\le6e.
+\end{multline*}
+Indeed \(d_{AC}\ge\max(d_A,d_C)\) and \(d_{AD}\ge d_D\) by the rank-one extension observation. Thus \(e\ge1/6\) and \(\eta(\mathcal V)\le23/6\).
+
+\section{Amplification}
+The \(t\)-fold iterated composition of \(\mathcal V\) has \(8^t\) coordinates, rank and relaxation \(4^t\), and almost-entropic exponent at most \((23/6)^t\). Take \(R\) copies in direct sum and apply Lemma~\ref{lem:tuple} with \(s=4^t\). The rank is \(R\) and the relaxation is at least \(R\), so equals \(R\). The almost-entropic bound and the coordinate count are exactly those of Theorem~\ref{thm:main}.
+
+For fixed \(R\), the logarithm of the coordinate count is bounded by \(C_R t4^t\). Choose the largest \(t\) with \(C_R t4^t\le\log k\). Then \(t=O_R(\log\log k)\) and maximality gives \(4^t\gg_R \log k/\log\log k\). Since \((23/24)^t=(4^t)^{-\chi}\), this gives the rate in Theorem~\ref{thm:main} on taking \(R=\max(2,\lceil\rho_0\rceil)\). All feasible systems then have positive rank and exponent at least one. This proves \cite[Conjecture 11.10]{KT} for every real threshold \(\rho_0\ge1\). The argument does not address the positive rank-density requirement in their Conjecture 11.9.
+
+\begin{thebibliography}{9}
+\bibitem{KT} A.~Kupavskii and N.~Terekhov.
+Almost entropic matroids and \((k,L)\)-systems.
+\href{https://arxiv.org/abs/2610.27892v1}{arXiv:2610.27892v1}, 2026.
+\bibitem{DFZ} R.~Dougherty, C.~Freiling, and K.~Zeger.
+Non-Shannon information inequalities in four random variables.
+\href{https://arxiv.org/abs/1104.3602}{arXiv:1104.3602}, 2011.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

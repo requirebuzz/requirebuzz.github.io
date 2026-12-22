@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\dist}{\mathcal T}
+\title{Exponential error bounds for discrete entropy power\\ and stability of sorted mass profiles}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independent discrete variables in a torsion-free abelian group, we sharpen the high-entropy half-bit lower bound for the entropy of their sum: at maximum input entropy \(M\), the error is \(O((1+M)2^{-2M})\). In the additive group of an odd prime field, there is an additional \(O(2^{-K/2})\) error, where \(K=\log_2 p-M\). Near equality forces both sorted mass profiles, after common entropy normalization, to converge in \(L^1\) to a fixed Gaussian, without moments or log-concavity. The stability conclusion concerns sorted masses, not their original locations.
+\end{abstract}
+
+\section{Statement}
+All logarithms are base two. We write \(H\) for Shannon entropy, \(h\) for differential entropy, and \(h_2\) for binary entropy. For a probability mass function \(p\), write \(p_j\) for its masses in decreasing order, padded by zeros if needed. Its profile is the even, decreasing density on \(\R\) equal to \(p_j\) when \((j-1)/2<|x|\le j/2\). In particular \(h(F)=H(p)\) for this profile \(F\).
+
+\begin{theorem}\label{main}
+For independent discrete \(X,Y\) of finite entropy, set
+\[
+ M=\max\{H(X),H(Y)\},\quad
+ D=H(X+Y)-\tfrac12(H(X)+H(Y)),\quad
+ \ee(M)=(1+M)2^{-2M}.
+\]
+If the variables belong to a torsion-free abelian group, \(D\ge \tfrac12-C\ee(M)\), for an absolute constant \(C\). In the additive group of an odd prime field, the bound is \(D\ge\tfrac12-C(\ee(M)+2^{-K/2})\) for \(K=\log p-M\ge20\).
+In either setting, along a sequence with \(M\to\infty\) and \(D\to\tfrac12\) (and \(K\to\infty\) in the prime case), \(H(X)-H(Y)\to0\). Both profiles, under the dilation \(F\mapsto 2^M F(2^M\,\cdot)\), converge in \(L^1\) to the centered Gaussian with variance \((2\pi e)^{-1}\).
+\end{theorem}
+
+Wang \cite{wang} obtained the same half-bit limit with torsion-free error \(O(1/M)\) and prime-field error \(O(1/M+(\log K)/K)\). Exponential error terms were already available under log-concavity for i.i.d.\ integer inputs \cite{gav}; Liu \cite{liu} obtained the asymptotically sharp sequential increment for any fixed number of i.i.d.\ inputs in torsion-free groups. Neither is the arbitrary two-law quantitative estimate stated here. We retain the initial entropy-trimming idea but use parity-aligned comparison and a second-order entropy cost for smoothing. Our inverse result differs from the quantitative KL bounds on the original lattice for log-concave, almost-isotropic extensions in \cite{efgk-lattice}. Nor do we claim a new general continuous stability theorem: the continuum step has the stronger precedent \cite[Theorem 1.4]{efgk}, and we give an elementary specialized proof. Neither the rates nor the constant \(C\) are claimed optimal.
+
+\section{Parity-aligned smoothing}
+\begin{lemma}\label{smoothing}
+For finitely supported inputs on a torsion-free abelian group, or inputs on \(\F_p\) each supported on at most \(\lfloor(p-1)/2\rfloor\) points, let \(F,G\) be the profiles and \(a,b\) the largest respective masses. Then
+\[
+ H(X+Y)\ge h(F*G)-Cab(1+\log(1/\max(a,b))).
+\]
+\end{lemma}
+
+\begin{proof}
+For finite supports in a torsion-free abelian group their generated subgroup is free abelian of finite rank. An integer linear functional avoiding the finitely many collision hyperplanes is injective on the union of the supports and their sumset. Thus it preserves all three entropies and both sorted profiles. For finite integer inputs, reduction modulo a sufficiently large odd prime has the same properties and permits the small-support rearrangement below.
+
+Put \(w_m=m(p_m-p_{m+1})\), and define \(v_n\) for the other input. Summation by parts shows that these are probability weights and \(\sum_m w_m/m=a,\ \sum_n v_n/n=b\). If \(U_m\) is the continuous uniform density on \([-m/2,m/2]\), then \(F=\sum_m w_m U_m\), with the analogous formula for \(G\). Denote \(c_{mn}=U_m*U_n\).
+
+The odd/even layer expansion in Madiman--Wang--Woo \cite[Theorems 3.3--3.4, Corollary 3.7]{mww} gives \(H(X+Y)\ge H(s)\) where \(s=\sum_{m,n}w_mv_ns_{mn}\). In Corollary 3.7 the first input uses the positive order when the second layer is odd, and the negative order when the second layer is even; the second input uses the positive order for its even layer. Thus \(s_{mn}\) is a sum of two uniform interval laws centered at \(0\) for equal parity or \(1/2\) otherwise. Supports fit in the centered representatives, so modular and integer convolutions of these layers coincide. Counts of the intersection of interval translates give
+\[
+ s_{mn}(k)=c_{mn}(k-c),\qquad c\in\{0,1/2\}
+\]
+with \(c\) the corresponding center. The continuous \(c_{mn}\) is trapezoidal, with slopes \(0,\pm1/(mn)\); its breakpoints are integers for equal parity and half-integers otherwise.
+
+Write \(s_e,s_o\) for the equal- and opposite-parity contributions. Let \(Rf(k)=f(-k)\), \(\tau f(k)=f(k-1)\), and \(u=(\delta_{-1}+6\delta_0+\delta_1)/8\); here \(\delta_j\) is a unit point mass at \(j\). The mass \(B(k)\) of \(F*G\) on \([k-1/2,k+1/2]\) follows by integration on half-cells (equal parity) or full cells (opposite parity):
+\[
+ B=u*s_e+t_o,\quad
+ t_o=\tfrac12(s_o+\tau^{-1}s_o)=\tfrac12(s_o+Rs_o),\quad
+ s'=\tfrac12(s+Rs)=s_e+t_o.
+\]
+All of \(s_e,t_o,u\) are symmetric unimodal. Convolution preserves this property, as follows by decomposing each into nonnegative combinations of indicators of centered intervals and counting intersections. The mass of \(t_o\) on a centered interval is maximal among translates of that interval. It follows that the central odd prefixes of \(B\) dominate those of \(u*s'\); even sorted prefixes are the averages of their adjacent odd ones. Therefore \(B\) majorizes \(u*s'\); Jensen on each unit cell and entropy Schur concavity give \(h(F*G)\le H(B)\le H(u*s')\).
+
+For laws \(P,Q\) write
+\[
+ \dist(P,Q)=\sum_k\frac{(P(k)-Q(k))^2}{P(k)+Q(k)}
+\]
+with \(0/0=0\). This is jointly convex by Cauchy--Schwarz. The squared Hellinger distance, defined as \(\sum_k(\sqrt{P(k)}-\sqrt{Q(k)})^2\), lies between \(\dist(P,Q)/2\) and \(\dist(P,Q)\). The triangle inequality consequently gives \(\dist(P,\tau^2P)\le8\dist(P,\tau P)\). For \(V=\sum_i\lambda_iP_i\) with all nonzero weights at least \(1/8\), the entropy of mixing satisfies
+\begin{align*}
+ H(V)-\sum_i\lambda_i H(P_i)
+ &=\sum_i\lambda_i D_{\rm KL}(P_i\Vert V)\\
+ &\le C\sum_{i,j}\lambda_i\lambda_j\dist(P_i,P_j).
+\end{align*}
+Indeed, KL is bounded by \((\log e)\sum(P_i-V)^2/V\); Jensen splits the square into pairwise differences and \(V\ge(P_i+P_j)/8\) for \(i\ne j\).
+
+Apply this to the reflection mixture defining \(s'\) and the three shifts defining \(u*s'\). Reflection fixes the equal-parity layers and shifts opposite-parity layers by one. For the shifts of \(s'\), pairwise displacement is at most two, so joint convexity, reflection and translation invariance yield
+\[
+ H(u*s')-H(s)\le C\sum_{m,n}w_mv_n\dist(s_{mn},\tau s_{mn}).
+\]
+A layer has ascending counts \(1,\ldots,\min(m,n)\), then a plateau and a reverse ramp. Each adjacent count pair \((r-1,r)\), including the outside transition, occurs twice. Consequently
+\[
+ \dist(s_{mn},\tau s_{mn})
+ =\frac{2}{mn}\sum_{r=1}^{\min(m,n)}(2r-1)^{-1}
+ \le \frac{C(1+\log\min(m,n))}{mn}.
+\]
+Tilt the length laws by \(1/m\) and \(1/n\), with normalizers \(a,b\). The tilted means are \(1/a,1/b\), whence Jensen bounds the tilted mean of \(\log\min(m,n)\) by \(\log\min(1/a,1/b)\). This completes the estimate.
+\end{proof}
+
+The continuous entropy power inequality then gives
+\begin{equation}\label{power}
+ D\ge\tfrac12+\phi(H(X)-H(Y))-Cab(1+\log(1/\max(a,b))),
+ \qquad \phi(z)=\tfrac12\log\cosh((\ln 2)z).
+\end{equation}
+Indeed \(2^{2h(F)}+2^{2h(G)}=2\cdot 2^{h(F)+h(G)}\cosh((\ln 2)(h(F)-h(G)))\).
+
+\section{Trimming heavy atoms}
+It suffices to assume \(D\le1\), so both inputs have entropy in \([M-2,M]\), and the increment over either is at most \(2\) by \(H(X+Y)\ge\max(H(X),H(Y))\). Fix \(\kappa=32\); the bounded range \(M\le \kappa+1\) can be absorbed in \(C\). Remove from \(X\) atoms of weight exceeding \(2^{\kappa-M}\), obtaining heavy mass \(r\), heavy conditional law \(B_X\), and good conditional law \(G_X\). Use \(s,B_Y,G_Y\) for \(Y\). A zero-mass branch is omitted. The heavy law satisfies \(H(B_X)\le M-\kappa+\log r\) when \(r>0\), by its support size, so \(r\ne1\). Conditioning the sum on the heavy-input flag yields
+\[
+ 2\ge H(X+Y)-H(X)
+ \ge r(H(Y)-H(B_X))-h_2(r).
+\]
+Using \(h_2(r)\le-r\log r+(\log e)r\) gives \(r\le 2/(\kappa-2-\log e)<1/4\), and likewise \(s<1/4\).
+The entropy decomposition and \(H(B_X)\le M\) give
+\(H(G_X)\ge M-3/(1-r)\ge M-4\).
+The good-law largest masses are at most \((4/3)2^{\kappa-M}\le1\). Since \(t^2(1+\log(1/t))\) is increasing for \(0<t\le1\), the smoothing cost is \(O(\ee(M))\).
+
+Condition on both flags and subtract the mean conditional input entropies. In each mixed branch use the good input entropy as a lower bound; in the heavy--heavy branch use at least the mean. Thus
+\begin{align}
+ D\ge{}&(1-r)(1-s)
+ \bigl(\tfrac12+\phi(H(G_X)-H(G_Y))-C\ee(M)\bigr)\notag\\
+ &+\frac12\left[
+ r(1-s)(H(G_Y)-H(B_X))
+ +s(1-r)(H(G_X)-H(B_Y))-h_2(r)-h_2(s)
+ \right]. \label{branch}
+\end{align}
+The mixed gaps are at least \(\kappa-4-\log r\) and \(\kappa-4-\log s\). Doubling the surplus over \(\tfrac12\), excluding the \(\phi\) and smoothing contributions, gives at least
+\[
+ (\kappa-4)(r+s-2rs)-(1+\log e)(r+s)+rs(\log r+\log s).
+\]
+Since \(2rs\le(r+s)/4\) and \(-t\log t\le1\) for \(0\le t\le1\), this is at least a positive absolute multiple of \(r+s\). We obtain
+\begin{equation}\label{surplus}
+ D\ge\tfrac12-C\ee(M)+c(r+s)+(1-r)(1-s)\phi(H(G_X)-H(G_Y)).
+\end{equation}
+This proves the finite torsion-free and small-support prime bounds.
+
+\section{Prime fields with full support}
+Let the good core of each distribution consist of the largest \(\lfloor(p-1)/2\rfloor\) masses, or the whole support when shorter. Now \(r,s\) are the omitted masses and \(B_X,B_Y\) their tail laws. Every excluded mass is \(\le 2/p\), so \(H(B_X)\ge\log p-1+\log r\) for \(r>0\). By using the tail's entropy in that branch and the other input entropy in the core branch,
+\[
+ 2\ge H(X+Y)-H(Y)\ge r(H(B_X)-H(Y)).
+\]
+Then \(r(K-1)\le 2-r\log r\le3\), and similarly for \(s\). In particular \(r,s\le1/4\). The entropy decomposition bounds the core distortion:
+\[
+ -\frac{h_2(r)+r(K+2)}{1-r}
+ \le H(G_X)-H(X)
+ \le \frac{r(1-K-\log r)}{1-r}.
+\]
+Consequently both core entropies are \(M+O(1)\). Their increment \(D_0\) obeys \(D_0\ge\tfrac12-C\ee(M)\) by the small-support bound. In the mixed branches of the flag estimate use the tail input instead of the core; the gaps are now at least \(K-C+\log r\) and \(K-C+\log s\). The \(1-s,1-r\) factors lose at most \(rsK\) each; this is \(O(r+s)\) because \(rK,sK=O(1)\). Including the flag costs and subtracting the baseline gives
+\begin{align}
+ D-\tfrac12\ge{}&(1-r)(1-s)(D_0-\tfrac12)\notag\\
+ &+\tfrac12\{r(K-C+2\log r)+s(K-C+2\log s)\}. \label{prime}
+\end{align}
+The minimum over \(t\ge0\) of \(t(K-C+2\log t)\) is \(-C'2^{-K/2}\) by differentiation (with \(0\log0=0\)). This proves the asserted error.
+
+\section{Reduction of near equality}
+First consider the finite torsion-free or small-support prime setting. Equation \eqref{surplus} shows \(r,s\to0\) and \(H(G_X)-H(G_Y)\to0\). Write \(E_r=r(H(G_Y)-H(B_X))\) and define \(E_s\) symmetrically. They are nonnegative; equation \eqref{branch}, dropping \(\phi\), shows
+\[
+ (1-s)E_r+(1-r)E_s
+ \le 2(D-\tfrac12+C\ee(M))+r+s+h_2(r)+h_2(s)\to0.
+\]
+Hence \(H(X)-H(G_X)=h_2(r)-E_r+r(H(G_Y)-H(G_X))\to0\), and similarly for \(Y\). Both good entropies are \(M+o(1)\). In the conditional estimate for the original sum, subtract \(M\) from every branch. The mixed terms are bounded below by the corresponding good entropy minus \(M\), and the double-heavy term, with its weight, by \(-s E_r+rs(H(G_Y)-M)=o(1)\). Since \(H(X+Y)-M\to1/2\), the good--good output entropy has \(\limsup(H(G_X+G_Y)-M)\le1/2\).
+
+Apply Lemma \ref{smoothing} to the good laws, and dilate their profiles by \(2^M\), calling the resulting densities \(f,g\). They are even, decreasing on the positive half-line, uniformly bounded above by \((4/3)2^\kappa\), and \(h(f),h(g)\to0\). The comparison gives \(\limsup h(f*g)\le1/2\); the EPI gives the reverse lower limit.
+
+For full prime fields with \(K\to\infty\), equation \eqref{prime} and the minimum estimate imply \(D_0\to1/2\). They also imply \(rK+sK\to0\): a mass \(t<2^{-K/4}\) already satisfies \(tK\to0\), and otherwise \(t(K-C+2\log t)\ge t(K/2-C)\), while the other tail term and core contribution cannot be more than \(o(1)\) below zero. The core distortion bounds show \(H(G_X)-H(X),H(G_Y)-H(Y)\to0\); apply the small-support result to the cores with \(M_0=M+o(1)\).
+
+Sorting profiles contracts the \(L^1\) distance of the original mass functions. Indeed the superlevel sets of each profile are centered intervals with lengths the original superlevel cardinalities; the measure of their symmetric difference is at most the original symmetric difference cardinality. Integrating over levels proves the claim, even for countable supports. Conditioning away probability \(r\) changes the mass function by \(2r\) in \(L^1\). Finally, dilation by a ratio tending to one preserves convergence to the same fixed Gaussian, by continuity of dilation on \(L^1\). These facts transfer a Gaussian conclusion for the good profiles to the original ones.
+
+\section{Gaussian compactness without moments}
+The following direct argument for the special class above also follows from the more general \cite[Theorem 1.4]{efgk}. Suppose \(f_n,g_n\) are symmetric decreasing densities bounded by \(C\ge1\) with \(h(f_n),h(g_n)\to0\) and \(h(f_n*g_n)\to1/2\). For \(x\ne0\), \(f_n(x)\le1/(2|x|)\); the integral of \(f_n\log(C/f_n)\) is bounded and outside \([-R,R]\) its integrand is at least \(f_n\log(2R)\). This gives tightness. Helly selection, bounded convergence on compact intervals and tightness give along a subsequence \(L^1\) and almost-everywhere limits \(f,g\), of the same class. Fatou gives \(-\log C\le h(f),h(g)\le0\). Write \(e_f=-h(f)\), \(e_g=-h(g)\).
+
+Fix large \(R\) and split the inputs into core and tail conditional densities, with tail masses \(r_n,s_n\) tending to \(r_R,s_R\) of \(f,g\). Core densities and their convolutions converge in \(L^1\) and have bounded support and uniformly bounded densities, so their entropies converge by continuity of \(-x\log x\) on the common value range. Moreover the weighted \(f_n\)-tail entropy converges to
+\[
+ -\int_{-R}^{R} f(x)\log(1/f(x))\,dx+r_R\log r_R;
+\]
+this follows by subtracting the core entropy integral from \(h(f_n)\to0\) and including the conditional normalization. The analogous statement holds for \(g_n\), including zero tail mass.
+
+By entropy concavity the total output entropy is at least the weighted conditional output entropies. Each mixed branch has entropy at least that of its tail input, by concavity under translation mixtures; the double-tail branch is bounded below after weighting by \(-r_ns_n\log(C/r_n)\) when present, by the density bound. Let \(n\to\infty\) and then \(R\to\infty\). The mixed lower bounds tend to \(e_f,e_g\); the double-tail lower bound tends to zero. The limiting core convolutions converge in \(L^1\) to \(f*g\) and have a common density bound, so Fatou along an almost-everywhere subsequence bounds their lower limiting entropies by \(h(f*g)\). Thus
+\[
+ \tfrac12=\lim h(f_n*g_n)\ge h(f*g)+e_f+e_g
+ \ge \tfrac12+\tfrac12(e_f+e_g).
+\]
+The last inequality is the weighted EPI with weight \(1/2\). It follows that \(e_f=e_g=0\) and equality holds. The moment-free equality criterion \cite[Theorem 5]{gk} gives equal-variance Gaussians. Symmetry centers them at zero, and entropy zero in bits fixes variance to \((2\pi e)^{-1}\). Every subsequence has a further subsequence converging to this same pair, proving convergence of the full sequence.
+
+\section{Countable supports and limitations}
+For arbitrary countable supports, restrict each law to increasing finite sets of mass tending to one. Conditioned on the joint event \(E\), independence is preserved and both input entropies converge. If \(S=X+Y\) and \(q=\mathbb P(E^c)\), then
+\[
+ H(S)=(1-q)H(S\mid E)+qH(S\mid E^c)+I(S;1_E).
+\]
+The last term is \(\le h_2(q)\), and the weighted tail entropy is bounded by \(qH(X,Y\mid E^c)\to0\) since the joint entropy is finite. Thus the conditional output entropy also converges. The lower bound passes to the limit; for stability choose a separate finite truncation in each sequence element with all three entropy errors and discarded masses \(o(1)\). The profile contraction and dilation argument complete the proof of Theorem \ref{main}.
+
+The stability statement gives no variance control, even for sorted profiles. To see this, mix a \(\mathrm{Bin}(n,1/2)\) variable with weight \(1-q_n\) and a uniform distribution on \(L_n=\lceil 2^n\rceil\) disjoint integer locations with weight \(q_n=n^{-2}\). For two independent copies the input entropy differs by \(o(1)\) from that of the binomial. The output entropy is bounded below by \((1-q_n)^2H(\mathrm{Bin}(2n,1/2))\) and above by that value plus
+\(O(h_2(q_n)+q_n(\log L_n+\log(n+1)))=o(1)\), by conditioning on both mixture flags and bounding conditional sum entropy by input joint entropy. The standard binomial entropy asymptotic \(\tfrac12\log(\pi e n/2)+o(1)\) gives \(D\to1/2\). Yet at least half of the uniform atoms appear at sorted ranks of order \(L_n\) or larger, and have total mass at least \(q_n/2\) up to rounding. The normalized profile therefore has variance at least a constant times \(q_n (L_n/2^M)^2\), which diverges. No original atom-location structure, normalized variance, or same-variance KL statement follows.
+
+\begin{thebibliography}{9}
+\bibitem{wang} H. Wang, \emph{Sharp high-entropy bounds for sums of independent discrete random variables}, \href{https://arxiv.org/abs/2609.21459}{arXiv:2609.21459}, 2026.
+\bibitem{gav} L. Gavalakis, \emph{Discrete generalised entropy power inequalities for log-concave random variables}, \href{https://arxiv.org/abs/2210.06624}{arXiv:2210.06624}.
+\bibitem{liu} Z. Liu, \emph{Shannon's problem on the monotonicity of entropy and a conjecture of Tao}, \href{https://arxiv.org/abs/2609.00399}{arXiv:2609.00399}, 2026.
+\bibitem{mww} M. Madiman, L. Wang and J. O. Woo, \emph{Entropy inequalities for sums in prime cyclic groups}, \href{https://arxiv.org/abs/1710.00812}{arXiv:1710.00812}.
+\bibitem{gk} L. Gavalakis and I. Kontoyiannis, \emph{Conditions for equality and stability in Shannon's and Tao's entropy power inequalities}, \href{https://arxiv.org/abs/2509.14021v2}{arXiv:2509.14021v2}.
+\bibitem{efgk} N. El Fartass, L. Gavalakis and I. Kontoyiannis, \emph{\(L^1\) stability of the entropy power inequality in \(\R^d\) without moment assumptions}, \href{https://arxiv.org/abs/2611.27790}{arXiv:2611.27790}, 2026.
+\bibitem{efgk-lattice} N. El Fartass, L. Gavalakis and I. Kontoyiannis, \emph{Quantitative stability for Tao's entropy power inequality in \(\Z^d\)}, \href{https://arxiv.org/abs/2612.09028}{arXiv:2612.09028}, 2026.
+\end{thebibliography}
+
+\noindent AI assistance was used.
+\end{document}
+
