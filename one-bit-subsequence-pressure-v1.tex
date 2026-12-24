@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\D}{\mathbb D}
+\newcommand{\1}{\mathbf 1}
+\DeclareMathOperator{\diag}{diag}
+\title{Universal one-bit identification from distinct-subsequence pressure}
+\author{requirebuzz}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a fixed, three-state, rational stochastic recorder with exactly one output bit per input bit. Its expected-log weighted distinct-subsequence pressure determines every stationary binary input law, including nonergodic laws. An explicit bounded sequence of rational weight pairs suffices. The complementary result is a uniform obstruction to finite-precision inversion: for every fixed synchronous finite-state recorder, there are stationary order-$m$ Markov inputs whose $(m+1)$-block laws are separated by a constant in total variation, but whose output pressures differ by at most $C\exp(-c\,2^{m/2}/m)$ simultaneously at all positive weights.
+\end{abstract}
+
+\section{Observation and statements}
+For a word $w$, let $u\preceq w$ mean that $u$ occurs as a subsequence. Count each word $u$ once, independently of the number of its embeddings, and include the empty word. Put
+\[
+ Z(w;a,b)=\sum_{u\preceq w}a^{|u|_0}b^{|u|_1},\qquad
+ P_Y(a,b)=\lim_{n\to\infty}\frac{1}{n}\E\log Z(Y_1\cdots Y_n;a,b).
+\]
+The expectation is over the input and the recorder. The limit exists for stationary $Y$: $Z(uv)\le Z(u)Z(v)$ and the expected logarithms are subadditive. The observation is the expected-log pressure, not the law of an observed trace. In particular it does not assert that the weights of a nonergodic mixture can be estimated from one realized trajectory. Counting distinct subsequences by their final letters is related to \cite[Lemma 3.1]{biers}; the inverse question here is about a pressure, not the mean number of distinct subsequences. Trace reconstruction from deletion samples \cite{dos,openai} asks for a finite input word from different data.
+
+A synchronous recorder uses a fixed transition-output kernel from its current state and the current input bit to its new state and one output bit, with fresh randomness. The two-bit precursor motivates the one-bit question, but is not used as a premise or included as a separate theorem.
+
+\begin{theorem}[Universal identification]\label{th:A}
+There is a single synchronous recorder with three states and rational transition probabilities such that its output pressures determine any stationary binary input law. It suffices to observe
+\[
+ a_\ell=\frac14+\frac1{16\ell},\qquad b_\ell=64+2^{-\ell}
+ \quad(\ell=1,2,\ldots).
+\]
+The recorder can alternatively be represented with six states if its output rule must depend on its state and the current bit rather than on a transition.
+\end{theorem}
+
+\begin{theorem}[Instability for every fixed recorder]\label{th:B}
+Fix a synchronous finite-state recorder, with a fixed initial state distribution independent of the input. There are constants $c,C>0$ such that for every sufficiently large $m$ there are two stationary order-at-most-$m$ Markov input laws $\mu,\nu$ with transition probabilities in $[1/4,3/4]$ and uniform $m$-block distributions, satisfying
+\[
+ \|\mu_{m+1}-\nu_{m+1}\|_{\TV}\ge\frac14,\qquad
+ \sup_{a,b>0}|P_{\mu}^{\mathrm{out}}(a,b)-P_{\nu}^{\mathrm{out}}(a,b)|
+ \le C\exp\!\left(-c\,\frac{2^{m/2}}{m}\right).
+\]
+In addition one may prescribe at most $2^{m-4}$ positive weight pairs at which the two pressures agree exactly. For a nonstationary initial output, pressure is defined by the same expected-log limit.
+\end{theorem}
+
+\section{The recorder and its pressure}
+Take an independent stationary clock with states $L,H,C$, cyclically in that order. Their holding probabilities are $\alpha=1/2$, $\beta=3/4$, $\gamma=1/4$. Each forward move emits $1$. When holding in $L,H$, emit $0$; when holding in $C$, copy the current input bit. The stationary state probabilities are $(3,6,2)/11$, and each forward transition has rate $\lambda=3/22$. In a state-output representation, the six clock edges are the states of the stationary edge chain. Starting the original clock in a different fixed state distribution does not change pressure: couple to the stationary clock in finite mean time using irreducibility and aperiodicity. If two words share their suffix after the first $s$ positions, the difference in their log partition functions is at most $s\log(1+\max(a,b))$ by the concatenation inequality and monotonicity under inserting letters.
+
+Put a mark at every output $1$. Conditional on a mark at the origin, let $D_i$ be the successive intermark distances in both directions with $D_0$ starting at the origin, and put $\langle F\rangle=\E[\1_{\{Y_0=1\}}F]$, $\rho=\langle1\rangle$. This unnormalized expectation is invariant under shifting to the next mark: split by the distance to it, shift time in each term, and sum over the distance to the previous mark. The same argument applies with clock labels included. Let $E_n$ say that the mark is an $L\to H$ move followed by an $H$ gap of length $n$. Then
+\[
+ p_n:=\Pp(E_n)=\lambda(1-\beta)\beta^{n-1}.
+\]
+Under $E_n$, write $M=D_{-1}$ and $J=D_1$. The gap $M$ is geometric with mass $u_m=(1-\alpha)\alpha^{m-1}$, it is independent of the whole right gap sequence, and the latter has a law not depending on $n$. The right side starts at the $H\to C$ transition; the future clock has the law started in $C$. The clock durations are independent of the input, whose law is invariant under the resulting shifts of time. This does not require independence of the input on opposite sides. Also $\Pp(J\ge j\mid E_n)\le\gamma^{j-1}$. More generally, for any distinct indices,
+\begin{equation}\label{eq:tail}
+ \left\langle \1_{\{D_{i_1}\ge h_1,\ldots,D_{i_s}\ge h_s\}}\right\rangle
+ \le \prod_{j=1}^s\beta^{h_j-1}.
+\end{equation}
+Indeed, expose the clock chronologically conditional on the entire input. After a mark, $h-1$ consecutive zeroes require the clock to stay in one state for those $h-1$ steps. Shift to the earliest of the specified marks to justify the same bound for negative indices. If a gap starts outside $H$, its factor can be replaced by $\alpha^{h-1}$. Conditional on $E_n$, other gaps satisfy the same bound up to a fixed multiplicative constant, by including the requirement $D_0\ge n$ and dividing by $p_n$.
+
+Let $U,V$ be the total weight of nonempty subsequences ending in $0,1$. Appending $0$ replaces $U$ by $a(1+U+V)$ and leaves $V$ intact: an older terminating $0$ can be moved to the newly appended position. The corresponding rule holds for $1$. After translating $(U,V)$ by $(a,b)/(a+b-1)$ the two updates, for $a+b>1$, are
+\[
+ A=\begin{pmatrix}a&a\\0&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&0\\b&b\end{pmatrix}.
+\]
+The sum of the translated coordinates is $Z+1/(a+b-1)$. If $x$ is their ratio just after a mark and $S_d=(1-a^d)/(1-a)$, the next gap sends
+\[
+ x\longmapsto \frac{a^{d-1}x+aS_{d-1}}{b(a^{d-1}x+S_d)},\qquad
+ v\longmapsto b(a^{d-1}x+S_d)v .
+\]
+For $0<a<1$, $b>1$, the ratio update maps the nonnegative half-line into $[0,1/b]$ and its derivative is at most $1/b$. The derivative in $x$ of the log multiplier of $v$ is at most $1$. Initial and terminal strings of zeroes keep $v$ fixed and the ratio bounded; errors from changing the starting ratio at a mark sum to a geometric bound. Thus, on putting $t=(1-a)/b$ and $r=1-(1-a)x/a$, we obtain
+\begin{align}
+ f_d(r)&=1-t\frac{1-a^{d-1}r}{1-a^d r},\qquad
+ r_L=f_{D_{-1}}\circ f_{D_{-2}}\circ\cdots(1),\label{eq:frac}\\
+ P_Y(a,b)&=\rho\log b+
+ \left\langle\log\frac{1-a^{D_0}r_L}{1-a}\right\rangle. \label{eq:pressure}
+\end{align}
+In the last identity log increments can be assigned to the starting mark of each gap; including one increment crossing the end has bounded cost for fixed $a,b$. The case of no mark in the sample is also covered by bounded endpoint cost for a string of zeroes. For $|a|\le1/3$, $|t|\le1/32$, the maps in \eqref{eq:frac} preserve $|r-1|\le1/4$ and contract there: the denominator is at least $7/12$ in modulus, and $|f_d'(r)|\le |t(1-a)a^{d-1}|/(7/12)^2<1/4$. The holomorphic branch of the logarithm in \eqref{eq:pressure} is obtained from $|a^{D_0}r_L|\le5/12$ and $|a|\le1/3$.
+
+Suppose two input laws agree on the specified weight sequence. Their pressure difference is real analytic near $(1/4,64)$. A nonzero analytic germ factors as $(b-64)^h$ times a function whose restriction to $b=64$ begins with a nonzero power $(a-1/4)^s$. After dividing by $(b-64)^h$, its value along the sequence is a nonzero constant times $\ell^{-s}(1+o(1))+O(2^{-\ell})$, a contradiction. Hence the germ vanishes. For real $a$ in an interval, continue in $b$ to arbitrarily large $b$ using \eqref{eq:pressure} on its connected small-$t$ domain. It follows that $\rho$ agrees and that, with $\Delta$ denoting the difference between the two laws,
+\begin{equation}\label{eq:H}
+ \Delta\langle H_k\rangle=0,\qquad
+ H_k=[t^k]\log\big(1-a^{D_0}f_{D_{-1}}\circ\cdots\circ f_{D_{-k}}(1)\big)
+ \quad(k\ge1).
+\end{equation}
+Each composition adds a factor $t$ to the difference between inputs to the composition. Thus the last $k$ gaps suffice for this coefficient. Each $H_k$ is rational in $a$, with uniformly bounded numbers of monomials and factors in denominators, which have the form $1-a^{D_i}$. Its numerator degrees are $O_k(1+\max D_i)$, and the coefficients are bounded for fixed $k$: expand each denominator about its $t$-constant term and truncate. Expectations in \eqref{eq:H} are holomorphic on the open unit disk by uniform bounds on compact subdisks. Equality therefore extends to the whole disk.
+
+\section{Extracting both sides of a long gap}
+Fix $k$. Take a prime $n$, a nontrivial $n$th root $\zeta$, and put $a=\zeta e^{w/n}$ for real $w<0$. If $n\nmid d$, then
+$|1-\zeta^d e^{dw/n}|\ge |1-\zeta^d|/2\ge c/n$.
+If $n\mid d$, first multiply its reciprocal by $w$: the result is $(n/d)\psi(dw/n)$ with $\psi(v)=v/(1-e^v)$, smooth at $0$ and with fixed-order derivatives of at most polynomial growth on the negative real axis. For some $B_k$, $w^{B_k}H_k$ and its first $B_k$ derivatives on $[-1,0]$ are bounded by a polynomial in $n$ and $\max_iD_i$. Equation \eqref{eq:tail} allows these derivatives to be averaged, including at $w=0$ by dominated convergence. In particular every negative power in the inner asymptotic expansion of \eqref{eq:H} has zero average difference.
+
+A contribution to a negative power must have at least one distance divisible by $n$. Gaps outside $H$ with such a distance have rate at most $\alpha^{n-1}$; gaps of size at least $2n$ or two distinct distances of size at least $n$ have joint rate $O(\beta^{2n-2})$. The same estimates with a polynomial in $n$ hold after weighting by the coefficient bounds, by summing geometric tails. By shifting the only remaining resonant gap to index 0, one sums the $k+1$ expressions ending at indices $0,\ldots,k$. On $E_n$ one may additionally cut every other gap with index $-k,\ldots,k$ to be $<n$: the removed terms have the same two-gap bound. After division by $p_n$ the error in each negative coefficient is $O_k(e^{-c_kn})$. The averages here are cut by indicators and are not renormalized after cutting.
+
+For clarity the finite-product identity that combines the $k+1$ expressions is as follows. Set
+\[
+ M_d=\begin{pmatrix}t a^{d-1}-a^d&1-t\\-a^d&1\end{pmatrix},
+ \qquad M_d(r,1)^{\mathsf T}=(1-a^d r)(f_d(r),1)^{\mathsf T}.
+\]
+Let $Q=(0,1)M_{D_k}\cdots M_{D_{-k}}(1,1)^{\mathsf T}$. Its log coefficient for each increment at $i\ge0$ is the corresponding $H_k$, by the finite-memory identity. Increments before index 0 are regular at $\zeta$ on the cut event. Write the left column as $c_L(r_l,1)^{\mathsf T}$ and the right row as $c_R(s,1)$. Define
+\[
+ R(s)=\frac{(1-t)(1+(1-t/a)s)}{1+(1-t)s}.
+\]
+Right-multiplying the row by $M_d$ sends its normalized coordinate to $s'=-a^d R(s)/(1-t)$, with $R(s')=f_d(R(s))$. Therefore $r_r=R(s)$ is the reversed composition of the right $k$ gaps, starting at $1-t$. Direct multiplication yields
+\[
+ Q=c_Lc_R(1+(1-t)s)\left(1-a^n\frac{r_l r_r}{1-t}\right).
+\]
+The prefactor is a unit at $(w,t)=(0,0)$ on the cut event: its value at $t=0$ is the product of $1-a^d$ over the noncentral gaps. The finite left and right compositions agree with the corresponding infinite ones through degree $k$ in $t$. Put $W=\log(r_L r_R/(1-t))$, where $r_R$ is the infinite right composition in index order nearest first. Only $\log(1+W/w)$ contributes negative powers, since $(e^v-1)/v$ is an analytic unit at $v=0$. Consequently
+\begin{equation}\label{eq:poles}
+ [w^{-j}t^k]\log Q =
+ \sum_{h=j}^k\frac{(-1)^{h+1}}{h}
+ [w^{h-j}t^k]W(\zeta e^{w/n},t)^h,\qquad 1\le j\le k.
+\end{equation}
+
+
+\subsection{Finite Fourier extraction}
+We give a proof using finite polynomials, which does not assume continuation of pressure across the unit circle. For fixed $k$ and $1\le h\le k$, let $U_h(a)$ be the difference of the two averages of $[t^k]W(a,t)^h$ conditional on $E_n$, with an indicator that all noncentral gaps in the $2k$-window are at most $M<n$. The error made in \eqref{eq:poles} is at most $C_kn^{C_k}e^{-c_kM}$ by \eqref{eq:tail} and the polynomial coefficient bounds at the roots. Since $w$-derivatives are $(n^{-1}a\partial_a)^s$, this gives
+\begin{equation}\label{eq:tri}
+ \left|\sum_{h=j}^k
+ \frac{(-1)^{h+1}}{h(h-j)!}(n^{-1}a\partial_a)^{h-j}U_h(\zeta)\right|
+ \le C_kn^{C_k} e^{-c_kM}.
+\end{equation}
+Choose $B$ to bound the total denominator multiplicities of these rational functions. For fixed $\tau<1$ sufficiently close to 1 and fixed $l$ sufficiently large, set
+\[
+ V(a)=\prod_{d=1}^{M}\left[(1-a^d)\sum_{q=0}^{l-1}\tau^q a^{qd}\right]^B .
+\]
+On $|a|\le1$, $\left|(1-z)/(1-\tau z)\right|\le 2/(1+\tau)$ for $z=a^d$; multiplying by $1-\tau^l z^l$ gives $\|V\|_\infty\le e^{c_kM/4}$ by the choice of $\tau,l$. For any real $a_0\in(0,1)$, $V(a_0)\ge\prod_{d\ge1}(1-a_0^d)^B>0$. All $P_h=VU_h$ are polynomials of degree $O_k(M^2)$. Use $M=\lfloor\varepsilon_k\sqrt n\rfloor$ with $\varepsilon_k>0$ sufficiently small, so these degrees are at most $n-2$.
+
+A polynomial of degree at most $n-2$ bounded by $\eta$ at the $n-1$ nontrivial $n$th roots has each coefficient at most $2\eta$. Indeed the missing value at 1 is bounded by $(n-1)\eta$ by the discrete Fourier equation for the zero coefficient of degree $n-1$, and Fourier inversion then bounds every other coefficient. On the disk its fixed-order derivatives are bounded by $\eta$ times a polynomial in $n$. Multiply \eqref{eq:tri} by $V(\zeta)$ and proceed downwards from $j=k$. Every term $V(a)(a\partial_a)^s U_h$ is expressed using derivatives of $P_h$ and fixed-order logarithmic derivatives of $V$. At these roots the latter are polynomially bounded in $n$: the factors $1-\zeta^d$ have size at least $c/n$, and $1-\tau\zeta^d$ and $1-\tau^l\zeta^{ld}$ stay away from zero. Induction followed by Fourier inversion thus bounds the coefficients of each $P_j$ by $n^{O_k(1)}e^{-3c_kM/4}$. Divide by $V(a_0)$ and undo the cut using the conditional tail bound. For all $k\ge j\ge1$ this proves
+\begin{equation}\label{eq:interior}
+ \big|\Delta\E([t^k]W(a_0,t)^j\mid E_n)\big|
+ \le C_{k,a_0}e^{-c'_k\sqrt n}.
+\end{equation}
+No measurement at a complex weight was assumed.
+
+\subsection{Resolving the orientation and recovering the input}
+By the conditional tail bound, along one sequence of primes both conditional joint laws of the left and right gap sequences converge on all finite windows after diagonal selection; call the limits $\Lambda,\Lambda'$. There is no loss of mass by uniform tightness. The distribution of the right sequence and its independence of $M$ are preserved. At $a_0=1/4$ the finite-window coefficients are bounded, so \eqref{eq:interior} implies equality under $\Lambda,\Lambda'$ of all Taylor coefficients of all positive integer moments of $W$. Uniform analyticity makes the moments equal for every sufficiently small positive real $t$. Then the laws of $W$ agree because it is bounded and polynomials approximate continuous functions on a compact interval.
+
+Now
+\[
+ W/t=g_M+g_J-1+O(t),\qquad
+ g_d=\frac{(1-a_0)a_0^{d-1}}{1-a_0^d},\quad g_\infty=0
+\]
+with uniform remainder. The ratio $g_{d+1}/g_d<a_0$ implies that $g_M+g_J$ determines the unordered pair, even allowing $\infty$: at the first differing multiplicity of an index $d$, at most two later terms cannot cancel $g_d$. Each finite pair value is isolated, since any convergent sequence of pairs has a subsequence converging coordinatewise in $\mathbb N\cup\{\infty\}$. Thus for fixed $m>j$, one can distinguish the event
+\[
+ A_{m,j}=\{M=m,J=j\}\cup\{M=j,J=m\}
+\]
+from $W/t$ for all sufficiently small $t$. The expectations of $\1_{A_{m,j}}e^{hW}$ consequently agree for every nonnegative integer $h$. As analytic functions of $t$ they agree throughout the common small disk, so fix $t=1/64$ for all $m,j$.
+
+For this $t$ both $r_L,r_R$ lie in $I=[1-t,1]$, and on $M=m$,
+$0\le r_L-(1-t)\le t a_0^{m-1}$, directly from \eqref{eq:frac}. Divide the last equality of expectations by $u_m$. The reversed term is bounded by $(1-t)^{-h}\gamma^{m-1}/u_m\to0$. On the forward term $e^{hW}$ tends uniformly to $r_R^h$, and independence of $M$ from the right gives the moment $\E[\1_{\{J=j\}}r_R^h]$. All these quantities agree under the two limits. Summing in $j$ shows that $r_R$ has the same distribution. The maps $f_d$ are increasing on $I$ and $f_{d+1}(1)=f_d(a_0)<f_d(1-t)$, so their images of $I$ are disjoint. The distribution of $r_R$ determines the probability of every finite right gap prefix by its corresponding iterated image of $I$.
+
+This gives the output law to the right of the known $H\to C$ mark, with the independent clock started in $C$. For finite $S\subset\mathbb N$,
+\[
+ \E\prod_{i\in S}Y_i=\sum_{T\subseteq S}c_{S,T}\E\prod_{i\in T}X_i .
+\]
+Here $c_{S,T}$ is the clock probability that all positions in $T$ copy and the other positions of $S$ emit a fixed $1$. Since the clock can stay in $C$ throughout the first $\max S$ times, $c_{S,S}\ge\gamma^{\max S}>0$. The triangular system recovers the moments of all finite subsets. Inclusion--exclusion recovers all cylinder probabilities and stationarity gives the two-sided law. This proves Theorem \ref{th:A}.
+
+\section{Instability at finite precision}
+\subsection{An input family and a finite-window approximation}
+Let $N=2^{m-1}$, index $x\in[-1,1]^N$ by binary $(m-1)$-words $s$, and set
+\[
+ \Pp_x(1\mid i s)=\tfrac12+(-1)^i x_s/4\quad(i=0,1).
+\]
+The two incoming probabilities for each destination $m$-word sum to one. Thus the uniform $m$-window distribution is stationary and is unique by irreducibility. For antipodal inputs,
+\begin{equation}\label{eq:tv}
+ \|\mu_{x,m+1}-\mu_{-x,m+1}\|_{\TV}=\frac1{2N}\sum_s |x_s|.
+\end{equation}
+Attach the recorder state to the current input context. The finite joint transition graph is independent of $x$ because both possible input bits have probability at least $1/4$. Its absorption probabilities and its stationary distributions on closed classes are continuous in $x$, by the finite linear systems defining them. Pressure from the specified initial distribution is the absorption-weighted mixture of class pressures. To justify this, discard the initial transient of finite mean. Within a periodic class couple at multiples of the period to the stationary distribution conditioned on the current phase; a sufficiently high power of the transition matrix is positive on each phase. Comparing phases by a bounded time shift and using the bound for changing a finite prefix or suffix yields the same expected-log rate for each phase. For stationary outputs, uniformly in the law the expected-log rate differs from its normalized window-$L$ value by at most $\log(L+1)/L$. Indeed if $|u|=L$, then $Z(u)Z(v)/(L+1)\le Z(uv)$: concatenated subsequence words have at most $L+1$ splitting positions; iterating this inequality and its upper counterpart proves the bound. Hence at each fixed $(a,b)$ the pressure is continuous in $x$.
+
+If $a+b\le1$, each length contributes at most 1 to $Z$ and pressure is zero. Otherwise normalize $A,B$ by $\max(1,a),\max(1,b)$ respectively, and write
+\[
+ G(w)=\1^{\mathsf T}\bar M_{w_n}\cdots\bar M_{w_1}\1,\qquad
+ \1=(1,1)^{\mathsf T}.
+\]
+The pressure equals the rate of $\log G$ plus the two stationary output frequencies multiplied by $\log^+a,\log^+b$. The translation from $Z$ and the choice of the initial positive vector only introduce bounded log errors for each weight. We have $1\le G(w)\le 2^{|w|+1}$ on the physical domain $a+b\ge1$. If both weights are at most one, both matrices preserve or increase the positive vector $(a,b)^{\mathsf T}$, which is bounded by $\1$. If exactly one is at least one, one common diagonal entry is 1; if both are at least one, all column sums are at least 1. All column sums are at most 2.
+
+The projection of each closed joint class onto recorder states is a closed strongly connected component of the graph allowing both input bits: a legitimate recorder path can be followed starting from every context by choosing its successive input bits. In a component with constant output the centered pressure (the rate of $\log G$) is zero. In every other component there is a fixed $L$ and $p>0$, uniform in $x$ and the starting context, such that the next $L$ output bits contain both adjacent words $01$ and $10$ with probability at least $p$. From each starting state select a path reaching a closed walk containing both output labels, and follow it twice; the input lower bound and minimum positive recorder edge probability give the bound. Write $\E_*$ for the nonnormalized stationary average on the nonconstant classes, and
+\[
+ I_n=\E_*[\log G(Y_{1:n+1})-\log G(Y_{1:n})].
+\]
+In logarithmic ratio coordinates the projective action of a nonnegative matrix is nonexpansive; its derivative is a difference of two numbers in $[0,1]$. The final log mass increment, normalized by the preceding mass, is likewise Lipschitz with constant one in log ratio. For a strictly positive matrix with cross ratio $R$ (the larger of the two ratios of diagonal to off-diagonal products), the image diameter is $\log R$ and the maximal projective derivative is $(\sqrt R-1)/(\sqrt R+1)$; both follow from the derivative of the fractional linear map. The cross ratios of $AB$ and $BA$ are $1+1/b$ and $1+1/a$. At least one is at most 3 because $\max(a,b)\ge1/2$. These statements are unchanged by scalar normalization. By stationarity, $I_{n+1}-I_n$ is the average increment difference at the end of a common $n$-letter segment, with and without one extra preceding bit. If $J$ of its disjoint $L$-blocks contain both pairs, its absolute difference is at most $(\log3)q^{J-1}$ for $J\ge1$ with $q=(\sqrt3-1)/(\sqrt3+1)$. For $J=0$ use the $O(n+1)$ bound from $G$. Success probability conditional on the past is at least $p$, so $\E q^J\le(1-p(1-q))^{\lfloor n/L\rfloor}$. Hence $I_n$ approaches centered pressure at rate $O(e^{-c n})$, by summing differences and taking the Ces\`aro average. The bound is uniform in positive weights on $a+b\ge1$ and in $x$.
+
+
+
+\subsection{A common finite-dimensional approximation in the weight variables}
+\begin{lemma}\label{lem:approx}
+On $a+b\ge1$, all functions $\log G(w)$ for $|w|\le n$ can be approximated to uniform error $Ce^{-cn}$ in a single real linear space of dimension $O(n^2\log^2 n)$.
+\end{lemma}
+\begin{proof}
+On each of the four regions determined by whether a weight is below or above 1, use coordinates $z=a$ below 1 and $z=1/a$ above 1, and likewise $w$ for $b$. The normalized matrices have nonnegative polynomial entries in these coordinates. Divide each interval $[0,1]$ into the endpoint interval $[0,n^{-4}]$ and $O(\log n)$ further intervals centered at $z$ of halfwidth at most $(\delta/8)\min(z,1-z+1/n)$ for small fixed $\delta>0$. This is obtained by geometric subdivisions of $z$ below $1/2$ and of $1-z+1/n$ above $1/2$. Treat rectangles meeting the physical domain. We show that in either variable separately, with the other real and in its interval, $\log G$ extends to a disk of four times the halfwidth and has modulus $O(n)$ there.
+
+First stay off the small endpoint interval in the varying variable. Group the word into runs. A run of $p$ identical bits, on multiplying on the appropriate side by the coordinate-swap matrix, has the form
+\[
+ c_p\begin{pmatrix}1&A_p\\B_p&0\end{pmatrix},\quad
+ (c_p,A_p,B_p)=
+ \begin{cases}
+ (zS,z^{p-1}/S,1/(zS)),&\text{below 1},\\
+ (S,1/S,z^p/S),&\text{above 1},
+ \end{cases}
+ \qquad S=1+z+\cdots+z^{p-1}.
+\]
+For a $1$-run swap coordinates, using $w$ instead of $z$. The inserted swaps cancel between alternating runs; at the ends they fix $\1$. For runs numbered in their matrix product order, after removing all $c_p$ factors the product between the two vectors $\1$ is the weighted independent-set sum on a path, with weights
+\[
+ u_0=B_1,\qquad u_i=A_iB_{i+1}\ (1\le i<r),\qquad u_r=A_r .
+\]
+Indeed the intermediate index 2 may be chosen only at nonadjacent sites. Its partition sum is $\prod_{i=0}^r R_i$ where $R_{-1}=1$ and $R_i=1+u_i/R_{i-1}$, as follows by separating according to whether a last site is used. At a real center $A_i\le1$. At least one of the two letters has $B_i\le3$ for all its runs, because if both physical weights are below 1 then one is at least $1/3$ throughout that rectangle, and if either is at least 1 then its $B_i\le1$. Thus weights $u_i>3$ never occur consecutively.
+
+For a change $|h|\le\delta\min(z,1-z+1/n)$, the estimates needed are
+\begin{equation}\label{eq:change}
+ |\Delta c_p|\le C\delta c_p,\qquad |\Delta u_i|\le C\delta(1+u_i).
+\end{equation}
+Here are the details near the two low weights. With $p\le n$, $S$ is comparable to $\min(p,1/(1-z))$, and on the displacement disk the sum of absolute derivatives of its powers is $O(S^2)$. If $p(1-z)\le1$, use $p^2$ and $(1+2\delta/p)^p$; otherwise $1-z-|h|\ge(1-2\delta)(1-z)$ and the geometric sum applies. Therefore $S$ has relative change $O(\delta)$. The same is true of $c_p$, the low-side $B_p$, and the high-side $A_p$; the high-side $B_p$ has absolute change $O(\delta)$. The low-side $A_p$ has relative change $O(\delta)$ if $p(1-z)\le1$ (the displacement is $O(\delta/p)$ and, for $p\ge2$, $z^{p-1}$ is bounded below), and absolute change $O(\delta(1-z))$ otherwise, using the derivative estimate $O(S)$ for $z^{p-1}$. In the latter case, if the neighboring run lies on the other low side, its $B$ is at most $1/w$, with $w\ge c(1-z)$ throughout the rectangle: it meets $z+w\ge1$, its $z$-width is $O(\delta)(1-z+1/n)$, and $1-z>1/p\ge1/n$; away from the tiny endpoint interval the $w$-width is a small fraction of $w$. The tiny interval cannot meet the physical domain in this case. This controls the only product of an absolute change with a potentially large factor. Since adjacent runs use different letters, at most one factor of each internal $u_i$ changes. These facts prove \eqref{eq:change}.
+
+At the center $R_i\ge1$. With $\eta=C\delta$, relative changes $e_i=|\Delta R_i|/R_i$ satisfy
+\[
+ e_i\le\frac{\eta+q_i e_{i-1}}{1-e_{i-1}},\qquad
+ q_i=\frac{u_i}{u_i+R_{i-1}}.
+\]
+For $u_i\le3$ use $q_i\le3/4$; otherwise use $q_i\le1$ and the previous small-weight step. Starting from $e_{-1}=0$, if $\eta\le1/2000$ the bounds $12\eta,14\eta$ hold, respectively. All factors stay nonzero, and their logarithms can be chosen within bounded distance of their real values. The real log mass is $O(n)$ even at real points of the chosen rectangles outside the physical domain: if both weights are below 1, follow a diagonal entry of the letter with weight at least $1/3$ and the other letter has the same diagonal entry equal to 1. This gives $G\ge3^{-n}$; the other cases use the same lower bounds as on the physical domain. The complex log mass is therefore $O(n)$.
+
+At the tiny endpoint interval, for $0\le z\le10n^{-4}$ we have $\partial_z\log G=O(n^2)$. To see this for a high-side normalized $0$-matrix, it is $\left(\begin{smallmatrix}1&1\\0&z\end{smallmatrix}\right)$. For any row $l$ produced by the preceding matrix factors, its ratio $l_2/l_1$ is at most $n+1$: the $0$ update sends it to $1+z l_2/l_1$ and the $1$ update bounds it by 1. The contribution from differentiating one factor relative to its original product is at most $n+1$. For a low-side $0$-matrix on this tiny interval, physical intersection forces $b\ge1-O(n^{-4})$. The row ratio $l_1/l_2$ is at most $O(n)$, since a $0$ update bounds it by 1 and a $1$ update sends it to $1+(l_1/l_2)/b$. The column ratio $v_1/v_2$ is at most 2, since a $1$ update bounds it by $1/b$ and a $0$ update sends it to $z(1+v_1/v_2)$. Differentiating one factor contributes at most $(l_1/l_2)(1+v_1/v_2)=O(n)$. Scalar normalizations of the other letter do not affect these ratios. The $1$-variable follows by exchanging coordinates. By nonnegativity of the polynomial coefficients, for $|\zeta|\le10n^{-4}$,
+\[
+ |G(\zeta)-G(0)|\le G(10n^{-4})-G(0)=O(n^{-2})G(0).
+\]
+The estimates at zero follow by continuity from positive weights (and $G(0)>0$ by following the positive surviving entries or by the uniform log derivative). Thus the log also extends on the required endpoint disk with modulus $O(n)$.
+
+On each interval, Cauchy's estimate gives a degree-$n$ Taylor approximation of error $O(n4^{-n})$. Use the same interpolation nodes in each interval, namely the affine images of $\cos((i+1/2)\pi/(n+1))$ for $0\le i\le n$. The interpolation operator in supremum norm is bounded by $2n+1$, from the discrete cosine coefficient formula, and reproduces polynomials of degree at most $n$. Hence its error differs from the Taylor bound by at most a polynomial factor. Interpolate in the two coordinates successively, using $I-L_zL_w=(I-L_z)+L_z(I-L_w)$. This creates only polynomial losses and yields tensor polynomials on $O(\log^2 n)$ rectangles. Assign common boundaries to one rectangle. Their fixed piecewise tensor basis has dimension $O(n^2\log^2n)$ and exponential uniform error, as claimed.
+\end{proof}
+
+\subsection{Antipodal inputs}
+Approximate the two finite-window terms in $I_n$ by Lemma \ref{lem:approx}, using one basis at length $n+1$. Record their mean coefficients (the same coefficient vector for the difference suffices), the two output frequencies, and the pressure at every prescribed weight pair. This gives a continuous map $T:[-1,1]^N\to\mathbb R^d$; interpolation coefficients are linear combinations of finitely many function values. With $n=\lfloor c_0 2^{m/2}/m\rfloor$ and sufficiently small $c_0$, the $O(n^2\log^2 n)$ basis coefficients, two frequencies, and at most $2^{m-4}$ extra coordinates give $d\le N/2$.
+
+Choose $N$ vectors $v_s$ in $\mathbb R^{d+1}$ such that every $d+1$ are linearly independent, for instance Vandermonde rows at distinct real numbers. For $u\in S^d$ let $\lambda(u)>0$ be the $(d+1)$st smallest $|v_s\cdot u|$. It is positive by independence, continuous and even. Clip $(v_s\cdot u)/\lambda(u)$ to $[-1,1]$ to define $x_s(u)$. This is continuous and odd, and at least $N-d$ coordinates are $\pm1$. Borsuk--Ulam applied to $T(x(u))-T(x(-u))$ gives a zero. Equivalently the odd-map form follows from \cite[Theorem 1]{prescott}: triangulate the sphere antipodally with a hemispherical flag, and label each vertex by the signed coordinate of largest absolute value of the odd map, breaking ties by index. A nonvanishing map has this maximum bounded away from zero and sufficiently small simplices have no complementary edges. The label bound in that theorem then requires at least $d+1$ absolute labels, a contradiction. Sphere triangulations with the needed flag are obtained by symmetric subdivisions of a cross-polytope.
+
+The two inputs $x,-x$ at the zero have block distance at least $(N-d)/(2N)\ge1/4$ by \eqref{eq:tv}. They have the same output frequencies, the same approximating basis coefficients, and exactly the prescribed pressure values. Their pressure difference is therefore bounded by the sum of the two uniform approximation errors and the two finite-window errors; absorbing constants proves Theorem \ref{th:B}.
+
+\section{Scope}
+Theorem \ref{th:A} concerns injectivity with exact pressure observations. Theorem \ref{th:B} does not contradict this: it concerns error tolerance, even when the entire positive-weight domain is available. It does not assert a matching upper bound on precision, an exact collision on the whole domain, or a lower bound for a time-varying or specially initialized recorder. Neither theorem asserts minimality of the three-state synchronous construction. Finite-word statistics that retain each subsequence's embedding multiplicities address a different observation.
+
+\begin{thebibliography}{9}
+\bibitem{biers} Y. Biers-Ariel, A. Godbole, and E. Kelley, Expected number of distinct subsequences in randomly generated binary strings, \emph{Discrete Math. Theor. Comput. Sci.} 19(2) (2018), \href{https://arxiv.org/abs/1704.08661}{arXiv:1704.08661}.
+\bibitem{dos} A. De, R. O'Donnell, and R. A. Servedio, Optimal mean-based algorithms for trace reconstruction, \href{https://arxiv.org/abs/1612.03148}{arXiv:1612.03148}.
+\bibitem{openai} OpenAI, Quantitative lower bounds for trace reconstruction, preprint (24 September 2026), \href{https://github.com/openai/math/tree/main/preprints/quantitative-lower-bounds-for-trace-reconstruction-September-24-2026}{source and manuscript}.
+\bibitem{prescott} T. Prescott and F. E. Su, A constructive proof of Ky Fan's generalization of Tucker's lemma, \emph{J. Combin. Theory Ser. A} 111 (2005), 257--265, \href{https://doi.org/10.1016/j.jcta.2004.12.005}{doi:10.1016/j.jcta.2004.12.005}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT.
+\end{document}
+
