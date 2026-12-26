@@ -1,0 +1,1047 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+symbols.map}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\capc}{\mathcal E}
+\newcommand{\normal}{\mathcal N}
+\title{Critical profiles and complex zeros of the hard-core model on forests}
+\author{requirebuzz}
+\date{December 26, 2026 \quad | \quad First edition}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the size of a hard-core independent set on a forest, we study the entire function obtained by removing the first two cumulants at a critical fluctuation scale. The classification describes all limits by finite hard-core composition of a single pair of entire functions and a quadratic constraint on their signed scales. At the same activity, the limiting profile need not determine the angularly weighted complex zero distribution on logarithmic scales. The admissible cumulative functions are exactly the nondecreasing convex curves with initial slope at least the energy of the limiting profile and total mass at most one before the top scale. Each admissible pair is realizable by connected trees with every sufficiently large number of vertices. The proof combines a logarithmically improved cubic compactness estimate with a variance-sensitive decomposition into cut components.
+\end{abstract}
+
+\section{Setting and statements}
+Let $F$ be a finite forest with maximum degree at most $D\in\{3,4,\dots\}\cup\{\infty\}$. Write
+\[
+d=\min(D-1,5),\quad s=\sqrt d,\quad p_*=\frac1s,\quad
+L=\frac{p_*}{(1-p_*)^{d+1}},\quad a=\frac1{1+s}.
+\]
+This is the threshold for the quadratic response estimate in this paper, not the uniqueness threshold of the infinite regular tree. For activities $0<\lambda_v\le L$, let $S$ be the size of an independent set sampled with weight $\prod_{v\in I}\lambda_v$. We distinguish the common-activity case $\lambda_v=L$ from the individual-activity case. Set
+\[
+W=\sum_v\lambda_v,\quad \ell=\log(2+W),\quad
+B=\frac{\sigma}{\sqrt{\ell}},\quad
+\Phi_F(t)=e^{-\ell t^2/2}\,\EE e^{t(S-\mu)/B},
+\quad (\mu,\sigma^2)=(\EE S,\Var S).
+\]
+All limits refer to $W\to\infty$ and locally uniform convergence in $\mathbb C$. The zeros of $\Phi_F$ are in the $t$-plane and are counted with multiplicity.
+
+Put $\beta=p_*(1-p_*)/(1+p_*)$ and $c_d=(\log d/\beta)^{1/2}$. The basic pair $(Y^0,Y^1)$ is characterized near zero by the holomorphic germ specified below and extends to entire functions. With $\Psi=Y^0+Y^1$ and $C(t)=\exp(-p_*t-\beta t^2/2)$, it satisfies
+\[
+Y^0(t)=(1-p_*)C(t)\Psi(-t/s)^d,\qquad
+Y^1(t)=p_* C(t)\left(\frac{Y^0(-t/s)}{1-p_*}\right)^d.
+\]
+The normalization is $Y^0(0)=1-p_*$, $Y^1(0)=p_*$,
+$\log\Psi(t)=O(t^3)$, and $(\log(Y^1/Y^0))'(0)=1$.
+
+\begin{theorem}[Critical profiles, C3]
+Form a finite rooted forest with at most $D-1$ children per vertex (any finite number if $D=\infty$). Put the pair $Y(c_d a_jt)$ at marked leaves with real coefficients satisfying $\sum_j a_j^2\le 1$. At each ordinary vertex replace its child pairs $(U_i,V_i)$ by
+\[
+ \left(\prod_i(U_i+V_i),\ \lambda_v\prod_i U_i\right).
+\]
+Add the two components at each root and multiply the resulting sums to obtain $Q$. Use $\normal Q=Q\exp(-[\log Q]_{\le2})$, where the Taylor polynomial includes the constant term. The locally uniform closure of these outputs is exactly the set of limits of $\Phi_F$ in the corresponding activity class. Each limit is realizable by connected trees on every sufficiently large integer number of vertices.
+\end{theorem}
+
+\begin{theorem}[Joint classification, N1--N3]
+At the exact threshold in Theorem 1, define
+\[
+ e_\Phi=\lim_{R\to\infty}\frac{-\log\Phi(R)}{R^2\log R},
+ \qquad G_F(x)=-\frac1\ell
+ \sum_{\substack{\Phi_F(\zeta)=0\\|\zeta|\le \exp(x\ell/2)}}\zeta^{-2},
+ \quad 0<x<1 .
+\]
+For each allowed $\Phi$, the limit defining $e_\Phi$ exists and lies in $[0,1]$. The possible locally uniform limits of $G_F$ on $(0,1)$ are precisely the functions $G$ extending to $[0,1)$ with
+\[
+G(0)=0,\qquad G\ \text{nondecreasing and convex},\qquad
+G'_+(0)\ge e_\Phi,\qquad G(1-)\le1 .
+\]
+Each pair $(\Phi,G)$ is realizable by connected trees on every sufficiently large integer number of vertices. This is a classification of the angularly weighted sum, not of the zero count or of the microscopic endpoint distribution.
+\end{theorem}
+
+\section{Response, compactness, and the composition rule}
+For a rooted forest write $p_v$ for occupation given an empty parent, $\pi_v$ for the probability the parent is empty, and $b_v=p_v(1-p_v)$. Recursion gives
+\[
+\frac{p_v}{1-p_v}=\lambda_v\prod_i(1-p_i),\qquad
+D_v=1-\sum_i p_i D_i,\qquad \pi_i=1-p_v\pi_v .
+\]
+Here $D_v$ is the logarithmic derivative of the conditional odds under a common multiplicative tilt of every activity. If $X_v$ is the occupation indicator and $\xi_v=X_v-p_v(1-X_{\mathrm{par}(v)})$, then
+\[
+S-\mu=\sum_vD_v\xi_v,\qquad
+\sigma^2=\sum_v\pi_v b_vD_v^2 .
+\]
+This follows by substitution in the recursion and orthogonality of the martingale differences in parent-first order.
+
+The critical estimate is $\sum_i A_{vi}^2\le1$ for
+$A_{vi}=p_v^a p_i^{1-a}$ on child edges. Equality forces the parent and exactly $d$ positive children to have probability $p_*$. Near equality also bounds the squared deviations of these probabilities, the sum of the remaining child probabilities, and the activity slack by a constant times $1-\sum_i A_{vi}^2$. To see why the exact degree matters, set $x_i=-\log(1-p_i)$ and maximize $\sum_i(1-e^{-x_i})^{2(1-a)}$ at fixed $\sum_i x_i$. Two unequal positive coordinates with equal first derivatives have positive second derivative under a mass-preserving interchange. Thus a maximizing row has equal positive entries. For $d=5$, the comparison of four and five positive children is essential; a real-valued relaxation of their number does not give the claimed critical constant.
+
+The variance estimates give $cW\le\sigma^2\le CW\ell$. A weak square-tail estimate for
+$w_v=|D_v-1|/(1+\log((L+1)/p_v))^{2/3}$ implies strong cubic compactness of
+$H_v=p_v^a(D_v-1)/B$ and $U_v=p_v^{0.31}(D_v-1)/B$ on the extracted, countable rooted components. Components may have no topmost ancestor. Large marks are enumerated and their finite environments are extracted simultaneously; the cubic tail after the $j$ largest marks is summably controlled by the bound $O(j^{-1/2})$. In the limit $H=-AH$. The cost is
+\[
+\capc(H)=\sup_{\mathcal J\ \text{finite antichain}}\sum_{v\in\mathcal J}|H_v|^2,
+\qquad e(H)=\frac{\capc(H)}{p_*^{2a}c_d^2}.
+\]
+Propagating a test vector from each antichain point down $(1-\varepsilon)\ell/\log d$ generations and using the row contractions gives $e(H)\le1$. The first-order bound close to the quadratic exponent controls the accumulated inhomogeneous term. The sharp constant comes from the equality rows, where $\pi_v\to(1+p_*)^{-1}$ along contributing paths.
+
+The germ of $\log\Phi$ is determined by the extracted data. In the space of corrections with norm $\ell^{3/2}$, use
+\[
+N_p(z)=\log(1+p(e^z-1))-pz,\qquad
+y=tU-(I+A_{0.31})^{-1}
+ \left(p_v^{0.31}\sum_iN_{p_i}(p_i^{-0.31}y_i)\right)_v .
+\]
+Here $A_{\alpha,vi}=p_v^\alpha p_i^{1-\alpha}$. The inverse is a convergent Neumann sum: the $\ell^2$ norms of its unsigned powers are bounded by comparison with $A$, and the individual entries decay geometrically. The nonlinearity is quadratic in $\|y\|_3$ and lands in $\ell^{3/2}$. The logarithm is the sum over $v$ of
+\[
+ \pi_v\!\left[N_{p_v}(p_v^{-0.31}y_v)
+           -\frac{b_v t^2}{2}(p_v^{-a}H_v)^2\right].
+\]
+The bracket must be summed as one object: subtract the quadratic term first, then apply cubic summability and the quadratic bound on the correction. Discarding the quadratic subtraction termwise is not justified.
+
+For sufficiency, first treat a finite composition. At a marked leaf use one of two finite rooted tree types whose odds straddle the fixed-point odds. Substituting child types one at a time preserves the bracket and shrinks its width by a fixed factor. Mixing two bottom heights achieves any required small signed amplitude. The normalized root response has alternating scale $s^h$, whereas the variance is asymptotic to $(\log d)h$ times the squared amplitude at the reference scale. The equations for the basic pair follow by recursion: the root logarithmic odds have a unique germ with derivative one, since coefficients of degree $r\ge2$ contract by $s^{1-r}$; the logarithm after quadratic subtraction contracts by $d/s^r$ for $r\ge3$. The two-component recursion continues the germ to arbitrarily large disks.
+
+To approximate general countable data, cut high in the ancestor direction and then at a deep descendant level. The antichain energy identity is the sum of root energies and nonnegative local defects $\sum_i H_i^2-H_v^2$. It implies that on a deep cut the quadratic cost of children whose probabilities stay away from $p_*$ vanishes. The remaining boundary messages and amplitudes can be approximated jointly by the two-type construction; the error propagates in the cubic norm. Static branches reproduce their ordinary messages without adding a response mark. The unrestricted-degree case is detailed in the technical proofs.
+
+Unused cost can be filled with many independent marks of equal small size. The added analytic effect vanishes by the cubic estimate. The required connected trees are obtained by adjoining a long path to fill the exact number of vertices and attaching the finitely many large components at deep leaves. For a fixed number of attachments, the ratio of the tilted partition functions differs from its value at zero by $o(1)$ on a fixed small disk. Bounded derivatives from this disk show that centering and the variance normalization are preserved. Passing to the locally uniform closure uses a diagonal choice made for every integer $n$, not only for a subsequence of sizes.
+
+\section{From variance on logarithmic scales to zeros}
+Set $\theta_v=-2\log(p_v^a|D_v|/B)/\ell$ and assign mass $\pi_v b_vD_v^2/\sigma^2$ to $\theta_v$; omit vertices with $D_v=0$. Clip the resulting probability measure to $[0,1]$ when discussing its weak limits. Before clipping it is denoted by $\nu_F$. At criticality each possible clipped limit has the form
+\[
+ \nu(dx)=\mathbf 1_{[0,1)}(x)h(x)\,dx+b\,\delta_1(dx),
+ \qquad h\ge0,\ \ h\ \text{nondecreasing},\ \ h(0+)\ge e_\Phi .
+\]
+The lower envelope comes from antichain propagation restricted to a prescribed range of levels. To see monotonicity, test the response recursion with $u^2\varphi(-2\log|u|/\ell)$ for a nonnegative smooth $\varphi$ supported strictly below one. A Taylor comparison of each child mark with $A_{vi}H_v$ gives a nonnegative row defect and yields $\int\varphi'\,d\nu\le0$ in the limit. The error estimate needs two passes: the first bounds the total defect on the support; the second splits small edge coefficients from the others and gives $o(1)$ rather than $O(1)$ in the final inequality. Convolution with a nonnegative approximate identity then proves the density claim on $(-\infty,1)$. In particular there is no atom at zero. The atom at one is not excluded.
+
+Fix $0<x<1$ and $2\log R/\ell\to x$. Then $R/B\to0$ and the variance mass in any band of width $O(1/\ell)$ about $x$ tends to zero. Cut vertices with $w_v>\epsilon B/R$ and any further vertices needed to make the cubic mass per component small. The cut has $o(\ell R^2)$ vertices. Write $a_R=\ell\nu_F((-\infty,2\log R/\ell))$. With the original martingale coefficients kept on each remaining component, the complex cut estimate gives
+\[
+\sup_{|t|\le R}\log|e^{a_Rt^2/2}\Phi_F(t)|=o(\ell R^2),\qquad
+\log\Phi_F(\pm R)=-a_RR^2/2+o(\ell R^2).
+\]
+The same estimate at $2R$ and Jensen's formula give $N(R)=o(\ell R^2)$. For an interior zero $\zeta$, the normalized disk factor is
+\[
+ b_\zeta(t)=\frac{1-t/\zeta}{1-\overline\zeta t/R^2}.
+\]
+After removal of these factors, the real-part bound on the analytic logarithm bounds its second coefficient by $o(\ell)$. The sum of the conjugate terms is bounded in absolute value by $N(R)/R^2=o(\ell)$. Zeros on the circle can be handled separately: they make zero contribution to the coefficient difference for the disk factor, and their total absolute inverse-square contribution is also $o(\ell)$. Since the quadratic coefficient of $\log\Phi_F$ is zero, this proves $\sum_{|\zeta|\le R}\zeta^{-2}=-a_R+o(\ell)$.
+
+In the limiting countable data, summing the energy along levels, or taking the quadratic Mellin limit as the exponent decreases to two, gives
+\[
+ \sum_{|H_v|>1/R}\pi_v p_v^{1-2a}(1-p_v)|H_v|^2
+        =2e(H)\log R+o(\log R).
+\]
+The fixed-radius cut estimate, followed by $R\to\infty$, identifies $e_\Phi=e(H)$. The limiting cumulative curve is consequently $G(x)=\int_0^x h(t)\,dt$. Convexity and monotonicity with $G(0)=0$ force continuity at zero; no differentiability at interior corners is required. Its left limit at one may be less than one.
+
+For simultaneous realization, first take a fixed finite composition for $\Phi$ and approximate the extra density $h-e_\Phi$ by a finite positive mixture of unit masses spread uniformly on $[y,1]$, with $0<y<1$. The limiting measures as $y$ tends to one give the possible atom at one. For a switch-on point $y$ use many independent two-type blocks of height $\lfloor(1-y)\log_d n\rfloor$. Their individual amplitudes are $o(B)$, so they vanish in the cubic compactness estimate, while their total variance contributes the desired step in $h$. Attach them at distinct internal vertices of a path. The total variance contributed by the path and the attachment corrections is negligible at the main scale. For the finitely many large components, compare the real partition-function ratios after matching the tilt and the normalization; the difference in the rescaled logarithms is $o(\ell R^2)$. This transfers the cumulative distribution before and after gluing without identifying the individual vertex orientations. Diagonal approximation in the composition and in the measure yields the claimed exact-size realizations.
+
+\section{Relation to prior results}
+Fang, Lu, Nevo, Yao and Zheng give a uniform central limit theorem on forests at common activities from $1/4$ to $12$, and a local second-difference asymptotic for unimodality \cite{fang}. This applies to the same random variable but does not reach the activities in Theorem 1, all of which exceed $12$, and does not classify the non-Gaussian entire profiles. Jain, Perkins, Sah and Sawhney prove a local central limit theorem below the tree uniqueness threshold and use it for counting \cite{jain}. Their threshold is not $L$. The general mod-Gaussian limit results of Kowalski, Najnudel and Nikeghbali do not impose a fixed forest model or give this simultaneous classification \cite{kow}.
+
+The zero-distribution claim also differs from the uniform zero-free neighborhoods for specified expanding recursive graph sequences in Hlushchanka and Peters \cite{hp}, the density and activity comparisons of de Boer et al.\ \cite{deboer}, and the normal-approximation results derived from zero locations by Michelen and Sahasrabudhe \cite{ms}. The two-type bracketing device has a direct antecedent in Restrepo et al.\ \cite{res}; its use here requires simultaneous control of the signed response and its cost. No identification of the statements above with these antecedents is claimed.
+
+\paragraph{Scope.} The results concern the exact threshold. They do not assert a classification of the microscopic endpoint or of the near-critical window.
+
+\section{Technical proofs}
+
+\subsection{Finite-size bounds, marked compactness, and cost (S1, B1--B2)}\label{sec:compact}
+For clarity, the auxiliary estimates used in the preceding argument
+are collected here. Write \(E_v=p_vD_v^2\),
+\(E=\sum E_v\), and let \(E(v),W(v)\) denote the corresponding
+descendant sums. The martingale formula gives \(E\asymp\sigma^2\),
+because \(1-q\le\pi_v\le1\) and \(1-p_v\ge1-q\).
+Also \(\sum p_v\asymp W\): for all but at most half the activity
+mass, \(\sum_{i\text{ child}}p_i\le 2L\), since
+\(\sum_v\lambda_v\sum_i p_i\le L W\); on those vertices the odds
+recursion gives \(p_v\ge c\lambda_v\).
+The row norm bound for \(P^{1/2}TP^{-1/2}\) and
+\((I+T)D=\mathbf1\) then give \(E\ge cW\). Let
+\(h=P^a(D-\mathbf1)\) and \(g=P^aT\mathbf1\).
+Then \(h=-Ah-g\), \(\|h\|_2\le C\sqrt E\),
+\(\|g\|_\infty\le C\), and \(\|g\|_1\le W\).
+
+The products of edge coefficients from a fixed vertex have
+squared sum at most one on each descendant antichain. Each dyadic
+band of products splits into boundedly many antichains since
+each coefficient is at most \(q<1\). Integrating the resulting
+tail \(Ct^{-2}\) against the descendant \(g\)-mass gives
+\(|h_v|\le C\sqrt{W(v)}\). Thus \(E_v\le CW(v)\).
+In a band \(b\le E(v)<2b\) at most one child can remain in the
+band; the input from children leaving the band has squared norm
+\(O(W)\) because their descendant trees are disjoint. Solve the
+band restriction of \(h=-Ah-g\) with internal norm at most \(q\)
+to obtain \(\sum_{b\le E(v)<2b}E_v=O(W)\). Maximal subtrees with
+\(E(v)<1\) have \(E(v)\le4W(v)\) (for \(W(v)<1/2\) inductively
+\(|D_i|\le2\)), so summing dyadic bands and absorbing
+\(\log(1+E/W)\) gives \(\sigma^2\le CW\ell\).
+
+To get the logarithmic gain for the strong cubic tails, fix
+\(a<\delta_1<1/2\). The row \(1/(1-a)\) moment of \(A\) is
+uniformly bounded, and \(\|g\|_{1/a}=O(W^a)\).
+For \(K=\lfloor c_0\ell\rfloor\) with \(c_0\) small, the first
+\(j\le K\) iterates of the forcing term have absolute sum at
+most \(W^{\delta_1}/2\) pointwise. For
+\(U_x=\{v:|h_v|\ge x\}\), \(x\ge W^{\delta_1}\), this implies
+\(A^j|h|\ge x/2\) on \(U_x\), simultaneously over \(j\le K\).
+The scalar product between \((A^*)^j\mathbf1_{U_x}\) and
+\((A^*)^l\mathbf1_{U_x}\), \(j\le l\), is at most
+\(q^{l-j}|U_x|\): \(A^j(A^*)^j\) is diagonal and bounded by the
+identity, and a path of length \(l-j\) has coefficient at most
+\(q^{l-j}\). Summing and applying Cauchy--Schwarz proves
+\[
+ \#U_x\le C B^2/x^2,\qquad \|h\|_\infty\le CB,\qquad
+ \|h\|_3^3\le CB^3.
+\]
+The last assertion follows by the tail integral above
+\(W^{\delta_1}\) and \(\|h\|_2^2=O(E)\) below it.
+For \(w_v=|D_v-1|/s_v^{2/3}\), use
+\(w_v\le s_v^{-2/3}\sum_i p_i+\sum_i s_v^{-2/3}p_i^{1-a}|h_i|\).
+The first term has squared and cubed sums \(O(W)\).
+The matrix in the second term is bounded on both sides of
+\(\ell^2\), at some \(r_-<2<r_+\), by the row dual-norm test and
+disjointness. Split the \(h\) inputs into the pieces below
+\(W^{\delta_1}\), between \(W^{\delta_1}\) and \(x\), and above
+\(x\). Use \(r_+\) for the first two and \(r_-\) for the last.
+For \(x\ge BW^{-\nu}\), with \(\nu<1/2-\delta_1\) small, their
+output tail is at most \(CB^2/x^2\) by the preceding bounds.
+The same row test at exponent two also gives
+\(\sum_v w_v^2=O(\sigma^2)\). Consequently the normalized
+cubic mass outside the largest \(k\) marks is
+\(O(k^{-1/2})+o(1)\).
+
+To extract the limit, start at the ranked marked vertices and
+follow finitely many parent steps and finitely many ranked
+child steps (rank children by \(p\)). Diagonal extraction of
+all these countably many finite observations preserves the
+forest relations. A path across a limiting zero message is not
+retained. The normalized marks vanish when \(p\to0\), since
+\(p^\gamma s_v^{2/3}\to0\) for \(\gamma=a,\alpha\).
+The cubic tail bound gives strong convergence as used in S2.
+The limit odds inequality follows by retaining finite child sets;
+it remains equality at common activity with bounded degree.
+The homogeneous response relation survives by H\"older; for
+unbounded degree the dual row moment is finite since
+\(3(1-a)/2>1\), with vanishing tail as the largest excluded
+\(p_i\) decreases to zero. Infinite parent directions give a
+unique bounded \(\pi\) by the \(q\)-contraction. No fixed
+enumeration of the disappearing child branches is required.
+
+For the sharp cost and its scale-wise lower bound, fix finitely
+many limiting antichain vertices \(v\). Let
+\(b_{v,j}=(A^*)^j{\bf e}_v\) at finite size.
+Choose \(\varepsilon>0\) and \(K=\lfloor(1-\varepsilon)
+\ell/\log d\rfloor\). The sharp row bound
+\[
+ \log\sup_v\sum_i A_{vi}^r=(2-r)\log s+O((2-r)^2)
+ \qquad(r\uparrow2)
+\]
+follows by expanding in the row exponent around two,
+using rigidity and the uniformly bounded lower row moment.
+More explicitly, entropy differs from \(\log s\) by
+\(O(\sqrt{1-S_v})\); absorb the product with \(2-r\) into
+\(1-S_v+O((2-r)^2)\). Choosing \(r<2\) near two,
+H\"older bounds the forcing up to \(K\) by
+\(CK(\sup\sum A_{vi}^r)^{K/r}W^{1-1/r}=o(B)\):
+the exponent of \(W\) is strictly below one half.
+It follows that \(\langle (-1)^j b_{v,j},h/B\rangle\)
+equals the limiting mark at \(v\), up to \(o(1)\) uniformly.
+For distinct starts, the summed cross terms are \(o(K)\):
+intersections require comparable starts, and then contribute at
+most a connecting path product, which vanishes either by diverging
+distance or by a vanishing message on the path.
+
+The visited squared mass of tails of rows with a fixed positive
+defect is \(O(1)\), by telescoping the descendant squared norms.
+This also holds for rows whose most recent fixed number of
+ancestors is atypical, and yields the limiting variance weight
+\(w_*=\beta p_*^{-2a}\) on all but \(o(K)\) visited squared mass.
+Moreover
+\[
+ \sum_{u:|\log b_{v,j}(u)+j\log s|>\xi\ell} b_{v,j}(u)^2=o(1)
+\]
+uniformly over \(j\le K\) at every fixed \(\xi>0\), summing only
+over nonzero entries. Indeed the per-row mean of
+\(|\log A_{vi}+\log s|\), weighted by \(A_{vi}^2\), is bounded
+uniformly and tends to zero as the defect tends to zero.
+Its path sum is at most \(\eta j+O_\eta(1)\), then use Markov
+and let \(\eta\) decrease to zero.
+
+Restrict levels to \(j\log d/\ell\in[l,u]\subset(0,1)\).
+One may additionally restrict the scalar products to marks with
+logarithmic scale in \([l-4\xi,u+4\xi]\): outside this region
+either the response mark or the path coefficient is smaller than
+the other by a factor \(e^{-\xi\ell}\), and the sum of the
+exceptional squared path mass is \(o(\ell)\). On normal rows
+replacing \(h\) by \(P^aD\) costs \(o(\ell)\) in this inner
+product by the same forcing estimate, now applied to the bounded
+vector \(p_v^a\) restricted to \(p_v\) uniformly bounded below.
+For any coefficients \(c_v\) take the linear combination of the
+restricted signed layer vectors. Its squared norm is at most
+\((u-l)\ell\sum c_v^2/\log d+o(\ell)\), whereas its inner
+product with \(h/B\) is
+\((u-l)\ell\sum c_v H_v/\log d+o(\ell)\).
+Cauchy--Schwarz in the actual variance weight, followed by
+\(c_v=H_v\) and \(\xi\downarrow0\), forces the lower envelope
+\(\nu(dx)\ge e(H)\,dx\) on the interior. Using all levels up to
+\(K\) and then \(\varepsilon\downarrow0\) proves
+\(e(H)=\sup_J\sum_{v\in J}H_v^2/(p_*^{2a}c_d^2)\le1\).
+Finally the antichain energy equals the root squared mass plus
+the sum of the nonnegative defects
+\(\delta_v=\sum_i H_i^2-H_v^2\), by expansion to levels and
+monotone exhaustion. The same proof in an increasing sequence of
+descendant trees handles a rootless component, as a distant
+ancestor's mark tends to zero by cubic summability. At any deep
+generation the squared mass of vertices a fixed distance away
+from \(p_*\) goes to zero, since \(H_v^2(1-S_v)\le\delta_v\)
+and rigidity applies. The weak squared tail for an extended
+terminal vector is obtained by expanding a finite test set to
+a common lower cut: coefficient vectors of incomparable points
+are disjoint and comparable ones have inner product at most
+\(q^{\mathrm{distance}}\). Cauchy--Schwarz and the geometric
+sum give the tail bound with the terminal squared norm in place
+of the energy. Integration gives its cubic extension estimate.
+
+
+\subsection{Local cubic compactness and the logarithmic germ (S2)}\label{sec:germ}
+Use \(s_v=1+\log(L/p_v)\) (constant shifts of \(s_v\)
+do not affect the estimates), \(P=\operatorname{diag}(p_v)\), and
+\(T_{vi}=p_i\) on child edges. Let \(\alpha=.31\), \(\epsilon_0=.01\),
+\(A_\beta=P^\beta T P^{-\beta}\). S3 gives \(\|A_a\|_2\le1\):
+child sets are disjoint and each row has squared norm at most one.
+The same disjointness and \(\sum_i p_i\le Cs_v\) give bounded
+\(\ell^2\) norms for \(P^\alpha TP^{-a}\) and \(P^aTP^{-\alpha}\).
+Factoring the powers through \(A_a\) therefore gives
+\(\|A_\alpha^k\|_2\le C\). Each column of the power has at most
+one entry, a path product with total exponent \(k\), bounded by \(q^k\).
+Interpolation yields
+\[
+ \|A_\alpha^k\|_{3/2\to3/2}\le C q^{k/3},\qquad
+ \mathcal R=\sum_{k\ge0}(-A_\alpha)^k=(I+A_\alpha)^{-1}.
+\]
+The same estimates hold for deleted rows or edges. For finite-support
+vectors each fixed power propagates toward only finitely many ancestors.
+Under the strong pointed convergence described below, terms with
+vanishing intermediary \(p\) vanish. Together with the uniform
+geometric remainder this proves strong continuity of \(\mathcal R\).
+
+Put \(M_p(r)=\log(1+p(e^r-1))-pr\). For sufficiently small
+\(\eta>0\), on \(|r|\le\eta s_v\) the logarithm is analytic and
+its remainders after degrees 1 and 2 are at most
+\(C p^{1-\epsilon_0}|r|^2\) and \(C p^{1-\epsilon_0}|r|^3\);
+these follow by differentiating the logarithm, using
+\(|p(e^r-1)|\le C\eta\), and integrating along the segment.
+For \(|r|\le2|z|\) one can use \(C p|z|^m\) for these bounds.
+Write \(z=t/B\) on the finite forest and \(z=0\) in the limit.
+The centered log-odds recurrence is equivalent to
+\[
+ y=tU+e,\qquad e=-\mathcal R\,\mathcal G(y),\qquad
+ \mathcal G(y)_v=p_v^\alpha\sum_{i\text{ child}}
+ M_{p_i}(z+p_i^{-\alpha}y_i).
+\]
+Here \(U_v=p_v^\alpha(D_v-1)/B\) at finite size.
+For fixed \(t\) estimate each summand by
+\(C(p_i|z|^2+p_i^{1-\epsilon_0-2\alpha}|y_i|^2)\).
+H\"older on each row, then disjointness of child sets, gives
+\[
+ \|\mathcal G(y)\|_{3/2}\le
+ C(W^{2/3}|z|^2+\|y\|_3^2).
+\]
+Indeed \(3(1-\epsilon_0-2\alpha)>1\), so the sum of the cubed
+adjacent coefficients, weighted by \(p_v^{3\alpha}\), is uniformly
+bounded. Differentiating along the segment from \(y\) to \(y'\)
+similarly gives
+\[
+ \|\mathcal G(y)-\mathcal G(y')\|_{3/2}
+ \le C(\|y\|_3+\|y'\|_3+W^{1/3}|z|)\|y-y'\|_3 .
+\]
+For the term containing \(z\), take out the \(\ell^3\) vector
+\((p_i^{1/3}|z|)_i\); the remaining exponent is
+\(1-\epsilon_0-\alpha-1/3\), whose triple exceeds one.
+These bounds give a contraction on \(\|e\|_{3/2}\le C|t|^2\)
+near zero. To preserve the log-odds domain along iteration,
+use \(|p_v^{-\alpha}U_v|\le Cs_v^{2/3}\) and the row equation
+for the next \(e'\). Its two sums, over \(p_i^{1-\alpha} e_i'\)
+and \(M_{p_i}\), are bounded in absolute value by
+\(C(s_v|z|^2+s_v^{1/3}|t|^2)\) by H\"older. Since \(s_v\ge1\),
+a common sufficiently small \(t\)-disk preserves \(|r_v|\le\eta s_v\)
+for \(r_v=z+p_v^{-\alpha}y_v\). At finite size the solution agrees
+with the actual recurrence by uniqueness. Finite supports suffice
+for continuity of \(\mathcal G\) by the norm and difference estimates:
+the support moves one step toward parents and a disappearing
+parent kills the term. The contraction and strong continuity of
+\(\mathcal R\) now give strong convergence of \(y\) in \(\ell^3\)
+and \(e\) in \(\ell^{3/2}\).
+
+Let \(\rho_v=z+t p_v^{-\alpha}U_v\).
+The log of the centered, de-Gaussianized function is the sum with
+weights \(\pi_v\) of the terms
+\[
+ M_{p_v}(r_v)-\tfrac12 b_v\rho_v^2
+ =\big(M_{p_v}(r_v)-\tfrac12 b_vr_v^2\big)
+       +\tfrac12 b_v p_v^{-\alpha}e_v(r_v+\rho_v).
+\]
+The identity follows by summing the odds recurrences and using
+\(\pi_i=1-p_v\pi_v\). The first bracket is bounded by
+\(C(p_v|z|^3+p_v^{1-\epsilon_0-3\alpha}|y_v|^3)\);
+\(1-\epsilon_0-3\alpha>0\). The second is bounded by
+\(C|e_v|(|y_v|+|tU_v|+p_v^{1-\alpha}|z|)\).
+Since \(W/B^3\to0\), H\"older gives strong \(\ell^1\) convergence
+of the sum, with the subtraction performed before summing.
+The weights converge on each retained finite set by the uniformly
+contracting \(\pi\) recursion. This proves the local germ formula,
+its continuity, and its additivity across disjoint components.
+
+
+
+\subsection{The cut-component estimate and normality}\label{sec:normal}
+A cut component \(C\) is sampled by the original tree transitions,
+with its top parent fixed and no conditioning at its lower cuts.
+Keep the original coefficients \(D_v\);
+let \(Y_C=\sum_{v\in C}D_v\xi_v\),
+\(V_C=\sum_{v\in C}\pi_v^{C}b_vD_v^2\) and
+\(N_C^3=\sum_{v\in C}(p_v+w_v^3)\).
+The conditional partition-function ratio (parent empty divided
+by parent occupied) has logarithm \(L_v\) satisfying
+\[
+ r_v=zD_v-\sum_{i\in C}L_i,\qquad
+ L_v=\log(1+p_v(e^{r_v}-1))-zp_vD_v.
+\]
+This follows by summing the two states of \(v\); when its parent
+is occupied the contribution at \(v\) is zero and each child
+has an empty parent. Thus
+\(\log E_Ce^{zY_C}=\sum_{v\in C}\pi_v^C M_{p_v}(r_v)\).
+For \(u=P^\alpha(r-zD)\), the row equation is
+\((I+A_\alpha)u=-P^\alpha(\sum_i M_{p_i}(r_i))_v\).
+The S2 Taylor estimates now give
+\(\|u\|_{3/2}\le C(|z|^2 N_C^2+\|u\|_{3/2}^2)\), because the
+input bound substitutes \(|z|w_v+|u_v|\) for \(|y_v|\) and
+\(|D_v|\le1+s_v^{2/3}w_v\).
+The unweighted row equation bounds
+\[
+ |u_v|p_v^{-\alpha}
+ \le Cs_v^{1/3}(\|u\|_{3/2}+|z|^2N_C^2+\|u\|_{3/2}^2)
+                   +C|z|^2s_v .
+\]
+Continuation from \(z=0\) closes both inequalities when
+\(|z|\) and \(|z|N_C\) are uniformly small. The cubic Taylor
+bound and the mixed norm estimate for \(r^2-z^2D^2\) then give
+\[
+ \log E_Ce^{zY_C}=z^2V_C/2+O(|z|^3N_C^3).
+\]
+Under the normalized complex tilt, the same tree transition law
+has parameters \(\widetilde p_v=p_ve^{r_v}/(1-p_v+p_ve^{r_v})\),
+uniformly bounded in modulus by some \(q'<1\). Multiplying by
+\(m\) single-vertex functions of modulus at most one changes the
+absolute bound by at most \(C^m\): discard unmarked branches
+using row sums one and compress unmarked chains using the
+affine recursion \(m_v=\widetilde p_v(1-m_{\rm parent})\).
+The remaining number of marked or branching locations is \(O(m)\).
+
+For a cut \(U\) of size \(m\), write
+\(J=1+m+\sum_{v\in U}x_v s_v\) for a specified state.
+If \(K_{vi}\) denotes the product of the \(p\)'s on the path
+from \(v\) exclusive to its descendant \(i\) inclusive, then
+\[
+ \sum_{i>v} K_{vi}^3 s_i^4\le Cs_v,\qquad
+ \sum_{i>v} K_{vi}^3p_i^{-2}\le Cs_v .
+\]
+For the first bound, conjugate the path product by \(P^a\).
+The cubic row sum of \(A^k\) is at most \(q^k\), and
+\(p_i^{3a}s_i^4\) is bounded. This crude argument gives
+\(Cp_v^{-3a}\); separating the first step improves it to \(Cs_v\)
+using \(\sum_i p_i\le Cs_v\). For the second bound separate the
+last step and sum the child \(p_i\)'s.
+The closest cut ancestor \(v\) changes \(\pi_i\) by an amount
+whose variance contribution is bounded by
+\(k_i D_i^2\), \(k_i=(x_v+p_v)K_{vi}\).
+Thus \(\sum(k_is_i^{4/3})^3+\sum k_i^3p_i^{-2}=O(J)\)
+and
+\[
+ |\sigma^2-V_U-\textstyle\sum_C V_C|
+ \le C J^{1/3}\big(W^{2/3}+(\sum_{i\notin U}w_i^3)^{2/3}\big).
+\]
+Here \(V_U\) is the original variance sum on the cut.
+The linear term is bounded by
+\(\sum_U (x_v+p_v)|D_v|\), using the original recurrence.
+Children on the cut contribute \(O(BR)\) at fixed radius by
+the ranked squared tail, and the other children contribute
+\(O(B J^{2/3}R^{-1/3})\) by H\"older and the uncut cubic bound;
+the constant terms give \(O(J)\).
+Indeed
+\(\sum_{v\in U}\sum_{i\text{ child}}((x_v+p_v)p_i s_i^{2/3})^{3/2}
+=O(J)\), since \(p_i^{1/2}s_i\) is bounded.
+
+For a fixed \(R\ge1\), cut all \(w_v>\epsilon B/R\) and then
+greedily cut at each first accumulated mass over
+\((\epsilon B/R)^3\) in \(p_v+w_v^3\). In the sequential limit
+(first \(W\to\infty\) for each \(R\)), there are \(O(R^2)\) cuts,
+\(\sum_C N_C^3=O(B^3/R)\), and \(N_C\le\epsilon B/R\).
+These constants are independent of \(R\). They follow by
+integrating the ranked tail; below \(BW^{-\nu}\) the cubic sum
+is bounded by \(CBW^{-\nu}\sigma^2=o(B^3/R)\).
+In the sum over cut states the preceding variance, cubic and
+linear estimates bound the exponent error by
+\(C(R^2+RJ/B+R^{2/3}J^{2/3}+R^{4/3}J^{1/3})\).
+Young's inequality reduces this to \(O(R^2)+J/2\);
+the product of \(p_v^{x_v}\) absorbs \(J/2\).
+There are \(2^m\) states and at most \(m\) insertion factors,
+both costing \(\exp(O(R^2))\). The all-empty cut state gives
+a matching lower estimate on the real line, with probability
+factor at least \((1-q)^m\). We obtain the uniform estimates
+\[
+ \log |e^{V_U t^2/(2B^2)}\Phi_F(t)|\le CR^2\quad(|t|\le R),
+ \qquad \log\Phi_F(\pm R)=-V_UR^2/(2B^2)+O(R^2).
+\]
+The correction \(V_U/B^2\) is \(O(\log(2+R))\) by the
+ranked squared tail, applied to the largest \(O(R^2)\) terms
+of \(w_v/B\) and \(p_v s_v^{4/3}\le C\).
+This proves normality on every fixed disk and justifies the
+analytic continuation from the S2 germ. For each fixed \(R\),
+\(V_U/B^2\) differs by \(O(1)+o(1)\) from
+\(\sum_{|H_v|>1/R} C_v H_v^2\) in the corresponding marked
+limit, \(C_v=\pi_v p_v^{1-2a}(1-p_v)\): all marks above the
+threshold are cut and each excess cut is worth \(O(1/R^2)\).
+At a threshold equality the same error bound applies. To use
+this for any abstract C3 representation rather than one
+extracted representation, realize finite compositions as
+noninteracting components, filling unused cost with \(K\)
+equal small marks. First take size to infinity and then
+\(K\to\infty\), so these fill marks do not appear above the fixed
+threshold. Pass from finite compositions to the abstract datum
+using the strong cubic convergence and the uniform error bound.
+
+\subsection{Recovering the cost from the limiting function (L1--L3)}
+For a countable datum let \(E_H\) be its antichain energy.
+With \(u_v=|H_v|\), the weak squared tail gives
+\(\sum u_v^{2+\theta}=O(1/\theta)\).
+Set \(Q_v=\sum_i A_{vi}^2\log(1/A_{vi})\),
+\(S_v=\sum_i A_{vi}^2\), and
+\(\eta_i=-H_i-A_{vi}H_v\).
+Then \(\sum_i A_{vi}\eta_i=(1-S_v)H_v\) and
+\(\sum_i\eta_i^2=\delta_v-(1-S_v)H_v^2\).
+For \(m=2+\theta\) expand \(|A_{vi}H_v+\eta_i|^m\)
+to first order at \(A_{vi}H_v\).
+The second-order error is dominated by \(C\eta_i^2\)
+and tends to \(\eta_i^2\). In the linear term replacing
+\(A_i^{1+\theta}\) by \(A_i\) costs \(O(\sqrt\theta)\)
+in total by Cauchy--Schwarz, the uniform row logarithmic second
+moment and \(\sum u_v^{2+2\theta}=O(1/\theta)\).
+Therefore
+\[
+ \sum_v\left(\sum_i u_i^m-u_v^m\sum_i A_{vi}^m\right)
+       \longrightarrow\sum_v(\delta_v+(1-S_v)u_v^2).
+\]
+On the other hand expand the row sum as
+\(S_v-\theta Q_v+O(\theta^2)\) and telescope the first term.
+The root contribution is the negative root squared mass in the
+limit, hence comparison gives
+\(\theta\sum_v Q_v u_v^{2+\theta}\to E_H\).
+Rigidity permits replacing \(Q_v\) by \(\log s\) and
+\(p_v\) by \(p_*\) in this normalized weighted sum:
+\(\sum (1-S_v)u_v^2\le E_H\).
+The same holds for \(\pi_v\to1/(1+p_*)\) by the child recursion:
+the total over \(v\) of
+\(\big|\sum_i u_i^m-u_v^m\big|\) is \(O(1)\), since
+\(\sum_i u_i^m\ge (1-C\theta)u_v^m\) by H\"older and the
+uniform row moment. Absorb the factor \(q\) as in N1.
+Therefore \(\theta\sum_v C_v u_v^{2+\theta}\to2e(H)\).
+
+For the last step, choose \(M>\max(1,\sup u_v)\), put
+\(T=\log(MR)\), \(y_v=(u_v/M)^{1/T}\), discarding zero marks.
+The positive measure \(T^{-1}\sum C_vu_v^2y_v\delta_{y_v}\)
+on \([0,1]\) converges by its integer moments to density \(2e(H)\).
+Integrating \(\mathbf1_{y>e^{-1}}/y\) gives
+\(\sum_{u_v>1/R}C_vu_v^2=2e(H)\log R+o(\log R)\).
+The fixed-radius real-axis estimate then proves
+\(-\log\Phi(R)/(R^2\log R)\to e(H)\) as claimed.
+In particular the cost depends only on \(\Phi\).
+
+\subsection{Monotonicity of the logarithmic-scale variance (N1)}
+It suffices to work at the exact activity threshold. Keep the
+finite marks \(H_v=p_v^a(D_v-1)/B\), and set \(u_v=|H_v|\),
+\(y_v=-2\log u_v/\ell\), with \(y_v=+\infty\) when \(u_v=0\).
+We use \(\sum_v u_v^2=O(\ell)\) and \(\max_v u_v=O(1)\).
+For a nonnegative smooth function \(\varphi\) compactly supported
+in \((-\infty,1)\), with right endpoint \(c<1\), put
+\(f(z)=z^2\varphi(-2\log|z|/\ell)\) and \(f(0)=0\).
+Let \(A_i=A_{vi}\), \(S_v=\sum_i A_i^2\),
+\(J_v=\sum_i A_i^2\log(1/A_i)\), \(Z_i=A_i H_v\),
+and \(\eta_i=-H_i-Z_i\). If \(g_v=p_v^a\sum_i p_i\), then
+\[
+ \sum_i A_i\eta_i=(1-S_v)H_v+g_v/B,\qquad
+ \sum_{v,i}\eta_i^2=O(\ell).
+\]
+This is the response recurrence and the bound on the total squared
+marks, using \(S_v\le1\). Nonnegativity of \(\varphi\) gives
+\((\varphi')^2\le2\|\varphi''\|_\infty\varphi\), so
+\(f''=2\varphi-6\varphi'/\ell+4\varphi''/\ell^2
+\ge-C_\varphi/\ell^2\). The tangent inequality at \(Z_i\) has a
+nonnegative slack after adding \(C_\varphi\eta_i^2/\ell^2\).
+Expansion in the row (with uniformly bounded second logarithmic moment)
+gives
+\[
+ \sum_i f(Z_i)=S_v f(H_v)
+       +2J_v u_v^2\varphi'(y_v)/\ell+O(u_v^2/\ell^2).
+\]
+In the tangent term replace \(f'(Z_i)\) by
+\(2A_i H_v\varphi(y_v)\). The difference is at most
+\[
+ \frac{C_\varphi}{\ell}A_i u_v(1+|\log A_i|)
+                         {\bf1}_{\{y_v\le c\}}.
+\]
+Thus Cauchy--Schwarz gives a total error \(O(1)\) after multiplication
+by \(\eta_i\). The injection term is \(o(1)\): \(g_v\) is uniformly
+bounded and \(\sum_{y_v\le c}u_v\le O(\ell e^{c\ell/2})\),
+where \(\log B=\ell/2+O(\log\ell)\).
+Write \(\Delta_v=\sum_i f(H_i)-f(H_v)\).
+Summing over the forest gives \(\sum_v\Delta_v=-\sum_{\rm roots}f(H_v)\).
+The preceding inequalities imply
+\[
+ \sum_v(1-S_v)f(H_v)+\sum_v|\Delta_v|
+        +\sum_{\rm roots}f(H_v)=O(1),
+\]
+and the total nonnegative tangent slack is \(O(1)\) as well.
+
+For the sharper error use that last statement with a nonnegative
+smooth test which equals one on \([-2,c']\), \(c<c'<1\).
+For \(y_v\le c\) and \(A_i\ge\varepsilon>0\), \(Z_i\) lies in
+its unit region, where the test function of the real mark is \(z^2\).
+If \(u_i\ge e^{-c'\ell/2}\), the tangent slack is at least
+\(\eta_i^2\). Otherwise it is at least \(\eta_i^2-u_i^2\),
+which is at least \(\eta_i^2/2\) for large size because
+\(u_i/|Z_i|\le\varepsilon^{-1}e^{-(c'-c)\ell/2}\).
+Consequently \(\sum\eta_i^2=O_\varepsilon(1)\) on these edges,
+so the corresponding derivative replacement error is \(o(1)\).
+On \(A_i<\varepsilon\), use the original Cauchy--Schwarz bound
+with the uniform vanishing tail of
+\(\sum A_i^2(1+|\log A_i|)^2\); this tail follows from
+a uniform row moment at some exponent below two.
+Let size grow, then let \(\varepsilon\) decrease to zero. Thus
+\[
+ 0\ge \sum_v(1-S_v)f(H_v)+
+                   (2/\ell)\sum_v J_v u_v^2\varphi'(y_v)-o(1).
+\]
+
+The coarse defect estimate, using the enlarged unit test, and the
+rigidity estimate show that \(p_v\to p_*\), \(J_v\to\log s\) in
+weighted mean with weights \((u_v^2/\ell){\bf1}_{y_v\le c}\).
+For \(\pi\), use
+\(|\pi_i-\pi_*|\le q|\pi_v-\pi_*|+|p_v-p_*|\)
+on child edges. Multiplying by \(f(H_i)\) and summing replaces
+the child sum by \(f(H_v)+\Delta_v\), costing \(O(1)\);
+the root terms also cost \(O(1)\). Absorb the \(q<1\) term.
+Therefore the variance weight
+\(C_v=\pi_v p_v^{1-2a}(1-p_v)\) may be replaced by
+\(w_*=\beta p_*^{-2a}\) against every compactly supported test below
+one. The mark \(p_v^a|D_v|/B\) differs from \(u_v\) by at most \(1/B\),
+which is relatively \(o(1)\) wherever such a test is nonzero.
+Clipping below zero has no effect in the limit because
+\(\max u_v=O(1)\). Hence
+\((w_*/\ell)\sum_v u_v^2\chi(y_v)\to\int\chi\,d\nu\).
+Dropping the nonnegative defect in the last inequality gives
+\(\int\varphi'\,d\nu\le0\). A nonnegative smooth approximate identity
+convolves the measure into nondecreasing densities on every smaller
+compact interval. They are uniformly bounded there by their mass
+on a larger interval and monotonicity. A diagonal subsequence and
+dominated convergence identify a nondecreasing density for \(\nu\)
+on \((-\infty,1)\); it is zero on the negative axis. In particular,
+there are neither internal atoms nor an atom at zero. The remaining
+mass can be an atom at one.
+
+
+\subsection{The row inequality and its stability (S3)}\label{sec:row}
+For parent message \(v\) set \(X=\log(L(1-v)/v)\), and for
+child messages set \(x_i=-\log(1-p_i)\); thus \(\sum x_i\le X\).
+Write \(r_0=2(1-a)\), \(H_0(x)=(1-e^{-x})^{r_0}\).
+A sorted tail after \(k\) terms contributes at most
+\(X^{r_0}/(k+1)^{r_0-1}\); this yields a maximizer by diagonal
+compactness for fixed \(X\). A nonzero maximizer uses all the
+budget. Two unequal positive entries cannot maximize: equality
+of marginal derivatives with \(p_j/p_i=e^{2t}>1\) gives
+\[
+ p_i^{-1}+p_j^{-1}=2\cosh(t)
+ \frac{\sinh(r_0t)}{\sinh((r_0-1)t)}>2r_0/(r_0-1).
+\]
+Since \(H_0''/H_0'=(r_0-1)/p-r_0\), perturbing the two
+coordinates at fixed sum would have a positive second
+derivative. The positive entries are therefore equal, in some
+finite number \(k\).
+Put \(V_k(u)=L(1-u)^k/(1+L(1-u)^k)\).
+The optimum \(M_k\) of \(kV_k(u)^{2a}u^{r_0}\) solves
+\(s(1-u_k)=ku_k(1-V_k(u_k))\).
+The solution decreases strictly with \(k\), also for real \(k\).
+The derivative of \(\log M_k\) in \(\log k\) equals
+\(1-r_0 g(u_k)\), where \(g(u)=-(1-u)\log(1-u)/u\) is decreasing.
+Thus this derivative decreases with \(k\).
+For \(d\le4\) it is positive on \(k\le d\), since \(u_d=p_*\ge1/2\)
+and \(r_0\le4/3\). For \(d=5\) it is negative at \(k=5\)
+by
+\(r_0g(1/\sqrt5)-1>33/20-221\sqrt5/300>0\);
+this uses the first four terms of the logarithmic series.
+At \(k=4\) rational substitution in
+\(s(1-u)(1+L(1-u)^4)-4u\) gives opposite signs at
+\(u=.5127,.513\), and \(V_4(u_4)<.4695\).
+Here \(2.236<s<2.237\) and \(15.67<L<15.68\) suffice.
+The derivative at 4 is positive since \(r_0<1.4\) and
+\(g(.5127)<.7\). Also weighted AM--GM gives
+\(\sqrt{M_4}\le2(aV_4(u_4)+(1-a)u_4)
+<2(.513-.308\cdot .0435)<1\).
+In all cases \(M_d=1\) and equality occurs just at the \(d\)
+critical children and the critical parent.
+
+For near equality \(v\) is bounded away from zero because
+\(v^{2a}X\to0\) as \(v\downarrow0\). Compactness with the row
+tail bound forces convergence to the equality row and
+saturation of \(X\). Near \(x_*=-\log(1-p_*)\) the curvature
+\(H_0''\) is strictly negative. Subtract a positive constant times
+the squared deviation of the first \(d\) entries from \(X/d\)
+and a positive constant times \(X-\sum_{i\le d}x_i\) in the
+Taylor bound for their sum. The remaining potential is
+\(o(1)(X-\sum_{i\le d}x_i)\), since \(r_0>1\).
+The function of \(X\) for the equal \(d\)-way split also has
+strictly negative second derivative at its optimum.
+This proves the quantitative rigidity used above, including
+the bound on the sum of the small child probabilities.
+Row moments at exponents just below 2 are uniformly bounded
+because \((1-a)r>1\) and \(v^{ar}X\) is bounded. Thus row logarithmic
+moments are uniformly bounded, even when the degree is unbounded.
+
+\subsection{Two-type seed and signed amplitudes (C1--C2)}\label{sec:seed}
+Set \(u_*=1/(1-p_*)\) and write \(z=1/(1-p_v)\).
+An even path of length \(2j\) has root value \(z_j\) and
+activity derivative \(e_j=d z_j/d\log L\), with the empty path
+giving \(z_0=1,e_0=0\). Recursion by two vertices gives
+\[
+ z_{j+1}=1+\frac{Lz_j}{L+z_j},\qquad
+ e_{j+1}=\left(\frac{L}{L+z_j}\right)^2e_j
+               +\frac{Lz_j^2}{(L+z_j)^2}.
+\]
+For \(d=2,3,4,5\) use \(j=2,1,1,0\), respectively. The seed
+values strictly straddle \(u_*\). Put
+\(Q_*=(u_*-1)/(u_*-1+z_{j+1}/z_j)\) and
+\(M=\max(e_j/z_j,e_{j+1}/z_{j+1})\).
+The four lower bounds for \(dQ_*(1-dM)\) are respectively
+\(1.05018,1.13436,1.09879,1.25764\), using rational interval
+arithmetic. An exact certificate is to enclose \(p_*\) in
+\([l,l+10^{-9}]\) with \(l=10^{-9}\lfloor10^9/\sqrt d\rfloor\);
+use the monotone endpoint bounds \([L_-,L_+]\) and \([u_-,u_+]\).
+Start \(x=y=1,e=0\), iterate
+\(X=1+L_-x/(L_-+x)\), \(Y=1+L_+y/(L_++y)\),
+\(E'=(L_+/(L_++x))^2e+L_+y^2/(L_-+x)^2\).
+At step \(j\) (starting with step zero) test
+\(y<u_-\), \(u_+<X\), and the product with
+\(Q_* \) replaced by \((u_--1)/(u_--1+Y/x)\),
+\(M\) replaced by \(\max(e/x,E'/X)\), all by cross multiplying
+positive rational denominators.
+
+At each stage choose \(d\) children by replacing low types by
+high types one at a time. The parent odds cross \(u_*\);
+retain adjacent values bracketing it. The logarithmic bracket
+shrinks at most by the factor \(q\) per stage and the parent
+occupancy is at least \(Q_*\) after the first stage.
+The root response at stage one is at least \(1-dM\), and at
+stage two at most \(1-dQ_*(1-dM)<0\).
+The recurrence then alternates sign; grouping two levels shows
+its normalized magnitude is bounded below and above,
+since \(dp_v=s+O(q^j)\) at stage \(j\) and \(dQ_*>1\).
+The difference between the two normalized type responses at the
+next level is at most \(q/s\) times the previous difference
+plus \(O(q^j)\), as just one child differs. Each parent's signed
+normalized response is their average up to \(O(q^j+s^{-j})\).
+They converge to a common nonzero value \(A_0\).
+
+A seed placed one nominal level later has signed normalized
+response \(-A_0/s\). At nominal height \(\lfloor\sqrt h\rfloor\)
+mix these two possible heights over the bottom
+\(d^{\lfloor\sqrt h\rfloor}\) locations. For each location keep
+its two message types; at each parent the same adjacent
+selection applies to possibly different pairs at its \(d\)
+children. Signed normalized responses average with total error
+\(o(1)\), since the per-level errors \(O(q^{j-1}+s^{-j})\)
+are summable beyond the mixing height. This lets the limiting
+response be any sufficiently small signed value, including zero
+without dividing by the chosen amplitude. Above the mixed
+layers, each layer contributes \((\beta A^2+o(1))d^h\)
+to variance at response \(A\), away from the endpoints.
+The bottom \(O(\sqrt h)\) layers contribute \(O(\sqrt h\,d^h)\)
+by the subtree variance bound. At each fixed depth the response
+at the child is the parent's limiting response times
+\((-s)^{-1}\), with critical message \(p_*\); the squared
+normalization fixes the cost of each terminal to its squared
+coefficient in Theorem 1. The cubic tail below depth \(k\)
+is at most \(Cs^{-k}\). S2 identifies the log-odds and centered
+logarithmic germ of the pair by their local recurrences:
+for degree \(r\ge2\) in the odds the homogeneous coefficient is
+bounded by \(s^{1-r}<1\); for degree \(r\ge3\) after centering
+and quadratic subtraction it is \(d/s^r<1\).
+Hence the finite-block limits give precisely the pair \(Y\),
+with ordinary ancestors composed as in Theorem 1.
+
+For the near-critical static terminal used in the approximation,
+use logarithmic message \(u=-\log(1-p)\). The inverse of
+\(u\mapsto\log(1+Le^{-du})\) is a contraction near \(u_*\) in
+this coordinate, with derivative \(-1/s\); write its backward
+iterates \(u_k\). Set \(p_k=1-e^{-u_k}\) and
+\(R_k=\prod_{j>k}p_j/p_*\) so that
+\(R_k=1+O(\rho^k|u_0-u_*|)\), \(\rho<1\).
+The infinite regular tail with root response \(y\) has response
+\(x_k=(-s)^{-k}yR_k/R_0\) in generation \(k\), and cost
+\(y^2/(c_d^2R_0^2)\). To approximate by unshifted marks put
+\(x=(-s)^{-m}y/R_0\) at depth \(m\). In each subtree rooted at
+depth \(m-r\), \(r=\lfloor\sqrt m\rfloor\), replace one mark
+by either an empty branch or a single vertex. The two resulting
+messages bracket \(u_*\) with margins at least \(c p_{\min}^r\)
+and width \(O(q^r)\): the one-child changes along that path
+have derivatives between \(p_{\min}>0\) and \(q\).
+They bracket the desired \(u_{m-r}\) for large \(m\).
+The omitted response propagates along one chain with coefficient
+at most \(q/s\) in the signed normalized response; the term
+from the changed messages decays geometrically from the bottom.
+Consequently both choices have signed normalized response
+\(y/R_0+o(1)\) at depth \(m-r\).
+Bracket upward using the same adjacent selection, so at depth
+\(k\) the message error is \(O(q^{m-k})\). The normalized
+response recursion has product of absolute coefficient sums
+bounded by \(C\) over these levels, since the sums are
+\(p_k/p_*+O(q^{m-k})\); the total forcing of the approximation
+is \(O(|y|q^r)+o(1)\). It follows that the response converges
+at every fixed depth and retains the \(O(|y|^3s^{-k})\) cubic
+tail bound. There were \(d^m(1-d^{-r})\) unshifted marks, so
+their cost tends to \(y^2/(c_d^2R_0^2)\).
+Combined with the finite skeleton argument this proves
+approximation by finite compositions. For bounded degree and
+common activity, static subtrees can be approximated instead
+by bracketing each missing boundary between the single vertex
+and the root with \(D-1\) leaf children, then using adjacent
+selections at each ancestor; the width contracts geometrically.
+
+\subsection{Simultaneous realization and orientation independence (N2--N3)}
+For a finite composition of cost \(e\) and a step density
+\(e+\sum_j b_j{\bf1}_{[y_j,1)}\), \(0<y_j<1\), assume
+\(e+\sum_j b_j(1-y_j)=1\). Let \(h\) be the largest even
+integer at most \(\log_d(n/\sqrt{\log n})\) and \(Q=c\,s^h\),
+\(c>0\) fixed and small. Build the finite marked components
+as above, without filling unused cost yet. Their natural layers
+contribute \(e\,dx\) after division by \(Q^2\log n\), since
+each interior depth has the same leading variance and the
+logarithmic mesh is \(\log d/\log n\).
+For the \(j\)-th step take \(m_j\) copies of an unmixed
+two-type tree of height \(h_j=\lfloor(1-y_j)\log_d n\rfloor\),
+where
+\[
+ m_j=\left\lfloor b_j c_d^2 Q^2/(A_0^2d^{h_j})\right\rfloor .
+\]
+Then \(m_j\asymp n^{y_j}/\sqrt{\log n}\) and the rounding
+error tends to zero relative to \(m_j\).
+At depth \(l\) each copy has leading variance
+\(\beta A_0^2d^{h_j}\), uniformly away from the top and bottom.
+The contribution of the first and last \(K\) layers to the
+total is \(O(Km_jd^{h_j})\); first fix \(K\), then let \(K\)
+increase. The coordinate of the intervening layers is
+\(y_j+l\log d/\log n+o(1)\). The variance Riemann sum therefore
+gives \(b_j{\bf1}_{[y_j,1)}dx\), since \(\beta c_d^2=\log d\).
+
+All built blocks use \(O(Q^2)=o(n)\) vertices and the small
+blocks have \(o(n)\) roots. Use all remaining vertices as a
+path, and attach their roots at distinct internal path vertices,
+reserving sites for the finitely many large components.
+Path vertices have degree at most three and block roots at most
+\(d+1\). The path recurrence and Young's inequality for the kernel
+\((q^j)\) give \(\sum_{\rm path}D_v^2=O(n+\sum_jm_jd^{h_j})=O(n)\).
+The largest normalized mark on the path or any small block is
+\(O(n^{-\min_j y_j/2}(\log n)^{1/4})\) when small blocks exist;
+with none, the bare path marks are \(O(1/Q)\).
+Since the total normalized squared mass is \(O(\log n)\), their
+cubic mass goes to zero. All messages there are bounded below.
+S2 then gives a trivial limiting normalized factor for this part,
+and an \(o(1)\) tilt on the path at each fixed \(t\) in a common
+disk. The total variance before the final joins is asymptotic to
+\(Q^2\log n\), by the normalization of the target density, so
+\(B/Q\to1\).
+
+Join the finitely many large components at deepest leaves.
+For the independent pre-join tilted components write \(J(z)\)
+for the probability of satisfying all new edge constraints
+(analytically continued near zero). With the centered variables
+removed, this is the ratio of the two partition functions.
+On a fixed small \(t\)-disk, \(J(t/B)=J(0)+o(1)\) and \(J(0)\)
+is bounded below by the product of finitely many empty-site
+probabilities. To see the complex convergence at a large
+component's deepest leaf, inspect a fixed number of generations
+above that leaf, where all subtree sizes are bounded; then bound
+the remaining ancestors by the \(q'\)-geometric contraction.
+The joint law at the specified path sites similarly reduces
+to marked transitions after collapsing unmarked chains, whose
+uniformly small perturbations are bounded by the same contraction.
+Cauchy's formula gives changes \(o(B)\) in the mean and \(o(B^2)\)
+in the variance. The local germ and hence the full limiting
+entire function survive. For real mesoscopic \(z=o(1)\) it
+suffices that \(0<c_1\le J(z)\le1\), from making all selected
+leaves empty. Thus with \(R'=zB_{\rm after}\sim R=zB_{\rm before}\),
+the difference between the two log normalized functions is
+\(O(1)+o(R)+o(R^2)\). Apply V3 to both, after taking a joint
+subsequence if needed: N1 excludes interior atoms, so the band
+condition holds at every fixed internal logarithmic scale.
+It follows that the clipped variance distributions have the same
+interior cumulative limit. N1 excludes a zero atom, and total mass
+one fixes the atom at the other endpoint. The same argument
+using the zero sum shows that the choice of allowed rooting
+cannot change the weak limit.
+
+Finally approximate a general \(\Phi\) by finite compositions
+with costs tending to \(e_\Phi\), reducing all amplitudes by a
+factor tending to one if necessary so the costs \(e_m\le e_\Phi\).
+The fixed-radius cost formula ensures these costs have the stated
+meaning. If \(e_\Phi=0\), use the constant function. The residual
+measure \((h(x)-e_m)dx+b\delta_1\) is a positive mixture of
+\({\bf1}_{[y,1]}dx/(1-y)\), \(0\le y<1\), and the endpoint
+kernel \(\delta_1\) for \(y=1\). The mixing weights are
+\(h(0+)-e_m\) at zero, \((1-y)\,dh(y)\) in the interior and
+\(b\) at one. Fubini gives total residual mass \(1-e_m\).
+These kernels are weakly continuous in \(y\); discretize the
+mixing law at interior points without changing its mass.
+Each finite stage works at every sufficiently large integer \(n\),
+so a diagonal choice gives connected realization for the entire
+sequence of sizes. The interior zero sums follow from V3 at
+every radius sequence converging to an internal log scale,
+which also implies uniform convergence on compact internal
+scale intervals by subsequence compactness. This proves the
+claimed classification of cumulative curves.
+
+
+
+\subsection{C3: replacing zero-response branches}\label{sec:replacement}
+We work first at a fixed truncation depth. Retain a finite set of
+nonzero terminal values and the paths joining them to the retained
+roots. Recompute the homogeneous response above those terminals with
+the old messages. The omitted boundary values form a vector of squared
+norm \(o(1)\) as the truncation depth tends to infinity. Indeed a
+fixed tolerance around \(p_*\) discards \(o(1)\) by Sections~\ref{sec:compact} and~\ref{sec:row}, and
+a finite set can then capture all but an arbitrarily small amount of
+the remaining squared mass. The boundary extension estimate in B2
+bounds the change of the internal \(\ell^3\) norms of both \(H\) and \(U\)
+by a uniform constant times this boundary vector's \(\ell^2\) norm.
+The old cubic tail tends to zero; the new tails from C2 are bounded by
+\(C\sum |x_v|^3=o(1)\) on retained terminals, where \(p_v\) is bounded
+below. Thus the replacement proceeds on a finite skeleton with a
+uniformly vanishing exterior cubic error.
+
+There is also a direct way to account for unbounded degrees in the
+zero-response part. In the truncated datum every child subtree outside
+the retained skeleton has identically zero response. In the S2
+iteration with \(z=0\), every iterate on such a subtree is exactly zero:
+it starts at zero, \(N_p(0)=0\), and the inverse of \(I+A_\alpha\)
+moves data only toward ancestors. Such a subtree consequently
+contributes zero to the sum defining the logarithmic germ. Its only
+effect is the static multiplier in the recursion for its parent
+message. In the common-activity unbounded-degree case put
+\[
+  \Delta_v=\log\!\frac{L(1-p_v)}{p_v}
+                 -\sum_{i\ {\rm retained}} -\log(1-p_i)\ge0 .
+\]
+A rooted \(j\)-leaf star at activity \(L\) supplies the static value
+\(u_j=\log(1+L(1+L)^{-j})\). Adjoining
+\(\lfloor \Delta_v/u_j\rfloor\) copies approximates the missing value
+with error less than \(u_j\to0\), and is allowed because the degree
+is unbounded. No stars are needed when \(\Delta_v=0\). These branches
+are zero-response data at the level of the finite composition; when
+later physically realized with finitely many vertices at that fixed
+stage, their normalized responses vanish in the size limit. With
+individual activities one uses the exact effective activity
+\(p_v/[(1-p_v)\prod_{i\ {\rm retained}}(1-p_i)]\le L\).
+
+Recompute the messages bottom-up on the finite skeleton. For any
+fixed stage its finitely many errors tend to zero by continuity of
+the message recursion, and the analogous bottom-up computation
+gives convergence of each internal \(H,U\). The finitely many
+nonzero terminals are then replaced by the C2 blocks. For each stage
+first perform these approximations to its prescribed tolerance, then
+let the truncation depth grow. The S2 summand has uniformly small
+\(\ell^1\) tails by its cubic and mixed \(\ell^{3/2}\)-\(\ell^3\)
+estimates; the coefficients of the inverse on each finite-support
+vector are determined on its finite ancestor segments, with a
+uniformly geometric error for long segments. Thus no bijection
+between the old and new static branches is needed. The terminal
+cost tends to the original antichain cost by B2 and C2; if needed
+shrink all terminal amplitudes by a common factor tending to one.
+This finishes the unbounded-degree approximation in the local germ,
+and the normal-family argument of Section~\ref{sec:normal} upgrades it to compact-open
+convergence.
+
+\subsection{V3: variance and circular zeros at mesoscopic radii}\label{sec:meso}
+The hypothesis (V3a) is that for each fixed \(M>0\), the \(\nu_F\)-mass of \([x_F-M/\ell,x_F+M/\ell]\) tends to zero, where \(x_F=2\log R/\ell\). Write \(a_R=\ell\nu_F(( -\infty,x_F))\). Set \(T=B/R\to\infty\), \(Z=\sigma^2/T^2=\ell R^2\). Write
+\(s_v\) and \(w_v=|D_v-1|/s_v^{2/3}\) as in Section~\ref{sec:normal}.
+For every fixed \(0<c<C\), the \(w_v\)-band
+\([cT,CT]\) has squared mass \(o(\sigma^2)\).
+To prove this, discard \(s_v>K\): Cauchy--Schwarz in the response
+recursion gives
+\(w_v^2\le s_v^{-1/3}\sum_{i\ {\rm child}}p_iD_i^2\);
+distinct parents have disjoint child sets. Also
+\(\pi_i b_i\ge(1-q)^2 p_i\). The discarded squared mass is
+therefore \(O(K^{-1/3}\sigma^2)\). On the remainder \(p_v\) is
+bounded below, and for \(T\to\infty\) the band implies that
+\(p_v^a|D_v|/B\) is within fixed factors of \(1/R\);
+there \(w_v^2\le C_K\pi_v b_vD_v^2\). Use V3a and then let \(K\) grow.
+
+Combining this with \(\sum w_v^2=O(\sigma^2)\) gives, for each
+fixed sufficiently small \(\epsilon>0\),
+\[
+  \#\{w_v>\epsilon T\}=o(Z),\qquad
+  \sum_{w_v\le\epsilon T}w_v^3=o(\sigma^2 T).
+\]
+For the first bound truncate the upper tail at \(CT\), where its
+count is \(O(Z/C^2)\); for the second cut below \(cT\), where the
+cubic sum is \(O(cT\sigma^2)\). With \(W=O(\sigma^2)\), the greedy
+cuts of Section~\ref{sec:normal} thus use \(m=o(Z)\) vertices and produce
+components satisfying \(N_C\le\epsilon T\),
+\(\sum N_C^3=o(\sigma^2 T)\).
+All \(p_v^a|D_v|>T\) are cut if \(\epsilon\) is sufficiently small:
+\(p_v^a|D_v|\le1+Cw_v\). At any extra cut the variance weight
+\(\pi_v b_vD_v^2\le (p_v^a|D_v|)^2\le T^2\) since \(2a<1\).
+Hence \((V_U/B^2)-a_R=o(\ell)\), including points exactly at
+the threshold. The post-cut variance error in the exponent is
+\(o(1)J^{1/3}Z^{2/3}\) by the path-product estimate of Section~\ref{sec:normal} and the displayed
+cubic bound. For the linear term at the cuts, children that are
+cut give \(O(T^{-1}\sqrt m\,\sigma)=o(Z)\); the others give
+\(O(J/T)+o(1)J^{2/3}Z^{1/3}\) by H\"older applied to the
+uncut cubes and \(\sum((x_v+p_v)p_i s_i^{2/3})^{3/2}=O(J)\).
+Young's inequality absorbs these into \(o(Z)+\eta J\) for any fixed
+\(\eta>0\). Here \(J=1+m+\sum_{v\in U}x_v s_v\); the occupied-state
+factor \(p_v\) absorbs the last term and the number of states
+costs only \(\exp(O(m))\). The all-empty cut gives the lower bound
+on the real axis because its transition factors are at least
+\((1-q)^m\). This proves the two complex and real logarithmic estimates in Section 3.
+
+Apply the upper bound at radius \(2R\); its band condition follows
+by enlarging the fixed band in V3a by \(2\log 2\). Jensen gives
+\(N(R)=o(Z)\). At radius \(R\) divide \(e^{a_Rt^2/2}\Phi_F(t)\)
+by the normalized disk factors
+\((1-t/\zeta)/(1-\overline{\zeta}t/R^2)\) for the strictly interior
+zeros. Their boundary moduli are \(R/|\zeta|\ge1\).
+The resulting analytic logarithm has real part bounded above by
+\(o(Z)\), value zero at zero, and hence its quadratic coefficient is
+\(o(Z)/R^2=o(\ell)\) by Carath\'eodory's coefficient bound.
+The conjugate correction is bounded in modulus by \(N(R)/R^2\).
+A zero exactly on the circle has
+\(\zeta^{-2}-\overline{\zeta}^{\,2}/R^4=0\); adding the closed-disk
+zeros to the final inverse-square sum costs at most another
+\(N(R)/R^2=o(\ell)\). This proves the closed-disk assertion,
+with no regularity hypothesis on the circular zero locations.
+
+
+\begin{thebibliography}{9}\small
+\bibitem{fang} E. X. Fang et al., \emph{Unimodality of independence polynomials for sufficiently large forests}, arXiv:2609.20961, 2026, \S\S5--6.
+\bibitem{jain} V. Jain et al., \emph{Approximate counting and sampling via local central limit theorems}, arXiv:2108.01161, 2021.
+\bibitem{kow} E. Kowalski, J. Najnudel, A. Nikeghbali, \emph{A characterization of limiting functions arising in mod-* convergence}, arXiv:1304.2179.
+\bibitem{hp} M. Hlushchanka, H. Peters, \emph{Zeros of the independence polynomial on recursive sequences of graphs}, arXiv:2609.35102, 2026, Theorem 1.1.
+\bibitem{deboer} D. de Boer et al., \emph{Zeros, chaotic ratios and the computational complexity of approximating the independence polynomial}, arXiv:2104.11615.
+\bibitem{ms} M. Michelen, J. Sahasrabudhe, \emph{Central limit theorems and the geometry of polynomials}, arXiv:1908.09020.
+\bibitem{res} R. Restrepo et al., \emph{Phase transition for Glauber dynamics for independent sets on regular trees}, arXiv:1007.2255, 2010, Lemmas 10--11.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
