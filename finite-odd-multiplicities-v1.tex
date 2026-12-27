@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\urlstyle{same}
+\hypersetup{hidelinks}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\title{A Finite Test for Odd Quaternionic Multiplicities from Third-Length Attainable Sets}
+\author{requirebuzz}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\noindent\textbf{Abstract. }
+We give an explicit finite inverse test in a direct-sum model for third cohomology lengths. If the sum of squared quaternionic sizes is at most \(A_0\), a single bipartite graph on \(O(A_0 N^2)\) vertices determines all odd multiplicities through order \(N\), counted by size. For fixed \(A_0\), the admissible coordinate error is of order \(N^{-3}\), and this exponent is sharp in the energy-bounded abstract model. We also give exact indistinguishability at small graph sizes and a quadratic lower bound on the number of coordinates in one query. The arithmetic interpretation is conditional on the fixed-level realization and marked-cut length identities specified below.
+\section{Data and statement}
+A supply consists of blocks \((E_j,s_j,m_j)\), with \(E_j=\mathbb R,\mathbb C,\mathbb H\), matrix size \(s_j\) over \(E_j\), and positive integer multiplicity \(m_j\). An oriented edge receives a finitely supported tuple of matrices, with the reverse edge assigned the adjoints. The trace \(\tau\) sums the real part of the trace over these blocks with weights \(m_j\). An edge has energy \(\tau(X^*X)\); an alternating product along a cycle of length \(2k\) has weight \((-1)^{k+1}2\tau(X_1^*X_2\cdots X_{2k-1}^*X_{2k})\). On any induced set of three left and three right vertices, the third-length coordinate is the sum of products over coverings by vertex-disjoint edges and simple cycles. Its attainable set allows all edge assignments at once. In a query we may project to a chosen set of coordinates. We assume at least one nonzero block, to provide the auxiliary edge energies.
+
+In the arithmetic application we assume the following inputs in the whole-width-zero, fixed marked-cut normalization: (i) the above simultaneous length formula holds for a common factor and the prescribed cuts; (ii) the attainable set is exactly the space of assignments over the actual zero orbits, using finite representations for a fixed graph. These are the inputs labeled O and J in the precursor. A self-dual quaternionic representation of complex dimension \(2d\) with odd order \(n\) at the center gives a block \((\mathbb H,d,n)\); a real central zero of even order \(2m\) contributes multiplicity \(m\) over \(\mathbb R\); noncentral pairs use \(\mathbb C\). The linear-algebra statements below do not require any unproved existence of particular zero orbits. The arithmetic interpretation is not an unconditional assertion about the analytic inputs of synthetic arithmetic cohomology.
+ 
+\begin{thm}\label{main}
+Let \(A_0\ge1\) bound the sum of \(s_j^2\) over quaternionic blocks of odd multiplicity, let \(N\ge1\), and put
+\[
+ S=\lfloor\sqrt{A_0}\rfloor,\quad H=S+1,\quad F=2^{20}N^2,\quad L=H^2F,\qquad
+ \eta=\frac{1}{2^{24}N^2\max\{N,H^3\}}.
+\]
+The attainable set for \(K_{L+3A_0F,\,10A_0F}\sqcup4K_{1,1}\) determines the number of blocks \((\mathbb H,d,n)\) for every \(d\le S\) and odd \(n\le N\). Each membership query used in the proof has distance zero in the affirmative case and at least \(\eta\) in the negative case, in the maximum coordinate norm. Extra real or complex blocks are not subject to the size budget.
+\end{thm}
+For a finite group of order at most \(B\), one may take \(A_0=\lfloor B/4\rfloor\), by the sum of squares of irreducible degrees. When \(B<4\) the list is empty. The theorem concerns an attainable set, not a single arbitrary observation, and it gives no algorithm to compute that set from a number field.
+
+\section{Calibration and cells}
+We test a list of quaternionic requirements \((d_i,n_i)\), with \(\sum_i d_i^2\le A_0\) and \(n_i\le N\). Use a common left vertex \(p\), and left vertices \(R_i,A_i,B_i\) for each requirement. Both \(p\) and \(R_i\) connect to right labels \(c_{ib}\), \(1\le b\le d_i\), with targets \(e_{1b}\) and \(e_{11}\), respectively. The rows \(R_i,A_i,B_i\) also meet nine right labels. In these columns the coefficient of \(e_{11}\) on \(R_i\) is 1; the ordered coefficients on \(A_i,B_i\) are
+\[
+ (1,1),(I,I),(J,J),(I,1),(1,I),(J,1),(1,J),(I,J),(J,I),
+ \quad I=\mathbf i,\quad J=\mathbf j .
+\]
+Each edge is blown up to a complete rectangular cell. The left copy counts are \(L\) at \(p\) and \(F\) elsewhere. The right copy counts are \(d_iF\) at each \(c_{ib}\) and \(F\) at the nine private columns. The target uses the indicated matrix divided by \(\sqrt{n_i}\) in a separate multiplicity-\(n_i\) block per requirement. The sizes fit the graph in Theorem~\ref{main}; unused target edges are zero.
+
+The four isolated edges calibrate the coordinates. Specify every triple of isolated edges, every queried edge with two fixed isolated ones, each queried square with one isolated edge, and every \(K_{3,3}\) inside a cell. The squares used consist of interior cell squares, squares across two cells sharing an endpoint, and four-cell squares in the \(3\)-by-\(9\) configuration. All six-vertex selections used are complete inside their indicated square or cell (apart from the disjoint calibrators), so passing to the encompassing complete bipartite graph adds no edges to them. The target calibrator and queried edge energies are 1. Triple products within \(\eta\) of 1 recover each calibrator as \((\prod t_a)^{1/3}/t_a\) with error \(3\eta\), and the queried energies then have error at most \(8\eta\). A square has length \(E_1E_3+E_2E_4-2\tau_4\); dividing out its calibrator and bounding each matching product recovers \(\tau_4\) with error \(32\eta\). In a \(K_{3,3}\) there are six matchings, nine edge-plus-square terms and six undirected six-cycles. The six-cycle \emph{average} is recovered with error at most \((1+6\cdot25+18\cdot41)\eta/12<80\eta\). No individual six-cycle readout is used.
+
+For a cell with \(l,r\) copies and multiplicity \(n\), write \(X_{ba}\) for the realized edge multiplied by \(\sqrt n\), \(T=[X_{ba}]/\sqrt{lr}\), and \(P=T^*T\). Let \(D=\min(l,r)\), \(v_n=(32\eta+5/D)n^2\), and \(u_n=80n^3\eta+16n^2/D\). Then
+\[
+ |\tau P-n|\le8n\eta,\qquad |\tau P^2-n|\le v_n,\qquad |\tau P^3-n|\le u_n .
+\]
+Indeed, the second moment averages over two copies on each side. Collisions have probability at most \(2/D\); a term differs from its target by at most \(2.03n^2\), using \(\|X_{ba}\|_2^2\le 1.01n\). The collision-free third moment uses the six-cycle average. For any specified equality of two left indices, the \emph{signed} contribution is \(\sum_{a,c}\tau(P_{aa}P_{ac}P_{ca})\), between zero and \(1.01n\tau(P^2)/l\). Right equalities are analogous using \(TT^*\). The sum over six equality events exceeds the union coefficient by at most \(\binom h2\) for an entry in \(h\) events. Each pair of events has probability at most \(D^{-2}\), so the correction is at most \(16n^3/D^2\). The lost target mass is at most \(6n/D\). Summing gives \(80n^3\eta+6n/D+6.06(n/D)(n+v_n)+16n^3/D^2\le u_n\). The hypotheses \(D\ge128n\), \(v_n<1/100\) used here hold with the displayed constants.
+
+\section{Rank rounding and the coefficient field}
+Write \(t=\sqrt{80n^3\eta+16n^2/F}<1/200\). Since \(\tau P(1-P)^2\le4t^2\), the small eigenvalues below \(1/2\) have total at most \(16t^2\) and the large ones have squared distance to 1 summing to at most \(8t^2\). The identity \(2\lambda-\lambda^2=1-(1-\lambda)^2\) bounds the difference between the weighted integer count of large eigenvalues and \(n\) by \(43t^2<1\), so the count equals \(n\). Also the squared Hilbert--Schmidt distance from \(P\) to its large-eigenvalue projection is at most \(16t^2\). All norms use the weighted real trace unless restricted to a block.
+
+At a shared endpoint where the target supports agree, the cross fourth moment is \(n\) up to \(v_n\) (use the smaller copy bound of the two cells). Thus the positive operators differ in Hilbert--Schmidt norm by at most \(2t\), and their large projections differ in operator norm by at most \(10t<1\). This gives equal ranks in each block; connectivity through \(R_i\) and the \(c_{ib}\) transports the ranks across all cells for a requirement. Write them as \(\ell_{ij}\); thus \(\sum_j m_j\ell_{ij}=n_i\).
+
+On each block choose a reference projection at each vertex of the nine-column configuration. For a cell \(T\) with references \(P_*,Q_*\) at its two ends, the inequalities just proved give
+\[
+ \|P_*T^*TP_*-P_*\|\le(\sqrt8+2)t,\qquad \|(1-Q_*)T\|^2\le16t^2+2t.
+\]
+The compression \(Q_*TP_*\) is within \(4t\) of its polar unitary, since its squared Gram operator differs from identity by at most \(7t\). For a product between two rows in one column, the compression, followed by polar replacement, costs at most \(11t\): the omitted output product costs at most \(16t^2+2t\), and polar replacement costs at most \(4t(1+\sqrt{1+7t})\). When target column products agree up to sign, the measured squared norms and signed inner product give a difference at most \(2t\) before replacement. The two unitary products therefore agree up to that sign within \(\beta=24t\le3/25\).
+
+Normalize the \(R_i\)-row unitaries and the first column to identities by choosing bases. In the \(A_i\)-row denote the \(I,J\) representatives by \(U,V\). Comparing equal letters in the \(A_i\)-row gives error \(\beta\), and comparing with the \(B_i\)-row through the equal-letter columns gives error \(2\beta\). The columns \((I,1),(1,I)\), their \(J\) analogues, and \((I,J),(J,I)\) then yield
+\[
+ \|U^*+U\|,\ \|V^*+V\|\le6\beta,\qquad
+ \|U^*V+V^*U\|\le7\beta.
+\]
+For \(x^2+y^2=1\), the skew-adjoint part of \(xU+yV\) is invertible: the smallest singular value before taking the skew part is at least \(\sqrt{1-7\beta/2}\), and the change is at most \(3\sqrt2\beta\), strictly smaller. The path connects a skew matrix to its negative. Real Pfaffians then force \(4\mid\ell_{ij}\) over \(\mathbb R\); complex Hermitian inertia applied after multiplication by \(i\) forces \(2\mid\ell_{ij}\) over \(\mathbb C\). There is no analogous restriction needed over \(\mathbb H\).
+
+\section{Capacity before the blowup}
+Consider labels \(e=(i,b)\) chosen as all columns for one requirement plus at most one column of a second requirement. Thus there are at most \(H\) labels, and \(\sum_e1/d_i\le2\). Stack their central cell operators vertically into \(A\), let \(Q\) be the block diagonal large-output projection, and put \(W=\sum_e n_e\le HN\). If \(\Pi_a\) projects to copy \(a\) at \(p\), set
+\[
+ M_a=LA\Pi_a A^*,\quad Z_a=QM_aQ,\quad
+ t_a=\tau((1-Q)M_a),\quad d_a=\|Z_a-Q\|_2 .
+\]
+The trace bounds give \(|\tau M_a-W|<1/32\) and \(L^{-1}\sum_a t_a<N/64\): for the latter use \(16(80HN^3\eta+32/2^{20})<N/64\). Expand the Gram \(K_{ab}=\tau(M_aM_b)\) as constant matrix + \(B+E+\Delta\). For \(a\ne b\), the distinct right-copy terms are measured squares, giving the constant \(\sum_e n_e(1-1/(d_iF))\) and error \(|E_{ab}|\le v=32W^2\eta\le2^{-19}/H\). Repeated right-copy terms form a positive Gram \(B\) with trace at most \(1.03L\sum_e n_e^2/(d_iF)\le3L/2^{20}\). Set \(E_{aa}=0\); \(\Delta\) is the remaining diagonal.
+
+On the at least \(3L/4\) rows with \(t_a\le N/16\), select those with \(d_a\ge N\), in a set \(J_0\). For these rows
+\[
+ \|Z_a\|_2^2-W\ge3d_a^2/4,\qquad \Delta_{aa}\le 2d_a^2 .
+\]
+The first is expansion of \(d_a^2\). For the second use that the off-diagonal block of a positive \(M_a\) has squared norm at most \(\|Z_a\|_{\rm op}t_a\le(1+d_a)t_a\) and the complementary diagonal block has squared norm at most \(t_a^2\); the constant differs from \(W\) by at most \(2/2^{20}\). Divide each Gram row and column by \(d_a\) on \(J_0\) and project to the image of the rescaled \(Z\)-Gram, of dimension at most \(4W^2\). Orthogonal compression from \(M\) to \(Z\) contracts Gram matrices in the positive semidefinite order. The constant term cancels the matched \(W\) from the lower bound, and \(B,E,\Delta\) contribute respectively at most \(3L/2^{20}\), \(2W|J_0|v/N^2\), and \(8W^2\). Since \(W^2\le L/2^{20}\), this implies \(|J_0|<L/4\). At least \(L/2\) good rows remain, with \(\Delta_{aa}\le2N^2\); all rows satisfy \(\Delta_{aa}\le2W^2\).
+
+Suppose the chosen labels use more than \(s_j\) dimensions in an odd quaternionic block \(j\). Inside one multiplicity copy, compress to \(s_j+1\le H\) output dimensions in a block-diagonal subprojection \(U_0\le Q\). The diagonal blocks of the mean \(\bar M=AA^*\) on this space are at least \(1-\sqrt8/200\); its off-diagonal blocks have total squared norm at most \(H^2(32\eta+5/L)N^2<10^{-5}\), by the cross fourth moments between distinct central cells (only a left collision is possible). Hence \(U_0\bar M U_0\ge(19/20)U_0\), whereas \(U_0M_aU_0\) has rank at most \(s_j\) since the unblown input at copy \(a\) has that dimension. Each centered row thus costs at least \((19/20)^2\) in squared norm. Center the full Gram with \(C_0=I-\mathbf1\mathbf1^t/L\) and project to the image of these compressed centered good rows, extended by zero on the others. The projection has rank at most \(4H^2\). The constant term vanishes, and \(B,E\) contribute at most \(3L/2^{20}+2HLv\). The diagonal contributes at most \(8H^2N^2+2W^2\): outside the good rows the projected centered coordinate vectors are all the same vector \(-P_0\mathbf1/L\), with summed squared norms at most 1. The resulting upper bound is at most \((13/2^{20}+2^{-18})L\), contradicting the lower bound \((19/20)^2L/2\). Thus capacity holds on each of the claimed label sets.
+
+\section{Reading the counts and limits of the test}
+For each requested \((d_i,n_i)\) with odd \(n_i\), parity of \(\sum_j m_j\ell_{ij}\) forces an odd quaternionic \(j\) with positive odd \(\ell_{ij}\). Its size is at least \(d_i\) by the one-requirement capacity check and its multiplicity is at most \(n_i\). Order the types by decreasing \(d_i\), then increasing odd \(n_i\). Query each type by requiring the already known full counts of the preceding types and varying the count of the current type consistent with the size budget. Inductively, the preceding types occupy distinct full blocks at their exact sizes and multiplicities: any reuse, even by one column, violates the two-requirement capacity check. For the current type the chosen block must then have exactly the target size and multiplicity, so the maximal feasible count is its true count. Conversely, matching blocks realize the targets exactly, by the displayed assignments. The same argument excludes every approximation within \(\eta\) for a negative count, proving Theorem~\ref{main}.
+
+For sharpness in the abstract energy-bounded model, compare infinitely many complex blocks of size \(2d\) and weight 1 to the same supply with one extra quaternionic block of size \(d\), odd weight \(M=2k+1\). Use the standard complex representation of a quaternionic matrix (real trace doubles), and put copies of the extra block in disjoint unused complex blocks with squared weights \((3\pm\sqrt3)/4\) and \(k-1\) additional weights 1. Twice the first two power sums are \(M\), and twice the third equals \(M+3/8\). Edges and squares agree exactly. With energy at most 1, the six factors in the extra block have product norm at most \(M^{-3}\); the coordinate error is therefore at most \(12\cdot(3/8)M^{-3}\). The inclusion in the other direction is exact. This matches the exponent of Theorem~\ref{main}, not an arithmetic example between two actual fields.
+
+For a second obstruction, let \(q\) be a power of 2 and \(M\ge4q-1\). If one side has at most \(q\) vertices, label its rows distinctly by \(x\in\mathbb F_2^{\log_2 q}\). Use squared weights \(1+\sigma t(-1)^{h\cdot x}\) for \(h\ne0,\sigma=\pm1,t^2=1/8\); add two common weights \((3\pm\sqrt5)/4\) and \((M-4q+1)/2\) weights 1. For \(k=1,2,3\) distinct rows the product sum is \(M/2\): the sign pairs cancel odd terms, the nontrivial character sum is \(-1\) for each distinct pair, and the two common weights contribute \(3/2,7/4,9/4\), restoring \(2t^2\binom k2\). Embedding each edge with the square roots of its row weights now matches edges and all simple four- and six-cycle weights exactly. It matches the whole attainable set on this graph. Taking the largest allowed \(q\) yields a linear lower bound on the vertex count in this abstract comparison.
+
+The same construction works when \(q\) colors suffice to distinguish any two rows that appear together on a cycle contributing to a queried coordinate. Each coordinate adds at most three edges to this conflict graph. A minimally non-\(q\)-colorable graph has minimum degree at least \(q\) and at least \(q(q+1)/2\) edges. Thus at least \(\lceil q(q+1)/6\rceil\) coordinates in one query are necessary, no matter how many vertices are available. The remaining vertex-count gap is linear versus quadratic at fixed size budget. This proof does not equate a lower bound for the abstract model with one for actual arithmetic levels.
+
+\begin{thebibliography}{9}
+\bibitem{sa} OpenAI, \emph{Synthetic arithmetic cohomology I: Construction and Riemann--Roch}, 25 December 2026, public preprint in openai/math; Theorem 5.13, Corollary 13.11 and the boundary estimates in the proof of Theorem 13.17.
+\bibitem{hj} He and Jian, \emph{Synthetic arithmetic cohomology and graph Riemann--Roch}, December 2026, public preprint, Theorems 1.1 and 7.1. The algebraic inversion and its quantitative bounds are distinct from a general graph cycle formula.
+\bibitem{tv} requirebuzz, \emph{Synthetic arithmetic cohomology: central-zero detection}, Mathematics Research Notes, first edition, \url{https://requirebuzz.github.io/results/sac-central-zero-detection/}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
