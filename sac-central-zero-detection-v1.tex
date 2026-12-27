@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\tr}{\operatorname{Re}\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\title{Detecting Quaternionic Central Zeros\\from Simultaneous Cohomology Lengths}
+\author{requirebuzz}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two robust inverse tests at a fixed spectral level in synthetic
+arithmetic cohomology. For each integer \(d\ge1\), a finite list of
+normalized middle cohomology lengths on cuts of one divisor can be
+approximated within \(1/(16d)\) if and only if the level contains a
+simple quaternionic central zero of quaternionic dimension at least
+\(d\). The first test specifies the edge energies; the second uses only
+length measurements with targets \(0\) and \(2\), and never specifies
+individual energies. The arithmetic applications use the packet and
+interpolation inputs, boundary inertia, and the graph formula of He
+and Jian. The underlying block-matrix tests are independent of these
+arithmetic inputs.
+\end{abstract}
+
+\section{A block inverse test}
+
+A block system consists of matrix algebras \(M_{a_\alpha}(D_\alpha)\),
+where \(D_\alpha=\RR,\CC,\HH\). Each block has a positive integer
+repetition count \(n_\alpha\). We use the real inner product
+\(\langle X,Y\rangle=\tr(X^*Y)\) on each block and the sum inner product
+on a direct sum of copies. In these norms the squared Hilbert--Schmidt
+norm is the sum of squared absolute values of the entries, including
+over \(\HH\). An admissible edge array has the same matrix in each
+copy of one block and total squared Hilbert--Schmidt norm one. The
+system may be countable. All products and inner products below are
+well defined, since each array has finite squared norm and the
+operator norm of each block is bounded by its Hilbert--Schmidt norm.
+
+Let \(m=4d\). The left vertices are \(s,s',t,t'\) and the right
+vertices are \(a_i,b_i\) for \(1\leq i\leq m\).
+The first three left vertices are joined to every right vertex.
+The last one is joined only to \(a_1,a_2,a_3\).
+Write \(A_j,A'_j,B_j,B'_j\) for the edge arrays from
+\(s,s',t,t'\) to \(j\), respectively. For two left and two right
+vertices spanning a square define
+\[
+ X(p,q;j,k)=\langle C_{qj}^{*}C_{pj},\, C_{qk}^{*}C_{pk}\rangle,
+\]
+where \(C_{pj}\) is the array on the oriented edge \(p\to j\).
+Consider the following target values:
+\begin{equation}\label{eq:targets}
+\begin{aligned}
+ X(s,s';a_1,j)&=1 &&(j\ne a_1),\\
+ X(t,t';a_1,a_i)&=1 &&(i=2,3),\\
+ X(s,t;a_i,b_i)&=1 &&(1\leq i\leq m),\\
+ X(s,t;a_i,a_j)&=0 &&(1\leq i<j\leq m).
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:matrix}
+The targets in \eqref{eq:targets} can be attained exactly if and only if
+the system contains a quaternionic block of dimension at least \(d\)
+and repetition count one. The same equivalence holds if each target
+may instead be approximated within \(1/(8m)\).
+\end{theorem}
+
+\begin{proof}
+Suppose first that the designated block exists. In its \(D=\HH\)
+space take \(m\) real orthonormal unit columns \(u_i\) by using the
+first \(d\) quaternionic coordinate columns and their right multiples
+by \(1,\mathbf i,\mathbf j,\mathbf k\). Order them so that the
+first three are \(e_1q_i\). Choose arbitrary unit columns \(w_j\) at
+the right vertices and \(v_s,v_{s'},v_{t'}\) at the indicated left
+vertices. In this block put
+\[
+ A_j=w_jv_s^*,\qquad A'_j=w_jv_{s'}^*,\qquad B_j=w_ju_i^*
+ \quad (j=a_i,b_i),
+\]
+and put \(B'_{a_i}=w_{a_i}\overline{q_i}v_{t'}^*\) for \(1\leq i\leq3\).
+Every tensor component in another block is zero.
+The arrays have norm one, \(A_j'^*A_j=v_{s'}v_s^*\) is independent
+of \(j\), and \(B_{a_i}'{}^*B_{a_i}=v_{t'}e_1^*\) is independent of
+\(i\leq3\). Finally \(B_{a_i}^*A_{a_i}=B_{b_i}^*A_{b_i}=u_i v_s^*\).
+Taking the real inner products gives all four lines of
+\eqref{eq:targets}.
+
+For the converse put \(\epsilon=1/(8m)\).
+Using the first line, cyclicity of the real trace and
+Cauchy--Schwarz give, for \(j\ne a_1\),
+\[
+ 1-\epsilon
+ \leq \langle A_{a_1}'{}^*A_{a_1},A_j'^*A_j\rangle
+ \leq \|A_{a_1}A_j^*\|_{\HS}\,
+       \|A'_{a_1}A_j'^*\|_{\HS}
+ \leq \|A_{a_1}A_j^*\|_{\HS}.
+\]
+In particular \(A_{a_1}\) has a singular value at least
+\(1-\epsilon\). A largest singular value exists for a countable
+system because the array is Hilbert--Schmidt. Its square is greater
+than \(1/2\); the total squared norm is one, so it is simple over the
+coefficient division ring and cannot occur in a repeated block.
+Let \(v\) be a corresponding unit right singular column and
+let \(P=vv^*\) in that copy, zero elsewhere. In a right singular
+basis with \(v\) first, the sum of all the other squared singular
+values is at most \(1-(1-\epsilon)^2\). Consequently
+\[
+ (1-\epsilon)^2\leq\|A_{a_1}A_j^*\|_{\HS}^2
+ \leq \|A_jv\|^2+1-(1-\epsilon)^2.
+\]
+Thus \(\|A_j(I-P)\|_{\HS}^2\leq4\epsilon\) for all right
+vertices, including \(a_1\). The second line of \eqref{eq:targets}
+applied to \(B,B'\) gives another rank-one orthogonal projection
+\(P'\) in a block of repetition count one, with
+\(\|B_{a_i}(I-P')\|_{\HS}^2\leq4\epsilon\) for \(i=1,2,3\).
+
+Put \(Y_i=B_{a_i}^*A_{a_i}\). Its norm is at least
+\(1-\epsilon\) by the third line of \eqref{eq:targets}, since
+\(\|B_{b_i}^*A_{b_i}\|_{\HS}\leq1\). The fourth line makes
+\(|\langle Y_i,Y_j\rangle|\leq\epsilon\) for \(i\ne j\).
+For any \(k\) of these arrays, the smallest eigenvalue of their
+real Gram matrix is at least \(1-(k+1)\epsilon\).
+For one common orthogonal projection the Gram loss is positive
+semidefinite with trace equal to the sum of the squared residual
+norms. Right multiplication by \(P\) is such a projection.
+Since \(B_{a_i}\) has operator norm at most one, each squared loss is
+at most \(4\epsilon\). Thus the Gram matrix of the \(m\) arrays
+\(Y_iP\) has smallest eigenvalue at least \(1-(5m+1)\epsilon>0\).
+
+For \(i=1,2,3\), projecting further on the left by \(P'\) costs at
+most another \(4\epsilon\) each: the norm of \((I-P')B_{a_i}^*\)
+is at most \(2\sqrt{\epsilon}\), and \(A_{a_i}P\) has operator norm
+at most one. The Gram matrix of these three doubly projected arrays
+has smallest eigenvalue at least \(1-28\epsilon>0\).
+If \(P,P'\) had different block supports the doubly projected
+arrays would vanish. In their common block, with \(P'=ww^*\),
+they lie in the real space \(wD_\alpha v^*\), so that
+\(\dim_{\RR} D_\alpha\geq3\). This forces \(D_\alpha=\HH\).
+The \(m\) independent arrays \(Y_iP\) lie in a real space of dimension
+\(4a_\alpha\). Hence \(a_\alpha\geq d\), as required.
+\end{proof}
+
+\section{Application to simultaneous cuts}
+
+Use the fixed-level arithmetic frame and the real seam packets
+of OpenAI's construction \cite{openai}. We work under its packet
+and positive-interpolation inputs, and use the graph formula
+of He and Jian \cite{hejian}. In the packet model, one groups
+non-self-conjugate spectral indices with their conjugates, and
+treats the real and quaternionic self-conjugate central indices
+separately. A conjugate orbit with zero multiplicity \(j\) gives
+\(j\) complex copies. A real central index of even multiplicity
+\(2j\) gives \(j\) real copies. A quaternionic central index of
+multiplicity \(j\) gives \(j\) quaternionic copies on a
+quaternionic space of half the complex dimension. Indeed the
+complexification of a quaternionic matrix doubles the real
+trace and squared Hilbert--Schmidt norm. With these conventions
+edge energy is the sum of squared norms and a simple cycle
+weight is minus twice the sum of the real traces of its
+products. In particular a quaternionic block of repetition count
+one corresponds exactly to a simple quaternionic central zero.
+
+Put edge energy one and adjusted width zero everywhere. Fix a
+mass-one effective unary cut at each vertex before making any
+measurements. For a square \(U=\{p,q,j,k\}\), take all cuts
+outside \(U\) of one and the same divisor. Write \(h_U\) for its
+degree-two cohomology length divided by the positive frame
+normalization. These are lengths, not assertions of object
+vanishing. The boundary inertia argument in the proof of
+OpenAI's forest theorem, before its forest recurrence, applies to
+this cut diagram. Either of the two independent color classes
+of the active square gives lower bound two and upper bound two
+on degrees of positive length. Thus \(h_U\) equals the normalized
+Euler length. The Euler characteristic of the cut diagram is
+the alternating sum over the unary-cut corners. In the graph
+formula only covers leaving every cut vertex unmatched contribute
+to this difference. Their matched and cyclic blocks are precisely
+covers of \(U\) with the retained widths. With width zero the
+two perfect matchings of \(U\) contribute one each, and the
+square contributes its cycle weight. Therefore
+\begin{equation}\label{eq:length}
+ h_U=2-2X(p,q;j,k).
+\end{equation}
+
+For the realization direction, isolate one simple central index
+using the point separation in the proof of OpenAI's
+Corollary 13.11 and finite-level Schur orthogonality.
+More explicitly, for the chosen irreducible type \(\rho\) of
+complex dimension \(b\) and a prescribed matrix \(X\) commuting
+with its quaternionic antiunitary, take the group function
+\(g\mapsto b\,\operatorname{tr}_{\CC}(X\rho(g))\).
+It is real: \(X\rho(g)\) commutes with that antiunitary.
+Schur orthogonality gives the matrix \(X\) at type \(\rho\) and
+zero at the other types. Multiply by the real time profile whose
+transform is one at the center and zero at all other ordinates;
+the construction in the cited proof is real at the center because
+the ordinates occur with their negatives. This gives the one-block balanced
+packets used in Theorem~\ref{thm:matrix}. OpenAI's positive
+interpolation, Theorem 5.13, permits effective seams for the
+prescribed packets. Unary polar data restore the given adjusted
+widths. The construction assigns all edge packets once; it does
+not choose different divisors for different squares.
+
+\begin{corollary}
+In the stated arithmetic setup, prescribe normalized degree-two
+length zero on the squares in the first three lines of
+\eqref{eq:targets}, and length two on those in the fourth line.
+A single divisor at the fixed level realizes all these lengths
+within \(1/(16d)\), with the widths and energies held exact, if
+and only if the level contains a quaternionic simple central
+zero of quaternionic dimension at least \(d\). When such a block
+exists the lengths can be realized exactly.
+\end{corollary}
+\begin{proof}
+Apply \eqref{eq:length}. An error \(1/(16d)\) in length becomes
+an error \(1/(32d)=1/(8m)\) in the square statistic.
+Theorem~\ref{thm:matrix} then applies in both directions.
+\end{proof}
+
+\section{A test with no prescribed edge energies}
+
+We keep all adjusted widths zero but now regard every edge energy as
+unknown. For an induced bipartite graph on two left and two right vertices,
+the same cut calculation applies even if some edges are absent. Treating
+absent edges as zero matrices, the statistic is
+\begin{equation}\label{eq:general}
+ H(p,q;j,k)=E_{pj}E_{qk}+E_{pk}E_{qj}-2X(p,q;j,k),
+ \qquad E_{pj}=\|C_{pj}\|_{\HS}^2 .
+\end{equation}
+In particular, a unique perfect matching contributes just the product of
+its two energies. The independent-set bounds on positive-length degrees
+use the two color classes, not the presence of all four edges.
+
+\begin{theorem}\label{thm:free}
+Let \(d\geq1\), and let \(m=\max\{3,4d-3\}\). There is a bipartite
+graph on \(2m+5\) vertices and a list of cuts whose target lengths
+are all \(0\) or \(2\). At a fixed level with the arithmetic inputs
+of Section~2 and width zero, the following are equivalent:
+\begin{enumerate}
+\item There is a simple quaternionic central zero with quaternionic
+dimension at least \(d\).
+\item A single divisor realizes every prescribed length exactly.
+\item A single divisor realizes every prescribed length to within
+\(1/(16d)\).
+\end{enumerate}
+No edge energies are prescribed. At the block-matrix level the same
+equivalence holds with \eqref{eq:general} as the measured statistic and a
+quaternionic block of repetition count one in item~1.
+\end{theorem}
+
+\begin{proof}
+Use left vertices \(A,A',B,B'\), right vertices \(i,\widehat i\)
+for \(1\le i\le m\), and one right vertex \(o\).
+The rows \(A,B\) meet all \(i,\widehat i\); \(A'\) meets just the
+\(i\); \(B'\) meets \(1,2,3,o\). Write \(z=(B',o)\).
+Use the four classes of comparisons in \eqref{eq:targets}, with the first
+restricted to main columns \(i\), and with the fourth now targeting
+length \(2\); the other three target length \(0\). More explicitly the
+zero targets are
+\[
+ (A,A';1,i)\ (2\le i\le m),\quad
+ (B,B';1,i)\ (i=2,3),\quad
+ (A,B;i,\widehat i)\ (1\le i\le m),
+\]
+and the original length-two targets are \((A,B;i,j)\) for \(i<j\).
+Add length-two targets on \((X,B';j,o)\) for every edge
+\(e=(X,j)\) with \(X\ne B'\), on \((A,A';\widehat1,1)\),
+and on \((A,B';\widehat1,i)\) for \(i=1,2,3\).
+Their graphs have unique perfect matchings, so they measure
+\(E_eE_z\), \(E_{A\widehat1}E_{A'1}\), and
+\(E_{A\widehat1}E_{B'i}\), respectively. There are
+\(\binom m2+7m+5\) measurements in all.
+
+For the exact realization, choose \(m\) real unit vectors in
+\(\HH^d\) with Gram matrix \((I_m+\mathbf1\mathbf1^{\mathsf T})/2\).
+Its rank is \(m\le4d\), and an orthogonal change of real coordinates
+puts the real span of the first three vectors in a quaternionic line.
+Use them in the rank-one construction of Theorem~\ref{thm:matrix},
+restrict to the indicated edges, and multiply every matrix by
+\(2^{1/4}\). Give \(z\) the same energy \(\sqrt2\) as all the other
+edges. The first three comparison classes have normalized square
+statistic \(1\); the fourth has statistic \(1/2\); all extra
+measurements equal \(2\). The arithmetic realization uses the same
+one-block interpolation as in Section~2, with all packets assigned
+before taking any cuts.
+
+Conversely let \(\eta=1/(16d)\) and \(\rho=\eta/2\le1/32\).
+The measurements involving \(z\) imply \(E_z>0\) and give
+\(E_e=F(1+\xi_e)\) for \(X\ne B'\), where \(F=2/E_z\)
+and \(|\xi_e|\le\rho\). The extra comparison of the two edges
+outside \(B'\) gives
+\[
+ \frac{2(1-\rho)}{(1+\rho)^2}\le F^2\le
+ \frac{2(1+\rho)}{(1-\rho)^2},
+ \qquad \frac95\le F^2\le\frac{11}{5}.
+\]
+The remaining three extra measurements then imply
+\(6/5\le E_e\le8/5\) for every edge other than \(z\).
+Indeed the bounds for the edges outside \(B'\) are
+\(\sqrt{9/5}(31/32)\) and \(\sqrt{11/5}(33/32)\);
+for the three remaining edges divide
+\([2(31/32),2(33/32)]\) by these energy bounds.
+
+A zero comparison has form \(u^2+v^2-2uvx\le\eta\),
+where \(u^2,v^2\) are its two matching products and \(x\)
+is its unit-normalized square statistic. Here \(x>0\):
+otherwise the left side is at least \(2(6/5)^2\).
+Completing the square in \(u\) or \(v\) gives
+\[
+ \max(u^2,v^2)(1-x^2)\le\eta,\qquad
+ x^2\ge 1-\eta/(6/5)^2 .
+\]
+Write \(r=1-\eta/(6/5)^2>1/2\). For a unit-normalized
+anchor row comparison, let \(\alpha\) be the leading squared
+singular value of its first matrix, \(v\) its corresponding
+unit input vector, and \(\beta=\|\widehat C_jv\|^2\) for a
+compared matrix normalized to unit norm. The same real-trace
+Cauchy--Schwarz and singular-basis argument as above gives
+\[
+ r\le\|\widehat C_1\widehat C_j^*\|_{\HS}^2
+ \le \alpha\beta+(1-\alpha)(1-\beta).
+\]
+First \(\alpha\ge r\) by the operator norm bound. If \(\beta<r\)
+and \(\beta\le1/2\), the right side is at most \(1/2\).
+If \(1/2<\beta<r\) it is at most \(\beta\). Hence \(\beta\ge r\).
+As in Theorem~\ref{thm:matrix}, each leading direction is attained,
+simple, and in a block with repetition count one. Denote the two
+rank-one input projections by \(P,P'\), from rows \(A,B\).
+For \(Y_i=B_i^*A_i\), projection on the right loses at most
+\((8/5)^2(1-r)\le2\eta\) in squared norm, and projection on
+the left loses at most \(2\eta\) on the first three columns.
+For the third class of zero comparisons Cauchy--Schwarz likewise
+gives \(0\le a_i b_i-\|Y_i\|_{\HS}^2\le2\eta\), where \(a_i,b_i\)
+are the main energies of the \(A,B\) rows. For instance the normalized
+statistic in that class is no larger than
+\(\|Y_i\|_{\HS}/\sqrt{a_i b_i}\).
+
+For \(n\) chosen main columns write \(c_i=(a_i+b_i)/2\),
+\(p_i=(a_i-b_i)/2\). The real Gram matrix from the length-two
+comparisons and the diagonal estimate above is
+\[
+ G=I_n+cc^{\mathsf T}-pp^{\mathsf T}
+       -\mathbf1\mathbf1^{\mathsf T}+E,\qquad
+ \|E\|_{\mathrm{op}}\le(2+(n-1)/2)\eta .
+\]
+Indeed the off-diagonal errors are at most \(\eta/2\) and the
+diagonal errors at most \(2\eta\).
+Write \(c=F\mathbf1+u\); then
+\(\|u\|^2+\|p\|^2\le nF^2\rho^2\). For a unit real column \(v\)
+and \(s=\mathbf1^{\mathsf T}v\), completing the square gives
+\[
+ (Fs+u^{\mathsf T}v)^2-s^2\ge
+       -(u^{\mathsf T}v)^2/(F^2-1).
+\]
+Thus \(cc^{\mathsf T}-\mathbf1\mathbf1^{\mathsf T}-pp^{\mathsf T}
+\succeq-3n\rho^2 I_n\), since
+\(F^2\max\{1,(F^2-1)^{-1}\}\le9/4\).
+With \(h\) of the one-sided projections applied, the Gram loss is
+positive semidefinite with trace at most \(2hn\eta\): left and
+right projections commute, and the lost squared norms are bounded
+by the sum of the two losses. The projected Gram therefore has its
+smallest eigenvalue at least
+\[
+ 1-3n\rho^2-\bigl(2+(n-1)/2+2hn\bigr)\eta .
+\]
+For \(n=3,h=2\) this is at least \(55/1024>0\); for \(n=m,h=1\)
+it is positive by \(m\le4d\), as it is at least
+\(1-12/(1024d)-(10d+3/2)/(16d)>0\).
+The three doubly projected columns force \(P,P'\) to be in the
+same quaternionic block, as in Theorem~\ref{thm:matrix}. The \(m\)
+independent right-projected columns in it force its quaternionic
+dimension \(a\) to obey \(4a\ge m>4(d-1)\). Its repetition count
+is one. This proves the converse without fixing the energies.
+\end{proof}
+\paragraph{Scope and attribution.}
+He and Jian supply the general graph formula, stability, and
+the bipartite length criterion, and ask about simultaneous cycle
+weights in their Section 9. We use their formula and do not
+claim these three results as contributions of this note.
+OpenAI's recovery corollary determines the full Artin zero divisor
+by an infinite sequence of lengths on individual two-axis divisors.
+Here the tests use finite sets of simultaneous
+measurements on cuts of one divisor and are stable under a specified error. The note
+does not prove the existence of arbitrarily large quaternionic
+blocks, optimality of the tolerance, or a criterion for object
+vanishing outside the length calculation.
+
+\begin{thebibliography}{9}
+\bibitem{openai}
+OpenAI, \emph{Synthetic arithmetic cohomology I: Construction and
+Riemann--Roch}, preprint, 25 December 2026.
+\href{https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/paper.pdf}{Fixed edition}.
+\bibitem{hejian}
+K.~He and W.~Jian, \emph{A Cycle Formula for Riemann--Roch in
+Synthetic Arithmetic Cohomology}, preprint, December 2026.
+\href{https://github.com/yyxxddjj/math-preprints/tree/4a5547c7dc731de16b7586e55fea2e05d7266e31/2026-12-sac-graph-riemann-roch}{Fixed edition}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
