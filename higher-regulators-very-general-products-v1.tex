@@ -1,0 +1,253 @@
+\documentclass[11pt,a4paper]{article}
+\pdfmapfile{+/usr/share/texmf/fonts/map/dvips/lm/lm.map}
+\pdfmapfile{+/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/symbols.map}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=25pt,headsep=9mm,footskip=13mm]{geometry}
+\definecolor{ink}{HTML}{15394B}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{496476}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Higher regulators on products of elliptic curves and powers of very general varieties},pdfauthor={requirebuzz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}MOTIVIC COHOMOLOGY\enspace / \enspace HIGHER REGULATORS}
+\fancyhead[R]{\sffamily\small\color{sea}FIRST EDITION}
+\fancyfoot[L]{\sffamily\small\color{slate}28 December 2026\quad\textbar\quad First edition}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\linespread{1.073}\raggedbottom
+\newcommand{\sect}[2]{\par\noindent{\color{sea}\large\sffamily\bfseries #1\quad}{\color{ink}\LARGE\sffamily\bfseries #2}\par\medskip}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}\newcommand{\HH}{\mathbb{H}}
+\newcommand{\CH}{\mathrm{CH}}\newcommand{\AH}{\mathcal{H}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}\newcommand{\Sp}{\operatorname{Sp}}\newcommand{\SL}{\operatorname{SL}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\AJ}{\operatorname{AJ}}\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\MHS}{\mathrm{MHS}_{\Q}}
+\newcommand{\cl}{\operatorname{cl}}\newcommand{\Div}{\operatorname{div}}
+\newcommand{\V}{\mathcal V}\newcommand{\M}{\mathcal M}\newcommand{\A}{\mathcal A}
+\newcommand{\citep}[2]{\hyperlink{#1}{[#1, #2]}}
+\newcommand{\refitem}[3]{\par\smallskip\hangindent=13mm\noindent\makebox[13mm][l]{\hypertarget{#1}{\textbf{\color{ink}#1}}}\href{#2}{#3}}
+\begin{document}
+{\raggedright\fontsize{23}{27}\selectfont\sffamily\bfseries\color{ink}Higher regulators on products of elliptic curves and powers of very general varieties\par}
+\medskip
+{\sffamily requirebuzz\par}
+\vspace{3mm}
+{\color{sea}\sffamily\bfseries The image in real Deligne cohomology and a rational vanishing theorem\par}
+\vspace{2mm}
+\textbf{Abstract.} On a product of independently very general complex elliptic curves, we compute the real regulator image of $\CH^k(-,1)$. It consists precisely of the $(k-1,k-1)$ components with at most two degree-one factors. This gives the orthogonality predicted by Chen and Lewis. The upper bound follows by varying one elliptic factor and applying the absolute Hodge exact sequence to the resulting open total space. A diagonal cycle and isogenies give the lower bound. A second argument, using Hain's monodromy theorem, treats powers of a very general curve, its Jacobian, or a principally polarized abelian variety in genus or dimension at least three. We also give the exact real rank for products of independently very general curves of arbitrary positive genera.
+
+\hd{Theorem A.} Let $X=\prod_{i=1}^n E_i$, where the $j(E_i)$ are algebraically independent over $\overline{\Q}$. Put $r=k-1$ with $0\le r\le n$. In $H^{2r}(X,\R)$ let $W_s$ be the sum of the K\"unneth components having exactly $s$ factors of degree one. Write $W_s^{r,r}=W_s\cap H^{r,r}(X,\C)$. In the usual real normalization,
+\[
+ \boxed{\quad \im\bigl(r_{k,1}\colon\CH^k(X,1)\otimes\R\longrightarrow
+ H^{r,r}(X,\R)\bigr)= W_0^{r,r}\oplus W_2^{r,r}.\quad} \tag{1}
+\]
+The rational higher Abel--Jacobi class already vanishes on all components with $s\ge4$. The real rank and codimension are respectively
+\[
+ R_{n,r}=\binom nr+2\binom n2\binom{n-2}{r-1}
+       =\bigl(1+r(n-r)\bigr)\binom nr,\qquad
+ \binom nr^{\!2}-R_{n,r}. \tag{2}
+\]
+The second term in the first expression is zero when no such pair exists. The regulator is surjective exactly when $\min(r,n-r)\le1$. In particular $R_{4,2}=30$ and the missing real space has dimension six.
+
+\hd{Relation to the question.} In \citep{CL}{Conjecture 1.1 and (1.2)}, $T_a$ in the complementary degree is the sum with at least $a$ degree-one factors. Poincar\'e duality pairs degree one precisely with degree one in each slot. Thus (1) implies orthogonality to $T_4$ for all $k$, hence to every $T_{2u+2}$ for $u\ge1$. Theorem 1.2 of that paper assumes a Chow group surjection for Kummer surfaces. The proof here uses neither that surjection nor a conjecture on Abel--Jacobi injectivity.
+
+\newpage
+\sect{1}{The exact sequence and spreading}
+All varieties are over $\C$ unless a field is specified. Use rational coefficients in the category of graded-polarizable mixed Hodge structures. For a smooth quasi-projective $Z$, write $H^d_{\AH}(Z,\Q(k))$ for absolute Hodge cohomology. The regulator of $\CH^k(Z,m)_{\Q}$ with $d=2k-m$ maps to the middle term of the natural exact sequence
+\begin{align}
+ 0\longrightarrow \Ext^1_{\MHS}(\Q,H^{d-1}(Z,\Q)(k))
+ &\longrightarrow H^d_{\AH}(Z,\Q(k)) \notag\\
+ &\longrightarrow \Hom_{\MHS}(\Q,H^d(Z,\Q)(k))\longrightarrow 0.
+ \tag{3}
+\end{align}
+This is \citep{Sa}{(1.1.2), third row, and (2.4.1)}. Rational pullback between smooth quasi-projective varieties, including a fiber inclusion, and proper pushforward are covered by \citep{Sa}{\S 2.6}. The cycle map also respects algebraic correspondences \citep{Sa2}{after (2.3.2)}. We call the image of a regulator in the right-hand group of (3) its ordinary class. For projective $Z$ and $m\ge1$ it vanishes by purity, leaving the higher Abel--Jacobi class $\AJ_{k,m}$.
+
+For $m=1$, passing to real coefficients on a projective variety gives the real regulator under the standard Tate normalization. Indeed \citep{Sa}{Theorem 4.3 and (4.4.4)} pairs the class with complementary forms using a logarithm and a chain term. On real forms of complementary diagonal type the filtered correction drops out. After removing the common Tate factor, the chain term and period ambiguities are purely imaginary. Taking real parts gives
+\[
+ r_{k,1}\Big(\sum_j (Z_j,f_j)\Big)(\eta)
+       =\sum_j\int_{\widetilde Z_j}\log|f_j|\,\eta. \tag{4}
+\]
+Here $\eta$ has bidegree $(\dim Z-k+1,\dim Z-k+1)$ and forms are pulled back to resolutions. A universal nonzero scalar in the normalization has no effect on (1).
+
+\hd{Spreading at the specified fiber.} Fix a countable algebraically closed field $K\subset\C$ of definition for a family and all fixed varieties. Suppose a chosen complex point $x$ of a smooth irreducible base $M$ is generic over $K$. Every given higher cycle on that fiber is defined over some finitely generated extension $L/K(M)$ inside $\C$. Take an integral smooth model $B$ over $K$ of $L$ with dominant map to $M$. After shrinking, the map is smooth and the cycle spreads to the pulled-back total space. In the cycle complex this uses only finitely many components, proper intersections with faces, and the boundary relation. Take closures, impose flatness on the finitely many face intersections, and discard vertical errors. These operations are over $K$.
+
+The embedding $L\hookrightarrow\C$ gives a point $b$ on $B_{\C}$ surviving each such shrinking. Its fiber recovers the specified cycle by proper intersection. This step allows arbitrary extra transcendence in the coefficients of the cycle. In particular, no assumption of algebraicity over $K(M)$ is imposed on the extra coefficients.
+
+\newpage
+\sect{2}{Varying one elliptic curve}
+\hd{Proposition 1.} On the same product as in Theorem A, consider a component of $H^{2k-m-1}(X,\Q)$ with $s\ge1$ degree-one and $h$ degree-two factors, where $m\ge1$. Its rational higher Abel--Jacobi projection vanishes whenever
+\[
+ s+2h=2k-m-1,\qquad k-h=\frac{s+m+1}{2}>2. \tag{5}
+\]
+
+\hd{Proof.} Choose one degree-one slot $i$. Fix all others over the algebraic closure in $\C$ of the field generated over $\overline\Q$ by their $j$-invariants, replacing curves by isomorphic models. The remaining curve with a level $N\ge3$ marking is generic over this field on a component of $Y(N)$. Apply the preceding spread. Write $S\to B$ for the elliptic family, $A=\prod_{j\ne i}E_j$ and $\mathcal X=A\times S$ for the open total space.
+
+On each fixed slot take the polynomial in pullback by multiplication by two which selects the eigenvalue $2^a$ for the desired degree $a\in\{0,1,2\}$ among $1,2,4$. The product $P$ acts on (3) and commutes with restriction. On ordinary cohomology its fixed-factor contribution is
+\[
+ T=U(-h),\qquad U=\bigotimes_{\substack{j\ne i\\\deg_j=1}}H^1(E_j,\Q).
+\]
+The empty tensor is $\Q$. Since $\deg T=2k-m-2$, the right and left outer terms of (3) after projection are respectively
+\[
+ \Hom_{\MHS}(\Q,T\otimes H^2(S)(k)),\qquad
+ \Ext^1_{\MHS}(\Q,T\otimes H^1(S)(k)). \tag{6}
+\]
+The use of the polynomial projections on the whole sequence avoids any splitting of the middle term.
+
+The fixed degree-one factors are pairwise nonisogenous and non-CM. Their joint Hodge group is the product of the $\SL_2$ groups \citep{KSV}{Proposition 7.13}. Thus $U$ is simple over $\Q$ by irreducibility of the external tensor, and $U^{0,s-1}\ne0$. A nonzero element of the first group in (6) would give an injection
+\[
+ U^\vee(-(k-h))\lhook\joinrel\longrightarrow H^2(S,\Q).
+\]
+The source has nonzero $F^{k-h}$. The target has $F^3=0$ by the logarithmic de Rham description, even when $S$ is open and of large dimension. This contradicts (5).
+
+Write $\alpha$ for the regulator of the spread cycle. The ordinary class of $P\alpha$ is zero, so $P\alpha$ lies in the full left-hand term of (3). Applying $P$ again gives $P^2\alpha$ in the second group of (6). On the projective fiber, $P^2=P$ since only the left-hand term survives and $P$ acts there by a cohomological projector. It is thus enough to kill the restriction of $P^2\alpha$. Now $H^1(S)\to H^1(E_i)$ has image in the monodromy invariants. A dominant map from the smooth quasi-projective spread base $B$ to $Y(N)$ has finite-index fundamental group image: take the closure in $B$ of a closed point of the generic fiber, normalize the resulting curve, and shrink the target so that the restricted map is finite \'etale. The image of its fundamental group has finite index over this open curve. The inclusion of the open target induces a surjection on the fundamental group of $Y(N)$, so the image in $\pi_1(Y(N))$ still has finite index. The standard representation of a finite-index modular subgroup has no invariants, since powers of the two opposite elementary unipotents have different fixed lines. By naturality of (3) the restricted extension is zero. \hfill$\square$
+
+\newpage
+\sect{3}{A nonzero mixed class on a pair}
+For $m=1$ Proposition 1 excludes all $s\ge4$. We prove the converse for $s=2$ without a genericity assumption. An alternative short argument uses the real-analytic open set of \citep{CL05}{Theorem 1.1(iii) and \S 2} and density of the independent isogeny orbits. The direct proof below needs only a single nonzero continuous mixed class. Its geometry is related to the diagonal construction on Kummer surfaces in \citep{Sat}{\S 4, (9)}.
+
+\hd{Lemma 2.} For any complex elliptic curves $E,F$, the real regulator on $\CH^2(E\times F,1)$ spans the entire real mixed $(1,1)$ plane after projection.
+
+\hd{Construction.} Take $a,b\in\C\setminus\{0,1\}$ distinct and use Legendre equations
+\[
+ y^2=x(x-1)(x-a),\qquad z^2=x(x-1)(x-b).
+\]
+Let $D$ be the normalization of the equal-$x$ curve in $E_a\times E_b$. It is connected since the two square classes are independent in $\C(x)^\times/\C(x)^{\times 2}$. Put
+\[
+ t=y/z,\qquad t^2=\frac{x-a}{x-b},\qquad f=\frac{t-1}{t+1}.
+\]
+Above $\infty$ there are two branches $P_\pm$ with $t=\pm1$. The cover has local ramification index two there and $t^2-1=(b-a)/(x-b)$. Hence $\Div_D f=2P_+-2P_-$. The two points have the same image, so the pushforward divisor is zero and this defines a higher cycle on the product.
+
+Test (4) against the real part of $i(dx/y)\wedge\overline{(dx/z)}$. Off the branch locus the integrand is
+\[
+ \log\left|\frac{t-1}{t+1}\right|
+ \frac{\operatorname{Re}(1/t)}{|z|^2}\ i\,dx\wedge d\bar x. \tag{7}
+\]
+The logarithm has sign opposite to $\operatorname{Re}t$, while $\operatorname{Re}(1/t)$ has the same sign. The form in (7) is nonpositive and strictly negative on a nonempty open set. The logarithmic singularities are integrable against smooth forms on $D$. This proves nonvanishing.
+
+\hd{Continuity.} Work in a small parameter polydisc away from collisions. The normalizations form a smooth proper family there. At a shared branch value the two equations locally become $u^2=w=v^2$ after taking square roots of units. Separating $u=\pm v$ gives two smooth charts, also at infinity. At each unshared branch value there is only one ramified coordinate. In a coordinate $u$ along $P_\pm$ the logarithm equals $\pm 2\log|u|$ plus a smooth function. A local partition of unity and integrable domination give continuity of the projected vector in a marking.
+
+\newpage
+\sect{4}{Independent rotations and the rank}
+\hd{Proof of Lemma 2, continued.} Choose oriented real markings of the first homology of the fixed source pair and of the targets in the preceding open patch. In these coordinates an oriented real isomorphism $L$ from source to target transports the source complex structure $J$ to $LJL^{-1}$. All oriented complex structures on the real plane occur in this way. Work on the marked period domain, taking the patch small enough to carry the Legendre coordinates and markings.
+
+Choose any real pair $(L_1,L_2)$ transporting the fixed source to a chosen point in the patch. Approximate each $L_i$ by matrices $L_{i,\nu}\in\GL_2^+(\Q)$. Their transported targets converge to the chosen marked pair. After multiplying by a common positive integer denominator in each slot, the matrices induce isogenies from the fixed source to these nearby targets. On the mixed part the two denominators just multiply the pullback by a positive scalar. Hence the real projected regulator image on the fixed source contains
+\[
+ (L_1^*\otimes L_2^*)\,v,
+\]
+where $v\ne0$ is the mixed vector at the chosen target. Indeed the normalized pullbacks lie in that image by functoriality, and a real subspace of a finite-dimensional space is closed.
+
+Precompose $L_1$ with complex rotations of the source plane. The target complex structure stays fixed. The mixed real $(1,1)$ plane is the underlying real plane of the complex line $H^{1,0}(E)\otimes H^{0,1}(F)$ under the identification $w\mapsto w+\bar w$. The rotations give all phases on that line. Their orbit spans the plane, proving the lemma. \hfill$\square$
+
+\hd{Completion of Theorem A.} The $s=0$ summands come from products of point classes and a constant in $\C^\times$ with nonzero real logarithm. For $s=2$ pull back the pair cycles and multiply by point classes on any $r-1$ other slots. Applying the degree projectors of Section 2 gives each desired summand separately. These operations commute with the regulator. This proves (1).
+
+With $s=2j$ there are $\binom n{2j}\binom{n-2j}{r-j}$ choices of slots and each has real diagonal dimension $\binom{2j}{j}$. Summing over $j=0,1$ gives (2). The total dimension $\binom nr^2$ also counts two ordered $r$-subsets encoding holomorphic and antiholomorphic indices, whose symmetric difference has size $2j$. A summand for $j=2$ exists precisely for $2\le r\le n-2$.
+
+\hd{The first case.} For four factors and $k=3$, the ordinary obstruction in (6) is a map $U\to H^2(S)$ by polarization, with $U=H^1(E_1)\otimes H^1(E_2)\otimes H^1(E_3)$. The missing six real dimensions are indexed after complexification by the choices of two holomorphic slots out of four. Neither the rational Chow group nor its indecomposable quotient is asserted to vanish.
+
+\newpage
+\sect{5}{An extension in genus at least three}
+The proof of Theorem A did not use divisorial monodromy. We now use such monodromy to let an entire power vary at once.
+
+\hd{Theorem B.} Fix a smooth projective $Y$ over $\C$. Take $g\ge3$ and choose, very generally relative to $Y$, either a smooth projective genus-$g$ curve $C$ or a principally polarized abelian $g$-fold $A$. Let $Z=C$, $J(C)$, or $A$, and $X=Z^a$ for $a\ge1$. Put $G=\Sp_{2g}$ acting through $H^1(Z)$, and let $I^e_X=H^{2e}(X,\Q)^G$. For every $m\ge1$ and every $k$, the rational regulator satisfies
+\[
+ \boxed{\quad\im\AJ_{k,m}(Y\times X)=
+  \bigoplus_{e=0}^{\dim X}\im\AJ_{k-e,m}(Y)\otimes I^e_X(e).\quad} \tag{8}
+\]
+In (8) an invariant class of degree $2e$ acts with its usual twist $e$, so the corresponding factor on the right is a sum of copies of the indicated extension group. Terms out of range are zero. Equivalently the right side consists of external products with algebraic representatives of invariant classes. We take the base point generic over a countable algebraically closed field of definition of $Y$ and the universal family. This order is essential, since choosing $Y=X$ afterwards allows the diagonal.
+
+\hd{Invariant classes.} Pass to a connected fine level $N\ge3$ moduli space $M$, and write $\mathcal X\to M$ for the universal power. The monodromy is Zariski dense in $G$. The first fundamental theorem for the symplectic group \citep{Sch}{p.~9} says that invariants in tensor powers of the standard representation are spanned by pair contractions. This description descends to $\Q$ by linear algebra. For abelian powers, cohomology is the exterior algebra on copies of $H^1$. Contractions are represented by the polarization and the mixed Poincar\'e classes. A relative rational polarization class is obtained by taking half the pullback of the Poincar\'e class along the graph of the polarization.
+
+For powers of curves, the relative degree-one zero-cycle class is $c_1(\omega)/(2g-2)$ on each fiber. A diagonal minus the two point contributions represents the contraction on two different slots. Thus for both families the invariants are algebraic, are represented by relative cycles, and are zero in odd degrees. The same description works for the relative Jacobian.
+
+\hd{Duals.} Put $f=\dim X$. Poincar\'e duality restricts to a perfect pairing between $I_X^e$ and $I_X^{f-e}$ by reductivity of $G$. Choose relative cycles $c_{e,t},d_{e,t}$ of complementary codimensions lifting dual bases. The pairings are constant on the connected base. This needs no choice of a relative Chow motive splitting.
+
+\newpage
+\sect{6}{Spreads with controlled divisors}
+\hd{Preparing the base.} Spread the chosen cycle on $Y\times X$ as in Section 1. At its specified point $b$, the spread base maps smoothly to $M$. After base change to $\C$, take a smooth transversal slice through $b$ of dimension $\dim M$ by cutting the relative tangent directions. Its map to $M$ is \'etale at $b$. Keep the irreducible component through $b$ and shrink around $b$ to a normal quasi-finite slice. By Zariski's main theorem this is an open subset of the normalization of $M$ in the slice function field.
+
+There is a normal projective completion $M^*$ with boundary of codimension at least two. For $\A_g[N]$ the Satake boundary has codimension $g$. For $\M_g[N]$ use \citep{Ha}{\S 4, Proposition 4.1}. Under the extended finite period map to the compactified Torelli image the part over the Satake boundary has codimension three. Over $\A_g[N]$ the compact-type period map is proper and its image contains the dense smooth-curve locus in $M^*|_{\A_g[N]}$, so it is surjective onto that locus's closure there. Thus the remaining boundary maps into the decomposable Jacobian locus from compact-type stable curves. Its dimension is at most $3g-5$, by adding the dimensions of the Jacobian loci of the positive-genus components. Indeed a genus-one summand contributes one dimension and a genus-$u\ge2$ summand contributes $3u-3$. There are at least two summands, and $g\ge3$.
+
+Normalize $M^*$ in the same finite function field. Remove the preimage of the moduli boundary, the singular locus, and the codimension at least two defects of the open slice and its divisorial complement, including crossings and singular points of the reduced divisors. This gives a smooth $W$ containing $b$, with the spread defined on $U=W\setminus D$ for disjoint smooth divisors $D_\lambda$. The deleted set in the projective normalization has codimension at least two. Finiteness before deletion is crucial. Each $D_\lambda$ dominates an actual divisor of $M$.
+
+\hd{Monodromy.} By \citep{Ha}{Theorem 1 with $n=0$, Theorem 5.2 and \S 5.3}, the monodromy of each $D_\lambda$ is Zariski dense in $G$. Here one takes the full moduli base and zeroth power in the abelian case as well. The stated finite index of the profinite closure suffices, since its projection contains an open subgroup at a prime, which is Zariski dense. The image from $W$ is also dense by generic finiteness and dominance.
+
+\hd{A complete test curve.} Blow up the projective normalization at $b$. A general very ample complete-intersection curve $L$ in this blowup misses the omitted codimension-two set, meets the exceptional divisor, and is transverse to the inverse images of $D_\lambda$. Choose a point over $b$ on $L$, which exists by ampleness on the exceptional divisor. The quasi-projective Lefschetz theorem \citep{Ha}{Theorem 3.1} on the blowup of $W$ gives a surjection on fundamental groups from $L$. Blowing up the smooth point preserves $\pi_1$, so $L$ and its punctured open $L^\circ$ over $U$ both have dense monodromy.
+
+\newpage
+\sect{7}{Residues and restriction to the fiber}
+\hd{The relative operation.} On any of the bases above let $\pi$ forget the moving power, retaining $Y$ and the base. On higher cycles set
+\[
+ P\alpha=\sum_{e,t}c_{e,t}\,\pi^*\pi_*(d_{e,t}\,\alpha),\qquad
+ \alpha'=(1-P)\alpha. \tag{9}
+\]
+All relative classes are pulled back as necessary. On fiber cohomology $P$ is the projector onto the moving-factor invariants, with arbitrary fixed-factor coefficients. Proper base change, the projection formula and compatibility of (3) with correspondences allow the same operation on cohomology. Only its action on the fiber has to be idempotent.
+
+\hd{Residues.} Set $d=2k-m$, $j=d-1$, and denote the total family with $Y$ included by $\mathcal F$. The ordinary class of the spread on $\mathcal F_U$ has Gysin boundary in
+\[
+ \bigoplus_\lambda H^{d-1}(\mathcal F_{D_\lambda},\Q(k-1)).
+\]
+On restriction to a fiber over $D_\lambda$, each boundary class is monodromy invariant, hence lies in the image of $P$ by Section 6. Residues commute with (9) on ordinary cohomology. Indeed multiplication is by even classes extending across the divisor, pullback is smooth, and integration is along a smooth proper family. Equivalently one can integrate around a small normal circle and then integrate in the fiber direction. Thus the fiber restrictions of the residues for $\alpha'$ vanish. We do not need the full classes on $\mathcal F_{D_\lambda}$ to vanish.
+
+By transversality these restrictions are exactly the residues on $L^\circ$. The localization sequence on $\mathcal F_L$ puts the ordinary class of $\alpha'|_{L^\circ}$ in the image of
+\[
+ H^d(\mathcal F_L,\Q(k))\longrightarrow H^d(\mathcal F_{L^\circ},\Q(k)).
+\]
+This image has weight $-m<0$ by smooth projectivity. The ordinary class comes from $\Q(0)$ in (3), so it is zero by strictness.
+
+\hd{The extension.} The remaining class is an extension by $H^j(\mathcal F_{L^\circ},\Q)(k)$. Its restriction to the marked fiber factors through the image of restriction on $H^j$, a sub-Hodge structure contained in the monodromy invariants. Hence $1-P$ kills the restricted extension. But this extension equals $(1-P)\AJ_{k,m}(\alpha_b)$, and $1-P$ is idempotent on the fiber extension group by (3). Thus $(1-P)\AJ_{k,m}(\alpha_b)=0$. Formula (9) on the fiber gives the inclusion in (8), and external products give the reverse one. \hfill$\square$
+
+\newpage
+\sect{8}{Consequences and remaining cases}
+\hd{Powers in genus at least three.} For $Y$ a point and $m=1$, (8) gives precisely the real span of the invariant classes of degree $2k-2$, using $\log|\C^\times|=\R$. For a single very general principally polarized $g$-fold or a very general genus-$g$ Jacobian, $g\ge3$, this is the line generated by the $(k-1)$-st power of the polarization when $1\le k\le g+1$. In particular the rank for $k=2$ is one out of $g^2$. For positive even $m$ the rational regulator on any of the powers in Theorem B is zero when $Y$ is a point, since $2k-m-1$ is odd. This includes rational vanishing of the weight-two $K_2$ regulator for a very general curve of genus at least three, a case already covered by \citep{GG}{Theorem 1.2}. These conclusions concern images. They allow indecomposable cycles with trivial regulator, as in \citep{CF}{Introduction}.
+
+\newpage
+\sect{9}{Products of independently varying curves}
+\hd{Theorem C.} Let $X=\prod_{i=1}^n C_i$ be an independently very general product of smooth projective curves of prescribed genera $g_i\ge1$. More precisely, choose a generic complex point over $\overline\Q$ of the product of the corresponding moduli spaces, with elliptic curves in genus one. Let $e$ be the number of elliptic factors and $r=k-1$. The real image of $r_{k,1}$ consists precisely of the real $(r,r)$ summands with no degree-one slots, or with exactly two degree-one slots, both elliptic. For $0\le r\le n$ its dimension is
+\[
+ \binom nr+2\binom e2\binom{n-2}{r-1}. \tag{10}
+\]
+As before, the second term is zero if there are no such pairs.
+
+\hd{Eliminating the higher genera.} Fix all factors except one, and write $Y$ for their product. A genus-$g\ge3$ factor contributes no degree-one part by Theorem B with $a=1$. For genus two we give a separate argument since the divisorial monodromy theorem fails there.
+
+For a very general principally polarized abelian surface $A$ relative to $Y$, the projection of $\AJ_{k,m}(Y\times A)$ to degree one in $A$ vanishes for every $m\ge1$. Use Section 6 over $\A_2[N]$, whose Satake boundary has codimension two. In place of $1-P$ take just the degree-one polynomial projector in $[2]^*$ on $A$ with eigenvalues $1,2,4,8,16$. The complete test curve still has dense monodromy by Lefschetz and dominance of the base. The only point to replace is the residue argument.
+
+On a missing divisor $D$ the degree-one part of any fiber restriction of a residue comes, by K\"unneth with $Y$, from
+\[
+ H^1(\mathcal A_D,\Q)\longrightarrow H^1(A_z,\Q),\qquad z\in D ,
+\]
+where $\mathcal A_D$ is the family of surfaces. This map is zero. Otherwise its image, being a nonzero rational Hodge substructure of weight one, has nonzero $F^1$. Strictness lifts a nonzero vector of this $F^1$ to a fixed class in $F^1 H^1(\mathcal A_D,\C)$. Its restrictions form a flat section of type $(1,0)$ on $D$. In a local marking the varying Lagrangian two-plane must contain a fixed nonzero vector. Such planes form a one-dimensional locus, parametrized by lines in the two-dimensional symplectic quotient of the vector's orthogonal by its span. This contradicts the two-dimensional local period image at a general point of $D$ since $D$ dominates a divisor in $\A_2[N]$. Section 7 now applies.
+
+For a genus-two curve use $A=J(C)$, generic by Torelli and equality of moduli dimensions. The first Chern class of the Poincar\'e bundle on $C\times J(C)$ is used in the direction $C\to J(C)$: push forward the product of this class with the pulled-back higher cycle. Its degree-preserving map on cohomology induces an isomorphism $H^1(C,\Q)\to H^1(J(C),\Q)$ by the mixed K\"unneth class of the bundle. It acts by a split injection on the corresponding extension group, so vanishing on $Y\times J(C)$ forces vanishing of the degree-one projection on $Y\times C$. Finally extract the remaining degree-zero and degree-two factors by point restriction and integration respectively. Theorem A on the elliptic subproduct and external products with point classes give (10). For $e=0$ the subproduct is a point and only constants are needed. \hfill$\square$
+
+\newpage
+\sect{10}{Sources and verification notes}
+{\small\raggedright
+\refitem{CL}{https://www.ms.u-tokyo.ac.jp/journal/30-3-3.pdf}{X. Chen and J. D. Lewis, \emph{Real Regulators for Products of Elliptic Curves}.} J. Math. Sci. Univ. Tokyo 30 (2023), 341--363. See pp.~342--344 for the formulation, Theorem 1.2 and the four-factor case. \href{https://arxiv.org/abs/2210.15932}{arXiv:2210.15932}.
+
+\refitem{CL05}{https://arxiv.org/pdf/math/0212314}{X. Chen and J. D. Lewis, \emph{Indecomposable $K_1$ and the Hodge-D-Conjecture for K3 and Abelian Surfaces}.} Preprint, math/0212314. Theorem 1.1(iii) uses the real-analytic Zariski topology defined in Section 2. Our lower bound also has the direct proof in Sections 3--4 above.
+
+\refitem{Sa}{https://arxiv.org/pdf/math/9910113}{M. Saito, \emph{Bloch's Conjecture, Deligne Cohomology and Higher Chow Groups}.} math/9910113v14. See pp.~5--6, 11--12 and 24--26 for the three versions of Deligne cohomology, functoriality and the logarithmic current formula.
+
+\refitem{Sa2}{https://arxiv.org/pdf/math/0201113}{M. Saito, \emph{Hodge-Type Conjecture for Higher Chow Groups}.} math/0201113, Sections 1--2. Only the cycle construction and compatibility with correspondences are used.
+
+\refitem{KSV}{https://www.math.uni-bielefeld.de/~vial/dRBclasses.pdf}{T. Kreutz, M. Shen and C. Vial, \emph{Around the de Rham--Betti Conjecture}.} Proposition 7.13, the classical Hodge group calculation for products of complex elliptic curves. No de Rham--Betti conjecture is used.
+
+\refitem{Sat}{https://arxiv.org/pdf/2211.16109}{K. Sato, \emph{Higher Chow Cycles on a Family of Kummer Surfaces}.} arXiv:2211.16109, Section 4. The diagonal curve with a ratio of linear factors has precedents. Our calculation uses its counterpart on the product itself.
+
+\refitem{Ha}{https://arxiv.org/pdf/1006.3785}{R. Hain, \emph{Monodromy of Codimension-One Sub-Families of Universal Curves}.} arXiv:1006.3785v5. Theorems 1, 3.1, 5.2, Proposition 4.1, Sections 5.3--5.4. Genus two is excluded in Theorem B.
+
+\refitem{Sch}{https://arxiv.org/pdf/math/0604240}{A. Schrijver, \emph{Tensor Subalgebras and First Fundamental Theorems in Invariant Theory}.} See p.~9 of math/0604240 for the symplectic group.
+
+\refitem{GG}{https://publications.ias.edu/sites/default/files/regulatormap.pdf}{M. Green and P. Griffiths, \emph{The Regulator Map for a General Curve}.} Contemp. Math. 312 (2002), Theorem 1.2 on p.~118.
+
+\refitem{CF}{https://arxiv.org/pdf/math/0005171}{A. Collino and N. Fakhruddin, \emph{Indecomposable Higher Chow Cycles on Jacobians}.} math/0005171. Compare the distinction between cycle indecomposability and detection by a regulator.
+}
+\medskip
+\par\medskip\noindent AI tools used: ChatGPT.
+\end{document}

@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+/usr/share/texmf/fonts/map/dvips/lm/lm.map}
+\pdfmapfile{+/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/euler.map}
+\pdfmapfile{+/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/symbols.map}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\setlength{\emergencystretch}{1.5em}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\nr}{\operatorname{nr}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\title{Uniform growth of the prime support of differences of singular moduli}
+\author{requirebuzz}
+\date{28 December 2026. First edition.}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the number of distinct rational primes dividing the absolute norm of the difference of two distinct singular moduli tends to infinity with the larger absolute CM discriminant. This answers the finite-set version of Li's Question~11 and implies Campagna's uniformity conjecture for individual singular moduli. The discriminant bound is ineffective.
+\end{abstract}
+
+\section{Statement and reduction}
+For distinct singular moduli \(x,y\), let \(-D_1,-D_2\) be the discriminants of their CM orders, set \(X=\max(D_1,D_2)\) and \(L=\Q(x,y)\).
+\begin{theorem}[A]
+For each fixed integer \(s\geq0\), there are only finitely many ordered pairs \((x,y)\) for which \(\omega(|N_{L/\Q}(x-y)|)\le s\), where \(\omega\) counts distinct rational prime divisors.
+\end{theorem}
+Thus for any fixed finite prime set the number of such differences that are units away from that set is finite \cite[Question~11]{Li}. Taking \(y=0\) proves \cite[Conjecture~7.1]{Campagna}; the varying-pair uniformity is the stronger question posed at the end of that section. When \(s=0\) nonexistence was already proved by Li \cite{LiUnits}. For individual singular moduli and fixed \(S\), finiteness was proved by Herrero--Menares--Rivera-Letelier \cite{HMRs}. The finite-set qualification is necessary in Li's wording: allowing all primes makes the condition vacuous.
+
+Let \(\Omega\) be the joint Galois orbit with uniform measure, with fixed embeddings into \(\mathbb C\) and into \(\overline{\Q}_p\) at each prime, and normalize \(v_p(p)=1\). We prove
+\begin{align}
+\mathbb E_\Omega\log|x-y|&\geq \max(h(x),h(y))-o(\log X),\label{eq:arch}\\
+\sup_p(\log p)\mathbb E_\Omega v_p(x-y)&=o(\log X).\label{eq:finite}
+\end{align}
+Here \(h\) denotes the absolute logarithmic Weil height. By \cite[Proposition~4.3]{BHK} the maximum height is \(\gg\log X\). Since both numbers are integral, the product formula identifies the left side of \eqref{eq:arch} with \([L:\Q]^{-1}\log|N_{L/\Q}(x-y)|=\sum_p(\log p)\mathbb E_\Omega v_p(x-y)\). If at most \(s\) summands are nonzero the two estimates are incompatible for large \(X\). Bounded discriminants give finitely many pairs.
+
+\section{Orbit size}
+Write \(K_i\) for the CM field and \(D_i=d_i f_i^2\), where \(d_i=|\operatorname{disc} K_i|\) and \(f_i\) is the conductor. Put \(H=\sqrt{D_1D_2}\) for different fields and \(H=\sqrt{d_1}\operatorname{lcm}(f_1,f_2)\) for equal fields. Then \(\sqrt X\le H\le X\).
+\begin{lemma}\label{lem:orbit}
+\(|\Omega|\gg H X^{-o(1)}\), where losses \(X^{o(1)}\) mean \(O_\epsilon(X^\epsilon)\) for every \(\epsilon>0\), uniformly in all other parameters.
+\end{lemma}
+\begin{proof}
+By the CM main theorem \(K_i(x_i)\) is the ring class field and its class number is \(D_i^{1/2+o(1)}\) by the class number formula and Siegel's theorem. In the equal-field case put \(F=\operatorname{lcm}(f_1,f_2)\). The kernel of the natural map from the class group of conductor \(F\) to the product of the other two has size at most \(|\mathcal O_{K_1}^{\times}|\le 6\): in the finite-idelic quotient take a representative in the first local unit group; to lie in the second quotient's kernel it must differ from a member of the second local unit group by a global element integral and a unit everywhere. The intersection of the two local unit groups is the local unit group for conductor \(F\). This bounds the degree of the compositum from below by \(h(-d_1F^2)/6\).
+
+In the distinct-field case let \(G\) be the Galois group over \(\Q\) of the intersection of the ring class fields, and let \(A_i\) be the images of the abelian class groups. They have index at most two. If either equals \(G\), use the abelianization of the corresponding generalized dihedral group, which has order at most twice the two-torsion of its class group. Otherwise the index-two subgroups differ because their fixed quadratic fields differ. An element of \(A_2\setminus A_1\) centralizes and inverts \(A_1\cap A_2\), so \(|G|\le4|A_1[2]|\). The two-rank cannot increase under a quotient, and genus theory bounds the class-group two-torsion by \(O(2^{\omega(D_1)})\). Taking the compositum gives the result after dividing by at most four to remove the fields \(K_1,K_2\) from \(K_1K_2(x,y)\).
+\end{proof}
+
+\section{Uniform representation counts}
+For a nondegenerate integral binary form \(q=Au^2+Buv+Cv^2\) of polynomially bounded coefficients let \(w(q)\) be the greatest positive integer whose square divides \(\gcd(A,B,C)\). We use the bound
+\begin{equation}\label{eq:rep}
+\#\{\text{ordered representations of }q\}\ll w(q)X^{o(1)}
+\end{equation}
+first by the determinant in \(\mathfrak{sl}_2(\Z)\) up to simultaneous \(\operatorname{SL}_2(\Z)\)-conjugacy, and second by reduced norm in \(\End(e)^0\) summed over all supersingular geometric isomorphism classes in characteristic \(p\); the latter sum counts actual representations without dividing by automorphisms. Here superscript \(0\) denotes trace zero.
+
+For the split count apply \cite[Proposition~3.4]{ELMV}. Conjugation realizes the rational special orthogonal group and the trace-zero matrices generate \(M_2(\Z)\) as a unital ring; its rational normalizer is scalar times \(\operatorname{GL}_2(\Z)\), giving a factor at most two for the specified group.
+
+For the supersingular count fix one rational representing pair in \(B_{p,\infty}^0\). Every other is carried to it by a unique special orthogonal transformation: the isometry on the two-dimensional span extends to its orthogonal complement by the determinant-one choice. These transformations are conjugations by \(B_{p,\infty}^{\times}\) modulo scalars. Simultaneous conjugacy classes of pairs and maximal orders are therefore bounded by the number of maximal orders containing the fixed pair. Locally at \(p\) there is exactly one maximal order. At \(\ell\ne p\) its trace-zero lattice is locally conjugate to the standard split trace-zero lattice, with norm a signed copy of \(xy+z^2\). It is maximal as an integral quadratic lattice: at 2 its polar dual only allows a new half-integral \(z\), whose norm is nonintegral. The trace-zero lattice generates the order, including at 2, by the two off-diagonal matrix units. The local containing-lattice bound of \cite[Lemmas A.3--A.4]{ELMV} is \(O((b_\ell+1)^2\ell^{\lfloor a_\ell/2\rfloor})\), where \(a_\ell=v_\ell(\gcd(A,B,C))\); for unimodular odd places the count is one. Here \(b_\ell\ll v_\ell(\operatorname{disc}q)+1\); for the dyadic non-diagonal case, normalize the odd cross coefficient and, if both square coefficients are divisible by four, replace the two basis vectors by \(e_1+2e_2,2e_1+e_2\), making both square coefficients have valuation one. The product of the local bounds gives \(w(q)X^{o(1)}\), as in \cite[Appendix A.7]{ELMV}. The localizations determine each global order.
+
+The normalizer of a maximal order modulo scalar times its units has order at most two, as at split places a normalizer element is scalar times a unit, and at \(p\) only the parity of its norm valuation remains after removing a global scalar; the unit group has size at most 24. Each maximal-order type occurs for at most two geometric supersingular curves: a rational isogeny identifying endomorphism orders can be scaled to an isogeny with kernel stable under all endomorphisms. Its prime-to-\(p\) part is full torsion at each prime by stability under the split matrix order. After removing that torsion the isogeny is purely inseparable, so the curves are related by Frobenius, whose orbit has length at most two on supersingular \(j\)-invariants. These bounded multiplicities prove \eqref{eq:rep} uniformly in \(p\).
+
+\section{The same-field Hom lattice}
+The degree form on \(\Hom(E_1,E_2)\) for two characteristic-zero curves of the same imaginary quadratic CM field has a reduced basis \(f,g\) with degree form \(nu^2+buv+mv^2\), \(|b|\le n\le m\), and \(4nm-b^2=H^2\). Indeed represent the curves by fractional proper ideal lattices \(I_i\subset K\) and use the field norm on \((I_2:I_1)\) scaled by the covolume ratio. Locally, after removing principal factors, write \(\mathcal O_a=\Z_\ell+\ell^a\mathcal O_{K,\ell}\); then \((\mathcal O_{a_2}:\mathcal O_{a_1})=\ell^{\max(a_2-a_1,0)}\mathcal O_{\min(a_1,a_2)}\). With the covolume ratio this gives content valuation \(|a_1-a_2|\) and discriminant valuation \(v_\ell(d_1)+2\max(a_1,a_2)\). In particular the form is \(p\)-primitive when the two conductors are prime to \(p\). Its coefficients are invariant under transporting the chosen basis through the Galois action.
+
+In oriented complex lattice bases represent \(f,g\) by \(F,G\). At a common reduction use \(F=u_0^{-1}\bar f,G=u_0^{-1}\bar g\) for the special-fibre isomorphism \(u_0\). Let \(r=\Tr F,s=\Tr G\), \(Q(r,s)=mr^2-brs+ns^2\), and \(P=2F-r,R=2G-s\). Expanding in a matrix algebra gives
+\begin{equation}\label{eq:comm}
+\begin{split}
+q(u,v)&=\nr(uP+vR)=(4n-r^2)u^2+(4b-2rs)uv+(4m-s^2)v^2,\\
+\nr[F,G]&=H^2-Q(r,s),\qquad \operatorname{disc}q=-16(H^2-Q(r,s)).
+\end{split}
+\end{equation}
+Writing \(w=w(q)\), substitution modulo \(w^2\) gives \(w^2\mid16H^2\). If \(r=O(\sqrt n),s=O(\sqrt m)\) and both square coefficients are nonzero, then \(w\ll\sqrt n\). A square-root congruence modulo \(w^2\) occupies at most \(X^{o(1)}\) classes modulo \(w\): for each \(\ell^a\Vert w\), either the right side vanishes modulo \(\ell^{2a}\) and the root vanishes modulo \(\ell^a\), or removal of its even valuation reduces to at most four unit-root classes. Consequently, among such pairs the total weight for \(w>W\ge1\) is
+\begin{equation}\label{eq:weights}
+\ll X^{o(1)}\sum_{\substack{W<w\ll\sqrt n\\w^2\mid16H^2}}
+w(1+\sqrt n/w)(1+\sqrt m/w)\ll H X^{o(1)}/W.
+\end{equation}
+
+\section{Archimedean separation}
+For the hyperbolic distance \(\rho\) on the modular curve we claim
+\begin{equation}\label{eq:acount}
+\#\{\rho\le\delta\}\ll HX^{o(1)}\delta^{1/4}\quad(0<\delta\le1),
+\qquad \min(1,\rho)\gg H^{-1}.
+\end{equation}
+Choose upper-half-plane representatives realizing \(\rho\). For the same field, use a common real oriented change of basis so the complex structures are \(J\) and \(TJT^{-1}\), for \(J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)\) and \(T=\operatorname{diag}(e^{\rho/2},e^{-\rho/2})\). Then \(F=T(a+cJ),G=T(d+eJ)\) for reals \(a,c,d,e\). Their traces are \(2a\cosh(\rho/2),2d\cosh(\rho/2)\), their norms are \(a^2+c^2,d^2+e^2\), and \(b=2(ad+ce)\). Hence \(0<Q-H^2=H^2\sinh^2(\rho/2)\ll\delta^2H^2\). Integrality gives \(\delta H\gg1\) when the set is nonempty. For each fixed trace \(r\), completing the square bounds the \(s\) interval lengths by \(O(\delta\sqrt m)\) in at most two intervals. The unweighted count is \(O(\sqrt n(1+\delta\sqrt m))=O(H\delta^{1/2})\), since \(\sqrt m\gg\sqrt H\). Combine weights up to \(\delta^{-1/4}\) with \eqref{eq:weights}. In the exceptional case \(r^2=4n\), put \(u=r/2\). Then \(0<Q-H^2=(us-b)^2\) and \(w^2\mid4(us-b)\); counting nonzero multiples gives \(O(\delta H/w^2)\) per \(w,r\). The opposite exception is symmetric. Applying \eqref{eq:rep} completes the count: \(P,R,r,s\) recover \(F,G\), and the nonreal operator \(F^{-1}G\) selects the unique compatible positive complex structure for the first lattice, whence the other is \(FJ_1F^{-1}\).
+
+For different fields use \(A_i=\sqrt{D_i}J_i\), the integral trace-zero action of \(\sqrt{-D_i}\) in the chosen bases. Now \(t=-\Tr(A_1A_2)=2H\cosh\rho\), and \(0<t^2-4H^2\ll\delta^2H^2\). Again \(\delta H\gg1\). The form coefficients are \(D_1,t,D_2\). For any possible \(w\le\sqrt H\), the weighted count is \(O(w+\delta^2H/w)\), which after summing over the permitted divisors proves \eqref{eq:acount} by \eqref{eq:rep}. The matrices recover both complex structures.
+
+For an absolute constant \(C\),
+\begin{equation}\label{eq:jarch}
+\log^+|x|-\log|x-y|\le C+3\log^+(1/\rho).
+\end{equation}
+Only the case of small \(|x-y|/\max(1,|x|)\) matters. On a compact set the local \(j\) map is equivalent to a power of degree at most three. Factor the difference of powers; each rotated pair is separated by at least a constant times the quotient distance. At the cusp use the analytic coordinate \(q=e^{2\pi i\tau}\), a coordinate change of \(1/j\). Then \(|q_y/q_x-1|\ll |x-y|/|x|\); choosing the logarithm by a translation bounds the hyperbolic distance by the same quantity times an absolute constant. This proves \eqref{eq:jarch}. For fixed \(\eta>0\), apply \eqref{eq:acount} and Lemma~\ref{lem:orbit} at \(\delta=X^{-\eta}\): outside an event of probability \(X^{-\eta/4+o(1)}\) the loss in \eqref{eq:jarch} is at most \(C+3\eta\log X\), and on that event it is \(O(\log X)\). Let \(\eta\to0\), and exchange \(x,y\) to get \eqref{eq:arch}.
+
+\section{Local deformation and depth}
+At a prime dividing \(x-y\), pass to a finite extension giving good reduction and defined homomorphisms, and work over the completion of its maximal unramified extension. If \(\pi\) is the uniformizer and \(e_0\) the absolute ramification index, the depth of an isomorphism modulo \(\pi^N\) is \(N/e_0\). We can find a marking for which the largest such depth \(r_0\) satisfies
+\begin{equation}\label{eq:depth}
+r_0\ge v_p(x-y)/12.
+\end{equation}
+For supersingular reduction this follows from the covering estimate of \cite[Theorem~4.2]{HMRs}, valid for all \(p\) and with covering degree at most 12. Serre--Tate identifies distance in its marked deformation coordinate with equality modulo \(\pi^N\). For ordinary reduction one can also use the local quotient by automorphisms of the marked elliptic deformation. The central automorphism \(-1\) lifts to each elliptic curve and acts trivially. At \(p=2,3\) the ordinary geometric automorphism group is just \(\{\pm1\}\) (the exceptional \(j\)-value is supersingular); otherwise the quotient after removing \(\{\pm1\}\) is tame, cyclic of order \(m\le3\). In a linearized coordinate \(U\) for that action the coarse coordinate is a unit-derivative change of \(U^m\), including \(m=1\). By factoring \(U^m-V^m\), one of the \(m\) markings gives depth at least \(v_p(x-y)/m\). This argument does not distinguish cases by equality of discriminants. Equivalently, the local isomorphism-count formula of \cite[p.~196, equation~(2.2) and Proposition~2.3]{GZ} gives \eqref{eq:depth} from the bound of 24 on the number of geometric automorphisms (compare \cite[\S2]{LV}).
+
+\begin{lemma}\label{lem:deep}
+If \(r_0>1/(p-1)\) and \(u_0\) is in the reduction of the rational characteristic-zero Hom space, then \(u_0\) lifts to a characteristic-zero isomorphism.
+\end{lemma}
+\begin{proof}
+Take \(a>0\) and \(h\in\Hom(E_1,E_2)\) with \(\bar h=a u_0\). Rigidity implies \(h=au\) modulo \(\pi^N\) for the isomorphism \(u\) witnessing depth \(r_0=N/e_0\). Thus for every geometric \(a\)-torsion point \(P\), \(h(P)\) is formal-group torsion of valuation at least \(r_0\), even after extending scalars to define \(P\). There is no nonzero torsion of valuation \(>1/(p-1)\): the coefficients of degrees \(2,\ldots,p-1\) in \([p]\) are divisible by \(p\) by the invariant differential relation modulo \(p\), and its linear coefficient is \(p\), so in that range \([p]\) increases the valuation by exactly one. Prime-to-\(p\) multiplication preserves it. Hence \(h\) factors through \([a]\); equality of degrees before and after specialization gives \(\deg h=a^2\), so the quotient is an isomorphism and reduces to \(u_0\).
+\end{proof}
+With ordinary common reduction the rational CM Hom space specializes onto the entire rational special-fibre Hom space: the endomorphism field of either special fibre is quadratic, contains both CM field images, and the two characteristic-zero curves are isogenous within that same CM field. Thus for distinct \(x,y\) ordinary reduction has \(v_p(x-y)\le12/(p-1)\).
+
+If \(U,V\) are endomorphisms modulo \(\pi^N\) of a common curve, put \(C=[\bar U,\bar V]\). Rigidity lifts the relation \(C^2=-[\nr(C)]\) to that quotient ring. On the one-dimensional Lie algebra the lifts commute, so the derivative of the commutator is zero, forcing \(p^{\lceil N/e_0\rceil}\mid\nr(C)\). No division by 2 is used.
+
+\section{Removing \(p\)-power conductors}
+Let two distinct marked deformations of a common supersingular curve have coordinate distance of valuation \(r>1/(p-1)\). Write \(c_i=v_p(f_i)\). If either \(c_i>0\), the depths \(c_i\) and local types (inert or ramified) coincide. Their unique ascending \(p\)-isogenies transport the common marking at each step and strictly increase the valuation of the separation, without identifying the two marked deformations.
+
+Here is the local proof. For source and target coordinates \(U,V\) the completed isogeny moduli ring is given by
+\begin{equation}\label{eq:local}
+(U-V^p)(U^p-V)+pA(U,V)=0,\qquad A\in W(\overline{\mathbb F}_p)[[U,V]]^\times,
+\end{equation}
+in compatible coordinates, allowing either \(p\)-th power to be followed by an invertible coordinate change. The mod \(p\) branches are the Frobenius and Verschiebung graphs; these generate their nodal plane ring. Flatness lifts the single equation, and regularity forces the \(p\)-coefficient at the origin to be a unit; see \cite[Theorems~6.6.1 and 13.4.7 and Proposition~7.8.2]{KM}. An invertible change on each Frobenius graph leaves the leading valuations below unchanged; after a translation the coefficient degrees in either variable mod \(p\) are still \(0,1\bmod p\).
+
+At conductor depth zero the marked coordinate has valuation at least 1 in the inert case and at least \(1/2\) in the ramified case by the field of definition in \cite[Proposition~4.3(ii)]{HMRs}. In the ramified case a horizontal \(p\)-isogeny gives another valuation at least \(1/2\); the two factors in \eqref{eq:local} have valuations at least \(1/2\) and sum 1, so the source and target each have valuation exactly \(1/2\). To count branches, write the local lattice as \(\mathcal O_{c,p}=\Z_p+\Z_p p^c\theta\). Its index-\(p\) sublattices correspond to lines modulo \(p\). For \(c\ge1\) the second basis line is \(p\mathcal O_{c-1,p}\); each other line, obtained from \(1+t p^c\theta\), gives a lattice homothetic to one of depth \(c+1\). At depth zero the number of stable lines is zero for inert and one for ramified; other neighbours have depth one. Newton polygons of \eqref{eq:local} give all forward target valuations: for \(v_p(U)\ge1\) they equal \(1/(p+1)\); for \(v_p(U)=a\le1/2\) the two minimal terms at target weight \(a/p\) are \(V^{p+1}\) and \(-UV\), of weight \((p+1)a/p<1\), yielding \(p\) such roots. The other root is the horizontal branch at ramified depth zero, or the dual of the preceding step. Thus at positive depth \(c\) the valuation is
+\[
+a_c^{\mathrm I}=1/((p+1)p^{c-1}),\qquad
+a_c^{\mathrm R}=1/(2p^c).
+\]
+The two lists are disjoint, and each is strictly decreasing. If one depth is positive and the coordinate valuations differ, the distance valuation is at most \(1/(p+1)\), excluded by the depth hypothesis. Therefore depths and types agree.
+
+Now let \(U,U'\) and \(V,V'\) be the starting and ascending coordinates, with \(a=v_p(U)=v_p(U')\) and both target valuations \(>a\). They use the same chart because the special-fibre subgroup is the unique order-\(p\) subgroup and the target marking is induced by the Frobenius quotient. For the left side \(\Psi\) of \eqref{eq:local}, the two factors at \((U,V)\) have valuations \(a,1-a\); thus \(v_p(\Psi_U(U,V))=1-a\), \(v_p(\Psi_V(U',V))=a\). Expanding first in \(U\), degrees \(2,\ldots,p-1\) have coefficients divisible by \(p\); the degrees at least \(p\) are negligible since \(pr>r+1-a\). It follows that \(v_p(\Psi(U',V))=r+1-a\), in particular \(V'\ne V\). Expanding next in \(V\), with \(s=v_p(V-V')>a\), makes the non-linear terms negligible against \(s+a\), since \((p-1)s>a\). We conclude
+\begin{equation}\label{eq:ascent}
+s=r+1-2a>r.
+\end{equation}
+This works for \(p=2,3\) and does not require the coarse target \(j\)-invariants to differ. Iteration reaches the prime-to-\(p\)-conductor endpoints. For each fixed \(p\) the map of coarse pairs to their endpoints is Galois equivariant, since the ascent subgroup in characteristic zero is uniquely characterized by its lowering the conductor. It sends uniform measure on the original joint orbit to uniform measure on the terminal joint orbit. The marked count below is an upper bound for the existence of a marking, so no Galois equivariance of the choices of marking is required.
+
+\section{Counting deep terminal pairs}
+Now use \(D_i,H\) for terminal discriminants and scale, while \(X\) retains its original value. Both conductors are prime to \(p\). Let \(M=p^k\) with \(1\le k\le\lceil r\rceil\) for the depth \(r>1/(p-1)\) of the transported marking between distinct marked deformations. In a given joint terminal orbit we show that the number of possible pairs is
+\begin{equation}\label{eq:fcount}
+\ll H X^{o(1)} M^{-1/8},
+\end{equation}
+and existence requires \(M\le4H^2\). Given the two CM field images in the common supersingular endomorphism algebra there are at most four marked pairs: locally each maximal quadratic order lifts at one point for an unramified field and two for a ramified field. This is the fixed-point computation in \cite[Lemmas 2.4 and 4.5 and Proposition~5.4]{HMRii}: choose a unit generating the maximal order in its local field image and require the corresponding automorphism of the formal group to lift. Every prime-to-\(p\)-conductor endpoint with that image belongs to this fixed set.
+
+In the equal-field case transport \(f,g\) using the isomorphism modulo \(\pi^N\). The Lie-algebra argument and \eqref{eq:comm} show that \(M\mid H^2-Q(r_1,s_1)\), where \(r_1,s_1\) are the traces, of sizes at most \(2\sqrt n,2\sqrt m\). This integer is strictly positive and at most \(H^2\). Indeed, if the commutator vanished, the independent elements \(F,G\) would span a quadratic subfield and their linear span would contain \(1\); Lemma~\ref{lem:deep} would identify the marked endpoints. Both square coefficients of \(q\) are nonzero, since otherwise a scalar element would commute. The two reduced CM fields are recovered from \(F^{-1}G\) and \(GF^{-1}\); the former is the reduction of the nonscalar CM element \(f^{-1}g\), and the latter gives the analogous operator on the target. The argument also works if the coarse endpoints have identical \(j\).
+
+If \(v_p(n)\le k/2\), fix \(r_1\) and factor the quadratic in \(s_1\) over \(\overline{\Q}_p\). A congruence solution lies in at least one root ball of depth \(k/4\); the integers in each ball form at most one class modulo \(p^{\lceil k/4\rceil}\). Thus the count is \(O(\sqrt n(1+\sqrt m/M^{1/4}))=O(HM^{-1/4})\), using \(M\le H^2\). Otherwise \(\sqrt n,\sqrt m>M^{1/4}\), and the \(p\)-primitive form \(Q\) takes a unit value along one of the directions \((1,0),(0,1),(1,1)\), including when \(p=2\). In that direction use the analogous root balls of depth \(k/2\) for each line parallel to it. Horizontal or diagonal lines number \(O(\sqrt m)\) with lengths \(O(\sqrt n)\); vertical ones number \(O(\sqrt n)\) with lengths \(O(\sqrt m)\). Each case gives \(O(HM^{-1/4})\). Split the weights at \(W=M^{1/8}\), use \eqref{eq:weights}, multiply by \eqref{eq:rep} and the bounded lift multiplicity, obtaining \eqref{eq:fcount}.
+
+For distinct fields take \(A_i\) to be the reduced \(\sqrt{-D_i}\) actions in the common curve. Put \(t=-\Tr(A_1A_2)\). They do not commute because their quadratic fields are not isomorphic. Thus
+\[
+0<4H^2-t^2=\nr[A_1,A_2],\qquad M\mid4H^2-t^2.
+\]
+The residue-class estimate with two root balls of depth \(k/2\) gives \(O(1+H/\sqrt M)=O(H/\sqrt M)\) allowable traces. The weight \(w\) satisfies \(w^2\mid D_1,t,D_2\), hence \(w\le\sqrt H\). For fixed \(w>W=M^{1/8}\) the weighted count is \(O(w(1+H/w^2))=O(H/w)\). Sum over divisors and combine with the small-weight count, \eqref{eq:rep}, and the bounded lift multiplicity to obtain \eqref{eq:fcount}.
+
+\section{Averaging at the finite places}
+For every prime and every conjugate pair,
+\begin{equation}\label{eq:individual}
+(\log p)v_p(x-y)\ll\log X.
+\end{equation}
+For \(v_p(x-y)\le12/(p-1)\) this is immediate. Otherwise the reduction is supersingular, the marked depth is \(>1/(p-1)\) by \eqref{eq:depth}, and ascent preserves its lower bound by \eqref{eq:ascent}. At the endpoints the same marking has depth \(r'\) with \(p^{\lceil r'\rceil}\le4H^2\le4X^2\) by the nonzero commutator bounds, proving \eqref{eq:individual}.
+
+For fixed \(\eta>0\), on the event \((\log p)v_p(x-y)\ge\eta\log X\), and for large \(X\), set \(k=\lceil\eta\log X/(12\log p)\rceil\) and \(M=p^k\). This is a deep supersingular event and \(k\le\lceil r'\rceil\), while \(M\ge X^{\eta/12}\). Uniform pushforward, \eqref{eq:fcount}, and the terminal orbit lower bound therefore give
+\[
+\sup_p\mathbb P_\Omega\big((\log p)v_p(x-y)\ge\eta\log X\big)
+ \ll X^{-\eta/96+o(1)}.
+\]
+The endpoint scale \(H\) cancels. If the terminal discriminants are too small, \(M\le4H^2\) excludes the event outright. Now \eqref{eq:individual} bounds the contribution from this event, and its complement contributes at most \(\eta\log X\) uniformly in \(p\). Letting \(\eta\to0\) proves \eqref{eq:finite}, completing the proof of Theorem~A.
+
+\begin{thebibliography}{99}
+\bibitem{BHK} Y. Bilu, P. Habegger, and L. K\"uhne, \emph{No singular modulus is a unit}, \href{https://arxiv.org/abs/1805.07167}{arXiv:1805.07167}.
+\bibitem{Campagna} F. Campagna, \emph{Effective bounds on differences of singular moduli that are \(S\)-units}, \href{https://arxiv.org/abs/2102.06396}{arXiv:2102.06396}.
+\bibitem{ELMV} M. Einsiedler, E. Lindenstrauss, P. Michel, and A. Venkatesh, \emph{The distribution of closed geodesics on the modular surface, and Duke's theorem}, \href{https://www.math.ias.edu/~akshay/research/elmv2.pdf}{author's edition}.
+\bibitem{GZ} B. Gross and D. Zagier, \emph{On singular moduli}, \href{https://people.mpim-bonn.mpg.de/zagier/files/doi/10.1515/crll.1985.355.191/fulltext.pdf\#page=7}{J. Reine Angew. Math. 355 (1985), 191--220}.
+\bibitem{HMRs} S. Herrero, R. Menares, and J. Rivera-Letelier, \emph{There are at most finitely many singular moduli that are \(S\)-units}, \href{https://arxiv.org/abs/2102.05041}{arXiv:2102.05041}.
+\bibitem{HMRii} S. Herrero, R. Menares, and J. Rivera-Letelier, \emph{\(p\)-Adic distribution of CM points and Hecke orbits. II: Linnik equidistribution on the supersingular locus}, \href{https://arxiv.org/abs/2102.04865}{arXiv:2102.04865}.
+\bibitem{KM} N. Katz and B. Mazur, \emph{Arithmetic Moduli of Elliptic Curves}, Annals of Mathematics Studies 108, Princeton University Press, 1985.
+\bibitem{LV} K. Lauter and B. Viray, \emph{On singular moduli for arbitrary discriminants}, \href{https://arxiv.org/abs/1206.6942}{arXiv:1206.6942}.
+\bibitem{Li} Y. Li, \emph{Some old and new results on singular moduli}, \href{https://ems.press/content/serial-article-files/46835#page=16}{Oberwolfach Report 57/2019, p.~3544}.
+\bibitem{LiUnits} Y. Li, \emph{Singular units and isogenies between CM elliptic curves}, \href{https://arxiv.org/abs/1810.13214}{arXiv:1810.13214}.
+\end{thebibliography}
+\medskip\noindent AI assistance was used.
+\end{document}
+
