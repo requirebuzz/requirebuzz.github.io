@@ -1,0 +1,841 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\pdfmapfile{+/usr/share/texmf/fonts/map/dvips/lm/lm.map}
+\pdfmapfile{+/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/symbols.map}
+\pdfmapfile{+/usr/share/texlive/texmf-dist/fonts/map/dvips/amsfonts/euler.map}
+\usepackage{amsmath,amssymb,lmodern}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=14pt]{geometry}
+\usepackage[linktocpage,colorlinks,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={Defined fourfold Massey products that do not vanish}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\newcommand{\kk}{\mathbf F_p}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\UU}{\overline U}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cl}[1]{\langle #1\rangle}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\title[Defined fourfold Massey products]{Defined fourfold Massey products\\ that do not vanish}
+\author{requirebuzz}
+\date{28 December 2026. Prepublication manuscript.}
+\begin{document}
+\begin{abstract}
+For every odd prime \(p\), we construct a defined fourfold Massey
+product in the mod \(p\) cohomology of an absolute Galois group which
+does not contain zero. The field may be taken to be a rational function
+field of transcendence degree \(p-1\) over \(\mathbf C\). Every value
+of our product remains nonzero on the common kernel of its inputs.
+The obstruction is an intersection congruence for each order-\(p\)
+stabilizer in a projective model. The first example at \(p=3\) is given
+by four explicit Kummer classes over \(\mathbf C(a,t)\). We also give
+examples with four linearly independent inputs, prove that the
+restricted values contain an infinite linearly independent sequence,
+and in the complex surface example realize prescribed local defining
+systems at any finite set of divisorial places.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{The assertion}
+Fix an odd prime \(p\) and put \(k=\kk\).
+For a field \(F\) write \(\GG_F\) for its absolute Galois group and
+\(H^i(F)=H^i_{\mathrm{cont}}(\GG_F,k)\) with trivial coefficients.
+Fix a primitive \(p\)-th root \(\zeta\) in the ground field and identify
+\(\zeta\) with \(1\in k\). Write \((a)\) for the Kummer character of \(a\),
+with the convention \(g(\sqrt[p]{a})/\sqrt[p]{a}=\zeta^{(a)(g)}\).
+
+\begin{thm}\label{main}
+Let \(K\) be a field of characteristic different from \(p\) containing
+\(\mu_{p^2}\). Take independent variables \(a,t_2,\ldots,t_{p-1}\) and set
+\[
+ F=K(a,t_2,\ldots,t_{p-1}),\quad r^p=a,\qquad
+ b=N_{F(r)/F}\left(1+r+\sum_{j=2}^{p-1} t_j r^j\right).
+\]
+Put \(x=(a)\), \(y=(b)\) and \(L=F(\sqrt[p]{a},\sqrt[p]{b})\).
+For any nonsquare \(\kappa\in k^\times\), the two products
+\begin{equation}\label{inputs}
+ \cl{x,x,x+y,y},\qquad \cl{x,x+y,x+\kappa y,y}
+\end{equation}
+are defined. Every value of either product has nonzero restriction
+to \(H^2(L)\). In particular neither product contains zero.
+\end{thm}
+
+For \(p=3\) take \(F=\mathbf C(a,t)\). The norm is
+\[
+ b=1+a+t^3a^2-3ta .
+\]
+Thus the first example has entries \((a),(a),(ab),(b)\) over a rational
+surface. For \(p=5\) the second example allows \(\kappa=2\).
+
+Theorem~\ref{main} gives a negative answer to the question of
+Min\'a\v c and T\^an \cite[Conjecture 1.6]{MT} for length four at odd
+primes. This is the implication from existence of a defining system to
+existence of one with zero value. Merkurjev and Scavia \cite[Theorem 1.3]{MS}
+exhibited tuples with zero adjacent cups and \emph{no} defining system.
+They proved the implication itself at \(p=2\) in length four \cite{MS2}.
+For length three see \cite{MT3}, and for number fields see \cite{HW}.
+Our argument uses the ordinary unitriangular group throughout.
+The sufficient test of \cite[Theorem 7.5]{GM} uses a larger group at odd
+primes. Our proof excludes a lift to the ordinary unitriangular group itself.
+
+Our obstruction separates intersection numbers by stabilizer after
+restricting the middle entries to \(L\). Only values coming from systems
+over \(F\) are asserted to stay nonzero. Over \(L\) all four inputs are zero.
+
+
+\section{Producing defining systems}\label{defs}
+Let \(U_j=U_j(k)\) be the upper unitriangular group. Set
+\(\UU_5=U_5/(1+k E_{15})\). For continuous inhomogeneous cochains use
+\(df(g,h)=f(h)-f(gh)+f(g)\) in degree one. A defining system with
+first superdiagonal \(a_1,\dots,a_4\) is a continuous homomorphism
+\(\GG_F\to\UU_5\) with that first superdiagonal. Indeed matrix multiplication
+is equivalent to
+\[
+ dc_{ij}=-\sum_{i<h<j}c_{ih}\cup c_{hj}
+ \quad(i<j,\ (i,j)\ne(1,5)),\qquad c_{i,i+1}=a_i.
+\]
+We take its value to be the class of \(\sum_{1<h<5}c_{1h}\cup c_{h5}\).
+An overall sign has no effect here. Zero occurs among the values precisely
+when \emph{some} homomorphism to \(U_5\) has the prescribed first entries.
+This is the degree-one form of Dwyer's criterion \cite{Dwyer,MS}.
+
+\begin{lem}\label{cyclic}
+Suppose \(\mu_p\subset F\), \(\mathrm{char}(F)\ne p\) and
+\(\alpha,\beta\in H^1(F)\) with \(\alpha\ne0\) and
+\(\alpha\cup\beta=0\). There exist one-cochains \(f,h\) with
+\[
+ df=-\alpha\cup\beta,\qquad
+ dh=-\alpha\cup f-\tbinom{\alpha}{2}\cup\beta.
+\]
+Here the binomial is evaluated pointwise.
+\end{lem}
+\begin{proof}
+Let \(E\) be the extension cut out by \(\alpha\). By the cyclic algebra
+norm criterion, \(\beta\) is a norm from \(E\) modulo \(p\)-th powers.
+In Kummer cohomology this says that it is a corestriction. Under Shapiro's
+isomorphism the augmentation of the regular permutation module
+\(k[C_p]\), acted on through \(\alpha\), induces corestriction.
+Consequently a continuous cocycle with values in \(k[C_p]\) has augmentation
+\(\beta\) (degree-one coboundaries with trivial coefficients are zero).
+Write \(k[C_p]=k[U]/(U^p)\), with a generator acting by \(1+U\).
+The expansion of this cocycle modulo \(U^3\) is \(\beta+fU+hU^2\).
+The cocycle rule with action \((1+U)^{\alpha(g)}\) gives both identities.
+This also works for \(p=3\). Compare the augmentation method in \cite{LLSWW}.
+\end{proof}
+
+Let \(x,y\) be independent characters, and use the same letters for
+the coordinates on \(Q=k^2\) via the quotient \(\pi=(x,y)\).
+Write \(a_i\in Q^*\), with their inflations understood. Use the ordered
+basis \(x,y\) for determinants. Define
+\begin{align}
+ D&=(\det(a_1,a_2),\det(a_2,a_3),\det(a_3,a_4)),\label{D}\\
+ \theta_{(l,m,n)}&=(m a_1-l a_3,\ n a_2-m a_4)\in (Q^*)^2 .\label{theta}
+\end{align}
+The rank of a pair of forms is the dimension of their span.
+
+\begin{prop}\label{defined}
+If \(\mathrm{char}(F)\ne p\), \(\mu_{p^2}\subset F\) and \(x\cup y=0\),
+then every four-tuple of forms in this plane admits a defining system.
+\end{prop}
+\begin{proof}
+First write \(D=\sum_j v_j\) with \(\rank\theta_{v_j}\le1\).
+Indeed \(e_1,e_3\) have this property. If \(D_2\ne0\), the forms \(a_2,a_3\)
+are independent. Choose \(l\) so that \(a_1-l a_3\) is independent of \(a_2\).
+There is a unique \(n\) for which \(n a_2-a_4\) is a multiple of
+\(a_1-l a_3\). Thus \((l,1,n)\) completes a basis of the desired type.
+Scalar factors can be absorbed into the vectors. If \(D_2=0\), use only
+\(e_1,e_3\).
+
+Choose \(\alpha_j,\beta_j\in Q^*\) with
+\(\det(\alpha_j,\beta_j)=1\) such that both components of \(\theta_{v_j}\)
+are multiples of \(\alpha_j\). By graded commutativity at odd \(p\), the
+inflated cup \(\alpha_j\cup\beta_j\) vanishes. Take \(f_j,h_j\) as in
+Lemma~\ref{cyclic}. For the second superdiagonal choose
+\[
+ C=(C_1,C_2,C_3)=\sum_j v_j f_j+\pi^* B,\qquad
+ dC_i=-a_i\cup a_{i+1}
+\]
+with \(B\) a vector of one-cochains on \(Q\). Such a correction exists
+because in \(H^2(Q,k)\) the product of two forms is their determinant
+times \(x\cup y\). Hence the discrepancies of the differentials are
+already coboundaries on \(Q\).
+
+The third superdiagonal requires the two cocycles
+\[
+ R_i=a_i\cup C_{i+1}+C_i\cup a_{i+2},\qquad i=1,2,
+\]
+to be exact. Closedness follows from the equations for \(dC_i\).
+Work momentarily modulo coboundaries and inflations of \emph{arbitrary}
+two-cochains on \(Q\). For a form \(a\) and \(df=-\alpha\cup\beta\)
+one has \(f\cup a\equiv-a\cup f\). In fact the pointwise product satisfies
+\[
+ d(fa)(g,h)=-f(g)a(h)-a(g)f(h)
+             -\alpha(g)\beta(h)(a(g)+a(h)).
+\]
+It follows that \((R_1,R_2)\equiv\sum_j\theta_{v_j}\cup f_j\) componentwise.
+Each summand is zero in this quotient by the second identity in
+Lemma~\ref{cyclic}. Thus \(R_i=dB_i'+\pi^*\omega_i\), and
+\(d\omega_i=0\) since \(\pi\) is surjective.
+
+Finally \(H^2(Q,k)\) is spanned by \(x\cup y\) and the two Bocksteins
+of \(x,y\), by the cyclic group calculation and K\"unneth. All three
+inflate to zero. Indeed \(x,y\) lift to characters modulo \(p^2\) by
+Kummer theory and the roots of unity hypothesis. This proves exactness
+of both \(R_i\), with the same three middle cochains.
+\end{proof}
+
+
+\section{A projective model for the two characters}\label{model}
+For now suppose \(K\) is algebraically closed of characteristic different
+from \(p\). Let \(Z_i\), indexed by \(i\in\mathbf Z/p\), be homogeneous
+coordinates on \(\PP=\PP^{p-1}_K\). On the polynomial ring set
+\[
+ A Z_i=Z_{i+1},\qquad B Z_i=\zeta^{-i}Z_i,\qquad C Z_i=\zeta Z_i .
+\]
+Then \(AB=CBA\). The group \(G\) they generate is \(U_3(k)\) via
+\(A\mapsto 1+E_{12}\), \(B\mapsto 1+E_{23}\), \(C\mapsto 1+E_{13}\).
+The elements \(B^v A^u C^w\) are distinct, with multiplication given by
+\[
+ (u,v,w)(u',v',w')=(u+u',v+v',w+w'+uv').
+\]
+On the degree-zero function field \(L=K(\PP)\) the action factors through
+the faithful quotient \(Q=G/\cl C\), with coordinates \(x=u,y=v\).
+Set \(F=L^Q\).
+
+\begin{lem}\label{rational}
+The fields \(L/F\) and the two characters just constructed agree with
+those of Theorem~\ref{main}.
+\end{lem}
+\begin{proof}
+Write \(u_i=Z_{i+1}/Z_i\), so \(\prod_i u_i=1\) and \(L=K(u_i:i\bmod p)\).
+Then \(A\) shifts the \(u_i\) and \(B\) multiplies them by \(\zeta^{-1}\).
+The field of the ratios \(u_i/u_0\) equals \(L^{\cl B}\), since it contains
+\(u_0^p\) and \(B\) has order \(p\). Put
+\[
+ V_j=\sum_i\zeta^{-ij}u_i,\qquad
+ r=V_1/V_0,\qquad t_j=V_j/(V_0r^j)\quad(2\le j<p).
+\]
+Fourier inversion shows that the field of ratios is
+\(K(r,t_2,\ldots,t_{p-1})\). Its transcendence degree is \(p-1\), so these
+generators are independent. As \(A V_j=\zeta^j V_j\), the invariants are
+\(F=K(a,t_2,\ldots,t_{p-1})\) with \(a=r^p\). Now
+\[
+ u_i=\frac{V_0}{p}
+ \left(1+\zeta^i r+\sum_{j=2}^{p-1} t_j(\zeta^i r)^j\right).
+\]
+Multiplying gives \(b=(p/V_0)^p\). The roots \(r,p/V_0\) have respective
+characters \(x,y\), since \(B V_0=\zeta^{-1}V_0\). They generate \(L/F\).
+\end{proof}
+
+We need a specific primitive of \(-x\cup y\) on \(\GG_F\). Set
+\[
+ J=\sum_i Z_i^p,\qquad T=Z_0^p/J\in L^\times,\qquad \eta^p=T .
+\]
+The smooth hypersurface \(J=0\) is reduced and has no component \(Z_0=0\).
+Thus \(T\) is not a \(p\)-th power. The action extends to \(L(\eta)\) by
+\(g\eta=(g Z_0/Z_0)\eta\) for \(g\in G\). The formula respects the defining
+equation since \(J\) is invariant, and respects multiplication by cancellation
+of the ratios. The element \(C\) acts by \(\zeta\) on \(\eta\), so the action
+is faithful. Comparing degrees gives \(\Gal(L(\eta)/F)=G\). Its top-right
+entry \(\tau\) as a cochain on \(\GG_F\) satisfies
+\begin{equation}\label{tau}
+ d\tau=-x\cup y,\qquad \tau|_{\GG_L}=(T).
+\end{equation}
+
+\section{The restriction of an arbitrary system}\label{restrict}
+Take any defining system for four forms as in \eqref{D}. On \(\GG_L\)
+write \(w=(w_1,w_2,w_3)\) and \(z=(z_1,z_2)\) for its second and third
+superdiagonals. All five entries are characters since the first entries
+are zero on this subgroup. The action of \(q\in Q\) on such characters
+is \(qf(h)=f(g^{-1}hg)\), where \(g\) lifts \(q\). Under Kummer theory
+this is the given action on \(L^\times/L^{\times p}\).
+
+\begin{lem}\label{conj}
+For some \(h_i\in H^1(F)\) one has
+\begin{equation}\label{restrictw}
+ w_i=D_i(T)+\res h_i,\qquad
+ (q^{-1}-1)z=\theta_w(q)\quad(q\in Q).
+\end{equation}
+Here \(D_i(T)\) means the scalar \(D_i\) times the class \((T)\).
+The \(w_i\) are invariant. The restriction of the value of the system
+to \(H^2(L)\) is \(w_1\cup w_3\).
+\end{lem}
+\begin{proof}
+The differential of \(c_{i,i+2}-D_i\tau\) is inflated from
+\(-a_i\cup a_{i+1}+D_i x\cup y\), exact on \(Q\). Subtracting a normalized
+primitive inflated from \(Q\) gives a character \(h_i\) with the asserted
+restriction. For \(h\in\GG_L\), conjugating its matrix by the matrix of \(g\)
+leaves the second entries unchanged and adds
+\[
+ \big(a_1(q)w_2(h)-w_1(h)a_3(q),\
+       a_2(q)w_3(h)-w_2(h)a_4(q)\big)
+\]
+to its third entries. Terms involving higher diagonals of \(g\) have
+degree at least four and disappear in \(\UU_5\). Finally only the term
+with intermediate index \(3\) survives in the value on \(\GG_L\).
+\end{proof}
+
+For a prime divisor \(P\) of \(\PP\), denote valuation modulo \(p\) by
+\(v_P\) on Kummer classes. Write \(d_P=v_P(w)\in k^3\) componentwise.
+This vector is constant on each \(Q\)-orbit. Application of \(v_P\) to
+the second equality of \eqref{restrictw} yields
+\begin{equation}\label{support}
+ \theta_{d_P}|_{\stab_Q(P)}=0 .
+\end{equation}
+In particular, if \(v\mapsto\theta_v\) is injective, then \(d_P=0\) at
+\emph{every} \(Q\)-stable prime divisor. The stabilizer here is setwise.
+There is no assumption about commutativity of the image of \(\GG_L\)
+in a putative lift to \(U_5\).
+
+
+\section{Weights and the intersection congruence}\label{intersection}
+All cycles in this section are on \(\PP\), with its action from
+Section~\ref{model}. We keep integer multiplicities until explicitly
+reducing modulo \(p\).
+
+\begin{lem}\label{degree}
+Every \(Q\)-stable integral subvariety of \(\PP\) of codimension one or
+two has degree divisible by \(p\).
+\end{lem}
+\begin{proof}
+Let \(R\) be its homogeneous coordinate ring. Each graded piece \(R_m\)
+is a \(G\)-module with \(C\) acting by \(\zeta^m\). If \(p\nmid m\), the
+operator \(B\) cycles the eigenspaces of \(A\) transitively among the
+\(p\) possible eigenvalues, so \(p\mid\dim_K R_m\). Let \(P_R\) be its
+Hilbert polynomial of degree \(d\le p-2\). Then \(d!P_R\) has integer
+coefficients, as follows by expanding the eventually integer-valued
+polynomial in the shifted binomial basis. Its reduction vanishes at all
+\(p-1\) nonzero residues by taking large \(m\) in each residue class.
+It is therefore zero. Its leading coefficient is the degree in question.
+\end{proof}
+
+For \(X\in (L^\times/L^{\times p})^Q\) denote by \(r_P\in[0,p-1]\)
+the integral lift of \(v_P(X)\). Set
+\begin{equation}\label{weight}
+ M_X=\frac1p\sum_P r_P\deg P\in\mathbf Z,\qquad
+ \wt(X)=M_X\bmod p\in k .
+\end{equation}
+Each orbit has total degree divisible by \(p\), by Lemma~\ref{degree}
+for a singleton and by orbit size otherwise. This proves integrality.
+Changing to any finitely supported, orbit-constant system of integral
+lifts preserves \(\wt(X)\), since the changes are multiples of \(p\) on
+each orbit. In particular \(\wt\) is additive. For a class from \(F^\times\)
+use its actual principal divisor, of degree zero. For \((T)\) use the
+negative of the hypersurface \(J=0\), since \(p[Z_0=0]\) disappears
+modulo \(p\). We conclude
+\begin{equation}\label{total}
+ \wt(\res h)=0,\qquad \wt((T))=-1,\qquad
+ \wt(w)=-D
+\end{equation}
+with the last equality taken coordinatewise.
+
+For a line \(H\le Q\), choose a set \(\mathcal P_H\) of representatives of
+the orbits of prime divisors with stabilizer exactly \(H\), and put
+\[
+ d_H(X)=\sum_{P\in\mathcal P_H}v_P(X)\deg P\ \in k .
+\]
+Only the finite support of the valuations enters this sum.
+If the valuations vanish on \(Q\)-stable primes then
+\(\sum_H d_H(X)=\wt(X)\), as the free orbits have size \(p^2\).
+Combining \eqref{support} and \eqref{total}, when \(\theta\) is injective
+we obtain vectors \(d_H=d_H(w)\) satisfying
+\begin{equation}\label{directions}
+ \sum_H d_H=-D,\qquad \theta_{d_H}|_H=0 .
+\end{equation}
+The next lemma separates the stabilizers in a cup product relation.
+
+\begin{lem}\label{key}
+Let \(X,Y\in (L^\times/L^{\times p})^Q\) have zero valuations modulo \(p\)
+at every \(Q\)-stable prime divisor. If \(X\cup Y=0\) in \(H^2(L)\), then
+for every line \(H\le Q\),
+\begin{equation}\label{perH}
+ \wt(X)d_H(Y)-\wt(Y)d_H(X)=0 .
+\end{equation}
+\end{lem}
+\begin{proof}
+Use the standard lifts \(r_P,s_P\) of the valuations of \(X,Y\),
+respectively. Let \(S\) be their combined support. For each \(P\in S\)
+choose a homogeneous equation \(F_P\), and choose a linear form \(\ell\)
+whose hyperplane is outside \(S\). Representatives of \(X,Y\) are
+\[
+ f=\frac{\prod_{P\in S}F_P^{r_P}}{\ell^{pM_X}},\qquad
+ g=\frac{\prod_{P\in S}F_P^{s_P}}{\ell^{pM_Y}} .
+\]
+Indeed the quotients by any original representatives have divisors
+divisible by \(p\). Since \(\operatorname{Pic}(\PP)=\mathbf Z\) and \(K\)
+is algebraically closed, such quotients are \(p\)-th powers.
+
+\smallskip
+\noindent\emph{Integrality at each prime.}
+Define a codimension-two cycle for \(P\in S\) by
+\begin{equation}\label{cycles}
+ \Gamma_P=\frac1p\sum_{R\in S\setminus\{P\}}
+ (s_P r_R-r_P s_R)\,[P]\cdot[R] ,
+\end{equation}
+using proper intersections of distinct hypersurfaces as actual cycles.
+Set \(\Gamma_P=0\) off \(S\). We claim that \(\Gamma_P\) has integral
+coefficients. The tame residue of the cup at \(P\) gives
+\[
+ \left.f^{s_P}/g^{r_P}\right|_P\in K(P)^{\times p}.
+\]
+The factor at \(P\) cancels before restriction, and the possible sign
+is a \(p\)-th power. We may choose the auxiliary hyperplane not to
+contain any of the finitely many codimension-two components in the
+pairwise intersections of the support divisors; the calculation of
+integrality is independent of this choice. This is the usual residue formula for a Kummer symbol,
+or follows by writing the two functions as uniformizer powers times units,
+using the unit residue formula and graded commutativity.
+
+Take the divisor of the restricted function on the normalization of \(P\)
+and push it forward. This gives the numerator of \eqref{cycles} plus
+\(
+ p(r_P M_Y-s_P M_X)[P]\cdot[\ell=0].
+\)
+In particular the numerator is divisible by \(p\) coefficient by coefficient.
+For clarity, at a codimension-one point of \(P\) the local ring \(A_0\)
+is a one-dimensional local domain. Its finite normalization \(B_0\)
+has \(B_0/A_0\) of finite length. Multiplication by a nonzero local equation
+on this quotient has kernel and cokernel of equal length. Consequently
+the length of \(A_0\) modulo that equation equals the corresponding length
+on \(B_0\) as an \(A_0\)-module. The latter is the sum of the branch
+orders with residue degrees. This proves the pushforward formula also
+at singular points, using a local trivialization of the homogeneous forms.
+
+\smallskip
+\noindent\emph{Cancellation for a fixed stabilizer.}
+The cycles obey
+\begin{equation}\label{cyclesum}
+ \Gamma_{qP}=q\Gamma_P,\quad \sum_P\Gamma_P=0,\quad
+ \deg\Gamma_P=(s_P M_X-r_P M_Y)\deg P .
+\end{equation}
+These identities follow from invariance of the multiplicities, symmetry
+of the intersection cycles, and B\'ezout's degree formula, respectively.
+The auxiliary hyperplane no longer occurs.
+
+Fix \(H\). We show that \(\sum_{P\in\mathcal P_H}\deg\Gamma_P\) is
+divisible by \(p\), grouping the codimension-two components \(W\) by
+\(Q\)-orbit. If \(\stab_Q(W)\) does not contain \(H\), its orbit under
+\(H\) has size \(p\). Each cycle in the sum is \(H\)-invariant, so the
+contribution is divisible by \(p\). If \(W\) is \(Q\)-stable, apply
+Lemma~\ref{degree} to \(\deg W\).
+
+It remains to treat an orbit with stabilizer exactly \(H\). Write
+\([W]\Gamma\) for the integer coefficient of \(W\) in \(\Gamma\).
+For a representative \(W\) of this orbit, the total multiplicity before
+multiplying by \(\deg W\) is
+\begin{align*}
+ \sum_{P\in\mathcal P_H}\ \sum_{q\in Q/H} [qW]\Gamma_P
+ &=\sum_{P\in\mathcal P_H}\ \sum_{q\in Q/H}[W]\Gamma_{q^{-1}P}\\
+ &=\sum_{\stab_Q(P)=H}[W]\Gamma_P\\
+ &=-\sum_{\stab_Q(P)\ne H}[W]\Gamma_P .
+\end{align*}
+In the last sum \(Q\)-stable primes have zero cycle by hypothesis.
+All other primes there occur in free \(H\)-orbits with constant coefficient
+at \(W\), since \(H\) fixes \(W\). The sum is divisible by \(p\).
+Now the degree identity of \eqref{cyclesum} gives \eqref{perH}.
+\end{proof}
+
+
+\section{Nonvanishing}\label{nonvanish}
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{rational}, \(x,y\) are independent over algebraically
+closed constants, hence also over the given constants. The norm equation
+implies \(x\cup y=0\) over \(F\), so Proposition~\ref{defined} gives
+defining systems. To rule out a system with value zero on \(\GG_L\)
+we may extend the constants to an algebraic closure of \(K\). Indeed
+such a system and its restricted vanishing would persist by pullback.
+We now use the model of Section~\ref{model}.
+
+For the first tuple the data \eqref{D}--\eqref{theta} are
+\[
+ D=(0,1,1),\qquad
+ \theta_{(l,m,n)}=((m-l)x-l y,\ n x-m y).
+\]
+In particular \(\theta\) is injective. Suppose that a defining system
+has value restricting to zero. By Lemma~\ref{conj}, \(w_1\cup w_3=0\).
+The hypotheses on fixed primes in Lemma~\ref{key} hold by
+\eqref{support}. As \(\wt(w_1)=0\) and \(\wt(w_3)=-1\), the lemma gives
+\((d_H)_1=0\) for every \(H\). Write \(d_H=(0,m,n)\). The forms
+\(m x,n x-m y\) must have a common nonzero kernel by \eqref{directions}.
+Their determinant is \(-m^2\). Thus every \(m\) is zero, contradicting
+\(\sum_H(d_H)_2=-1\).
+
+For the second tuple we have
+\[
+ D=(1,\kappa-1,1),\qquad
+ \theta_{(l,m,n)}=((m-l)x-\kappa l y,\ n x+(n-m)y).
+\]
+Again \(\theta\) is injective. Now the two weights are both \(-1\).
+The same lemma forces \(d_H=(l,m,l)\). The determinant equation is
+\[
+ (m-l)^2=\kappa l^2 .
+\]
+Since \(\kappa\) is a nonsquare, all these vectors vanish, contradicting
+\eqref{directions}. Both arguments apply to every defining system.
+\end{proof}
+
+
+\section{A boundary for the two-character obstruction}
+Keep the fields and the characters of Theorem~\ref{main} and write
+\[
+ (a_1,a_2,a_3,a_4)=(x,u x+v y,s x+t y,y)
+\]
+with both middle entries nonzero. Assume \((u,t)\ne(0,0)\) and
+\((v,s)\ne(0,0)\). The first condition makes \(\theta\) injective:
+from \((m-sl)x-tl y=0\) and \(un x+(vn-m)y=0\), either \(t\ne0\)
+or \(u\ne0\) forces \(m=0\) and then \(l=n=0\).
+Here \(D=(v,ut-vs,s)\). A value restricting to zero would force
+\(d_H=(\lambda v,m,\lambda s)\) by \eqref{perH}. Its two forms have
+determinant zero, or equivalently
+\begin{equation}\label{discr}
+ (m-\lambda vs)^2=\lambda^2 uvst.
+\end{equation}
+For nonsquare \(uvst\) this is impossible in view of the sum in
+\eqref{directions}. If \(uvst=0\), then \(m=\lambda vs\) and summing
+requires \(ut=2vs\), since \(\sum_H\lambda=-1\). Since \(p\) is odd and \(ut\cdot vs=0\), this
+requires \(ut=vs=0\). In this exceptional case
+\(D=(v,0,s)\) itself has \(\rank\theta_D\le1\), as one of \(v,s\)
+is zero.
+
+\begin{cor}\label{boundary}
+Under these two pair exclusions, if \(uvst\) is a nonsquare or
+exactly one of \(ut,vs\) is zero, all the values restrict nontrivially.
+If \(p\ge5\) and either \(uvst\) is a nonzero square or \(ut=vs=0\),
+the product contains zero. In the latter case vanishing
+holds over any field as in Proposition~\ref{defined} for any independent
+\(x,y\) with zero cup.
+\end{cor}
+
+\begin{proof}
+Only the last assertion remains. We include the construction to locate
+the boundary of the intersection obstruction. Identify \(k^3\) with the
+second superdiagonal in the strictly upper triangular Lie algebra of size
+five. Write \(M(q)\) for the matrix supported on the first superdiagonal
+with entries \(a_i(q)\). Thus
+\[
+ [M(q),M(q')]=\det(q,q')D,\qquad [M(q),w]=\theta_w(q).
+\]
+The plane \(W=\{(\lambda v,m,\lambda s)\}\) is abelian under the bracket,
+since the corner of the bracket of two such vectors is \(ln'-nl'=0\).
+It contains \(D\). For a nonzero square, equation \eqref{discr} gives
+two distinct lines spanning \(W\). For \(ut=vs=0\), use \(D\) itself.
+In either case write \(D=\sum_j v_j\) with \(v_j\in W\) and
+\(\rank\theta_{v_j}\le1\). Omit zero summands.
+
+Choose \(\alpha_j,\beta_j\) as in the proof of Proposition~\ref{defined}
+and \(q_j\) with \(\alpha_j(q_j)=1\). Put \(T_j=\operatorname{ad}M(q_j)\).
+On the sum of \(W\) and the third and fourth diagonals the operators
+\(\operatorname{ad}M(q)\) commute, since their commutator is a multiple of
+\(\operatorname{ad}D\), zero there. Consequently
+\[
+ [M(q),T_j^i v_j]=\alpha_j(q) T_j^{i+1}v_j\qquad(0\le i\le2).
+\]
+
+For each \(j\) take a Lie algebra with basis \(A_j,B_{j,1},\ldots,B_{j,4}\)
+and only brackets \([A_j,B_{j,i}]=B_{j,i+1}\) for \(1\le i<4\), together
+with their skew counterparts. Its exponential group is a semidirect
+product of the four-dimensional additive column by \(k\), with \(1\)
+acting by \(\exp(\operatorname{ad} A_j)\) on the column. All groups here
+have class at most four, so the truncated Baker--Campbell--Hausdorff
+formula and exponentials apply for \(p\ge5\). Concretely the algebra
+is realized by a nilpotent Jordan block of size four acting on a last
+column in matrices of size five.
+
+There is a homomorphism from \(\GG_F\) into this group with abelianized
+coordinates \((\alpha_j,\beta_j)\). Indeed the regular-module cocycle
+in Lemma~\ref{cyclic} maps to a column cocycle by sending the module
+generator to \(B_{j,1}\), with cyclic action as above. The first column
+coordinate is its augmentation. Pair this cocycle with \(\alpha_j\).
+
+In the product of the auxiliary Lie algebras take the subalgebra in which
+the degree-one coordinates are \((\alpha_j(q),\beta_j(q))_j\) for a
+common \(q\in Q\). Map the degree-one part to \(M(q)\), and
+\(B_{j,2+i}\) to \(T_j^i v_j\) for \(0\le i\le2\). Brackets of degree-one
+elements are preserved by \(\det(\alpha_j,\beta_j)=1\) and \(\sum_j v_j=D\).
+The preceding action formula and commutativity of the higher images
+check all other brackets. Exponentiation gives a group map to \(U_5\).
+The homomorphisms just constructed land jointly in the exponential of
+this subalgebra by their degree-one coordinates. Composition proves the
+assertion.
+\end{proof}
+
+
+\section{Varying the defining system}\label{vary}
+We give the variation argument first over a general \(F\) as in
+Proposition~\ref{defined}. Fix a global system \(\rho_0\) and let
+\(M\) be the kernel of the first superdiagonal in \(\UU_5\).
+It is additive with coordinates \((h,z)\in k^3\oplus k^2\), and
+the conjugation action via \(\rho_0\) is
+\[
+ q(h,z)=(h,z+\theta_h(q)), \qquad q\in Q .
+\]
+Differences \(\rho\rho_0^{-1}\) of systems are exactly \(M\)-valued
+one-cocycles for this action. A vector \(h\) of three characters occurs
+as their first component precisely when
+\begin{equation}\label{cupcondition}
+ \sum_{i=1}^3\theta_{e_i}\cup h_i=0\quad\text{in }H^2(F)^2 .
+\end{equation}
+Indeed the negative of the indicated cocycle is the required differential
+of \(z\). Such a change replaces \(w\) on \(\GG_L\) by \(w+\res h\),
+where \(L\) is cut out by \(x,y\). The same description works locally.
+
+\begin{prop}\label{infinite}
+For either tuple in Theorem~\ref{main}, over algebraically closed constants,
+the set of values restricted to \(H^2(L)\) contains an infinite linearly
+independent sequence.
+\end{prop}
+\begin{proof}
+Work in the projective model. Every restricted value has a nonzero
+residue at some prime divisor of \(\PP\). Indeed the proof of
+Lemma~\ref{key} only used vanishing of all these residues, which would
+give the contradiction of Section~\ref{nonvanish}. Each value is a symbol
+with only finitely many nonzero residues.
+
+Given any finite set of primes, we can change the system so that
+\(v_P(w)=0\) on this set. Include complete \(Q\)-orbits. For a representative
+\(P\) with stabilizer \(H\), the case \(H=Q\) follows from \eqref{support}
+and injectivity of \(\theta\). For a line \(H\) take \(b=-d_P\) and
+a nonzero \(\alpha\in Q^*\) annihilating \(H\). By \eqref{support} both
+forms in \(\theta_b\) are multiples of \(\alpha\). For \(H=0\), express
+\(-d_P\) as a sum of such vectors \(b\), each with its own \(\alpha\),
+using the basis from Proposition~\ref{defined}. In each case
+\(H\subseteq\ker\alpha\).
+
+Let \(v\) be the place of \(F\) below \(P\). Its decomposition group in
+\(L/F\) at \(P\) is \(H\). Its inertia is trivial. In fact each nonidentity
+element of \(Q\) has only finitely many geometric fixed points on \(\PP\):
+a nontrivial diagonal power of \(B\) has distinct eigenvalues, and a lift
+involving a nontrivial shift is a weighted cycle of length \(p\) with
+separable characteristic polynomial \(X^p-c\), \(c\ne0\). An inertia
+element would fix the divisor pointwise, impossible since \(p-2>0\).
+
+The place \(v\) splits completely in \(E=L^{\ker\alpha}\). By weak
+approximation choose an element of \(E^\times\) with valuation one at
+one place above \(v\), zero at the others above \(v\), and zero above the
+other specified places of \(F\). The class \(\gamma\) of its norm to \(F\)
+has valuation one upstairs at \(P\), since the ramification index is one,
+and zero on the other specified orbits. Moreover \(\alpha\cup\gamma=0\).
+Consequently \(b\gamma\) satisfies \eqref{cupcondition}. Summing the
+corrections achieves the desired change at all chosen primes.
+
+After choosing finitely many values, apply this construction at all
+primes supporting their nonzero residues upstairs. The next restricted
+value has zero residue there and a nonzero residue at a new prime,
+where all earlier values have zero residue. This proves independence
+by induction.
+\end{proof}
+
+
+\section{Finite sets of places on a complex surface}\label{approx}
+We record a stronger phenomenon at \(p=3\). A divisorial place of a
+complex surface function field is a discrete valuation from a prime
+divisor on a normal model over \(\mathbf C\). Write \(F_v\) for the
+completion and fix compatible separable closures for restriction.
+First we prove a finite approximation statement for any odd \(p\).
+
+\begin{prop}\label{approxprop}
+Let \(F\) be the function field of an integral surface over \(\mathbf C\),
+and let \(x,y\in H^1(F)\) be independent with \(x\cup y=0\). Fix
+four forms in this plane with \(a_2,a_3\) independent and the linear map
+\(b\mapsto\theta_b\) injective. At each divisorial place the tuple admits
+a lift to \(U_5\). For any finite set of such places, any prescribed local
+defining systems for the tuple are the restrictions of one global
+defining system.
+\end{prop}
+\begin{proof}
+Let \(v\) be such a place, with residue field \(k_v\). By Tsen's theorem
+and Kummer theory \(H^2(k_v)=0\) \cite[Section 59.67]{Stacks}. We call a
+local Kummer character unramified if its valuation modulo \(p\) is zero.
+These are exactly the characters inflated from \(k_v\), by Hensel's
+lemma. If \(x,y\) are both unramified, all four entries lift over the
+residue field by solving the successive superdiagonal equations, since
+their obstructions lie in \(H^2(k_v)\). Inflate to \(F_v\).
+
+If some member \(\chi\) of the local span is ramified, the kernel of
+\(\chi\cup-:H^1(F_v)\to H^2(F_v)\) is \(k\chi\). Indeed, subtract a
+multiple of \(\chi\) from any element of the kernel to make it unramified.
+The tame residue of its cup with \(\chi\) then forces its residue class
+to vanish, and Hensel's lemma finishes the claim. Thus the tuple is
+\((c_i\chi)_i\) locally. Lift \(\chi\) to a character modulo \(p^2\).
+Send \(1\) in this cyclic group to the unitriangular matrix supported
+above the diagonal only in positions \((i,i+1)\) with entries \(c_i\).
+This works since \((1+N)^{p^2}=1\) for \(N^5=0\).
+
+For approximation fix a global system and use the difference cocycles
+of Section~\ref{vary}. We first need to realize the three characters
+\(h\) of each prescribed local difference.
+
+We claim that each local \(h\) satisfying \eqref{cupcondition} is a sum
+of terms \(b\gamma\), with \(b\in k^3,\ \gamma\in H^1(F_v)\), for which
+there is a nonzero \(\alpha\in Q^*\) such that both forms of \(\theta_b\)
+are multiples of \(\alpha\) and \(\alpha|_v\cup\gamma=0\).
+Fix a basis of vectors \(b\) of rank at most one under \(\theta\), as
+constructed in Proposition~\ref{defined} using \(\det(a_2,a_3)\ne0\).
+
+If both \(x,y\) are unramified locally, write \(h=b_0(\pi_v)+h^0\)
+for a uniformizer \(\pi_v\) and unramified \(h^0\). The residues in
+\eqref{cupcondition} imply \(\theta_{b_0}|_v=0\).
+If the image of \(\GG_{F_v}\) in \(Q\) is a line, both forms for \(b_0\)
+are multiples of its annihilator. If the image is all of \(Q\), then
+\(b_0=0\) by injectivity of \(\theta\). If the image is
+zero, expand \(b_0\) in the fixed basis. The unramified part \(h^0\)
+can always be expanded in that basis since pairs of unramified
+characters have zero cup.
+
+If \((x,y)|_v=q_0\chi\) with \(\chi\) ramified, write
+\(h=b_1\chi+h^0\) with \(h^0\) unramified. The first part expands in the
+fixed basis, since every local form is proportional to \(\chi\). Equation
+\eqref{cupcondition} and the kernel computation above imply that \(h^0\)
+belongs to \(\ker(b\mapsto\theta_b(q_0))\otimes_k H^1_{\rm nr}(F_v)\).
+Use a basis of that kernel and take \(\alpha\) annihilating \(q_0\).
+This proves the claim.
+
+For each term at a chosen place \(v\), let \(E/F\) be cut out by the
+global character \(\alpha\). The desired local class \(\gamma\) is a norm
+from \(E\otimes_F F_v\), by the cyclic norm criterion, also when split.
+Choose norm preimages there and use \(1\) above all other specified
+places. Weak approximation in \(E\) realizes their Kummer classes
+simultaneously, since local \(p\)-th powers form an open subgroup.
+The global norm gives a character agreeing with \(\gamma\) at \(v\)
+and zero at the other specified places. Multiplied by \(b\) it satisfies
+\eqref{cupcondition} globally. Sum these terms and lift the resulting
+\(h\) to a global \(M\)-cocycle. At the specified places the remaining
+differences are pairs of characters in the trivial submodule \(k^2\).
+A final application of weak approximation in \(F\) realizes them exactly.
+Here equality of classes gives equality of characters because degree-one
+coboundaries with trivial coefficients vanish.
+\end{proof}
+
+\begin{cor}\label{locglob}
+For either tuple of Theorem~\ref{main} with \(p=3\) and \(K=\mathbf C\),
+let \(\mathcal V\subset H^2(F)\) be its set of values. Then
+\[
+ 0\notin\mathcal V,\qquad
+ \mathcal V\cap\ker\!\left(H^2(F)\longrightarrow
+                 \prod_{v\in S}H^2(F_v)\right)\ne\varnothing
+\]
+for every finite set \(S\) of divisorial places. 
+\end{cor}
+\begin{proof}
+Both tuples meet the assumptions of Proposition~\ref{approxprop} by
+Section~\ref{nonvanish}. Prescribe at the chosen places the systems
+obtained from local \(U_5\)-lifts. Their simultaneous realization gives
+the assertion, while Theorem~\ref{main} rules out a global zero.
+Conversely for each fixed global system, a nonzero residue of its value
+upstairs, as in Proposition~\ref{infinite}, gives a divisorial place
+downstairs where the value stays nonzero. Indeed the map
+\(\PP^2\to\PP^2/Q\) is finite and vanishing after completion downstairs
+would imply vanishing after completion upstairs.
+\end{proof}
+
+
+\section{Independent inputs and the regular representation}\label{generic}
+Here take \(K=\mathbf C\). To obtain independent inputs we change the field.
+
+\begin{lem}\label{transfer}
+Let \(\Delta\) be a finite group acting faithfully and linearly on a
+complex vector space, with \(S\) its rational function field and
+\(B=S^\Delta\). Let \(\lambda:\Delta\to k^4\) be a homomorphism.
+Suppose the composite \(\GG_B\to\Delta\to k^4\) lifts through the
+first superdiagonal \(U_5\to k^4\). Then for any field \(F\) containing
+\(\mathbf C\) and any continuous \(\rho:\GG_F\to\Delta\), the tuple
+\(\lambda\rho\) admits such a lift.
+\end{lem}
+\begin{proof}
+Let \(E/F\) be the finite Galois extension cut out by \(\rho\), and
+\(I=\Gal(E/F)\subseteq\Delta\). On \(E(V)\), the function field of the
+same vector space over \(E\), act by \(I\) on the coefficients and by
+its given action on the variables. Semilinear descent supplies a basis of
+invariant linear forms \(z_1,\ldots,z_d\) over \(E\). Thus
+\[
+ B\subset E(V)^I=F(z_1,\ldots,z_d)=F',\qquad E(V)=EF'.
+\]
+For example, the descent assertion follows by taking the \(E\)-span
+of the invariant sums \(\sum_{\sigma\in I}\sigma(c v)\) for \(c\in E\)
+and linear forms \(v\). A linear functional vanishing on these sums
+vanishes on every \(v\), by independence of the field automorphisms.
+
+Restriction of the action on \(EF'\) to \(S\) is the given inclusion
+\(I\subseteq\Delta\). Therefore the tuple pulled back from \(B\) to \(F'\)
+equals \(\lambda\rho\) pulled back from \(F\), with compatible choices
+of embeddings. Any conjugation ambiguity disappears in \(k^4\).
+By hypothesis it lifts over \(F'\).
+
+For completeness, a lift over \(F'\) descends here by specialization.
+Take the finite \'etale \(U_5\)-torsor associated with it, together with
+an isomorphism of its induced \(k^4\)-torsor with the base change of the torsor defined by \(\lambda\rho\). All these finite data spread out
+over some nonempty open of \(\mathbf A_F^d\), by clearing denominators
+and shrinking so that the algebra is \'etale and the torsor identities
+and isomorphisms hold. Since \(F\) is infinite, a rational point in this
+open gives the required torsor over \(F\). Its character tuple is unchanged.
+\end{proof}
+
+\begin{cor}
+For every odd \(p\), there are four linearly independent characters of
+an absolute Galois group over a finitely generated extension of
+\(\mathbf C\) whose fourfold product is defined and does not contain zero.
+\end{cor}
+\begin{proof}
+Use the regular representation of \(\Delta=\UU_5\) and the first
+superdiagonal map \(\lambda\). Over \(B\) the quotient onto \(\Delta\)
+gives a defining system, and surjectivity onto \(k^4\) gives independence.
+A lift of the tuple would give a lift in Theorem~\ref{main} by taking
+\(\rho\) to be one of its defining systems in Lemma~\ref{transfer}.
+\end{proof}
+
+\begin{cor}\label{regular}
+Let \(S\) be the function field of the complex regular representation
+of \(U_3(k)\) and \(B=S^{U_3(k)}\). For the two natural characters on
+\(\GG_B\) both products in \eqref{inputs} are defined and do not contain zero.
+\end{cor}
+\begin{proof}
+The \(13\)-entry of the quotient map to \(U_3(k)\) makes the cup of the
+two characters zero. Apply Proposition~\ref{defined}. For nonvanishing use
+Lemma~\ref{transfer} with the corresponding four linear forms and the
+\(U_3(k)\)-extension of \eqref{tau}.
+\end{proof}
+
+
+\begin{thebibliography}{LLSWW}
+\bibitem[Dwy]{Dwyer}
+W. G. Dwyer, \emph{Homology, Massey products and maps between groups},
+J. Pure Appl. Algebra \textbf{6} (1975), 177--190.
+\bibitem[GM]{GM}
+P. Guillot and J. Min\'a\v c, \emph{Extensions of unipotent groups, Massey
+products and Galois cohomology}, \ax{1711.07711}.
+\bibitem[HW]{HW}
+Y. Harpaz and O. Wittenberg, \emph{The Massey vanishing conjecture for
+number fields}, Duke Math. J. \textbf{172} (2023), 1--41, \ax{1904.06512}.
+\bibitem[LLSWW]{LLSWW}
+Y. H. J. Lam, Y. Liu, R. Sharifi, P. Wake and J. Wang,
+\emph{Generalized Bockstein maps and Massey products}, \ax{2004.11510}.
+\bibitem[MS1]{MS}
+A. Merkurjev and F. Scavia, \emph{Non-formality of Galois cohomology
+modulo all primes}, \ax{2309.17004}.
+\bibitem[MS2]{MS2}
+A. Merkurjev and F. Scavia, \emph{The Massey Vanishing Conjecture for
+fourfold Massey products modulo \(2\)}, \ax{2301.09290}.
+\bibitem[MT1]{MT}
+J. Min\'a\v c and N. D. T\^an, \emph{Triple Massey products and Galois
+theory}, \ax{1307.6624}.
+\bibitem[MT2]{MT3}
+J. Min\'a\v c and N. D. T\^an, \emph{Triple Massey products vanish over
+all fields}, \ax{1412.7611}.
+\bibitem[Stacks]{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/0A2M}{Tag 0A2M}, Galois cohomology.
+\end{thebibliography}
+
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}
+
