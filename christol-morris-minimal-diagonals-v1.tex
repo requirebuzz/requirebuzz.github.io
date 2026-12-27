@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\CT}{\operatorname{CT}}
+\newcommand{\Diag}{\operatorname{Diag}}
+\title{Explicit minimal-variable rational diagonals\\from the Morris constant term}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every height \(h\geq2\) we construct nonresonant hypergeometric series with rational parameters of unbounded rank whose diagonal representations
+use exactly \(h+1\) variables. The upper bound comes from the Morris
+constant-term identity and an algebraic change of coordinates, and the
+lower bound comes from the length of the origin monodromy block.
+In height three the family has rank \(3A+13\) and needs four variables.
+\end{abstract}
+
+For \(F(x,y_1,\ldots,y_h)\) regular at the origin, define
+\[
+ \Diag F(x)=\sum_{n\geq0}
+ [x^n y_1^n\cdots y_h^n]F(x,y_1,\ldots,y_h)\,x^n.
+\]
+The two occurrences of \(x\) here denote the first input variable and
+the sole output variable, respectively.
+We use \((a)_j\) for the rising factorial and include the usual
+\(n!\) among the lower hypergeometric factors.
+
+\begin{theorem}
+Let \(h\geq2\) and \(A\geq1\) be integers, put \(s_j=A+2j\) for \(0\leq j<h\), and
+let \(p>\max\{A+2h-1,2h\}\) be prime. Set \(t=1/p\) and
+\[
+ u_n=\prod_{j=0}^{h-1}
+ \frac{(t)_{(s_j+1)n}\,((2j+2)n)!}
+ {(t)_{s_j n}\,((2j+1)n)!\,(2n)!}.
+ \tag{1}
+\]
+The series \(\sum_{n\geq0}u_n x^n\) is the diagonal of a rational
+function over \(\mathbb Q\), regular at the origin, in \(h+1\)
+variables. No such representation, even over \(\mathbb C\), uses
+fewer variables. After a nonzero rational rescaling of \(x\), the
+series is a nonresonant hypergeometric series of height \(h\) and
+rank at least \(h(A+h)\). For \(h=3\) its rank is exactly \(3A+13\).
+\end{theorem}
+
+\begin{proof}
+The classical Morris identity (the limit of the \(q\)-Morris
+identity \cite[(1.2)]{zhou}, exchanging the roles of the two
+one-body exponents if needed) reads
+\[
+ \CT\prod_i(1-z_i)^a(1-z_i^{-1})^b
+       \prod_{i\ne j}(1-z_i/z_j)^c
+ =
+ \prod_{j=0}^{h-1}
+ \frac{(a+jc+1)_b\,( (j+1)c)!}{(b+jc)!\,c!}.
+ \tag{2}
+\]
+For nonnegative integers \(b,c\), only finitely many Taylor
+coefficients of the factors \((1-z_i)^a\) contribute to the
+constant term. Both sides are thus polynomials in \(a\), extending
+the identity from nonnegative integer \(a\). Taking
+\(a=An+t-1\), \(b=n\), and \(c=2n\) gives
+\[
+ \begin{split}
+ P(z)&=\prod_i(1-z_i)^A(1-z_i^{-1})
+          \prod_{i\ne j}(1-z_i/z_j)^2,\\
+ u_n&=\CT\left(\prod_i(1-z_i)^{t-1}\right)P(z)^n .
+ \end{split}
+\]
+Here and below the index \(i\) runs from 1 to \(h\).
+
+Put \(L=2h-1\), \(Z_i=1-(1-y_i)^p\), and
+\[
+ R(x,y)=
+ \frac{\prod_i \bigl(p y_i/Z_i\bigr)}
+      {1-x(y_1\cdots y_h)^L P(Z_1,\ldots,Z_h)} .
+ \tag{3}
+\]
+The numerator comes from the formal residue substitution:
+\((1-Z_i)^{1/p-1}y_i Z_i'/Z_i=p y_i/Z_i\).
+The substitution is allowable since \(Z_i'(0)=p\neq0\).
+In each variable \(z_i\), the pole of \(P\) at zero has order at most
+\(1+2(h-1)=L\). Since \(Z_i/y_i\) is a unit, the rational function
+in (3) has a denominator nonzero at the origin. Expanding in \(x\)
+and applying the residue substitution in each variable gives
+\[
+ [x^n y_1^{Ln}\cdots y_h^{Ln}]R=u_n.
+\]
+Average \(R(x,\zeta_1 y_1,\ldots,\zeta_h y_h)\) over all \(h\)-tuples
+of \(L\)-th roots of unity. The sum is invariant under multiplying
+any \(y_i\) by such a root. A common denominator is the product of
+the conjugate denominators, which is nonzero at the origin.
+The numerator and denominator are both polynomials in \(x\) and
+\(Y_i=y_i^L\). Galois automorphisms permute the summands and
+denominators, so the coefficients are rational. The diagonal in
+\((x,Y_1,\ldots,Y_h)\) has the required coefficients.
+
+To prove minimality, write
+\(\Delta_m(a)=\{(a+i)/m:0\leq i<m\}\) as a multiset. The elementary
+multiplication formula for the rising factorial gives, up to a
+nonzero rational factor to the power \(n\), the signed parameter lists
+\[
+ \sum_{j=0}^{h-1}\bigl(\Delta_{s_j+1}(t)-\Delta_{s_j}(t)\bigr),
+ \qquad
+ \sum_{j=0}^{h-1}\bigl(\Delta_{2j+2}(1)
+       -\Delta_{2j+1}(1)-\Delta_2(1)\bigr).
+ \tag{4}
+\]
+We cancel equal parameters with multiplicity. Every parameter of the
+first list has reduced denominator divisible by \(p\). Moreover, two
+parameters of slopes \(m,m'<p\) can agree only if
+\(m'\equiv m\pmod p\), by cross multiplication and reduction modulo
+\(p\), and hence only if \(m'=m\). The slopes in this list are distinct.
+The second list has denominators at most \(2h<p\), so the first list
+does not cancel across the two lists. The second list contributes
+one more lower parameter equal to \(1\) than upper per summand, for
+a net of \(h\). All parameters lie in \((0,1]\); thus after cancellation
+the upper and lower parameters are disjoint modulo \(\mathbb Z\).
+The upper parameters of the first list alone number
+\(\sum_{j=0}^{h-1}(A+2j+1)=h(A+h)\).
+For \(h=3\) the surviving upper parameters of the second list are
+\(1/6,1/4,3/4,5/6\), giving rank \(3A+13\).
+
+The nonresonant hypergeometric local system is irreducible by the
+Levelt description \cite[Section 3]{bh}. The origin monodromy is
+cyclic; because the lower parameter \(1\) occurs \(h\) times,
+its eigenvalue \(1\) has a Jordan block of length \(h\).
+Irreducibility ensures that the analytic continuations of the
+nonzero Taylor branch span the full solution space. The rational
+diagonal bound of Harder and Kramer-Miller \cite[Theorem 2.5]{hkm}
+bounds that block length by one less than the number of variables
+of any regular rational diagonal representation. The representation
+in (3) and the subsequent averaging attain this lower bound.
+\end{proof}
+
+\paragraph{Scope.}
+This note proves a construction and a sharp variable count for a
+specified family. It does not assert a general upper bound for
+minimal variable numbers, a factorization obstruction, or a
+resolution of the Christol conjecture. In the height-three subfamily
+\(A=1\), \(p=37\), the rank is \(16\), and \(u_1=4749696/50653\).
+
+\begin{thebibliography}{9}
+\bibitem{zhou}
+Y. Zhou, \href{https://arxiv.org/abs/2210.13245}{arXiv:2210.13245},
+equation (1.2).
+\bibitem{bh}
+F. Beukers and G. Heckman, \emph{Monodromy for the hypergeometric
+function \({}_nF_{n-1}\)}, Invent. Math. 95 (1989), 325--354.
+\bibitem{hkm}
+A. Harder and J. Kramer-Miller,
+\href{https://arxiv.org/abs/2504.10354}{arXiv:2504.10354},
+Theorem 2.5.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

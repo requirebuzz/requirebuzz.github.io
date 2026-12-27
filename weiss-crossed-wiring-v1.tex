@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Finite-State Classification of Zero-Entropy Crossed-Wiring Shifts}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We consider sparse directed crossed wiring on the square lattice. Three regular languages prescribe the words on finite open components, cycles, and all finite walks. In this model, soficity and the existence of a zero-entropy shift-of-finite-type cover are equivalent. Two power conditions characterize both properties and characterize simultaneous realization of the three languages by a finite labelled graph. The result is restricted to this wiring model and does not settle the general zero-entropy covering problem of Weiss.
+\end{abstract}
+
+\section{Model and classification}
+On \(\mathbb Z^2\), allow at most one horizontal active interval per row and one vertical active interval per column. Intervals may be empty, finite, or infinite in either direction. Encode them by monotone three-state fields (before, active, after). Each active site in a direction carries one vertex of that direction. Consecutive vertices of the same interval are adjacent. At an intersection the two vertices are distinct and are joined by an optional edge only if both are interval endpoints. Orient the edges with indegree and outdegree at most one at every vertex. At most one horizontal vertex per row is marked with a letter of a finite alphabet \(\Sigma\); this is enforced with another monotone row field and by forbidding consecutive marks. All fields, marks, joins and orientations are visible.
+
+These local rules define a shift of finite type (SFT). Its entropy is zero: an \(n\)-by-\(n\) square has \(O(n)\) interval pieces, endpoints, joins and marks, and the orientations on each interval piece are consistent. Their data have \(O(n\log(n+1))\) bits. A shift is sofic if it is a factor of an SFT, where factors are continuous equivariant surjections.
+
+Read marks in traversal order and ignore unmarked vertices. For open walks read both endpoints, and for closed walks do not count the starting vertex again at the end. An isolated vertex is a finite open component. Let \(P,C,F\subseteq\Sigma^*\) be regular, with \(F\) nonempty and closed under contiguous factors, \(P\subseteq F\), and \(C\) invariant under cyclic shifts. Assume \(w^j\in F\) for all \(w\in C\) and \(j\ge1\). Write \(Z(P,C,F)\) for the subshift in which each finite open component reads a word in \(P\), each finite directed cycle a word in \(C\), and each finite directed walk, possibly going around a cycle any number of times, reads a word in \(F\). All violations have finite witnesses.
+
+\begin{theorem}\label{thm:main}
+The following are equivalent.
+\begin{enumerate}
+\item \(Z(P,C,F)\) has a zero-entropy SFT cover on the same lattice.
+\item \(Z(P,C,F)\) is sofic.
+\item For every \(w\in\Sigma^*\),
+\[
+\begin{aligned}
+w\in C &\ \Longrightarrow\ w^j\in C\quad\hbox{for all }j\ge1,\\
+w^j\in F\hbox{ for all }j\ge1 &\ \Longrightarrow\ w^k\in C
+       \quad\hbox{for some }k\ge1.
+\end{aligned}
+\]
+\item There is a finite labelled directed multigraph with designated initial and terminal vertex sets, whose initial-to-terminal walk language is \(P\), whose closed-walk language is \(C\), and whose unrestricted walk language is \(F\). Length-zero walks are allowed in all three languages; the initial and terminal sets may be empty.
+\end{enumerate}
+\end{theorem}
+
+\section{Permutation test and the boundary obstruction}
+\begin{lemma}\label{lem:perm}
+For each fixed \(k\ge2\) and all sufficiently large \(n\), any family \(\mathcal A\subseteq S_n\) of size at least \(n^{(1-1/(32k))n}\) contains \(\pi,\tau\) such that \(\tau^{-1}\pi\) has a \(k\)-cycle.
+\end{lemma}
+
+\begin{proof}
+Set \(\eta=1/(4k)\) and \(\delta=\eta/8\). Reveal the values of a uniform element of \(\mathcal A\) in an independent uniform random order of the rows. Write \(h_r\) for the average conditional entropy of the image of the next row after revealing the first \(r\) rows and images, with the row order known. The entropy chain rule gives \(\sum_{r=0}^{n-1}h_r=\log|\mathcal A|\), and \(h_r\le\log n\). Conditioning and exchangeability of the next two unrevealed rows imply \(h_{r+1}\le h_r\). Thus \(\log n-h_r\le2\delta\log n\) for \(r\le n/2\). Summing the following nonnegative difference over \(0\le r\le\lfloor n/2\rfloor-k\) telescopes to \(O_k(\log n)\), so some such \(r\) satisfies
+\[
+ kh_r-\sum_{j=0}^{k-1}h_{r+j}=O_k((\log n)/n).
+\]
+Fix it. Given the revealed rows and images \(D\), let \(p_{ij}\) be the image marginals for the remaining \(m=n-r\) rows. For a uniform ordered \(k\)-tuple \(I\) of distinct remaining rows, let \(P_I\) and \(R_I\) be the joint image law and the product of its marginals, respectively. The above difference is the average of \(D_{\rm KL}(P_I\Vert R_I)\) by the chain rule; the unrevealed order is uniform given \(D\). Since this divergence is at least \(-\log R_I(\operatorname{supp}P_I)\), missing assignments have average product mass \(O_k((\log n)/n)\).
+
+In row \(i\), the mass \(a_i\) on entries exceeding \(n^{-1+\eta}\) has entropy bound \(H(p_i)\le\log 2+\log n-a_i\eta\log n\), since there are at most \(n^{1-\eta}\) such entries. Its mean over \(D\) and the remaining rows is at most \(1/4+o(1)\). Entries below \(1/(8n)\) have mass at most \(1/8\) per row. Hence with probability bounded away from zero over \(D\), the entries in \([1/(8n),n^{-1+\eta}]\) have total mass at least \(m/4\). Their bipartite graph then has at least \(n^{2-\eta}/8\) edges. For its adjacency matrix \(A\), padded to \(n\)-by-\(n\), there are
+\[
+\operatorname{tr}((AA^{\mathsf T})^k)\ge (|E|/n)^{2k}
+\]
+ordered alternating closed walks, by the operator norm lower bound given by the constant unit vectors. Repeated row or column indices contribute \(O_k(n^{2k-1})\), so there are \(\Omega_k(n^{2k-1/2})\) ordered simple alternating cycles. Each yields distinct rows \(i_t\) and columns \(j_t\), and both assignments \(i_t\mapsto j_t\) and \(i_t\mapsto j_{t+1}\) use graph edges (indices cyclic). If both assignments occur among permutations compatible with \(D\), their quotient has a \(k\)-cycle on these rows. Otherwise at least one assignment is missing. For fixed ordered rows and a missing assignment, at most two ordered column lists in this count are possible. Each missing assignment has product mass at least \((8n)^{-k}\) and there are at most \(n^k\) row tuples. The missing mass averaged over row tuples is therefore \(\Omega_k(n^{-1/2})\) for a positive proportion of \(D\), a contradiction.
+\end{proof}
+
+Fix a word \(w\) independent of \(n\). Construct a visible configuration from \(\pi,\tau\in S_n\). Use \(n\) lower positions \(i\) and \(n\) upper rows \(j\). In distinct left columns join lower \(i=\pi^{-1}(j)\) to upper \(j\); in distinct right columns join upper \(j\) to lower \(i=\tau^{-1}(j)\). Left wires point upwards, upper rows to the right, right wires downwards and lower rows to the left. Except at the designated endpoints, crossings are not joined. To spell \(w\), replace each lower position by a bundle of an odd number \(b\ge\max(1,|w|)\) of consecutive rows. A traversal across the bundle starts in its first row on the right, travels left, then alternates direction until it leaves its last row to the left. Make the successive turns with vertical intervals in distinct columns in a central region, choosing left turns on one side of a common central axis and right turns on the other. Each horizontal segment crosses that axis, and the letters occupy successive segments in traversal order, one per row. Every turn joins two interval endpoints, and different bundles use distinct turn columns. Thus each cycle reads \(w^j\), where \(j\) is a cycle length of \(\tau^{-1}\pi\).
+
+Place the left columns in one contiguous block, separated from the central turns and right columns by a buffer. A rectangle of perimeter \(O_w(n)\) contains the left columns and their connections but excludes the turns, right connections and marks. Choose its top and bottom beyond all rows. Its inside visible pattern depends only on \(\pi\) and the outside depends only on \(\tau\): on the right side of the rectangle the horizontal segments crossing it are fixed, and above and below the left columns all vertical fields are fixed before or after states. Empty line fields can be fixed independently of both permutations. This construction permits buffers of any fixed width by enlarging the central region.
+
+If the shift is sofic, recode the covering SFT in higher blocks so that the factor is one-block. Give the rectangle an inside collar of width greater than the diameter of the SFT interactions. Lifts of legal configurations agreeing on this collar can be spliced, using the inside of one and the outside of the other. A forbidden window crossing the boundary has all its inside points in the collar, so its pattern agrees with that of the outside lift there and everywhere else in the window. Hence each collar determines a rectangle of legal input pairs: the product of the first-coordinate and second-coordinate projections of pairs with a lift bearing that collar. The legal-pair relation is covered by at most \(\exp(O_w(n))\) such rectangles; the implicit constant may also depend on the covering SFT. No entropy hypothesis on the SFT is used.
+
+If \(w\in C\) but \(w^k\notin C\), every diagonal pair is legal by consistency, whereas any pair whose quotient contains a \(k\)-cycle is illegal. Choose one collar-bearing lift for each diagonal entry. Lemma~\ref{lem:perm} bounds the number of diagonal entries sharing a collar by \(n^{(1-1/(32k))n}\). Stirling's estimate gives at least \(\exp((n/(32k))\log n-O(n))\) distinct collars, a contradiction.
+
+If every \(w^j\) belongs to \(F\) but none belongs to \(C\), cut the lower bundle numbered \(1\). Move its left endpoint and corresponding vertical connection to a spare row below all bundles, extending the new horizontal interval to the right to infinity; keep its right connection on its original first row and extend that horizontal interval to the left to infinity. Orient both rays leftwards and leave them unmarked. Remove the former central turns on that bundle. This placement works also when \(b=1\). It opens exactly the cycle through bundle \(1\) into a two-sided infinite path; no finite open component is produced. The two rays are fixed away from their respective attachment ends, so the same rectangle argument works with the spare row included. All finite words of the opened component are factors of powers of \(w\), so they pass the \(F\) test, even if \(w\) is empty. Every surviving cycle fails the \(C\) test. Thus the legal pairs are exactly the pairs for which \(\tau^{-1}\pi\) is a single \(n\)-cycle. Equivalently, the union of the corresponding perfect matchings in \(K_{n,n}\) is a Hamiltonian cycle. The base-two logarithm of the minimum one-rectangle cover for this function is \(\Omega(n\log\log n)\), by Raz--Spieker~\cite{RS}, as stated in exactly this form in \cite[Theorem 3.10(2)]{GM}. This contradicts the \(O_w(n)\) upper bound. This proves \(2\Rightarrow3\).
+
+\section{Finite graph and zero-entropy realization}
+For \(4\Rightarrow3\), closed walks can be concatenated with themselves. If \(w^j\) is readable for arbitrarily large \(j\), a reading of a power with more word boundaries than states has two equal states at such boundaries. The intervening closed walk reads a positive power of \(w\). For the empty word the nonempty unrestricted language ensures that there is a vertex.
+
+Assume item 3. Choose a finite monoid \(M\) and a surjective morphism \(\varphi:\Sigma^*\to M\) recognizing \(P,C,F\) simultaneously. If \(u\in F\) has idempotent image, all its positive powers belong to \(F\); some belongs to \(C\) by the second law. Since they have the same image, \(u\in C\). In particular the empty word belongs to \(C\).
+
+Use the good-automaton theorem of Gastin--Krishna~\cite[Theorem 4, properties (G1) and (G2)]{GK} on the semigroup morphism \(\varphi|_{\Sigma^+}\). It gives a finite ordered graph \(D\) able to read every word, in which nonempty returns to the same state \(q\) with all interior states strictly below \(q\) have the same idempotent image (whenever such returns exist). Consequently a nonempty closed walk has a cyclic reading with idempotent image: start at a largest state visited and split at its successive visits. If the alphabet is empty one can simply take a graph with a single vertex and no edges.
+
+Form a disjoint union of the following graphs.
+\begin{itemize}
+\item Take the product of \(D\) and an automaton recognizing \(F\), treating every state of \(D\) as both initial and terminal for the product. Trim to states and edges on accepting walks. Every \(F\)-word occurs, and every walk in the trimmed graph extends to an accepting walk: extend into its starting vertex and out of its ending vertex. Its word belongs to \(F\) by factor closure. Thus every closed walk has a cyclic reading in \(F\) with idempotent image and lies in \(C\). Do not designate initial or terminal vertices of this component in the final graph.
+\item Use the same product and trimming for \(P\); retain the resulting initial and terminal designations in the final graph. The unrestricted words belong to \(F\) because they are factors of words of \(P\). Closed walks again lie in \(C\).
+\item For each \(a\in\varphi(C)\), create a graph with one cut state \(*\). Between visits to \(*\), read a nonempty word of image \(a\), tracking the running product and the state of \(D\). The first letter can begin at any state of \(D\). A return to \(*\) is allowed exactly on a transition completing product \(a\), including a direct one-letter loop if it has that image. Discard vertices and edges not on \(*\)-to-\(*\) walks, but retain \(*\) itself. Any walk extends to a \(*\)-to-\(*\) walk. A nonempty such extension is a concatenation of words of image \(a\), with product equal to the corresponding power of \(a\). This is in \(C\) by recognition and the first law, hence in \(F\). The same argument, up to cyclic shift, applies to closed walks meeting \(*\). A closed walk avoiding \(*\) projects to \(D\), so again has an idempotent cyclic reading in \(F\) and hence lies in \(C\). Every nonempty word in \(C\) is realized by one return to the cut state in its graph. Do not designate initial or terminal vertices here.
+\end{itemize}
+Because \(F\) is nonempty and contains the empty word, its trimmed product has a retained vertex (or one can use an isolated vertex for its empty-word witness). The empty word is therefore among the unrestricted and closed-walk words. The initial-to-terminal language is exactly \(P\), with the same convention for its empty word. This proves \(3\Rightarrow4\).
+
+For \(4\Rightarrow1\), give each vertex a graph state before and after it is read. Follow a labelled graph transition at a mark, and keep the state unchanged at unmarked vertices. Identify the outgoing and incoming states across each oriented wiring edge. A further constant tag along each component selects one of three modes: impose the initial and terminal tests wherever the corresponding endpoints exist; prohibit starts only; or prohibit ends only. These tests are finite local rules. Finite open components must use the first mode and satisfy \(P\). All cycles read closed walks and satisfy \(C\), and every finite walk satisfies \(F\). Conversely the graph realizes every permitted finite component. Infinite components admit consistent graph states by compactness, since each finite segment is readable, and can choose a mode with no tests at their existing endpoints. Choices can be made on each component. Thus the factor map is onto. Over a fixed visible square the number of lifts is at most \(\exp(O(n))\): the square contains \(O(n)\) interval pieces, joins and marks, and unmarked stretches only copy finite states and tags. The cover consequently has zero entropy. Finally \(1\Rightarrow2\) is immediate.
+
+The tests are effective: in a common finite recognizing monoid check positive-power closure for the accepted \(C\)-classes and check that every idempotent in the accepted \(F\)-classes is accepted by \(C\). Every element of a finite monoid has an idempotent positive power, so these checks are equivalent to item 3. Failure of a test gives a nonsofic shift, not a sofic shift without a zero-entropy cover. The conclusions apply only to the sparse crossed wiring described above; the general zero-entropy case of Weiss's question remains open.
+
+\medskip\noindent
+
+\begin{thebibliography}{9}
+\bibitem{GK} P. Gastin and S. N. Krishna, \emph{Unambiguous Forest Factorization}, arXiv:1810.07285, Theorem 4. \url{https://arxiv.org/abs/1810.07285}
+\bibitem{GM} N. Gladkov and I. Mitrofanov, \emph{The Odd Shift is not sofic in dimensions \(d\ge3\)}, arXiv:2611.21008v1, Theorem 3.10(2). \url{https://arxiv.org/abs/2611.21008}
+\bibitem{RS} R. Raz and B. Spieker, On the log rank conjecture in communication complexity, \emph{Combinatorica} \textbf{15} (1995), 567--588. \url{https://doi.org/10.1007/BF01192528}
+\end{thebibliography}
+\medskip\noindent AI tools used: ChatGPT
+\end{document}
+

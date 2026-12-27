@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Wet-Part Asymptotics Do Not Determine the Variance of Planar Random Convex Hulls}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct fixed planar convex bodies with identical prescribed wet-part asymptotics but different limits of the normalized vertex variance. A single body can also realize a nontrivial interval of accumulation values. The conclusions hold in the Poisson and fixed-size models.
+\end{abstract}
+\section{Periodic lower hulls}
+Let $P(x)=x^2/2$. Interpolate $P$ on the grid $h\mathbb Z$, where $h^{-1}$ is an integer, after perturbing the nodal heights by $L$-periodic offsets of size less than $h^2/8$, with $L$ an integer. Fix the nodal heights at each period endpoint and its two neighbors. The resulting profile $f$ has increasing slopes, $|f-P|\le h^2$, and $f(x+L)=f(x)+Lx+L^2/2$. On its epigraph take a homogeneous Poisson process of intensity $t$. Count lower edges by their left endpoints. Write $A_f(t),B_f(t)$ for the limiting mean and variance divided by the number of periods. Fix $0<\theta<1/3$ and put
+\[
+ M_f=\int_0^\infty A_f(t)t^{-1-\theta}\,dt,\qquad
+ V_f=\int_0^\infty B_f(t)t^{-1-\theta}\,dt .
+\]
+\begin{theorem}\label{sep}
+These quantities exist, and $M_f>0$. There are two profiles on a common grid and with the same period that have unequal ratios $V_f/M_f$.
+\end{theorem}
+\paragraph{Localization.}
+Parametrize an edge by the separation $l$ of the two intersections of its line with $P-h^2$. Let $r=h+t^{-1/3}$ and $\tau=tr^3$. For $R<l\le2R$, $R\ge C_0r$, edges with left endpoints in a prescribed interval of length $r$, or crossing intervals containing a prescribed position, are determined in a window of horizontal extent $O(R)$ and height $O(R^2)$ in sheared coordinates. A central portion of the cap contains a strip of width $cR$ and height $cR^2$ above $f$. A grid of spacing $c'R$ supplies a bounded list of strips, one of which must be empty. Bounding the candidate count by the square of the window point count and using H\"older gives an $L^p$ bound
+\[
+ C_p(1+tR^3)^2e^{-c_ptR^3}.
+ \tag{1}
+\]
+This remains true with up to three specified insertions. For $l\le C_0r$ omit the exponential. Dyadic summation and independence of disjoint windows yield summable covariances, hence the two densities, and for $t\le1$ bound mean and variance over $n$ periods by $O(1+nL/r)$. For $t\ge1$, remove edge classes above a fixed large length by (1). On each fixed straight segment, the other left endpoints lie in a fixed parallelogram above that segment. Shear its base to horizontal. According to the sign of the supporting line's slope, a candidate is a height-minimum record from the left or right in the parallelogram. Given $m$ points, independent sequential ranks give a record second moment $O((1+\log(1+m))^2)$. Bound distant periodic covariances again by (1). Thus
+\[
+ A_f(t)+B_f(t)\le C_{h,L}
+ \begin{cases}t^{1/3},&t\le1,\\(1+\log t)^2,&t\ge1.\end{cases}
+ \tag{2}
+\]
+Positivity of the mean follows by placing two points in suitable small sets and requiring an otherwise empty cap.
+
+For insertions at specified boundary positions let $m_A,v_A$ denote conditional configuration means and variances, where $A$ is the set of inserted points. Write $a_i=\Delta_i m$, $K_{ij}=\Delta_{ij}m$, $H_{ij}=\Delta_{ij}v$ for alternating insertion differences. These differences have full-line limits, with
+\[
+ |a_i|\le C\tau^C,\qquad |K_{ij}|+|H_{ij}|\le C\tau^C e^{-ctd^3}
+ \quad(d=|x_i-x_j|\ge Dh).
+ \tag{3}
+\]
+A changed edge spans the insertion position, and a twice-changed edge spans both. If $D_i=X_{\{i\}}-X$ and $D_{ij}=\Delta_{ij}X$, then the second variance difference is
+$2\Cov(D_i,D_j)+2\Cov(X+D_i+D_j,D_{ij})+\Var D_{ij}$.
+For the term involving $X$, split into intervals of length $r$. A window of size $R$ can meet only $O(1+(R+S)/r)$ windows of size $S$ centered on this subdivision. Use (1), Cauchy--Schwarz and dyadic sums. The bounds justify truncating edge lengths, taking observation limits, and removing truncation. They also show continuity toward $f=P,h=0$ for distinct fixed limiting insertion positions: on truncated windows couple the point processes, and accidental degeneracies there have probability zero. Choose the cutoff away from a deterministic chord equality.
+
+\paragraph{A third variation.}
+For three boundary points in increasing order, on different flat segments or on $P$, the middle point when present separates the two lower chains. The two parts depend on disjoint Poisson restrictions: slopes incident to the middle point on either side are ordered by any supporting slope at that point. This separation holds for the length-truncated edge counts as well. Hence $\Delta_{123}m=-K_{13}$ and $\Delta_{123}v=-H_{13}$. Mixed third derivatives in the Poisson insertion intensities have respective values
+\[
+ -K_{13},\qquad
+ -H_{13}-2(a_1+a_2+a_3)K_{13}-K_{13}^{2}+2K_{12}K_{23}.
+ \tag{4}
+\]
+For the variance subtract the derivative of the squared mean from that of the raw second moment and expand the alternating differences.
+
+For $P$ at unit intensity the pair difference at separation $s$ is
+\[
+ K(s)=\int_s^\infty(l-s)\frac{l^4}{24}e^{-l^3/12}\,dl-e^{-s^3/12}.
+ \tag{5}
+\]
+Indeed the parameters $a,a+l$ of the two intersections give the Jacobian $l/4$ to slope and intercept. The ordered endpoint coordinate integral is $l^3/6$ and the cap area is $l^3/12$. An ordinary edge contributes only if it spans both insertions. On the event that their chord has empty cap, their two singly inserted edges toward each other are lost and the connecting edge is gained, giving the negative term. In particular $K(0+)=1$ and the tail decays exponentially. At intensity $t$ use $K(t^{1/3}s)$. Consequently
+\[
+ F_\theta(x)=\int_0^\infty t^{2-\theta}K(t^{1/3}x)K(t^{1/3}(1-x))\,dt
+\]
+is positive at $x=1/2$, whereas for $p=9-3\theta$ its left-end limit is
+\[
+ 3\int_0^\infty u^{p-1}K(u)\,du
+ =\frac{3-p}{p+1}\int_0^\infty u^{p-1}e^{-u^3/12}\,du<0 .
+\]
+The first equality uses dominated convergence with the larger of the two separations bounded away from zero. For the second, integrate the first term of (5) in the opposite order, using $\int_0^l u^{p-1}(l-u)\,du=l^{p+1}/(p(p+1))$, and apply the gamma recurrence after substituting $l^3/12$.
+
+Use three disjoint grid hats $\phi_i$ of half-width $h$, height one, periodically repeated, with supports away from the fixed endpoint nodes. Moving the boundary by $du_i\phi_i$ gives the insertion difference with measure $-t\phi_i(x)\,dx$; this follows by differentiating the finite-window Poisson series, where the derivative of the exponential normalizer gives the subtraction. Integrate each parameter over its small increment to get the mixed rectangular difference. Divide by the observation period count and let it increase at fixed edge cutoff, then remove the cutoff using (3). The third variation of $V_f$ is therefore the integral of the variance expression in (4) against
+\[
+ -t^{2-\theta}\prod_i\phi_i(x_i)\,dt\,d\mathbf{x},
+\]
+summed over image pairs $(x_2+jL,x_3+kL)$, with $x_1$ in one fundamental period. The analogous mean formula uses the first expression in (4). For fixed minimum separation $\eta>0$ of the three colors, (3) bounds the absolute image sum by $C(1+t)^C(1+t^{-2/3})e^{-c't\eta^3}$: the diameter controls each long-range term, and the larger adjacent separation controls the product. Nonzero image pairs have diameter at least a constant times $L\max(|j|,|k|)$ if the basic centers stay in a fixed interval and $L$ is large. The bound with the intensity weight is integrable at both ends and justifies taking the derivative after integration.
+
+Suppose the ratio were constant for every fixed grid and period. At the unperturbed grid the ratio does not depend on the choice of period, since both densities are multiplied by the same factor. Compare centers $(1,1+x,2)$ and $(1,3/2,2)$ for a rational $x>0$ with $F_\theta(x)<0$. At fixed $h$ first send $L$ to infinity; the nonzero images vanish by the preceding bound. The mean variations agree, and so do all variance terms except the last product in (4); $a_2$ agrees after the corresponding grid translation and parabolic shear. The product integrals must agree. Divide by $h^3$ and let $h\downarrow0$ along grids containing the centers. The normalized hats converge to point masses, and (3) and the continuity argument give $F_\theta(x)=F_\theta(1/2)$, a contradiction.
+
+\section{Embedding the periodic profiles in a fixed body}
+For the two models $f_i$ obtained above write
+$a_i(u)=e^{-\theta u}A_{f_i}(e^u)$ and $b_i(u)=e^{-\theta u}B_{f_i}(e^u)$.
+The kernels are continuous by the finite-window truncations and
+have exponential tails on both sides by (2).
+\begin{theorem}\label{glue}
+For $g_0,g_1$ measurable and bounded above and below by positive constants, there is an area-one nonpolygonal planar convex body of zero affine perimeter such that, in the Poisson model with $v=\log\lambda$,
+\[
+ \lambda^{-\theta}(\E N,\Var N)
+ =\sum_i\bigl((a_i*g_i)(v),(b_i*g_i)(v)\bigr)+o(1)
+\]
+along all real $\lambda\to\infty$.
+\end{theorem}
+\paragraph{Construction.}
+Divide each $[k,k+1)$, $k\ge k_0$, into $k$ equal cells $J$, with left endpoint $y_J$. At scale $s_J=e^{-y_J/3}$ use $\lfloor\int_J e^{\theta y}g_i(y)\,dy\rfloor$ consecutive periods of type $i$. Arrange the groups in decreasing scale from right to left. In a period with left endpoint $c$ set
+$G(c+s_Jx)=P(c)+cs_Jx+s_J^2 f_i(x)$ for $0\le x\le L$.
+The periods meet on $P$, with increasing slopes at every junction. The total width $A$ is finite because $\theta<1/3$. Set
+$K=\{(x,z):0\le x\le A,\ G(x)\le z\le H\}$ with
+$H=(1+\int_0^A G)/A$. Large $k_0$ ensures clearance of more than two from the top to the entire bottom. The boundary consists of countably many segments and their one accumulation point, with infinitely many corners.
+
+\paragraph{Root integrals.}
+Write $P_b$ for the probability that an inserted $b$ is a vertex and $D_b$ for the change in the count. For two Poisson processes with shared intensity $u\lambda$ and independent intensities $(1-u)\lambda$, put
+$Q_b=\int_0^1\E[D_b(\xi_1)D_b(\xi_2)]\,du$.
+Then
+\[
+ 0\le Q_b\le\E D_b^2,\qquad
+ (\E N,\Var N)=\lambda\int_K(P_b,Q_b)\,db .
+ \tag{6}
+\]
+For the variance, differentiate the expected product in the shared fraction $u$; the common insertion minus the two independent insertions leaves the product of the differences. At $u=0,1$ the difference of the products' expectations is the variance. Differentiation follows from finite-area Poisson series and moments. Conditioning on the shared part and applying Cauchy--Schwarz give the bounds. The periodic analog is the root integral over one period and the whole height range, with intensity $t$ and the lower-edge count. First truncate the edge lengths and divide the integral for a finite observation region by its period count. For fixed cutoff only bounded endpoint widths are affected. Then remove the cutoff by (1); a root at height $y$ above the bottom affects only edges with $l\ge\sqrt{8y}$, since $l^2/8$ is the maximal height of their line over $P-h^2$. This provides an integrable exponential height tail at fixed intensity.
+
+\paragraph{Uniform tails.}
+Let $\beta=3\theta$ and $r=\lambda^{-1/3}$. Bottom segment widths $w_j=hs_J$ satisfy, by summation over scales,
+\[
+ \#\{j:w_j\ge u\}\le Cu^{-\beta},\qquad
+ \sum_{w_j\le u}w_j\le Cu^{1-\beta}.
+ \tag{7}
+\]
+For $y=z-G(x)$ small and $u=\sqrt y$, let $R(x,u)$ be distance to the nearer endpoint of its segment if the width exceeds $u$. Otherwise take the minimum of $u$ and the distances to the endpoints of the entire consecutive short-segment group. For $0<1-q<\beta$,
+\[
+ \int_0^A R(x,u)^{-q}\,dx\le C_q u^{1-q-\beta}.
+ \tag{8}
+\]
+The long segments contribute per width $O(w_j^{1-q})$, summed dyadically using (7); the short group contributes two endpoint integrals and its length times $u^{-q}$.
+
+A lower cap through the root has area $\gtrsim J_-=yR(x,\sqrt y)$ at small heights and $\gtrsim J_-=\min(x,A-x)$ at heights bounded from zero. The upper cap bound uses $J_+=(H-z)\min(x,A-x)$. For the lower cap subtract the support line's slope from $G$, normalize its minimum to zero, and write $W$ for the width of the sublevel interval at the cutting height $M$. Its area is comparable to $WY$, $Y=\min(M,H)$, by contracting the interval halfway toward a minimizer, and $Y\ge y$. In a long segment the convex function is nonincreasing towards at least one endpoint. In the short group the slopes of $G$ within distance $u$ differ by $O(u)$, since $G$ follows $P$ up to its individual segment scales; choose the favorable direction of the linear part and move a small constant times $R$ to keep the increment at most $y$. This proves the width bound. For $y$ bounded below use Lipschitz continuity instead. At the ceiling the analogous width bound follows from the flat top.
+
+These two width and height bounds also give, for each $q\in(0,1)$,
+\[
+ P_b+\E D_b^2\le C_q[(\lambda J_-)^{-q}+(\lambda J_+)^{-q}]
+                    +Ce^{-c\lambda}.
+ \tag{9}
+\]
+Indeed split the possible visible edges into caps of intensity-area in $(B/2,B]$ and dyadic width and height classes. Each orientation has at most $C(1+\log_+(B/(\lambda J_\pm)))^2$ pairs of classes, since width and height are separately bounded below and their product is $\asymp B/\lambda$. For a pair the candidate points occupy a fixed region of intensity measure $O(B)$ anchored at the root. The Poisson pair integral gives an expected empty-edge count $O(B^2e^{-B/2})$. The pair count is bounded by the square of the point count; H\"older gives a polynomial in $1+B$ times $e^{-cB}$ for its $L^2$ norm on the event an empty edge exists. Adding the dyadic norms from $B\gtrsim\lambda J_\pm$ proves (9), since a root outside the hull changes the count by two minus the number of visible edges. Insufficient sample sizes contribute exponentially little. The exponent in (9) may be chosen separately for the two orientations.
+
+On bands $\sqrt y\in[s,2s]$, the lower root contribution divided by $\lambda^\theta$ is bounded by
+$C_q(s/r)^{3(1-q)-\beta}$ by (8) and (9). Choose $\beta/3<1-q<\beta$ for $s\le r$, and $0<1-q<\beta/3$ for $s\ge r$. Both tails are summable; the high bottom and ceiling contributions are $O(\lambda^{1-q-\theta})$ with $1-q<\theta$. With $y/r^2$ in a compact subinterval, widths $w_j>Br$ disappear as $B\to\infty$ by the long-segment tail in (8). For $w_j<r/B$, (7) bounds the total width by $O((r/B)^{1-\beta})$ and H\"older with (8) at a slightly larger exponent gives a vanishing contribution. Thus retain only a compact range of $s_J/r$ and of rescaled heights.
+
+\paragraph{Central periods.}
+On $|v-y_J|\le C$ there are $O_C(1+v)$ groups. Discard $\lfloor v\rfloor$ periods from each end of every group. Their total rescaled root volume after normalization tends to zero and (9) with H\"older bounds the same normalized moment loss. In a remaining period rescale width by $s_J$, height by $s_J^2$, and remove the affine terms. The local domain agrees in any fixed window with the corresponding periodic epigraph, at intensity $t=e^{v-y_J}$. A root at central height has a uniformly positive interior ball in these coordinates. A cap containing the root that reaches distance $R$ has area $\gtrsim R$, by the convex hull of a half-ball and the far point. Hence small-area edges are determined inside fixed windows. A dyadic cap-area shell of size $S$ is tested in a window of radius $O(1+S)$, so Poisson point-pair counting, the exponential empty probability and H\"older give uniform summable $L^2$ tails. Couple the ordinary and shared Poisson restrictions in the same windows to transfer both integrands in (6), using Cauchy--Schwarz for the products. Integrate and remove height restrictions by the tails. The sum of central-period contributions is now the sum of their periodic densities. Rounding the period counts costs $O_C(1+v)$ before normalization. Replacing $y_J$ by $y\in J$ costs $o(1)$ after normalization by continuity on compact sets and the vanishing mesh. Finally take $C\to\infty$ using the scale tails and (2). This proves Theorem~\ref{glue}.
+
+\section{Wet parts and the fixed-size model}
+Let $w(s)$ denote the area of the union of caps of area at most $s$.
+Use $U$ for the missing area multiplied by the intensity, or by $n$
+in the fixed-size model, and set $T=N-U$. Put $m(n)=nw(1/n)$ and
+$a_\theta=\frac43\Gamma(2-\theta)$.
+
+We first show that if the Poisson mean has asymptotic $D\lambda^\theta$,
+then $w(s)\sim(D/a_\theta)s^{1-\theta}$ and
+\[
+ \frac{\Cov((N,T))}{m(n)}
+ =\begin{pmatrix}\Var N/m(n)&\theta a_\theta\\
+                   \theta a_\theta&a_\theta\end{pmatrix}+o(1).
+ \tag{10}
+\]
+Take an interior origin with centered inscribed and circumscribed balls of radii $r_0,R_0$. A chord cutting off area $s$ at normal angle $\phi$ has midpoint $b$ and oriented half-vector $a$ of length $l/2$. The endpoint maps traverse the boundary once: about a fixed endpoint, true secants sweep off strictly monotone areas, and the positive normal projection for small $s$ gives degree one. Thus the midpoint has bounded variation, and averaging the two endpoint signed areas gives
+$1=\mathcal S(b)+\mathcal S(a)$, where
+$\mathcal S(c)=\frac12\int\det(c,dc)$ and
+$\mathcal S(a)=\frac18\int l^2\,d\phi$.
+Let $K_s$ be the inner body of depth at least $s$. For short chords the midpoint has depth exactly $s$. Indeed take the radial direction of $b$ as vertical; at each endpoint $p$ a supporting normal $\nu$ satisfies $\nu\cdot p\ge r_0$, hence $\nu\cdot b\ge r_0/2$ for short chords. Thus both endpoints are on the upper graph $F$. A competing small cap through $b$ has uniformly bounded slope (its line is separated from the interior ball). On the short symmetric projected interval $[-d,d]$ it cuts at least
+$\int_{-d}^{d}(F-B-hx)_+\,dx$, where $B$ is the midpoint height.
+The cutting line stays above the bottom there. Dropping the positive part cancels the odd term, giving at least the original cap area.
+For long chords, a parallelogram of area $\gtrsim Cs$ centered at
+$(1-Cs)b$ lies in the triangle formed by the origin and the chord:
+take the two half-vectors to be $Cs\,b$ and $a/2$. Every half-plane
+through its center has at least half its area. Thus radial
+distance from $b$ to the boundary of $K_s$ is $O(s)$ uniformly.
+The small depth level is on this boundary, using concavity of the
+square root of depth from Brunn--Minkowski (take the infimum of the
+directional square roots). The midpoint's polar angle has bounded
+variation and degree one. Replacing its radial coordinate by that
+of the boundary of $K_s$ therefore costs $O(s)$ in signed area.
+It follows that $w(s)=\frac18\int l^2\,d\phi+O(s)$.
+
+Integrating oriented edges over ordered endpoint pairs, the
+line-coordinate Jacobian is their coordinate distance, with
+integral $l^3/6$ over ordered endpoints. Changing line offset to
+area divides by $l$. Hence for the Poisson mean
+\[
+ \mu(\lambda)=\tfrac43\lambda^2\int_0^1 e^{-\lambda s}w(s)\,ds+O(1).
+\]
+The error is again $O(1)$ after applying $\lambda\,d/d\lambda$,
+since this introduces the factor $2-\lambda s$ in the error
+integral. Under the mean assumption, the Laplace transforms of
+$\lambda^{1-\theta}w(u/\lambda)$ converge at $x>0$ to
+$\tfrac34 D x^{\theta-2}$. Monotonicity gives compact bounds and
+the transform at $x/2$ controls the tails. Helly selection and
+uniqueness of the Laplace transform yield the continuous limit
+$(D/a_\theta)u^{1-\theta}$; convergence at $u=1$ gives the claimed
+wet-part asymptotic. Inserting the derivative factor $2-u$ gives
+$\lambda\mu'(\lambda)\sim\theta D\lambda^\theta$.
+
+The Poisson hull likelihood has intensity-dependent factor
+$\lambda^N e^{-U}$, by integrating out the interior points.
+This includes the trivial small configurations directly by the
+Poisson density. The log-intensity score is $T$, so
+$\E T=0$, $\Var T=\E U=\mu(\lambda)$, and
+$\Cov(N,T)=\lambda\mu'(\lambda)$, by differentiation.
+This proves (10) in the Poisson model and gives
+$\E(N+U)^2=O(\lambda^{2\theta})$.
+
+For the fixed-size model use the same edge integrals for the
+raw first and second moments. The origin lies in the hull
+except with exponentially small probability, by placing three
+small sets around it. On that event each oriented edge contributes
+one to $N$ and its exterior sector area times $n$ to $U$; the
+sectors partition the missing region. Off the event keep only
+edges with the origin on their inner side, incurring exponentially
+small moment errors, since the counts and weights are polynomially
+bounded. In each monomial there are $j\le4$ specified distinct
+points and a cap union of area $z$ to be kept empty. Compatibility
+conditions on the specified points are unchanged. The scalar
+factor difference is bounded by
+\[
+ |(n)_j(1-z)^{n-j}-n^j e^{-nz}|
+ \le C n^{j-1}(1+nz)^2e^{-nz/2}
+ \le C'n^{-1}(n/4)^j e^{-nz/4}.
+\]
+For $z\le1/2$ use the log expansion with quadratic remainder;
+larger $z$ is exponentially small. All sector integrands are
+nonnegative, so compare to the corresponding Poisson moments
+at $n/4$ with area weights multiplied by four. The errors for
+means and covariances are $O(n^{\theta-1})$ and
+$O(n^{2\theta-1})$, respectively. In particular the error is
+$o(n^\theta)$, proving (10) and preserving the leading vertex
+variance at fixed sample size.
+
+\begin{theorem}
+For each $0<\theta<1/3$ there is a closed interval $I_\theta$
+of positive length. For every $C>0$ and $z\in I_\theta$ there
+is a fixed area-one nonpolygonal planar convex body of zero
+affine perimeter satisfying
+\[
+ w(s)\sim Cs^{1-\theta},\qquad \E N\sim a_\theta Cn^\theta,
+ \qquad
+ \frac{\Cov((N,T))}{m(n)}
+ \longrightarrow\begin{pmatrix}z&\theta a_\theta\\
+                            \theta a_\theta&a_\theta\end{pmatrix}.
+\]
+Every closed subinterval of $I_\theta$ occurs as the complete
+accumulation interval of the normalized vertex variance on
+a body with the same $C$ and $\theta$. More generally, a bounded
+measurable profile $z(v)$ taking values in $I_\theta$ is realized
+to $o(1)$ at $v=\log n$ if $z(v+u)-z(v)\to0$ for each fixed
+$u$. Both sampling models have the asserted behavior, using
+real intensity in place of $n$ for the Poisson model.
+\end{theorem}
+\begin{proof}
+Use the two profiles with $r_i=V_{f_i}/M_{f_i}$ and $r_0<r_1$.
+Write $D=a_\theta C$, and apply Theorem~\ref{glue} with
+$g_0=D(1-p)/M_{f_0}$ and $g_1=Dp/M_{f_1}$, $p\in[1/4,3/4]$.
+This fixes the asymptotic mean coefficient $D$, and the normalized
+variance is $a_\theta[(1-p)r_0+pr_1]+o(1)$.
+Its range is $I_\theta$. When $p=p(v)$ varies slowly in the
+stated sense, dominated convergence applies to the two convolutions
+and gives the same expressions at $v=\log n$. To realize an
+accumulation interval use its midpoint plus its half-length times
+$\sin(\log(2+|v|))$ as the profile. Each phase can be approached
+also after rounding the corresponding intensity to an integer.
+A further mean-preserving convolution family is obtained by
+adding $C(a_1*G)$ to $g_0=D/(2M_{f_0})$ and subtracting $C(a_0*G)$
+from $g_1=D/(2M_{f_1})$, for sufficiently small bounded measurable
+$G$. The variance profile is then
+\[
+ \tfrac12a_\theta(r_0+r_1)
+ +((b_0*a_1-b_1*a_0)*G)(\log n)+o(1).
+\]
+No characterization of arbitrary frequencies or sampling
+sequences is asserted here.
+\end{proof}
+
+\paragraph{Relation to the earlier note.}
+The earlier \href{https://requirebuzz.github.io/results/vertex-monotonicity/}{research note}
+studies the mean number of vertices. The assertions here concern
+second moments for bodies whose leading wet-part asymptotics agree.
+
+\medskip
+\noindent AI tools used: ChatGPT
+\end{document}
+

@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\title{Second-order minimum output entropy under fixed product marginals}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We minimize the entropy of a coordinatewise deterministic observation
+of random blocks with prescribed finite product marginals and unrestricted
+dependence between blocks. A reduction to couplings of empirical types
+gives a first-order mutual information formula, a second-order optimization
+over couplings of Gaussian type fluctuations, and a semidefinite
+criterion for the second-order term to vanish.
+\end{abstract}
+
+\section{Statement}
+Logarithms have base two. Fix finite alphabets \(\mathcal X_i\) and
+full-support probability vectors \(p_i\) for \(1\leq i\leq k\);
+letters of probability zero may be removed. Fix a function
+\(F:\prod_i\mathcal X_i\to\mathcal Z\), where \(\mathcal Z\) is
+its range. All input tuples are allowed.
+Let \(\Pi(\alpha)\) denote joint distributions with marginals
+\(\alpha=(\alpha_i)_i\); under each such distribution write
+\(Z=F(X_1,\ldots,X_k)\). Put
+\[
+ \ell_i(\alpha_i)=-\sum_x\alpha_i(x)\log p_i(x),\qquad
+ \Phi(\alpha)=\min_{\pi\in\Pi(\alpha)}
+      \max_i\{\ell_i(\alpha_i)-H_\pi(X_i\mid Z)\}.
+\]
+Let \(L_n\) be the minimum entropy of \(Z^n\), where
+\(Z_j=F(X_{1j},\dots,X_{kj})\) and each \(X_i^n\) has law
+\(p_i^{\otimes n}\). Write \(A_i^{(n)}\) for the empirical law of an
+independent sample of size \(n\) from \(p_i\), and \(\Pi_n\) for
+the set of couplings of these empirical-law distributions.
+
+\begin{theorem}
+With fixed alphabets, probabilities and observation map,
+\begin{equation}
+ L_n=n\min_{\kappa\in\Pi_n}\E_\kappa\Phi(\alpha)+O(\log(n+1)).
+ \label{eq:type}
+\end{equation}
+Let \(p=(p_i)_i\), \(E_i=\{w:\sum_x w_x=0\}\), and
+\(E=\bigoplus_i E_i\). Let \(\gamma_i\) be the centered Gaussian
+on \(E_i\) of covariance \(\Sigma_i=\operatorname{diag}(p_i)
+-p_ip_i^{\mathsf T}\). Then
+\begin{align}
+ L_n&=nR+\sqrt n\,B+o(\sqrt n), \label{eq:exp}\\
+ R&=\min_{\pi\in\Pi(p)}\max_i I_\pi(X_i;Z),\notag\\
+ B&=\min_{\kappa\in\Pi(\gamma_1,\ldots,\gamma_k)}
+                   \E_\kappa\Phi'(p;W).\notag
+\end{align}
+The derivative is the relative right directional derivative on \(E\).
+The Gaussian marginals need not be coupled jointly normally.
+Let \(S=\partial\Phi(p)\) in the relative space, and let the rows of
+\(D\) span \(S-S\). Then \(B\geq0\) and
+\begin{equation}
+ B=0\quad\Longleftrightarrow\quad
+ \exists\,\Gamma\succeq0\text{ on }E:
+ \quad \Gamma_{ii}=\Sigma_i,\quad D\Gamma D^{\mathsf T}=0.
+ \label{eq:sdp}
+\end{equation}
+\end{theorem}
+
+\section{Coupling empirical types}
+For an arbitrary block coupling let \(\tau\) be the joint type of all
+input tuples. The number of types is at most
+\((n+1)^{\prod_i|\mathcal X_i|}\), so \(H(\tau)=O(\log(n+1))\).
+Condition on \(\tau=t\) of positive probability, with marginal
+types \(\alpha_i\), and put
+\(d_i(t)=\KL(\mathcal L(X_i^n\mid\tau=t)\Vert p_i^{\otimes n})\).
+The reference self-information is constant on that type, giving
+\[
+ H(X_i^n\mid\tau=t)=n\ell_i(\alpha_i)-d_i(t),\qquad
+ \E d_i(\tau)=I(X_i^n;\tau)\leq H(\tau).
+\]
+Given \(Z^n,\tau=t\), the joint counts of \((X_i,Z)\) are fixed.
+The multinomial bound in each output-letter fiber gives
+\(H(X_i^n\mid Z^n,\tau=t)\leq nH_t(X_i\mid Z)\).
+Subtracting and taking the maximum over \(i\) yields
+\(H(Z^n\mid\tau=t)\geq n\Phi(\alpha)-\sum_i d_i(t)\).
+Averaging proves the lower bound in \eqref{eq:type}.
+
+For the converse, fix a coupling of marginal types and condition on
+a tuple \(\alpha\). Choose a minimizer for \(\Phi(\alpha)\).
+Round joint cell counts down, and make a list of the missing
+letters of each marginal, with their multiplicities. All lists have
+the same length, bounded by the number of joint cells. Insert one
+tuple per list position. This gives a joint type \(t\) with the
+prescribed margins, within \(O(1/n)\) in total variation of the
+minimizer. Since the alphabets are fixed, conditional entropy changes
+by \(O(\log(n+1)/n)\); apply the continuity bound for
+\(u\log u\) to the joint and marginal entropies separately.
+
+On the joint type class use the uniform law as reference. Let \(N_i\)
+be the size of the marginal type class and \(K_i\) the size of the
+support of \(X_i^n\) conditional on a reference output string \(z\).
+This conditional law is uniform: permutations preserving the fibers of
+\(z\) act transitively on the \(i\)-strings with the required joint
+counts, and at least one such string extends to a tuple of type \(t\).
+The \(K_i\) depend only on \(t\). The unconditional marginal is
+uniform by coordinate symmetry.
+
+Draw \(M\) independent reference output strings and mix their
+conditional joint laws with equal weights. A fixed marginal point is
+supported in a given conditional law with probability \(K_i/N_i\)
+and then has weight \(1/K_i\). Its mixed weight has variance at most
+\(1/(MK_iN_i)\). Cauchy--Schwarz bounds the expected total variation
+from the uniform target by
+\(\frac12\sqrt{N_i/(MK_i)}\). Take
+\[
+ M=\left\lceil (n+1)^4\max_i N_i/K_i\right\rceil.
+\]
+There is a list whose marginal total variations sum to
+\(O((n+1)^{-2})\).
+
+Repair that mixture by treating the marginals successively.
+For each marginal value with excess mass remove the excess from
+tuples containing that value. Removal cannot create an excess in
+another marginal, so the total removed mass \(e\) is at most the
+original sum of total variations. The remaining deficits each have
+mass \(e\). If \(e>0\), add their normalized product with weight
+\(e\). All input tuples are allowed, and the marginal type-class laws
+are now exactly uniform. A retention-or-repair flag bounds the
+output entropy by \(h_2(e)+(1-e)\log M+en\log|\mathcal Z|\),
+which is at most \(\log M+O(1)\).
+
+The multinomial formula and Stirling's estimate, including zero
+counts through \(0!=1\), give uniformly
+\[
+ \log(N_i/K_i)=
+ n[H(\alpha_i)-H_t(X_i\mid Z)]+O(\log(n+1)).
+\]
+Because \(H(\alpha_i)\leq\ell_i(\alpha_i)\), the repaired conditional
+output has entropy at most \(n\Phi(\alpha)+O(\log(n+1))\).
+Mix over the chosen coupling of marginal types, incurring only
+\(O(\log(n+1))\) entropy for the flag. The exact type-class marginals
+reconstitute the required product laws. Minimizing proves \eqref{eq:type}.
+
+\section{Second order}
+Conditional entropy is concave in the joint law, by concavity
+within output fibers. The maximum of the convex objectives
+\(\ell_i-H_\pi(X_i\mid Z)\) is convex, and the constraints on the
+marginals are linear. Mixing minimizing joint laws proves convexity
+of \(\Phi\). It is bounded on the product simplex and locally
+Lipschitz near the relative interior point \(p\). Since
+\(\ell_i(p_i)=H(p_i)\), we have \(\Phi(p)=R\).
+
+The directional difference quotients converge to the sublinear,
+Lipschitz function \(\Phi'(p;\cdot)\). Local Lipschitz continuity
+makes this convergence uniform on bounded sets of directions
+by a finite net argument. The scaled increment
+\(\sqrt n[\Phi(p+n^{-1/2}w)-\Phi(p)]\) is bounded by \(C\|w\|\)
+on its domain: near \(p\) use local Lipschitz continuity and
+outside a fixed neighborhood use boundedness. The derivative
+has the same bound. Let \(W_i^{(n)}=\sqrt n(A_i^{(n)}-p_i)\).
+The sum of their second moments is bounded independently of
+the coupling. Uniform first-moment tail control thus allows
+replacement of the increment by the directional derivative
+at a cost \(o(1)\) after scaling, uniformly over couplings.
+
+The multivariate central limit theorem for the indicator vectors
+gives \(W_i^{(n)}\Rightarrow\gamma_i\), including singular covariance.
+Bounded second moments allow marginal couplings converging in
+expected norm: partition a large ball into small cells with
+boundary of zero Gaussian mass, match common cell mass, and use
+the uniform first-moment tail bound. Transfer any joint coupling
+to the other marginals by applying these marginal transition laws
+independently conditional on the input vector. The Lipschitz
+objective changes by \(o(1)\) in either direction. The Gaussian
+minimum is attained by tightness and first-moment uniform integrability.
+Together with \eqref{eq:type} this proves \eqref{eq:exp}.
+
+\section{Zero second-order correction}
+The relative subdifferential \(S\) is nonempty and compact and
+\(\Phi'(p;w)=\max_{s\in S}s(w)\).
+Indeed subgradients are the linear functionals dominated by the
+directional derivative; the supporting functional at a given \(w\)
+extends from its span by the dominated Hahn--Banach theorem.
+Each fixed \(s\) has \(\E s(W)=0\) under any coupling, proving
+\(B\geq0\). If \(B=0\), use a minimizing coupling. The nonnegative
+difference \(\Phi'(p;W)-s(W)\) has expectation zero for each \(s\).
+Apply this to the finitely many endpoints of differences spanning
+the rows of \(D\). Then \(DW=0\) almost surely and the covariance
+\(\Gamma\) satisfies \eqref{eq:sdp}. Conversely, such a covariance
+gives a centered jointly Gaussian coupling with the required
+marginals and \(DW=0\) almost surely, even in the degenerate case.
+All elements of \(S\) agree on \(W\), so the objective is zero.
+
+\paragraph{Scope.}
+The proof is for fixed finite alphabets and unrestricted tuples.
+It does not give a second-order expansion on countable alphabets,
+a result for forbidden tuples, or a logarithmic remainder in
+\eqref{eq:exp}. The logarithmic error is in the type formula
+\eqref{eq:type}.
+
+\begin{thebibliography}{9}
+\bibitem{feller} W. Feller, \emph{An Introduction to Probability
+Theory and Its Applications}, vol. I, 3rd ed., Wiley, 1968.
+\bibitem{vdv} A. W. van der Vaart, \emph{Asymptotic Statistics},
+Cambridge University Press, 1998.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

@@ -1,0 +1,436 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Spec}{spec}
+\title{Joint limit sets for finite-quotient determinants}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prescribe joint subsequential limits of normalized finite-quotient
+log pseudodeterminants along a single cofinal normal chain. In every
+finitely generated residually finite large group, we choose countably
+many free tuples. For a signed sum from each tuple and an integer
+matrix polynomial with unimodular constant term, the possible joint
+limit sets are exactly the nonempty closed subsets of the product of
+the intervals from zero to the corresponding logarithmic
+Fuglede--Kadison determinant.
+\end{abstract}
+
+For a finite quotient $Q$, write $D_Q(W)$ for $|Q|^{-1}$ times the
+logarithm of the product of the nonzero singular values induced by
+$W$ on the regular representation. The empty product is one.
+Write $D_G$ for the logarithmic Fuglede--Kadison determinant with
+the group trace and unnormalized matrix trace. A chain is cofinal
+if it is eventually contained in every finite-index normal subgroup.
+The starting finite-quotient construction is discussed in \cite{start}.
+
+\begin{theorem}\label{main}
+Let $G$ be finitely generated and residually finite with a finite-index
+subgroup surjecting onto a nonabelian free group. Fix integers $d_i\ge2$.
+There are tuples $(X_{i,h})_{0\le h<d_i}$ which freely generate a free
+subgroup as one family. Put $T_i=\sum_h\epsilon_{i,h}X_{i,h}$ for
+arbitrary signs. Let $A_i(z)$ be square integer matrix polynomials with
+$|\det A_i(0)|=1$ and put $b_i=D_G(A_i(T_i))$. The possible cluster sets
+of $(D_{G/D}(A_i(T_i)))_{i\ge1}$ along cofinal descending normal chains
+are exactly the nonempty closed subsets of $\prod_i[0,b_i]$. The chain
+may be required to refine a prescribed finite quotient from the first
+stage. For one coordinate in $F(x,y)$ one may take $T=x+y$ itself.
+\end{theorem}
+
+\section{The endpoints}
+For a signed sum $T$ of $d$ free generators let
+\[
+U_d(r)=
+\begin{cases}
+\tfrac12\log\left[d^d\left((d-1)/(d^2-r^2)\right)^{d-1}\right],
+   &0<r<\sqrt d,\\
+\log r,&r\ge\sqrt d ,
+\end{cases}
+\qquad B_d(t)=t+U_d(e^{-t}).
+\]
+We first verify $D_G(r-T)=U_d(r)$. The self-adjointization $\mathcal H$
+is a weighted bipartite tree with colors $0,\ldots,d$ and weights
+$w_0=r,w_1=\dots=w_d=1$; contracting color zero gives the Cayley tree,
+and all phases can be gauged away. At $is$, $s>0$, write its diagonal
+resolvent as $-ig$ and the branch diagonal missing color $j$ as $-ih_j$.
+Schur complements give
+\[
+ g^{-1}=s+\sum_jw_j^2h_j,\qquad h_j^{-1}=g^{-1}-w_j^2h_j .
+\]
+The derivative of $\tfrac12\tau\log(s^2+\mathcal H^2)$ is $g$.
+The derivative of $-\log g-\tfrac12\sum_j\log(1+w_j^2h_j^2)$ is
+the same by these two identities; both expressions are $\log s+o(1)$
+at infinity. With $p_j=gw_j^2h_j$ we have $1-p_j=g/h_j$,
+$p_j(1-p_j)=g^2w_j^2$ and $\sum p_j=1-sg$. In particular $g\le1/2$.
+Write $p=p_1=\dots=p_d$. A positive limiting $p$ gives
+$p=(d-r^2)/(d^2-r^2)$ and $p_0=1-dp$. A zero limit forces $r^2\ge d$
+by $r^2=p_0(dp+sg)/(p(1-p))$. Thus the limit is unique. Substitution
+in $\log r+\frac12\log((1-p)^d/p_0)$ proves the claimed formula.
+The finiteness shows injectivity. The same applies to complex $r$ of
+the same modulus; the edge phase is removed on the tree.
+
+For $f(z)=\det A(z)$, Euclidean row and column operations over
+$\mathbb C[z]$ diagonalize $A$ by elementary polynomial operations.
+Evaluated at $T$, shears and permutations have Fuglede--Kadison
+determinant one in absolute value. The assertion for shears follows,
+for example, from the determinant derivative along the shear path
+whose logarithmic derivative has trace zero. Multiplicativity
+\cite{fk,dlh} and scalar factorization give
+\[
+ D_G(A(T))=\log|f(0)|+\sum_{\rho:f(\rho)=0} B_d(-\log|\rho|).
+ \tag{1}
+\]
+The roots are counted with multiplicity. The factorization also proves
+injectivity. These computations are valid in the ambient group since
+trace moments for operators supported on the subgroup are unchanged.
+Along a residual chain the singular-value measures converge weakly:
+fixed moments eventually agree and the supports are uniformly bounded.
+The normalized finite nullity $\kappa_Q$ tends to zero by injectivity.
+The upper bound by the integral of $\log\max(s,e^{-L})$ plus
+$L\kappa_Q$, followed by the limits in $Q$ and then $L$, proves the
+upper endpoint. The square of the unnormalized finite
+pseudodeterminant is the absolute value of the lowest nonzero
+coefficient of the integer Gram matrix's characteristic polynomial,
+so the lower bound is zero.
+
+\section{Finite clocks}
+Let $P_1,\ldots,P_d$ be right translations on a finite group $S$ of
+size $k$. Give each edge $b\mapsto P_i b$ in layer $j$ independent
+phase $\xi_{i,b,j}$ uniform on the $q$th roots of unity, with $6\mid q$.
+Put $C_j e_b=\sum_i\epsilon_i\xi_{i,b,j}e_{P_i b}$, and
+$P=C_{N-1}\cdots C_0$. Repeat a length-$N$ period $\ell$ times.
+Fourier transform across periods gives blocks $C(\zeta)$,
+$\zeta^\ell=1$. Block elimination gives
+\[
+ \det(I-z C(\zeta))=\det(I-z^N\zeta P).
+ \tag{2}
+\]
+Put $G_N(t)=(kN)^{-1}\E\sum_{\lambda\in\Spec P}
+\log^+(e^{Nt}|\lambda|)$, interpreting a zero eigenvalue as zero
+contribution. For a fixed finite list of matrix polynomials the
+average normalized log pseudodeterminants approach
+\[
+ \log|f(0)|+\sum_\rho G_N(-\log|\rho|)
+ \tag{3}
+\]
+along an unbounded choice of $\ell$. Indeed triangularizing $C(\zeta)$
+gives $\det A(C(\zeta))=\det f(C(\zeta))$. The factors from a root
+$\rho$ and eigenvalue $\lambda$ across blocks are $1-\zeta\alpha$ for
+$\alpha=\lambda/\rho^N$. Use a common sequence of $\ell$ for which
+$\alpha^{\ell-1}\to 1$ for the finitely many unit-circle values of
+$\alpha$, by recurrence on the finite-dimensional torus. When
+$\alpha\ne1$ is on that circle, $1-\alpha^\ell$ stays bounded away
+from zero. When $\alpha=1$ the product excluding $\zeta=1$ equals
+$\ell$ in modulus. Off the circle the full normalized log product
+tends to $\log^+|\alpha|$. Any singular block is eventually confined
+to $\zeta=1$, and its fixed actual log pseudodeterminant contributes
+$o(1)$; the other factors' corrections at this point do likewise.
+No multiplicativity of finite pseudodeterminants is used.
+
+\begin{lemma}\label{end}
+If the simple bipartite graph of $I,P_1,\dots,P_d$ has girth $g$,
+then at any fixed finite list of $t$ the initial values $G_N(t)$
+can be made arbitrarily close to $B_d(t)$ by taking $g$ large, then
+$N$ large, then $q$ large. For the fixed base and fixed $q$,
+$G_N(t)\to0$ as $N\to\infty$.
+\end{lemma}
+\begin{proof}
+For continuous circle phases, (2) and Jensen give
+$\log r+G_N(-\log r)=(kN)^{-1}\E\log|\det(rI-C)|$.
+Seam phases do not affect the law. One may independently phase
+the identity edges too, by absorbing their phases into the rows.
+The bipartite graph for $rI-C$ covers the base graph.
+For a simple bipartite graph with bounded degree and $v$ vertices
+on each side, write $Z$ for its phased determinant and $W$ for
+the sum of squared matching weights. Orthogonality gives
+$\E|Z|^2=W$; comparing the two-matching unions in the fourth moment,
+with at most $2v/g$ alternating cycles, gives
+$\E|Z|^4\le2^{2v/g}W^2$. Thus $\Pr(|Z|^2\ge W/2)\ge 2^{-2v/g}/4$.
+For $X=\log|Z|$, Jensen applied to a nonzero monomial gives
+integrability. The Doob differences from revealing phases are
+averages of $\log|a+b e^{i\theta}|-\log\max(|a|,|b|)$; these have
+upper bound $\log2$ and bounded conditional second moment from
+the uniform square integrability of the circle's logarithmic
+singularity. The upper-sided Taylor estimate thus gives
+$\E e^{u(X-\E X)}\le e^{Cvu^2}$ for $0\le u\le1$.
+Use the preceding positive-probability event with
+$u=\min(1,\sqrt{1/v+1/g})$ to get
+$\E X\ge\tfrac12\log W-O(v/\sqrt g+\sqrt v)$.
+
+For edge probabilities with sum one at each vertex, the
+multiaffine stable-polynomial capacity inequality of \cite[Theorem 1.1
+and Section 3.1]{aog} gives
+\[
+ W\ge\prod_e(w_e^2/p_e)^{p_e}(1-p_e)^{1-p_e}.
+\]
+Indeed apply it to the product on left vertices
+$\prod_u\sum_{e\ni u}w_e^2x_e$ and the product on right vertices
+$\prod_v\sum_{e\ni v}y_e$; the matched multilinear pairing is $W$.
+Weighted AM--GM estimates the two capacities with weights $p_e$.
+The factors $p_e^{p_e}(1-p_e)^{1-p_e}$ in the inequality give
+exactly the displayed bound. For $r<\sqrt d$ use the tree
+probabilities above, with $p_j(1-p_j)=\gamma^2w_j^2$.
+Their logarithmic bound per vertex pair is
+$\sum_j\log(1-p_j)-2\log\gamma=2U_d(r)$. For $r\ge\sqrt d$ use
+the identity matching alone. The opposite inequality up to
+$o_{g\to\infty}(1)$ follows uniformly in all phases from agreement
+of short self-adjointized trace moments with the tree, approximation
+of the truncated log by polynomials and then removal of truncation
+on the tree. At fixed length the log-positive spectral expression
+is continuous in the entries, so the discrete phases tend to the
+continuous estimate as $q\to\infty$.
+
+For the zero endpoint use sixth roots. Two nonzero Eisenstein-lattice
+summands can be combined by phase so that the resulting modulus is
+strictly less than the larger one, by minimizing the angle of the
+difference to at most $\pi/6$. If the result is zero and a nonzero
+result is needed, a neighboring sixth root keeps the modulus at the
+previous maximum. Hence one step can have support exactly
+$\bigcup_iP_iU$ without increasing maximal modulus. Support size
+is nondecreasing until it stops increasing; then all $P_iU$
+coincide, so each nonzero output has $d$ nonzero inputs. Allow
+cancellation in the last merger: the maximum modulus strictly
+drops. Its square is an integer. Thus each vector can be killed
+and then successive images of the basis can be killed without
+reviving earlier ones. A finite word of phase patterns kills the
+whole matrix. It has positive probability per independent block
+at fixed $q$, so $\Pr(P\ne0)\to0$, which yields the zero endpoint.
+\end{proof}
+
+\begin{lemma}\label{mesh}
+Fix the translations and finitely many $t$. Along multiples of
+$p=\ord(P_1)$,
+$|G_{N+p}(t)-G_N(t)|=O(N^{-1}+q^{-1})$ for large $N$,
+uniformly in $q,N$.
+\end{lemma}
+\begin{proof}
+Use moving coordinates so color one waits and the others are
+right translations of period $p$. Work in a component of the subgroup
+generated by the moving translations, of size $k$ in this proof.
+There is a multiple $L>0$ of $p$ such that any $s$-element subset
+moves to any other in $L$ steps without collisions. Single moves
+of a permutation into empty sites give a balanced directed graph
+on subsets, since every permutation cycle has the same numbers
+of 10 and 01 transitions. Each directed edge has a return path
+by balance. The undirected union is connected because edge
+transpositions of the connected underlying graph generate the
+symmetric group. Schedule the path by waiting for the proper
+times and pad with waiting at the end.
+
+For the product $D$ of these $L$ layers, each entry of $\bigwedge^sD$
+therefore has a monomial of coefficient modulus one encoding
+the disjoint paths. The monomial specifies the endpoint sets and
+each edge at every time, so it cannot recur or cancel. Thus for
+$\|W\|=1$, $\operatorname{tr}((\bigwedge^sD)W)$ is multiaffine
+with some coefficient of modulus at least $\binom{k}{s}^{-1}$.
+For such a polynomial $f$ in a fixed number of independent
+root-of-unity variables,
+$\Pr(|f|<e^{-a})\le C(e^{-ca}+q^{-1})$.
+Indeed split off the last variable as $A+zB$ and use induction
+at $e^{-a/2}$ for the side with the specified coefficient.
+On the complement, the possible arc has length $O(e^{-a/2})$,
+and counting equally spaced points adds $O(q^{-1})$.
+Integration gives $\E\min(V,\log^-|f|)=O(1+V/q)$.
+
+Write $P_N$ for the product on the component and set
+\[
+ F_N(t)=(kN)^{-1}\E\max_{0\le s\le k}
+       (\log\|\bigwedge^s P_N\|+sNt).
+\]
+The $s=0$ term is zero. Submultiplicativity gives
+$F_N\le F_{N-L}+O(N^{-1})$ and spectral radius gives $G_N\le F_N$.
+Condition on the first $N-L$ layers, whose product is $V_0$,
+and choose an $s$ maximizing the corresponding expression.
+For $s>0$ apply the preceding bound with
+$W=\bigwedge^s V_0/\|\bigwedge^s V_0\|$.
+The $s$th elementary symmetric function of the final eigenvalues
+is $\operatorname{tr}(\bigwedge^s(DV_0))$; its modulus is at
+most $\binom{k}{s}e^{-sNt}$ times the product of
+$\max(1,e^{Nt}|\lambda|)$. Since the available gain is at most
+$O(N)$, the loss, including a zero trace, may be clipped there.
+Consequently $G_N\ge F_{N-L}-O(N^{-1}+q^{-1})$.
+Adding $p$ layers gives $F_{N+p}\le F_N+O(N^{-1})$, while
+$F_N\le F_{N+p-L}+O(N^{-1})\le F_{N+p}+O(N^{-1}+q^{-1})$.
+Average over the components to conclude.
+\end{proof}
+For any one polynomial, sum $G_N$ over its roots in (3). This
+scalar sum starts near $b$, goes to zero, and has arbitrarily
+small successive jumps beyond a sufficiently large initial length.
+Its first passage below any positive target therefore realizes
+that target to any prescribed tolerance; use a late index for zero.
+A single large $q$ works for finitely many models, with independently
+chosen lengths.
+
+\section{Realizing independent clocks in a common quotient}
+Choose a finite-index normal subgroup $G_0$ and a split surjection
+$r:G_0\to F(a,b)$ with section $\sigma$ by lifting free generators.
+To get such a subgroup, take the normal core from the largeness
+hypothesis, pass to its finite-index image in the original free
+quotient, then map that free group onto $F(a,b)$. For coset
+representatives $g_\alpha$ including the identity, write
+$r_\alpha=r\circ\mathrm{Ad}_{g_\alpha}$ and
+$\theta_\alpha=r_\alpha\sigma$. Put $t=[a,b]$,
+$t_s=a^sta^{-s}$ and, for a sparse increasing sequence $l_i$,
+\[
+ w_i=[t,t_{l_i}],\qquad u=t_{-4}^2,\qquad
+ X_{i,h}=\sigma(u^hw_i u^{-h}).
+\]
+Indeed $b_s=a^sba^{-s}$ freely generate the kernel of the $a$ exponent,
+and $t_s=b_{s+1}b_s^{-1}$. The pairs for the relevant indices
+$0,-4,l_1,l_2,\ldots$ are disjoint, hence generate freely.
+A reduced product of powers of distinct $w_i$ retains a letter
+$t_{l_i}$ from each factor. Between consecutive runs with different
+conjugating powers, a nonzero power of $u$ prevents cancellation.
+This proves freedom of the family.
+
+Fix the finite initial segment through $i=m$ and a prescribed
+quotient $E$. Map $F$ onto the lamplighter group
+$(\mathbb Z/2)^{C_L}\rtimes C_L$, letting $a$ move and $b$ flip the
+current bit. Its kernel is $H$. Define $\eta_j:H\to\mathbb Z$
+to be the signed sum along a loop of $1-v_{r+l_j+1}$ on a positive
+$b$-edge at position $r$ in initial state $v$, zero on $a$-edges,
+and the negative of the original edge weight on reverse edges.
+Normalize its sign by $\eta_j(w_j)=1$.
+
+Here is the separation verification. For any fixed $\theta_\alpha$,
+put $z=\theta_\alpha(t)$, $h=\theta_\alpha(a)^{l_i}$,
+$y=hzh^{-1}$. Both $z,y$ act only by flipping bits. If $A$ is
+the $a$-exponent of $\theta_\alpha(a)$, their flip sets are
+within a fixed distance $D$ of $0$ and $Al_i$ respectively.
+Choose $D\ge1$ also bounding $|A|$ and the prefix displacements
+of all $\theta_\alpha(t)$ and $\theta_\alpha(a)$.
+Path sums are affine functions of the initial bits. If $b_z,b_y$
+are flip vectors, the commutator's sum is
+$I_z(v)-I_z(v+b_y)+I_y(v+b_z)-I_y(v)$.
+The outward and return portions of $I_y$ combine as
+$I_h(v)-I_h(v+b_y)$, depending only on the bits in the flip set
+of $y$. This disappears in the commutator if $A\ne0$, since
+the two flip sets are disjoint. The remaining cross-reading
+requires $|(l_j+1)-|A|l_i|\le2D$. If $A=0$, the relevant paths
+have bounded displacement and cannot read a changed bit at
+that offset. Take $l_1>10D$, $l_{i+1}>10D(l_i+1)$ and
+$L>20D(l_m+1)$. Then cross-reading is impossible for $i\ne j$,
+at any starting state. For $\theta_\alpha=\mathrm{id}$ and $i=j$,
+the unique interaction is between positions zero and $l_i+1$,
+giving the sign used for normalization. Also $\theta_\alpha(u)\in H$.
+Therefore for representatives $c$ of $F/H$,
+\[
+ \eta_j(c\theta_\alpha(u^hw_i u^{-h})c^{-1})
+ =\eta_j(c\theta_\alpha(w_i)c^{-1}),
+ \qquad
+ \eta_j(c\theta_\alpha(w_i)c^{-1})=0\quad(j\ne i).
+ \tag{4}
+\]
+
+In the Schreier graph mark the positive $b$-edge $e_*$ after the
+first $a$ of $t$ at the origin. Every $w_i$ crosses it positively
+once and never otherwise; $u$ avoids it. Choose a spanning tree
+which includes that first $a$-edge and excludes $e_*$ (there is
+another positive $b$-edge between the endpoints). The non-tree
+edge loops freely generate $H$. The path sum $\chi:H\to\mathbb Z$
+counting signed $b$ traversals at position $-3$ divided by two
+is integral because the bit returns to itself; $\chi(u)=1$ and
+$\chi(w_i)=0$.
+
+Choose a finite quotient $K$ of $F$ with fully invariant kernel,
+dominating the lamplighter map, the map to $E$ via $\sigma$,
+and $\chi\bmod d_i$ on $H$. It can also separate all nontrivial
+words of the selected free tuples up to any given finite length,
+so the corresponding bipartite graphs have the required girth.
+These requirements use the normal cores in $F$ for the maps on
+$H$ and residual finiteness for the finite word list. To make
+the kernel fully invariant, intersect the kernels of all maps
+to finite groups of order at most a sufficiently large bound;
+there are finitely many such kernels.
+
+For each $j$ put $M_j=(\mathbb Z/q)^{K\times C_{N_j}}$ and define
+$\rho_j:H\to M_j\rtimes(K\times C_{N_j\ell_j})$. Its position
+map is $(\bar z,\eta_j(z))$, acting on lamps by left translation
+after reducing the clock modulo $N_j$. Give just the basis loop
+of $e_*$ the unit lamp at the origin. Define
+$G_1=\bigcap_\alpha r_\alpha^{-1}(H)$ inside $G_0$, and take
+$D\le G_1$ to be the intersection of the kernel of $G_1\to E$
+and all kernels of $\rho_j\mathrm{Ad}_c r_\alpha$ for $j,\alpha,c$.
+Conjugation by $G$ permutes the $\alpha$ indices up to inner
+conjugation in $F$; that inner conjugation changes the $c$
+representative up to an inner conjugation in $H$, which preserves
+each kernel. This proves $G_1\triangleleft G$ and $D\triangleleft G$.
+The finite quotient $G/D$ dominates $E$ and every selected generator
+belongs to $G_1$ by (4).
+
+Restricting a finite regular representation to a subgroup only
+repeats the latter's regular representation. Thus we may calculate
+in the ambient product of $E$ and the lamp semidirect products,
+into which $G_1/D$ embeds. Fourier transform all lamps. For coordinate
+$i$ put $S_i=\langle\overline{u^hw_i u^{-h}}\rangle\le K$ and
+write $\Phi:K\to E$ for the map induced by $\sigma$; no surjectivity
+onto $E$ is assumed. The position set splits into left cosets of
+the image of the injective homomorphism
+\[
+ (b',l)\longmapsto
+ \left(\Phi(b'),
+ \left(\bar c\,\theta_\alpha(b')\,\bar c^{-1},
+ \eta_j(c\theta_\alpha(w_i)c^{-1})\,l\right)_{j,\alpha,c}\right),
+ \quad (b',l)\in S_i\times C_{N_i\ell_i}.
+ \tag{5}
+\]
+For $j\ne i$ the clock coefficient is zero; the principal component
+$(i,1,1)$ proves injectivity. A selected generator multiplies $b'$
+on the right by its image and advances $l$ by one. Its principal
+lamp is read at $(b'\bar u^h,l+h\eta_i(u)\bmod N_i)$, up to fixed
+translation by the coset representative. The marked-edge
+calculation gives exactly one such lamp: the initial $a$-edge
+is a tree edge; $u$ avoids the marked edge. Distinct colors $h$
+are distinguished by $\chi\bmod d_i$ and within the same color
+the positions $b',l\bmod N_i$ are distinct. Thus these phases
+are independent uniform roots of unity. Conditioning on all other
+characters only multiplies them by fixed phases periodic in $N_i$
+(and constant in time for $j\ne i$), preserving the law.
+This proves realization of each coordinate's marginal model,
+which is all that normalized regular-representation calculation
+requires.
+
+For the optional single coordinate $x+y$ on $F(x,y)$ use the
+simpler model with $K$ dominating $E$ and of high girth, position
+group $K\times C_{N\ell}$, and assign to $x,y$ separate color
+lamps at the origin. The lamp positions are indexed by
+$K\times C_N$ and by the two colors, so the same Fourier computation
+gives the desired independent phase law.
+
+\section{Cofinal chains}
+For a finite list of targets choose the common base $K$ and large
+initial lengths, then the common $q$, then the independent lengths
+$N_i$ from the small-jump argument, and finally $\ell_i$ by (3).
+A single quotient dominating $E$ thereby approximates all
+selected targets. It can be made arbitrarily large since the
+principal clock gives an element of order divisible by its length.
+In the countable product use the metric
+$\sum_i2^{-i}\min(1,|x_i-y_i|)$. Visit successive finite $1/j$-nets
+in the nonempty closed target set. At stage $s$ approximate the
+first $s$ coordinates of its current target to $1/s$ while
+dominating the previous quotient and the $s$th quotient from an
+enumeration of finite quotients. This enumeration exists by finite
+generation. The kernels are descending and cofinal, distance to
+the target tends to zero, and each target point is a subsequential
+limit. This proves Theorem~\ref{main}.
+
+\medskip
+
+
+\begin{thebibliography}{9}
+\bibitem{fk} B. Fuglede and R. V. Kadison, Determinant theory in finite factors, \emph{Annals of Mathematics} (2) \textbf{55} (1952), 520--530.
+\bibitem{dlh} P. de la Harpe, Fuglede--Kadison determinant: theme and variations, \emph{PNAS} \textbf{110} (2013), 15864--15877, \url{https://doi.org/10.1073/pnas.1202059110}.
+\bibitem{aog} N. Anari and S. Oveis Gharan, A generalization of permanent inequalities and applications in counting and optimization, \emph{Advances in Mathematics} \textbf{383} (2021), 107657, \url{https://doi.org/10.1016/j.aim.2021.107657}.
+\bibitem{start} requirebuzz, \emph{Finite-quotient determinant gap}, Mathematics Research Notes, first edition, \url{https://requirebuzz.github.io/results/finite-quotient-determinant-gap/}.
+\end{thebibliography}
+
+\medskip\noindent AI assistance was used.
+\end{document}
+

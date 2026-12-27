@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Fab}{\mathrm{ab}}
+\title{A logarithmically sparse nilpotent walk without cutoff}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct simple symmetric random walks on finite groups of nilpotency
+class two for which the product condition holds but total-variation cutoff
+fails. The degrees are of order $\log |G_{\Fab}|$, and the generators remain
+distinct in the abelianization, where the projected walks do exhibit cutoff.
+The lower limit of the ratio of the $1/4$ and $3/4$ mixing times is at least
+$9/8$. The construction disproves the sufficient direction of
+Hermon--Huang--Salez, Conjecture~1, in the stated logarithmic regime.
+\end{abstract}
+
+Let $t(\varepsilon)$ denote the mixing time at total-variation threshold
+$\varepsilon$, and let $\gamma$ be the spectral gap of the rate-one
+continuous-time walk. Transitivity makes the starting vertex immaterial.
+\begin{theorem}
+There are finite groups $G_r$ of nilpotency class two, with orders tending to
+infinity, and inverse-closed generating sets of sizes
+$d_r\asymp\log |(G_r)_{\Fab}|$, projecting injectively to nonidentity elements of
+$(G_r)_{\Fab}$, such that $\gamma_r t_r(1/4)\to\infty$ and
+\[
+\liminf_{r\to\infty}\frac{t_r(1/4)}{t_r(3/4)}\ge \frac98.
+\]
+The walks projected to the abelianization have total-variation cutoff.
+\end{theorem}
+
+\paragraph{Group and generators.}
+Write $q=2^{\lceil(\log_2 r)/10\rceil}$, $F=\mathbb F_q$, $V=F^{20}$, and set
+$G_r=H^r$, where $H=F\times V\times V$ with multiplication
+\[
+(x,a,c)(y,b,d)=(x+y,a+b,c+d+xb).
+\]
+Bilinearity gives associativity and the identity is $(0,0,0)$; inverses
+follow by solving the coordinate equations. The commutators have last
+coordinate $xb-ya$, which ranges over $V$; their other coordinates are zero.
+Thus $H$ has class two and $|(G_r)_{\Fab}|=q^{21r}$.
+
+Put $m=\lceil 1000\log r\rceil$, $M=\lceil C\log r\rceil$, with $C\ge1000$
+a fixed constant to be chosen. Choose sets $S\subset F\setminus\{0\}$
+and $U\subset V\setminus\{0\}$ of sizes $m,M$ with the absolute average
+of every nontrivial additive character at most $1/10$.
+For independent uniform samples the exceptional probabilities per character
+are at most $2e^{-m/200}$ and $2e^{-M/200}$ by Hoeffding's inequality;
+multiplying by $q$ and $q^{20}$ still gives $o(1)$.
+The chance of a zero or a repeat is
+$O(m^2/q+M^2/q^{20})=o(1)$. These properties also force the sets to span
+the corresponding additive groups, since a proper subgroup has a
+nontrivial character trivial on it.
+
+Choose $\eta\in(0,1/2)$ so that
+$1000[-\eta\log\eta-(1-\eta)\log(1-\eta)]<1/10$.
+In characteristic two, sums of at most $\lfloor\eta m\rfloor$
+elements of $S$, even allowing repetition, belong to a set of size
+at most $\sum_{j\le\lfloor\eta m\rfloor}\binom{m}{j}$.
+The binomial entropy bound makes this $o(q)$, so choose distinct
+$b_1,\ldots,b_{1000}$ outside this set.
+
+In each block use the local generators $(s,0,0)$ for $s\in S$ and $(0,u,0)$
+for $u\in U$. Also use 1000 common generators, the $j$th of which adds $b_j$
+to every $x$ coordinate by right multiplication. All generators are
+nonidentity involutions, distinct even after projection (for $r>1$).
+The local generators generate their blocks, including the center by
+commutation. The total number is $d_r=r(m+M)+1000$.
+For the rest of the proof run independent rate-one clocks for the
+generators: time $s$ then means time $sd_r$ in the rate-one walk.
+
+\paragraph{Spectral gap.}
+On $H$, let $P_X$ and $P_A$ be right averages over the full pure-$x$
+and pure-$a$ subgroups. The Fourier bounds on the corresponding cosets
+show that the negative local generator is at least
+$0.9m[(I-P_X)+(I-P_A)]$ as a quadratic form.
+The operator $P_AP_XP_A$ is right averaging by the law of
+$(x,a_1+a_2,xa_2)$ for independent uniform $x,a_1,a_2$.
+Given $x\ne0$, the last two coordinates are jointly uniform. Hence the
+law differs from uniform in $\ell^1$ by at most $2/q$. On mean-zero $f$,
+contraction and the triangle inequality give
+\[
+ (1-2/q)\|f\|_2
+ \le \|(I-P_AP_XP_A)f\|_2
+ \le 2\|(I-P_A)f\|_2+\|(I-P_X)f\|_2.
+\]
+Squaring bounds the local gap below by $0.9m(1-2/q)^2/5$.
+Gaps tensorize for sums of independent generators, and the common
+generators add a nonnegative Dirichlet form. Thus $\gamma_r d_r\gtrsim m$.
+
+\paragraph{Late-time lower bound.}
+Let $s_0=0.0008$ and $s_1=0.0009$. No common jump occurs by $s_1$ with
+probability $e^{-0.9}$. Given this event, each block independently has
+no local $x$ jump with probability $e^{-ms_1}=r^{-0.9+o(1)}$, and with
+probability $1-o(1)$ at least one such block exists. Its $c$ coordinate
+stays zero from the identity: a right $a$ jump adds $xu$ to $c$.
+Under stationarity the probability of any $c$ being zero is at most
+$r/q^{20}=O(r^{-1})$. Therefore the distance at $s_1d_r$ is at least
+$e^{-0.9}-o(1)>1/4$ for large $r$.
+
+\paragraph{Early-time upper bound.}
+With probability $p=0.72e^{-0.8}$ exactly one common jump occurs by $s_0$,
+in the middle 90 percent of the interval. Condition on its time $\tau$
+and its generator. Each terminal $x$ is an independent local walk
+translated by the corresponding $b_j$. The joint chi-square distance
+to uniform is at most $\exp(r(q-1)e^{-1.8ms_0})-1=o(1)$, by Parseval
+and multiplication of $1+\chi^2$ for independent coordinates.
+
+Fix $\delta<0.05s_0$ small enough that $2e\delta<\eta$ and
+$1000\eta\log(\eta/(2e\delta))>2$.
+If a block spends less than $\delta$ away from some point, it visits
+that same point in both the $\delta$ window before $\tau$ and the
+$\delta$ window after $\tau$. Returning across the common jump forces
+the local increments in the combined window to sum to $b_j$ between
+those visits, and hence requires at least $\eta m$ local jumps.
+A Poisson variable of mean $2m\delta$ exceeds this threshold with
+probability at most $(2e\delta/\eta)^{\eta m}$. By a union bound over the
+$r$ blocks, with probability $1-o(1)$ each block spends at least
+$\delta$ away from every single point. No union over points is needed.
+
+Condition now on the entire vector of $x$ paths. The clocks for $a$
+jumps are independent, and a jump by $u$ adds $(u,x(t)u)$ to $(a,c)$.
+An additive character of $(a,c)$ indexed by $(v,w)\ne(0,0)$ has
+conditional mean
+\[
+\exp\!\left(\int_0^{s_0}\sum_{u\in U}
+   [(-1)^{\operatorname{Tr}_{F/\mathbb F_2}((v+x(t)w)\cdot u)}-1]\,dt\right).
+\]
+The coefficient $v+x(t)w$ can vanish at at most one value of $x(t)$.
+On the good path event the displayed mean is at most $e^{-0.9M\delta}$,
+by the choice of $U$. Conditional independence and Parseval thus bound
+the joint $(a,c)$ chi-square distance to uniform by
+$\exp(r(q^{40}-1)e^{-1.8M\delta})-1=o(1)$ for fixed $C$ with
+$1.8C\delta>6$. Integrating the conditional total-variation error allows
+us to replace $(a,c)$ by an independent uniform vector at cost $o(1)$,
+including the bad path probability. The terminal $x$ estimate is applied
+to its original marginal, without conditioning on the good path event.
+All errors are uniform in $\tau$ and the common generator.
+
+The unconditional distance at $s_0d_r$ is therefore at most
+$1-p+o(1)<3/4$ for large $r$. Together with the late-time bound this
+gives the ratio $s_1/s_0=9/8$, and the gap bound gives the product
+condition. In particular, cutoff fails.
+
+\paragraph{The projected walk.}
+After projection the $a$ coordinates have independent local increments,
+and the $x$ coordinates are independent local walks translated by a
+common displacement given the common clock history. At $s_0$, the
+$x$ chi-square bound above holds for every such history, and the
+$a$ chi-square bound is $\exp(r(q^{20}-1)e^{-1.8Ms_0})-1=o(1)$.
+For a lower bound at $s=10^{-4}$, fix a nontrivial additive character of
+$F$. Its values on the $r$ local $x$ coordinates have expectation at least
+$e^{-1.1ms}=r^{-0.11+o(1)}$ and are independent. Common jumps multiply
+every character value by the same sign. The absolute value of their sum
+exceeds $\frac12 r e^{-1.1ms}$ with probability $1-o(1)$ by Chebyshev's
+inequality; under stationarity it exceeds that threshold with probability
+$o(1)$ by the same inequality. The projected gap is at least $\gamma_r$
+by restriction to functions on the quotient. This proves the projected
+product condition. Its least positive rate under rate-one normalization
+is $1/d_r$, by injectivity. Corollary~2 of \cite{BHS} now gives cutoff
+on the abelianization.
+
+\paragraph{Scope.}
+The example meets the hypotheses of \cite[Conjecture 1]{HHS}. It does not
+contradict the sufficient reduction hypothesis (DC) there: the projected
+support size is $d_r\asymp\log |(G_r)_{\Fab}|$, and the maximum in (DC) is
+at least $\log\log |G_r|$, which diverges.
+
+\begin{thebibliography}{9}
+\bibitem{HHS} J. Hermon, X. Huang, and J. Salez,
+\href{https://arxiv.org/abs/2610.35561}{arXiv:2610.35561v1}, Conjecture 1.
+\bibitem{BHS} G. Blachar, J. Hermon, and J. Salez,
+\emph{Cutoff on abelian groups}, \href{https://arxiv.org/abs/2611.23180}{arXiv:2611.23180v1}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+
