@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Logarithmic Determinants of Haar Pencils and the Deformed Single Ring Law}
+\author{Requirebuzz}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+We compare the empirical spectrum of a complex Haar pencil with the Brown measure of its free amplification, with error proportional to the sum of logarithms of the Haar block sizes divided by the matrix size. No coefficient norm bound is needed. The proof combines a polynomial negative-moment bound with a real-stable coefficient capacity and Haar regularization. For a deterministic deformation plus a biunitarily invariant matrix, weak convergence of the shifted singular-value laws and a nonzero limiting perturbation law imply almost-sure spectral convergence, without an upper logarithmic moment assumption. When the perturbation law instead collapses to zero, we characterize Brown-measure recovery under individual singular-value budgets. For equal-length Jordan blocks this gives an exact rank threshold in terms of the maximal mass of an open unit disk under the limiting center law.
+\end{abstract}
+
+\section{Finite Haar pencils}
+Write \(\mu_X\) for the empirical eigenvalue law of a matrix and \(\mu_x\) for the Brown measure of a bounded element of a finite tracial von Neumann algebra. The potential convention is \(L_x(z)=\tau\log|z-x|\), with \(\mu_x=\Delta L_x/(2\pi)\); the analogous matrix identity follows from the logarithmic fundamental solution. We use \(e_k\) for the elementary symmetric functions, \(H(p)=-p\log p-(1-p)\log(1-p)\), with \(0\log0=0\), and \(s_i^\downarrow\) for decreasing singular values.
+
+\begin{theorem}\label{thm:M}
+Let \(A,B_j,C_j\) be deterministic, of sizes \(N\times N,N\times n_j,n_j\times N\), respectively, and let \(U_j\) be independent Haar in \(U(n_j)\). Put \(X=A+\sum_jB_jU_jC_j\). Form \(X_h\) by amplifying deterministic coefficients by \(\otimes I_h\) and replacing each \(U_j\) by independent Haar in \(U(hn_j)\). The expected normalized \(*\)-moments converge to those of a bounded tracial element \(x\). For \(L=\sum_j\log(n_j+1)\), each fixed \(\phi\in C_c^2(\mathbb C)\), and \(t\ge0\), outside an event of probability at most \(2e^{-ct}\),
+\[
+ \left|\int\phi\,d(\mu_X-\mu_x)\right|
+ \le \frac{(CL+t)\|\Delta\phi\|_1}{2\pi N}.
+\]
+The constants are absolute. At each fixed \(z\) where \(L_x(z)\) is finite the corresponding potential error is at most \((CL+t)/N\) with the same form of tail. If all \(n_j=N\), the model is \(A+\sum_jB_ju_jC_j\), where the \(u_j\) are free Haar unitaries free from the coefficient algebra.
+\end{theorem}
+
+\begin{lemma}\label{lem:negative}
+For \(U\) Haar in \(U(n)\), \(F=\det(A+BUC)\) with fixed compatible coefficients, and \(Z=\E|F|^2>0\), there are absolute \(\alpha=1/8\) and \(C_0\) with
+\[
+ \E (|F|^2/Z)^{-\alpha}\le (n+1)^{C_0}.
+\]
+\end{lemma}
+\begin{proof}
+If \(A\) is invertible, Sylvester's determinant identity and singular-value decomposition reduce the expression, up to a nonzero constant, to \(\det(I+UD)\) with \(D=\diag(d_1,\ldots,d_n)\ge0\). The singular case follows by perturbing \(A\) to invertible matrices, using continuity of \(Z\) and Fatou. We induct on \(n\), having already established the singular-case extension at lower dimensions. Dimension zero is constant.
+
+The principal-minor expansion and orthogonality under independent row and column phase rotations give \(Z=\sum_I d_I^2/\binom n{|I|}\), where \(d_I=\prod_{j\in I}d_j\). Normalize these weights to make \(I\) random and let \(K=|I|\). Condition on column \(i\), denoting it by \(x=Ue_i\). The other columns form a uniform orthonormal basis of \(x^\perp\), and the wedge of \(k\) prescribed columns has mean rank-one projection \(I_{\wedge^k x^\perp}/\binom{n-1}k\). This follows from invariance under unitary changes of basis; phase rotations and permutations in that basis force its matrix to be scalar, with trace one. The conditional second moment of the minor indexed by \(I\) is
+\[
+ \begin{cases}
+ (1-\|x_I\|^2)/\binom{n-1}K,&i\notin I,\\
+ \|x_I\|^2/\binom{n-1}{K-1},&i\in I .
+ \end{cases}
+\]
+Indeed the squared projection of the basis wedge \(e_I\) onto \(\wedge^K x^\perp\) is \(1-\|\iota_x e_I\|^2=1-\|x_I\|^2\); in the second case the minor contains the prescribed column and the complementary wedge is paired with \(\iota_x e_I\). Column phases leave cross terms only between \(J\) and \(J\cup\{i\}\) with \(i\notin J\). Their pairing is between \(e_J\) and \(\iota_x e_{J\cup\{i\}}\), divided by \(\binom{n-1}{|J|}\), since the contracted wedge lies in \(\wedge^{|J|}x^\perp\). Its \(e_J\) component is \(x_i\) up to conjugation and the wedge signs, which cancel with the placement of column \(i\). Thus
+\[
+ Y_i:=\E(|F|^2\mid x)/Z=\sum_l c_l|x_l|^2+2\operatorname{Re}(b x_i),
+ \quad
+ c_l=\E_I\left[\frac{n\,1_{\{i,l\notin I\}}}{n-K}
+              +\frac{n\,1_{\{i,l\in I\}}}{K}\right],
+\]
+where nonapplicable summands are zero. In particular \(\sum_l c_l=n\), each \(c_l\le c_i\), and the average over \(i\) of \(c_i\) is at most \(2\) (equal to two for each fixed \(0<K<n\), and one at the endpoints). Choose \(i\) with \(c_i\le2\). Nonnegativity at the phase multiples of \(e_i\) gives \(2|b|\le c_i\). Spherical second moments now give \(\E Y_i=1\), \(0\le Y_i\le4\), and \(\E(Y_i-1)^2=O(n^{-1})\): use \(\E|x_l|^2|x_j|^2=(1+1_{l=j})/(n(n+1))\) for the quadratic part and \(\E|x_i|^2=1/n\).
+
+A uniform global phase makes \(Y_i=L_x(1+r\cos\theta)\), where \(L_x=\sum_l c_l|x_l|^2\) and \(0\le r\le1\) by nonnegativity. For \(0<\gamma<1/2\) the phase average of the negative \(\gamma\)-moment is bounded by \(C_\gamma L_x^{-\gamma}\): on the negative-cosine half-circle bound below by \(1+\cos\theta\), which has a quadratic zero. Jensen with weights \(c_l/n\), together with the beta law of \(|x_l|^2\), bounds \(\E L_x^{-\gamma}\) uniformly in \(n\) (for \(n=1\), the coordinate has magnitude one). Furthermore \(\Prob(Y_i<1/2)\le C e^{-cn}\). To see this, write \(x=g/\|g\|\) with independent standard complex Gaussian coordinates. The sums \(\sum |g_l|^2\) and \(\sum c_l|g_l|^2\) are exponentially concentrated about \(n\) by the exponential moment of \(|g_l|^2\) with \(0\le c_l\le2\); this gives \(\Prob(L_x<3/4)\le C e^{-cn}\). The beta law gives the same bound for \(|x_i|>1/8\), with the threshold equality irrelevant. On \(Y_i\ge1/2\), Taylor's theorem bounds \(Y_i^{-\alpha}\) above by \(1-\alpha(Y_i-1)+C(Y_i-1)^2\). On the complement, Cauchy--Schwarz uses the uniform \(2\alpha\)-moment and the exponential probability. Consequently \(\E Y_i^{-\alpha}\le1+C/n\).
+
+Given \(x\), the remaining random basis is an independent Haar coordinate matrix of size \(n-1\) in a chosen basis of \(x^\perp\), and the determinant is again of the same affine form. Also \(Y_i>0\) almost surely by the phase estimate. Conditional induction multiplies the bound by \(1+C/n\), so the product over all dimensions is bounded by \((n+1)^{C_0}\) after adjusting the constant.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+For the determinant of a pencil with several independent complex Haar blocks, let \(Z=\E|F|^2>0\). With absolute constants,
+\[
+ \Prob\{|\log|F|^2-\log Z|>C L+t\}\le 2e^{-ct}.
+\]
+\end{lemma}
+\begin{proof}
+The product of the factors in Lemma~\ref{lem:negative} bounds the normalized negative moment. For the induction split the variables into one block \(x\) and all others \(y\) and put \(Z_x=\E_y|F(x,y)|^2\). First apply Lemma~\ref{lem:negative} pointwise to the \(x\) section. The remaining factor is the mean negative moment of \(\E_x|F(x,y)|^2/Z\) over \(y\), bounded by Jensen applied to
+\[
+ \E_x|F(x,y)|^2/Z
+ =\int (|F(x,y)|^2/Z_x)(Z_x/Z)\,dP(x).
+\]
+The zero sections carry no weight. For almost all \(y\) the left side is positive: for each \(x\) with \(Z_x>0\) the inductive estimate implies positivity almost surely in \(y\), and Fubini applies to the probability measure of weight \(Z_x/Z\). The inductive bound for each such \(x\) gives the result. The logarithmic negative tail now follows by Markov, and the positive tail follows from \(\E |F|^2/Z=1\).
+\end{proof}
+
+
+\subsection{Coefficient capacity and amplification}
+Let \(Y_h\) be the amplified pencil, now with constant term an arbitrary deterministic \(A\), and \(Z_h=\E|\det Y_h|^2\). The following exact limit controls the passage to free probability. Let \(K=\sum n_j\), form \(B\) and \(C\) by horizontal and vertical concatenation, and set
+\[
+ T=\binom{A}{C},\qquad W=\binom{B}{0},\qquad E=\binom{0}{I_K},
+ \qquad
+ P(x,y)=[s^N]\det(sTT^*+WXW^*+EYE^*),
+\]
+where \(X,Y\) are diagonal with entries \(x_j,y_j\) repeated \(n_j\) times. If \(a_{\mathbf k}\) is the coefficient of \(\prod_j x_j^{k_j}y_j^{n_j-k_j}\), then
+\[
+ Z_1=\sum_{\mathbf k}\frac{a_{\mathbf k}}{\prod_j\binom{n_j}{k_j}}.
+ \tag{1}\label{eq:coeff}
+\]
+Indeed, Cauchy--Binet forces all columns of \(T\), and if the chosen \(W\) columns are indexed by \(I\) and the \(E\) columns by \(J^c\), the squared minor is
+\(
+ |\det\bigl(\begin{smallmatrix}A&B_{:,I}\\ C_{J,:}&0\end{smallmatrix}\bigr)|^2.
+\)
+When \(A\) is invertible the Schur complement yields \(P=|\det A|^2\det(Y+MXM^*)\) with \(M=CA^{-1}B\). Sylvester followed by principal-minor expansion gives \(\det(I+\diag(U_j)M)\) for the determinant divided by \(\det A\). Cauchy--Binet expands its minors into products of minors of each Haar block and minors of \(M\). Independent left and right phases make terms with different row or column index sets orthogonal. For a \(k_j\)-minor its squared mean is \(1/\binom{n_j}{k_j}\), by column orthonormality and row permutations. This proves \eqref{eq:coeff} and continuity extends it to singular \(A\).
+
+For \(p\in[0,1]^m\) set \(Q_p(t)=P((p_jt_j),((1-p_j)t_j))\) and put
+\[
+ C_p=[t^{\mathbf n}]Q_p,\quad R_p=\inf_{t_j>0}Q_p(t)/t^{\mathbf n},
+ \qquad R=\max_{p\in[0,1]^m}R_p.
+\]
+These capacities depend upper semicontinuously jointly on coefficients and \(p\) as an infimum of continuous functions, so the maximum exists and is upper semicontinuous in the coefficients. Binomial probabilities are at most one, and their uniform \(p_j\)-integrals are \(1/(n_j+1)\), by the beta integral. Thus \(\sup C_p\le Z_1\le \prod_j(n_j+1)\sup C_p\).
+
+The determinant of a linear combination of positive semidefinite matrices is nonzero when all variables are in the upper half-plane, unless the summands have common kernel and the polynomial is zero: this follows by taking its imaginary part. Extracting \(s^N\) via derivative and evaluation at zero preserves real stability (Gauss--Lucas and Hurwitz); identifying and scaling the remaining variables to get \(Q_p\), including zero weights by limits, preserves this property as well. Each polynomial also has nonnegative coefficients. With the other variables fixed positive, each one-variable polynomial therefore has only nonpositive real roots. Its coefficients are log-concave without internal zeros, so there exists a scaling making the specified term largest if its exponent is interior to the support; choose the scale between the neighboring coefficient ratios. At support endpoints take the corresponding scale limit, and outside the support both the coefficient and the capacity are zero. For degree at most \(2n_j\) this proves that the specified coefficient is at least \(1/(2n_j+1)\) times the one-variable capacity. Divide by the remaining powers, take the infimum over the remaining variables, and extract each coefficient successively, preserving stability. This yields
+\[
+ R_p/\prod_j(2n_j+1)\le C_p\le R_p.
+\]
+Under amplification the determinant before extracting \(s^{hN}\) is the \(h\)-th power of the original determinant (simultaneously reorder tensor coordinates). Its degree in \(s\) is at most \(N\) before taking the power, so the extracted polynomial is \(P^h\). Its capacity is \(R_p^h\). The preceding bounds give
+\[
+  R^h\big/\prod_j(2hn_j+1)\le Z_h\le R^h\prod_j(hn_j+1),
+ \qquad Z_h^{1/h}\longrightarrow R. \tag{2}\label{eq:ampl}
+\]
+
+\subsection{Passage to the tracial determinant}
+Expected normalized \(*\)-moments of \(Y_h\) converge. For each fixed word, unitary Weingarten integration \cite{CS} in each independent block expresses its expected trace as a bounded rational function of \(h\) for all sufficiently large \(h\). Indeed it is a finite sum over permutations with rational Weingarten coefficients, and equalities on the amplified coordinates each contribute a power of \(h\) after summation. Boundedness follows from \(\|A\|+\sum_j\|B_j\|\|C_j\|\). Thus each word has a limit; positivity, traciality, and the same norm bound give a bounded limit \(y\) by the tracial GNS construction. Continuous functions of \(|Y_h|\) converge in averaged normalized trace by polynomial approximation. When all sizes agree, asymptotic freeness \cite{CM} identifies \(y\) as in Theorem~\ref{thm:M}.
+
+We show \(2N\tau\log|y|=\log R\), allowing \(-\infty\). For \(R>0\), integrating Lemma~\ref{lem:tail} and using \eqref{eq:ampl} gives
+\(
+ \E\log|\det Y_h|^2/(hN)\to\log R/N.
+\)
+Majorizing \(\log s^2\) by \(\log(s^2+\eta^2)\), taking \(h\to\infty\) and then \(\eta\downarrow0\) proves \(\log R/N\le2\tau\log|y|\); the inequality is automatic if \(R=0\).
+
+For the converse let \(W_d\) be independent Haar in \(U(d)\), \(d=hN\). For each fixed \(d\times d\) matrix \(H_0\), the one-block minor identity gives
+\[
+ \E_{W_d}|\det(H_0+\varepsilon W_d)|^2
+ =\sum_{k=0}^d\frac{\varepsilon^{2k}e_{d-k}(H_0^*H_0)}{\binom dk}
+ \ge \frac{\det(H_0^*H_0+\eta^2 I)}{(1+\eta^2/\varepsilon^2)^d}.
+ \tag{3}\label{eq:reg}
+\]
+The inequality is termwise by the binomial expansion of the denominator. With \(H_0=Y_h\), take expectations and Jensen for the logarithm. Apply \eqref{eq:ampl} to the pencil with the additional block, of capacity \(R(\varepsilon)\), and take \(h\to\infty\). It follows that
+\[
+ \tau\log(y^*y+\eta^2 I)
+ \le \log R(\varepsilon)/N+\log(1+\eta^2/\varepsilon^2).
+\]
+Let \(\eta\downarrow0\) first. Upper semicontinuity in the coefficient of the extra block gives \(\limsup_{\varepsilon\downarrow0}R(\varepsilon)\le R(0)=R\); equality at zero follows also because the entire sequence \(Z_h\) is unchanged there. This proves the converse, including \(R=0\).
+
+Apply this comparison with constant coefficient \(zI-A\). From \eqref{eq:ampl} at \(h=1\), \(\log Z_1-\log R\) has absolute value at most \(C L\) if \(R>0\). If \(R=0\), \(Z_1=0\) also. When \(zI-A\) is invertible, the constant term in the minor expansion is nonzero and orthogonal to the others, so the latter degeneracy occurs at most on a finite set of \(z\)'s. Lemma~\ref{lem:tail} proves the pointwise bound of Theorem~\ref{thm:M}. In particular, writing \(E(z)\) for absolute potential error, integration of that bound gives \(\E e^{c' N E(z)}\le C'e^{C'L}\) almost everywhere. Jensen and Tonelli establish the same bound for the average of \(E(z)\) against \(|\Delta\phi|\,d^2z/\|\Delta\phi\|_1\), or against normalized area on any disk. The potential identity and a further Markov bound give Theorem~\ref{thm:M}. In particular the test-function statement is not simultaneous over all \(\phi\). Testing with \(\phi((z-z_N)/r_N)\) leaves \(\|\Delta\phi\|_1\) unchanged; for a fixed number of size-\(N\) blocks the area-normalized error goes to zero with high probability when \(Nr_N^2/\log N\to\infty\). The comparison measure still depends on \(N\).
+
+\section{Deformed single ring limits}
+Let \(A_n,D_n\) be deterministic \(n\times n\) matrices, \(D_n\) nonnegative diagonal, and \(U_n,V_n\) independent complex Haar for each \(n\), without requirements across \(n\). Write \(X_n=A_n+U_nD_nV_n^*\), and \(\xi_i(z)=s_i^\downarrow(zI-A_n)\), \(d_i=s_i^\downarrow(D_n)\). Independent Haar absorption of the singular vectors and the two-sided minor formula give
+\[
+ Z_n(z)=\E|\det(zI-X_n)|^2
+ =\sum_{k=0}^n\frac{e_{n-k}(\xi(z)^2)e_k(d^2)}{\binom nk^2}.
+ \tag{4}\label{eq:2nd}
+\]
+For completeness, after diagonalizing \(zI-A_n\), expand the determinant by principal minors of \(U_nD_nV_n^*\). Different index sets are orthogonal under row phases, and Cauchy--Binet gives each squared \(k\)-minor expectation \(e_k(d^2)/\binom nk^2\) by the two independent Haar factors. The remaining diagonal factors sum to \(e_{n-k}(\xi(z)^2)\). This is the constant term of the asymmetric additive convolution \cite[Theorem 1.8]{MSS}.
+
+The block determinant
+\[
+ \det\begin{pmatrix}zI-A_n&U_nD_n\\ V_n^*&I\end{pmatrix}
+ =\det(zI-X_n)
+\]
+is a two-block pencil. Thus the logarithmic tail applies to \((2n)^{-1}\log Z_n(z)\) versus the empirical potential with \(L=2\log(n+1)\). For the Brown comparison use \(x_n=A_n+uD_nv^*\) with free Haar \(u,v\), free from the full coefficient algebra. The capacity proof for the block determinant, followed by the regularization argument applied to \(zI-X_{n,h}\) itself with the extra \(hn\)-dimensional Haar inserted in the top-left block, gives
+\[
+ |L_{x_n}(z)-(2n)^{-1}\log Z_n(z)|\le C\log(n+1)/n
+ \quad\text{for a.e. }z.
+ \tag{5}\label{eq:deformcomp}
+\]
+In fact the argument for the tracial determinant only uses the moments of the matrix inside the determinant, not those of its linearization, and used dimension \(hn\) here. The variable \(uD_nv^*=(uD_nu^*)(uv^*)\) is \(R\)-diagonal and free from the coefficient algebra: \(uv^*\) is a free Haar generator free from \(u\) and the coefficients, and \(uD_nu^*\) is free from the coefficients by the centered-word criterion for freeness. Thus its absolute-value law is that of \(D_n\).
+
+The pointwise high-probability order need not be smaller. Take \(z=0\), \(A_n=\diag(0,1,\ldots,1)\), \(D_n=\diag(1,0,\ldots,0)\). The absolute determinant is \(|U_{11}V_{11}|\), and under amplification only the \(k=h\) term in \eqref{eq:2nd} is nonzero, equal to \(\binom{hn}h^{-2}\). Consequently \(nL_{x_n}(0)=-nH(1/n)\). The event \(|U_{11}|\le n^{-1/2-\beta}\) and \(|V_{11}|\le n^{-1/2}\) has probability of order \(n^{-2\beta}\) by the independent beta laws. On it the potential difference is at least \((\beta\log n-O(1))/n\). Given any fixed exponent \(D>0\), take \(0<2\beta<D\) to rule out a uniformly smaller pointwise order at failure probability \(n^{-D}\). This does not assert sharpness for averaged errors.
+
+
+\begin{theorem}\label{thm:S}
+Suppose the empirical singular-value laws of \(D_n\) converge weakly to a probability measure \(\nu\) with \(b=\nu((0,\infty))>0\), and those of \(zI-A_n\) converge weakly to probability measures \(\mu_z\) for area almost every \(z\). Then the eigenvalue measures of \(X_n\) converge almost surely weakly to a deterministic probability measure, as do the Brown comparison measures \(\mu_{x_n}\). Let \(s_z(u)\) be the decreasing quantile of \(\mu_z\), and define for \(q>0\)
+\[
+ J_z(q)=\int_0^1\log\frac{1+qs_z(u)^2}{1+s_0(u)^2}\,du,\qquad
+ J_D(q)=\int\log\frac{1+qx^2}{1+x^2}\,d\nu(x).
+\]
+With \(f_i(p)=\inf_{q>0}\{J_i(q)-p\log q\}\) for \(i=z,D\), the limit is \(\Delta P/(2\pi)\), where
+\[
+ P(z)=\frac12\sup_{0\le p\le b}\{f_z(1-p)+f_D(p)-2H(p)\}.
+ \tag{6}\label{eq:Sformula}
+\]
+If \(\mu_z\) is the singular law of \(z-a\) for a bounded tracial element \(a\), and \(\nu\) is compactly supported, this is the Brown measure of \(a+T\), with \(T\) an \(R\)-diagonal element free from \(a\) whose absolute-value law is \(\nu\).
+\end{theorem}
+\begin{proof}
+The hypotheses extend to all \(z\): Weyl's singular-value inequality gives a common Lipschitz bound on the shifted singular-value laws in bounded-Lipschitz distance. Approximation from the full-measure set, and tightness at a nearby point by the same inequality, give convergence everywhere. Taking limits of quantiles gives \(|s_z(u)-s_0(u)|\le |z|\) almost everywhere in \(u\). For each fixed \(q>0,z\), the logarithms of the displayed ratios are bounded, even for unbounded singular values, and hence both integrals are finite.
+
+For almost all \(z\), \(\mu_z(\{0\})=0\). To prove it, fix \(\delta>0\) and replace singular values of \(A_n\) above a sufficiently large fixed threshold by zero; the resulting \(B_n\) is uniformly bounded and the replacement has rank at most \(\delta n\) for large \(n\). Along some subsequence it has a bounded \(*\)-moment limit \(b_0\). At every \(z\) the singular-value law of \(zI-B_n\) converges on this subsequence to that of \(|z-b_0|\). The latter has no atom at zero for almost all \(z\) by local integrability of the Brown potential \cite{HS}. The rank inequality for singular-value distribution functions, passed to continuity points tending to zero, now gives \(\mu_z(\{0\})\le\delta\) almost everywhere. Let \(\delta\downarrow0\) along a countable sequence.
+
+Set \(c_n=\sum_i\log(1+\xi_i(0)^2)+\sum_i\log(1+d_i^2)\) and \(P_n(z)=(\log Z_n(z)-c_n)/(2n)\). The finite versions of \(J_i\) converge pointwise by quantile convergence and the bounded-ratio estimates; they converge locally uniformly as functions of \(\log q\) by their uniform Lipschitz bound one. For \(k/n\to p\) the \(D\)-coefficient obeys
+\[
+ \limsup_n n^{-1}\left(\log e_k(d^2)-\sum_i\log(1+d_i^2)\right)
+ \le f_D(p).
+\]
+The upper bound follows by evaluating the generating polynomial at any fixed \(q>0\). For \(0<p<b\) it is an equality with convergence: log concavity of the coefficients of \(\prod_i(1+qd_i^2)\) makes the coefficient within \(\log(n+1)/n\) of the normalized logarithmic capacity, by scaling to make the specified term maximal. The limiting function \(t\mapsto J_D(e^t)\) is convex and has limiting slopes \(0,b\) at the two infinities, as seen by differentiating its bounded logistic derivative inside the integral. The infimum for the finite convex functions minus \((k/n)t\) thus lies in a fixed compact set, by choosing one secant slope below \(p\) on the left and another above \(p\) on the right, then using local uniform convergence. The \(z\) coefficient with normalization \(\sum_i\log(1+\xi_i(0)^2)\) is identical, with interior interval \((0,1)\) when \(\mu_z\) has no zero atom.
+
+The sum in \eqref{eq:2nd} differs on the logarithmic scale from its maximum by at most \(\log(n+1)\). Stirling gives \(n^{-1}\log\binom nk=H(k/n)+O(\log(n+1)/n)\) uniformly. Taking subsequences of maximizing indices gives the upper bound for \eqref{eq:Sformula}; for \(p>b\) one has \(f_D(p)=-\infty\) by its limiting slope. Taking any interior index proportion yields the lower bound there. An endpoint with both terms finite is approximated from below by interpolating toward an interior point via concavity of the sum of the two \(f\)'s and continuity of \(H\). Thus \(P_n(z)\to P(z)\) almost everywhere and the latter is finite almost everywhere.
+
+Each \(P_n\) is subharmonic, since \(Z_n(z)\) is a finite sum of squared absolute values of polynomials in \(z\), obtained by taking the coefficient Gram matrix of the random characteristic polynomial. Using \eqref{eq:2nd} and dropping binomial denominators bounds \(Z_n\) by \(\prod_i(1+\xi_i(z)^2)\prod_i(1+d_i^2)\). Weyl gives \(\sqrt{1+\xi_i(z)^2}\le(1+|z|)\sqrt{1+\xi_i(0)^2}\), hence \(P_n(z)\le\log(1+|z|)\). The subharmonic compactness theorem gives \(L^1_{\rm loc}\) convergence: no subsequence can go locally uniformly to \(-\infty\), and all locally integrable subsequential limits agree by the pointwise almost-everywhere limit. We take the subharmonic representative.
+
+To prove the limit has mass one, fix \(0<p<b\), \(0<\delta<\min(p,1-p)\), and \(M\) with \(\mu_0([0,M])\ge1-\delta\). Choose the tail bound for \(s_0>M\) to be at most \(\delta/2\). For \(r=|z|>2M+2\), at least a proportion \(1-\delta/2\) of limiting singular values of \(zI-A_n\) are at least \(r/2\), by the min--max principle on the subspace where \(\|A_nv\|\le M\|v\|\), with a continuity threshold slightly above \(M\) if needed. Thus the quantile sets \(s_0\le M\) and \(s_z\ge r/2\) intersect in measure at least \(1-\delta\); restrict the good set to exactly that measure. On the complementary set, if \(s_0\le2r\) the ratio is at least \(1/(1+4r^2)\); if \(s_0>2r\), Weyl gives \(s_z\ge s_0-r>s_0/2\) and the ratio is at least \(q/5\). With \(v=qr^2\),
+\[
+ J_z(q)\ge(1-\delta)\log(1+v/4)-C_M
+           -2\delta\log r+\delta\min(0,\log v).
+\]
+Here the assertion about the \(s_z\) event in the limit is valid, for example by using a continuity threshold \(M'>M\), letting \(n\) be large and then taking limits; \(r/2<r-M'\) can be arranged by a strict choice of \(r\). Subtracting \((1-p)\log q\), the residual function of \(v\) is bounded below: at zero the log slope is \(\delta-(1-p)<0\), and at infinity it is \(p-\delta>0\). Thus \(f_z(1-p)\ge 2(1-p-\delta)\log r-C_{M,p,\delta}\). Using \eqref{eq:Sformula}, finite \(f_D(p)\), and the upper bound, the circle mean has asymptotic log slope one by taking \(p,\delta\downarrow0\). These inequalities hold almost everywhere and therefore for circle averages at almost all radii; one may center the circles at any finite-valued point. Jensen's formula identifies the limiting slopes with total Riesz mass, which is consequently one.
+
+Applying Lemma~\ref{lem:tail} with Jensen and Tonelli on each integer-radius disk gives, outside an event of probability \(O(n^{-2})\) for each disk, an \(O(\log(n+1)/n)\) bound for its mean absolute empirical-potential difference from \((2n)^{-1}\log Z_n(z)\). Borel--Cantelli gives almost sure \(L^1_{\rm loc}\) convergence after subtracting \(c_n/(2n)\), and \eqref{eq:deformcomp} does the same for the Brown potentials. Taking Laplacians gives vague convergence; mass one makes it weak convergence.
+
+For the bounded-model identification, at each good \(z\) approximate \(\mu_z,\nu\) by uniformly bounded positive diagonal \(S_n\) and nonnegative diagonal \(D'_n\). Apply the preceding coefficient limit without subtracting \(c_n\), giving
+\[
+  n^{-1}\log \E|\det(S_n+U_nD'_nV_n^*)|^2\longrightarrow
+ G=2P(z)+\int\log(1+s^2)\,d\mu_0+\int\log(1+s^2)\,d\nu.
+\]
+The corresponding doubled free logarithmic determinants also converge to \(G\) by \eqref{eq:deformcomp} and its pointwise proof. The absolute-value law of the free approximants tends weakly to the law of \(|z-a-T|\): centered words give convergence of the bounded mixed moments from marginal moments. To identify that law, absorb the polar unitary of \(z-a\) into the left or right Haar factor; partial polar isometries extend to unitaries in a finite von Neumann algebra, and multiplication of a free Haar by a coefficient unitary preserves freeness from the coefficients and the other Haar factor by the centered-word criterion. The sign of \(T\) likewise has no effect. Regularizing the logarithm above gives \(G\le2\tau\log|z-a-T|\).
+
+For the reverse inequality, add an independent \(\varepsilon W_n\) to \(S_n+U_nD'_nV_n^*\). The Haar \(U_n^*W_nV_n\) is independent of \(U_n,V_n\), and the singular-value inequality bounds its perturbed \(D'_n\) by \(d'_j+\varepsilon\) at each index. Thus the new squared determinant expectation is at most the one for \(D'_n+\varepsilon I\), by \eqref{eq:2nd}. By \eqref{eq:reg}, Jensen, and weak convergence of regularized singular-value laws from Haar asymptotic freeness, this implies
+\[
+ \tau\log(|z-a-T|^2+\eta^2)
+ \le G_\varepsilon+\log(1+\eta^2/\varepsilon^2),
+\]
+where \(G_\varepsilon\) is the uncentered coefficient limit with translated \(\nu\). Equivalently one can amplify each \(n\) first, use fixed-matrix Haar asymptotic freeness, and then pass \(n\to\infty\). In the uncentered coefficient formula each infimum over \(q>0\) is jointly upper semicontinuous in the bounded marginal laws and \(p\); maximizing over compact \(p\in[0,1]\) retains upper semicontinuity. Values outside the allowable range are \(-\infty\). Hence \(\limsup_{\varepsilon\downarrow0}G_\varepsilon\le G\). Sending \(\eta\downarrow0\) and then \(\varepsilon\downarrow0\) proves the opposite inequality. Taking a Laplacian identifies the limit.
+\end{proof}
+
+Theorem~\ref{thm:S} removes the polynomial inverse-norm bound and Cauchy-transform restrictions of the general deformed case of Ho--Zhong \cite[Theorem 1.3]{HZ}; it does not provide their bulk local law or outlier estimates. The original single-ring theorem \cite{GKZ} has no deformation. In the bounded limiting model, deterministic changes of rank \(o(n)\), with arbitrary norm, preserve the two shifted singular-value limit assumptions by rank comparison (absorb the singular vectors of the changed noise coefficient in the two Haar factors). The assumption \(b>0\) cannot be discarded: with \(D_n=0\), alternating nilpotent shifts and cyclic shifts share the same weak singular-value limits at every fixed shift by a rank-one comparison, but their empirical spectra alternate between a mass at zero and a law tending to the uniform unit circle.
+
+\section{Vanishing noise and exact singular-value budgets}
+\begin{theorem}\label{thm:V}
+Suppose the singular-value laws of \(A_n\) are tight and those of \(D_n\) converge to \(\delta_0\). Write \(t_i(z)=s_i^\uparrow(zI-A_n)\) in increasing order and define
+\[
+ M_n(z)=n^{-1}\sum_{i=1}^n\log(t_i(z)+d_i).
+\]
+At each \(z\), this is the maximum normalized logarithmic determinant of \(zI-A_n-E\) over all matrices with \(s_i^\downarrow(E)\le d_i\). The empirical potential of \(X_n\) differs from \(M_n\) by a term converging to zero almost surely in \(L^1_{\rm loc}\).
+\end{theorem}
+\begin{proof}
+If \(H_0=zI-A_n\) is invertible, write
+\[
+ |\det(H_0-E)|
+ \le |\det H_0|\prod_i(1+s_i^\downarrow(H_0^{-1}E)).
+\]
+Indeed expand \(\det(I-H_0^{-1}E)\) into exterior-power traces and bound the trace absolute value by the sum of the singular values. The operator norm on each exterior power of \(H_0^{-1}E\) is bounded by the product of those for \(H_0^{-1}\) and \(E\), so the decreasing logarithmic singular values are weakly majorized by \(\log(d_i/t_i)\), a decreasing list. The increasing convex function \(x\mapsto\log(1+e^x)\) gives the desired upper product \(\prod_i(t_i+d_i)\). Zeros in the lists and singular \(H_0\) follow by continuity, or by an arbitrarily small positive increase of the bounds and the nonzero singular vectors approximation. Equality holds by choosing \(-E\) in the singular-vector directions of \(H_0\), assigning \(d_i\) to the corresponding \(t_i\).
+
+For fixed \(z\) outside the eigenvalues of \(A_n\) let \(r=\#\{i:t_i(z)\le d_i\}\). In the \(k=r\) term in \eqref{eq:2nd}, retain the largest products in each elementary symmetric function. The maximum determinant bound and this lower bound imply
+\[
+ 0\le M_n(z)-\frac{\log Z_n(z)}{2n}
+ \le H(r/n)+\frac1n\sum_i
+ \log\left(1+\frac{\min(t_i(z),d_i)}{\max(t_i(z),d_i)}\right).
+ \tag{7}\label{eq:budget}
+\]
+Indeed the product of the two retained factors before squaring is \(\prod_i\max(t_i,d_i)\), and \(\log\binom nr\le nH(r/n)\). The right side is bounded by \(2\log 2\). From each subsequence tightness and a diagonal argument over a dense set of \(z\)'s, followed by the same Lipschitz argument as above, extract convergence of shifted singular laws on the whole plane. The rank truncation and bounded Brown argument from Theorem~\ref{thm:S} show that the limiting shifted singular law has no zero atom for almost every \(z\). At such \(z\), \(r/n\to0\) along the subsequence: for any \(\epsilon>0\), indices counted by \(r\) have either \(t_i\le\epsilon\) or \(d_i>\epsilon\), and the fractions tend to zero as \(\epsilon\downarrow0\). The sum in \eqref{eq:budget} tends to zero by omitting \(t_i\le\epsilon\) and \(d_i>\epsilon^2\), after which the ratio is at most \(\epsilon\). Dominated convergence on compact sets and the subsequence principle give \(M_n-\log Z_n/(2n)\to0\) locally in \(L^1\) along the full sequence. The disk-wise logarithmic concentration from the proof of Theorem~\ref{thm:S} gives the almost sure assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:V}
+In addition to the conditions of Theorem~\ref{thm:V}, suppose \(\|A_n\|+\|D_n\|\) is uniformly bounded and \(A_n\) converges in \(*\)-moments to \(a\). The following are equivalent:
+\begin{enumerate}
+\item Some deterministic \(E_n\) with \(s_i^\downarrow(E_n)\le d_i\) gives \(\mu_{A_n+E_n}\Rightarrow\mu_a\).
+\item \(M_n\to L_a\) in \(L^1_{\rm loc}\).
+\item The exact-budget biunitary perturbation gives \(\mu_{X_n}\Rightarrow\mu_a\) almost surely.
+\item For each compact disk \(K\),
+\[
+ \lim_{\epsilon\downarrow0}\limsup_n
+ \int_K n^{-1}\sum_i \log^+\frac{\epsilon}{t_i(z)+d_i}\,d^2z=0.
+\]
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Assertion 2 implies 3 by Theorem~\ref{thm:V}, taking Laplacians and using compact support. Assertion 3 implies 1 by choosing a single realization. Under 1 the deterministic perturbed potentials converge to \(L_a\) in local \(L^1\): truncate the logarithmic kernel from below, use weak convergence for the bounded continuous truncated kernels on compact support, and bound the integrated truncation error uniformly in the kernel's center by the integral of \(\log^+(\epsilon/|z|)\) on the disk of radius \(\epsilon\). Those potentials are lower bounds for \(M_n\). For fixed \(\epsilon>0\), replacing every term of \(M_n\) by \(\log\max(t_i+d_i,\epsilon)\) gives a majorant whose local \(L^1\) limit is \(\tau\log\max(|z-a|,\epsilon)\). In fact the shift from \(t_i\) to \(t_i+d_i\) changes the average by \(o(1)\) uniformly in \(z\) since the truncated logarithm is \(1/\epsilon\)-Lipschitz and the average \(d_i\) tends to zero by boundedness. Singular-law convergence and dominated convergence now give the asserted limit. The limiting majorants decrease to \(L_a\) in \(L^1_{\rm loc}\) by its local integrability. The lower and upper comparisons prove 2. Finally the integral in 4 is exactly the integral of the truncated majorant minus \(M_n\), so the same convergence of the majorants proves both implications between 2 and 4 by the triangle inequality.
+\end{proof}
+
+For a rank cap \(r_n=o(n)\) and norm cap \(\eta_n=O(1)\), put \(d_i=\eta_n 1_{\{i\le r_n\}}\); the formula also handles exponentially small \(\eta_n\). More precisely the deterministic loss \(M_n-\log Z_n/(2n)\) is at most \((r_n\log 2+\log\binom nr)/n\), with \(r\le r_n\) as in the proof, because at most \(r_n\) factors in \eqref{eq:budget} have nonzero \(d_i\).
+
+\section{Equal-length Jordan blocks}
+\begin{theorem}\label{thm:J}
+Let \(n=mk\) with \(k\to\infty\), along increasing matrix sizes. Let \(A_n\) be the direct sum of \(m\) length-\(k\) Jordan blocks with superdiagonal \(1\), centered at \(a_1,\ldots,a_m\) in a fixed compact set. Suppose their center laws converge to \(\rho\). Let \(1\ge d_1\ge\cdots\ge d_m\ge0\), with other \(d_i=0\), and suppose the empirical law of \(R_j=d_j^{1/k}\), \(1\le j\le m\), tends to \(\sigma\). Write \(r_z^\uparrow\) for the increasing quantile of \(|z-a|\) under \(a\sim\rho\) and \(R^\downarrow\) for the decreasing quantile of \(\sigma\). The biunitary perturbed spectra converge weakly almost surely to \(\Delta P_{\rho,\sigma}/(2\pi)\), where
+\[
+ P_{\rho,\sigma}(z)=\int_0^1
+    \log\max(r_z^\uparrow(u),R^\downarrow(u))\,du.
+ \tag{8}\label{eq:Jquant}
+\]
+The Brown measure of the \(*\)-moment limit of \(A_n\) is the convolution of \(\rho\) with the uniform unit-circle law. Some deterministic perturbations obeying the bounds \(d_i\) recover this Brown measure if and only if
+\[
+ \sigma(\{1\})\ \ge\ \sup_{z\in\mathbb C}\rho(B^\circ(z,1)).
+ \tag{9}\label{eq:Jthresh}
+\]
+When the condition holds, the exact-budget biunitary perturbations recover it as well.
+\end{theorem}
+\begin{proof}
+For one block put \(r=|z-a|\). Its least singular value \(\ell\) satisfies \(r^k/k\le\ell\le r^k\) for \(r<1\): the upper-right entry of the inverse has magnitude \(r^{-k}\), and the finite geometric inverse expansion bounds the inverse norm by \(kr^{-k}\). At \(r=0\) use continuity, and for \(r\ge1\) the inverse norm is at most \(k\). All but the least singular value are bounded below by \(c/k\). To see this, change the wrap-around entry by rank one to make a unitary cyclic shift with its nearest eigenangle to \(z-a\) at angular distance at least \(\pi/k\). For \(k\ge2\) the resulting least shifted singular value, the minimal distance to the spectrum, is at least \(c/k\) uniformly in the radius: for angles between \(\pi/k\) and \(\pi/2\) minimize over the radial coordinate to obtain the sine, and angles at least \(\pi/2\) give at least one. Rank-one singular-value interlacing transfers the bound to the other \(k-1\) singular values. This is the rank interlacing argument also used for a single large Jordan block in \cite[Lemmas 6.1--6.2]{HZ}.
+
+Hence the decreasing list of \(-k^{-1}\log\min(1,t_i(z))\) is uniformly within \(O(\log(2k)/k)\) of the sorted list of the \(m\) values \(\log^+(1/|z-a_j|)\) padded with zeros. Indeed before sorting this is the blockwise estimate, and sorting is a contraction in the supremum norm. Exclude the finitely many centers at each \(n\). Replace the sum \(t_i+d_i\) by its maximum inside the logarithm; at most \(m\) terms contribute error, at most \(\log 2/k\) after normalization. The increase over the unperturbed potential \(m^{-1}\sum_j\log|z-a_j|\) is then
+\[
+ \frac1m\sum_{j=1}^m
+ \bigl(\log^+(1/r_{(j)})+\log R_j\bigr)_+
+ +O\bigl(\log(2k)/k\bigr),
+\]
+where the distances \(r_{(j)}\) are increasing and the \(R_j=0\) term is interpreted as zero. This uses \(d_i\le1\), which permits replacing \(t_i\) by \(\min(1,t_i)\) inside the positive-part increase. Adding back the unperturbed potential gives the finite quantile version of \eqref{eq:Jquant}. After truncation from below at \(\log\epsilon\), pointwise quantile convergence almost everywhere in \(u\) and dominated convergence on bounded \(z\)-sets give local \(L^1\) convergence to the truncated limit. Undoing the truncation costs \(O(\epsilon^2)\) in local integrated error, uniformly in \(n\) and for the limit, since it is bounded by the average of \(\log^+(\epsilon/|z-a_j|)\) or its integral in \(\rho\). Theorem~\ref{thm:V} proves local almost-sure convergence of potentials. The matrix spectra are uniformly bounded, which gives the asserted weak convergence on taking Laplacians.
+
+Replacing each Jordan block by its cyclic version changes rank by at most \(m\), with all operators uniformly bounded. Normalized traces of fixed \(*\)-words change by \(O(m/n)\) by telescoping, bounding each term's rank and norm. The cyclic direct sum is normal, with roots of unity shifted by the centers, so its limiting law, and hence the Brown law of the \(*\)-limit, is the convolution claimed. Its potential is \(\int_0^1\log\max(r_z^\uparrow(u),1)\,du\) by the circle logarithmic average. In each quantile pairing, \(r_z^\uparrow<1\) on an initial interval of length \(\rho(B^\circ(z,1))\), whereas \(R^\downarrow=1\) on an initial interval of length \(\sigma(\{1\})\). If the latter interval contains the former, equality of potentials follows. If the containment fails at some \(z\), it fails on an open neighborhood by lower semicontinuity of open disk mass (Fatou). The two potentials differ strictly almost everywhere there, since \(\max(r_z^\uparrow,R^\downarrow)<1\) on a positive-length portion of the first interval. Thus equality fails in \(L^1_{\rm loc}\), and the equivalence in Corollary~\ref{cor:V} rules out every allowed deterministic direction.
+\end{proof}
+
+For rank cap \(r_n\le m\), norm cap \(\eta_n\le1\), \(\eta_n^{1/k}\to1\), and \(r_n/m\to\alpha\), the left side of \eqref{eq:Jthresh} is \(\alpha\), even if \(\eta_n\to0\). The ratio is relative to the block count, not \(n\). For two centers \(\pm a\) with \(0<a<1\) and one radius tending to one, the two unit disks overlap and the criterion fails. On their overlap the potential is \(\tfrac12\max(\log|z-a|,\log|z+a|)\); along \(z=iy\), \(|y|<\sqrt{1-a^2}\), its normal-derivative jump yields line density \(a/(2\pi(a^2+y^2))\). For \(a\ge1\) there is no common open-disk point, and rank one recovers the mixed circle law, including at the point-contact case \(a=1\). The new rank criterion is distinct from the circle limit for a single Jordan block under perturbation (for related earlier settings see \cite{DH,FPZ}).
+
+\begin{thebibliography}{9}
+\bibitem{CM} B. Collins and C. Male, The strong asymptotic freeness of Haar and deterministic matrices, \emph{Ann. Sci. \'Ec. Norm. Sup\'er.} 47 (2014), 147--163. \href{https://arxiv.org/abs/1105.4345}{arXiv:1105.4345}.
+\bibitem{CS} B. Collins and P. \'Sniady, Integration with respect to the Haar measure on unitary, orthogonal and symplectic group, \emph{Comm. Math. Phys.} 264 (2006), 773--795. \href{https://arxiv.org/abs/math-ph/0402073}{arXiv:math-ph/0402073}.
+\bibitem{DH} E. B. Davies and M. Hager, Perturbations of Jordan matrices, \emph{J. Approx. Theory} 156 (2009), 82--94. \href{https://arxiv.org/abs/math/0612158}{arXiv:math/0612158}.
+\bibitem{FPZ} O. N. Feldheim, E. Paquette and O. Zeitouni, Regularization of non-normal matrices by Gaussian noise, \href{https://arxiv.org/abs/1404.3491}{arXiv:1404.3491}.
+\bibitem{GKZ} A. Guionnet, M. Krishnapur and O. Zeitouni, The single ring theorem, \emph{Ann. of Math.} 174 (2011), 1189--1217. \href{https://arxiv.org/abs/0909.2214}{arXiv:0909.2214}.
+\bibitem{HS} U. Haagerup and H. Schultz, Brown measures of unbounded operators affiliated with a finite von Neumann algebra, \emph{Math. Scand.} 100 (2007), 209--263. \href{https://arxiv.org/abs/math/0611256}{arXiv:math/0611256}.
+\bibitem{HZ} C.-W. Ho and P. Zhong, Deformed single ring theorems, \emph{J. Funct. Anal.} (2025). \href{https://arxiv.org/abs/2210.11147}{arXiv:2210.11147}.
+\bibitem{MSS} A. W. Marcus, D. A. Spielman and N. Srivastava, Finite free convolutions of polynomials, \emph{Probab. Theory Related Fields} 182 (2022), 807--848. \href{https://arxiv.org/abs/1504.00350}{arXiv:1504.00350}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

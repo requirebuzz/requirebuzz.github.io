@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Pone}{\mathcal P_1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\norm}[1]{\lVert #1\rVert_{\mathrm{KR}}}
+\title{Recovery and Isometric Rigidity of the First Wasserstein Space}
+\author{requirebuzz}
+\date{}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the surjective isometries between first Wasserstein spaces over nonempty metric spaces, with Radon probability measures of finite first moment. The base is determined up to isometry. Every surjective isometry is a push-forward by a base isometry, except for positive-length compact real intervals, where the known transpose of the subgraph of a survival function produces two additional isometries. For compact bases, the Wasserstein construction is consequently a proper topological embedding for the Gromov--Hausdorff topology.
+\end{abstract}
+
+\begin{theorem}\label{main}
+Let \(X,Y\) be nonempty metric spaces, and let \(\Pone(X)\) denote the Radon probability measures of finite first moment with their \(1\)-Wasserstein distance. If \(F:\Pone(X)\to\Pone(Y)\) is a surjective isometry, then \(X\) and \(Y\) are isometric. Unless both bases are positive-length compact real intervals, there is a unique surjective isometry \(g:X\to Y\) such that \(F=g_\#\). In the interval case, after identifying the two intervals by a base isometry, the isometry group consists of the identity, reflection, the transpose of the subgraph of the survival function, and their composition.
+\end{theorem}
+
+The compact interval classification, including the stronger classification of isometric self-embeddings, is due to Gehér, Titkos and Virosztek \cite[Theorem 2.5]{interval}. They also proved rigidity for Polish spaces with strict triangle inequalities; see \cite[Theorem 4.6]{hilbert}. Balogh, Ströher, Titkos and Virosztek \cite[Theorem 1.2 and Section 4]{generic} established generic compact base recovery for every \(p\ge1\), as well as recovery for compact intervals with the corresponding snowflake metrics. Lenze \cite[Theorems A--C]{lenze} proves base recovery for \(1<p<\infty\) under a geodesic Polish hypothesis on one base. Our result treats \(p=1\), allows both bases to be arbitrary metric spaces, and identifies the exact necessity of the interval exception for rigidity. A withdrawn claim of flexibility on additional spaces \cite{withdrawn} is not used.
+
+\section{Optimal transport intervals}
+Throughout Sections 1--3 the bases are Polish, and \(W=W_1\). In any metric space \(M\), write \([u,v]=\{w:d(u,w)+d(w,v)=d(u,v)\}\), using \(W\) instead of \(d\) for measures. Distinct base points are \emph{adjacent} if their metric interval has no interior point (i.e.\ it is \(\{u,v\}\)). On signed finite measures of total mass zero and finite first moment, \(\norm{\cdot}\) denotes the Kantorovich--Rubinstein norm. Thus \(W(P,Q)=\norm{Q-P}\). We orient a calibrating \(1\)-Lipschitz function \(f\) by \(\int f\,d(Q-P)=W(P,Q)\). Such a function exists by diagonal extraction on a countable dense set, normalizing its value at a base point and using the first-moment bound for dominated convergence. Optimal couplings exist, and every optimal coupling is concentrated on pairs with \(f(v)-f(u)=d(u,v)\). These facts use the usual existence and duality theorems \cite{villani}. Cancelling common mass is permitted: optimize between the positive and negative parts of \(Q-P\) and add the common mass on the diagonal; duality gives the original optimal cost. For \(R\in[P,Q]\), gluing optimal plans from \(P\) to \(R\) and from \(R\) to \(Q\) gives an optimal plan from \(P\) to \(Q\) with intermediate coordinates in the corresponding base intervals. Conversely any such interpolation of an optimal plan yields a point of \([P,Q]\), by the triangle inequality and equality of the summed costs.
+
+\begin{lemma}\label{straight}
+For distinct \(P,Q\), their metric interval is isometric to a real segment if and only if \(Q-P=t(\delta_b-\delta_a)\) for some \(t>0\) and adjacent \(a,b\). More generally, if the difference has this form without adjacency, every moving pair in either leg of any interpolation of \(P,Q\) lies in \([a,b]\).
+\end{lemma}
+\begin{proof}
+In an optimal residual plan, if either marginal has support containing two different points, split the plan by disjoint measurable subsets of the corresponding marginal, each of positive mass. Each piece has positive cost. Transport a sufficiently small positive fraction of just one or just the other piece, so that the two costs are equal. The resulting measures are distinct since the positive and negative marginals of the residual plan are mutually singular; one of the two mutually disjoint marginal regions detects the difference. Both measures lie in \([P,Q]\) at the same positive distance from \(P\). If both marginals are point masses but \(a,b\) are not adjacent, moving the residual mass to an interior point gives an interpolant different from the linear interpolation at the same distance.
+
+For the converse and the last assertion, put \(D=d(a,b)\), \(f^+(z)=\min(d(a,z),D)\), and \(f^-(z)=\max(0,D-d(b,z))\). Both are \(1\)-Lipschitz with \(f^-\le f^+\), and both calibrate \(a\) to \(b\). For each \(w\in X\) the function
+\[
+ f_w(z)=\min\{f^+(z),f^-(w)+d(w,z)\}
+\]
+lies between them and is also a calibration. Every such function calibrates both legs of an interpolation. Intersect the full-measure sets for \(w\) in a countable dense set and then use continuity in \(w\). For a moving pair \(u\to v\), choose \(w=v\). Then \(f^-(v)-f^+(u)=d(u,v)>0\): the other branch of the minimum at \(u\) would give \(-d(u,v)\). In particular \(f^-(v)>0\), \(f^+(u)<D\), and \(d(a,u)+d(u,v)+d(v,b)=D\). If the pair \(a,b\) is adjacent, this forces \(u=a,v=b\); the entire metric interval is exactly the affine segment.
+\end{proof}
+
+\begin{lemma}\label{local}
+Let \(P_0=\xi+t\delta_i,\ Q_0=\xi+t\delta_j\) in the source, where \(i\ne j\), \(0<t\le1\), \(\xi\ge0\) has mass \(1-t\), and \(\xi([i,j]\setminus\{j\})=0\). Put \(P=FP_0,Q=FQ_0\). Assume that for every \(S\in[P,Q]\) and every optimal plan from \(P\) to \(S\), almost every moving pair \((u,v)\) has points of \([u,v]\setminus\{u\}\) arbitrarily close to \(u\). Then \((P-Q)_+\) is concentrated at a single point.
+\end{lemma}
+\begin{proof}
+Lemma \ref{straight} shows that \([P_0,Q_0]=\{\xi+t\lambda:\lambda\in\mathcal P([i,j])\}\). Indeed, only \(i\) may serve as moving source in the first leg, since the background has no mass in \([i,j]\setminus\{j\}\) and a nontrivial calibrated move cannot start at \(j\). Conversely, spreading the \(t\)-mass over the interval gives interpolants by gluing.
+
+If \((P-Q)_+\) has two distinct support points \(u_1,u_2\), choose \(0<\varepsilon<d(u_1,u_2)/1000\). Start with an optimal residual plan from \(P\) to \(Q\). For each \(l=1,2\), restrict to moves starting in \(B(u_l,\varepsilon)\), and replace each endpoint by a point strictly between distance \(0\) and \(\varepsilon\) from its source along its base interval (the endpoint itself is allowed if it meets the bound). The measurable choices in this proof are legitimate: the relation defined by metric interval equality and the strict distance inequalities is Borel in Polish spaces, so Jankov--von Neumann uniformization \cite[Theorem 18.1]{kechris} gives a universally measurable selection, usable in the completion of the plan. Move only this restricted mass to obtain \(A_l\in[P,Q]\setminus\{P\}\). The calibration of the original plan gives positive cost and implies the displayed membership. The difference \(A_l-P\) is supported in the closed ball of radius \(2\varepsilon\) about \(u_l\).
+
+For \(A_l'\in[P,A_l]\), put \(v_l=A_l'-P\). We claim that the conditions
+\begin{equation}\label{unique}
+ A_l'\in[P,U]\quad(l=1,2),\qquad W(P,U)=\norm{v_1}+\norm{v_2}
+\end{equation}
+determine at most one \(U\). Here is the needed localization observation. If a zero-mass difference is supported in a closed ball of radius \(r\), its chosen calibrator can be normalized at the center, prescribed on the ball, and made zero outside the concentric open ball of radius \(3r\). The prescription is \(1\)-Lipschitz since values on the inner ball have magnitude at most \(r\), and the gap to the exterior is at least \(2r\). Extend by the McShane formula and clip to \([-r,r]\). Any nonconstant calibrated pair has length at most \(2r\) and one endpoint within radius \(3r\), hence both endpoints within radius \(5r\). Consequently \(v_l\) is supported in the ball of radius \(10\varepsilon\) about \(u_l\). For differences concentrated in separated balls of radius \(10\varepsilon\), their KR norms add: choose local calibrators and make them zero outside the corresponding radius \(30\varepsilon\) balls, clipping to \([-10\varepsilon,10\varepsilon]\). The requirements in the two balls are compatible because the balls are more than \(20\varepsilon\) apart. The piecewise function, zero elsewhere, is \(1\)-Lipschitz: a point within one support and a point in neither support are covered by that support's cutoff extension, while points in different supports are covered by the gap. This also works with either sign on either ball.
+
+In particular \(W(A_1',A_2')=\norm{v_1}+\norm{v_2}\), so \eqref{unique} implies \(U\in[A_1',A_2']\). The combined calibrator for the difference \(v_2-v_1\) is bounded by \(10\varepsilon\), and nonzero only in the radius \(30\varepsilon\) balls. Its nonconstant calibrated pairs therefore lie within the same one of the radius \(50\varepsilon\) balls, denoted \(B_l\). Hence \(U-P\) vanishes off their union, and \(w_l=(U-P)|_{B_l}\) has mass zero. KR norms for the larger balls still add, by the same construction with \(r=50\varepsilon\); the gap between the radius \(150\varepsilon\) balls exceeds \(100\varepsilon\). From \(A_l'\in[P,U]\) we obtain
+\[
+  \norm{w_l}=\norm{v_l}+\norm{w_l-v_l}\qquad(l=1,2).
+\]
+Indeed the contributions of the other ball cancel on both sides of the metric interval equality. The sum condition in \eqref{unique} forces \(w_l=v_l\). This proves uniqueness.
+
+Write \(F^{-1}A_l=\xi+t\lambda_l\). Set \(R_l=\xi+t\rho_l\), where \(\rho_l\) is the normalized restriction of \(\lambda_l\) to \([i,j]\setminus\{i\}\); put \(S_l=FR_l\). The difference \(R_l-P_0\) is a positive scalar multiple of \(F^{-1}A_l-P_0\). A norm triangle equality between two vectors is equivalent to a norming functional common to the vectors (by Hahn--Banach), and is therefore invariant under positive rescaling of either vector. Thus for all probability measures \(V\),
+\begin{equation}\label{scale}
+ P\in[V,A_l]\quad\Longleftrightarrow\quad P\in[V,S_l].
+\end{equation}
+If the optimal residual plan from \(P\) to \(S_l\) had positive moving mass with source outside \(\overline B(u_l,20\varepsilon)\), take a positive subplan with sources in a ball of radius at most \(\varepsilon\) about a point outside that larger ball, and make only short moves of length less than \(\varepsilon\). The hypothesis guarantees the choices. This gives \(V\ne P\) in \([P,S_l]\) whose difference from \(P\) is supported in the chosen concentric ball of radius \(2\varepsilon\). Its support ball and the support ball of \(A_l-P\) admit simultaneous calibrated cutoffs, since their centers are more than \(20\varepsilon\) apart. The calibration of \(P-V\) and of \(A_l-P\) then gives \(P\in[V,A_l]\), contrary to \eqref{scale}. Thus the negative parts of \(S_1-P\) and \(S_2-P\) are supported in their respective disjoint radius \(20\varepsilon\) balls. Each is at most \(P\), so \(S_1+S_2-P\) is a probability measure and has finite first moment.
+
+A calibration from \(P\) to \(Q\) calibrates \(P\to S_l\) for each \(l\). It then calibrates their sum as a difference from \(P\); this yields \eqref{unique} with \(A_l'\) replaced by \(S_l\) and \(U=S_1+S_2-P\). Call its inverse image \(U_0\). Let \(0<\tau<\min(1/2,1-\lambda_1\{i\},1-\lambda_2\{i\})\) and \(P_l'=P_0+\tau(R_l-P_0)\). Thus \(P_l'\in[P_0,F^{-1}A_l]\). The two probability measures
+\[
+ U_\tau=P_0+\tau(U_0-P_0),\qquad
+ V_\tau=P_0+\tau\bigl((R_1-P_0)+(R_2-P_0)\bigr)
+\]
+both satisfy the inverse-image version of \eqref{unique} for \(P_l'\): the former by homogeneity of all the distance equalities previously established, the latter because both directions \(R_l-P_0\) have the common calibration from \(P_0\) to \(Q_0\). The nonnegativity of \(V_\tau\) follows directly from \(V_\tau=\xi+t((1-2\tau)\delta_i+\tau\rho_1+\tau\rho_2)\). They are distinct, since \(R_1+R_2-P_0\) has mass \(-t\) at \(i\), unlike \(U_0\). Their images contradict uniqueness.
+\end{proof}
+
+We record a sufficient condition for the hypothesis of Lemma \ref{local}. In a complete space, if \([u,v]\) contains no point adjacent to \(u\), then it contains distinct points arbitrarily close to \(u\). In fact, take a maximal distance-additive chain from \(u\) to \(v\): order the points by distance from \(u\), requiring that their pairwise distances equal the corresponding differences of coordinates. A maximal chain exists by the union-of-chains argument; completeness makes its coordinate set closed because any missing limit coordinate would supply a new point of the chain. A gap starting at zero would have a first point to the right adjacent to \(u\), since any strict intermediate point could be inserted without breaking additivity. The same gap argument at every coordinate shows that, if the entire base has no adjacent pair, then each maximal chain fills its coordinate interval, and the base is geodesic.
+
+\section{Bases without adjacent pairs}
+By Lemma \ref{straight}, the absence of adjacent pairs is an invariant of the Wasserstein metric. Assume both bases have none. A one-point base is immediate; otherwise both bases are geodesic and infinite. Lemma \ref{local} applies to every pair of Dirac endpoints, in either direction, because no moving pair can have an adjacent point in its interval. Therefore every difference \(F\delta_x-F\delta_z\) is supported on exactly two points if \(x\ne z\).
+
+For clarity, consider the elementary algebra of a family with these differences. If the family is collinear in the affine space of signed measures, all differences are multiples of one fixed \(\delta_b-\delta_a\); the family is then isometric to a bounded subset of the real line, since the range of possible masses at \(b\) is in \([0,1]\). Completeness and geodesicity of the base imply it is a compact interval. Otherwise take a reference member and two linearly independent differences from it. For their difference to have at most two nonzero coordinates, the two differences must share an endpoint with equal signed coefficient, and their other two endpoints are distinct. By changing a common sign we may write them as \(m(\delta_b-\delta_a),m(\delta_c-\delta_a)\), \(m>0\), \(a,b,c\) distinct. Any further difference independent of both must share with each a same-sign endpoint with the same coefficient. Sharing the two distinct positive endpoints is impossible, and sharing a positive endpoint with one and the common negative endpoint with the other would give one of the differences already chosen. Consequently it has the form \(m(\delta_d-\delta_a)\). A difference parallel to one of the two must have the same coefficient by comparison with the other, and is not new. Restoring the common sign gives
+\[
+ F\delta_x=\zeta\pm m\delta_{g(x)}
+\]
+with uniform sign and \(m>0\), where \(g\) is injective and \(\zeta\) is a finite signed measure. The negative sign is impossible since it would require infinitely many atoms of \(\zeta\) with mass at least \(m\). In the positive case \(\zeta\ge0\): for any point \(x\), \(\zeta\) is nonnegative off \(\{g(x)\}\), and choosing two distinct \(x\)'s gives the claim.
+
+We now show \(F\delta_z=\delta_{g(z)}\) for all \(z\) in the positive case. For \(L=F^{-1}\delta_{g(z)}\), the distance to \(\delta_x\) can be computed using the image:
+\[
+ \int d(w,x)\,dL(w)=\int d(v,g(z))\,d\zeta(v)+m d(g(x),g(z)).
+\]
+The last term is \(d(x,z)\) by the isometry of the Dirac family. Subtract the same identity for \(x=z\). Equality in the triangle inequality holds for \(L\)-almost every \(w\) for each \(x\). Simultaneous equality for a countable dense set of \(x\), followed by \(x\to w\), proves \(L=\delta_z\). If one base is an interval and the other is not, apply this noncollinear argument from the noninterval side: it yields an isometric embedding of that complete geodesic base into a bounded real interval, which is impossible unless it too is a compact real interval. If neither base is an interval, the argument applied to the inverse also gives surjectivity on the Dirac family. We identify the bases by this induced isometry and reduce to an isometry fixing all Dirac measures.
+
+Such an isometry on a base with no adjacent pairs fixes finite support laws by induction. Suppose it fixes every law on at most \(n-1\) points, \(n\ge2\), and set \(P_0=\sum_{k=1}^n p_k\delta_{x_k}\), with distinct points and positive masses. Choose a nearest pair \(a=x_i,b=x_j\). Let \(Q_0\) combine the mass at \(a\) into \(b\), and \(\widetilde Q_0\) do the reverse. Both measures are fixed by induction. No other support point lies in \([a,b]\), so Lemma \ref{local} applied with each of these targets shows that \((FP_0-Q_0)_+\) and \((FP_0-\widetilde Q_0)_+\) are each supported on one point. The first assertion bounds the support of \(FP_0\) by \(n\) points, and injectivity plus the induction hypothesis gives exactly \(n\). Thus each target's full \((n-1)\)-point support is contained in that of \(FP_0\); their union gives the original support. At \(x_k\) for \(k\ne i,j\) the mass \(p'_k=(FP_0)\{x_k\}\) is at most \(p_k\), since the available excess over \(Q_0\) was used at \(a\). Equal distances to \(\delta_a,\delta_b\) and equal total mass give
+\[
+ \sum_{k\ne i,j}(p_k-p'_k)\bigl(d(a,x_k)+d(b,x_k)-d(a,b)\bigr)=0.
+\]
+Each coefficient in parentheses is strictly positive. The other masses match, and the two remaining masses are determined by total mass and distance to \(\delta_a\). This proves the induction, and finite support approximation gives the result on all laws.
+
+If both bases are compact intervals their lengths agree, since the diameter of \(\Pone(X)\) equals that of \(X\). Normalize to \([0,1]\); the unique unordered pair at Wasserstein distance 1 consists of the two endpoint Dirac masses, because the independent coupling can attain cost 1 only for that pair. Compose with reflection if needed to fix both endpoints. If the Dirac images are collinear they are \((1-s)\delta_0+s\delta_1\), \(0\le s\le1\). The map induced by transposing the subgraph of \(x\mapsto\mu((x,1])\) in the unit square is an involutive isometry: up to null sets the transpose is again such a subgraph, since the original is downward closed in both coordinates, and the area of symmetric difference is the \(L^1\)-distance between survival functions, which equals \(W_1\) by the quantile formula. The transpose sends \(\delta_s\) to \((1-s)\delta_0+s\delta_1\). Composing by this transpose fixes all Dirac masses; in the noncollinear case the preceding argument already gives Dirac preservation and the endpoints determine the base isometry. The finite support argument then finishes in both cases. Reflection commutes with transpose because on the subgraph it is represented modulo null sets by taking the complement and rotating by \(180^\circ\); this also verifies the Klein four group law.
+
+\section{Bases with an adjacent pair}
+For a base write \(D_X\) for the set of endpoints of adjacent pairs and similarly \(D_Y\). No measurability of these sets is needed. Let \(\mathcal A\) be the isometrically defined set of measures whose distance function is affine along every metric interval isometric to a segment, parametrized by distance along that segment. Dirac measures belong to \(\mathcal A\) by Lemma \ref{straight} and \(W(\Lambda,\delta_a)=\int d(a,w)\,d\Lambda(w)\). Define \(h_{ab}(w)=d(a,w)-d(b,w)\). For any pair \(a,b\), adjacent or not, and the lower quantile \(q\) of \((h_{ab})_\#\Lambda\), one has
+\begin{equation}\label{quant}
+ W(\Lambda,s\delta_a+(1-s)\delta_b)
+ =\int d(b,w)\,d\Lambda(w)+\int_0^s q(r)\,dr.
+\end{equation}
+To verify this, send mass \(s\) from the least values of \(h_{ab}\) to \(a\), splitting ties, and the remainder to \(b\). By comparing every other allocation to this threshold split the increase of cost is nonnegative. When \(a,b\) are adjacent, \(\Lambda\in\mathcal A\) therefore implies that \(h_{ab}\) is constant almost surely and, by continuity, on \(\supp\Lambda\).
+
+If \(a,b\in X\) are adjacent, the images of \(\delta_a,\delta_b\) have the form \(\kappa+s\delta_c,\kappa+s\delta_d\) with adjacent \(c,d\). They both belong to \(\mathcal A\), so \(h_{cd}\) is constant on each of their supports. If \(\kappa\ne0\) this would force \(h_{cd}(c)=h_{cd}(d)\), which is false. Therefore \(s=1\). Applying the same argument to the inverse establishes a bijection on the Dirac measures based at \(D_X,D_Y\).
+
+For \(x\notin D_X\), put \(P=F\delta_x\). It has no atom at a point of \(D_Y\): moving such an atom toward an adjacent point would define a nontrivial segment metric interval, whose inverse image starts at \(\delta_x\); Lemma \ref{straight} would give an adjacent point to \(x\). Suppose \(y\in \supp P\cap D_Y\). For every \(u\in\supp P\), a point \(c\) adjacent to \(u\) on \([u,y]\) would give \(h_{uc}(u)=-d(u,c)\) and \(h_{uc}(y)=d(u,c)\), contrary to \(P\in\mathcal A\). Gluing to the target \(\delta_y\) puts any intermediate leg from \(u\) within \([u,y]\). The sufficient condition after Lemma \ref{local} therefore gives its hypothesis with \(Q=\delta_y\), a Dirac image already recognized. It follows that \((P-\delta_y)_+\) is concentrated at one point. Since \(P\{y\}=0\), \(P\) is itself a Dirac measure, contradicting \(y\in\supp P\). Thus \(\supp P\) is disjoint from \(D_Y\). Now fix any \(y\in D_Y\), which exists by Lemma \ref{straight} and the hypothesis of this section. The sufficient condition holds for all moving pairs out of \(\supp P\); applying Lemma \ref{local} to \(Q=\delta_y\) proves that \(P\) is Dirac. The inverse proves bijectivity on all Dirac measures. Correcting by the corresponding base isometry, we now suppose \(X=Y\) and \(F\) fixes all Dirac measures.
+
+Fix an adjacent pair \(a,b\), and let \(P_t=t\delta_a+(1-t)\delta_z\), \(z\ne a\). For \(0<t<1\), replace the \(a\)-mass by \(b\) to obtain \(R_t=t\delta_b+(1-t)\delta_z\). Lemma \ref{straight} gives \(FR_t-FP_t=s(\delta_d-\delta_c)\) with adjacent \(c,d\) and \(s>0\). Let \(e=d(a,b)\) and \(e'=d(c,d)\). Then \(te=se'\). Comparing distances to every Dirac gives \(h_{ab}/e=h_{cd}/e'\) on the whole base. Put \(r=d(a,c)\); evaluate at \(a,c,b,d\) in that order to obtain
+\[
+ d(a,d)=r+e',\quad d(b,c)=r+e,\quad
+ d(b,d)=r+e-e'=r+e'-e.
+\]
+Hence \(e=e'\), \(s=t\), and \(FP_t\) has mass at least \(t\) at \(c\).
+
+If \(P_u\) is fixed and \(0<t<u\le1\), then \(F P_t\in[\delta_z,P_u]\), whence \(FP_t=(1-u)\delta_z+u\lambda\) for a probability measure \(\lambda\) on \([a,z]\) (by Lemma \ref{straight} or by gluing all mass from \(z\)). If \(u=1\) or \(c\ne z\), then \(\lambda\{c\}\ge\alpha=t/u\). Its distance integrals against the Dirac family agree with those of \(\alpha\delta_a+(1-\alpha)\delta_z\), by subtracting the background mass and dividing by \(u\). Write \(L=d(a,z)\). Since \(c\in[a,z]\), applying the triangle inequality to the nonnegative residual \(\lambda-\alpha\delta_c\) gives
+\[
+ (1-\alpha)L+(2\alpha-1)r
+ =\int d(c,w)\,d\lambda(w)
+ \le (1-\alpha)L+(1-2\alpha)r.
+\]
+Thus \(c=a\) whenever \(\alpha>1/2\). The integral of \(d(z,w)\) against \(\lambda-\alpha\delta_a\) is then zero, so \(FP_t=P_t\). If \(z\in D_X\), start with \(u=1\) for \(t>1/2\); for \(t<1/2\) interchange \(a,z\) and use any adjacent pair starting at \(z\) for the same argument, and use continuity for \(t=1/2\). If \(z\notin D_X\), we always have \(c\ne z\); starting at \(u=1\), the implication for \(u/2<t<u\) and the continuity at \(t=u/2\) let us iterate \(u=1,1/2,1/4,\ldots\). This fixes \(P_t\) for all \(t\) and all \(z\).
+
+For a finite support probability measure \(\mu\), set \(\nu=F\mu\). Formula \eqref{quant} with all the fixed two-point measures implies \((h_{az})_\#\mu=(h_{az})_\#\nu\) for every \(z\), since equality of integrals of the quantiles for all \(s\) gives equality of quantiles almost everywhere. Set \(R=\max_{w\in\supp\mu}d(a,w)\). If \(z\in\supp\nu\), then the value \(h_{az}(z)=d(a,z)\) is in the support of the push-forward of \(\nu\), by continuity. Thus some \(w\in\supp\mu\) has \(d(a,w)=d(a,z)+d(z,w)\), proving \(d(a,z)\le R\). For each farthest support point \(z\) of \(\mu\), \(h_{az}(w)=R\) in \(\overline B(a,R)\) can occur only at \(w=z\). Therefore \(\mu,\nu\) have the same atom at \(z\). Subtract it from both measures, preserving all push-forward equalities, and repeat on the remaining finite support (if the residual mass is zero, both residuals vanish). Hence \(F\mu=\mu\). Approximation by finite support laws completes the Polish proof.
+
+\section{Removal of completeness and separability}
+First assume \(X,Y\) complete. A Radon measure is concentrated on a closed separable subspace, by taking the closure of a countable union of compact subsets whose union has full measure. Starting from arbitrary prescribed separable subsets on both sides, form increasing closed separable subspaces as follows. At each step take countable dense subsets in the current subspaces; form all finite rational probability combinations of their Dirac masses; enlarge the opposite subspace to contain closed separable carriers of each image or inverse image. Take closures, repeat, and close the two countable unions to obtain \(X',Y'\). Rational measures from the successive dense subsets are dense in the two final probability spaces for \(W_1\). Each probability space of the closed subspace is closed in the ambient probability space, for instance by testing with the bounded \(1\)-Lipschitz truncation of distance to the closed subspace. Consequently \(F\) restricts to a surjective isometry of the probability spaces of \(X',Y'\), which are Polish. These subspace inclusions preserve distances since the marginals of a coupling supported in closed subspaces force the coupling to be carried by their product.
+
+If one of the complete spaces is not separable, it has an infinite \(\epsilon\)-separated sequence for some \(\epsilon>0\); otherwise countable unions of finite \(\epsilon\)-nets would give separability. Include that sequence in the initial prescriptions to exclude the compact interval exception in every restriction. Prescribing arbitrary points of either side proves that \(F,F^{-1}\) preserve Dirac measures; prescribing each finite support proves the induced base isometry also describes \(F\) there. Finite support approximation of Radon measures in \(W_1\) follows by first retaining compact sets that approximate the finite first moment and then quantizing them by finite nets. Continuity proves the formula for all laws.
+
+In general, pass to metric completions \(\widehat X,\widehat Y\). The inclusions \(\Pone(X)\subset\Pone(\widehat X)\) and its counterpart for \(Y\) are isometric: couplings of two pushed-forward Radon marginals are concentrated on products of countable unions of carrying compact sets, so can be pulled back there. The inclusions are dense by finite support approximation. The target spaces are complete, since the measures of a Cauchy sequence are carried by a single closed separable complete subspace, whose probability space is complete by the Polish result on Wasserstein completeness \cite{villani}. Extend \(F,F^{-1}\) to the completions. If the extension is a push-forward, applying it and its inverse to Dirac masses shows the inducing base isometry restricts to \(X\to Y\). Otherwise the two completions are compact intervals, and we may normalize both to \([0,1]\) and absorb a reflection into the identification. An interior Dirac of \(X\) maps to a mixture giving positive mass to both endpoints, so \(Y\) contains both endpoints; the inverse gives the same for \(X\). Every mixture of their endpoint Dirac masses is now allowed on both sides, so its image and inverse image show that both \(X,Y\) contain every interior point. This proves Theorem \ref{main}.
+
+\section{Compact bases and stability}
+\begin{corollary}
+On isometry classes of nonempty compact metric spaces, \(X\mapsto\Pone(X)\) is a closed topological embedding for the Gromov--Hausdorff metric and inverse images of compact sets are compact.
+\end{corollary}
+\begin{proof}
+If \(X,Y\) are embedded into a common space with Hausdorff distance at most \(\epsilon\), each finite support law on either can be moved to a law on the other with \(W_1\) cost at most \(\epsilon+\eta\), for arbitrary \(\eta>0\), by moving its atoms individually. Approximation gives the forward \(1\)-Lipschitz bound. If \(\Pone(X_n)\) converges, the Dirac isometric embeddings bound the diameters and every fixed-scale covering number of \(X_n\): select one Dirac from each intersecting cover ball and double the radius. Gromov compactness \cite{bb} then gives subsequential compact base limits. The forward bound makes the image of each such limit the same Wasserstein limit, and Theorem \ref{main} makes the base limit unique. This proves closedness and continuity of the inverse on the image. For any sequence in the inverse image of a compact set, first select a convergent sequence of its Wasserstein spaces, then apply this argument; the base limit is still in the inverse image.
+\end{proof}
+
+\begin{corollary}
+Let \(X_n,X\) be nonempty compact spaces, with \(\Pone(X_n)\) converging to \(\Pone(X)\). Suppose \(\Phi_n:\Pone(X_n)\to\Pone(X)\) has distortion tending to zero and image with Hausdorff distance to \(\Pone(X)\) tending to zero. If \(X\) is not a positive-length compact real interval, the Hausdorff distance between \(\Phi_n(\{\delta_x:x\in X_n\})\) and \(\{\delta_x:x\in X\}\) tends to zero.
+\end{corollary}
+\begin{proof}
+The first corollary gives Gromov--Hausdorff convergence of the bases; realize them as Hausdorff-convergent subsets of a common compact space \(Z\). The graphs of \(\Phi_n\), after closure, are compact subsets of the product \(\Pone(Z)\times\Pone(X)\) and have convergent subsequences in Hausdorff distance. Both projections of a limit graph are surjective on the limiting probability spaces, from convergence of the domains and the asymptotic density of the images. The distortion bound forces every pair \((P,R),(Q,S)\) in the limit graph to satisfy \(W(P,Q)=W(R,S)\), so the limit graph is the graph of a surjective isometry. Its Dirac image is the Dirac family by Theorem \ref{main}. Specifically, any subsequential limit of images of Dirac measures is Dirac, and each target Dirac is the limit of images of base Dirac measures converging to its unique Dirac preimage; compactness converts these two assertions to Hausdorff convergence. In the interval case the constant sequence and the transpose are a counterexample.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{interval} G. P. Geh\'er, T. Titkos and D. Virosztek, \emph{Isometric study of Wasserstein spaces---the real line}, Trans. Amer. Math. Soc. 373 (2020), 5855--5883. \href{https://arxiv.org/abs/2002.00859}{arXiv:2002.00859}.
+\bibitem{hilbert} G. P. Geh\'er, T. Titkos and D. Virosztek, \emph{The isometry group of Wasserstein spaces: the Hilbertian case}, J. Lond. Math. Soc. (2) 106 (2022), 3865--3894. \href{https://arxiv.org/abs/2102.02037}{arXiv:2102.02037}.
+\bibitem{generic} Z. M. Balogh, E. Str\"oher, T. Titkos and D. Virosztek, \emph{A generic \(p\)-Wasserstein space is isometrically rigid}, 2026. \href{https://arxiv.org/abs/2611.19372}{arXiv:2611.19372}.
+\bibitem{lenze} D. Lenze, \emph{The metric and convex structures of Wasserstein spaces}, 2026. \href{https://arxiv.org/abs/2612.35447}{arXiv:2612.35447}.
+\bibitem{withdrawn} Z. M. Balogh, E. Str\"oher, T. Titkos and D. Virosztek, \emph{Rigid and flexible Wasserstein spaces}, withdrawn, 2025. \href{https://arxiv.org/abs/2502.09364v2}{arXiv:2502.09364v2}.
+\bibitem{villani} C. Villani, \emph{Optimal Transport: Old and New}, Grundlehren der mathematischen Wissenschaften 338, Springer, 2009.
+\bibitem{kechris} A. S. Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156, Springer, 1995.
+\bibitem{bb} D. Burago, Y. Burago and S. Ivanov, \emph{A Course in Metric Geometry}, Graduate Studies in Mathematics 33, American Mathematical Society, 2001.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

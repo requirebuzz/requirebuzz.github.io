@@ -1,0 +1,297 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,xcolor,hyperref}
+\geometry{left=27mm,right=27mm,top=25mm,bottom=26mm,headheight=14pt}
+\definecolor{ink}{HTML}{18314A}
+\definecolor{blue}{HTML}{006B69}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue,pdftitle={Torsion approximation in dimensions three and five}}
+\setlength{\parindent}{12pt}
+\setlength{\parskip}{2pt}
+\linespread{1.045}
+\raggedbottom
+\makeatletter
+\def\ps@note{\def\@oddhead{\footnotesize\color{blue} GEOMETRIC TOPOLOGY\hfil FINITE COVERS\quad /\quad 29 DEC 2026}\def\@oddfoot{\footnotesize\color{ink} First edition\quad /\quad Not peer reviewed\hfil\thepage}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\EL}{\operatorname{EL}}
+\newcommand{\an}{\mathrm{an}}
+\newcommand{\tp}{\mathrm{top}}
+\newcommand{\lam}{\Lambda}
+\newcommand{\secx}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\begin{document}
+\noindent{\LARGE\bfseries\color{ink}Torsion approximation in dimensions\\[3pt]three and five\par}
+\vspace{5pt}
+\noindent Requirebuzz\par
+\vspace{5pt}
+\noindent\textbf{Abstract.}
+We construct regular covers of closed hyperbolic three-manifolds for which normalized analytic, metric topological and integral torsion fail to approximate $L^2$-torsion. One fixed base admits covers with Kazhdan deck groups where every residual normal tower has a prescribed common limit. More generally we prescribe the family of possible cluster sets across all towers. In dimension five we obtain arbitrary closed cluster sets along cofinal towers of the universal cover. An integral surgery splitting places a matrix and its adjoint in a single middle differential. For the examples, direct lattice estimates suffice to control the regulators.
+
+\secx{Statements and scope}
+Let $\bar M\to M$ be a connected regular $G$-cover of a closed connected oriented smooth Riemannian manifold. A residual normal tower is given by descending finite-index normal subgroups $G_i$ of $G$ with trivial intersection. It is cofinal if every finite-index normal subgroup eventually contains $G_i$. Put $M_i=G_i\backslash\bar M$ and $D_i=[G:G_i]$. Use the sign conventions of \cite[Section 8]{L16}. The three quantities are
+\[
+ \frac{\log T_{\an}(M_i)}{D_i},\qquad
+ \frac{\log T_{\tp}(M_i)}{D_i},\qquad
+ \frac{\rho^{\Z}(M_i)}{D_i},\qquad
+ \rho^{\Z}(X)=\sum_j(-1)^j\log|\Tor H_j(X;\Z)|.
+\]
+Topological torsion here uses the Hodge metric. We write $C_n$ for a cyclic group of order $n$. A common cluster set $E$ means the joint cluster set is $\{(x,x,x):x\in E\}$. All the statements below about these quantities hold for each fixed metric on the base, lifted to the tower.
+
+\begin{theorem}\label{low}
+Fix an integer $m\ge2$ and write $b=2\log m$.
+\begin{enumerate}
+\item A closed hyperbolic three-manifold has a fixed $L^2$-acyclic regular cover with torsion $-b$ and deck group $(\Z\wr\Z)\times\Z$. Every nonempty closed subset of $[-b,0]$ is a common cluster set along some cofinal residual normal tower.
+\item A closed smooth oriented five-manifold has an $L^2$-acyclic universal cover with torsion $b$ and a torsion-free finitely presented solvable fundamental group. Every nonempty closed subset of $[0,b]$ is a common cluster set along some cofinal residual normal tower. The group may be taken to be $B_P\times\Z$ of Section~\ref{dim}, for any nonconstant monic integer polynomial $P$ with $P(0)=1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{all}
+For each $m\ge2$ there is one closed hyperbolic three-manifold $N_m$ with the following property. For every nonempty closed $E\subset[-2\log m,0]$ there is a connected $L^2$-acyclic regular cover of $N_m$ with torsion $-2\log m$ and finitely generated residually finite deck group $G_E$ having property $(T)$. Every residual normal tower for this cover is cofinal. Its possible common cluster sets, as the tower varies, are precisely the nonempty closed subsets of $E$. The profinite completion of $G_E$ is independent of $E$.
+\end{theorem}
+
+In particular, for $E=\{0\}$ every residual normal tower for this cover gives zero limits. The three-dimensional examples use a proper quotient of the manifold group. The five-dimensional example has noncontractible universal cover. Thus the question for residual towers of the full fundamental group of a closed aspherical manifold remains open.
+
+Kammeyer \cite{Kam} gave a counterexample to determinant approximation and, in Theorem 30, an obstruction for every residual chain of a finitely generated group. Chen \cite{Chen} obtains arbitrary cluster sets for a fixed metabelian group and for one homology group in dimension twelve. He and Jian \cite{HJ} give a seven-dimensional example and ask in Open Problem 8.2 about dimensions three and five for regular covers. Theorems \ref{low} and \ref{all} address that low-dimensional question. They use none of the results of the preprints \cite{Chen,HJ,Gap}. Here a regular cover has the same meaning as in Open Problem 8.2 of \cite{HJ} and need not be the universal cover in dimension three. A separate conditional consequence in the last section uses the transfer assertions of \cite{HJ}.
+
+\secx{Surgery with prescribed middle differential}
+Use based finite free cellular right $\Z G$ complexes for the indicated covers, and the group involution for duals. Write $U[k]$ for the module $U$ in degree $k$.
+\begin{lemma}\label{surgery}
+Let $d\ge2$, let $B$ be closed, connected, oriented and smooth of dimension $2d-1$, and fix $\pi_1 B\twoheadrightarrow G$. Given $A\in M_{p,q}(\Z G)$ there is a closed connected oriented smooth $M$ of the same dimension with $\pi_1 M\twoheadrightarrow G$ and an integral chain homotopy equivalence
+\[
+ C(\bar M)\simeq C(\bar B)\oplus
+ [\,U\xrightarrow{J} U\,]_{d\to d-1},\qquad
+ J=\begin{pmatrix}0&A\\(-1)^d A^*&0\end{pmatrix},
+ \quad U=(\Z G)^{p+q}.
+\]
+For $d\ge3$ the fundamental group is unchanged. The construction can be made first with any lift of $A$ to the fundamental group ring.
+\end{lemma}
+\begin{proof}
+Attach $p+q$ middle handles to the upper end of $B\times[0,1]$, in two families. We specify proper embedded $d$-disks bounding their attaching spheres, with transverse intersections between families. All the boundary spheres are disjoint.
+
+Give each handle a separate initial disk in a small chart. For each signed occurrence of a group element in $A_{ij}$, reserve another disjoint chart with a pair of coordinate disks in a $2d$-ball, crossing once. Removing a boundary point off their boundaries gives the half-space model at the upper end. Straighten collars at the disk boundaries. Join the two disks to the appropriate initial disks, one from each family, by boundary connected sums. The arcs for the bands can be chosen in arbitrary relative path classes, disjoint from one another and away from all other attaching spheres, since
+\[
+ 1+1<2d-1,\qquad 1+(d-1)<2d-1.
+\]
+Choose the first path to each crossing, then the second path to prescribe the deck displacement of the lifts there, using surjectivity. Orient the local disks and the sums to give the specified sign. Push the bands slightly into the collar. The compact arc interiors away from the attachment regions avoid the disk boundaries, so sufficiently thin bands introduce no further intersections. Every resulting disk is embedded, being a tree of disks joined by bands. Frame its normal bundle over the disk and use the restricted framing at the attaching sphere. Capping by the handle core gives an embedded sphere with trivial normal bundle. The lifted spheres have zero same-family intersection matrix. The other pairings are $A$ and $(-1)^d A^*$, choosing the displacement convention for right modules. In dimension three this is the off-diagonal case of equivariant linking realization, cf.\ \cite[Proposition 2.6]{GL}.
+
+Let $Y$ denote the trace with outgoing end $M$. The attaching spheres are nullhomotopic, hence $\pi_1Y=\pi_1B$. The reverse handles also have index $d$, so $M$ is connected and $\pi_1M\to\pi_1Y$ is onto, and an isomorphism for $d\ge3$. Relative to $B$ the handles give $U[d]$. The capped spheres lift its basis to absolute cycles, giving
+\[
+ C(\bar Y)\simeq C(\bar B)\oplus U[d].
+\]
+By dual handles $C(\bar Y,\bar M)\simeq U^*[d]$. In these models the absolute-to-relative map on the sphere summand is the intersection matrix. Its restriction to $C(\bar B)$ is nullhomotopic. Indeed each coordinate functional represents the Poincar\'e--Lefschetz dual of a relative core in $H_d(\bar Y,\bar B)$, in the equivalent local-coefficient notation on $Y$. The core lifts to a closed sphere, so its boundary in $H_{d-1}(\bar B)$ vanishes. Naturality of duality gives zero restriction in degree $d$ cohomology on $B$. Each coordinate cocycle is therefore a coboundary, exactly the required nullhomotopy into a free module in one degree. This last step also works when $d=2$ and the old complex has cells in the middle degrees. Equivalently, the absolute-to-relative map can be represented by intersection with the capped core spheres, supported away from the lower boundary. On cellular chains of the lower boundary the intersection cochains then vanish. The cone of the map shifted down one degree gives the claimed splitting. Integral chain homotopies survive every change of coefficients.
+\end{proof}
+
+\paragraph{Passing to a hyperbolic base.}
+For a closed oriented three-manifold $M$, apply Auckly--Kim--Melvin--Ruberman \cite[Theorem A]{AKMR} with trivial finite group action. There is an invertible $\Z[\pi_1 M]$-homology cobordism to a closed hyperbolic $N$. The map on the fundamental group of the cobordism to $\pi_1M$ restricts to a surjection from $\pi_1N$, by the isomorphism on $H_0$ with these coefficients. The isomorphism on $H_0$ detects surjectivity because components of the induced cover correspond to cosets of the image. The two inclusion cones over $\Z[\pi_1M]$ are bounded acyclic free complexes, hence contractible by splitting from the bottom. Thus the chain equivalence passes to any specified deck quotient and all its finite levels. One choice of $N$ works for all subsequent quotients.
+
+\paragraph{Torsion conventions.}
+We use the group trace and ordinary matrix trace. For an $L^2$-acyclic complex of determinant class set
+\[
+ \rho^{(2)}=\sum_j(-1)^{j+1}\log\det^+(\partial_j).
+\] We use additivity for based short exact sequences with compatible bases and the chain equivalence formula \cite[Theorem 3.35]{L02}. In our residually finite groups Whitehead corrections vanish. Indeed an invertible integral group-ring matrix and its integral inverse bound the norms and inverse norms uniformly on all finite quotients. The latter determinants have absolute value one. Moment convergence along a residual chain now gives infinite determinant one. The comparison theorem of \cite{BFKM} identifies this torsion with analytic $L^2$-torsion. In finite covers the Cheeger--M\"uller equality with the integral cohomology basis gives
+\[
+ \log T_{\an}=\log T_{\tp}=\rho^\Z+\sum_j(-1)^j\log R_j,
+\]
+where $R_j$ is the covolume in real cohomology of the integral free lattice for the Hodge metric.
+
+
+\secx{Two estimates for towers}
+\begin{lemma}\label{volume}
+Suppose a cellular complex in a finite cover of a fixed closed Riemannian manifold is integrally chain homotopy equivalent to a complex of total rank $r$ with differential norms at most $P\ge2$. Suppose maps in the two directions inducing inverse maps on cohomology have norms at most $P$ and induce inverse integral isomorphisms. Then
+\[
+ \sum_j\left(\log|\Tor H_j|+|\log R_j|\right)=O(r\log P).
+\]
+The same estimate holds if the small model also has a separate, orthogonal real-acyclic summand of arbitrary size, provided its torsion is removed from the left and the norm bounds for comparison on the free cohomology still hold.
+\end{lemma}
+\begin{proof}
+Give cellular cohomology the quotient metric on cocycles with the cell basis orthonormal. In the small complex the integral kernel of a differential has covolume at least one and at most $P^r$. Its covolume equals that of the primitive orthogonal lattice, the saturation of the row lattice, by taking the Hodge star of a primitive exterior product. Independent rows bound the latter covolume. Independent columns give the same bounds for the image lattice and its saturation. Their index is the torsion order. The free cohomology covolume is the kernel covolume divided by that of the saturated coboundaries. The universal coefficient theorem transfers the torsion estimates to homology. Comparison of the two quotient metrics changes each log covolume by at most the Betti number times $\log P$.
+
+For a fixed smooth triangulation the quotient and Hodge metrics are uniformly equivalent in all finite covers. Integration of harmonic forms is bounded by interior elliptic estimates on lifted small balls and bounded overlap. For the reverse inequality the Whitney form of a minimizing cocycle has uniformly bounded $L^2$ norm relative to the cocycle norm, by the finitely many simplex shapes and bounded incidence. This weakly closed form represents its de Rham class, so harmonic projection gives the bound. Fixed changes of cellular model use matrices over the group ring with norms bounded by coefficient sums, also independently of the cover. A separate real-acyclic block has trivial free cohomology, proving the last assertion.
+\end{proof}
+
+\paragraph{Compressing circles.}
+Partition a cycle of length $\ell\ge h\ge1$ into intervals of lengths between $h$ and $2h$. Replace each interval by one edge. The cellular projection $p$ collapses all but one edge in each interval, and the inclusion $i$ subdivides each coarse edge into the path. Then $pi=1$ and $1-ip=\partial s+s\partial$ by paths along the collapsed trees. All three norms are polynomial in $h$ by the maximum row and column sums. This remains true upon tensoring with the identity or compressing two directions. In particular for a finite product cover of degree $D$ with circle length $\ell$, compressing with $h=\ell$ gives rank $O(D/\ell)$ and normalized cost $O(\log(2\ell)/\ell)$ in Lemma \ref{volume}.
+
+\paragraph{The infinite circle.}
+Whenever a product piece has a circle factor mapping to an infinite order element $z$ of the deck group, filter the cellular complex by the degree on the other factor. The subquotients are shifted copies of $z-1$. This operator has zero kernel and dense image, and log determinant zero by the Haar integral of $\log|1-e^{i\theta}|$. Thus the piece is $L^2$-acyclic of determinant class and has torsion zero. The argument applies also to induced, possibly disconnected preimages of pieces.
+
+\secx{A cyclic model}
+Write $\lam=\Z\wr\Z$, with lamp $a$ at the origin and shift $t$. For $m\ge2$ let
+\[
+ T=m(1-a)t,\qquad W=1-T.
+\]
+Every finite permutation reduction of $W$ is nonsingular since it is the identity modulo $m$. Write $D_Q(W)=|Q|^{-1}\log|\det W_Q|$ and $D_\lam$ for the analogous log Fuglede--Kadison determinant.
+
+\begin{lemma}\label{lamp}
+$W$ acts injectively with $D_\lam(W)=\log m$. Any nonempty closed subset of $[0,\log m]$ occurs as the cluster set of $D_{Q_i}(W)$ along a cofinal normal tower.
+\end{lemma}
+\begin{proof}
+Use the finite quotient
+\[
+ Q(n,q,R)=(\Z/q)^{C_n}\rtimes C_{nR},
+\]
+where the clock shifts positions modulo $n$. Fourier transform on the abelian lamps. In the regular representation the determinant on one clock block is
+\[
+ 1-\beta^R,\qquad \beta=m^n\prod_{j=1}^n(1-\zeta_j)
+\]
+for independent uniform $q$th roots $\zeta_j$. This follows by following the cycle once. No $\beta$ is a root of unity by nonsingularity for every repetition. For fixed $n,q$ and any required multiple $D\mid R$, choose $R\to\infty$ with $\beta^R\to\beta^D$ simultaneously for all unit-modulus $\beta$, by recurrence of powers on a finite torus. The normalized log determinant then tends to
+\[
+ \E\left(\log m+\frac1n\sum_j\log|1-\zeta_j|\right)_+ .
+\]
+A hit at one gives value zero. Conditional on no hit the variables are independent and each logarithm has mean $\log q/(q-1)$ by factorization of $X^q-1$, and bounded second moment by comparison with $\int_0^1\log^2 x\,dx$. The positive part is 1-Lipschitz. Thus the last expression is
+\[
+ (1-1/q)^n\log m+O\left(n^{-1/2}+\frac{\log q}{q-1}\right).
+\]
+To approach $u\log m$, choose $n/q$ near $-\log u$, with a diverging ratio for $u=0$. Take $n,q$ increasing by divisibility, then $R$ large with the new clock length divisible by the old one. The quotient maps fold lamp positions by addition. For cofinality require both $n,q$ divisible by successive factorials. The order of the image of $t$ in any prescribed finite quotient then divides $n$ eventually, and that of $a$ divides $q$, which suffices. Divergence of both $n,q$ separates all finitely supported lamps and all nonzero shifts. Visit successive finite nets in the target with errors tending to zero.
+
+For the infinite value take a sequence going to the upper endpoint. Integrate $\log\max(x,\epsilon)$ against singular-value measures. Fixed moments of the squares agree eventually and supports are bounded. Sending $\epsilon$ to zero gives ordinary infinite log integral at least $\log m$, counting a kernel as negative infinity. In particular the operator is injective. Rotation of $t$ by any unit phase preserves the trace, so multiplicativity gives $kD_\lam(W)=D_\lam(1-T^k)$. Use
+\[
+ |1-T^k|^2\le2(1+|T^k|^2).
+\]
+In the abelian lamp algebra $|T^k|$ has the law of $m^k\prod_{j=1}^k|1-z_j|$ for independent Haar phases. Monotonicity of the regularized log and passage to the limit give
+\[
+ D_\lam(W)\le \frac{\log 2}{k}+
+ \E\left(\log m+\frac1k\sum_{j=1}^k\log|1-z_j|\right)_+ .
+\]
+The logarithms have mean zero and finite variance, proving the upper bound.
+\end{proof}
+
+\secx{The two dimensions}\label{dim}
+\paragraph{Dimension three.}
+Map $\pi_1(\Sigma_2\times S^1)$ onto $\lam\times\Z$ using the first generator of each surface handle for $a,t$, the second for the identity and the circle for the central generator. Apply Lemma \ref{surgery} with $d=2$, $A=W$, then hyperbolize. Take $Q_i$ from Lemma \ref{lamp} and use product quotients $Q_i\times C_{\ell_i}$, with $\ell_i=i!$. These are cofinal since restricting any finite quotient to the two factors gives kernels whose product lies in the original kernel.
+
+The base cover before surgery is a product of a surface cover and a circle and has torsion-free homology. The new finite block is real-acyclic and its cokernel has order $|\det W_{Q_i}|^{2\ell_i}$. Restricting a regular representation to a subgroup gives copies of its regular representation. Thus
+\[
+ D_i^{-1}\log|\Tor H_1(M_i;\Z)|=2D_{Q_i}(W),\qquad
+ D_i^{-1}\rho^\Z(M_i)=-2D_{Q_i}(W).
+\]
+The volume correction divided by $D_i$ tends to zero by circle compression. The infinite base contributes zero and the block in degrees $2,1$ contributes $-2\log m$ by Lemma \ref{lamp}. The deck group contains $\Z^2$, so it cannot be the closed hyperbolic manifold group. This proves part 1 of Theorem \ref{low}.
+
+\paragraph{Finitely presented extensions.}
+To realize a universal tower in dimension five, let $P(X)=\sum_{k=0}^b c_kX^k$ be any integer polynomial with $b\ge1$ and $c_0=c_b=1$. Put
+\[
+ B_P=\Z[X,X^{-1},P(X)^{-1}]_{\rm add}\rtimes\Z^2,
+\]
+with actions of $t,s$ by multiplication by $X,P(X)$. This group contains $\lam$ via $a=1$ in the additive part and $t$. It is torsion-free, solvable and finitely presented. With $a_j=t^jat^{-j}$ use the relations
+\[
+ [s,t]=1,\quad [a_0,a_j]=1\ (1\le j\le b),\qquad sa_0s^{-1}=\prod_{k=0}^b a_k^{c_k}.
+\]
+Inductively conjugate $[a_0,a_{h-b}]=1$ by $s$ for $h>b$. All new cross-commutators except $[a_0,a_h]$ are already trivial, giving this last relation as well by the endpoint coefficients. The subgroup $A_0$ on the $a_j$ is free abelian by independence in the displayed ring model. Its ascending union of conjugates $s^{-r}A_0s^r$ for $r\ge0$ is the normal closure of $a$ and maps injectively into that model. The quotient is free abelian of rank two, proving the presentation.
+
+\paragraph{Cofinal quotients after localization.}
+For $P=1+X$ and $m=2$ the determinant conclusion is already in Chen \cite{Chen}. We give a proof for the full family to keep the topological examples independent of this input. Set
+\[
+ A=(\Z/q)[X]/(X^n-1),\qquad K=\bigcup_{r\ge1}\ker(P^r:A\to A),\qquad U=A/K .
+\]
+Multiplication by $P$ is injective on the finite group $U$, hence bijective. Use the quotient
+$U\rtimes(C_{nR}\times C_L)$, with the two clocks acting by $X$ and $P$, taking $L$ divisible by the order of the latter action. The image of $\lam$ is exactly $U\rtimes C_{nR}$. Increasing $q,n,nR,L$ by divisibility gives compatible quotients since reduction maps $K$ into the corresponding old kernel. Require $q,n,L$ divisible by $i!$ at stage $i$. These quotients are cofinal: in any prescribed finite image, eventually the orders of $a,t,s$ divide $q,n,L$, respectively. The map of the Laurent polynomial part then factors through $A$, annihilates $K$ since conjugation by $s$ is invertible, and extends through $U$ to the localization. Together with the clock maps this gives the required factorization.
+
+\paragraph{Independence of bounded sets of coordinates.}
+The minimum support of any nonzero element of $K$ in the monomial basis tends to infinity (use infinity if $K=0$). Indeed take a nonzero primary component at $p\mid q$, divide its coefficients by their largest common power of $p$ and reduce modulo $p$. This gives a nonzero vector $w$ of no larger support killed by a power of $P$. With $e=p^{v_p(n)}$ we have $X^n-1=(X^{n/e}-1)^e$ over $\F_p$ with square-free inner factor, hence $P^e w=0$ there modulo $X^n-1$. The cyclic recurrence of degree $be$ and constant coefficient one forbids a run of $be$ zeros. Thus the support has size at least $n/(be)$. This tends uniformly to infinity, since $n/e$ contains at least the full power in $i!$ of one of the primes two and three different from $p$. This also proves residuality: clear denominators in any fixed nonzero additive element, which then has bounded support and survives eventually, and use the clocks for elements with nonzero projection to $\Z^2$.
+
+For a uniform character $\chi$ of $U$ put $\zeta_j=\chi(X^j)$, $0\le j<n$. Every fixed number of distinct positions eventually gives independent uniform $q$th roots, since those monomials span a copy of $(\Z/q)^k$ for $k$ positions and characters restrict surjectively. Put $Z=\#\{j:\zeta_j=1\}$, and $f(z)=\log|1-z|$ away from one with $f(1)=0$. The Fourier block and repetition argument of Lemma \ref{lamp} still applies, taking $R$ sufficiently large with any required divisibility. Pairwise independence gives
+\[
+ \E\left|n^{-1}\sum_j f(\zeta_j)\right|=
+ O(n^{-1/2}+q^{-1}\log q).
+\]
+Thus the log determinant per sheet is $\Pr(Z=0)\log m+o(1)$, without conditioning the error estimate. For each fixed $k$ we eventually have $\E\binom Zk=\binom nk q^{-k}$. If $n/q\to\lambda<\infty$, the even and odd inclusion-exclusion bounds give $\Pr(Z=0)\to e^{-\lambda}$. If $n/q\to\infty$, the variance bound gives $\Pr(Z=0)\le q/n$. Under any previously imposed divisibility constraints we can let $n,q$ run through multiples of growing factorials with the required ratio, then choose $R,L$. Consequently we can approximate each successive target to any prescribed accuracy while refining the preceding quotient. The finite-net argument of Lemma \ref{lamp} proves the same cluster-set statement on cofinal towers in $B_P$. Restricting the regular representation of the ambient finite quotient to the image of $\lam$ gives copies of the regular representation of that image, so the normalized determinant is unchanged.
+
+\paragraph{Dimension five.}
+Any finitely presented group is the fundamental group of a closed oriented smooth four-manifold $V$. Use the boundary of a five-dimensional handlebody on a finite presentation with handles of index at most two. The dual indices are at least three. Use $B_P$ for this group and apply Lemma \ref{surgery} to $V\times S^1$ with $d=3$ and $A=W$. The fundamental group remains $B_P\times\Z$. Take the cofinal tower just constructed times circles of lengths $i!$, and let $Q_i$ now denote the image of $\lam$ in the corresponding quotient. The base contributions to normalized integral torsion and log covolumes vanish by Lemma \ref{volume} and circle compression, even if the four-dimensional covers have torsion. The infinite base contributes zero. Now the block lies in degrees $3,2$, so the finite normalized contribution is $2D_{Q_i}(W)$ and the infinite contribution is $2\log m$. This proves Theorem \ref{low}. The group contains free abelian subgroups of arbitrarily high rank, ruling out a contractible universal cover.
+
+
+\secx{Forcing a tower inside a Kazhdan group}
+The following device prescribes the restrictions of \emph{all} normal finite quotients. Compare the frame constructions of Kassabov and Nikolov \cite{KN}.
+
+\begin{lemma}\label{frame}
+Let $H$ be a group on a marked pair with a strictly increasing sequence of finite quotient orders along a residual normal tower $P_n$. There exists an embedding $H\hookrightarrow\Gamma$ in a finitely generated residually finite group with property $(T)$ and profinite completion
+\[
+ \prod_{j\ge1} S_j,\qquad S_j=\SL_{3\cdot2^j}(\F_2).
+\]
+All finite-index normal subgroups are characteristic coordinate kernels. On a nonempty finite coordinate set $S$ the image of $H$ is the marked group $P_{r(\max S)}$, where the nondecreasing sequence $r(j)$ passes through all positive integers finitely often each, possibly starting at zero with $P_0=1$. Every residual normal tower in $\Gamma$ is cofinal. The number of generators of $\Gamma$ has an absolute bound.
+\end{lemma}
+\begin{proof}
+Let $V_j=(\F_2^2)^{\otimes j}$, $R_j=\operatorname{End}_{\F_2}V_j$. In $\prod_j R_j$ take the unital ring $R$ generated by the four matrix units on the first tensor factor, the cyclic factor shift $v$ and its inverse, and a bounded number of further sequences specified below. Each coordinate projection is onto by conjugating the matrix units to all sites.
+
+For the first-site units $x=e_{12}$ and $y=e_{21}$,
+\[
+ x v^d y v^{-d}-v^d y v^{-d} x
+\]
+is the identity at $j\mid d$ and zero elsewhere. Induction on divisors produces every individual coordinate idempotent. Thus $I=\bigoplus_j R_j$ lies in $R$. Modulo $I$ the first $h$ sites give a unital copy of $M_{2^h}(\F_2)$ for every $h$. Hence $R/I$ has no nonzero finite ring image. For any finite image of $R$, its quotient by the image of $I$ is zero. Some finite-support element maps to the identity, so the central idempotent on its support does also. The ring image factors through finitely many coordinates.
+
+Take $\Gamma=\EL_3(R)$. By Ershov--Jaikin-Zapirain \cite[Theorem 1.1]{EJ} it has property $(T)$. Elementary commutators and addition give a bounded generating set from the ring generators. Coordinate projections yield the full $S_j$, independently on each finite set. Indeed block elementary matrices supply the elementary operations across different blocks, and a commutator through a third index supplies operations within a block. Single-coordinate subgroups also lie in $\Gamma$.
+
+For a finite image $\phi$ of $\Gamma$ put
+$J=\{x\in R:\phi(e_{12}(x))=1\}$, with $e_{12}(x)$ an elementary transvection. Permutation conjugacy and the elementary commutator formula imply that this is a finite-index two-sided ideal common to all root groups. By the ring argument some finite coordinate idempotent $e$ has $(1-e)R\subset J$. The elementary group of the product $eR\times(1-e)R$ is the product of the elementary groups, so $\phi$ kills the second factor. Since the $S_j$ are pairwise nonisomorphic nonabelian simple groups, the only normal quotients arise by coordinate projection and their kernels are characteristic. Residuality forces every coordinate eventually to occur, since the subgroup supported on just that coordinate must be separated.
+
+Starting at $r(0)=0$, advance by one whenever $2|P_{r(j-1)+1}|\le2^j$, otherwise wait. Place two copies of the regular permutations of the marked pair for $P_{r(j)}$ on $V_j$, padding by an identity matrix. Each permutation is a product of two involutions by reflecting its cycles. For an involution $A$, the double $\diag(A,A)$ is the commutator of $\diag(A,1)$ with the block swap. Use these commutator factors and their inverses, padded by identities, as the extra ring sequences. For units $a,b$, the matrices $\diag(a,a^{-1},1)$ and $\diag(b,1,b^{-1})$ are elementary products by the two-by-two elementary factorization. Their commutator is $\diag([a,b],1,1)$. Thus the two desired permutation sequences occur in the first large block in $\Gamma$. Residuality gives a faithful copy of $H$, and nesting gives exactly the claimed restriction on $S$.
+\end{proof}
+
+\secx{Proof of Theorem \ref{all}}
+Apply Lemma \ref{frame} to $\lam$ with a tower from Lemma \ref{lamp} having cluster set $-E/2$. Let $G_E=\Gamma\times\Gamma$. Every finite quotient is a product of coordinate quotients of the two factors. The two images commute and their intersection is central in each, hence trivial. The profinite completion is the square of the product in Lemma \ref{frame}.
+
+\paragraph{A fixed base.}
+Use two copies of $\Sigma\times S^1$ for an oriented surface $\Sigma$ with one boundary and sufficiently large fixed genus. Glue the boundary tori by interchanging boundary and fiber. The first surface maps onto the first factor of $G_E$, sending one handle pair to $a,t$ and all remaining pairs to a generating list paired with identity elements, padding as needed. The oriented boundary maps to $u=[a,t]$, up to the choice of boundary convention. This is a nonzero lamp difference of infinite order. Send the first fiber to $u$ in the second factor, and use the reverse assignment on the other piece. The maps agree across the gluing and give a surjection. Use the same boundary convention on both pieces. The bound on the generating list makes the underlying closed manifold independent of $E$.
+
+Apply Lemma \ref{surgery} with $d=2$ to the fixed word $1-m(1-a)t$ lifted using the first handle of the first surface. The surgery and the hyperbolization are independent of $E$. In the infinite cover the two pieces and their common torus have a circle acting by an element of infinite order. The gluing exact sequence gives zero $L^2$-Betti numbers and torsion zero before surgery. Thus after surgery and hyperbolization the infinite torsion equals $-2\log m$.
+
+\paragraph{Uniform control of the base.}
+At a finite normal level of degree $D$ let $\ell_1,\ell_2$ be the orders of $u$ in the two factor quotients. Then $h=\min(\ell_1,\ell_2)$ tends to infinity on every residual tower. The preimage of the first piece is a disjoint union of products of finite surface covers and circles of length $\ell_2$, by the direct product form of the quotient. The second piece has fiber length $\ell_1$. The torus preimages are rectangular grids of sizes $\ell_1$ by $\ell_2$.
+
+Use the cone of the signed inclusion $f:A\to B_0$ from the boundary complexes to the sum of the piece complexes, inserting a fixed gluing cylinder. Compress the pieces along the fiber, and the tori in both directions, at the common scale $h$. The new total rank is $O(D/h)$. The two compressions need not match. To see the norm bounds, write $1-i_Xp_X=\partial s_X+s_X\partial$ for $X=A,B_0$. The maps $f$ and $i_{B_0}p_{B_0} f i_Ap_A$ are homotopic via
+\[
+ s_{B_0} f+i_{B_0}p_{B_0} f s_A.
+\]
+Their cones are isomorphic by a triangular shear with polynomial norm and inverse norm in $h$. For the latter cone, projections and inclusions give an equivalence with the cone of $p_{B_0} f i_A$. The complementary kernels are contractible by projecting their homotopies to the kernels. All these maps and the new differentials have norms polynomial in $h$, since the original incidence norms are bounded. Lemma \ref{volume} bounds the total log torsion and absolute log covolumes of the base by $O(D\log(2h)/h)$. This does not require a bound on the ratio of the two fiber orders.
+
+\paragraph{Limits.}
+Write $P$ for the image of $\lam$ in the first factor quotient. Each of the three normalized quantities now equals
+\[
+ -2D_P(W)+O\big(\log(2h)/h\big).
+\]
+The maximum selected coordinate of the first factor tends to infinity. Hence every cluster point belongs to $E$. Conversely, choose an increasing subsequence of indices giving exactly the desired nonempty closed subset, by successively approximating finite nets. In the first factor take all coordinates through the corresponding indices of Lemma \ref{frame}, and in the second take growing initial segments. This gives a cofinal tower and proves Theorem \ref{all}.
+
+\secx{An additional transfer statement}
+This section is conditional on Corollary 5.2 and Proposition 7.1 of \cite{HJ}. We use their stated conclusions here, not as independently established inputs to the main theorems. Let $G$ be finitely generated and $X_i$ nonempty finite left $G$-sets forming a Farber sequence, meaning that every nonidentity element fixes a proportion tending to zero. Use all associated finite covers, allowing disconnection. For a rectangular rational group-ring matrix $A$ let $L_i(A)$ be the log product of nonzero singular values divided by $|X_i|$, and $L_G(A)$ the corresponding infinite log determinant omitting zero. Let $\delta_i(B)$ denote the normalized finite log analytic torsion minus the infinite analytic torsion for a given epimorphism $\pi_1 B\to G$.
+
+\begin{corollary}\label{transfer}
+Under the stated transfer inputs, approximation for all rational matrices along the sequence is equivalent to analytic torsion approximation for every closed oriented hyperbolic three-manifold with an epimorphism to $G$. Metric topological torsion gives the same criterion. For finitely presented $G$ a further equivalent test is all closed oriented smooth five-manifolds with fundamental group $G$, using universal covers.
+\end{corollary}
+\begin{proof}
+Corollary 5.2 of \cite{HJ} identifies the metric approximation error with the cellular error up to $o(1)$ on a fixed smooth triangulation, and gives the forward direction. Proposition 7.1 of that paper preserves each differential's approximation error up to $o(1)$ under integral chain homotopy equivalence of bounded based finite free complexes. Neither input requires acyclicity. Applying them to Lemma \ref{surgery} gives
+\[
+ \delta_i(M)-\delta_i(B)
+ =2(-1)^{d+1}\big(L_i(A)-L_G(A)\big)+o(1),
+\]
+since $J$ doubles the nonzero singular values in multiplicity. Clear rational denominators first. The resulting scaling correction is a constant times the rank approximation error, which vanishes. Indeed the product of nonzero singular values of an integral reduction is at least one, giving mass $O(1/|\log\epsilon|)$ in $(0,\epsilon]$ uniformly by the norm bound. Farber moment convergence gives convergence of the normalized ranks.
+
+For $d=2$ begin with a connected sum of enough copies of $S^1\times S^2$ mapping onto $G$. Hyperbolize both ends separately, preserving their errors up to $o(1)$. For $d=3$ use the boundary of a six-dimensional handlebody on a finite presentation of $G$, which has the required fundamental group by dual handle indices. In each case the two tested errors tend to zero by hypothesis, so the matrix error tends to zero.
+\end{proof}
+
+\clearpage
+\begin{thebibliography}{10}\small\raggedright
+\bibitem{AKMR} D. Auckly, H. J. Kim, P. Melvin and D. Ruberman, \href{https://arxiv.org/pdf/1804.03777v2}{Equivariant hyperbolization of 3-manifolds via homology cobordisms}, Theorem A.
+\bibitem{BFKM} D. Burghelea, L. Friedlander, T. Kappeler and P. McDonald, \href{https://arxiv.org/abs/dg-ga/9502001}{Analytic and Reidemeister torsion for representations in finite type Hilbert modules}, GAFA 6 (1996).
+\bibitem{Chen} S. Chen, \href{https://hexagonmath.org/2612.04023v1}{Arbitrary closed cluster sets for log determinants on cofinal chains in Baumslag's metabelian group}, Hexagon 2612.04023v1.
+\bibitem{EJ} M. Ershov and A. Jaikin-Zapirain, \href{https://arxiv.org/abs/0809.4095}{Property (T) for noncommutative universal lattices}, Theorem 1.1.
+\bibitem{GL} S. Garoufalidis and J. Levine, \href{https://arxiv.org/abs/math/0005280}{Homology surgery and invariants of 3-manifolds}, Geom. Topol. 5 (2001).
+\bibitem{HJ} K. He and W. Jian, \href{https://hexagonmath.org/2612.05841v1}{Counterexamples to L\"uck's torsion approximation conjectures on closed seven-manifolds and equivalence with determinant approximation}, Hexagon 2612.05841v1, 22 Dec 2026.
+\bibitem{Kam} H. Kammeyer, \href{https://arxiv.org/abs/2609.15567}{A counterexample to the determinant approximation conjecture}, arXiv:2609.15567v2.
+\bibitem{KN} M. Kassabov and N. Nikolov, \href{https://arxiv.org/abs/math/0602446}{Cartesian products as profinite completions}, IMRN (2006).
+\bibitem{L02} W. L\"uck, \emph{$L^2$-Invariants: Theory and Applications to Geometry and K-Theory}, Springer, 2002.
+\bibitem{L16} W. L\"uck, \href{https://ems.press/content/serial-article-files/36990}{Approximating $L^2$-invariants by their classical counterparts}, EMS Surveys in Mathematical Sciences 3 (2016), 269--344.
+\bibitem{Gap} requirebuzz, \href{https://requirebuzz.github.io/results/finite-quotient-determinants-gap/}{Determinant approximation with a gap in the regular representation}, Mathematics Research Notes, first edition, 28 Dec 2026.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
