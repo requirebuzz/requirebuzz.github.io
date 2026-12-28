@@ -1,0 +1,982 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifPDFTeX\usepackage{amssymb}\fi
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Reduced Whitehead groups in dimension one},
+  pdfauthor={requirebuzz},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Reduced Whitehead groups in dimension one}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{A two-commutator argument for equivariant Iwasawa theory}
+\author{requirebuzz}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Preprint prepared for release.} The algebraic result is
+independent of any existence assertion for zeta elements. The arithmetic
+consequence uses the existence theorem separately.
+
+\section{1. Statements and scope}\label{statements-and-scope}
+
+Let \(p\) be odd. A compact group \(G\) is admissible here if it is
+finite-by-\(\mathbf Z_p\), as in {[}JN, §4.1{]}. Put
+\(\Lambda(G)=\mathbf Z_p[[G]]\) and write \(\mathcal Q(G)\) for its
+total quotient algebra. It can be obtained by inverting the nonzero
+elements of the power series ring of a central open subgroup isomorphic
+to \(\mathbf Z_p\). For a semisimple algebra \(D\) write \(SK_1(D)\) for
+the kernel of the reduced norm on \(K_1(D)\).
+
+\textbf{Theorem U (proposed).} For every such \(G\), \[
+ SK_1(\mathcal Q(G))=1.
+ \tag{1}
+\] In particular the reduced norm determines a class in
+\(K_1(\mathcal Q(G))\) uniquely whenever it exists. The claim concerns
+the total quotient algebra. Its integral order can have a different
+reduced Whitehead group.
+
+\textbf{Consequence for the main conjecture.} Let \(\mathcal L/K\) be a
+totally real Galois extension of a totally real number field, finite
+over the cyclotomic \(\mathbf Z_p\)-extension of \(K\) which it
+contains, and unramified outside finitely many places. Put
+\(G=\operatorname{Gal}(\mathcal L/K)\). Let \(S\) be finite and contain
+the archimedean and ramified places. With the conventions of {[}JN,
+(5.2), (5.6){]}, assume the existence statement {[}JN, Conjecture 5.4{]}
+for this tower. Then there is exactly one
+\(\zeta_S\in K_1(\mathcal Q(G))\) with \[
+ \operatorname{nr}(\zeta_S)=\Phi_S,\qquad
+ \text{and this class satisfies }\ \partial\zeta_S=-[C_S].
+ \tag{2}
+\] Indeed any two candidates for the norm alone have quotient in (1),
+and the given candidate has the required boundary. This is the
+implication from Conjecture 5.4 to Conjecture 5.7, compare {[}JN, Remark
+5.8{]}. Where existence is known, for instance under the vanishing
+\(\mu\) hypothesis by {[}JN, Theorem 5.5{]}, this implication requires
+no private input. Using assertion A of the preceding draft supplies
+existence in general only conditionally on that draft. Its assertion B
+on finite-layer Tamagawa numbers is unused.
+
+The essential new step is Lemma 4.1. It gives a leading additive
+difference by a permutation calculation on a finite cyclic group. At
+degrees left over by that calculation only one or two terms of a norm
+expansion matter. The two terms give a logarithmic derivative in a power
+series ring over the \textbf{original} residue field. We keep two
+commutator slots throughout, so no closedness assertion about commutator
+subgroups is required. Section 7 gives the short passage to (1) using
+published reductions. Section 8 gives another passage from {[}JN,
+Proposition 11.2{]}, to isolate possible issues with unramified factors.
+
+\section{2. Cyclic algebras and the
+order}\label{cyclic-algebras-and-the-order}
+
+Fix \(r,s\ge1\) and write \[
+ q=p^r,\qquad e=p^s,\qquad f=\varphi(q),\qquad Z=1+T.
+\] First take a finite unramified extension \(F/\mathbf Q_p\), a
+primitive \(qe\)-th root \(\zeta\) and \[
+ F_i=F(\zeta^{p^{s-i}})\quad (0\le i\le s),\qquad
+ K=F_0,\quad L=F_s,\quad \sigma(\zeta)=\zeta^{1+q}.
+\] The generator \(\sigma\) has order \(e\). Set
+\(\pi_i=1-\zeta^{p^{s-i}}\), \(\Pi=\pi_s\) and \(\pi=\pi_0\). Valuations
+on local fields give value one to a uniformizer. Define the order and
+its central algebra by \[
+ \begin{aligned}
+ A&=\mathcal O_K[[T]],\quad B=\mathcal O_L[[T]],\\
+ \Delta&=\bigoplus_{j=0}^{e-1} Bu^j,\qquad
+ ub=\sigma(b)u,\qquad u^e=Z,\\
+ D&=\operatorname{Frac}(A)\otimes_A\Delta .
+ \end{aligned}
+ \tag{3}
+\] Here \(\sigma(T)=T\). A constant finite field extension remains a
+field after adjoining the fraction field of the power series ring. For
+instance a constant basis stays independent in Laurent series. Thus (3)
+is a cyclic central simple algebra of degree \(e\).
+
+\textbf{Theorem C.} Every \(d\in\Delta^\times\) of reduced norm one has
+a factorization \[
+ d=[u,a]\,[b,\Pi]\qquad (a,b\in\Delta^\times),
+ \qquad [x,y]=xyx^{-1}y^{-1}.
+ \tag{4}
+\] Moreover \(D\) is a division algebra and \(SK_1(D)=1\). Both
+conclusions also hold for the unramified forms in §6 with
+\(\mu_p\subset K\). Section 9 determines the full integral norm kernel.
+
+The ideal \(I=\Pi\Delta=\Delta\Pi\) has \(I^e=\pi\Delta\). Reduction
+gives \[
+ R=\Delta/I=k[[T]][u]/(u^e-1-T)=k[[u-1]],
+\] where \(k\) is the common residue field. For \(j\ne0\) with \(0<j<e\)
+write \(a_j=v_p(j)\). One has \[
+ \frac{\sigma^j(\Pi)}{\Pi}-1
+ \equiv (j/p^{a_j})\Pi^{qp^{a_j}-1}\pmod{\Pi^{qp^{a_j}}}.
+ \tag{5}
+\] Indeed \((1+q)^j-1\) has valuation \(r+a_j\) and after division by
+\(qp^{a_j}\) reduces to \(j/p^{a_j}\) by the binomial theorem for odd
+\(p\). Use \(1-\zeta^{p^b}\equiv\Pi^{p^b}\bmod\Pi^{p^b+1}\) for
+\(b\le r+s-1\), since \(v_L(p)=(p-1)qp^{s-1}\). The factor \(\zeta\)
+from the difference \(\sigma^j(\Pi)-\Pi\) reduces to one. This also
+gives \(\pi_i^{p^i}/\pi\equiv1\bmod\pi_i\) and
+\(\Pi^e/\pi\equiv1\bmod\Pi\).
+
+In particular \(\operatorname{gr}_I\Delta=R[\operatorname{in}\Pi]\) is a
+commutative domain. The order is separated and complete in this
+filtration and has no zero divisors. Consequently \(D\) is a division
+algebra. The order is local since \(I\) is in its Jacobson radical and
+\(R\) is local. The variable \(u-1\) is topologically nilpotent for the
+maximal ideal topology. Any series in \(R\) lifts to an element
+commuting with \(u\), by writing it in the \(k[[T]]\)-basis
+\(1,u,\ldots,u^{e-1}\) and lifting coefficients to
+\(\mathcal O_K[[T]]\).
+
+The splitting determinant on the right \(B\)-basis
+\(1,u,\ldots,u^{e-1}\) reduces modulo \(\Pi\) to the determinant of
+multiplication by \(\bar d\) on \(R\) over \(k[[T]]\). Over fraction
+fields the extension is purely inseparable of degree \(e\), giving
+\(\operatorname{nr}(d)\bmod\pi=\bar d^e\). Thus every element of reduced
+norm one in the order lies in \(1+I\).
+
+\section{3. Passing from fractions to
+units}\label{passing-from-fractions-to-units}
+
+We give details because {[}RW, remarks after Theorem 2F and Corollary
+6G{]} flag the passage from \(D\) to the order. The argument needs only
+total ramification, the form (3) and the above local description.
+
+\textbf{Lemma 3.1.} Every class in \(SK_1(D)\) has a representative
+\(d\in\Delta^\times\) of reduced norm one.
+
+\textbf{Proof.} The ring \(\Delta\) is finite free over the noetherian
+complete regular local ring \(A\) of dimension two. The only simple
+module \(k\) has projective dimension at most two on both sides. Indeed
+the quotient by \(I\) has a one-step free resolution by multiplication
+by \(\Pi\) on the appropriate side. The injection \(u-1\) on that
+quotient, with cokernel \(k\), proves the assertion. A minimal free
+resolution of a finitely generated left module exists by choosing
+minimal generators successively, as \(\Delta\) is local noetherian.
+Tensoring with the right module \(k\) gives zero differentials.
+Vanishing of \(\operatorname{Tor}_i^\Delta(k,-)\) for \(i>2\) proves
+termination. Thus Quillen resolution identifies \(K_1\) with \(G_1\)
+here.
+
+Let \(\mathcal T\) be the category of finitely generated left
+\(\Delta\)-modules torsion over \(A\). Quillen localization for the
+Serre subcategory \(\mathcal T\) gives an exact sequence \[
+ K_1(\Delta)\longrightarrow K_1(D)
+ \longrightarrow K_0(\mathcal T).
+ \tag{6}
+\] Indeed central localization gives the quotient category of finite
+\(D\)-modules, by clearing central denominators. Restriction of scalars
+to \(A\) gives a natural map to the commutative localization sequence.
+We claim that \[
+ [M]\longmapsto\big(\operatorname{length}_{A_{\mathfrak p}} M_{\mathfrak p}\big)_
+ {\operatorname{ht}\mathfrak p=1}
+ \tag{7}
+\] is injective on \(K_0(\mathcal T)\).
+
+First, finite-length classes vanish, by the injection \(u-1\) on \(R\)
+whose cokernel is \(k\). Next, factor a central annihilator in the UFD
+\(A\) and filter by successive multiplication images. This reduces the
+generators to modules killed by single height-one primes
+\(\mathfrak p\). For each such prime the algebra over
+\(\kappa(\mathfrak p)\) has one simple module up to isomorphism. Off
+\(\pi\) it is a cyclic crossed product of a cyclic Galois étale algebra
+with unit parameter. After separable extension the coefficient algebra
+becomes a product of \(e\) copies of the field permuted cyclically,
+giving the full matrix algebra. At \(\pi\) the image of \(I\) is
+nilpotent and the quotient is \(k((u-1))\).
+
+For a module killed by \(\mathfrak p\), its central torsion over
+\(A/\mathfrak p\) has finite length. Intersect a generic composition
+series with the remaining lattice. Two lattices in the same simple
+generic module have equal classes, since clearing a nonzero denominator
+gives an injection with finite-length cokernel over the one-dimensional
+local domain \(A/\mathfrak p\). Such a lattice exists by taking the span
+under \(\Delta\) of a finite basis. This gives one generator per prime,
+having positive length there and zero length elsewhere. This proves (7).
+
+On forgetting to \(\operatorname{Frac}(A)\), a class of norm one has
+determinant one, since the underlying determinant is the \(e\)-th power
+of its reduced norm. Its boundary has zero image in (7) by naturality
+and is zero. Now (6) gives a lift, represented by a unit by Gaussian
+elimination over the local ring. Its norm in \(D\) is the prescribed
+norm. \(\hbox{\fboxsep=0pt\fbox{\rule{0pt}{0.85ex}\rule{0.85ex}{0pt}}}\)
+
+\section{4. Orbit sums at all additive
+levels}\label{orbit-sums-at-all-additive-levels}
+
+For \(n\ge1\) put \(w=w(n)\) equal to the least \(0\le w<s\) with
+\(n<qp^w\), and \(w=s\) if none exists. Call the values for a fixed
+\(w\) a band. This convention is internal and does not require the
+weight conventions of {[}RW{]}.
+
+\textbf{Lemma 4.1 (orbit calculation).} If \(p^w\nmid n+1\), there
+exists \(x\in\Pi\mathcal O_L\) satisfying \[
+ (\sigma-1)x\equiv\Pi^n\pmod{\Pi^{n+1}}.
+ \tag{8}
+\] These witnesses may be chosen to tend to zero as \(n\) tends to
+infinity.
+
+\textbf{Proof.} Necessarily \(w\ge1\). First take \(w<s\). Put
+\(N=qp^w\), so \(N/p\le n<N\) and \(N\le v_L(p)\). There is a
+\(\sigma\)-equivariant identification \[
+ k[C_N]=k[z]/(z^N-1)\ \simeq\ \mathcal O_L/\Pi^N,\qquad
+ z\longmapsto\zeta,\qquad \sigma z=z^{1+q}.
+\] Indeed the map is surjective, both sides have \(k\)-dimension \(N\),
+and the residue constants come from the unramified subfield. Set
+\(X=1-z\). The image of \(\sigma-1\) in a permutation module consists
+exactly of elements whose coefficient sums vanish on each orbit. This
+holds in characteristic \(p\) as consecutive differences span the kernel
+of summation on a cycle.
+
+Use the element \textbf{\(zX^n\)}. If \(a=v_p(i)<w\), the orbit of
+\(z^i\) consists of all \(z^j\) with \(j\equiv i\bmod qp^a\). In fact
+the orbit stays in this class and has cardinality \(p^{w-a}\) by the
+valuation of \((1+q)^b-1\). The sum on it is a coefficient of the
+projection to \(k[C_{qp^a}]\), where \(X^n=0\) since
+\(n\ge N/p\ge qp^a\). All remaining orbits are singletons with
+\(p^w\mid i\). Write \(n=p^w b+c\). The hypothesis gives
+\(0\le c\le p^w-2\), and \[
+ zX^n=(1-z^{p^w})^b\,z(1-z)^c .
+\] Every exponent has nonzero residue modulo \(p^w\), so all these
+singleton coefficients are zero. Thus \(zX^n\) is a difference. Lift a
+preimage, subtract its residue lifted in \(F\), and use
+\(\zeta\Pi^n\equiv\Pi^n\bmod\Pi^{n+1}\). This proves (8).
+
+For \(w=s\) choose \(n_0\equiv n\bmod e\) in \[
+ qp^{s-1}\ \le n_0< qp^{s-1}+e\le (p-1)qp^{s-1}=v_L(p).
+\] The last inequality uses \(q\ge p\) and \(p\ge3\). Do the same orbit
+calculation in \(k[C_{qe}]\) with \(n_0\) in place of \(n\). Now use
+only the \textbf{surjection} \(k[C_{qe}]\to \mathcal O_L/p\),
+\(z\mapsto\zeta\). Its precision suffices since \(n_0+1\le v_L(p)\).
+Multiplication of the resulting witness by \(\pi^{(n-n_0)/e}\) gives
+(8), since \(\pi/\Pi^e\) reduces to one. There are finitely many
+possible \(n_0\) and the central multiplier tends to zero. \(\hbox{\fboxsep=0pt\fbox{\rule{0pt}{0.85ex}\rule{0.85ex}{0pt}}}\)
+
+For any \(c\in R\) lift \(c\) to \(A_c\) commuting with \(u\) as in §2.
+With the above \(x\) one has \[
+ [u,1+xA_c]-1=((\sigma-1)x)A_c(1+xA_c)^{-1}
+ \equiv\Pi^n c\pmod{I^{n+1}}.
+ \tag{9}
+\] Here and below the product of \(\Pi^n\) with a residue denotes its
+class in \(I^n/I^{n+1}\). Formula (9) realizes every leading term, with
+no norm calculation. In particular a level \(n=p^t(q+m)-1\) of {[}RW,
+§6{]}, with \(m>0\) prime to \(p\) and \(t<s\), has \(n\ge qp^t\) and
+\(v_p(n+1)=t<w\). This includes every higher type left in that program.
+
+\section{5. The remaining levels}\label{the-remaining-levels}
+
+\subsection{5.1 A two-term norm
+computation}\label{a-two-term-norm-computation}
+
+Suppose \(p^w\mid n+1\). For \(0\le i\le s\) put \[
+ M_i=if+\left\lfloor\frac n{p^i}\right\rfloor,\qquad
+ M=\min_i M_i,\qquad J=\{i:M_i=M\}.
+\] Then \(J=\{w\}\) except when \(w<s\) and \(n=qp^w-1\), in which case
+\(J=\{w,w+1\}\). Indeed for \(i<w\) the increment is
+\(f-(p-1)(n+1)/p^{i+1}<0\). For \(w\le i<s\) write
+\(m=\lfloor n/p^i\rfloor\le q-1\). The increment is
+\(f-(m-\lfloor m/p\rfloor)\ge0\), with equality only at \(m=q-1\). The
+divisibility of \(n+1\) then gives the stated critical value. In
+particular \[
+ p^i\mid n+1\quad\text{for every }i\in J.
+ \tag{10}
+\]
+
+\textbf{Lemma 5.1.} Write \(d=1+\Pi^n\sum_{j=0}^{e-1} b_j u^j\) with
+\(b_j\in B\). Then \(\operatorname{nr}(d)-1\in\pi^M A\) and \[
+ \frac{\operatorname{nr}(d)-1}{\pi^M}\bmod\pi
+ =\sum_{i\in J}(-1)^i
+     \sum_{\substack{0\le j<e\\p^i\mid j}}
+       Z^{j/p^i}\bar b_j^{\,p^{s-i}} .
+ \tag{11}
+\] This is a restricted form of the norm analysis in {[}RW, §§4--6{]}.
+We give its proof to keep the scope and precision explicit.
+
+\textbf{Proof.} Compute the determinant of left multiplication on the
+right basis \(u^a\), \(a\in\mathbf Z/e\). Decorate each source with
+either the identity arrow or a marked arrow of shift \(j\) from the sum.
+A marked shift zero and an identity arrow are distinct choices. A term
+requires a permutation of the targets. The coefficient of the marked
+arrow from \(a\) to \(a+j\) is \[
+ \sigma^{-(a+j)}(\Pi^n b_j)\,
+ Z^{\lfloor(\hat a+j)/e\rfloor},\qquad 0\le\hat a<e .
+\] Translate all sources and targets simultaneously. The total power of
+\(Z\) is the sum of marked shifts divided by \(e\), by summing
+displacements using standard representatives. Thus translation by one
+acts on a weight by \(\sigma^{-1}\) and preserves its sign.
+
+An orbit of length \(p^i\) has stabilizer generated by translation
+through \(p^i\). The all-identity term is removed. There are
+\(h p^{s-i}\) marked sources for some \(h\ge1\). Their signed weight is
+defined over \(F_i[[T]]\) and is divisible by \(\pi_i^{hn}\). Summing
+the orbit takes the coefficientwise trace to \(F_0\). Even when some
+weights coincide the number of terms in the orbit is exactly the number
+of embeddings in this trace. We have \[
+ \operatorname{Tr}_{F_i/F_0}(\pi_i^l\mathcal O_{F_i})
+ \subseteq p^i \pi^{\lfloor l/p^i\rfloor}\mathcal O_{F_0}
+ \quad(l\ge0).
+ \tag{12}
+\] Indeed remove the indicated power of \(\pi\) and use the integral
+basis of powers of \(\zeta^{p^{s-i}}\) of exponents \(0,\ldots,p^i-1\).
+Only the constant term has nonzero trace. This also covers \(i=0\).
+
+Consequently only \(i\in J\) can contribute. For these \(i\), (10) and
+\(n\ge1\) imply \(\lfloor 2n/p^i\rfloor>\lfloor n/p^i\rfloor\), so
+\(h=1\). The marked sources form one coset modulo \(p^i\). Their targets
+have to be the same coset because the other sources are fixed. The shift
+\(j\) is constant there by invariance and divisible by \(p^i\).
+Conversely each such \(j\) gives one orbit of such terms at \(i\). The
+permutation has positive sign since each translation cycle has odd
+length. Taking the coset through zero, its orbit contributes exactly \[
+ Z^{j/p^i}\operatorname{Tr}_{F_i/F_0}
+   \big(\pi_i^n N_{F_s/F_i}(b_j)\big).
+\] The norm is the product of coefficientwise conjugate series, using
+\(N_{F_s/F_i}(\Pi)=\pi_i\). Its reduction on \(b_j\) is
+\(\bar b_j^{p^{s-i}}\). For \(l=\lfloor n/p^i\rfloor\), replace
+\(\pi_i^n\) by \(\pi^l\pi_i^{p^i-1}\) using (10). The error has
+valuation at least \(n+1\) in \(F_i\) and hence gains one full power of
+\(\pi\) after (12). The same applies on replacing the norm of \(b_j\) by
+any lift of its residue over \(F_0\). Now
+\(\operatorname{Tr}(\pi_i^{p^i-1})=p^i\) by the basis calculation.
+Finally \(p/\pi^f\equiv-1\bmod\pi\) by multiplying the factors
+\(1-\zeta_q^a\) for all units \(a\) modulo \(q\) and using Wilson's
+theorem. This proves (11). \(\hbox{\fboxsep=0pt\fbox{\rule{0pt}{0.85ex}\rule{0.85ex}{0pt}}}\)
+
+\subsection{5.2 The critical equation}\label{the-critical-equation}
+
+Set \(v=u^{p^w}\) in \(R\), and denote by \(R_w=k[[v-1]]\) the subring.
+Put \[
+ C=\sum_{p^w\mid j}\bar b_j u^j,\qquad
+ C_0=\sum_{p^{w+1}\mid j}\bar b_j u^j \quad (w<s).
+\] For norm one the single minimum in (11) gives \(C^{p^{s-w}}=0\) and
+hence \(C=0\). At a double minimum it gives
+\(C^{p^{s-w}}=C_0^{p^{s-w-1}}\), that is, \[
+ C^p=C_0 .
+ \tag{13}
+\] In this case \(C_0\) is exactly the degree-zero coordinate for the
+basis \(1,v,\ldots,v^{p-1}\) over \(R_w^p\).
+
+Here is the elementary logarithmic derivative argument, compare {[}RW,
+Proposition 6C{]}. On \(k((v-1))\) put \(\delta=v\,d/dv\). Then
+\(\delta^p=\delta\) and \(\delta^{p-1}C=C-C_0\). With \(C\) also
+denoting multiplication by \(C\), one has \[
+ (\delta-C)^p=\delta^p-\delta^{p-1}(C)-C^p=\delta-C .
+\] For completeness, \((\delta+a)^p-\delta^p\) commutes with every
+multiplication operator by iterating the commutator identity in
+characteristic \(p\). Its value on \(1\) is the sum over set partitions
+of \(p\) letters of the products of \(\delta^{|B|-1}(a)\) over blocks
+\(B\), by the product rule. Rotation of the letters cancels all but the
+singleton partition and the one-block partition. Take \(a=-C\) and apply
+(13).
+
+Over the constant field \(k((v^p-1))\), the operator \(\delta-C\) thus
+diagonalizes with eigenvalues in \(\mathbf F_p\). Multiplication by
+\(v\) shifts eigenvalues by one, so zero occurs. Pick a nonzero solution
+\(z\) of \(\delta z=Cz\) and multiply by a power of \((v-1)^p\) to give
+order between \(0\) and \(p-1\). Positive order in this range is
+impossible since \(\delta\) lowers it by one. Hence \(z\in R_w^\times\).
+
+Lift \(z\) to a unit \(\tilde z\) in the commutative subring generated
+by \(u^{p^w}\) over \(A\), using the basis over \(k[[T]]\). At
+\(n=qp^w-1\) equation (5) gives \[
+ [\tilde z,\Pi]-1
+ =(\tilde z\Pi-\Pi\tilde z)\tilde z^{-1}\Pi^{-1}
+ \equiv\Pi^n\,\frac{\delta z}{z}=\Pi^n C
+ \pmod{I^{n+1}}.
+ \tag{14}
+\] Terms of exponent divisible by \(p^{w+1}\) contribute zero to this
+derivative as required.
+
+\subsection{5.3 Two commutators suffice}\label{two-commutators-suffice}
+
+For \(p^w\nmid j\), write \(a_j=v_p(j)<w\), \(l_j=qp^{a_j}-1<n\). All
+the other directions can be obtained simultaneously. Choose lifts
+\(B_j\in A\) of \(\bar b_j/(j/p^{a_j})\) and set \[
+ b_* =1+\sum_{p^w\nmid j}\Pi^{n-l_j}B_j u^j .
+\] This is a unit congruent to one modulo \(I\). By (5), \[
+ [b_*,\Pi]\equiv 1+\Pi^n\sum_{p^w\nmid j}\bar b_j u^j
+       \pmod{I^{n+1}}.
+ \tag{15}
+\] At a critical level combine (14) with (15) by taking \(b_* \tilde z\)
+as the first entry. Indeed \([xy,\Pi]=x[y,\Pi]x^{-1}[x,\Pi]\), and
+conjugation by any unit acts trivially on \(I^n/I^{n+1}\).
+
+Here are the convergence details. Start with \(a=b=1\) and set
+\(P(a,b)=[u,a][b,\Pi]\). Suppose \(dP(a,b)^{-1}\in1+I^n\). This residual
+unit still has norm one. Equations (9), (14), (15) give
+\(A_n,B_n\in\Delta^\times\) such that both \([u,A_n]\) and \([B_n,\Pi]\)
+are in \(1+I^n\) and their product is the residual unit modulo
+\(I^{n+1}\). One of \(A_n,B_n\) can always be taken equal to one. Since
+\[
+ [u,aA_n]=[u,a]\,a[u,A_n]a^{-1},\qquad
+ [bB_n,\Pi]=b[B_n,\Pi]b^{-1}[b,\Pi],
+\] the replacement \((a,b)\mapsto(aA_n,bB_n)\) gains one level. In the
+final band the critical case is absent, \(A_n\to1\) by the last
+assertion of Lemma 4.1, and \(B_n\to1\) by the bound
+\(l_j\le qp^{s-1}-1\). The two products converge in the complete order
+to units. Conjugation by \(\Pi\) preserves every power of \(I\), hence
+is continuous. The limiting equality is (4), an actual product of two
+commutators in \(D^\times\). Lemma 3.1 and the description
+\(K_1(D)=D^\times_{\rm ab}\) now prove Theorem C in the cyclotomic case.
+
+\section{6. Unramified forms of the cyclic
+calculation}\label{unramified-forms-of-the-cyclic-calculation}
+
+The following strengthening is useful for an independent treatment of
+semidirect elementary groups. Suppose \(L/K\) is totally ramified cyclic
+of degree \(e=p^s\). Suppose that for some finite unramified extension
+\(K'/K\) and some finite unramified \(F/\mathbf Q_p\) one has \[
+ K'=F(\mu_q),\qquad L'=LK'=F(\mu_{qe}).
+ \tag{16}
+\] Identify the Galois groups by restriction and choose \(\sigma\) so
+its lift fixing \(K'\) acts as \(1+q\) on \(\mu_{qe}\). Other generators
+give isomorphic rings after changing the central parameter by
+\(1+T\mapsto(1+T)^a\), \(a\) prime to \(p\), and using the corresponding
+power of \(u\). In this assertion we allow a positive integer \(a\)
+prime to \(p\) and recover \(u\) from \(u^a\) and \(Z\) by Bézout. Such
+powers give invertible formal substitutions.
+
+A detail about (16) matters. An automorphism of \(L'/L\) could act on
+\(\zeta\) through a tame unit if one only assumes (16). In the form used
+below we assume in addition that \(K\) contains \(\mu_p\). Then each
+such automorphism sends \(\zeta\) to \(\zeta^b\) with
+\(b\equiv1\bmod p\). Therefore \(\Pi'=1-\zeta\) is invariant modulo
+\((\Pi')^2\) under \(\operatorname{Gal}(L'/L)\). Choose a trace-one
+integer \(t\) of \(K'/K\) by unramifiedness and put \[
+ \Pi=\operatorname{Tr}_{L'/L}(t\Pi')\equiv\Pi'\pmod{(\Pi')^2}.
+\] This is a uniformizer of \(L\). The analogous construction for
+\(\pi'_0=1-\zeta^e\) gives a uniformizer \(\pi\) of \(K\) congruent to
+\(\pi'_0\) modulo its square. Here the group over \(L\) restricts
+isomorphically to the group over \(K\) since total and unramified
+extensions are disjoint.
+
+The proof of (5) is unchanged. Indeed if \(\Pi=\Pi'h\) with
+\(h\equiv1\bmod\Pi'\), then \(\sigma^j(h)-h\) has valuation at least
+\(qp^{a_j}\). This follows by expansion in \(\Pi'\) with coefficients in
+the unramified constants fixed by \(\sigma\). In (8) first solve over
+\(L'\) with target \((\Pi')^n\) and take
+\(\operatorname{Tr}_{L'/L}(t x')\). The two Galois actions commute, and
+the residue of the target after this operation is \(\Pi^n\) modulo the
+next step. The witnesses still tend to zero. Formula (11) holds over
+\(K'\) by the proof there, since replacing \(\Pi'\) by \(\Pi\) and
+\(\pi'_0\) by \(\pi\) does not change the leading residues. The
+resulting identity descends by injectivity of scalar extension on the
+residue rings. Solve (13) over the original finite field \(k\), using
+the argument in §5.2. In particular no restriction-corestriction
+cancellation by the possibly \(p\)-divisible unramified degree is used.
+Sections 2, 3 and 5.3 apply directly over \(K\). This proves the
+asserted unramified form of Theorem C under (16) and \(\mu_p\subset K\).
+
+\section{7. Passage to Iwasawa
+algebras}\label{passage-to-iwasawa-algebras}
+
+We give first the short route, making the source of each reduction
+explicit.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  By {[}JN, Proposition 11.2{]} for odd \(p\) one need only treat open
+  \(\mathbf Q_p\)-\(p\)-elementary subgroups. By its Lemma 11.1 these
+  are semidirect products \(C\rtimes U\) with \(C\) finite cyclic of
+  order prime to \(p\), \(U\) open pro-\(p\), acting on \(C\) through
+  the local Galois group of the roots of unity of order \(|C|\). A
+  direct product assumption here would lose cases.
+\item
+  {[}Lau, Theorem 1{]} reduces these groups to
+  \(F\otimes_{\mathbf Q_p}\mathcal Q(V)\) for open pro-\(p\) groups
+  \(V\) and finite unramified \(F/\mathbf Q_p\) arising from the
+  characters of \(C\). Use {[}For, Theorems 4.8, 4.9 and Remark 4.10{]}
+  \textbf{only} for this pro-\(p\) case. For a character of \(V\) with
+  open kernel let \(\eta\) be an irreducible constituent on its finite
+  normal \(p\)-subgroup \(H\). Its Schur index divides \(p-1\) by Witt
+  and divides the \(p\)-power \(\eta(1)\), so is one. For \(\eta\ne1\),
+  the faithful quotient of \(H\) has a central element of order \(p\)
+  acting as a primitive \(p\)-th root. The trace shows that \(F(\eta)\)
+  contains \(\mu_p\). The field is contained in a \(p\)-power cyclotomic
+  extension, so equals \(F(\mu_{p^a})\) for some \(a\ge1\) by cyclicity
+  above \(\mu_p\). The automorphism \(\tau\) in {[}For{]} has
+  \(p\)-power order, hence fixes \(\mu_p\) and its fixed field is
+  \(F(\mu_{p^r})\) for some \(r\ge1\). The extension is totally ramified
+  as required. A trivial constituent gives a field.
+\item
+  The division algebra of {[}For, Theorem 4.9{]} is the quotient of the
+  skew power series ring with \(Xb=\tau(b)X+(\tau(b)-b)\). With
+  \(u=1+X\), \(e=|\tau|\), \(T=u^e-1\), this is precisely (3) up to the
+  generator change of §6. To see the equality of orders write series
+  with coefficients on the left. The powers \(1,u,\ldots,u^{e-1}\) give
+  a basis on the coefficient side over \(\mathcal O_{F(\eta)}[[T]]\) by
+  ordinary distinguished division in \(X\) with \(T=(1+X)^e-1\).
+  Regrouping on the left is valid since the substituted polynomials have
+  scalar coefficients and \(T\) is central. For \(e=1\) the assertion is
+  clear. Otherwise apply Theorem C. Morita invariance and products now
+  give (1).
+\end{enumerate}
+
+This argument uses no general assertion about the division algebra when
+the character field extension in {[}For{]} is mixed. The next section
+supplies a separate proof after step 1.
+
+\section{8. A second reduction for semidirect elementary
+groups}\label{a-second-reduction-for-semidirect-elementary-groups}
+
+We now work directly after step 1 of §7. This section does not use
+{[}Lau, Theorem 1{]} or either Wedderburn classification of {[}For{]}
+and {[}For II{]}. The reduction in {[}JN, Proposition 11.2{]} itself
+uses {[}Lau, Theorem 2{]} for elementary groups at primes other than
+\(p\).
+
+\subsection{8.1 Finite blocks and the central
+parameter}\label{finite-blocks-and-the-central-parameter}
+
+Write the elementary group as \(G=C\rtimes U\) as above. The map to a
+torsion-free procyclic quotient kills \(C\) and maps \(U\) onto the
+quotient. Choose a lift \(\gamma\) in \(U\) of a generator. Write \(P\)
+for the finite kernel in \(U\), \(H=C\rtimes P\), so
+\(G=H\rtimes\langle\gamma\rangle\) with topological generation
+understood. Choose \(l\) a power of \(p\) with \(\gamma^l\) central.
+Write \(\gamma^l=1+S\) over the coefficient field
+\(\operatorname{Frac}(\mathbf Z_p[[S]])\). The algebra has the basis
+description given by the finite group algebra of \(H\) and the powers of
+\(\gamma\) of exponents \(0,\ldots,l-1\).
+
+Let \(\eta\) be an absolutely irreducible character of \(H\). By
+Clifford theory a constituent \(\beta\) on \(C\) has stabilizer
+\(C\rtimes P_\beta\) and extends there by making it trivial on
+\(P_\beta\). The \(\beta\)-space carries \(\beta\otimes\theta\) with
+\(\theta\) irreducible on \(P_\beta\), and induction gives \(\eta\). In
+particular \(m=\eta(1)\) is a power of \(p\). The local Schur index
+divides \(p-1\) by Witt {[}W, Satz 10{]}, so is one. The rational block
+is \(M_m(E)\) for \(E=\mathbf Q_p(\eta)\). These blocks stay simple
+after extension of the scalars to the power series fraction field by the
+constant basis argument in §2.
+
+Let \(v\) be the length of the orbit of this rational block under
+\(\gamma\). In the sum of the blocks in the orbit, the corner for the
+chosen idempotent is full, since its conjugates sum to the identity of
+that orbit component. Thus it suffices to compute the corner up to
+Morita equivalence. It has the block and the operator \(x=\gamma^v\) on
+the corner, with \[
+ x^h=1+S,\qquad h=l/v,\qquad
+ x M x^{-1}=a\sigma(M)a^{-1}.
+\] This is Skolem--Noether, with \(a\in\operatorname{GL}_m(E)\),
+\(\sigma\in\operatorname{Aut}_{\mathbf Q_p}(E)\) of order \(d\mid h\).
+Put \(K=E^\sigma\). The fields are abelian over \(\mathbf Q_p\) as
+subfields of a cyclotomic field.
+
+\textbf{Lemma 8.1.} One can choose \(a\) with \(v_E(\det a)=0\).
+
+\textbf{Proof.} Invert \(C\) while fixing \(U\). This defines an
+automorphism of \(G\), since \(C\) is cyclic. Compose it with group
+inversion to obtain an anti-involution \(*\) of the group algebra
+commuting with conjugation by \(\gamma\). In the ambient field of
+character values write \(\bar{\phantom a}\) for the automorphism fixing
+the prime-to-\(p\) roots of unity and inverting the \(p\)-power roots.
+It exists by unramified and totally ramified disjointness.
+
+For \(t\in P\), every \(ct\) is conjugate under \(C\) to \(c_0t\) with
+\(c_0\in C^t\). This follows by the coprime action decomposition
+\(C=C^t\times[t,C]\). Now \((c_0t)^*=c_0t^{-1}\), and the two factors
+are commuting elements of respectively prime-to-\(p\) and \(p\)-power
+order. Diagonalization gives \(\eta(g^*)=\overline{\eta(g)}\) on \(H\).
+Thus \(*\) preserves the rational block and acts on its centre by the
+bar automorphism. Indeed conjugate characters define the same rational
+idempotent and central elements act by their character trace divided by
+\(m\).
+
+It follows by Skolem--Noether after composing with conjugate transpose
+that \(M^*=J^{-1}\bar M^{\,t}J\) for some invertible \(J\). The
+automorphism \(\sigma\) commutes with bar. Commuting \(*\) with the
+action of \(x\) and comparing the two inner factors gives \[
+ \bar a^{\,t} J a=\alpha\,\sigma(J),\qquad \alpha\in E^\times .
+\] Taking valuations of determinants gives
+\(2v_E(\det a)=m v_E(\alpha)\). As \(m\) is odd, multiplying \(a\) by a
+scalar can normalize the determinant valuation to zero. \(\hbox{\fboxsep=0pt\fbox{\rule{0pt}{0.85ex}\rule{0.85ex}{0pt}}}\)
+
+Put \(y=a^{-1}x\). It acts on matrices by \(\sigma\) entrywise. Writing
+\(x=ay\) shows that \(a\sigma(a)\cdots\sigma^{h-1}(a)\) is scalar, since
+the action of \(x^h\) is trivial. Its determinant has valuation zero.
+Hence \[
+ y^h=c(1+S),\qquad c\in\mathcal O_K^\times ,
+\] where \(c\) is fixed by \(\sigma\) because \(y\) commutes with
+\(y^h\). After scaling \(y\) by a unit of \(K\) we can suppose
+\(c\equiv1\) modulo the maximal ideal, since the \(h\)-power map on the
+residue field is bijective.
+
+Set \(z=y^d\), \(b=h/d\), and \(T=z-1\). The new central subring from
+the relation \(z^b=c(1+S)\) satisfies \[
+ \mathcal O_K[[S]][T]\big/\big((1+T)^b-c(1+S)\big)
+ \simeq \mathcal O_K[[T]] .
+\] In fact the polynomial is distinguished, so the left side also equals
+the corresponding quotient of \(\mathcal O_K[[S,T]]\). Eliminate
+\(S=c^{-1}(1+T)^b-1\), which has constant term in the maximal ideal. The
+\(b\) powers of \(z\) below degree \(b\) are independent by the original
+basis of powers of \(x\). Thus after localization this subfield is
+\(\operatorname{Frac}(\mathcal O_K[[T]])\). Matrix units are fixed by
+\(y\), so the corner is the matrix algebra of size \(m\) over the cyclic
+algebra \[
+ \big(\operatorname{Frac}(\mathcal O_E[[T]])/
+       \operatorname{Frac}(\mathcal O_K[[T]]),\ \sigma,\ 1+T\big).
+ \tag{17}
+\] Indeed extending the coefficient field by \(E\) gives exactly the
+indicated constant extension, and the powers of \(y\) of exponents
+\(0,\ldots,d-1\) give its crossed product basis. This argument
+determines the cyclic Brauer class without presupposing its index.
+
+\subsection{8.2 Removing the unramified
+character}\label{removing-the-unramified-character}
+
+Take the finite-order additive character \(\chi\) of the absolute Galois
+group of \(K\) cutting out \(E/K\) and taking \(\sigma\) to \(1/d\)
+modulo \(\mathbf Z\) when \(d>1\). The case \(d=1\) is immediate. Use
+the cyclic algebra convention in (17). By additivity of the cyclic
+symbol in the character, we may subtract an unramified character without
+changing this Brauer class. Indeed for a finite unramified extension
+\(W/K\), \(1+T\) is the norm of a series \(1+\sum_{i>0} a_iT^i\) over
+\(\mathcal O_W\). The coefficient at step \(i\) is
+\(\operatorname{Tr}_{W/K}(a_i)\) plus known lower terms. The trace is
+surjective by separability of the residue fields and reduction modulo
+the maximal ideal. This works even when the residue degree is divisible
+by \(p\).
+
+Choose a lift of Frobenius and subtract the unramified character taking
+the same value there as \(\chi\). The resulting character \(\chi_0\) has
+image equal to its inertia image, because inertia and that lift
+topologically generate the absolute Galois group. Thus it cuts out a
+totally ramified cyclic extension \(L/K\) of degree the ramification
+index \(e\) of \(E/K\). If \(e=1\) the algebra splits. Otherwise
+\(e=p^s\), \(s\ge1\), and \(E\) and \(L\) become the same extension over
+a sufficiently large finite unramified extension of \(K\), since
+\(\chi-\chi_0\) is unramified. A cyclic algebra for \(\chi_0\) with
+parameter \(1+T\) therefore represents (17) up to Brauer equivalence.
+Brauer-equivalent central simple algebras have the same division algebra
+and the same reduced Whitehead group.
+
+We verify (16) and its extra hypothesis. Write
+\(E_\beta=\mathbf Q_p(\beta)\), an unramified field. By projecting to
+the \(\beta\)-space one has \[
+ E E_\beta=E_\beta(\theta).
+\] One inclusion follows from induction. For the other, the trace of
+\(t\in P_\beta\) on this space is
+\(|C|^{-1}\sum_{c\in C}\beta(c)^{-1}\eta(ct)\). Also \([E E_\beta:E]\)
+is a power of \(p\). Indeed the image of the Galois group fixing
+\(\eta\) on \(\beta\) takes \(\beta\) into its \(P\)-orbit, and the
+automorphisms of the cyclic image \(\beta(C)\) obtained this way form a
+subgroup of the image of \(P\) acting on that cyclic group. Restriction
+to \(\beta\) is faithful on \(\operatorname{Gal}(E E_\beta/E)\).
+
+If \(\theta\) is trivial, \(E\) is unramified and the case is already
+settled. Otherwise \(E_\beta(\theta)=E_\beta(\mu_{p^a})\) for some
+\(a\ge1\) by the central element argument in §7. As \([E E_\beta:K]\) is
+a power of \(p\), the extension obtained by adjoining \(\mu_p\) to \(K\)
+has degree dividing both a power of \(p\) and \(p-1\), so
+\(\mu_p\subset K\). Enlarge the unramified constant field
+\(F/\mathbf Q_p\) to contain \(E_\beta\) and to kill the unramified
+difference above after base change to \(K'=FK\). This is possible since
+the unramified extensions of \(K\) are obtained by adjoining residue
+field constants. Then \[
+ FK\subset FE=FL=F(\mu_{p^a}),\qquad [FL:FK]=e,
+\] the last equality by total ramification. The intermediate field
+\(FK\) contains \(F(\mu_p)\), hence is \(F(\mu_{p^{a-s}})\), with
+\(a-s\ge1\). Section 6 applies, after a generator change if needed. This
+finishes the second proof of the reduction.
+
+\textbf{Unramified consistency check.} Take \(p=3\),
+\(G=C_7\rtimes\mathbf Z_3\), with the generator acting by squaring. The
+nontrivial rational block of \(\mathbf Q_3[C_7]\) is
+\(E=\mathbf Q_3(\zeta_7)\) since \(3\) has order six modulo seven. With
+\(\sigma\) acting by squaring and \(K=E^\sigma\), the extension \(E/K\)
+is unramified of degree three. The block of the total algebra is exactly
+(17) with \(T=\gamma^3-1\), so is split by the norm recursion above.
+This agrees with {[}JN, Corollary 10.2{]}, since \(G'=C_7\). For the
+degree-three character induced from a nontrivial \(C_7\)-character
+extended trivially over \(\gamma^3\), its restriction has the three
+conjugates, with sum generating \(K\) as in {[}For II, §5{]}. Thus
+\(s_\eta=1\) and \([E:K]=3\). The formula in {[}For II, arXiv v2,
+Theorem 1.1(ii){]} would give index three as printed. We flag this
+discrepancy only for that version. No step here uses its general
+formula, and the split example itself is already covered by {[}JN{]}.
+
+\section{9. The integral kernel}\label{the-integral-kernel}
+
+The second commutator in (4) involves a nonunit. In fact we can
+determine precisely the obstruction to replacing it by integral
+commutators in \(K_1\).
+
+\textbf{Theorem I (proposed).} In (3), including the forms of §6 with
+\(\mu_p\subset K\), put \[
+ U_\Delta=\ker\big(K_1(\Delta)\xrightarrow{\operatorname{nr}}
+                    \operatorname{Frac}(A)^\times\big).
+\] There is an isomorphism of abelian groups \[
+ R^\times/(R^\times)^e\xrightarrow{\ \sim\ } U_\Delta,
+ \qquad \bar b\longmapsto \operatorname{cl}([b,\Pi]),
+ \qquad R=k[[u-1]] .
+ \tag{18}
+\] Here \(b\) is any integral unit lifting the indicated residue. In
+particular \(U_\Delta\) is infinite of exponent exactly \(e\). Its image
+in \(K_1(D)\) is trivial.
+
+\textbf{Proof of surjectivity.} The map on units is multiplicative after
+taking classes by the commutator identity in §5.3. For \(b=1+x\Pi\) the
+commutator equals \((1+x\Pi)(1+\Pi x)^{-1}\), trivial in \(K_1(\Delta)\)
+by the elementary block matrix identity \([1+xy]=[1+yx]\) for units of
+these forms. Thus it factors through \(R^\times\). The \(e\)-th powers
+are exactly the units in \(k[[T]]\) and lift to central units. Every
+class of norm one has a unit representative, and (4) proves surjectivity
+because \([u,a]\) is already an integral commutator.
+
+\textbf{Proof of injectivity in the cyclotomic case.} Let
+\(\mathcal O=\mathcal O_F\) and put \[
+ \mathcal H=\langle x\rangle\rtimes\langle u\rangle,\quad
+ |x|=qe,\quad\langle u\rangle\simeq\mathbf Z_p,\quad
+ uxu^{-1}=x^{1+q},\quad \mathcal B=\mathcal O[[\mathcal H]].
+\] Mapping \(x\mapsto\zeta\) gives a surjection \(\mathcal B\to\Delta\)
+with kernel \(N\mathcal B\), \[
+ N=\sum_{i=0}^{p-1} x^{i qe/p}.
+\] Indeed on using the basis of powers of \(u\) modulo \(e\) this is
+exactly the cyclotomic polynomial relation coefficientwise, as in {[}RW,
+Lemma 3D{]}. The element \(N\) is central and \(N^2=pN\). Set \[
+ \lambda=(1+x+\cdots+x^q)^{-1},\qquad t=(1+q)^{-1}.
+\] The inverse exists by the augmentation criterion. The image of
+\(\lambda u\) in \(\Delta\) is \(\Pi u\Pi^{-1}\). Both \(u-1\) and
+\(\lambda u-1\) are topologically nilpotent in \(\mathcal B\) since they
+have zero residual augmentation in a completed pro-\(p\) group ring. All
+series substitutions below are taken in this topology.
+
+Suppose \(\bar b\) is not an \(e\)-th power. Write \(\bar b=g^{p^a}\)
+with \(0\le a<s\), \(g\in R^\times\) not a \(p\)-th power. Lift \(g\) to
+\(F_*(u)\in\mathcal O[[u-1]]^\times\). A lift of the class on the right
+of (18) is represented by \[
+ V=\big(F_*(u)F_*(\lambda u)^{-1}\big)^{p^a}.
+\] Here we used multiplicativity on classes, so no commutation of the
+two factors is needed. If this class dies in \(K_1(\Delta)\), a
+stabilization of \(V\) differs by elementary matrices from \(1+NM\) with
+\(M\) an integral matrix over \(\mathcal B\). This follows by lifting an
+elementary factorization in the quotient.
+
+For \(l\ge s\) take the finite group
+\(H_l=\mathcal H/\langle u^{p^l}\rangle\) with the subgroup
+topologically generated as usual. In \(\mathcal O[H_l]\) put \[
+ Y_l=\operatorname{tr}_{\rm mat}\log(1+NM).
+\] Here the matrix has been projected to this level. The series
+converges integrally since \(N^j/j=p^{j-1}N/j\). For every irreducible
+representation \(\rho\) over a splitting field,
+\(\operatorname{tr}(\rho(Y_l))=\log\det\rho(V)\). Indeed this holds for
+\(1+NM\) by the trace-log identity, using a stable lattice and the
+topological nilpotence of \(NM\), and elementary factors have
+determinant one. More explicitly, one may triangularize \(\rho(NM)\)
+over an algebraic closure and use the convergent scalar series at each
+eigenvalue.
+
+If \(x\) acts nontrivially, the fixed subspace of the normal subgroup
+\(\langle x\rangle\) is zero. Hence \(1-\rho(x)\) is invertible, and
+conjugates \(\rho(u)\) to \(\rho(\lambda u)\). This gives zero
+logarithmic determinant. If \(x\) acts trivially, the representation
+factors through the cyclic quotient and its log determinant is the
+evaluation of \(p^a H\) where \[
+ H=\log\big(F_*(u)/F_*(tu)\big)\in p^r\mathcal O[[u-1]].
+\] Let \(H_l^0\) be its projection to the cyclic group ring of order
+\(p^l\). For \(e\mid j\), the element \(u^j\) is central in \(H_l\). The
+coefficient at this element is \[
+ [u^j]Y_l=\frac{p^a}{qe}\,[u^j]H_l^0 .
+ \tag{19}
+\] In fact take the trace of \(u^{-j}Y_l\) in the regular representation
+and divide by \(|H_l|=qe\,p^l\). Centrality allows the scalar of
+\(u^{-j}\) to be extracted on each constituent, so only the linear
+characters of the cyclic quotient remain. Fourier inversion gives (19).
+Integrality of the left side forces every indicated coefficient of
+\(H_l^0\) to be divisible by \(p^{r+s-a}\).
+
+Modulo \(p\), the power series \(H/p^r\) is \(C=u g'(u)/g(u)\). Indeed
+\(t-1=-p^r/(1+p^r)\), the terms after the linear term of the
+substitution difference are divisible by \(p^{2r}\) and those in the
+logarithm have valuation at least \(r+1\) since \(p\) is odd. These
+series identities can also be checked first on polynomials and passed to
+the \((p,u-1)\)-adic limit.
+
+As \(a<s\), (19) therefore kills the entire component of \(C\) supported
+at exponents divisible by \(e\) in every cyclic quotient. In the limit
+this is the coordinate of \(1\) in the basis \(1,u,\ldots,u^{e-1}\) over
+\(k[[u^e-1]]\). Indeed the quotient at \(l\) amounts modulo \(p\) to
+truncation at \((u-1)^{p^l}\) and respects that basis for \(l\ge s\).
+
+On the other hand, applying the operator identity of §5.2 to
+\((\delta-C)g=0\), with \(\delta=u\,d/du\), gives
+\(C-\delta^{p-1}C=C^p\). Thus projection to the exponents divisible by
+\(p\) is \(C^p\). Iterating, projection to the exponents divisible by
+\(p^s\) is \(C^{p^s}\), since projection to multiples of \(p^{i+1}\) on
+a \(p\)-th power is the \(p\)-th power of projection to multiples of
+\(p^i\) on its root. The result cannot vanish as \(g\) is not a \(p\)-th
+power and \(k\) is perfect. This contradicts (19).
+
+\textbf{Forms and exponent.} For §6 extend scalars to the unramified
+field in (16). A change of \(\Pi\) by a unit does not affect the class
+in (18), as the difference is an integral commutator up to conjugation.
+A unit in \(k[[u-1]]\) becoming an \(e\)-th power after residue
+extension already has all its exponents in \(u-1\) divisible by \(e\),
+so was an \(e\)-th power over \(k\). This proves injectivity for the
+forms. The class of \(u\) has order \(e\). Units \(1+(u-1)^j\) with
+distinct positive \(j\) prime to \(p\) are distinct even modulo \(p\)-th
+powers by the first differing coefficient. This finishes the proof.
+\(\hbox{\fboxsep=0pt\fbox{\rule{0pt}{0.85ex}\rule{0.85ex}{0pt}}}\)
+
+\section{10. Comparison and checks}\label{comparison-and-checks}
+
+\textbf{Range.} The theorem covers finite-by-\(\mathbf Z_p\) groups at
+odd primes. It does not settle the vanishing conjecture for arbitrary
+division algebras over fields of cohomological dimension three. It gives
+no assertion at two or for towers of higher dimension. Neither a
+conjectural \(\mu\)-vanishing theorem nor a new argument for existence
+is used.
+
+\textbf{Prior arguments.} The reduction to the standard cyclic algebras
+in the arithmetic setting is already in {[}RW, Theorem 1A{]}. {[}RW, §2
+and Lemma 2H{]} also exhibit nontrivial integral commutator classes. Our
+integral addition is the full description (18), not the discovery of
+nontriviality. {[}RW{]} develops the norm filtration, critical
+logarithmic derivative and the type program. Their introduction reports
+success for types zero and one and describes the remaining issue in
+§§8--9. The observation \(z(1-z)^n\) in Lemma 4.1 handles all higher
+types in the permutation module itself. For example at
+\(p=3,r=1,s=4,n=35\) one has \(t=2,w=3,N=81\). The surviving singletons
+would have exponent divisible by \(27\), whereas the exponents in
+\(z(1-z)^8(1-z^{27})\) lie in \(1,\ldots,9\) and \(28,\ldots,36\). In
+§§3 and 5 we separately handle integral representatives and finite
+commutator length. The integral obstruction (18) uses a different,
+finite central-coefficient calculation.
+
+{[}WP{]} assumes centrality of all \(p\)-th powers within a Sylow
+pro-\(p\) subgroup for its reduced Whitehead group proposition. Its
+combined existence and uniqueness theorem assumes abelianization is
+injective on the set of those powers. The group \(\mathcal H\) of §9,
+with \(s\ge2\), violates the centrality hypothesis since \((1+q)^p-1\)
+has valuation \(r+1<r+s\). Its rational block with primitive \(x\) is
+exactly (3). This demonstrates a difference of group-theoretic range
+without any claim that a specific number field has been realized.
+
+\textbf{Finite checks in the research draft.} The accompanying Python
+program solves 2,344 permutation differences, including 148 of types at
+least two. It separately expands 25 splitting determinants by subset
+recurrence over cyclotomic integers with \(Z\) indeterminate. Seven have
+tied minimum and 22 have nonzero predicted residue. All comparisons
+passed. These checks cover small cases of (8) and (11). The proofs of
+localization, convergence, reduction and (18) do not rely on these
+computations.
+
+\textbf{Review points.} Priority should go to the trace bound at a tie
+in (11), the use of the two fixed commutator positions, the height-one
+detection in (7) and the normalization of the cyclic parameter in §8.
+Formula (19) uses central coefficients only. A failure of §9 would have
+no effect on (1). The reduction in §7 can be checked separately from §8.
+
+\subsection{Sources and version
+control}\label{sources-and-version-control}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}JN{]} H. Johnston and A. Nickel,
+  \href{https://arxiv.org/abs/2010.03186}{An unconditional proof of the
+  abelian equivariant Iwasawa main conjecture and applications}, v3,
+  §§4.1, 5.6, 10--11.
+  \href{https://preprint.press.jhu.edu/ajm/sites/default/files/AJM-johnston-nickel.pdf}{Journal
+  preprint}. In particular use Proposition 11.2 for \(SK_1\).
+\item
+  {[}RW{]} J. Ritter and A. Weiss,
+  \href{https://arxiv.org/abs/2608.22601v1}{On uniqueness in equivariant
+  Iwasawa theory}, 23 August 2026. Introduction, §§1--7, Remarks after
+  2F and 6G, Appendix C. We use this work for the formulation, strategy
+  and comparison. No unfinished assertion is assumed.
+\item
+  {[}Lau{]} I. Lau, \href{https://arxiv.org/abs/1101.1598}{Thoughts on
+  the reduced Whitehead group of the Iwasawa algebra}, v2, Theorems 1
+  and 2. Journal version
+  \href{https://doi.org/10.1016/j.jpaa.2011.10.019}{When do reduced
+  Whitehead groups of Iwasawa algebras vanish? A reduction step}.
+\item
+  {[}For{]} B. Forrás, \href{https://arxiv.org/abs/2403.04663}{On the
+  Wedderburn decomposition of the total ring of quotients of certain
+  Iwasawa algebras}, v4, Theorems 4.8--4.9, Remark 4.10.
+  \href{https://doi.org/10.1090/tran/9864}{Journal version}.
+\item
+  {[}For II{]} B. Forrás, \href{https://arxiv.org/abs/2601.19860v2}{Part
+  II}, v2, Theorem 1.1 and §5. Comparison only. The observation in §8.2
+  refers to the stated version.
+\item
+  {[}W{]} E. Witt, \href{https://eudml.org/doc/150225}{Die algebraische
+  Struktur des Gruppenringes einer endlichen Gruppe über einem
+  Zahlkörper}, J. reine angew. Math. 190 (1952), Satz 10, as used in
+  {[}For, §4.2{]}.
+\item
+  {[}Q{]} D. Quillen, Higher algebraic K-theory I, resolution and
+  localization. See also C. Weibel,
+  \href{https://sites.math.rutgers.edu/~weibel/Kbook/Kbook.V.pdf}{The
+  K-book, Chapter V}, §§3--5, on exact categories and localization.
+\item
+  {[}WP{]} P. Wu and Q. Peng,
+  \href{https://zenodo.org/records/25698628}{Auxiliary transfer and the
+  one-dimensional equivariant Iwasawa main conjecture}, v1.0.0, 28
+  December 2026.
+  \href{https://github.com/zxcipo753/noncommutative-equivariant-iwasawa-main-conjecture-without-mu/tree/27e65fbedcb7e132dc6e27600f0b31a2d2bdb8ce}{Source
+  repository}, proposition labelled prop:unique. Comparison only.
+\end{itemize}
+
+AI tools used: ChatGPT
+
+\end{document}
