@@ -1,0 +1,239 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amsthm,geometry,xcolor,hyperref,iftex}
+\ifPDFTeX\usepackage{amssymb}\else\usepackage{unicode-math}
+\defaultfontfeatures{Scale=MatchLowercase}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]
+\fi
+\renewcommand{\qedsymbol}{\fbox{\rule{0pt}{0.55ex}\rule{0.55ex}{0pt}}}
+\geometry{left=28mm,right=28mm,top=26mm,bottom=26mm,headheight=14pt}
+\definecolor{ink}{HTML}{17354D}
+\definecolor{teal}{HTML}{096866}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Determinant approximation with a gap in the regular representation}}
+\setlength{\parindent}{13pt}
+\setlength{\parskip}{2pt}
+\linespread{1.07}
+\raggedbottom
+\makeatletter
+\def\ps@note{\def\@oddhead{\footnotesize\color{teal} FINITE QUOTIENTS\hfil RESEARCH NOTE\quad /\quad 28 DEC 2026}\def\@oddfoot{\footnotesize\color{ink} First edition\quad /\quad Not peer reviewed\hfil\thepage}\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{note}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Cl}{\operatorname{Clust}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\notehead}[1]{\section{\texorpdfstring{\color{ink}#1}{#1}}}
+\begin{document}
+\noindent{\bfseries\LARGE\color{ink}Determinant approximation with a gap\\[3pt] in the regular representation\par}
+\vspace{6pt}
+\noindent requirebuzz \quad $\cdot$ \quad 28 December 2026\par
+\vspace{6pt}
+\noindent\textbf{Abstract.}
+On a free group we construct an integral group-ring element invertible in the reduced group $C^*$-algebra and nonsingular on every finite quotient. Its normalized finite log determinants can have any nonempty closed cluster set between zero and the infinite log determinant along cofinal normal chains. On the fixed group $F_2$ we obtain simultaneous examples with positive rational elements converging to the identity in reduced norm. The log defects on one chain can tend to infinity across these elements. The proof uses a dependent word of length three, cancellation in the Eisenstein lattice and a coefficient matrix of exterior minors which is invertible modulo the weight.
+
+\notehead{The distinction between two gaps}
+For a finite quotient $Q$ put $D_Q(W)=|Q|^{-1}\log|\det W_Q|$ in its regular representation. All elements whose finite determinants we consider in this note are nonsingular there. Write $D_\Gamma(W)=\tau(\log|W|)$ for the logarithmic Fuglede--Kadison determinant with the group trace. A descending chain of finite-index normal subgroups is cofinal if its quotients eventually refine every finite quotient.
+
+The rational approximation problem is Conjecture 7.3 of \cite{KKL}. Kammeyer's counterexample \cite[Sections 1.2--1.3]{Kam} concerns the Heisenberg group; his infinite regular operator is injective but not invertible. Chen \cite{Chen} treats arbitrary closed cluster sets on a metabelian group. The first edition of \cite{Joint} provides a simultaneous construction on free groups, using integer matrix polynomials of signed sums with unimodular constant term. We use its clock and exterior-power methods. Our point is the invertibility assumption. Invertibility in the full group $C^*$-algebra ensures approximation by Kerr--Li \cite[Theorem 7.3]{KL}. A gap in the regular representation alone gives a different outcome, even when all finite reductions are invertible.
+
+\begin{theorem}\label{main}
+Let $m,s$ be positive integers with $m\ge 5(s+2)+5$ and $s>2\sqrt m+1$, for example $(m,s)=(180,32)$. In $F_m$ on $y_1,\dots,y_m$, set
+\[
+ w=y_1y_2^{-1}y_3,\qquad
+ B=sw+\sum_{i=1}^m y_i,\qquad W=1-aB,\qquad a\in\Z,\quad a\ge2 .
+\]
+Then $\min\spec |W|\ge a(s-2\sqrt m)-1>0$ in the regular representation, $D_{F_m}(W)=\log(as)$, and every finite reduction is nonsingular. After any prescribed finite quotient, the possible cluster sets of $D_Q(W)$ along strictly descending cofinal normal chains are exactly the nonempty closed subsets of $[0,\log(as)]$.
+\end{theorem}
+
+\begin{theorem}\label{joint}
+There exist $W_i\in\Z F_2$ with $b_i=D_{F_2}(W_i)=\log(64i)$ such that
+\[
+ H_i=(64i)^{-2} W_i^*W_i\in\Q F_2,\qquad
+ D_{F_2}(H_i)=0,\qquad \|H_i-I\|_r\longrightarrow0.
+\]
+Each $H_i$ is strictly positive in the reduced algebra and on every finite quotient. In the product topology, every nonempty closed subset of $\prod_{i\ge1}[-2b_i,0]$ occurs as the joint cluster set of $(D_Q(H_i))_i$ along a single strictly descending cofinal normal chain refining any prescribed finite quotient. These are all the possibilities.
+\end{theorem}
+
+In particular, one chain has $\lim_{n\to\infty}D_{Q_n}(H_i)=-2b_i$ for every $i$. The chain limit comes first. There is no assertion of uniform convergence in $i$.
+
+\paragraph{Infinite determinant and universal bounds.}
+Right multiplication of $W$ by $(-aw)^{-1}$ gives $s+V$, where
+$V=(\sum_i y_i-a^{-1})w^{-1}$.
+Haagerup's inequality for words of length one \cite[Theorem 1.1]{KS} gives $\|V\|\le 2\sqrt m+a^{-1}$. Assign degree three to $y_2$ and one to the other generators. Then $w$ has degree $-1$ and every term of $V$ has positive degree. All positive powers of $V$ have trace zero. Integrating $\Re\tau((s+tV)^{-1}V)=0$ on $[0,1]$ gives the asserted logarithm and the norm estimate gives the gap. Each $W_Q$ is the identity modulo $a$, so its determinant is a nonzero integer. Along a residual chain the spectral measures of $|W_Q|$ converge weakly to that of $|W|$ by agreement of each fixed moment of the squares and bounded support. Integrating $\log\max(x,\delta)$ for a fixed $\delta$ below the infinite gap gives $\limsup D_Q(W)\le\log(as)$.
+
+\notehead{Exact cancellation on an arbitrary finite base}
+Fix any finite quotient $K$ with generator images $h_i$. With column vectors write
+\[
+ P_i e_b=\xi_{i,b}e_{b h_i},\qquad
+ C=sP_3P_2^{-1}P_1+\sum_{i=1}^m P_i .
+\]
+The order of the three factors implements the indicated word by right translations. Its phases are determined by the light edges, the edges of the $P_i$.
+
+\begin{lemma}\label{kill}
+A finite product of such matrices $C$ is zero for a suitable choice of sixth roots of unity on the light edges at each step.
+\end{lemma}
+\begin{proof}
+Write $\omega=e^{i\pi/3}$ and $\mathcal O=\Z[\omega]$. The light graph is strongly connected since the $h_i$ generate the finite group. In its period decomposition, light edges advance one class. The heavy word also advances one class since its steps have signs $+,-,+$. It suffices to kill any vector in $\mathcal O^K$ supported on one class. Indeed, apply this to successive current images of the standard basis vectors. Earlier zero columns remain zero.
+
+Start with a nonzero vector. Its coordinate sum on the class can be made nonzero by multiplying columns by units. This is allowed since replacing each $P_i$ by $P_i D$ for the same diagonal unit matrix replaces $C$ by $CD$. With all phases one let the matrix be $C_+$. The matrix $C_+/(s+m)$ is doubly stochastic. Its period equals the light period $e$: the heavy word advances one class, while all original light edges remain in the support. Its period therefore both divides and is a multiple of $e$, and its $e$th power is primitive on each class. Applying sufficiently many positive steps, including the initial adjustment, therefore gives, on the active class,
+\[
+ M/4\le |v_b|\le M,\qquad M=\max_b |v_b|>0.
+\]
+The normalization of $C_+$ is used only to justify this comparison. Actual entries remain in $\mathcal O$.
+
+\smallskip\noindent
+\textit{One row.}
+Scale by $M$ for comparison. Fix the phases of colors 1 through 3. Their contribution including the heavy term has modulus at most $s+3$. The remaining $m-3$ terms have independent unit choices in each row. Call them free. Given a partial sum of length $x\ge1$ and a free input of length $b\in[1/4,1]$, choose a direction within $\pi/6$ of cancellation. The reduction in length is at least
+\[
+ x-\sqrt{x^2+b^2-\sqrt3 xb}>1/5.
+\]
+The expression is increasing in $x$ and at $x=1$ it suffices to check the endpoints in $b$. Once $x\le1$, this choice preserves that upper bound. There are at least $5(s+2)$ terms even if two are reserved, so the partial sum can first be brought down to length at most one.
+
+For the last term use the second closest direction to cancellation. Its angle from cancellation is in $[\pi/6,\pi/3]$, so the result is at most $\max(x,b)$. Equality with one requires $x=0,b=1$, or $x=b=1$ with perfect cancellation available. If the result is shorter than $1/4$, projection perpendicular to either summand gives $x,b<1/2$. Using the direction closest to addition then gives length in $[1/4,1)$. This proves the annulus can always be preserved, strictly below the upper boundary if the last input is shorter than one.
+
+If two free inputs have length one and their ratio is not a unit of $\mathcal O$, reserve them for the end. Denote the last by $z$. For the penultimate input use either of the two adjacent directions bracketing cancellation. Both give length at most one. Their difference is a unit multiple of that input, outside $z\mathcal O$. Thus one of the two partial sums is outside $z\mathcal O$, excluding both exceptional cases in the last step. If the partial sum was zero one may use any two adjacent directions.
+
+It remains to consider free inputs all in $z\mu_6$ for $|z|=1$. If the contribution from the first three colors and the heavy term can be placed outside $z\mathcal O$, all free additions preserve that fact and again a strict output is possible. In a fixed row the contribution is
+\[
+ s v_*\xi_A\xi_B^{-1}\xi_C+v_1\xi_D+v_2\xi_E+v_3\xi_C.
+\]
+The first three variables have distinct colors. The light terms may share variables with the heavy term. If this expression always belongs to $z\mathcal O$, take the mixed difference in $\xi_A,\xi_B$ at $1,\omega$, with all others one. Since $(\omega-1)(\omega^{-1}-1)=1$, we obtain $s v_*\in z\mathcal O$. Subtract the heavy term and take single differences. As $\omega-1$ is a unit, every $v_i$ belongs to $z\mathcal O$, hence to $z\mu_6$ by the annulus. In particular, if any light input is strictly shorter than one, that row can be made strict.
+
+\smallskip\noindent
+\textit{Synchronization.}
+Keep the old value of $M$ fixed until all active coordinates are strict. If $S$ is the nonempty set of strict inputs, all rows in $S h_4$ can be made strict regardless of the first three colors, using color 4 last. When $\bigcup_i S h_i$ is larger than $S h_4$, select just one extra row in the difference and set the first three colors for that row. All other rows can preserve the annulus, and all of $S h_4$ can still be strict. Thus the strict count never decreases. A step without increase gives exactly $\bigcup_i S h_i$. Continued steps without increase would reach the entire class by primitivity of the light graph at multiples of its period. Hence after finitely many steps the maximum drops and we reset $M$.
+
+If $S$ is empty, begin with any row allowing a strict output. If none exists, in each row all free inputs are in $z\mu_6$ and the initial contribution is always in $z\mathcal O$. Set the first three colors to one everywhere. After division by $z$, the negative of that contribution is an Eisenstein integer of modulus at most $s+3$. Since $|u|+|v|\le2|u+v\omega|$ for real $u,v$, it is a sum of at most $2(s+3)$ units. A nonzero sum can be padded to $m-3$ terms by splitting a unit into two adjacent units. Zero is a sum of any number of units at least two by pairs and triples. Thus all rows can vanish together. In the original scale $M^2$ is an integer, so strict decreases terminate. This proves the lemma.
+\end{proof}
+
+\notehead{Clock interpolation}
+Let $k=|K|$. Give every light edge at every layer an independent uniform phase in $\mu_q$ with $6\mid q$. Write $T_n=C_{n-1}\cdots C_0$ and put
+\[
+ G_n=\frac1{kn}\E\sum_{\lambda\in\spec T_n}\log\max(1,a^n|\lambda|),
+\]
+with algebraic multiplicities. We first verify that finite regular representations realize these averages to arbitrary precision.
+
+\paragraph{Realization.}
+Take $H=K\times C_{nR}$, with cyclic factors in additive notation, and
+$L=(\Z/q)^{K\times C_n\times\{1,\ldots,m\}}$. The group $H$ acts on positions by left translation with the clock reduced modulo $n$. Map
+\[
+ y_i\longmapsto(\delta_{(1,0,i)},(h_i,1))\in L\rtimes H .
+\]
+The image refines $K$. Restricting the ambient regular representation to the image gives copies of its regular representation. On right multiplication a lamp at the current position is turned on before moving. Fourier transform in $L$ therefore gives exactly the independent light phases repeated with period $n$. The heavy word visits times $j,j+1,j,j+1$, so it uses precisely $P_{3,j}P_{2,j}^{-1}P_{1,j}$.
+
+For a fixed configuration, elimination of successive identity diagonal blocks in the cyclic matrix gives
+\[
+ \det(I-a C_{\rm cyc})=\det(I-(a^nT_n)^R).
+\]
+Indeed each elimination joins two successive edges by their ordered product, ending with the return map on one layer. No eigenvalue $\beta$ of $a^n T_n$ is a root of unity, as otherwise some $R$ would give a singular block, impossible modulo $a$ on the integral regular representation. For all unit-modulus $\beta$ from the finitely many configurations, choose $R\to\infty$ with $\beta^{R-1}\to1$ simultaneously, by recurrence on a finite product of circles. Then $R^{-1}\log|1-\beta^R|\to0$. Off the circle the limit is $\log\max(1,|\beta|)$. Averaging gives $G_n$ in the limit. In particular the realizing images can be arbitrarily large.
+
+\paragraph{The two ends.}
+For continuous independent phases, rotate all edges of color 2 by the same $z$ on the circle. The lowest Laurent coefficient of $\det C$ in $z$, at degree $-k$, has modulus $s^k$: only the heavy permutation contributes. Jensen's formula and rotation invariance give $\E\log|\det C|\ge k\log s$. The logarithm is integrable by this bound and the uniform upper bound. The product formula for ordinary determinants now gives $G_n\ge\log(as)$ in the continuous model. The sum defining $G_n$ is continuous in the entries even at zero eigenvalues, so each fixed $n$ attains at least $\log(as)-o(1)$ as $q\to\infty$. Conversely, for fixed $q$ the word in Lemma~\ref{kill} occurs with positive probability on each disjoint interval of its length. Thus $\Pr(T_n\ne0)\to0$ and $G_n\to0$, since the normalized expression is bounded by $\log(a(s+m))$.
+
+\begin{lemma}\label{steps}
+For $P=\operatorname{ord}(h_1)$ and all sufficiently large multiples $n$ of $P$,
+\[
+ |G_{n+P}-G_n|\le C_{K,m,s,a}(n^{-1}+q^{-1}).
+\]
+\end{lemma}
+\begin{proof}
+We adapt the exterior-power argument of \cite[Lemma 2]{Joint}. The extra issue is that heavy phases use light variables. At time $j$ use coordinates $b\mapsto b h_1^{-j}$. Color 1 waits, the light permutations are periodic with period $P$, and the heavy move is a composition of a light move, an inverse light move and a light move in these coordinates. Work in one orbit of the group generated by the light permutations over all time residues. Write $l$ for its size. At multiples of $P$ the coordinates return to the initial frame.
+
+There is a common multiple $L$ of $P$ such that any two subsets of equal size can be connected in $L$ steps by disjoint light paths. Indeed, move a single occupied site into an empty site along a permutation edge and leave other sites fixed. For any one permutation the number of such outgoing moves equals the number of incoming moves, by counting transitions on cycles. The union of the resulting directed graphs on subsets is balanced and connected after forgetting orientation, since edge transpositions on a connected graph generate the symmetric group. Hence it is strongly connected. Wait for the required time residues and pad to a common length.
+
+Let $D$ be the product of these $L$ random layers. In each entry of $\bigwedge^r D$, choose a Laurent monomial from one such path family. In the light-only expansion it has coefficient $\pm1$ and occurs in no other entry: the variables record all edges and times, hence both endpoint sets and the paths. Other contributions involving a heavy edge have integer coefficients divisible by $s$, even after collecting equal Laurent monomials. Thus the square matrix pairing the entries with the chosen monomials is a signed identity modulo $s$. Its determinant is nonzero. In particular, for every matrix $U$ of norm one, some coefficient of
+$f=\tr((\bigwedge^r D)U)$ has modulus bounded below uniformly in $U$. Here the invertibility of the entire coefficient matrix gives the uniformity.
+
+After clearing negative exponents by a monomial, the degrees and number of variables are fixed. Consequently
+\[
+ \Pr(|f|<e^{-x})\le C(e^{-c x}+q^{-1}),\qquad x\ge0 .
+\]
+To see this, in one variable of degree at most $d\ge1$ with a coefficient of modulus at least $\delta$, the set where the modulus is below $\eta$ lies in at most $d$ arcs of length $O_d((\eta/\delta)^{1/d})$. Otherwise interpolation on $d+1$ sufficiently separated points bounds all coefficients by less than $\delta$. Counting roots of unity on the arcs gives the grid error. Induct on variables by testing the chosen coefficient polynomial at threshold $e^{-x/2}$. Thus $\E\min(V,\log^-|f|)\le C'(1+V/q)$, with $\log^-0=+\infty$.
+
+On this orbit normalize $G_n$ by $l n$ and set
+\[
+ F_n=\frac1{l\,n}\E\log\max_{0\le r\le l}\left\|\bigwedge^r(a^n T_n)\right\|.
+\]
+Exterior spectral radii give $G_n\le F_n$, and submultiplicativity gives $F_{n+j}\le F_n+O(n^{-1})$ for fixed $j\ge0$. Condition on the first $n-L$ layers and choose a maximizing $r$ for that prefix. If $r=0$ the prefix gain is zero. Otherwise take $U$ to be the corresponding exterior matrix divided by its norm. The trace bound
+\[
+ \left|\tr\left(\bigwedge^r(a^nT_n)\right)\right|
+ \le \binom{l}{r}\prod_{\lambda\in\spec T_n}\max(1,a^n|\lambda|)
+\]
+bounds the loss from the prefix gain by a constant plus $\log^-|f|$. The loss can be clipped at $O(n)$ because the final gain is nonnegative and the prefix gain is at most $O(n)$. We get $G_n\ge F_{n-L}-O(n^{-1}+q^{-1})$. Apply these bounds at $n,n+P$, using $F_{n+P}\le F_{n-L}+O(n^{-1})$ and $F_n\le F_{n+P-L}+O(n^{-1})$. Averaging over orbits proves the claim.
+\end{proof}
+
+Choose a large starting multiple of $P$, then $q$ large. The first passage below any prescribed positive target approximates it to arbitrary accuracy by Lemma~\ref{steps}, with the starting point allowed if already close. For zero take a late index. Realize the result by the clock above. Enumerate all finite quotients, at each stage using the image in the product of the previous quotient and the next enumerated one as the base. Visit successive finite $1/j$-nets in the desired closed set with error tending to zero. This proves Theorem~\ref{main}.
+
+\notehead{Independent coordinates on two generators}
+We give the details of the clock separation, specializing the method of \cite[Section 3]{Joint} to $F=F(u,v)$. Put
+\[
+ v_j=u^jvu^{-j},\quad z=v_{-1}^2,\quad c_i=v_0v_i v_0^{-1}v_i^{-1},
+ \qquad Y_{i,h}=z^h c_i z^{-h}\quad(0\le h<m_i).
+\]
+Take $s_i=32i$, $m_i=5s_i+20$ and $a=2$. Define $W_i$ by substituting $Y_{i,h}$ in order for the generators in Theorem~\ref{main}. The $v_j$ freely generate the kernel of the $u$ exponent. In the subgroup on $v_j$ for $j\ge0$, the two letters $v_0 v_i v_0^{-1},v_i$ belong to a Schreier basis of the kernel of the $v_0$ exponent, with disjoint pairs for distinct $i$. Thus the $c_i$ freely generate, freely with $z$. Conjugating by the indicated powers of $z$ gives a free family by the reduced word test. Restriction to a subgroup preserves the group trace and the reduced norm. As $W_i/(2s_i)$ is within $\delta_i=(2\sqrt{m_i}+1/2)/s_i$ of a unitary, $\|H_i-I\|_r\le2\delta_i+\delta_i^2\to0$.
+
+Fix the first $r$ coordinates and a prescribed quotient $E$. Take $L>2r+4$ and let $J$ be the kernel of the map onto $(\Z/2)^{C_L}\rtimes C_L$ where $u$ advances and $v$ flips the bit at the current position. Both $z$ and $c_i$ are in $J$. On loops in this quotient define $\eta_j:J\to\Z$ by putting on each positive $v$ edge at position $t$ the negative of the bit at $t+j$ before the move. Give reverse edges the opposite weight and $u$ edges zero. These path sums are homomorphisms. In the loop for $c_i$ the flips are at positions zero and $i$ relative to the start. From any starting state the two pairs cancel in the sum when $j\ne i$, since $i+j<L$. At the origin $\eta_i(c_i)=1$. Also $\eta_j(z)=0$. For every coset representative $g$ of $F/J$,
+\[
+ \eta_j(gY_{i,h}g^{-1})=\eta_j(gc_i g^{-1}),\qquad
+ \eta_j(gc_i g^{-1})=0\quad(j\ne i).
+\]
+Half the signed number of $v$ traversals at position $-1$ gives an integral homomorphism $\chi:J\to\Z$ by return of the bit. We have $\chi(z)=1$ and $\chi(Y_{i,h})=0$ for $i\le r$.
+
+Take a finite quotient $K$ of $F$ refining $E,F/J$ through which all $\chi\bmod m_i$ on $J$ factor, by taking normal cores. Write $\Phi:K\to E$ for the quotient map and $S_i=\langle\overline{Y_{i,h}}\rangle\le K$. Apply the preceding interpolation to each base $S_i$, choosing starting lengths first, a common $q$ next, and then individual lengths $n_i$ and repetitions $R_i$.
+
+In the Schreier graph for $J$ mark the positive $v$ edge at the origin. Choose a spanning tree omitting this edge, possible since there is a second positive edge in the opposite direction. On the free basis from non-tree edges define
+\[
+ \rho_i:J\longrightarrow(\Z/q)^{K\times C_{n_i}}\rtimes(K\times C_{n_i R_i})
+\]
+with position map $b\mapsto(\bar b,\eta_i(b))$ and with unit lamp at the origin for the marked basis loop only. Positions act by left translation after reducing the clock modulo $n_i$. The word $c_i$ crosses the marked edge once, at the start. On its return across the negative $v_0$ edge bit $i$ is lit. The word $z$ avoids the edge. Thus $Y_{i,h}$ lights just the lamp at $(\bar z^h,0)$.
+
+Intersect in $J$ the kernel to $E$ and all kernels of $\rho_j\circ\operatorname{Ad}g$ for $j\le r$ and all representatives $g$ of $F/J$, including the identity. The intersection $D$ is normal in $F$, since conjugation permutes these kernels up to inner conjugation in $J$. Compute the regular traces first on $J/D$ and then in the ambient product of $E$ and the lamp semidirect products. For coordinate $i$ the position set splits into left cosets of the image of the embedding
+\[
+ \begin{aligned}
+ S_i\times C_{n_iR_i}&\longrightarrow E\times\prod_{j,g}(K\times C_{n_jR_j}),\\
+ (b,t)&\longmapsto
+ \left(\Phi(b),(\bar g b\bar g^{-1},\eta_j(gc_i g^{-1})t)_{j,g}\right).
+ \end{aligned}
+\]
+Indeed the other clocks have coefficient zero and the $(i,1)$ projection proves injectivity. Each $Y_{i,h}$ multiplies $b$ by its image and advances $t$ by one. Fourier transforming the lamps, the principal character at $(i,1)$ is read, up to fixed left translation, at $(b\bar z^h,t\bmod n_i)$. Distinct colors are separated by $\chi\bmod m_i$. Thus position, color and time modulo $n_i$ give independent uniform phases in this coset. The other characters, once fixed, only multiply these by $q$th roots periodic in $n_i$. This preserves the required law, including the dependence of the heavy word. We only use marginal laws, not independence across cosets or coordinates.
+
+We may therefore approximate any finite list of targets in one refinement. The $R_i$ can enforce strict growth of the quotient by the principal clock. Visit successive finite nets for the product metric $\sum_i 2^{-i}\min(1,|x_i-y_i|)$, controlling the first $j$ coordinates at precision $1/j$ in round $j$ and imposing cofinality as before. Each coordinate is bounded on all finite quotients, so the whole sequence lies in a compact box. Since $D_Q(H_i)=2D_Q(W_i)-2b_i$, the bounds in Section 1 give the reverse inclusion. This proves Theorem~\ref{joint}.
+
+\notehead{Two consequences}
+\paragraph{Small positive singular values.}
+For any fixed integral $W$ above, let $\gamma>0$ be an infinite singular gap and choose $R>\|W\|_1$. Denote by $d$ the maximum length in its support in the fixed ambient basis, and by $g$ the shortest nontrivial relation length of the quotient in that basis. If $2dn<g$, the normalized trace of $(I-W^*W/R^2)^n$ agrees with its infinite counterpart. Thus the proportion of singular values below $\gamma/2$ is at most
+\[
+ \left(\frac{1-\gamma^2/R^2}{1-\gamma^2/(4R^2)}\right)^n.
+\]
+Taking $n$ proportional to $g$ gives $O(e^{-cg})$ for some $c>0$. On a chain with $D_Q(W)\to0$, the log integral cut at $\gamma/2$ converges to $D_F(W)$, while cutting at $e^{-\exp(c'g)}$ changes that truncated integral by $o(1)$ for $0<c'<c$. In particular,
+\[
+ \frac1{|Q|}\sum_j(-\log\sigma_j(W_Q)-\exp(c'g))_+
+ \longrightarrow D_F(W).
+\]
+All these singular values are positive. The optimality of this necessary depth remains open.
+
+\paragraph{Periodic orbits.}
+For the ambient free group $\Gamma$ let $X_W$ be the Pontryagin dual of $\Z\Gamma/\Z\Gamma W$. The topological and Haar entropies for every sofic approximation are $\log(as)$ by \cite[Theorem 1.1(ii)]{Hayes}, since the group is sofic and $W$ acts injectively. For $Q=\Gamma/N$, the fixed subgroup has dual $\Z Q/\Z QW_Q$ and hence order $|\det W_Q|$. Its normalized log cardinality can therefore tend to zero along a cofinal chain.
+
+In fact the uniform measures on these fixed subgroups converge weakly to Haar along every cofinal chain. To prove this, take $f\notin\Z\Gamma W$. Separate left cosets of the subgroup freely generated by the tuple defining $W$ and work on one coset where membership fails. Assign degree one to each generator of the tuple, so $B$ is homogeneous of degree one. For a proposed solution $f=gW$ with $f$ supported in degrees $r$ to $t$, the only possible degrees of $g$ are $r$ through $t-1$. The highest term cannot cancel since the group algebra of a free group over a field is a domain by bi-orderability. The recursion $g_j=f_j+a g_{j-1}B$ gives integral candidates, and failure of the last equality persists modulo all sufficiently large primes. This also shows the integral quotient has no additive torsion, so $X_W$ is connected.
+
+Choose such a prime $p$ and write $v$ for the unit class in $\F_p\Gamma/\F_p\Gamma W$. Then $Wv=0$ and $fv\ne0$. Span the finite-dimensional space of the images of $v$ under all suffixes of words occurring in $f,W$, including the empty suffix. For each free generator of the ambient group, the prescribed steps restrict its action to an isomorphism between subspaces, reading inverse steps backwards. Extend each to an automorphism of this finite-dimensional space. Freeness gives a representation with finite image preserving both tests on $v$. Thus $f$ remains nonzero in the corresponding finite quotient module and in every refinement. Every nontrivial Fourier coefficient of the uniform fixed-point measures eventually vanishes. This proves the claimed convergence and density of the union of the fixed subgroups.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Chen} S. Chen, \href{https://hexagonmath.org/2612.04023v1}{Arbitrary closed cluster sets for log determinants on cofinal chains in Baumslag's metabelian group}, Hexagon 2612.04023v1, preprint.
+\bibitem{Hayes} B. Hayes, \href{https://arxiv.org/abs/1402.1135}{Fuglede--Kadison determinants and sofic entropy}, Geom. Funct. Anal. 26 (2016), 520--606.
+\bibitem{Kam} H. Kammeyer, \href{https://arxiv.org/abs/2609.15567}{A counterexample to the determinant approximation conjecture}, arXiv:2609.15567, Sections 1 and 6.
+\bibitem{KS} T. Kemp and R. Speicher, \href{https://arxiv.org/abs/math/0512481}{Strong Haagerup inequalities for free R-diagonal elements}, Theorem 1.1, recalling U. Haagerup's Lemma 1.4.
+\bibitem{KL} D. Kerr and H. Li, \href{https://arxiv.org/abs/1005.0399}{Entropy and the variational principle for actions of sofic groups}, Theorem 7.3.
+\bibitem{KKL} D. Kirstein, C. Kremer and W. L\"uck, \href{https://arxiv.org/abs/2311.17830}{Some problems and conjectures about $L^2$-invariants}, Section 7.2.
+\bibitem{Joint} requirebuzz, \href{https://requirebuzz.github.io/results/joint-finite-quotient-determinants/}{Joint limit sets for finite-quotient determinants}, Mathematics Research Notes, first edition, 27 December 2026.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
