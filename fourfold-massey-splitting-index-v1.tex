@@ -1,0 +1,968 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern}
+\usepackage[margin=30mm,top=29mm,bottom=30mm,headheight=14pt]{geometry}
+\usepackage[linktocpage,colorlinks,linkcolor=black,citecolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={The index of a defined fourfold Massey product}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\newcommand{\kk}{\mathbf F_p}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\UU}{\overline U}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\stab}{\operatorname{Stab}}
+\newcommand{\dv}{\operatorname{div}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cl}[1]{\langle #1\rangle}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Br}{\operatorname{Br}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\nr}{\mathrm{nr}}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cH}{\mathcal H}
+\title[The index of a fourfold Massey product]{The index of a defined fourfold Massey product}
+\author{requirebuzz}
+\date{28 December 2026. First edition.}
+\begin{document}
+\begin{abstract}
+For each odd prime \(p\) we give defined fourfold Massey products of
+index exactly \(p\). After every finite extension of degree prime to \(p\),
+even the new defining systems have nonzero values on the common kernel.
+The obstruction survives on a pro-\(p\) absolute Galois group.
+Over complex constants the corresponding homogeneous spaces have
+universally constant unramified Brauer group. At \(p=3\) we obtain a
+geometrically rational variety over the function field of a rational complex surface with points
+over the henselizations at all nontrivial valuations trivial on the
+constants and no zero-cycle of degree one.
+The main step controls the extra divisor classes on a generically finite
+cover using characters on invariant curves.
+\end{abstract}
+\maketitle
+\raggedbottom
+\section{The index problem}
+Write \(k=\kk\) for an odd prime \(p\), \(\GG_F\) for an absolute Galois
+group and \(H^i(F)=H^i_{\rm cont}(\GG_F,k)\). For a four-tuple of
+characters \(\alpha\), let \(\cV_F(\alpha)\) denote the set of values of
+its fourfold Massey product. Define
+\[
+ \ind_F(\alpha)=\gcd\{[E:F]\mid E/F\text{ finite},\
+                               0\in\cV_E(\alpha_E)\}.
+\]
+We identify \(\mu_p\) with \(k\) by a fixed primitive root \(\zeta\), and
+write \((a)\) for the character of a \(p\)-th root of \(a\).
+
+\begin{thm}\label{main}
+Let \(K\) have characteristic different from \(p\) and contain
+\(\mu_{p^2}\). In independent variables set
+\[
+ F=K(a,t_2,\ldots,t_{p-1}),\qquad r^p=a,\qquad
+ b=N_{F(r)/F}\left(1+r+\sum_{j=2}^{p-1}t_jr^j\right).
+\]
+Put \(x=(a),\ y=(b),\ L=F(\sqrt[p]{a},\sqrt[p]{b})\).
+For either tuple
+\begin{equation}\label{tuples}
+ (x,x,x+y,y),\qquad (x,x+y,x+\kappa y,y)
+       \quad(\kappa\in k^\times\text{ a nonsquare}),
+\end{equation}
+the product is defined and has index \(p\). More precisely, if
+\(E/F\) is finite and \(p\nmid[E:F]\), then
+\[
+ 0\notin\res_{EL/E}\cV_E(\alpha_E).
+\]
+All \(p+1\) degree-\(p\) subextensions of \(L/F\) give a zero.
+\end{thm}
+
+The first edition of \cite{RB} treats \(E=F\). We include the needed
+arguments so that no claim of that preprint is a hypothesis here.
+Restriction--corestriction detects a fixed nonzero value. The index
+problem also quantifies over systems that first appear over \(E\).
+In \cite[Remark 4.1]{MS2} odd-degree descent is proved for fourfold
+products modulo two. The present examples concern the ordinary
+vanishing question of \cite[Conjecture 1.6]{MT} at odd primes.
+The examples in \cite[Theorem 1.3]{MS} have no defining system.
+
+\begin{thm}\label{geometry}
+Suppose \(K=\mathbf C\). For either tuple \eqref{tuples}, the
+Harpaz--Wittenberg splitting space \(V\) has index \(p\) and is
+geometrically rational. For every extension \(E/F\) the natural map
+\[
+ \Br(E)\longrightarrow\Br_{\nr}(E(V)/E)
+\]
+is an isomorphism. For \(p=3\) there are points over the henselization at
+every nontrivial valuation of \(\mathbf C(a,t_2)\) trivial on \(\mathbf C\),
+in particular over every divisorial completion. These assertions on index,
+geometric rationality, Brauer groups and local points hold also for
+any smooth proper compactification.
+\end{thm}
+
+We prove the prime-to-\(p\) assertion on a smooth cover of projective
+space. Its Picard group need not have rank one. Removing the coefficients
+of the invariant prime divisors produces new line bundles \(U_i\).
+The intersection identity will be tested on mixed powers. A final
+intersection involving only the \(U_i\) and one orbit representative
+is evaluated on normalizations of curves. This is the step that allows
+arbitrary new systems on the cover.
+
+\section{Producing defining systems}\label{defs}
+Let \(U_j=U_j(k)\) be the upper unitriangular group. Set
+\(\UU_5=U_5/(1+k E_{15})\). For continuous inhomogeneous cochains use
+\(df(g,h)=f(h)-f(gh)+f(g)\) in degree one. A defining system with
+first superdiagonal \(a_1,\dots,a_4\) is a continuous homomorphism
+\(\GG_F\to\UU_5\) with that first superdiagonal. Indeed matrix multiplication
+is equivalent to
+\[
+ dc_{ij}=-\sum_{i<h<j}c_{ih}\cup c_{hj}
+ \quad(i<j,\ (i,j)\ne(1,5)),\qquad c_{i,i+1}=a_i.
+\]
+We take its value to be the class of \(\sum_{1<h<5}c_{1h}\cup c_{h5}\).
+An overall sign has no effect here. Zero occurs among the values precisely
+when \emph{some} homomorphism to \(U_5\) has the prescribed first entries.
+This is the degree-one form of Dwyer's criterion \cite{Dwyer,MS}.
+
+\begin{lem}\label{cyclic}
+Suppose \(\mu_p\subset F\), \(\mathrm{char}(F)\ne p\) and
+\(\alpha,\beta\in H^1(F)\) with \(\alpha\ne0\) and
+\(\alpha\cup\beta=0\). There exist one-cochains \(f,h\) with
+\[
+ df=-\alpha\cup\beta,\qquad
+ dh=-\alpha\cup f-\tbinom{\alpha}{2}\cup\beta.
+\]
+Here the binomial is evaluated pointwise.
+\end{lem}
+\begin{proof}
+Let \(E\) be the extension cut out by \(\alpha\). By the cyclic algebra
+norm criterion, \(\beta\) is a norm from \(E\) modulo \(p\)-th powers.
+In Kummer cohomology this says that it is a corestriction. Under Shapiro's
+isomorphism the augmentation of the regular permutation module
+\(k[C_p]\), acted on through \(\alpha\), induces corestriction.
+Consequently a continuous cocycle with values in \(k[C_p]\) has augmentation
+\(\beta\) (degree-one coboundaries with trivial coefficients are zero).
+Write \(k[C_p]=k[U]/(U^p)\), with a generator acting by \(1+U\).
+The expansion of this cocycle modulo \(U^3\) is \(\beta+fU+hU^2\).
+The cocycle rule with action \((1+U)^{\alpha(g)}\) gives both identities.
+This also works for \(p=3\). Compare the augmentation method in \cite{LLSWW}.
+\end{proof}
+
+Let \(x,y\) be independent characters, and use the same letters for
+the coordinates on \(Q=k^2\) via the quotient \(\pi=(x,y)\).
+Write \(a_i\in Q^*\), with their inflations understood. Use the ordered
+basis \(x,y\) for determinants. Define
+\begin{align}
+ D&=(\det(a_1,a_2),\det(a_2,a_3),\det(a_3,a_4)),\label{D}\\
+ \theta_{(l,m,n)}&=(m a_1-l a_3,\ n a_2-m a_4)\in (Q^*)^2 .\label{theta}
+\end{align}
+The rank of a pair of forms is the dimension of their span.
+
+\begin{prop}\label{defined}
+If \(\mathrm{char}(F)\ne p\), \(\mu_{p^2}\subset F\) and \(x\cup y=0\),
+then every four-tuple of forms in this plane admits a defining system.
+\end{prop}
+\begin{proof}
+First write \(D=\sum_j v_j\) with \(\rank\theta_{v_j}\le1\).
+Indeed \(e_1,e_3\) have this property. If \(D_2\ne0\), the forms \(a_2,a_3\)
+are independent. Choose \(l\) so that \(a_1-l a_3\) is independent of \(a_2\).
+There is a unique \(n\) for which \(n a_2-a_4\) is a multiple of
+\(a_1-l a_3\). Thus \((l,1,n)\) completes a basis of the desired type.
+Scalar factors can be absorbed into the vectors. If \(D_2=0\), use only
+\(e_1,e_3\).
+
+Choose \(\alpha_j,\beta_j\in Q^*\) with
+\(\det(\alpha_j,\beta_j)=1\) such that both components of \(\theta_{v_j}\)
+are multiples of \(\alpha_j\). By graded commutativity at odd \(p\), the
+inflated cup \(\alpha_j\cup\beta_j\) vanishes. Take \(f_j,h_j\) as in
+Lemma~\ref{cyclic}. For the second superdiagonal choose
+\[
+ C=(C_1,C_2,C_3)=\sum_j v_j f_j+\pi^* B,\qquad
+ dC_i=-a_i\cup a_{i+1}
+\]
+with \(B\) a vector of one-cochains on \(Q\). Such a correction exists
+because in \(H^2(Q,k)\) the product of two forms is their determinant
+times \(x\cup y\). Hence the discrepancies of the differentials are
+already coboundaries on \(Q\).
+
+The third superdiagonal requires the two cocycles
+\[
+ R_i=a_i\cup C_{i+1}+C_i\cup a_{i+2},\qquad i=1,2,
+\]
+to be exact. Closedness follows from the equations for \(dC_i\).
+Work momentarily modulo coboundaries and inflations of \emph{arbitrary}
+two-cochains on \(Q\). For a form \(a\) and \(df=-\alpha\cup\beta\)
+one has \(f\cup a\equiv-a\cup f\). In fact the pointwise product satisfies
+\[
+ d(fa)(g,h)=-f(g)a(h)-a(g)f(h)
+             -\alpha(g)\beta(h)(a(g)+a(h)).
+\]
+It follows that \((R_1,R_2)\equiv\sum_j\theta_{v_j}\cup f_j\) componentwise.
+Each summand is zero in this quotient by the second identity in
+Lemma~\ref{cyclic}. Thus \(R_i=dB_i'+\pi^*\omega_i\), and
+\(d\omega_i=0\) since \(\pi\) is surjective.
+
+Finally \(H^2(Q,k)\) is spanned by \(x\cup y\) and the two Bocksteins
+of \(x,y\), by the cyclic group calculation and K\"unneth. All three
+inflate to zero. Indeed \(x,y\) lift to characters modulo \(p^2\) by
+Kummer theory and the roots of unity hypothesis. This proves exactness
+of both \(R_i\), with the same three middle cochains.
+\end{proof}
+
+
+\section{A projective model for the two characters}\label{model}
+For now suppose \(K\) is algebraically closed of characteristic different
+from \(p\). Let \(Z_i\), indexed by \(i\in\mathbf Z/p\), be homogeneous
+coordinates on \(\PP=\PP^{p-1}_K\). On the polynomial ring set
+\[
+ A Z_i=Z_{i+1},\qquad B Z_i=\zeta^{-i}Z_i,\qquad C Z_i=\zeta Z_i .
+\]
+Then \(AB=CBA\). The group \(G\) they generate is \(U_3(k)\) via
+\(A\mapsto 1+E_{12}\), \(B\mapsto 1+E_{23}\), \(C\mapsto 1+E_{13}\).
+The elements \(B^v A^u C^w\) are distinct, with multiplication given by
+\[
+ (u,v,w)(u',v',w')=(u+u',v+v',w+w'+uv').
+\]
+On the degree-zero function field \(L=K(\PP)\) the action factors through
+the faithful quotient \(Q=G/\cl C\), with coordinates \(x=u,y=v\).
+Set \(F=L^Q\).
+
+\begin{lem}\label{rational}
+The fields \(L/F\) and the two characters just constructed agree with
+those of Theorem~\ref{main}.
+\end{lem}
+\begin{proof}
+Write \(u_i=Z_{i+1}/Z_i\), so \(\prod_i u_i=1\) and \(L=K(u_i:i\bmod p)\).
+Then \(A\) shifts the \(u_i\) and \(B\) multiplies them by \(\zeta^{-1}\).
+The field of the ratios \(u_i/u_0\) equals \(L^{\cl B}\), since it contains
+\(u_0^p\) and \(B\) has order \(p\). Put
+\[
+ V_j=\sum_i\zeta^{-ij}u_i,\qquad
+ r=V_1/V_0,\qquad t_j=V_j/(V_0r^j)\quad(2\le j<p).
+\]
+Fourier inversion shows that the field of ratios is
+\(K(r,t_2,\ldots,t_{p-1})\). Its transcendence degree is \(p-1\), so these
+generators are independent. As \(A V_j=\zeta^j V_j\), the invariants are
+\(F=K(a,t_2,\ldots,t_{p-1})\) with \(a=r^p\). Now
+\[
+ u_i=\frac{V_0}{p}
+ \left(1+\zeta^i r+\sum_{j=2}^{p-1} t_j(\zeta^i r)^j\right).
+\]
+Multiplying gives \(b=(p/V_0)^p\). The roots \(r,p/V_0\) have respective
+characters \(x,y\), since \(B V_0=\zeta^{-1}V_0\). They generate \(L/F\).
+\end{proof}
+
+We need a specific primitive of \(-x\cup y\) on \(\GG_F\). Set
+\[
+ J=\sum_i Z_i^p,\qquad T=Z_0^p/J\in L^\times,\qquad \eta^p=T .
+\]
+The smooth hypersurface \(J=0\) is reduced and has no component \(Z_0=0\).
+Thus \(T\) is not a \(p\)-th power. The action extends to \(L(\eta)\) by
+\(g\eta=(g Z_0/Z_0)\eta\) for \(g\in G\). The formula respects the defining
+equation since \(J\) is invariant, and respects multiplication by cancellation
+of the ratios. The element \(C\) acts by \(\zeta\) on \(\eta\), so the action
+is faithful. Comparing degrees gives \(\Gal(L(\eta)/F)=G\). Its top-right
+entry \(\tau\) as a cochain on \(\GG_F\) satisfies
+\begin{equation}\label{tau}
+ d\tau=-x\cup y,\qquad \tau|_{\GG_L}=(T).
+\end{equation}
+
+
+
+\section{Covers and invariant intersections}\label{covers}
+We work over algebraically closed \(K\) until the end of the index
+argument. Put \(n=p-1\). On a smooth projective integral \(Q\)-variety
+with a \(Q\)-equivariant generically finite morphism
+\[
+ \pi:X\longrightarrow\PP=\PP_K^n,\qquad
+ h=\pi^*\Ocal_{\PP}(1),\qquad e=\int_X h^n,
+\]
+we use additive notation for line bundles. The integral of a product of
+divisor classes means the degree of the resulting zero-cycle. The group
+\(Q\) acts on \(\PP\) as in Section~\ref{model}. Every nonidentity element
+has finitely many fixed points, since a lift is either diagonal with
+distinct eigenvalues or a weighted cycle with separable characteristic
+polynomial \(X^p-c\). There is no common fixed point by the scalar
+commutator. In particular \(X\) has no \(Q\)-fixed point.
+
+\begin{lem}\label{smooth}
+Given \(E/F\) finite of degree prime to \(p\), one may further extend
+\(E\) by a finite extension of degree prime to \(p\) so that \(EL\)
+has a model \(X\) as above with \(p\nmid e\) and \(K(X)^Q=E\), using the
+enlarged \(E\) in these formulas.
+\end{lem}
+\begin{proof}
+The fields \(E,L\) are linearly disjoint since \(L/F\) is Galois of
+\(p\)-power degree and \(p\nmid[E:F]\). The normalization \(X_0\) of
+\(\PP\) in \(EL\) is projective and has its natural \(Q\)-action.
+In characteristic zero, equivariant resolution of \(X_0\) suffices
+\cite{Wlo}. No further extension is then needed.
+
+Here are details for positive characteristic. Let \(Y=X_0/Q\), a
+normal projective model of \(E\), and include the supports of the
+zeros and poles of \(a,b\) in a proper closed subset of \(Y\).
+Apply \cite[Thm.~3.5(ii),(iii)]{ITX} to \(Y\) over the perfect field
+\(K\), with auxiliary prime \(p\) invertible in \(K\). The base is
+universally \(p'\)-resolvable (it is a field). Take an integral regular
+projective alteration of degree prime to \(p\) with the inverse image
+of that subset a simple normal crossings divisor. Use its function
+field \(E'\). The normalization in \(E'L\) of this alteration maps
+equivariantly to \(X_0\) by normality and integrality over \(Y\).
+
+With its reduced inverse boundary this normalization is log regular.
+Indeed, \'etale locally on the regular base the two radicands are units
+times Laurent monomials in boundary parameters. Extract the \(p\)-th
+roots of the units by an \'etale base change. In the boundary lattice
+\(\Z^s\) adjoin the two exponent vectors divided by \(p\). On each
+local branch the normalized monoid is the intersection of this enlarged
+lattice with the nonnegative orthant. This follows by saturation of the
+monomial algebra, or by taking invariants of the coordinatewise root
+cover under the subgroup fixing both monomials. The remaining parameters
+are smooth factors. Thus the charts are toric with their toric boundaries.
+Apply the functorial resolution of log regular schemes
+\cite[Thm.~3.4.9]{ITVIII}. The action preserves the boundary and acts
+by strict automorphisms, so lifts functorially. The normalized blowups
+are projective, and the new \(e=[E':F]\) is prime to \(p\).
+\end{proof}
+
+\begin{lem}\label{test}
+Suppose \(Z\) is a \(Q\)-invariant integral cycle on \(X\) of dimension
+\(r<n\), where integral refers to the coefficients. Its degree against
+any product of \(r\) factors, each \(h\) or the class of a \(Q\)-invariant
+Cartier divisor, is divisible by \(p\). Moreover every top product on \(X\)
+of these types of factors involving at least one invariant Cartier divisor
+is divisible by \(p\).
+\end{lem}
+\begin{proof}
+First a \(Q\)-stable integral subvariety of \(\PP\) of dimension \(d<n\)
+has degree divisible by \(p\). Its homogeneous coordinate ring in degree
+\(m\) carries the Heisenberg action with scalar \(\zeta^m\). If \(p\nmid m\),
+\(B\) permutes the \(p\) eigenspaces of \(A\) cyclically, so the dimension
+is divisible by \(p\). Multiply the Hilbert polynomial by \(d!\) to
+obtain an integer polynomial, using the shifted binomial basis. It has
+degree at most \(p-2\) and vanishes modulo \(p\) on every nonzero residue.
+Its leading coefficient is the degree of the subvariety, proving the claim.
+The same divisibility holds for an invariant cycle of dimension \(<n\),
+by grouping its components into orbits.
+
+For an invariant cycle on \(X\), cutting by a \(Q\)-linearized line
+bundle gives a class represented by an invariant integral cycle. In fact
+choose an integral component \(W\) of each orbit and let \(S\) stabilize it.
+The kernel of the \(S\)-action on \(K(W)\) acts on the generic fibre by
+a character with values in \(\mu_p(K)\). Extend this character to \(S\)
+and twist by its inverse. Hilbert 90 for the faithful quotient supplies
+a nonzero invariant rational section for the twisted action. Its divisor
+on \(W\) is \(S\)-invariant, and twisting did not change the underlying
+bundle. Translate this cycle over the orbit and use additivity.
+Every invariant Cartier divisor has a natural linearization.
+Cut by these factors first, then push to \(\PP\) by \(\pi\) and use
+the projection formula for the remaining powers of \(h\). The pushed
+cycle has dimension \(<n\) in both cases.
+\end{proof}
+
+\section{Divisors of a system on a cover}\label{coverdata}
+Take \(K(X)=EL\) as in Lemma~\ref{smooth} and an arbitrary system
+over \(E\) for a tuple in \eqref{tuples}. On \(\GG_{EL}\) the second
+and third superdiagonals are vectors of characters \(w=(w_1,w_2,w_3)\)
+and \(z=(z_1,z_2)\), since the first entries vanish there. With \(D\)
+and \(\theta\) as in \eqref{D}--\eqref{theta} we have
+\begin{equation}\label{restriction}
+ w_i=D_i(T)+\res(f_i),\qquad (q^{-1}-1)z=\theta_w(q)
+\end{equation}
+for \(f_i\in E^\times\), with parentheses denoting Kummer classes.
+Indeed \(c_{i,i+2}-D_i\tau\) has differential inflated from a coboundary
+on \(Q\). Subtracting a normalized primitive on \(Q\) gives a character.
+The second equality follows by conjugating the matrix of an element of
+\(\GG_{EL}\) by a lift of \(q\), using \(qz(s)=z(g^{-1}sg)\).
+Conjugation also leaves \(w\) invariant. The value restricts to
+\(w_1\cup w_3\), the only surviving term.
+
+For every prime divisor \(P\) on \(X\), write \(d_P=v_P(w)\in k^3\) for
+the vector of orders modulo \(p\). It is constant on the orbit and
+\begin{equation}\label{support3}
+ \theta_{d_P}|_{\stab_Q(P)}=0
+\end{equation}
+by taking valuations in \eqref{restriction}. In the two cases the data are
+\begin{align}
+ D&=(0,1,1),&
+ \theta_{(l,m,r)}&=((m-l)x-ly,\ rx-my),\label{aform}\\
+ D&=(1,\kappa-1,1),&
+ \theta_{(l,m,r)}&=((m-l)x-\kappa ly,\ rx+(r-m)y).\label{bform}
+\end{align}
+In particular \(\theta\) is injective, and \(d_P=0\) for every
+\(Q\)-stable prime.
+
+Choose integral lifts of \(D_i\) and write \(J_X=\pi^*[J=0]\). Define
+\[
+ A_i=\dv_X(f_i)-D_iJ_X,\qquad
+ U_i=\sum_{\stab_Q(P)=Q}\frac{\operatorname{ord}_P A_i}{p}P,\qquad
+ R_i=A_i-pU_i.
+\]
+These divisors are integral and \(Q\)-invariant. Write \(L_i=D_i h+U_i\)
+in \(\Pic(X)^Q\). We use invariance of the class \(h\), without
+assuming that a hyperplane representative is invariant. The orders
+of \(A_i\) reduce to those of \(w_i\), as the numerator of \(T\)
+contributes a multiple of \(p\). Thus the \(R_i\) have coefficient
+exactly zero on all stable primes and \(R_i\sim-p L_i\).
+The divisor of the specific representative \(T^{D_i}f_i\) is
+\(R_i+p(D_i\pi^*[Z_0=0]+U_i)\).
+
+For each line \(H\le Q\), let \(C_{i,H}\) be the divisor obtained by
+taking one representative of each orbit with stabilizer \(H\), using
+its coefficient in \(R_i\). Use the same representatives for all \(i\).
+Write \(N_B\) for the sum of translates by a subgroup \(B\). For a
+complementary line \(B\) to \(H\) we have, for an integral divisor \(D'\)
+depending on \(i,H\),
+\begin{equation}\label{norm}
+ N_B C_{i,H}=R_i-N_H D'.
+\end{equation}
+Indeed every remaining orbit is free under \(H\).
+Taking degrees against \(h^{n-1}\), grouping by the full \(Q\)-orbits
+and dividing the integer equality by \(p\) gives
+\begin{equation}\label{sum}
+ \sum_H\int_X C_{i,H}h^{n-1}\equiv-\int_X L_i h^{n-1}
+                         \equiv-eD_i\pmod p.
+\end{equation}
+The free orbits have size \(p^2\), and the last congruence uses
+Lemma~\ref{test}.
+
+
+\section{Two intersection lemmas}\label{keysection}
+The following congruence uses the assumption on the value of the system.
+The subsequent lemma on curves uses only the shape of its divisors.
+
+\begin{lem}\label{gamma}
+If \(w_1\cup w_3=0\), then for each \(H\) and every product \(Z\) of
+\(n-2\) classes from \(h,U_1,U_3\), including the empty product,
+\begin{equation}\label{gamcon}
+ \int_X(C_{1,H}L_3-C_{3,H}L_1) Z\equiv0\pmod p .
+\end{equation}
+\end{lem}
+\begin{proof}
+Let \(r_P,s_P\) be the integer coefficients of \(R_1,R_3\). Form
+the actual codimension-two cycles
+\[
+ \Gamma_P=\frac1p\sum_{P'\ne P}
+   (s_P r_{P'}-r_P s_{P'})[P]\cdot[P'] .
+\]
+The intersections are proper. To see that every coefficient is integral,
+work at a codimension-two point on \(P\). Divide the two representatives
+in Section~\ref{coverdata} by the \(p\)-th powers of local equations for
+the corresponding correction divisors, obtaining local rational functions
+\(f,g\) with divisors \(R_1,R_3\). Their classes have zero cup, so the
+tame symbol gives
+\(
+ (f^{s_P}/g^{r_P})|_P\in K(P)^{\times p}
+\)
+up to an irrelevant sign. In the regular local ring the factor defining
+\(P\) cancels exactly. Push the divisor on the normalization of \(P\)
+down to \(P\). Its coefficient at the chosen point equals the numerator
+of the displayed intersection coefficient. Indeed in a one-dimensional
+local domain the length modulo a nonzero local equation is the sum
+of its orders on the normalized branches weighted by residue degrees.
+This follows from the normalization exact sequence because the cokernel
+has finite length and multiplication on it has kernel and cokernel of
+equal length. Thus integrality holds even for singular \(P\).
+
+The \(\Gamma_P\) are equivariant, their sum is the zero cycle as a
+formal sum, and in the Chow group their degrees satisfy
+\[
+ \int_X\Gamma_P Z=\int_X[P](r_P L_3-s_P L_1)Z.
+\]
+In fact multiplication by \(p\) on both sides gives the same integer
+by \(R_i\sim-pL_i\), with the self-intersection terms cancelling.
+Sum over the representatives for \(H\). A component \(W\) of codimension
+two with stabilizer not containing \(H\) contributes in a free \(H\)-orbit
+inside each summand. A \(Q\)-stable \(W\) contributes zero modulo \(p\)
+by Lemma~\ref{test}.
+
+If \(\stab_Q(W)=H\), write \([W]\Gamma\) for its coefficient and
+\(\mathcal P_H\) for the chosen representatives. The total multiplicity
+for the orbit of \(W\), whose members have equal degree against \(Z\), is
+\[
+ \sum_{P\in\mathcal P_H}\sum_{q\in Q/H}[qW]\Gamma_P
+ =\sum_{\stab_Q(P)=H}[W]\Gamma_P
+ =-\sum_{\stab_Q(P)\ne H}[W]\Gamma_P .
+\]
+Here the first equality moves \(q^{-1}\) onto \(P\). In the last
+sum stable primes have \(\Gamma_P=0\), and the other primes occur in
+free \(H\)-orbits with constant coefficient at \(W\). This proves
+\eqref{gamcon}.
+\end{proof}
+
+\begin{lem}\label{lastmoment}
+For every \(i,H\) and every \(Q\)-invariant integral Cartier divisor \(U\),
+\[
+ \int_X C_{i,H} U^{n-1}\equiv0\pmod p.
+\]
+\end{lem}
+\begin{proof}
+Write \(C=C_{i,H}\), with its natural \(H\)-linearization. By the cutting
+argument of Lemma~\ref{test}, \(U^{n-1}\) has a representative which
+is a \(Q\)-invariant curve cycle. Consider each orbit of integral
+curves separately. If its stabilizer does not contain \(H\), the
+intersection degrees with \(C\) are constant in free \(H\)-orbits.
+If its stabilizer is \(H\), sum over the orbit of a curve \(Y\) to
+obtain
+\[
+ (N_B C)\cdot Y=R_i\cdot Y-(N_H D')\cdot Y\equiv0\pmod p.
+\]
+Use \eqref{norm}, the divisibility of the class of \(R_i\) by \(p\),
+and \(H\)-invariance of \(Y\).
+
+Now let \(Y\) be \(Q\)-stable and let \(\widetilde Y\) be its normalization.
+The action of \(H\) on this smooth curve is faithful. Otherwise its
+image in \(\PP\) would be contained in the finite \(H\)-fixed locus,
+hence would be a single \(Q\)-fixed point. Choose a generator of \(H\).
+At a fixed point \(P\) of \(\widetilde Y\) write \(a_P\in k^\times\)
+for its weight on a local parameter modulo its square, and \(b_P\)
+for its weight on the fibre of the restriction of \(\Ocal_X(C)\),
+using the same action on functions and sections. The first weight is
+nonzero: averaging would otherwise give an invariant uniformizer and
+a trivial action on the completed local ring. Hilbert 90 gives an invariant
+rational section. At a fixed point its order \(j\) satisfies
+\(ja_P+b_P=0\) in \(k\), by the leading term. All other points occur
+in free \(H\)-orbits. Thus
+\[
+ C\cdot Y\equiv-\sum_{P\in\widetilde Y^H} b_P/a_P\pmod p.
+\]
+
+The complement \(B\) acts freely on this fixed set, since \(X\)
+has no \(Q\)-fixed point. The \(a_P\) are constant on each \(B\)-orbit.
+The sum of the \(b_P\) along such an orbit is the fibre weight of
+\(\Ocal_X(N_B C)\) at one point, pulled back to the curve. It is zero
+by \eqref{norm}, as we check with the natural divisor linearizations.
+The principal divisor of the invariant function \(f_i\) has weight zero.
+The bundle of \(J_X\) is the pullback of \(\Ocal(p)\) with its
+\(H\)-linearization from an order-\(p\) lift of the generator. Indeed
+the section \(J\) is fixed by that lift. Its fibre weight at an
+\(H\)-fixed point is \(p\) times a character, hence zero. The term
+\(pU_i\) also has weight zero. Finally the bundle of \(N_H D'\) is
+the tensor product of the translates of \(\Ocal_X(D')\). At a fixed
+point the cyclic permutation of these one-dimensional factors has
+trivial action on their tensor product, as the composite around the
+cycle is the identity. This proves the required cancellation on
+\(\widetilde Y\).
+\end{proof}
+
+\section{Eliminating the extra divisor classes}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Independence of \(x,y\) follows over algebraically closed constants by
+Section~\ref{model}, hence over \(K\). Their cup is zero by the norm
+equation, so Proposition~\ref{defined} supplies a defining system.
+If a value over \(E\) restricts to zero over \(EL\), this persists
+under further base change. In passing to algebraically closed constants
+choose a field factor of degree prime to \(p\) over the enlarged base:
+in the finite tensor algebra the degree is the sum of residue degrees
+weighted by lengths. Thus it suffices to work with the smooth model
+of Lemma~\ref{smooth}. We would have \(w_1\cup w_3=0\) on this model.
+
+For each line \(H\) in \(Q\), evaluation of \(\theta\) on a generator
+has rank two in both \eqref{aform} and \eqref{bform}. Indeed each of
+the two rows is nonzero. Dependence would force the coefficients of
+\(l\) and \(r\) to vanish simultaneously, impossible since the middle
+two forms of each tuple are independent. Choose a generator \((l,m,r)\)
+of this one-dimensional kernel. By \eqref{support3} there is an
+integral divisor \(C\) such that coefficientwise
+\[
+ (C_{1,H},C_{2,H},C_{3,H})\equiv(l,m,r)C\pmod p .
+\]
+Explicitly, for any nonzero coordinate \(b_j\) of \((l,m,r)\),
+take \(C\) to be \(C_{j,H}\) times an integer lifting \(b_j^{-1}\).
+Lemma~\ref{lastmoment} therefore applies to \(C\).
+If \(\delta=lD_3-rD_1\ne0\) in \(k\), choose an invariant integral
+divisor \(U\) lifting \((lU_3-rU_1)/\delta\) modulo \(p\) by taking
+integer lifts of the two scalars. Lemma~\ref{gamma} now reads
+\[
+ \int_X C(h+U)Z\equiv0\pmod p
+\]
+for every allowed test product and hence its linear combinations.
+Since \(h^{n-1}-(-U)^{n-1}\) is divisible by \(h+U\), Lemma~\ref{lastmoment}
+implies
+\[
+ \int_X C h^{n-1}\equiv\int_X C(-U)^{n-1}\equiv0\pmod p.
+\]
+Consequently such a line contributes nothing in \eqref{sum}.
+
+In \eqref{aform} an exceptional line would require \(l=0\).
+The two forms \(mx,rx-my\) then have determinant \(-m^2\), so
+\(m=0\). All lines therefore contribute zero in the second coordinate,
+contrary to \(-eD_2=-e\). In \eqref{bform} an exceptional line requires
+\(l=r\). The determinant condition becomes
+\((m-l)^2=\kappa l^2\), impossible for a nonzero vector. This contradicts
+\eqref{sum} in the first coordinate.
+
+Over any degree-\(p\) intermediate field of \(L/F\) the entries are
+multiples of a single character. Lift that character modulo \(p^2\)
+using \(\mu_{p^2}\), and send \(1\) to the unitriangular matrix with
+the prescribed four multipliers as its first superdiagonal and zeros
+further up. Its order divides \(p^2\) since \(p^2\ge5\).
+This gives a zero and finishes the index calculation.
+\end{proof}
+
+
+\section{The splitting space and its Brauer group}
+In this section \(K=\mathbf C\). Let \(U=U_5(k)\), let \(A=k^4\)
+be its first superdiagonal quotient, and let \(M\) be the kernel.
+Put \(Z=1+k E_{15}\). For \(N=|U|+1\) embed \(U\) in \(\SL_N\) by
+the augmented regular representation. Let \(T_\alpha\) be the
+\(A\)-torsor of one of the tuples \eqref{tuples}. We use
+\cite[(2.2), Prop.~2.5]{HW}:
+\[
+ V=(\SL_N\times T_\alpha)/U,\qquad
+ V(E)\ne\varnothing\quad\Longleftrightarrow\quad
+ 0\in\cV_E(\alpha_E).
+\]
+The action is the right diagonal action. Indeed a point gives a
+\(U\)-torsor lifting \(T_\alpha\), and conversely the associated
+\(\SL_N\)-torsor is trivial by Hilbert 90. Thus \(V\) is a homogeneous
+space with geometric stabilizer \(M\simeq U_3(k)\times k^3\), the
+Heisenberg factor using positions \(13,35,15\). In particular
+\([M,M]=Z\). The index of \(V\) is the index of the tuple.
+
+\begin{lem}\label{brinject}
+For any extension \(E/F\) the map \(\Br(E)\to\Br(V_E)\) is injective.
+\end{lem}
+\begin{proof}
+The geometric units on \(V\) are constant by pullback to \(\SL_N\).
+We have \(\Pic(\overline V)=\operatorname{Hom}(M/Z,\mu_p)\)
+by the character description of line bundles on the quotient
+\cite[Section 3]{HW}. We show that every invariant character descends
+to a line bundle. Choose a defining system, viewed as a homomorphism
+\(\bar\rho:\GG_E\to U/Z\). In geometric coordinates the descent on
+\(\SL_N/M\) is \(sM\mapsto \sigma(s)u_\sigma^{-1}M\), where
+\(u_\sigma\) is any lift of \(\bar\rho(\sigma)\). The same formula
+on \(\SL_N/Z\) is genuine descent, since the discrepancy in multiplication
+lies in \(Z\). It is compatible with the right action of \(M/Z\) with
+Galois action by conjugation by \(u_\sigma\). Pushing this torsor out
+by any invariant character yields the line bundle in question, up to
+the usual choice of sign for associated bundles. The low-degree
+Hochschild--Serre sequence gives injectivity.
+\end{proof}
+
+\begin{prop}\label{unram}
+For every field extension \(E/F\),
+\(\Br_{\nr}(E(V)/E)=\Br_0(V_E)\), the image of \(\Br(E)\).
+\end{prop}
+\begin{proof}
+We give details because the number-field assumption in
+\cite[Cor.~6.2]{HW} would not apply here. The geometric unramified
+Brauer group vanishes by \cite[Prop.~4.1]{HW}. Set
+\(D'= \operatorname{im}(\alpha_E)\subseteq Q\), identifying the plane
+with its image in \(A\), and write
+\(B=M/Z=W\oplus Z'\), where \(W=k^3\) and \(Z'=k^2\) are the second
+and third superdiagonals. The action is
+\[
+ q(w,z)=(w,z+\theta_w(q)).
+\]
+We claim that any unramified class modulo constants maps injectively
+into \(H^1(D',B^*)\) with a representative \(f\) satisfying
+\begin{equation}\label{orth}
+ f(q)|_{B^q}=0\quad (q\in D').
+\end{equation}
+Indeed the roots of unity lie in \(E\), so the cyclotomic action is
+trivial. The outer action factors through \(D'\). The exact sequence
+\cite[(3.1)]{HW} and \cite[Cor.~3.5]{HW} put the class in the indicated
+group by inflation and give orthogonality to the images of the invariant
+conjugacy classes in \(M\). These span all of \(B^q\) by
+\cite[Prop.~6.1]{HW} in length four. On the infinite cyclic group
+the pairing is evaluation of the cocycle on the generator against a
+fixed vector. This gives \eqref{orth}. Only necessity is used, with
+no assumption on \(H^3(E,\mathbf G_m)\).
+
+For cyclic \(D'\) the assertion follows because the annihilator of
+\(B^q\) is \((q-1)B^*\) for a generator. Suppose \(D'=Q\). Since \(Z'\)
+is pointwise fixed, \(f\) takes values in \(W^*\), a trivial module,
+so its coordinates \(f=(f_1,f_2,f_3)\) are linear forms on \(Q\).
+Writing \(q\) in the original four coordinates as \((a,b,c,d)\),
+condition \eqref{orth} says
+\[
+ f(q)\in\operatorname{span}\{(-c,a,0),(0,-d,b)\}.
+\]
+Thus \(f_1\) is a constant multiple of \(c\) and \(f_3\) a constant
+multiple of \(b\), by restricting to the respective kernels.
+Subtract a fixed linear combination of the two displayed rows,
+which is a coboundary from \((Z')^*\) up to sign. The remaining
+middle coordinate vanishes wherever \(bc\ne0\). Since \(b,c\)
+are independent and \(p>2\), these points span the plane. The cocycle
+is a coboundary, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{geometry}]
+Theorem~\ref{main}, Lemma~\ref{brinject} and Proposition~\ref{unram}
+give the index and Brauer assertions. For geometric rationality work
+over an algebraic closure. The Heisenberg representation on the
+\(p\) coordinates of Section~\ref{model} has rational invariant field:
+taking invariants by the scalar centre first gives \(K(\PP)(J)\)
+with the constants enlarged, and then the quotient field is rational
+by the ratio calculation. Adjoin three independent coordinates on
+which the three extra cyclic factors act separately by scalar characters.
+The resulting faithful representation \(W_0\) of \(M\) has rational
+invariant field and is generically free.
+
+Under right multiplication the first \(N-1\) rows of a matrix form a
+representation containing \(W_0\) as a summand, since the regular
+representation of \(U\) restricts to copies of the regular representation
+of \(M\). The remaining summand over the generic \(M\)-orbit of \(W_0\)
+descends as a vector space, hence contributes only independent variables.
+Over the generic first \(N-1\) rows, the last row with determinant one
+is an affine hyperplane defined by a nonzero linear functional. The
+functional descends together with the ambient last row by invariance of
+determinant. Thus this last quotient also contributes only independent
+variables. This proves rationality over the algebraic closure.
+
+For local solubility, let \(v\) be a nontrivial valuation of \(F\)
+trivial on \(\mathbf C\). Work in its henselization \(D\) with value
+group \(\Gamma\). First, for any of our odd primes, suppose some
+character \(\chi=(u)\) in the span of \(x,y\) has \(v(u)\notin p\Gamma\).
+Then every \((s)\) in the span is proportional to \(\chi\) over \(D\).
+Indeed \(\chi\cup(s)=0\), so \(s\) is the norm of
+\(z=\sum_{j=0}^{p-1}d_j\lambda^j\), where \(\lambda^p=u\).
+The nonzero terms have distinct values modulo \(\Gamma\). Divide by
+the unique term of least value \(d_i\lambda^i\). The quotient and all
+its conjugates have residue one by henselianity. Therefore
+\(s/(d_i^p u^i)\) is a principal unit, hence a \(p\)-th power by
+Hensel's lemma. The cyclic construction at the end of
+Theorem~\ref{main} now gives a point.
+
+Otherwise both characters are represented by units. When \(p=3\)
+the residue field has transcendence degree at most one over \(\mathbf C\):
+lifts of algebraically independent residues together with an element
+of finite positive value are algebraically independent. Its Brauer group
+is zero by Tsen's theorem and passage to the directed union of finitely
+generated subfields. Thus \(H^2(-,k)\) over this residue field vanishes.
+Lift the residue characters to the required \(U\)-homomorphism by
+solving the successive entry equations there, and inflate to \(D\).
+Divisorial completions are henselian and contain the corresponding
+henselizations. This proves the local assertion.
+
+Finally the index is unchanged upon smooth proper compactification by
+the moving lemma for zero-cycles on a smooth variety. The unramified
+Brauer group depends only on the function field over the ground field,
+and the other two properties pass immediately to the compactification.
+\end{proof}
+
+
+\section{\texorpdfstring{Pro-\(p\)}{Pro-p} fields and independent tuples}
+\begin{cor}\label{pspecial}
+Let \(P\) be a Sylow pro-\(p\) subgroup of \(\GG_F\) in
+Theorem~\ref{main}, and \(F^\dagger=(F^{\rm sep})^P\). The two
+products over \(F^\dagger\) are defined, and all their values stay
+nonzero on the common kernel. Their index is \(p\).
+For \(K=\mathbf C\) one has \(\operatorname{cd}_p P=p-1\).
+\end{cor}
+\begin{proof}
+A continuous map from \(P\) to a finite group that is a homomorphism
+factors through \(P/(P\cap N)\) for some open normal \(N\) of \(\GG_F\),
+and extends to \(PN\) by the quotient. Choose \(N\subseteq \GG_L\).
+For a defining system on \(P\) this preserves its first entries. If
+the restricted value were zero, the same assertion would hold after
+shrinking \(N\): the pair of restricted characters \(w_1,w_3\) on
+\(P\cap\GG_L\) would lift to \(U_3\). Factor this additional map through
+the same finite quotient, shrinking \(N\) as necessary, and use
+\(PN\cap\GG_L=(P\cap\GG_L)N\).
+The open subgroup \(PN\) has prime-to-\(p\) index, contradicting
+Theorem~\ref{main}. The quotient \(P\to Q\) is surjective, so the
+degree-\(p\) construction still applies. For complex constants the
+cohomological dimension assertion follows from the usual transcendence
+degree bound and the nonzero top symbol of the \(p-1\) variables,
+detected by successive residues. This symbol survives on \(P\) by
+restriction--corestriction over finite subextensions and passage to
+the limit.
+\end{proof}
+
+\begin{cor}\label{independent}
+Let \(S\) be the complex rational function field of the regular
+representation of \(\Delta=\UU_5\), and \(B=S^\Delta\). The four
+independent first entries of its generic torsor have index \(p\).
+\end{cor}
+\begin{proof}
+The quotient to \(\Delta\) gives a system. The four characters are
+independent by surjectivity to \(k^4\). Killing the first character
+in degree \(p\) gives a zero: retain the lower right four-by-four
+block of the system and adjoin a trivial first row and column.
+
+Suppose there is a lift of the tuple over a finite extension of \(B\)
+of prime-to-\(p\) degree \(m\). Choose any system \(\rho\) in
+Theorem~\ref{main} with complex constants. Let \(E/F\) be the finite
+Galois extension with group \(I=\operatorname{im}\rho\). On \(E(V_0)\)
+for the regular representation \(V_0\) of \(\Delta\), act diagonally by
+\(I\) on the coefficients and the variables. Semilinear descent of
+the linear forms gives
+\[
+ B\subseteq E(V_0)^I=F(z_1,\ldots,z_d),\qquad E(V_0)=E(z_1,\ldots,z_d).
+\]
+The pulled-back four characters coincide with those of \(\rho\):
+the action on \(S\) is exactly the inclusion \(I\subseteq\Delta\).
+The extension of degree \(m\) pulls back to a finite \'etale algebra
+of degree \(m\), with a \(U_5\)-torsor and identification of the induced
+first-entry torsor. Spread out these data on a nonempty open of
+\(\mathbf A_F^d\), shrinking to preserve finite \'etaleness, ranks
+and torsor isomorphisms. At an \(F\)-point of this open one of the
+specialized fields has degree prime to \(p\), and gives a lift of
+the tuple of Theorem~\ref{main}, a contradiction.
+\end{proof}
+
+\section{Parameters for a defined tuple}
+We record a dimension statement to distinguish varying the field by
+a prime-to-\(p\) extension from reducing the number of parameters.
+Work over \(\mathbf C\). For either tuple in Theorem~\ref{main} minimize
+\(\operatorname{trdeg}_{\mathbf C} E_0\) over finite prime-to-\(p\)
+extensions \(E/F\) and subfields \(\mathbf C\subseteq E_0\subseteq E\)
+over which the four characters descend \emph{as a defined tuple}.
+This is essential dimension at \(p\) for this object of the functor
+of defined tuples. The defining system itself need not descend.
+
+\begin{prop}\label{ed}
+This minimum is \(p-1\). The same lower bound holds if one only requires
+that adjacent cups vanish over \(E_0\).
+\end{prop}
+\begin{proof}
+Put \(n=p-1\). The upper bound is the presentation over \(F\).
+In the first case the second and third descended entries, say \(b_0,c_0\),
+give \(x_0=b_0,\ y_0=c_0-b_0\). In the second case use the first two
+in the same way. They restrict to \(x,y\), and \(x_0\cup y_0=0\).
+They are independent. Thus their \(Q\)-extension \(L_0/E_0\) admits
+a lift to \(G=U_3(k)\) by solving the single top entry equation.
+We have \(EL=EL_0\) with these \(Q\)-actions.
+
+Take the Heisenberg representation on linear forms from
+Section~\ref{model}. There is a nonzero equivariant linear map from
+this representation to \(E_0^{\rm sep}\), with equivariance for the
+absolute Galois group via the lift: this follows by semilinear descent
+of the dual representation. Evaluating the coordinates at this map
+gives projective ratios in \(L_0\), since the kernel of the \(Q\)-quotient
+acts by scalars. Thus the normalization of \(\PP\) in \(EL\) admits a
+\(Q\)-equivariant rational map to a second copy of \(\PP\) whose image
+has dimension at most \(\operatorname{trdeg}_{\mathbf C} E_0\).
+Let \(Y\) be the closed graph, with pullbacks \(M,N\) of the two
+hyperplane bundles. The central scalar on these two linearizations is
+the same. In particular for all integers \(u,v\) with \(p\nmid u+v\),
+\[
+ p\mid \chi(Y,M^u\otimes N^v)
+\]
+by the same eigenspace argument as in Lemma~\ref{test}, applied to
+each cohomology group. One can use a smooth equivariant resolution
+of the graph throughout without changing the two top degrees.
+
+The Euler characteristic is a polynomial of total degree at most \(n\)
+with top part \(\int_Y(uh_M+vh_N)^n/n!\), where \(h_M,h_N\) denote first
+Chern classes. Multiplication by \(n!\) gives integer coefficients by
+finite differences. In variables \(s=u+v,v\), its reduction vanishes
+identically in \(v\) for each \(s\in k^\times\), because \(n<p\).
+It is therefore a constant multiple of \(s^{p-1}-1\).
+Comparing pure top coefficients yields
+\[
+ \int_Y h_M^n\equiv \int_Y h_N^n\pmod p .
+\]
+The left side is \([E:F]\), while a lower-dimensional image would make
+the right side zero. This proves the assertion.
+\end{proof}
+
+
+\section{An additional conditional consequence}
+The assertions above do not use the elementary type conjecture.
+Here is a separate consequence conditional on the finitely generated
+case asserted in \cite[Thm.~1.3]{Pst}. Let \(P\) be as in
+Corollary~\ref{pspecial} for complex constants. Let
+\(\widehat{P_{\mathrm{abs}}}\) denote the profinite completion of its
+underlying abstract group. Strong vanishing in length \(m\) means that
+vanishing of adjacent cups suffices for a lift to \(U_{m+1}\).
+
+\begin{prop}[Conditional]\label{completion}
+Assume the elementary type assertion of \cite[Thm.~1.3]{Pst} for the
+finitely generated closed subgroups of \(P\). Every closed subgroup of
+\(\widehat{P_{\mathrm{abs}}}\) then has strong vanishing in all lengths
+\(m\ge3\) modulo \(p\), whereas \(P\) fails ordinary vanishing in length
+four. In particular the four characters on \(P\) admit an abstract lift
+to \(U_5\) but no continuous one.
+\end{prop}
+\begin{proof}
+A topologically finitely generated closed subgroup \(H\) of \(P\)
+is itself the absolute Galois group of the corresponding fixed field,
+hence also its maximal pro-\(p\) quotient. This field contains all
+roots of unity. By the stated assumption and
+\cite[Thm.~1.2]{Quad} it has strong vanishing at the odd prime \(p\).
+
+We spell out the compactness step, related to \cite[Thm.~12]{BO}.
+Let \(U'\) be an abstract finite-index subgroup of \(P\) and suppose
+a tuple of abstract characters on \(U'\) has chosen adjacent lifts
+to \(U_3\). For a finite subset \(S\subset U'\), let \(H\) be the closed
+subgroup of \(P\) generated by \(S\). By strong completeness \cite{NS},
+\(H\cap U'\) is open in \(H\) and hence closed. It contains \(S\), so
+\(H\subset U'\). The given characters and pair lifts restrict to
+continuous maps on \(H\), again by strong completeness. A full lift
+therefore exists on \(H\). Every finite collection of multiplication
+and first-entry constraints in the compact space \(U_{m+1}^{U'}\)
+is solvable by taking \(S\) to contain all the elements involved.
+This gives an abstract lift on \(U'\).
+
+Any open subgroup of the completion is the completion of its intersection
+with \(P_{\rm abs}\), since a finite-index subgroup has the induced full
+profinite topology. Thus the assertion holds there by the universal
+property. For a closed subgroup, all given pair lifts and characters
+factor through the same finite quotient induced by an open normal
+subgroup of the ambient completion. They extend simultaneously to the
+product of the closed subgroup with that open normal subgroup. Restrict
+a lift back. The failure for \(P\) follows from Corollary~\ref{pspecial}.
+\end{proof}
+
+\begin{thebibliography}{LLSWW}
+\bibitem[BO]{BO}
+T. Bar-On, \emph{Cohomological properties of absolute Galois groups
+and their profinite completion}, \ax{2301.11224v2}.
+\bibitem[Dwy]{Dwyer}
+W. G. Dwyer, \emph{Homology, Massey products and maps between groups},
+J. Pure Appl. Algebra \textbf{6} (1975), 177--190.
+\bibitem[HW]{HW}
+Y. Harpaz and O. Wittenberg, \emph{The Massey vanishing conjecture for
+number fields}, Duke Math. J. \textbf{172} (2023), 1--41, \ax{1904.06512v2}.
+\bibitem[IT8]{ITVIII}
+L. Illusie and M. Temkin, \emph{Gabber's modification theorem (absolute
+case)}, Ast\'erisque \textbf{363--364} (2014), Exp.~VIII,
+\href{https://www.numdam.org/item/AST_2014__363-364__103_0.pdf}{103--160}.
+\bibitem[IT10]{ITX}
+L. Illusie and M. Temkin, \emph{Gabber's modification theorem (log smooth
+case)}, Ast\'erisque \textbf{363--364} (2014), Exp.~X,
+\href{https://www.numdam.org/item/AST_2014__363-364__167_0.pdf}{167--212}.
+\bibitem[LLSWW]{LLSWW}
+Y. H. J. Lam, Y. Liu, R. Sharifi, P. Wake and J. Wang,
+\emph{Generalized Bockstein maps and Massey products}, \ax{2004.11510}.
+\bibitem[MS1]{MS}
+A. Merkurjev and F. Scavia, \emph{Non-formality of Galois cohomology
+modulo all primes}, \ax{2309.17004}.
+\bibitem[MS2]{MS2}
+A. Merkurjev and F. Scavia, \emph{The Massey Vanishing Conjecture for
+fourfold Massey products modulo \(2\)}, \ax{2301.09290}.
+\bibitem[MT1]{MT}
+J. Min\'a\v c and N. D. T\^an, \emph{Triple Massey products and Galois
+theory}, \ax{1307.6624}.
+\bibitem[NS]{NS}
+N. Nikolov and D. Segal, \emph{On finitely generated profinite groups, I:
+strong completeness and uniform bounds}, Ann. of Math. \textbf{165}
+(2007), 171--238.
+\bibitem[Pst]{Pst}
+P. Pstr\k{a}gowski, \emph{The Elementary Type Conjecture is True},
+\ax{2612.34634}, preprint, used only as an explicit hypothesis.
+\bibitem[Qua]{Quad}
+C. Quadrelli, \emph{Massey products in Galois cohomology and the
+Elementary Type Conjecture}, \ax{2203.16232v9}.
+\bibitem[RB]{RB}
+requirebuzz, \emph{Defined Fourfold Massey Products That Do Not Vanish},
+\href{https://requirebuzz.github.io/results/fourfold-massey-nonvanishing/}{first edition},
+28 December 2026. The examples, the preliminary constructions of
+Sections 2--3 and the base-space orbit argument originate there.
+\bibitem[Wlo]{Wlo}
+J. W{\l}odarczyk, \emph{Simple Hironaka resolution in characteristic zero},
+J. Amer. Math. Soc. \textbf{18} (2005), 779--822.
+\end{thebibliography}
+\par\medskip\noindent AI tools used: ChatGPT.
+\end{document}
+
