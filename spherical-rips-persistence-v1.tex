@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\vr}{\operatorname{VR}_{<}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Integral Rips persistence on a fixed positively curved sphere}
+\author{requirebuzz}
+\date{28 December 2026 (First edition)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $n\ge9$ we construct a single smooth conformal metric on $S^n$, arbitrarily close to the round metric, with the following universality property. Every finite sequence of finitely generated abelian groups and homomorphisms occurs, with all composites, in degree $n+3$ of the integral homology of the open Vietoris--Rips filtration, at a suitable sequence of scales. The other positive-degree homology groups vanish in the corresponding observation window. The construction realizes finite polyhedral filtrations as sublevel sets for the common edge length of nearly regular simplices. A local barycenter comparison transfers the entire inclusion diagram, not just its groups at individual scales.
+\end{abstract}
+
+\begin{theorem}\label{thm:main}
+Let $n\ge9$, and let $\mathcal U$ be a $C^\infty$ neighborhood of the unit round metric on $S^n$. There exists a smooth positively curved conformal metric $g\in\mathcal U$ such that, for each finite diagram
+$A_1\to\cdots\to A_r$ of finitely generated abelian groups, there are scales $R_1<\cdots<R_r$ at which the inclusion diagram
+\[
+   H_{n+3}(\vr(S^n,g;R_1);\ZZ)\longrightarrow\cdots
+     \longrightarrow H_{n+3}(\vr(S^n,g;R_r);\ZZ)
+\]
+is isomorphic to the given diagram. At every scale of a window containing these scales, all other positive-degree integral homology groups vanish. The scales are below $R_* =\arccos(-1/(n+1))$ and the windows may be taken to accumulate at a single scale below $R_*$.
+\end{theorem}
+Here open means a strict diameter bound. The metric is held fixed as the diagram varies. This differs from realization of an individual homotopy type by a finite Euclidean point set \cite{AFV}. We do not assert a realization of arbitrary real ratios of scale differences, a result about closed Rips complexes, or optimality of the sphere dimension.
+
+\section{A natural barycenter comparison}
+Put $d=n+1$, $a=1/d$. Use $h(x,y)=-\cos d_g(x,y)$ and $h_*(x,y)=-x\cdot y$. In a fixed closed band around $h_*=a$ the round shortest arcs are unique and have no conjugate endpoints. For $g$ sufficiently close to the round metric, their branches continue smoothly, uniformly on the band. In fact any competing shortest arc for a converging sequence of metrics and endpoints has bounded initial speed and a subsequential limit equal to the unique round shortest arc. Local inversion of the exponential map rules out such a competitor. Thus $h-h_*$ is small in $C^1$ on this band and uniformly small everywhere. For thresholds near $a$, the inequality for $h$ is equivalent to the strict distance inequality; pairs outside the band stay on the same side.
+
+Write $u_0,\ldots,u_d$ for the vertices of a regular simplex and let $F$ denote its unoriented, unlabeled frame space $O(d)/\mathfrak S_{d+1}$. A nearby labeled configuration $(x_i)$ has a frame given by the orthogonal polar factor of $\sum_i x_i u_i^\top$; relabeling induces the right action of a simplex symmetry. Fixing the frame and imposing equality of all edge values gives a unique nearby configuration $q_i(Q)$ and common value $c(Q)$. To verify this, the linearized round edge values on tangent vectors $w_i$ are
+\[
+  L_{ij}=-u_j\cdot w_i-u_i\cdot w_j,\qquad \sum_{i<j}L_{ij}=0.
+\]
+If they vanish, then with $U=(u_i)$ and $W=(w_i)$, $U^\top W+W^\top U=0$. Multiplication by the all-ones vector gives $W\mathbf 1=0$. Hence $W=ZU$ for a skew matrix $Z$, and the frame derivative detects exactly this kernel. The codimension of rotations is $\binom{d+1}{2}-1$. In the coordinates consisting of the frame and the mean-subtracted round edge values, the equation for the latter variables is a small $C^1$ perturbation of the identity. The implicit function theorem and compactness of the frame space give uniform existence and uniqueness. Put $C_g=\arccos(-c)$.
+
+\begin{lemma}\label{lem:comparison}
+For $g$ close enough to round, and $R$ in one fixed neighborhood of $R_*$, the integral reduced homology of the open Rips complex is naturally isomorphic to that of $S^{d-1}*\{C_g<R\}$, with the convention that this expression is $S^{d-1}$ when the sublevel is empty. In particular, for a nonempty sublevel $Y$ it vanishes in positive degrees less than $d$, and $\widetilde H_{d+j}\cong\widetilde H_j(Y)$ for $j\ge0$.
+\end{lemma}
+\begin{proof}
+First use the metric thickening of finitely supported probability measures with support diameter $<R$ and the $W_1$ topology. The canonical map from the abstract open complex to this thickening is a homotopy equivalence by Adams--Karassev--Virk \cite[Corollary 3.2]{AKV}: our space is finite-dimensional Polish, the scale is positive, and the inequality is strict. The canonical maps commute with inclusion.
+
+Write $b=\int x\,d\mu$. For small $|b|$, the support splits into $d+1$ separated groups, near the vertices of a round regular simplex. Indeed, otherwise pass to a Hausdorff limit of supports and a weak limit of measures as the perturbation, threshold error and barycenter tend to zero. The limiting support has $0$ in its convex hull and pairwise inner products at least $-1/d$. A convex combination for $0$ with at most $d+1$ positive weights has each weight at most $1/(d+1)$, by taking inner products with its vertices. Equality forces a regular simplex. Any further unit point $x$ with these inner products has nonnegative simplex coordinates $p_i=(1+d x\cdot u_i)/(d+1)$ with $\sum p_i=\sum p_i^2=1$, so is a vertex. The limiting masses are the equal simplex weights. For small fixed neighborhoods the groups are characterized by positive inner product and have uniformly positive mass. Their conditional means $m_i$ and their frame $Q$ vary continuously locally up to relabeling, by integrating against cutoffs on separated neighborhoods.
+
+Set $D=\max_{x,y\in\supp\mu}h(x,y)$ and $\rho=\max_{i,x\text{ in group }i}|x-q_i(Q)|$. Uniformly for sufficiently small choices,
+\[
+                  D-c(Q)\ge\lambda\rho\qquad(\lambda>0).
+\]
+Otherwise, in a sequence with shrinking neighborhoods and positive $\rho$ the normalized left side has upper limit at most zero. Rotate the frames back to the reference. Normalize $m_i-q_i$ by $\rho$ and pass to tangent limits $w_i$. Averaging the linearized edge differences between two groups gives $L_{ij}(w)\le0$. The perturbation error after division by $\rho$ tends to zero by the band $C^1$ control. Thus all $L_{ij}$ vanish. The polar-factor condition makes $\sum_i w_i u_i^\top$ symmetric, so the rotation $W=ZU$ vanishes. Taking a furthest point in a group instead of averaging that group leaves a unit tangent limit $v$ with $-u_j\cdot v\le0$ for every other vertex. Their sum is $-u_i$, so all vanish, a contradiction.
+
+Move each support point to $q_i(Q)$ along its normalized linear segment. The intergroup edge value at time $s$ exceeds the chord interpolation of its endpoint values by at most
+\[
+ C\bigl(\rho^2+\|h-h_*\|_{C^1(\mathrm{band})}\rho\bigr)s(1-s).
+\]
+For the round term this follows from the second time derivative bound; for the perturbation, take the convex combination of the two Lipschitz bounds from the endpoints. The movement is in the band for intergroup pairs. The preceding strict margin makes this at most $\lambda\rho s$, so the edge stays bounded by $D$. Intragroup edges have a fixed margin. Adjust the group masses by solving the linear barycentric equations for the moving conditional means and the original $b$. Uniform interiority gives positive continuous masses and the deformation fixes $b$. These operations are continuous for $W_1$: locally separated group cutoffs give weak convergence of each conditional measure, and the moving support maps converge uniformly. The inverse to $(Q,b)$ on the small-barycenter region puts the barycentric masses on the $q_i(Q)$.
+
+Take the open cover $U=\{|b|<\epsilon\}$ and $V=\{b\ne0\}$. The deformation identifies the pair $(U,U\cap V)$ up to homotopy with $(Y\times B,Y\times(B\setminus\{0\}))$, where $B$ is the open radius-$\epsilon$ ball. The map $V\to S^{d-1}$, $\mu\mapsto b/|b|$, is an equivalence: first reweight by the positive part of the inner product with $y=b/|b|$ and then interpolate to the point mass at $y$. The first interpolation is inside the original support, the second adds only edges with $h_*\le0$, and the barycenter stays nonzero throughout. Restricted to $U\cap V$, the direction map is the second projection followed by radial projection; the other leg is the frame projection. The homotopy pushout of the open cover therefore gives the join, naturally by the same maps for all thresholds. Equivalently, relative homology is shifted by $d$ using the fixed orientation of the ambient barycenter ball, and the relative boundary in degree $d$ is the augmentation on $H_0(Y)$. This also gives the asserted degree statements. All the maps used to compare the diagrams commute with inclusions; no choices of basis or independent, scale-specific identifications are needed.
+\end{proof}
+
+\section{Prescribing the common edge length}
+\begin{lemma}\label{lem:prescribe}
+For $n\ge2$ and $1\le k\le n-1$, let $f\le0$ be a nonzero smooth compactly supported function on $\RR^k$. There are a metric $g$ as close to round as desired, smooth and conformal, and $\delta>0$ such that the sublevels $\{C_g<R_*+\delta t\}$ and $\{f<t\}$ are naturally homotopy equivalent for $\min f-1\le t<0$.
+\end{lemma}
+
+\begin{proof}
+Let $m=n-1$, $N=\binom{d+1}{2}$. First take $k=m$. Split $\RR^d=P\oplus U$ with dimensions $2,m$. Let $e(s)$ be unit speed on the circle in $P$, $p=e'$, and let $v$ vary near a fixed unit $v_0$ of $U$. Write $x=(s,v)$ in local coordinates (for $m=1$, fix $v$). For $\lambda$ near zero put
+\[
+ r=R_*+\lambda,\quad c=\cos r,\quad
+ \alpha=\frac{c}{1+c},\quad \beta=\frac{\alpha}{1+\alpha},
+ \quad H=\sqrt{\frac{1+m\alpha}{m+1}}.
+\]
+Choose unit vectors $a_i$ in $U$ for $1\le i\le m$ with off-diagonal Gram entry $\beta$ and sum along $-v$. The Gram matrix is positive definite near zero ($\beta(0)=-1/m$); take its positive square root and rotate. Set
+\[
+ b_0=p,\quad b_i=\alpha p+\sqrt{1-\alpha^2}\,a_i,\qquad
+ q=-H p+\sqrt{1-H^2}\,v.
+\]
+Then $q=-\sum b_i/|\sum b_i|$ and $q\cdot b_i=-H$. Define the configuration $Y(x,\lambda)$ by its vertices $e$, $y=\cos\ell\,e+\sin\ell\,q$ and $z_i=\cos r\,e+\sin r\,b_i$ for $0\le i\le m$, where
+\[
+                 \tan(\ell/2)=-\sin(r)H/c,\qquad 0<\ell<\pi.
+\]
+All round edge lengths are $r$ except $ey$, of length $\ell$. This follows by taking inner products; in particular $y\cdot z_i=c\cos\ell-H\sin r\sin\ell=c$. At zero the configuration is regular. The sum of all edge lengths has zero first variation there, since the outgoing unit tangent vectors sum to zero at each vertex. Hence $D(\lambda):=r-\ell$ satisfies $D(0)=0$, $D'(0)=N$.
+
+Here are the localization details. At the base configuration let $w_i$ be the projection of $a_i$ to $U\cap v_0^\perp$; $w_1,\ldots,w_{m-1}$ form a basis because the unique relation among the $m$ projections has all coefficients nonzero. For $i<j\le m-1$ fix
+\[
+ \nu_{ij}=w_j-\frac{w_j\cdot a_i}{v_0\cdot a_i}v_0
+\]
+at that configuration and impose $\nu_{ij}\cdot a_i(v,\lambda)=0$. These constraints fix the remaining rotation smoothly: the derivative on the residual skew matrix $L$ has entries $w_j\cdot Lw_i$, the components of an alternating form in a basis. On the regular-frame space, the local conditions $e,z_0\in P$ and $\nu_{ij}\cdot z_i=0$ cut out just $Q_0(x)$, the frame of $Y(x,0)$, with their differential kernel equal to its tangent space. Indeed the first two vertices fix the plane at the linearized level; the residual constraints on the orthogonal complement are exactly the preceding alternating-form equations.
+
+For a sufficiently small closed coordinate ball $B$ and a small $\epsilon_0>0$, let $T$ be the union of the closed short arcs of $Y(x,\lambda)$ for $x\in B$ and $|\lambda|\le\epsilon_0$. Interior subarcs selected near the reference configuration have separated neighborhoods, also disjoint from distant portions of their own edges. Take a smooth $\psi\ge0$ with zero set $T$ (use a rapidly convergent sum of bumps in its complement). Add to it nonnegative cutoff squares $|\pi_U X|^2$ along an interior interval of $ez_0$, and $\sum_{j>i}(\nu_{ij}\cdot X)^2$ along an interior interval of each relevant $ez_i$. Cutoffs equal one on smaller intervals and vanish away from the corresponding edges. These squares vanish on $T$ by the defining plane conditions. For $g_\eta=(1+\eta\psi)^2g_*$, $C_{g_\eta}\ge R_*$: the vertices surround zero and all round distances bounded by $R_*$ force the regular simplex, by the convex-combination argument in Lemma~\ref{lem:comparison}. Equality holds exactly when the arcs of a regular simplex are in $T$. All such frames are in the chosen coordinate neighborhood if $B,\epsilon_0$ are small: otherwise a limiting regular simplex has its entire arc union inside the reference arc union, hence its branching vertices are the reference vertices up to permutation. The squares, evaluated at two interior points on each relevant arc, then enforce the plane constraints. In particular the equality frames lie on the local $Q_0$ family; they need not all have $x\in B$.
+
+In coordinates $(x,z)$ adapted to $Q_0(x)=(x,0)$, the normal Hessian of $C_{g_\eta}$ is bounded below by $c_0\eta I$ on $B$ for small positive $\eta$. Indeed, its first variation in $\eta$ at zero is the mean of the integrals of $\psi$ over the regular arcs: the vertex terms cancel. On $B$, $\psi$ and its differential vanish on the arcs, so the second normal derivative is nonnegative, and if it vanishes the selected cutoff squares force the linearized plane conditions and therefore a tangent variation. Compactness makes the lower bound uniform. Fix small $\eta$ and then a fixed normal ball on which strong convexity continues.
+
+By affine rescaling assume $\supp f$ is in the interior of a smaller closed ball $B_0\subset B^\circ$. Near an interior subarc of $ey$ use coordinates given by
+\[
+ \Phi_\lambda(s,v,\tau)=\cos\tau\,e(s)+\sin\tau\,q.
+\]
+For $0<\tau<\pi/2$ near a fixed point the inverse coordinates $x_\lambda,\tau_\lambda$ exist on a common neighborhood: the magnitude and direction of the $U$ component give $\tau,v$, and the $P$ component gives $s$. At fixed $\lambda$, the one-form dual to the unit arc tangent is $d\tau-H(\lambda)\,ds$, by differentiating $\Phi_\lambda$. Choose a nonnegative bump $\chi$ of integral one in the interior parameter interval. Its translated support for phase $\tau-Hs$ stays in the coordinate patch. For small $\delta$ solve there
+\[
+ \Lambda(X)=\delta f(x_{\Lambda(X)}(X))
+\]
+by uniform contraction in $\lambda$. Add
+$D(\Lambda)\chi(\tau_{\Lambda}-H(\Lambda)s_{\Lambda})$
+to the conformal factor, extending by zero; its support is compact in the patch. By reducing $\epsilon_0$ before fixing $\eta$, this support is separated from regular arc unions for $x$ outside $B_0^\circ$. At $\lambda=0$ this follows from the chart's injectivity on the selected arc, the support margin in $B_0^\circ$, and separation from the other arcs. Compactness gives the same positive separation for uniformly small $|\lambda|$.
+
+At $x$ with $df(x)=0$, take $\lambda=\delta f(x)$. On the selected arc, $\Lambda=\lambda$ and $d\Lambda=0$ by the defining equation. The added factor has gradient parallel to the arc and integral $D(\lambda)$; on other arcs it vanishes nearby. The baseline $\psi$ and its gradient vanish on all these arcs. Consequently they are still geodesics up to reparametrization: for a conformal factor $w$, the first variation of $\int w\,d\ell_*$ transverse to a round geodesic is the transverse part of $\nabla_*w$. These geodesics are the minimizing branches by the uniform continuation used above. Their common length is $r$. The factor is one at all vertices. For positive weights $A_i$ with $\sum_i A_iY_i=0$, the positive weights $A_iA_j\sin\theta_{ij}$ on edges, where $\theta_{ij}$ is the round angle, cancel endpoint variations at each vertex. This follows by projecting $A_i\sum_j A_jY_j=0$ to the tangent plane at $Y_i$. Thus $C_g$ is stationary at the frame of $Y(x,\delta f(x))$ when $df(x)=0$.
+
+Use the frame of $Y(x,\delta f(x))$ as the new center of the normal ball, adding $z$ in the previous normal coordinates. This is a $C^1$ small change of chart and strong convexity persists. All frames with $C_g<R_*$ are covered by this chart over $B_0^\circ$ for small positive $\delta$. To see this, the equality set of the baseline outside $B_0^\circ$ has a fixed neighborhood where the old minimizing branches avoid the support of the correction. There the old distances and configurations remain the same, by uniqueness of continuation. The other equality frames are covered by the normal chart, and compactness excludes a sequence of subthreshold frames outside these two neighborhoods as $\delta$ tends to zero.
+
+For each $x\in B_0$ replace the input temporarily by
+\[
+ F_{x,b}(u)=f(u)+\vartheta(u)(b-\nabla f(x))\cdot(u-x),
+\]
+where $\vartheta=1$ near $B_0$ with support in $B^\circ$, and $b$ ranges over a fixed compact ball containing $0$ and all the gradients. These inputs all have the same value at $x$, so the moving center does not change. Strong convexity and the implicit function theorem give a smooth normal minimum $M(x,b,\delta)$ with $M(x,b,0)=R_*$. Put $L=(M-R_*)/\delta$, extended smoothly to zero. The stationary construction gives $L(x,0,\delta)=f(x)$. Varying $b$ at zero leaves the conformal factor on the selected arc unchanged, since along that arc $\Lambda=\delta f(x)$ for all $b$. It leaves all other arcs unaffected. The edge weights cancel endpoint variations at $b=0$ and hence $D_b L(x,0,\delta)=0$. At $\delta=0$ the derivative in $\delta$ of the selected edge's conformal integral is $Nf(x)$ and of all other edges is zero, with equal weights for the regular simplex. Therefore $L(x,b,0)=f(x)$ for every $b$. Taylor's formula gives, for the original input,
+\[
+          \frac{M(x,\nabla f(x),\delta)-R_*}{\delta}
+             = f(x)+u^\top A(x,\delta)u,\qquad u=\nabla f(x),
+\]
+with $A$ symmetric and $O(\delta)$ in $C^1$. If $f_s=f+s u^\top A u$, then $\nabla f_s=B_s u$ with $B_s=I+O(\delta)$. The compactly supported time-dependent field $-B_s^{-\top}Au$ has $df_s$ on it equal to $-u^\top Au$. Its flow conjugates all sublevels of the normal minimum to those of $f$ at once. Strong convexity deforms each normal slice to its minimum without increasing the edge length. Both maps are independent of the threshold. If $k<m$, apply the result to $f(x)\rho_0(|y|^2)$, where $\rho_0$ is a compactly supported smooth nonincreasing cutoff of value one at zero. Contracting $y$ to zero preserves the negative sublevels. Finally $\eta$ and then $\delta$ may be taken arbitrarily small in the prescribed smooth topology, so the metric has positive sectional curvature.
+\end{proof}
+
+\section{A smooth realization of a polyhedral filtration}
+Let a nonempty finite polyhedron $K$ be PL embedded in $\RR^k$, with a finite filtration by subcomplexes and a vertex present at every observed stage. Suppose the polyhedron is in $v\ge0$ and meets $v=0$ only at that vertex. Assign entry heights to the simplices, nondecreasing under inclusion of faces, with the first stage at $-5/2$ and subsequent stages in $(-2,-1)$. We construct a smooth $F\le0$ on the full space such that the inclusion of each specified subcomplex into $\{F<t\}\cap\{v\ge0\}$ is an equivalence for $t\in[-2,-1]$. The corresponding section on $v=0$ is nonempty and contractible. All maps respect inclusions.
+
+To do this, triangulate a box containing $K$ in its interior, compatibly with the stages and the plane $v=0$. Such a triangulation is obtained by extending the affine face planes and affine hull equations of the finitely many embedded simplices to hyperplanes, taking their common polyhedral subdivision, and subdividing its cells barycentrically. A new simplex is given the first height at which it appears, or zero outside $K$. Define $H(S)$ on vertex subsets as this height if $S$ is a face, zero if not, and $-3$ for the empty subset. These heights are monotone under inclusion. Denote the piecewise affine vertex coordinates by $\lambda_i$ and a common Lipschitz bound by $L$. Fix $0<a<b<c<1/(k+1)$. Independently choose vertices with probabilities $\theta(\lambda_i)$, where $\theta$ smoothly increases from zero below $a$ to one above $b$, and set $P(x)$ equal to the mean of $H$ on the chosen subset. The mean is monotone in each probability. Some vertex is always chosen with probability one. The function vanishes on a collar of the box boundary, so extend it by zero and convolve with a nonnegative smooth kernel of integral one and radius $\varepsilon$, with
+$L\varepsilon<\min(a/3,c-b)$. Write $F$ for the convolution.
+
+Put $A(x)=\{i:\lambda_i(x)>c\}$ and let $R(x)$ have coordinates proportional to $(\lambda_i(x)-c)_+$. The denominator is bounded away from zero. Every vertex in $A(x)$ is selected with probability one throughout the convolution, and vertices outside the minimal face of $x$ with probability zero. Thus, for $x$ in a face $\sigma$,
+\[
+               H(A(x))\le F(x)\le H(\sigma).
+\]
+These inequalities also hold in the boundary collar. They give the inclusion of the subcomplex and the reverse map $R$ at all negative thresholds. On the subcomplex the straight-line homotopy to $R$ stays in the initial face. For the other composite, flow along $R(x)-x$. The Lipschitz field preserves every face. For an integration point $y$ within $\varepsilon$ of $x$, at almost every $y$ the affine coordinate functions on its maximal simplex may be differentiated, and that simplex contains $A(x)$. A coordinate with $a<\lambda_i(y)<b$ is not in $A(x)$ and has
+\[
+ D\lambda_i(y)[R(x)-x]
+       =-\lambda_i(y)+D\lambda_i(y)[y-x]<0 .
+\]
+Other coordinates have zero probability derivative. Monotonicity of the mean and differentiation of the convolution of a Lipschitz function show that $F$ does not increase along the flow. The collar causes no issue, since $F$ is identically zero there. Every coordinate not in $A(x_0)$ decreases exponentially from its initial value along the flow, staying below $c$. At a fixed time all such coordinates are at most $a/3$. The segment from that point to $R(x_0)$ then has $F\le H(A(x_0))\le F(x_0)$, because the same coordinates have zero selection probability throughout the convolution. This completes a common homotopy on every sublevel, preserving both the plane and half-space (unions of faces). On the plane the subcomplex is the one specified vertex. In particular no assertion of equality of homotopy types at independent thresholds has been used in place of a map of diagrams.
+
+\section{One function for all the filtrations}
+Fix $k\ge8$. Enumerate all finite based filtrations that admit the above half-space embedding, with rational observation times, placing each observation window at $[-2,-1]$. There are only countably many combinatorial types; no recognition algorithm is needed. Choose one such embedding per type, and use the preceding construction to obtain $F_i$ with $-3\le F_i\le0$. Use coordinates $(\xi,z,v)\in\RR\times\RR^{k-2}\times\RR$ and shrink each embedding and its box so that the support of $F_i$ is in a fixed small box, with $|\xi|<1/3$. This does not affect the half-space.
+Place consecutive disjoint intervals $I_i$ of width $w_i=2^{-i}$ with gaps $2^{-i}$, and let $x_i$ be their centers. For a smooth function $\rho$ equal to zero on $(-\infty,0]$ and an increasing homeomorphism of $[0,\infty)$ onto itself (e.g. $s\exp(-1/s)$ for $s>0$), put
+\[
+ G_i(x,z,y)=F_i((x-x_i)/w_i,z,\rho(y-1)).
+\]
+All supports for $y\ge0$ stay in a fixed bounded box. For $y\le1$ each is independent of $y$. Choose
+\[
+ 0<\epsilon_i\le\frac{2^{-i^2-6}}{1+\|G_i\|_{C^i}},\qquad
+ D_i=-1-4\sum_{j>i}\epsilon_j .
+\]
+Construct a smooth compactly supported height $h$ which is $D_i$ on $I_i$, rises monotonically across each gap, and is $-1$ at the right accumulation point. To its left start from zero, drop to $-3$, and then rise to $D_1$; to its right rise to zero. Derivatives in the gaps of order $r\ge1$ are bounded by a constant times $2^{ir}\epsilon_{i+1}$ when the rises use a fixed smooth step flat at its endpoints. Thus all positive derivatives vanish at the accumulation point. The series $\sum_i\epsilon_iG_i$ converges in all derivative orders, by the displayed bound.
+
+Let $\lambda(y)$ be a smooth increasing cutoff from zero at $y=-1$ to one at $y=0$. Choose a smooth compactly supported product cutoff $\chi_0(x,z,y)$, each factor radially nonincreasing from value one on a large central set. Take the factors equal to one on the $x$ support of $h$ and, in the remaining variables, on the bounded region of modifications for $y\ge0$ and on $y\in[-1,1]$ for the $y$ factor. Define
+\[
+ f=\chi_0\left[-3+\lambda(y)\left(3+h(x)+\sum_i\epsilon_i G_i\right)\right].
+\]
+It is smooth, compactly supported, and takes values in $[-3,0]$. In the $i$th window, let $t=D_i+\epsilon_i u$, $-2\le u\le-1$. For $j<i$ we have $D_j<t$, so earlier modifications are already in the baseline sublevel. For $j>i$ we have $D_j-3\epsilon_j>t$, so later modifications contribute nothing. These inequalities follow directly from $D_{j+1}-D_j=4\epsilon_{j+1}$. They give separated windows accumulating at $-1$.
+
+For clarity, cover $\{f<t\}$ by the two relative open sets $U_0$ with $y<1$ and $V_0$ with $y>0$. The first is contractible: vertical motion to $y=-1$ does not increase $f$ (the corrections are constant in $y<1$, and the cutoff and monotone height favor motion toward $-1$); the resulting slice is the star-shaped positive superlevel of the $x,z$ cutoff product. The second set splits into a baseline and the part in $I_i$ created by $G_i$. The baseline and its intersection with $U_0$ are contractible, by contracting $z$ to zero, $y$ to respectively $1$ or an interior value in $(0,1)$, and using the interval $\{h<t\}$. The $i$th part is open and closed in $V_0$, because its $x$ projection lies in the central two thirds of $I_i$ and there is no baseline in $I_i$. It retracts to the $y\ge1$ part by pushing the constant column $0<y\le1$ to $1$. In that half-space, $v=\rho(y-1)$ identifies it with the prescribed half-space sublevel of $F_i$. The intersection with $U_0$ is the contractible bottom section of that sublevel times $(0,1)$. Consequently, the $i$th part includes into the total sublevel by a homotopy equivalence, as the additional contractible piece is attached across a nonempty contractible intersection (use the open-cover homotopy pushout). The original stage includes in the $i$th part using the fixed embedded coordinates. These inclusions commute for all $u$. In particular, the resulting inclusions give exactly the homology maps of the prescribed polyhedral diagram, through the entire observation window, with the previous stage at a strict threshold equal to an entry time.
+
+\section{Encoding integral groups and maps}
+For each finitely generated abelian group $A_j$, take a finite pointed polyhedron $P_j$: use $S^2$ for free generators, the mapping cone of a degree-$m$ map on $S^2$ for cyclic factors of order $m$, and form their wedge. A zero group uses a point. These simply connected polyhedra have dimension at most three and only one possible nonzero reduced integral homology group, $H_2=A_j$. Every homomorphism is induced by a pointed map: Hurewicz realizes the generator images by sphere maps, and each $m$-fold relation extends over the three-cell because its image is zero in $\pi_2\cong H_2$. Choose pointed simplicial representatives by successive subdivision starting from the last space.
+
+For a pointed simplicial map $a:P\to Q$, give $P$ an order with basepoint first, and keep the vertex sets disjoint except for that point. A simplicial cylinder consists of $P,Q$ and the faces of
+\[
+               \{v_0,\ldots,v_i,a(v_i),\ldots,a(v_s)\}
+                      \qquad(0\le i\le s)
+\]
+for every ordered source simplex. Removing non-basepoint source vertices from largest to smallest collapses it to $Q$: at the stage of removing $v$, every remaining face containing $v$ can be augmented by $a(v)$, by moving the displayed cut to $v$ and discarding deleted vertices. Pair the faces containing $v$ but not $a(v)$ with their augmentations in decreasing dimension. Each is a free-face pair when removed. The induced retraction restricts to $a$ up to homotopy, since the vertex replacements $v\mapsto a(v)$ are contiguous and fix $Q$. This cylinder, with endpoints disjoint, also gives finite models for the degree-map cones used above. Concatenate the pointed cylinders, identifying each $P_j$ with the next source, and filter by initial unions. Each initial union collapses from left to right to its last $P_j$; no later cylinder shares any deleted vertex, as the basepoint is retained. Its homology maps are the specified homomorphisms and all composites.
+
+The resulting at-most-four-dimensional polyhedron embeds in a closed half-space of $\RR^8$, with just the shared vertex on the boundary. Here the dimension improvement from nine to eight for this polyhedron uses collapse to the terminal three-dimensional $P_r$. Embed $P_r$ by general position, with the basepoint on the boundary and all other vertices interior. Reverse one elementary collapse at a time. The attaching locus $D'$ of the restored $s$-simplex with its free face is a PL $(s-1)$-ball, $s\le4$. After finite subdivision translate $D'$ a short distance in an inward direction $w$, using the product $D'\times[0,\gamma]$. To see that this introduces no intersections, for each meeting pair of simplices from the existing complex and $D'$, the span of differences has dimension at most $4+3=7$. Avoid these finitely many proper subspaces when choosing $w$. This also covers pairs of simplices both from $D'$, so the product is embedded. For disjoint pairs use their positive separation and choose $\gamma$ smaller if necessary. The product is an $s$-ball PL homeomorphic relative to its bottom to the restored simplex relative to $D'$. Indeed the complements of the relative interiors of the attaching balls in the respective boundaries are PL balls; extend the boundary identification there by coning, then extend over the interiors. The product adds no boundary-plane point except the existing point at its bottom. This proves the required embedding after finitely many steps.
+
+Take $k=n-1$, apply Lemma~\ref{lem:prescribe} once to the function constructed for all finite filtrations, and then apply Lemma~\ref{lem:comparison}. Each window has nonempty connected sublevels with reduced integral homology only in degree two. The shift by $d=n+1$ gives degree $n+3$. Choose one interior scale in each stage. The metric, $\delta$, and $R_*$ are fixed throughout, and the windows accumulate at $R_*-\delta$. This proves Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{AFV} M. Adamaszek, F. Frick and A. Vakili,
+\emph{On homotopy types of Euclidean Rips complexes},
+\href{https://arxiv.org/abs/1602.04131}{arXiv:1602.04131}.
+\bibitem{AKV} H. Adams, A. Karassev and \v{Z}. Virk,
+\emph{Vietoris thickenings and complexes of manifolds are homotopy equivalent},
+\href{https://arxiv.org/abs/2512.23108}{arXiv:2512.23108v1}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
