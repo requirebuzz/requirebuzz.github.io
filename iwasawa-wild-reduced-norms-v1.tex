@@ -1,0 +1,663 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,xcolor,fancyhdr,iftex}
+\ifPDFTeX\usepackage{amssymb}\else\usepackage{unicode-math}\fi
+\ifPDFTeX\else\defaultfontfeatures{Scale=MatchLowercase}\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf]\fi
+\renewcommand{\qedsymbol}{\fbox{\rule{0pt}{0.55ex}\rule{0.55ex}{0pt}}}
+\definecolor{ink}{HTML}{163F56}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink]{hyperref}
+\hypersetup{pdftitle={Wild cyclic algebras and reduced norms in Iwasawa theory}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Reduced norms in Iwasawa theory}}
+\fancyhead[R]{\small Preprint \quad 28 December 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\QG}{\mathcal Q}
+\newcommand{\nr}{\operatorname{Nrd}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\ini}{\operatorname{in}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\sk}{\mathrm{SK}_1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{ink}\textnormal{Preprint \quad / \quad 28 December 2026}}\\[12pt]
+{\LARGE\bfseries Wild cyclic algebras and reduced norms\\[4pt] in Iwasawa theory}\\[8pt]
+{\normalsize requirebuzz}
+\end{center}
+\begin{abstract}
+We give a proposed proof of reduced Whitehead group vanishing for total quotient rings of finite-by-$\ZZ_p$ groups, including the dyadic case, with arbitrary finite coefficient fields over $\QQ_p$ and extra central directions. The key calculation handles a ramified change of the centre by assigning fractional weights to the cyclic generator. In contrast, three acting directions permit classes of arbitrary $p$-power order in the total quotient algebra over $\QQ_p$, even in examples where the boundary detects the entire kernel. A rank-two Heisenberg construction already gives unbounded Clifford multiplicities and Schur indices. For arbitrary finite $H$ and $H\rtimes\ZZ_p^d$ over sufficiently enlarged coefficients we give a formula for the multiplicities, indices and entire kernel using alternating pairings. These arguments concern algebraic $K_1$. This preprint has not been peer reviewed.
+\end{abstract}
+
+\section{Statements and scope}
+
+For a finite extension $F_0/\QQ_p$ and a profinite group $G$ with a central open subgroup $\Gamma_0\simeq\ZZ_p^d$, let $\QG^{F_0}(G)$ be obtained from $\OO_{F_0}[[G]]$ by inverting the nonzero elements of $\OO_{F_0}[[\Gamma_0]]$. This is the total quotient ring. Indeed, the group algebra is finite free over the indicated power series ring, and an injective regular multiplication becomes bijective over its fraction field. The localization is semisimple by the separability of the resulting finite twisted group algebra in characteristic zero. Write $\QG=\QG^{\QQ_p}$ and $\sk(A)=\ker(K_1(A)\xrightarrow{\nr} Z(A)^\times)$ for semisimple $A$.
+
+\begin{theorem}\label{thm:main}
+Let $p$ be any prime. Suppose that $G$ has a finite normal subgroup $H$ with $G/H\simeq\ZZ_p$. For every $F_0$ as above and $r\ge0$,
+\[
+ \sk\big(\QG^{F_0}(G\times\ZZ_p^r)\big)=1 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:negative}
+For every $q=p^s$, $s\ge1$, there is a finite $p$-group $H'$ with a continuous action of $\ZZ_p^3$ such that $\sk(\QG(H'\rtimes\ZZ_p^3))$ contains an element of exact order $q$.
+\end{theorem}
+
+Theorem \ref{thm:main} yields at most one $K_1$-class with a prescribed reduced norm. Existence of a zeta element, and the formulation and verification of an arithmetic boundary at $2$, are separate matters. Section \ref{sec:general} describes the effect of enlarging the coefficient field in higher rank. For the groups of Theorem \ref{thm:negative}, Proposition \ref{prop:boundary} proves that the simultaneous kernel is trivial. Neither statement addresses all fields of cohomological dimension three.
+
+The filtration and determinant orbits are inspired by Ritter--Weiss \cite{RW} and an earlier preprint on odd primes \cite{prior}. No assertion from that manuscript or from its arithmetic predecessor is used. The fractional weight calculation below covers arbitrary lower breaks. It also allows a division algebra in the finite coefficient block without choosing an extension of a Galois action to that division algebra.
+
+\section{A cyclic algebra over a ramified centre}
+
+Let $K/\QQ_p$ be finite, $\pi$ a uniformizer and $k$ its residue field. Let $L/K$ be cyclic with generator $\sigma$, ramification index $e=p^s$ and residue degree $f$. Write $K_f$ for its maximal unramified subextension, and $\ell$ for its residue field. Allow $s=0$. Put
+\[
+ A_0=\OO_K[[T,Y]],\qquad X=c(1+T),\qquad
+ F=\Frac(A_0)(W),\qquad W^t=\pi^a X ,
+\]
+where $Y$ is a finite list of auxiliary variables, $c\in\OO_K^\times$, $t$ is a power of $p$ including $1$, $a>0$ and $\gcd(a,ptf)=1$. If $ad-ht=1$, put $\omega=W^d\pi^{-h}$. Then
+\[
+ \omega^t=\pi X^d,\qquad W=\omega^a X^{-h}.
+\]
+The ring $A=A_0[\omega]$ is regular local, finite free of rank $t$ over $A_0$, by Eisenstein at $\pi$ and the regular parameters $\omega,T,Y$. Its fraction field is $F$.
+
+\begin{theorem}\label{thm:cyclic}
+The algebra
+\[
+ D=(L\otimes_K F,\sigma,W),\qquad
+ u^{ef}=W,\qquad ux=\sigma(x)u\quad(x\in L)
+\]
+is a division algebra of degree $ef$ and $\sk(D)=1$.
+\end{theorem}
+
+The cyclic construction initially uses a cyclic \'etale algebra, so linear disjointness need not be assumed. Choose a uniformizer $\Pi$ of $L$ with $\sigma(\Pi)/\Pi\equiv1\bmod\Pi$. Indeed inertia acts trivially on the first graded piece since its order is a power of $p$. The residue of the ratio has norm one down to $k$ by telescoping over $f$ steps. Apply finite field Hilbert 90 and rescale $\Pi$.
+
+Give $\Pi$ weight $1$ and $u$ weight $a/(tf)$. Expand over $\OO_L[[T,Y]]$ with $0\le j<eft$ and relation $u^{eft}=\pi^a X$. The nonnegative lattice is
+\begin{equation}\label{eq:order}
+ \Delta=\bigoplus_{j=0}^{eft-1}\Pi^{-\lfloor aj/(tf)\rfloor}
+              \OO_L[[T,Y]]u^j .
+\end{equation}
+Its filtration uses the minimum weight, with coefficient valuations extended by the minimum of the valuations of all power series coefficients. Multiplication respects the filtration. The lattice contains $A$ and spans $D$. A monomial $\rho=\Pi^i u^j$ with $itf+ja=1$ is a normal element of smallest positive weight. The positive lattice is $\rho\Delta$, and multiplication by $\rho$ shifts the filtration exactly one step. All completions here are already built into the finite $A_0$-lattices.
+
+Writing $w=\ini(\Pi^{-a}u^{tf})$, the degree zero ring is
+\[
+ R_\ell=\ell[[T,Y]][w]/(w^e-\overline{(\pi/\Pi^e)^a}\,\bar X)
+         \simeq \ell[[w-w_0,Y]] .
+\]
+Indeed the $e$ basis terms at weight zero give the indicated powers, and $w_0\in k^\times$ is the unique constant root after $T=0$. The coefficient is fixed by $\sigma$ by the choice of $\Pi$. Eliminating $T$ gives the isomorphism. The full graded ring is a skew polynomial ring in $\ini\rho$ over $R_\ell$, with action $\sigma^j$ on constants and trivial action on $w,Y$. It is a domain. This proves the division assertion, and also that $\Delta$ is local since it is complete for $(\rho)$ and the quotient is local. We pass freely to homogeneous expressions with negative weights by inverting $\ini\rho$.
+
+\section{The leading norm in the totally ramified case}
+
+Assume $f=1$ for now. The graded ring is commutative. Put $P=\ini\Pi$, $U=\ini u$ and $R=R_k$. For $0\le i\le s$, let $L_i/K$ be the subextension of degree $p^i$ and $d_i$ its different exponent in the normalized valuation of $L_i$. Write $b_1<\cdots<b_s$ for the lower breaks of $L/K$, $b_0=0$ and $b_{s+1}=\infty$. Each drop has index $p$ because the positive lower ramification quotients are elementary abelian. The quotient rule for upper numbering, the different formula and Hasse--Arf \cite{Serre} give
+\begin{equation}\label{eq:breaks}
+ d_0=0,\quad d_i=pd_{i-1}+(p-1)(b_i+1),\quad
+ b_{i+1}\equiv b_i\pmod {p^i}\quad(0\le i<s).
+\end{equation}
+Indeed $L_i/K$ has the first $i$ lower breaks, and $L_i/L_{i-1}$ has its single break at $b_i$. In particular $d_i\equiv-b_i-1\bmod p^i$. The functions
+\[
+ H_i(n)=\frac{n+d_i+1}{p^i}-1,\qquad H(n)=\min_i H_i(n)
+\]
+have successive intersections at $b_i$ for $H_{i-1},H_i$. On $b_h<n<b_{h+1}$ only $h$ minimizes, and at $n=b_h>0$ the minimizers are $h-1,h$.
+
+For a homogeneous form $\beta$ of weight $n$ write its terms as $P^l U^j$ times coefficients in $k[[T,Y]]$, with $0\le j<et$ and $l+aj/t=n$. Denote by $E_i$ the projection retaining precisely
+\begin{equation}\label{eq:retained}
+                p^i\mid j,\qquad l\equiv b_i\pmod {p^i}.
+\end{equation}
+Write valuations of central outputs in the $K$ scale, so the weight of such an output in our algebra is $e$ times its central valuation.
+
+\begin{lemma}\label{lem:norm}
+If $B$ has positive weight $n$ and initial form $\beta$, then $\nr(1+B)-1$ has central valuation at least $H(n)$. Its component at that bound, read in the graded algebra, is
+\begin{equation}\label{eq:norm}
+              \sum_{i:\ H_i(n)=H(n)} C_i(E_i\beta)^{e/p^i}
+\end{equation}
+for nonzero homogeneous $C_i$ independent of the term and of $n$. An absent degree contributes zero. For a unit $x$, the residue of $\nr(x)$ in $R$ is $\bar x^e$.
+\end{lemma}
+
+\begin{proof}
+Use the split matrix with diagonal coefficients $\sigma^r(x)$, $0\le r<e$, and $u$ the shift from row $r$ to column $r+1$, with wrap factor $W$. In the determinant mark the rows taking a summand of $B$. Keep the full label $j$ even when different labels have the same shift modulo $e$. The total power of $W$ is $J=\sum j/e$, an integer by the permutation condition. Rotating the row and column labels together preserves the sign and $J$ and applies $\sigma$ to the coefficient.
+
+For an orbit of length $p^i$ with a nonempty marked set there are $h e/p^i$ marked rows for some positive integer $h$. After removing $W^J$ the coefficient is fixed by $\sigma^{p^i}$. It lies in $\OO_{L_i}[[T,Y]][1/\pi]$ with $L_i$ valuation $r\ge hn-ap^iJ/t$. The orbit sum is its trace times $W^J$ and the sign. By the trace ideal formula for fractional ideals its central valuation is at least
+\begin{equation}\label{eq:ineq}
+ \frac{aJ}{t}+\left\lfloor\frac{r+d_i}{p^i}\right\rfloor
+ \ \ge\ \frac{aJ}{t}+\frac{r+d_i+1}{p^i}-1
+ \ \ge\ H_i(hn).
+\end{equation}
+Equality at the proposed minimum requires $h=1$ since $n>0$. Hence the marked set is one residue class with constant shift $j$. Thus $p^i\mid j$, $J=j/p^i$, and each selected coefficient has minimum weight with $r=l=n-aj/t$ and $r+d_i\equiv-1\bmod p^i$. These are exactly \eqref{eq:retained}. Conversely these data specify one orbit for each such $j$. The permutation has cycles of $p$-power length, giving positive sign for odd $p$ and irrelevant sign in characteristic two.
+
+For $q_i=e/p^i$ the nonzero factor in \eqref{eq:norm} is
+\[
+ C_i=\frac{\ini(\Tr_{L_i/K}N_{L/L_i}(\Pi^l))}{P^{lq_i}},
+                 \qquad l\equiv b_i\bmod p^i .
+\]
+Indeed the product on the marked class takes the norm to $L_i$, and the trace on its graded line is nonzero since the trace ideal jumps at the next power. Increasing $l$ by $p^i$ multiplies the initial input of the trace by $P^e$, the initial form of a $K$-element since the residue extension is trivial. Numerator and denominator scale equally, also for negative $l$. The residue coefficient is raised to the $q_i$-th power. For a unit expand the determinant of the unit itself with all rows marked. At weight zero every $i>0$ gives a positive bound since $H_i(0)>0$. The constant choices of label give the $e$-th power.
+\end{proof}
+
+\section{Commutators at and between the breaks}
+
+Write $[x,y]=xyx^{-1}y^{-1}$. If $v$ is a unit variable in $k[[v-v_0,Y]]$, $v_0\ne0$, write $\delta=v\partial_v$ and $P_v$ for projection onto the coefficient of $1$ in the basis $1,v,\ldots,v^{p-1}$ over $k[[v^p-v_0^p,Y]]$. Then
+\begin{equation}\label{eq:log}
+               C^p=P_v C\quad\Longleftrightarrow\quad
+               C=\delta z/z\quad\text{for some unit }z .
+\end{equation}
+Indeed $\delta^p=\delta$ and $\delta^{p-1}=1-P_v$. The identity $(\delta-C)^p=\delta^p-\delta^{p-1}(C)-C^p$ follows as follows. The difference from $\delta^p$ commutes with multiplications by the iterated commutator formula. Its value on $1$ has the partition expansion of $(\delta+g)^p1$ with $g=-C$, where each block of size $j$ contributes $\delta^{j-1}g$ by the product rule. Cyclic permutation of the letters cancels all partitions except the discrete and indiscrete ones. Thus the equation makes $\delta-C$ satisfy $X^p-X=0$. Split $1$ by the polynomial eigenprojections over $\FF_p$. At least one component is a unit by locality. Multiplication by a power of $v$ shifts its eigenvalue to zero. Conversely such a unit conjugates the operator to $\delta$.
+
+\begin{proposition}\label{prop:two}
+When $f=1$, each norm-one element of $\Delta^\times$ is $[u,A'][B',\Pi]$ for $A',B'\in\Delta^\times$.
+\end{proposition}
+\begin{proof}
+Lemma \ref{lem:norm} forces residue one. At depth $n>0$ let $\beta$ be the current error form. On $b_h<n<b_{h+1}$ the norm condition implies $E_h\beta=0$. At $n=b_h$ first work outside $E_{h-1}$. Write $m=h$ in the open interval and $m=h-1$ at a break.
+
+If $p^m\nmid j$, set $i=v_p(j)$. Since $\sigma^j\Pi/\Pi-1$ has valuation $b_{i+1}<n$, the commutator
+\[
+              [1+\Pi^{l-b_{i+1}}u^j A'',\Pi]
+\]
+gives the prescribed direction with arbitrary coefficient by varying $A''\in A_0$. The increment inside the unit has weight $n-b_{i+1}>0$.
+
+If $l\not\equiv b_m\bmod p^m$, put $i=v_p(l-b_m)<m$. Define
+\[
+ Q_i=\prod_{d=0}^{p^i-1}\sigma^d\Pi,\qquad
+ z=Q_i^{(l-b_{i+1})/p^i}.
+\]
+The exponent is integral and prime to $p$ by \eqref{eq:breaks}. Since $\sigma Q_i/Q_i=\sigma^{p^i}\Pi/\Pi$, the difference $\sigma z-z$ has valuation exactly $l$. This works for negative exponents as well. Now $[u,1+zu^j A'']$ gives the desired direction, again with increment of weight $n-b_{i+1}$.
+
+At $n=b_h$ we have $j=tj'$ and $l=b_h-aj'$. For $i=h-1,h$ the tests \eqref{eq:retained} reduce to $p^i\mid j'$ since $p\nmid a$. Set
+\[
+ v=w^{p^{h-1}},\qquad V=Q_{h-1}^{-a}u^{t p^{h-1}} .
+\]
+This is a unit with residue $v$. The leading term of $[u,V]-1$ is $\lambda P^n$ with $\lambda\in k^\times$ by the telescoping identity. Put $C=E_{h-1}\beta/(\lambda P^n)$, a series in $v-v_0,Y$ with $v_0=w_0^{p^{h-1}}$. Applying \eqref{eq:norm} once to this commutator and once to the error cancels the unknown prefactors. It gives $C^{pe/p^h}=(P_v C)^{e/p^h}$, hence $C^p=P_v C$. By \eqref{eq:log} take $C=\delta z/z$. Lift $z$ as a polynomial in $V$ of degree less than $e/p^{h-1}$ with coefficients in $A_0$ using the finite free basis over $k[[T,Y]]$. Conjugation by $u$ fixes the coefficients. The first-order difference of this polynomial under conjugation, divided by the polynomial, gives $\lambda P^n\delta z/z$ by graded commutativity. The differential fixes $T$ since $p\mid e/p^{h-1}$.
+
+Keep a running product $[u,A'][B',\Pi]$. Updating either variable on the right adds the corresponding initial correction, since conjugations by units act trivially on the graded ring. At large depths the added arguments differ from one in weight at least $n-b_s$ if $s>0$. Completeness produces two actual commutators. For $s=0$ the assertion is immediate.
+\end{proof}
+
+\section{Descent through the unramified part}
+
+Let $f$ now be arbitrary. Write $F_f=FK_f$ and let $C$ be its centralizer in $D$. The algebra $C$ has the totally ramified presentation over $F_f$ with generator $r=u^f$, automorphism $\sigma^f$ and $r^e=W$. Its order is $C\cap\Delta$. The forms of weights in $t^{-1}\ZZ$ come entirely from $C$ since a term of weight $m/(tf)$ satisfies $aj\equiv m\bmod tf$. On its graded ring conjugation by $u$ acts as $\sigma$ on $\ell$ and fixes $P,\ini r,w,Y$. In particular the constants and homogeneous factors in the norm calculation and the critical coefficient $\lambda$ are invariant. For the trace factors this also follows by commuting $\sigma$ with the relative traces and norms in their definition.
+
+First write a unit $d\in\Delta^\times$ as
+\[
+                  d=[\xi,b]x,\qquad b\equiv1\bmod\rho,\quad
+                  x\in(C\cap\Delta)^\times ,
+\]
+where $\xi\in\OO_{K_f}^\times$ has residue generating $\ell/k$. Lift $\bar d$ to $x$. At step $m>0$, for $f\mid m$ update $x$ on the right by a unit of that depth. Otherwise $\Ad(\xi)-1$ acts by the nonzero scalar $\bar\xi/\sigma^j(\bar\xi)-1$, since $f\nmid j$. Updating $b$ on the right therefore gives every initial correction. In the right error the additional conjugation by $x$ is invertible. Both sequences converge. Omit the first factor for $f=1$.
+
+For $\nr(d)=1$ we now have
+\[
+             N_{F_f/F}\nr_C(x)=1 .
+\]
+This identity follows by taking the determinant on the $f$ conjugate blocks after splitting. On residues it gives $(N_{\ell/k}\bar x)^e=1$, with norm on coefficients and the variables fixed. Thus $N_{\ell/k}\bar x=1$. Remove this residue by a single $[u,b_0]$ with $b_0\in(C\cap\Delta)^\times$. Here Hilbert 90 over $\ell[[w-w_0,Y]]$ follows first on constants and then degree by degree on the maximal ideal by additive Hilbert 90. Similarly the norm on units is onto by the residue field norm and the surjectivity of the coefficient trace.
+
+At positive depth $n$ in $C$ apply Lemma \ref{lem:norm} over $K_f$. The product over the $f$ conjugates gives at the bound $H(n)>0$ the sum of the initial forms, because all products with two errors have larger weight. Formula \eqref{eq:norm} is additive and equivariant. Thus the restriction is exactly that formula on $\Tr_{\ell/k}\beta$. For the linear corrections in Proposition \ref{prop:two}, choose coefficients lifting the required traces. For the critical correction lift the unit $z$ as a norm of a unit $Z$ in the ring with coefficients in $\ell$, and use
+\[
+                   \Tr_{\ell/k}(\delta Z/Z)=\delta z/z .
+\]
+The remaining error has trace zero and is supplied by $[u,1+B]$ at the same depth by additive Hilbert 90. For $e=1$ only this last operation is needed. The three factors $[r,A'],[B',\Pi],[u,C']$ lie in $C$ and their updated arguments are units there. The convergence proof of Proposition \ref{prop:two} applies since conjugation by such units is trivial on $\gr C$, and the third principal-depth argument starts at one and changes by terms tending to zero. The initial residue correction $[u,b_0]$ is retained as a separate factor. This proves that every norm-one unit is a finite product of commutators in $D^\times$, without dividing by $f$.
+
+\section{Central denominators}
+
+\begin{lemma}\label{lem:loc}
+Let $\Delta$ be a local order finite over a regular local centre $A$, with central simple generic algebra $D$. Suppose a normal regular element $\rho$ has a power generating the ideal of a central prime element $\omega$, and $\Delta/\rho\Delta$ is a commutative regular local domain finite over $A/(\omega)$ with injective structure map. Assume that $\Delta[1/\omega]$ is Azumaya over its centre. In the Grothendieck group of finite central torsion modules, suppose every module supported in codimension at least two has zero class. Then every $K_1(D)$ class of norm one comes from a norm-one unit of $\Delta$. The codimension condition holds automatically for modules of that codimension supported on $\omega=0$.
+\end{lemma}
+\begin{proof}
+The quotient by $\rho$ has projective dimension at most one on both sides. Its residue field has finite projective dimension over the quotient, hence over $\Delta$. A minimal free resolution of a finite module terminates by computing Tor against the opposite residue field. Here the ring is Noetherian and local, so these resolutions exist by Nakayama's lemma. We may therefore use the resolution and localization theorems of Quillen \cite{Quillen} in the form
+\[
+ K_1(\Delta)\longrightarrow K_1(D)
+       \xrightarrow{\partial} K_0(\text{finite central torsion }\Delta\text{-modules}).
+\]
+Modulo modules supported in codimension at least two the torsion category is the direct sum of the finite length categories at height-one central primes. For detail, the localized modules of any given object are nonzero at only finitely many such primes. Each local finite length module spreads out by clearing a presentation and imposing a killing power of the prime. Morphisms can be extended in the quotient by taking the inverse image of their graphs in the direct sum of source and target. At a given prime the other local graph conditions disappear upon localization since their obstruction modules are killed by powers of distinct primes. The projection of the resulting graph to the source has kernel and cokernel in codimension at least two. This gives the asserted description by Serre localization.
+
+There is one simple type at each prime, by the Azumaya hypothesis horizontally and by the residue domain with nilpotent radical vertically. Hence length after forgetting to the centre detects the class at every prime. For an element of $K_1(D)$ represented by a matrix, the determinant after restriction of scalars to the central field is the reduced norm raised to $\deg D$, as seen after splitting. Compatibility of the localization sequence with forgetting to $A$ now gives zero boundary at every height-one prime for a norm-one class. The codimension assumption and localization for the torsion category give zero boundary globally. The unit group surjects onto $K_1$ of a local ring by elementary elimination.
+
+For vertical modules in codimension at least two, filter by powers of $\rho$. Each subquotient has rank zero over the regular local domain $\Delta/\rho\Delta$, so its class vanishes in the Grothendieck group of that ring by a finite free resolution. This gives the last assertion.
+\end{proof}
+
+For \eqref{eq:order}, the ideals $\rho^{ef}\Delta$ and $\omega\Delta$ coincide by their weights. After inverting $\omega$ one has the \'etale cyclic presentation with invertible parameter. To check the remaining condition, remove the $\omega$-power torsion of a given module $M$. The resulting module is also torsion over $A_0$ and is killed by some $g\in A_0$ not divisible by $\pi$ after cancelling powers of $\pi$. Its support over $A_0$ still has codimension at least two by finiteness and equality of the dimensions of the two centres. For no auxiliary variable such a module vanishes since otherwise its support would consist of the closed point.
+
+If $y$ is the last auxiliary variable use the changes
+\[
+ u\longmapsto u(1+y^N),\qquad
+ Y_i\longmapsto Y_i+y^{N_i}\quad(Y_i\ne y).
+\]
+These preserve the order, inducing $W\mapsto W(1+y^N)^{ef}$ and $X\mapsto X(1+y^N)^{eft}$. They have inverse substitutions since $y$ stays fixed. Modulo the smaller maximal ideal the leading degree of the substituted $T$ is $Np^{v_p(eft)}$. Choose this weight and the $N_i$ in reverse lexicographic order, starting with weight $1$ for $y$, so the lexicographically first term of $\bar g$ has uniquely least weight. At each step take a weight exceeding the total contribution of the already weighted coordinates of that one term. Hence we may assume $g$ is $y$-regular.
+
+Let $\Delta_0$ be the order omitting $y$. By Weierstrass division $M$ is finite over the smaller power series ring and is torsion there by the dimension bound. Thus $P=\Delta\otimes_{\Delta_0}M$ is centrally torsion. Since $\Delta=\Delta_0[[y]]$ and $M$ is finitely presented over $\Delta_0$, $P$ identifies additively with $M[[y]]$. The endomorphism $y_M$ on the coefficient module is topologically nilpotent by the distinguished annihilator. Formal translation by $y_M$ therefore gives an exact sequence
+\[
+          0\longrightarrow P\xrightarrow{y-y_M}P
+                  \longrightarrow M\longrightarrow0 .
+\]
+The equality $[M]=0$ completes the proof of Theorem \ref{thm:cyclic}.
+
+\section{From a finite coefficient block to the cyclic algebra}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+A pro-$p$ Sylow subgroup maps onto the quotient $\ZZ_p$. Lifting a generator in it splits the extension. A sufficiently large power of the generator acts trivially on $H$, so central localization applies. Decompose the primitive central idempotents of $F_0[H]$ into orbits. An orbit summand is a matrix algebra over the corner at one idempotent, using conjugates by coset representatives to identify the idempotents. In that corner let $B$ be the simple finite group algebra component, with centre $E$. Denote by $\gamma$ a generator of the stabilizer in $\ZZ_p$ and by $\tau$ its action on $B$. The extra $r$ variables $Y$ are central throughout.
+
+Let $n$ be the order of $\sigma=\tau|_E$ and $K=E^\sigma$. By Skolem--Noether $\tau^n=\operatorname{Int}(h)$ for some $h\in B^\times$. Then $\tau(h)h^{-1}$ is central of norm one, since $\tau^n(h)=h$. Rescaling by Hilbert 90 gives $\tau(h)=h$. Take a $p$-power $m$ with $\tau^{nm}=1$, so $h^m\in K^\times$. With $T_0=\gamma^{nm}-1$ put
+\[
+              y=h^{-1}\gamma^n,\qquad y^m=h^{-m}(1+T_0).
+\]
+These relations are in the localized corner. In fact the corner is free on $1,\gamma,\ldots,\gamma^{nm-1}$ over $B$ extended by the central coefficient fractions in $T_0,Y$. This follows by expanding the original completed group ring over an open central subgroup, taking the corner and then grouping powers in the stabilizer. We may choose the central subgroup to be generated by $\gamma^{nm}$ and the extra directions by increasing $m$ so that $\gamma^{nm}$ fixes all of $H$. Extension of coefficient fields from $F_0$ to a finite field $K$ here gives exactly $\Frac(\OO_K[[T_0,Y]])$ by a constant basis and finite localization. Commuting first with $E$, then with $B$, then with $\gamma$, shows the centre is generated over this last field by $y$ with precisely the displayed relation.
+
+Write $h^{-m}=\pi^A c_0$ with $\pi$ a uniformizer of $K$ and $c_0$ a unit. Let $g=\gcd(m,A)$, $t=m/g$, $a_0=A/g$. Set $X=y^t\pi^{-a_0}$. The relation $X^g=c_0(1+T_0)$ gives
+\[
+ \OO_K[[T_0,Y]][X]/(X^g-c_0(1+T_0))
+                      \simeq\OO_K[[T,Y]],\quad X=c(1+T),
+\]
+where $\bar c^g=\bar c_0$. Indeed $g$ is a $p$-power, so $X/c-1$ is topologically nilpotent in this finite complete local algebra, and $T_0$ can be eliminated. For any integer $b$ put $W=\pi^b y$, $a=a_0+bt$. The remaining relation $W^t=\pi^a X$ gives the field of Section 2 by the Eisenstein change there when $a>0$. This proves simplicity of the corner, since the original ring is semisimple and this centre is a field.
+
+Define the constant generalized cyclic algebra $B_0$ over $K$ by adjoining $z$ to $B$ with $zx=\tau(x)z$ for $x\in B$ and $z^n=h$. These relations are consistent since $\tau^n=\operatorname{Int}(h)$ and $\tau h=h$. This is central simple, as extension to $E$ gives a matrix algebra over $B$ by the $n$ conjugate idempotents. Write $\chi$ for the character of $E/K$ sending $\sigma$ to $1/n$ modulo $\ZZ$. Use the convention $(\chi,a')=(E/K,\sigma,a')$ for cyclic Brauer classes. Over the new centre the corner has Brauer class
+\[
+ [B_0]+(\chi,y) = B_b+(\chi,W),\qquad
+ B_b=[B_0]-b(\chi,\pi).
+\]
+For the product formula take the diagonal idempotent of $E\otimes_K E$ inside the tensor product of $B_0$ and the cyclic algebra with parameter $y$, after base change. The tensor of the two generators preserves this corner, induces $\tau$ on its coefficient copy of $B$ and has $n$-th power $hy$. The $n$ diagonal translates by one generator are equivalent and sum to one, so dimension shows this is the full corner.
+
+Set $M=\operatorname{lcm}(n,\ord[B_0])$. We can fix $b$ so that $a>0$ and $\gcd(a,pM)=1$, by the Chinese remainder theorem since $t$ is a $p$-power and $\gcd(a_0,t)=1$. The order of $B_b$ divides $M$. By the local invariant isomorphism there is an unramified character $\theta$ of order dividing $M$ with $(\theta,\pi^a)=B_b$. The unit $X$ is a norm under the corresponding unramified constant extension. This follows on constants from the unramified local norm and on higher coefficients by successive traces. Thus
+\[
+        (t\theta,W)=(\theta,W^t)=(\theta,\pi^a X)=B_b .
+\]
+The class of the corner is $(\chi+t\theta,W)$. Its character cuts out a cyclic extension with inertia image a $p$-group and residue degree dividing $M$. Theorem \ref{thm:cyclic} applies. Morita invariance of $\sk$ and the orbit decomposition finish the proof.
+\end{proof}
+
+\begin{corollary}
+For an arbitrary cyclic extension $L/K$ of $p$-adic fields, the algebra with parameter $1+T$ over $\Frac(\OO_K[[T,Y]])$ has trivial $\sk$.
+\end{corollary}
+\begin{proof}
+If $m$ is the prime-to-$p$ part of the character order, replace $1+T$ by its $m$-th root with constant term one and multiply the character by $m$. The new parameter minus one is a formal coordinate. Remove the unramified part of the resulting character by subtracting the unramified character with the same value on a uniformizer under local reciprocity. This leaves a totally ramified character and preserves the class since the parameter is an unramified norm. For a totally ramified extension a uniformizer norm is a uniformizer of $K$. Multiply the parameter by it and apply Theorem \ref{thm:cyclic} with $a=t=1$.
+\end{proof}
+
+\section{A Heisenberg block and three acting directions}
+
+Let $q=p^s$ with $s\ge1$. Use the Heisenberg group $H_q$ of upper unitriangular three-by-three matrices over $\ZZ/q\ZZ$. Write $x,y$ for the two standard elementary generators and $z=[x,y]$. These have order $q$, and $z$ generates the centre. Set
+\[
+ J_q=H_q\rtimes\ZZ_p^2,\qquad
+ \gamma_1\mapsto\operatorname{Int}(x),\qquad
+ \gamma_2\mapsto\operatorname{Int}(y).
+\]
+The actions commute. Let $F_0$ contain a primitive $q$-th root $\zeta$ and let $\eta$ be the representation sending $x,y$ to $X,Y$ on a basis indexed by $\ZZ/q\ZZ$, with $X e_i=\zeta^i e_i$, $Y e_i=e_{i+1}$. Thus $XY=\zeta YX$. The matrices $X^iY^j$ span the full matrix algebra by Fourier inversion on each displaced diagonal. The central-character block $z=\zeta$ has dimension $q^2$, so this is the entire block.
+
+\begin{proposition}\label{prop:heis}
+There is an absolutely irreducible finite-image character $\chi$ of $J_q$ with $\chi|_{H_q}=q\eta$, identifying $\eta$ with its character. The corresponding simple component of $\QG^{F_0}(J_q)$ is $M_q(D_q)$ where $D_q$ has index $q$ and centre $\Frac(\OO_{F_0}[[S,R]])$.
+\end{proposition}
+\begin{proof}
+On the tensor square let $H_q$ act on the first factor by $\eta$, and set
+\[
+           \gamma_1=X\otimes X^{-1},\qquad
+           \gamma_2=Y\otimes Y .
+\]
+The scalars cancel in the commutator and both operators have order $q$. The image algebra contains the full first matrix factor, hence also $1\otimes X^{-1}$ and $1\otimes Y$. This proves absolute irreducibility, and restriction has the stated multiplicity.
+
+In the corner $z=\zeta$ the elements $U=x^{-1}\gamma_1$ and $V=y^{-1}\gamma_2$ commute with the entire finite matrix block. Direct multiplication gives
+\[
+ UV=\zeta^{-1}VU,\qquad U^q=1+S,\quad V^q=1+R,
+ \qquad S=\gamma_1^q-1,\quad R=\gamma_2^q-1 .
+\]
+Expansion over $q\ZZ_p^2$ gives the matrix algebra over this symbol by equality of the bases. Its order with basis $U^iV^j$, $0\le i,j<q$, reduces modulo a coefficient uniformizer to the power series domain in $U-1,V-1$ over the residue field. Its graded ring is a polynomial ring over that domain. Thus the symbol algebra is division of degree $q$.
+\end{proof}
+
+For odd $p$ this directly contradicts the general assertions in \cite{ForHigh}, version 1, Proposition 2.6 and Corollary 2.7. In the notation there $w_\chi=1$ and $z_\chi=q$. For Proposition 4.1(iii) the centre actions are trivial and the two implementing matrices must be scalar multiples of $X,Y$, so they cannot commute. In Corollary 4.9 the equality for the index would give $s_\eta[F_0(\eta):F_{0,\chi}]=1$ since the finite component is split and the character values in question belong to $F_0$. The actual index is $q$. The restriction multiplicity and the index are computed independently. This obstruction is compatible with the general finite Clifford theory in \cite{EN}.
+
+\begin{proof}[Proof of Theorem \ref{thm:negative}]
+Take $L=\QQ_p(\zeta_{q^3})$, $K=\QQ_p(\zeta_{q^2})$ with compatible primitive roots, and $\sigma$ the exponent $1+q^2$ automorphism. It generates $\Gal(L/K)$ of order $q$ by the binomial valuation formula, including $p=2$ since $4\mid q^2$ then. Set
+\[
+ G=(C_{q^3}\rtimes_\sigma\ZZ_p)\times J_q .
+\]
+Take the primitive component of the first finite cyclic group over $\QQ_p$. Its coefficient field is $L$ and the action fixes $K$. Inside the resulting ring we may impose $z=\zeta_q$ on the second finite group since this scalar is central. Expanding on the three directions over their $q$-th powers gives $M_q(D)$, where over $\Frac(\OO_K[[T,S,R]])$
+\[
+ D=(L/K,\sigma,1+T)\otimes (1+S,1+R)_{q,\zeta_q^{-1}} .
+\]
+Here $u$ denotes the first generator with $u^q=1+T$ and the other two generators are $U,V$ as above. The order with basis $u^iU^jV^k$ for $0\le i,j,k<q$ over $\OO_L[[T,S,R]]$ reduces modulo $\Pi=\zeta_{q^3}-1$ to $\FF_p[[u-1,U-1,V-1]]$. The associated graded ring is a commutative domain. Thus $D$ is division of degree $q^2$. The $\Pi$-order $v$ extends multiplicatively by clearing central denominators.
+
+Put $B=q^2-1$. We have
+\[
+ v(\sigma(\Pi)/\Pi-1)=B,\qquad v(\zeta_q-1)=q^2 .
+\]
+The order is commutative modulo $\Pi^B$, since $\OO_L=\ZZ_p[\Pi]$, and conjugation by $\Pi$ acts trivially on this quotient. Factoring out powers of $\Pi$ first, then clearing central denominators, gives for all nonzero $a,b$ in $D$
+\[
+                 v(ab-ba)\ge v(a)+v(b)+B .
+\]
+Every finite product of commutators is consequently congruent to one to depth $B$. On the other hand $\zeta_{q^2}$ is central of reduced norm one, and
+\[
+ v(\zeta_{q^2}^{p^j}-1)=qp^j\le q^2/p<B
+                         \qquad(0\le j<s).
+\]
+Its $q$-th power is $[V,U]$. Its class in $D^\times_{\rm ab}=K_1(D)$ has exact order $q$. Use $\operatorname{diag}(\zeta_{q^2},1,\ldots,1)$ in the matrix component and identity elsewhere. This constructs the asserted class in the total quotient algebra over $\QQ_p$.
+\end{proof}
+
+In particular a third direction can interact with a noncommuting pair even when the group is a direct product of two smaller groups. The one-pair case of the next theorem gives $\sk(D_q)=1$ in Proposition \ref{prop:heis}. We do not claim a minimum possible dimension for nonvanishing.
+
+\subsection{The boundary detects the full kernel in the three-direction example}
+
+\begin{proposition}\label{prop:boundary}
+For the particular $G$ in the proof of Theorem \ref{thm:negative} let $\Lambda=\ZZ_p[[G]]$ and $Q=\QG(G)$. Then
+\[
+          (\nr,\partial):K_1(Q)\longrightarrow
+                Z(Q)^\times\times K_0(\Lambda,Q)
+\]
+is injective. In particular the class constructed above has boundary of exact order $q$.
+\end{proposition}
+
+\begin{proof}
+First a direct check on the displayed cyclic subgroup is useful. If a power of the class has boundary zero, it comes from an integral unit by relative exactness and locality. This unit maps to $1$ in the abelianized group ring. Indeed the selected matrix block maps to zero there, and the map to the abelian quotient extends to the total quotient rings since the central open subgroup embeds with open image. The derived subgroup is generated by the $q^2$-th power of the first cyclic generator and $z$. Both act in the selected block as $\zeta_q$. The whole group acts by units of the matrix order used above, by the explicit clock and shift matrices. Thus the image of the integral unit is the identity modulo $\Pi^{q^2}$. Elementary elimination gives a representative in $1+\Pi^{q^2}\Delta$ for its class in $K_1(D)$, where $\Delta$ is the order in the proof of Theorem \ref{thm:negative}. The commutator bound forces the original power of $\zeta_{q^2}$ to agree with one to depth $B$, so its exponent is divisible by $q$.
+
+For the full assertion let $P_m$ be the quotient cutting all three acting directions modulo $p^m$, $m\ge s$. We first prove that the Bogomolov multiplier of $P_m$ is zero. A class restricting trivially to abelian subgroups defines a central extension by $\QQ/\ZZ$ in which commuting elements have commuting lifts. The base has class two, hence every lift of a central element is central and the extension has class at most two. In the first direct factor write $a$ for the cyclic generator and $b$ for the acting generator. The lifted commutator of $b,a$ has order dividing $q$ since $a^q$ is central. In the second factor use $x,y$ and $c=x^{-1}\gamma_1,d=y^{-1}\gamma_2$. The two pairs commute across pairs and $[x,y]=[c,d]^{-1}$. The lifted commutators satisfy this last identity since $xc$ and $yd$ commute. The lifted commutator of $x,y$ has order dividing $q$ since $x^q=1$. Cross-factor lifts commute. Consequently the derived subgroup of the extension is generated by two elements of order dividing $q$ mapping onto the two independent generators of $P_m'$ of order $q$. The map on derived subgroups is an isomorphism. The kernel $\QQ/\ZZ$ therefore embeds in the abelianization of the extension. Divisibility provides a retraction, splitting the original extension.
+
+By Oliver's finite $p$-group theorem \cite{Oliver,GJJ}, the kernel of $K_1(\ZZ_p[P_m])\to K_1(\QQ_p[P_m])$ thus vanishes. Suppose an integral $K_1$ class maps to a class of reduced norm one over $Q$. For each absolutely irreducible representation $\psi$ of $P_m$, take a stable lattice over a splitting ring of integers $\OO$ and twist by the three formal quotient directions,
+\[
+       g\longmapsto \psi(g)\,[\bar g]\in
+             \operatorname{GL}_{\dim\psi}(\OO[[\ZZ_p^3]]) ,
+\]
+where $\bar g$ is the projection onto the three acting coordinates. On a central open subgroup contained in $\ker\psi$ this is the scalar inclusion of a power series ring. It thus extends after passing to the corresponding fractions. The determinant of the twisted class is one there, since after extending the central fraction field to an algebraic closure any representation of a semisimple algebra is a sum of split simple representations and the reduced norms are one. As the target ring is a domain the determinant is one integrally. Augmenting the formal directions gives determinant one at $\psi$. Triviality of the reduced Whitehead group over local fields (Nakayama--Matsushima) now gives the identity class over $\QQ_p[P_m]$, hence over $\ZZ_p[P_m]$.
+
+These $P_m$ are cofinal among finite quotients. The ring $\Lambda$ is adic, being finite over a central power series ring with finite residue field. The continuity theorem for $K_1$ of adic rings \cite{Witte} implies that the original integral class is trivial, since the rings $(\ZZ/p^l)[P_m]$ give cofinal finite quotients. Finally $\ker\partial$ is exactly the image of integral $K_1$, by the relative exact sequence. This proves the assertion.
+\end{proof}
+\section{Reduced Whitehead groups of formal symbol algebras}
+\label{sec:symbol}
+
+Let $K/\mathbf Q_p$ be finite, with uniformizer $\pi$, residue field $k$,
+normalized valuation $v$ and $E=v(p)$. Fix $m\ge1$, $q_i=p^{s_i}$ with
+$s_i\ge1$, and set
+\[
+ N=\prod_{i=1}^m q_i=p^S,\qquad Q=\max_i q_i=p^r.
+\]
+Assume $\mu_N\subset K$. Choose primitive $q_i$-th roots $\zeta_i$.
+Write $\mathbf Y$ for any finite list of additional variables. Over
+\[
+ A=\mathcal O_K[[T_1,S_1,\ldots,T_m,S_m,\mathbf Y]]
+\]
+take the order $\Delta$ with generators satisfying
+\[
+ U_i^{q_i}=1+T_i,\qquad V_i^{q_i}=1+S_i,\qquad
+ U_i V_i=\zeta_i V_i U_i,
+\]
+with different pairs commuting. Put $D=\Delta\otimes_A\operatorname{Frac}(A)$.
+
+\begin{theorem}\label{thm:symbol}
+The algebra $D$ is division of degree $N$. Scalar inclusion induces
+\[
+ \mu_N/\mu_Q \ \xrightarrow{\ \sim\ }\ \mathrm{SK}_1(D).
+\]
+Every reduced-norm-one unit of $\Delta$ is a scalar in $\mu_N$ times
+a product of $2m$ commutators with first entries $U_1,V_1,\ldots,U_m,V_m$
+and second entries in $\Delta^\times$.
+\end{theorem}
+
+The monomials in the displayed order, with the exponents in each pair
+between $0$ and $q_i-1$, form a free $A$-basis by the symbol presentation.
+In particular
+\[
+ R=\Delta/\pi\Delta=k[[u_1-1,v_1-1,\ldots,u_m-1,v_m-1,\mathbf Y]],
+\]
+where lower case letters denote reductions. Indeed the relations in
+characteristic $p$ simply eliminate $T_i,S_i$. Thus the $\pi$-graded
+ring is a polynomial ring over a domain. This proves divisionality
+since $D$ is a finite-dimensional central simple algebra of degree $N$.
+The order is local by completeness and the displayed residue ring.
+
+\subsection{Removing denominators}
+
+We verify the codimension condition of Lemma~\ref{lem:loc}.
+Away from $\pi$ the order is Azumaya by the symbol presentation
+(the degrees and the symbol parameters are units there).
+The vertical fibre is regular with one generic simple type.
+The central regular element $\pi$ and the regular quotient $R$
+give finite projective dimension for the residue field on either side,
+by lifting a finite free resolution over $R$ using
+$\operatorname{pd}_\Delta R=1$. Minimal resolutions then give finite
+global dimension on finitely generated modules.
+
+Let $M$ be a finite left $\Delta$-module with central support of
+codimension at least two. The vertical case is covered by
+Lemma~\ref{lem:loc}. After removing $\pi$-power torsion we may take a
+central annihilator $f\notin\pi A$. Set $y=S_m$, $V=V_m$, $q=q_m$.
+We can make $f$ regular in $y$ by a change of generators.
+For every generator $W$ other than $V$, of degree $q_i$, replace $W$
+by $W(1+y^b)$ with its own positive integer $b$. This changes the
+corresponding central variable $t$ to $(1+t)(1+y^b)^{q_i}-1$.
+Translate additional variables by powers of $y$. These are invertible
+changes preserving all commutation rules. Modulo $\pi$ and the other
+central variables the substitutions have leading degrees $q_i b$
+for arbitrary positive $b$, and arbitrary positive degrees for the translations.
+Choose the weights successively large, starting with weight one for $y$,
+so that the lexicographically first monomial of $\bar f$ with $y$ last
+has uniquely smallest weight. Indeed each new weight need only exceed
+the total contribution of the already weighted coordinates of that
+monomial. Apply the corresponding automorphism to the module by transport
+of structure.
+
+Write $A_0$ for the power series ring omitting $y$ and $B$ for the
+$A_0$-order generated by all generators other than $V$. By Weierstrass
+division $M$ is finite over $A_0$ and torsion there by the dimension
+bound. The module $P=\Delta\otimes_B M$ is therefore centrally torsion.
+Conjugation by $V$ preserves $B$, so
+\[
+ \tau(d\otimes z)=dV\otimes V^{-1}z
+\]
+defines a $\Delta$-linear automorphism of $P$. In the decomposition
+$\Delta=\bigoplus_{j=0}^{q-1}V^j B[[y]]$, the map $\tau^q-1$ is
+$y-y_M$ up to the invertible factor $(1+y_M)^{-1}$, where $y_M$
+acts on the second factor. This map is injective with cokernel
+$\bigoplus_{j=0}^{q-1}V^j\otimes M$ by evaluation at $y_M$.
+
+Indeed $M$ is finitely presented over $B$, and $y_M$ acts topologically
+nilpotently by the distinguished annihilator. Thus on each $M[[y]]$
+one can translate $y$ by $y_M$. On this cokernel $\tau$ cycles the
+summands isomorphically with $\tau^q=1$. Its coinvariants are $M$
+via multiplication. Hence $0\to P\xrightarrow{\tau-1}P\to M\to0$
+is exact, proving $[M]=0$ in the torsion category.
+Lemma~\ref{lem:loc} now reduces the calculation to units.
+
+\subsection{A logarithmic derivative lemma}
+
+In $R'=k[[x_1-1,\ldots,x_h-1,\mathbf Z]]$ let
+$\delta_i=x_i\partial/\partial x_i$ and let $P_i$ project to the
+$x_i^0$ summand in the basis $1,x_i,\ldots,x_i^{p-1}$ over the
+subring using $x_i^p-1$ in place of $x_i-1$.
+
+\begin{lemma}\label{lem:divergence}
+For $h\ge1$ and $C\in R'$,
+\[
+ P_1\cdots P_h C=C^p
+ \quad\Longleftrightarrow\quad
+ C=\sum_{i=1}^h\frac{\delta_i z_i}{z_i}
+ \quad (z_i\in {R'}^\times).
+\]
+\end{lemma}
+\begin{proof}
+For a single $\delta=\delta_i$, $P=P_i$ we have
+$\delta^p=\delta$ and $\delta^{p-1}=1-P$. The characteristic-$p$
+Jacobson formula for a derivation plus a multiplication operator gives
+$(\delta-C)^p=\delta-\delta^{p-1}(C)-C^p$.
+Thus $PC=C^p$ is equivalent to $(\delta-C)^p=\delta-C$.
+This holds for $C=\delta z/z$ by conjugation. Conversely, decompose $1$
+into eigenvectors of $\delta-C$ using the distinct roots in $\mathbf F_p$
+of $X^p-X$. At least one summand is a unit by locality. Multiplication
+by $x_i^{-j}$ changes its eigenvalue $j$ to zero, giving the desired $z$.
+Since every projection fixes $p$-th powers, this proves necessity in
+all dimensions.
+
+For sufficiency induct on $h$. If $h\ge2$, first subtract
+$\delta_2 z/z$ with $z=1+c(x_1-1)(x_2-1)$. At the closed point
+this changes the value of $(1-P_1)C$ by $-c$, as is seen by setting
+$x_2=1$ first. Choose $c$ to make this value zero. For the adjusted $C$ put
+\[
+ J=(1-P_1)C,\qquad H=\sum_{\ell\ge0}J^{p^\ell}.
+\]
+The sum converges and $P_1 H=H^p$, so $H$ is a logarithmic derivative
+in the first direction. Now $C-H$ lies in the image of $P_1$ and
+satisfies $P_2\cdots P_h(C-H)=(C-H)^p$. Apply induction with $x_1^p-1$
+as an additional variable, and combine the two terms in direction $2$
+by multiplying their units.
+\end{proof}
+
+\subsection{The norm and the critical depths}
+
+For $a\ge0$ let $P^{(a)}$ keep exactly the residue monomials in which
+both exponents of pair $i$ are multiples of $p^{\max(s_i-a,0)}$.
+For $d=1+\pi^n B$ with $n>0$ and $C=\bar B$, write
+$\operatorname{Nrd}(1+tB)=\sum_{\ell=0}^N e_\ell t^\ell$.
+The reduced trace of any element is $N$ times its constant monomial
+coefficient $[\,\cdot\,]_0$, by conjugation with the generators.
+Newton's identities give
+\[
+ \frac{\ell e_\ell}{N}
+ =\sum_{j=1}^{\ell}(-1)^{j-1}[B^j]_0 e_{\ell-j}.
+\]
+Since $A$ is integrally closed and $B$ is integral over $A$, the
+coefficients belong to $A$. The formula shows $\pi\mid e_\ell$
+for $0<\ell<N$. Consequently the normalized left side reduces to
+$(-1)^{\ell-1}[C^\ell]_0$. At $\ell=p^a$ this equals
+$(P^{(a)}C)^{p^a}$ in $R$, including when $p=2$.
+The same coefficient calculation modulo $\pi$ for arbitrary $B$
+shows $\overline{\operatorname{Nrd}(B)}=\bar B^N$, hence every
+norm-one unit starts at depth at least one.
+
+A lower bound for the valuation of $\operatorname{Nrd}(d)-1$ is
+\[
+ \min_{0\le a\le S}\{(S-a)E+np^a\}.
+\]
+Indeed among exponents of given $p$-valuation the smallest alone can
+minimize. For norm one a unique minimum at $a$ forces $P^{(a)}C=0$.
+A tie is between $a,a+1$ at $n=E/\varphi(p^{a+1})$.
+Choose a primitive $p^{a+1}$-st root $\xi$, set
+$\rho=\overline{(\xi-1)/\pi^n}$, and use
+$\overline{p/\pi^E}=-\rho^{\varphi(p^{a+1})}$ by the cyclotomic
+product formula. The two terms, after cancelling an injective
+$p^a$-th power, give
+\[
+ (P^{(a+1)}C/\rho)^p=P^{(a)}C/\rho .
+\]
+If $a\ge r$ both projections are identities, so $C/\rho\in\mathbf F_p$.
+A power of the scalar $\xi$ removes this leading term.
+
+\subsection{Commutator corrections}
+
+Write $[g,b]=gbg^{-1}b^{-1}$. At a tie with $a<r$ the active pairs
+are those with $s_i\ge a+1$. In each such pair use coordinates
+$x=u_i^{p^{s_i-a-1}}$ and $x'=v_i^{p^{s_i-a-1}}$.
+The image of $P^{(a+1)}$ is precisely the power series ring on these
+coordinates shifted by one, with the inactive pairs and $\mathbf Y$
+as extra variables. On it $P^{(a)}$ is the simultaneous projection in
+Lemma~\ref{lem:divergence}. Apply that lemma to $P^{(a+1)}C/\rho$.
+
+For each active coordinate lift the resulting unit using only monomials
+retained by $P^{(a+1)}$. Conjugation by the opposite generator multiplies
+the chosen coordinate by $\xi^j$ for some $j$ prime to $p$, and fixes
+the others. Thus the associated commutator has depth at least $n$ with
+degree-$n$ coefficient $j\rho\,\delta z/z$. This follows on each monomial
+by expansion modulo $\pi^{n+1}$ and then by continuity.
+Raising the lifting unit to an integer power inverse to $j$ modulo $p$
+gives the required contribution.
+
+Every remaining monomial, outside $P^{(a+1)}$ at a tie or outside
+$P^{(a)}$ at a unique minimum, has a generator $g$ acting on its lift
+$M$ by a root $\lambda$ with $b=v(\lambda-1)<n$.
+Indeed its order is at least $p^{a+2}$ at a tie and at least $p^{a+1}$
+at a unique minimum, by the projection conditions and the weight
+inequalities. The commutator $[g,1+\pi^{n-b}cM]$ has the required
+monomial with arbitrary coefficient at depth $n$ by choice of $c\in A$.
+
+Keep one commutator slot per generator. Replacing $z$ by $zt$
+in $[g,z]$ adds the leading correction from $[g,t]$, since unit
+conjugation acts trivially on the graded ring. After the last tie
+the correction units tend to one as $n$ increases, since $b\le E/(p-1)$.
+Completeness yields the asserted finite product and a scalar in $\mu_N$.
+
+Finally $\Delta$ is commutative modulo $(\zeta-1)\Delta$ for any
+primitive $Q$-th root $\zeta$. Every nonzero element of $D$ can be
+scaled centrally to have $\pi$-order zero in $\Delta$. The order
+is additive on products by the graded domain property. Thus even
+commutators in $D^\times$ differ from $1$ by elements of order at
+least $v(\zeta-1)$, and the same holds for their products.
+Among $\mu_N$ this leaves exactly $\mu_Q$, which is generated by a
+commutator from a pair of largest degree. This proves
+Theorem~\ref{thm:symbol}.
+
+\section{The general split-coefficient formula}\label{sec:general}
+
+Let $G=H\rtimes\Gamma$ with $H$ finite and $\Gamma=\ZZ_p^d$. Take one absolutely irreducible representation $\eta$ of $H$ in each $\Gamma$-orbit. Its stabilizer $\Gamma_\eta$ acts on the endomorphism ring of its representation space by inner automorphisms. Choose intertwiners $A_g$ for $g\in\Gamma_\eta$, constant on cosets of the kernel of the action on $H$. The scalar pairing
+\[
+      \alpha_\eta(g,h)=[A_g,A_h]
+\]
+is independent of their scalar choices. Indeed $A_g A_h$ and $A_{gh}$ induce the same action, and the lifts are unique up to scalars. The commutator identities make $\alpha_\eta$ an alternating bicharacter with finite $p$-power image. Define
+\[
+   R_\eta=\operatorname{rad}(\alpha_\eta),\qquad
+   B_\eta=\Gamma_\eta/R_\eta,\qquad
+   N_\eta=|B_\eta|^{1/2},\qquad Q_\eta=\exp(B_\eta).
+\]
+The exponent of the trivial group is one.
+
+\begin{theorem}\label{thm:split}
+There is a finite extension $F_*/\QQ_p$ depending only on $G$ such that for every finite $F_0/F_*$ the following assertions hold.
+\begin{enumerate}
+\item The orbit of $\eta$ gives one simple component of $\QG^{F_0}(G)$. Its matrix size over its division ring is $[\Gamma:\Gamma_\eta]\eta(1)$ and its division index is $N_\eta$. Its centre is isomorphic to the fraction field of a power series ring in $d$ variables over $\OO_{F_0}$.
+\item The multiplicity of $\eta$ in the restriction of any absolutely irreducible finite-image representation above it is $N_\eta$.
+\item The full group is
+\[
+             \sk(\QG^{F_0}(G))\simeq
+           \prod_{\eta\ {\rm mod}\ \Gamma}\mu_{N_\eta}/\mu_{Q_\eta}.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Over $\ZZ_p$ put the pairing into alternating elementary divisor form. More explicitly, in a basis choose an entry of largest order $q_1$. Put its two vectors first. Every other pairing with these vectors is a power of that entry, so adding multiples of the first two vectors clears these pairings. Repeat on the remaining free summand. Thus there are $m$ pairs of vectors with respective pairing orders $q_i>1$ and $d-2m$ radical vectors. Consequently $B_\eta$ is a direct sum of pairs of cyclic groups of orders $q_i$, $N_\eta=\prod_i q_i$ and $Q_\eta=\max_i q_i$ when $m>0$.
+
+Choose an integer $l$ with $p^l\Gamma$ acting trivially on $H$. For each adapted basis vector $g$ of $\Gamma_\eta$, the implementing matrix $A_g$ has scalar $p^l$-th power. Take a finite extension splitting $H$, containing the entries of these finitely many matrices, the roots required to rescale them so $A_g^{p^l}=1$, and $\mu_{N_\eta}$ for each orbit. This is a possible $F_*$. Subsequent scalar extensions preserve these choices.
+
+Take the corner of the orbit algebra at the idempotent for $\eta$. It contains the full coefficient matrix factor of size $\eta(1)$. For each basis vector put $U_g=A_g^{-1}g$. These elements centralize that factor. They satisfy
+\[
+      U_g^{p^l}=g^{p^l},\qquad [U_g,U_h]=\alpha_\eta(g,h)^{-1}.
+\]
+Use the central open group $p^l\Gamma_\eta$. Its completed coefficient ring is the power series ring in the $g^{p^l}-1$. Over the fraction field the ordered monomials of exponents below $p^l$ in the $U_g$ form a basis over the matrix factor, by the coset basis in the original corner. In particular the centralizer of the matrix factor has those monomials as a scalar basis.
+
+Put $q(g)=q_i$ for vectors of the $i$-th pair and $q(g)=1$ on the remaining vectors. The centre of the centralizer consists precisely of monomials and their linear combinations with each exponent divisible by $q(g)$, by diagonal conjugation. The central elements $U_g^{q(g)}$ satisfy the independent power relations of degrees $p^l/q(g)$ with right sides $g^{p^l}$. Adjoining them to the integral power series ring gives the formal power series ring on $U_g^{q(g)}-1$ by successive elimination as in Section 7. This statement uses the abstract basis algebra, with no assertion that the changed generators preserve the original integral group ring. Its localization is a field since it is a finite domain over a field. Over this field the remaining presentation is exactly Theorem \ref{thm:symbol}, with the radical vectors giving the extra variables. For $m=0$ the algebra is the central field. Restoring the matrix factor and the orbit matrix units proves the first and third claims.
+
+For the second claim work over an algebraic closure in a finite-image irreducible representation. The $\eta$-isotypic space is irreducible for $H\rtimes\Gamma_\eta$, since the distinct translates of any proper nonzero invariant subspace would give a proper nonzero invariant direct sum. On its multiplicity space the $U_g$ therefore act irreducibly, and $U_g^{q(g)}$ act by scalars. Normalize each of these scalar powers to one over the algebraic closure. One pair now generates a split matrix algebra of degree $q_i$ by the clock and shift calculation. Different pairs commute. Their tensor product has unique simple module of dimension $N_\eta$, proving the multiplicity formula.
+\end{proof}
+
+\begin{corollary}
+For these sufficiently enlarged coefficients the reduced norm on $K_1$ is injective exactly when every $B_\eta$ is generated by at most two elements. It is always injective for $d\le3$. For $d=4$ the group $J_q\times J_q$ gives a component with kernel of order $q$ for every $q=p^s$.
+\end{corollary}
+\begin{proof}
+The quotient in the theorem is trivial exactly when the product of the nontrivial $q_i$ is their maximum, or there are no pairs. Two nontrivial pairs require at least four independent directions. In the example take the tensor product of the two primitive clock and shift representations. It gives two pairs, each of order $q$.
+\end{proof}
+
+Thus the class over $\QQ_p$ in Theorem \ref{thm:negative} dies after a sufficiently large finite coefficient extension. The rank-four family requires no Galois action on a coefficient field. This distinguishes the two sources of nonvanishing.
+
+\section{Comparison and checks}
+
+Ritter--Weiss \cite{RW} work at odd primes with cyclotomic division algebras, reducing their vanishing question to these algebras and treating low types in their filtration. The step \eqref{eq:ineq} uses different exponents and fractional weights. The products $Q_i$ give a direct correction uniform in the lower breaks. The proof of Theorem \ref{thm:main} does not appeal to an extension theorem for coefficient automorphisms such as the one discussed for dyadic components in \cite{ForII}, Section 6. In the setting of Johnston--Nickel \cite{JN}, Remark 5.8, it gives the algebraic implication from existence to uniqueness. Their hypotheses include odd $p$.
+
+Hazrat--Wadsworth \cite{HW}, Corollary 3.6(ii) and Theorem 5.7, obtain the roots-of-unity quotient in the totally ramified graded case and identify the graded group with that of the quotient division ring. The formal coefficient rings in Theorem \ref{thm:symbol} carry a different valuation. Their vertical residue fields are purely inseparable over the residual centres, and the central fraction fields contain formal series. The proof above treats the passage to these fields directly.
+
+The accompanying program checks the leading norm calculation on two dyadic cyclic quartics, with lower breaks $(3,7)$ and $(2,4)$. It expands determinants in a formal parameter using exact arithmetic. The run comprises 578 examples, 320 further projected determinants and 40 critical commutators. Some checks with $t=1$ also test the norm formula outside the coprimality condition on $a$ at $p$. No step of the proofs depends on the program. The mixed descent, the localization argument and the general block reduction require mathematical verification beyond these checks.
+
+\raggedright
+\begin{thebibliography}{99}
+\bibitem{EN} N. Ellerbrock and A. Nickel, \emph{Integrality of Stickelberger elements and annihilation of natural Galois modules}, \href{https://arxiv.org/abs/2203.12945v2}{arXiv:2203.12945v2}, Section 2.2.
+\bibitem{ForII} B. Forr\'as, \emph{On the Wedderburn decomposition of the total ring of quotients of certain Iwasawa algebras II}, \href{https://arxiv.org/abs/2601.19860v2}{arXiv:2601.19860v2}.
+\bibitem{ForHigh} B. Forr\'as, \emph{Total rings of quotients of higher dimensional Iwasawa algebras}, \href{https://arxiv.org/html/2609.29956v1}{arXiv:2609.29956v1}, 24 September 2026.
+\bibitem{HW} R. Hazrat and A. R. Wadsworth, \emph{$\sk$ of graded division algebras}, \href{https://mathweb.ucsd.edu/~wadswrth/GradedSK1.pdf}{author's manuscript}.
+\bibitem{JN} H. Johnston and A. Nickel, \href{https://arxiv.org/abs/2010.03186v3}{arXiv:2010.03186v3}, Section 5.6.
+\bibitem{Quillen} D. Quillen, \emph{Higher algebraic $K$-theory I}, Lecture Notes in Mathematics 341 (1973), 85--147.
+\bibitem{RW} J. Ritter and A. Weiss, \emph{On uniqueness in equivariant Iwasawa theory}, \href{https://arxiv.org/abs/2608.22601v1}{arXiv:2608.22601v1}, Sections 1, 6--8.
+\bibitem{Serre} J.-P. Serre, \emph{Local Fields}, Graduate Texts in Mathematics 67, Springer, 1979, Chapters III--V, XIII--XIV.
+\bibitem{Oliver} R. Oliver, \emph{$\mathrm{SK}_1$ for finite group rings II}, Math. Scand. 47 (1980), 195--231.
+\bibitem{GJJ} J. Garc\'ia-Rodr\'iguez, A. Jaikin-Zapirain and U. Jezernik, \href{https://matematicas.uam.es/~andrei.jaikin/preprints/modular_units.pdf}{\emph{Units of group rings, the Bogomolov multiplier, and the fake degree conjecture}}, discussion of the finite group kernel.
+\bibitem{Witte} M. Witte, \href{https://www.numdam.org/item/10.5802/jtnb.930.pdf}{\emph{Unit $L$-functions for \'etale sheaves of modules over noncommutative rings}}, p.~92, citing Fukaya--Kato, Proposition 1.5.1.
+\bibitem{prior} requirebuzz, \href{https://requirebuzz.github.io/results/iwasawa-sk1-uniqueness/}{\emph{Reduced Whitehead groups in dimension one}}, 28 December 2026. Cited for provenance of the filtration method only.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
