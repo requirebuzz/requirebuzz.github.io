@@ -1,0 +1,317 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,xcolor,fancyhdr}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{164E59}
+\hypersetup{colorlinks,allcolors=ink,pdftitle={Strong connectivity and the site-bond gap on quasi-transitive graphs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Percolation on quasi-transitive graphs}
+\fancyhead[R]{\small\color{ink}}
+\fancyfoot[C]{\small\thepage}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\scn}{\rightleftarrows}
+\newcommand{\pc}{p_{\mathrm c}}
+\newcommand{\psc}{p_{\mathrm{sc}}}
+\newcommand{\ps}{p_{\mathrm{site}}}
+\newcommand{\sk}{\operatorname{Sk}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\title{Strong connectivity and the site--bond gap on quasi-transitive graphs}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+On an infinite connected locally finite quasi-transitive graph with bond threshold below one, the site and bond thresholds coincide precisely when the skeleton is a tree. This proves the conjecture of Grimmett and Stacey. We also show that the strong-connectivity threshold for independent arrows is bounded by the square root of the bond threshold, with equality precisely for a tree skeleton. Near perfect agreement of the two arrows, cycles lower the strong-connectivity threshold by at least a quadratic amount. When the skeleton contains a bridge, the critical curve is analytic near perfect agreement, and its quadratic coefficient is given explicitly. A separate conditional result shows strict separation from the bond threshold and a matching quadratic upper bound under an ordinary bond operator hypothesis.
+\end{abstract}
+\sect{Thresholds and equality cases}
+Throughout, $G$ is an infinite connected locally finite quasi-transitive simple graph, so its maximum degree $\Delta$ is finite. Write $\pc,\ps$ for its Bernoulli bond and site thresholds. Replace each edge by two opposite arrows, open independently with probability $p$. Write $\psc$ for the threshold for an infinite strongly connected component. Thresholds use positive probability of existence. For these invariant product laws this is equivalent to almost sure existence, by approximating invariant events by cylinders and moving a finite support off itself. Such moves exist since an infinite vertex orbit takes any fixed ball arbitrarily far away.
+The skeleton $F=\sk(G)$ is induced by the vertices on two-sided infinite simple paths.
+
+\begin{thm}\label{classification}
+If $\pc<1$, then
+\[
+ \pc\le\psc\le\sqrt{\pc},\qquad \pc\le\ps<1 .
+\]
+Equality \(\psc=\sqrt{\pc}\) holds exactly when $F$ is a tree. Moreover, $\ps=\pc$ exactly when $F$ is a tree. If $\pc=1$, all three thresholds are one.
+\end{thm}
+The assertion about sites gives Conjecture 8 of Grimmett and Stacey \cite{GS}. Their Corollary 9 covers bridgeless skeletons. The bridge argument below permits infinite components after deletion of the bridges, and reducibility of the transition matrix.
+\sect{A perturbation of the two-way model}
+Allow independent edge pairs, with respective probabilities
+\[
+(t,s,s,1-t-2s)
+\]
+for both arrows, each single arrow and neither arrow. Write $p=t+s$ for the marginal and $t_c(s)$ for the threshold in $t$ at fixed $s$, considered for small $s\ge0$. Write $S_x$ for the strong component of $x$, $x\to y$ for directed reachability and $x\scn y$ for mutual reachability. Paths of length zero are allowed.
+
+\begin{thm}\label{quad}
+Assume $\pc<1$. If $F$ is a tree, then $t_c(s)=\pc$ for all sufficiently small $s$. Otherwise, there is a constant $c>0$ for which $t_c(s)\le\pc-cs^2$ for all sufficiently small $s\ge0$. Whenever $F$ has a bridge and $\pc<1$, $t_c$ has a real analytic extension across zero. Formula \eqref{coeff} below gives its quadratic term.
+\end{thm}
+\sect{Skeleton and bridges}
+
+By \cite[Proposition 7]{GS} the skeleton is connected and preserves both ordinary thresholds. It is nonempty by translating midpoints of arbitrarily long geodesics into a finite set of representatives and taking a subsequence. It is quasi-transitive, and every vertex of $F$ lies on a two-sided infinite simple path inside $F$.
+
+Each component outside $F$ is finite and attaches at just one vertex of $F$. Indeed, two distinct attachment vertices have disjoint rays starting there inside $F$. This follows from Menger's theorem to increasingly distant spheres and compactness, since deleting one vertex leaves at least one of the two starting vertices connected to infinity. A path through the exterior joining the attachments would lie on a two-sided infinite simple path. An infinite exterior component would likewise give such a path by joining an exterior ray to a ray in $F$. Thus simple paths between skeleton vertices stay in $F$, and an infinite strong component must contain infinitely many skeleton vertices. Strong survival can be tested on $F$. If it is a tree, only edges open both ways contribute, giving $t_c(s)=\pc$ for small $s$ when $\pc<1$ and $\psc=\sqrt{\pc}$ for independent arrows. Site exploration from an open root on a tree has the bond law, so $\ps=\pc$ there.
+
+Suppose now that $F$ has a bridge and $p_0=\pc<1$. Delete all bridges of $F$ and call the connected components \emph{pieces}. Each piece is bridgeless, since every surviving edge is on a cycle of surviving edges. Contracting pieces gives a tree $\cT$ of possibly infinite degrees. We use the orbits of pieces and of oriented bridges under $\operatorname{Aut}(F)$, both finite in number. The setwise stabilizer of a piece $B$ acts quasi-transitively on $B$, since any automorphism sending a vertex of $B$ into $B$ preserves $B$.
+
+Each finite piece has at least two incident bridges and, if nonsingleton, at least two distinct attachment vertices, by the two-sided path property. In an infinite piece the nonempty invariant set of attachment vertices is within uniformly bounded intrinsic distance of every vertex, so there are infinitely many such vertices. Hence $\cT$ has minimum degree two. It has a vertex of degree at least three, since otherwise it is a line of finite pieces and $p_0=1$.
+
+From an oriented bridge $e$ entering $B$ allow every outgoing bridge $f$ except the reverse $\bar e$. This gives a finite directed graph of types $[e]$, where we keep track of actual exits even if their types agree.
+
+\begin{lem}\label{sink}
+There is a unique terminal strongly connected class $J$ of types. It enters every piece orbit. In any other strongly connected class, each entering type has at most one actual exit staying in that class.
+\end{lem}
+\begin{proof}
+Choose a terminal class $J$. Every piece orbit is at bounded distance $D$ from every vertex in $\cT$, by finite orbits. From an edge of type in $J$, proceed more than $D+1$ steps without backtracking. The nearest copy of the prescribed orbit to that distant point is in the forward half-tree. Take the direct path to this copy from the initial edge. Its entering type and every exit except the reverse belong to $J$. In particular $J$ has a row with two or more actual exits in $J$.
+
+If another class had a row with two exits in that class, transport its representative to a copy of the same piece orbit entered from $J$. At most one of the two exits reverses this new entrance, contradicting terminality. The first argument applies to every terminal class, proving uniqueness.
+\end{proof}
+
+\paragraph{Branching processes.}
+Let $u$ be the least bond threshold of the infinite pieces, or one if there are none. For $0<p<u$ each piece has finite maximum susceptibility by \cite[Theorems 2 and 3]{AV}. For entrance $a$ of $e$ let $b_f$ be the attachment of $f$ in $B$. Denote the bond two-point function inside $B$ by $T^B_p$ and its site counterpart conditional on $a$ being open by $U^B_p(a,\cdot)$. Both equal one on the diagonal. The two offspring matrices are
+\begin{equation}\label{matrices}
+ M^{\rm b}_{ij}(p)=p\sum_f T^B_p(a,b_f),\qquad
+ M^{\rm s}_{ij}(p)=p\sum_f U^B_p(a,b_f),
+\end{equation}
+where $i=[e]$ and both sums range over exits $f\ne\bar e$ of type $j$. The factor $p$ pays for the next bridge in the bond model, and the next entrance site in the site model.
+
+Each particle describes an arrival in a fresh piece. Different children lead to disjoint forward subtrees. In the site case the parent has inspected only the child's entrance vertex in the new piece. These are multitype Galton--Watson processes, with no independence required among the exits of one particle. Such use of branching on trees of pieces has precedents in \cite[Section 3]{GS} and \cite{Sp}. Here the type space records single oriented bridges and we need the comparison within the class $J$.
+
+A spectral radius below one gives finite expected total progeny, including from a fixed root piece by finite expected initial offspring. A spectral radius above one gives survival from some type, since some diagonal entry of a power then exceeds one and one may retain only descendants of that type at the corresponding generation intervals. Such an arrival has positive probability from a suitable root. Infinite connection is equivalent to infinite exploration since all within-piece clusters are finite almost surely. No critical-case branching theorem is needed.
+
+
+\begin{lem}\label{before}
+One has $p_0<u$, and $M^{\rm b}_{JJ}(p_0)$ has spectral radius one.
+\end{lem}
+\begin{proof}
+If $u<1$, enter a piece $B$ of threshold $u$ from $J$. As $p\uparrow u$ its susceptibility at the entrance diverges. Otherwise, by monotone convergence, finitely many orbits and positive association along fixed connecting paths, the maximum susceptibility $\chi_B(u)$ would be finite. Adding independent bonds of probability $\varepsilon$ would then give maximum susceptibility at most
+\[
+ \chi_B(u)\sum_{k\ge0}(\varepsilon\Delta\chi_B(u))^k.
+\]
+This follows by splitting a simple open path at the edges using the additional configuration and applying BK to its old segments. Small positive $\varepsilon$ would contradict criticality.
+
+Map every vertex $z$ in $B$ to an attachment $b$ at distance at most $D_B$. This map has bounded multiplicity, and $T_p^B(a,b)\ge p^{D_B}T_p^B(a,z)$ by association. Thus even after omitting the reverse bridge the corresponding row sum inside $J$ diverges. An entry diverges and has a fixed return path with weights bounded below away from zero for $p$ near $u$. Its closed-walk product forces the spectral radius to diverge. This proves $p_0<u$ by survival. For $u=1$ this inequality is given.
+
+The entries are continuous below $u$ by domination at a slightly larger parameter: the explored cluster there is finite with finite expectation, and its incident edges determine the smaller clusters in the monotone coupling. Each other diagonal class has spectral radius at most $p$ by Lemma \ref{sink}. Continuity and the strict survival and extinction criteria imply the asserted equality.
+\end{proof}
+
+\paragraph{Site comparison.}
+Explore from the open site $a$, using the bond bit of the first edge testing a new vertex to decide its site status. The tested bits are fresh and the site cluster is contained in the bond cluster. For $a\ne b$ in a piece, prioritize a simple path to $b$. Open its edges except the last, close the last, and open a fixed detour around that edge, possible since it is not a bridge. This positive probability event makes $b$ closed for sites but connected for bonds. Thus $U^B_p(a,b)<T^B_p(a,b)$ for $0<p<1$. The site matrix is finite and continuous below $u$ by the preceding domination and the same exploration argument.
+
+When $F$ contains a cycle, enter a nonsingleton piece from $J$ and choose an exit at a different attachment. This is a transition inside $J$, so $M^{\rm s}_{JJ}(p_0)\le M^{\rm b}_{JJ}(p_0)$ with strict inequality in some entry. Irreducibility and Perron--Frobenius give site radius strictly below one. All other diagonal blocks have radius at most $p_0$. Continuity gives extinction on a right neighbourhood of $p_0$. Finally, $\ps<1$ follows from \cite[Theorem 3]{GS}. For bridgeless $F$ the strict site inequality is exactly \cite[Corollary 9]{GS}. This completes the site assertion of Theorem \ref{classification}, including $\pc=1$ by the elementary exploration comparison.
+
+\sect{The quadratic term when there are bridges}
+
+Retain the bridge hypotheses. A bridge must be open both ways to transmit strong connectivity. No simple path can leave a piece and return to it. Thus for $t+2s<u$ the exact offspring matrix for mutual reachability is
+\[
+ M_{ij}(t,s)=t\sum_{f\ne\bar e,\ [f]=j}
+                    \Prob^B_{t,s}(a\scn b_f).
+\]
+The weak cluster using all edges with at least one arrow is finite within every piece. The same branching argument applies, with diagonal blocks outside $J$ of radius at most $t$.
+
+This matrix extends analytically near $(p_0,0)$. Expose the weak cluster at the entrance inside a piece and the four states of every incident edge. Each transcript on $n$ vertices specifies at most $\Delta n$ edges and contributes at most $\Delta n$ possible exits. On the complex polydisc $|t-p_0|,|s|\le\varepsilon$, absolute edge weights are majorized by
+\[
+ (p_0+\varepsilon,\varepsilon,\varepsilon,1-p_0+3\varepsilon).
+\]
+Normalize by $1+6\varepsilon$. The weak occupation probability is then below a fixed $p'\in(p_0,u)$ for small $\varepsilon$. The exponential volume tail at $p'$ from \cite[Theorem 3]{AV} absorbs $\Delta n(1+6\varepsilon)^{\Delta n}$. This proves normal convergence, also for approximations by finite balls since transcripts leaving the ball have size at least its radius. Finite pieces require only polynomials.
+
+Let $m(a,b)$ count edges between the two distinct ordinary $t$-clusters of $a,b$ in $B$, setting $m=0$ if they coincide. At fixed $t$, the linear coefficient vanishes and
+\[
+ [s^2]\Prob^B_{t,s}(a\scn b)=\frac{\E_t[m(a,b)(m(a,b)-1)]}{(1-t)^2}.
+\]
+Indeed, condition on the two-way edges in a finite ball. A single arrow cannot merge components. With two arrows they must form a directed cycle between the two clusters. There are $m(m-1)$ ordered choices, each arrow costing $s/(1-t)$ conditionally. Normal convergence passes the coefficient to the limit. The counts stabilize and are dominated by $\Delta$ times the full $t$-cluster size at $a$, with finite second moment.
+
+For $a\ne b$ this coefficient is positive. Choose a simple path between them and a cycle containing an edge of the path. Let $z,w$ be its first and last contacts with the cycle. Open the two outer legs and all cycle edges except the two incident to $z$. Close both exceptions and all remaining edges touching the path or cycle. This gives $m\ge2$ with positive probability.
+
+Put $P=M_{JJ}$, and take positive left and right eigenvectors $\ell,r$ for eigenvalue one at $(p_0,0)$. This eigenvalue is simple and $\ell^\top P_t r>0$ from the leading factor $t$ and monotonicity at $s=0$. The analytic implicit function theorem, applied to its eigenvalue branch, gives
+\begin{equation}\label{coeff}
+ t_c(s)=p_0-
+ \frac{\ell^\top P_{ss}(p_0,0)r}{2\ell^\top P_t(p_0,0)r}s^2+O(s^3).
+\end{equation}
+Indeed the other diagonal classes remain strictly subcritical, and $P_s(p_0,0)=0$. Monotonicity in $t$ and the two strict branching criteria identify this branch as the threshold. If $F$ has a cycle, the transition used in the site comparison makes the numerator positive.
+
+\sect{A comparison on cycles}
+
+Assume $F$ is bridgeless and $0<\pc<1$. For each edge $e$ choose a simple cycle $C_e$ through it. Finite edge orbits allow lengths bounded by $L$, and bounded degree ensures that each edge appears in at most $K_2$ chosen cycles. We show that for all sufficiently small $s$, uniformly in a fixed neighbourhood of $t=\pc$,
+\begin{equation}\label{increase}
+ \Prob_{t,s}(|S_x|=\infty)\ge
+ \Prob^{\rm bond}_{t+c s^2}(x\leftrightarrow\infty),\quad x\in F,
+\end{equation}
+with both sides evaluated on $F$. It suffices to compare the event that $S_x$ meets a finite target set $W$.
+
+Process any finite list of distinct edges. At the step for $e$, on every edge in $C_e$ transfer mass $\delta=s/(2K_2)$ from \emph{each} single-arrow state to the empty state. Then on $e$ alone transfer $\eta=c s^2$ from empty to two-way. Preserve independence between pairs. Since every cycle is charged once per designated edge, each step has enough single-arrow mass, and the probabilities of the empty and two-way states stay bounded below by a common $\beta>0$ after first fixing the neighbourhood and taking $s$ small, $c\le1$.
+
+Fix all states outside $C_e$. If the target event holds with the cycle empty or fails with the cycle entirely two-way, the change is immaterial. Otherwise take an inclusion-maximal failing subset of cycle edges made two-way, leaving the rest empty. At least two edges are missing: a cycle with one missing edge already connects all its vertices both ways. Adding any one missing edge as a two-way edge succeeds.
+
+\paragraph{Two single arrows suffice.}
+If one suffices, we are done. Otherwise, for each missing edge $f$, choose $y_f\in W$ reached mutually after adding $f$ both ways. Simple paths from $x$ to $y_f$ and back must use $f$ in opposite directions, since otherwise one arrow suffices. Their segments away from $f$ show that one endpoint of $f$ was in the original strong component $X$ of $x$, and the other in the original component of $y_f$. Consequently each missing edge switches membership in $X$ when we traverse the cycle. After leaving $X$, the next missing edge reenters $X$. The intervening segment lies in a single outside strong component meeting $W$, since its edges are two-way. Orient these two missing edges along the traversal. This reaches and returns from the same target.
+
+Couple the removal of single-arrow mass by deleting just the corresponding arrows. The maximal failing subset is two-way, the one or two required arrows are present and removed, and the other cycle edges are empty with probability at least $\beta^L\delta^2$. On this event success is lost. The subsequent change on $e$ increases probability by at most $\eta$. Taking $c=\beta^L/(4K_2^2)$ makes the net change nonpositive. The comparison holds for every fixed exterior.
+
+Process all edges of a finite ball, using their cycles in the full graph. The resulting two-way edges in the ball are independent bonds of density $t+c s^2$. Take its outermost sphere for $W$ and send the radius to infinity. Strong components are connected, so the sphere-hitting events decrease to infinite survival. This proves \eqref{increase} and gives the claimed quadratic lower bound on $\pc-t_c(s)$ in the bridgeless case. The bridge case follows from \eqref{coeff}.
+
+\paragraph{Independent arrows.}
+For every nontree skeleton with $\pc<1$, either \eqref{increase} or \eqref{coeff} gives $t_c(s_0)<\pc$ for some arbitrarily small fixed $s_0>0$. At independent marginal $p$ just below $\sqrt{\pc}$ we have $p^2>t_c(s_0)$ and $p(1-p)>s_0$. This law dominates the model with $t=p^2,s=s_0$ by adding single arrows on empty edges. Thus $\psc<\sqrt{\pc}$. Together with the tree case, the elementary lower bound proved below, and the site comparison, this proves Theorem \ref{classification}.
+\paragraph{A tree of triangles.}
+Replace each vertex of the 3-regular tree by a triangle, assigning its three incident bridges to different corners. Each arrival has two possible exits. In one triangle the probability that two prescribed corners communicate both ways is
+\[
+ U(t,s)=t+t^2-t^3+4ts^2+2s^3 .
+\]
+The first three terms count connection by two-way edges. With one two-way edge other than the direct edge there are two cyclic orientations of the remaining pair, for each of two choices. With none there are two directed cycles. Thus the critical equations for bonds, sites and independent arrows are respectively
+\[
+ 2p U(p,0)=1,\qquad 2p^2=1,\qquad
+ 2p^2 U(p^2,p(1-p))=1 .
+\]
+The left sides increase strictly from zero to two. Substitution of rational endpoints gives
+\[
+\begin{aligned}
+0.63727761 &< \pc  <0.63727762,\\
+0.70710678 &< \ps  <0.70710679,\\
+0.77617332 &< \psc <0.77617333 .
+\end{aligned}
+\]
+
+\sect{A conditional estimate at the lower endpoint}
+For ordinary bonds put $T_p(x,y)=\Prob_p(x\leftrightarrow y)$ and $\chi(p)=\sup_x\sum_y T_p(x,y)$. Norms are on $\ell^2$ with counting measure. In this section, the conclusions concerning the operator comparison assume that
+\begin{equation}\label{input}
+ \pc<p_*<1,\qquad M=\norm{T_{p_*}}<\infty,\qquad
+ \chi(t)\le A/(\pc-t)\quad\text{for \(t<\pc\) sufficiently close to \(\pc\)} .
+\end{equation}
+Under \eqref{input}, $\psc>\pc$ and $\pc-t_c(s)\le Cs^2$ for all sufficiently small $s\ge0$. The susceptibility condition follows from the operator bound by \cite[Corollary 1.4, \(k=1\)]{H} in the present setting. The relevant operator bound for all nonamenable quasi-transitive graphs is asserted in the preprint \cite[Theorem 1.1]{OA}; the result below is stated directly under the hypotheses \eqref{input}, independently of that preprint. In particular, it gives the strict separation of Liu, Rolla and Shi \cite[Conjecture 1.16]{LRS} for graphs satisfying \eqref{input}.
+\begin{prop}\label{weighted}
+Under \eqref{input} there is $K<\infty$ such that if $\pc/2\le t<\pc$, $t\ge p^2$, $p\le p_*$ and $Ks^2\chi(t)\le 1/2$, then for some $a>0$,
+\begin{equation}\label{weightedbound}
+ \sup_x\sum_y e^{2a d(x,y)}\Prob_{t,s}(x\scn y)\le4\chi(t),
+\end{equation}
+where $d$ is graph distance in $G$.
+\end{prop}
+
+We prove the estimate on every finite subgraph $H$. Denote the ordinary two-point matrix on $H$ at parameter $p$ by $\tau$. Breadth-first exploration from a fixed vertex inspects only arrows from reached to unseen vertices, at most one per edge. Thus the directed distances from that vertex have the joint law of ordinary bond distances, even with dependence within each pair. In particular $\Prob(v\to w)=\tau(v,w)$.
+
+For $t\ge p^2$ each arrow is the logical OR of an independent private bit and a bit shared with its reverse. Use respective success probabilities $s/(1-p)$ and $(t-p^2)/(1-2p+t)$, with all underlying bits independent. Direct multiplication gives the four probabilities above. Harris association and the van den Berg--Kesten inequality for increasing events \cite{BK} therefore apply, the latter whenever separate witnesses use disjoint sets of underlying undirected edges.
+
+\paragraph{Weighted kernels.}
+For an ordinary bond kernel $U$ on $H$ set $U_b(v,w)=e^{b d(v,w)}U(v,w)$. For $k\ge0$,
+\[
+ \binom{d(v,w)}{k} U(v,w)\le U^{k+1}(v,w).
+\]
+On connection, choose $k$ successive distinct vertices on a simple open path, excluding its start but allowing its end. Each ordered choice witnesses $k+1$ connections on disjoint edge sets, with a possible last path of length zero. Sum the BK bounds. Hence, entrywise,
+\[
+ U_b\le \sum_{k\ge0}(e^b-1)^k U^{k+1}.
+\]
+Choose $a>0$ small enough that $\norm{\tau_a}\le2M$ and that the bond kernel at $t$ weighted by $2a$ has maximum row sum at most $2\chi(t)$. Both follow by geometric summation, uniformly in $H$. We may decrease $a$ later.
+
+\begin{lem}\label{walk}
+Put
+\begin{align*}
+ X_H&=\max_{x\in H}\sum_{y\in H} e^{2a d(x,y)}\Prob_H(x\scn y),\\
+ D(v,w)&=\sum_{y\in H}e^{a(d(v,y)+d(w,y))}
+                   \Prob_H(v\to y,\ y\to w).
+\end{align*}
+For a constant $K'$ depending only on $M,\Delta,\pc$ and sufficiently small $a$ as above, $\norm D\le K' X_H$.
+\end{lem}
+
+\begin{proof}
+The matrix $D$ is symmetric by reversal. Write $\circ$ for entrywise multiplication. We claim that entrywise
+\begin{equation}\label{walkineq}
+ D\le 2\tau_a(\tau\circ D)\tau_a .
+\end{equation}
+Given $v\to y\to w$, take a simple open directed path $\pi$ from $v$ to $w$. Let $i$ be the last visit to $\pi$ of a path from $v$ to $y$ and $j$ the first visit to $\pi$ of a path from $y$ to $w$. If $y\in\pi$, use $i=j=y$. The portions from $i$ to $y$ and from $y$ to $j$ may overlap. Together they witness \emph{one} event off the edges of $\pi$.
+
+If $i$ comes before $j$, split $\pi$ at $i,j$. BK for the resulting four events gives the summand
+\[
+ \tau(v,i)\tau(i,j)\tau(j,w)\Prob_H(i\to y,\ y\to j).
+\]
+The reversed order uses $\Prob_H(j\to y,\ y\to i)$ after relabelling. The weight is at most the product of the two outer weights and the weight on the inner event. Sum over $i,j,y$ to obtain \eqref{walkineq}, allowing double counting at $i=j$.
+
+For $d_H(i,j)\ge R$, using distance in $H$, one cut on an open path gives
+$R\tau(i,j)\le\tau^2(i,j)\le M^2$. For $d_H(i,j)<R$, append a fixed path from $j$ to $i$. By association and the triangle inequality,
+\[
+ p^R D(i,j)\le e^{aR}X_H.
+\]
+Indeed both connections through $y$ together with the appended path imply $i\scn y$. Let $N_R$ bound the size of a ball of radius $R$. Nonnegative entrywise domination bounds operator norms. The near part is symmetric with bounded row sums, so
+\[
+ \norm D\le 8M^2\left[N_R e^{aR}(2/\pc)^R X_H
+                  +\frac{M^2}{R}\norm D\right].
+\]
+Choose an integer $R>16M^4$ and $aR\le1$. Absorb the last term.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{weighted}]
+Expose the vertex set $C$ of the cluster of $x$ using only edges open both ways. Conditional on $C$, the exterior has its original law and the boundary pairs are independent conditioned on not being open both ways. This follows by factoring the event specifying $C$ into internal connectivity and boundary restrictions.
+
+If $y\notin C$ and $x\scn y$, take the last exit on a path to $y$ and the first return on a path back. These are different underlying edges, since otherwise both arrows on a boundary edge would be open. From their exterior endpoints $v,w$ one has $v\to y\to w$ in $H\setminus C$. Let $b(v)$ count edges from $C$ to $v$, times $e^{a d(x,v)}$. Then
+\[
+ \norm b_2^2\le \Delta^2 e^{2a}\sum_{u\in C} e^{2a d(x,u)} .
+\]
+Each ordered pair of distinct boundary edges has conditional arrow cost $(s/(1-t))^2$. After bounding these terms we may add the nonnegative diagonal terms to complete the quadratic form. The expected weighted contribution from outside $C$, conditional on $C$, is at most
+\[
+ \left(\frac{s}{1-t}\right)^2
+ \langle b,D_{H\setminus C} b\rangle
+ \le K_0 s^2 X_H \sum_{u\in C} e^{2a d(x,u)} .
+\]
+Here Lemma \ref{walk} applies on the exterior, $X_{H\setminus C}\le X_H$, and distances in the weights are always ambient. Taking expectations gives $X_H\le 2\chi(t)(1+K_0 s^2 X_H)$ for a uniform constant $K_0$. Set $K=2K_0$. Absorption and increasing finite exhaustions now prove \eqref{weightedbound}.
+\end{proof}
+
+\paragraph{Separation and the upper quadratic estimate.}
+
+At a fixed marginal, increasing the probability of opening both arrows increases the probability of mutual reachability of a prescribed pair, as in \cite[proof of Theorem C.3]{LRS}. To see this, fix all pairs except one. One-way reachability is constant or a projection onto one bit. A simple path uses at most one arrow of the pair. If either single arrow suffices, the start reaches both endpoints without the pair, and both endpoints reach the target without it, so the event already holds. Thus the indicator of mutual reachability is constant, a projection, or the product of the bits. Replace one pair at a time in a finite graph and then exhaust. This comparison only concerns prescribed pairs.
+
+Take $p=\pc+\delta$, $t=\pc-\delta$, $s=2\delta$. For small positive $\delta$, $t>p^2$, $p<p_*$ and $s^2\chi(t)\le4A\delta$. Proposition \ref{weighted} and comparison give \eqref{weightedbound} for independent arrows at $p$ and hence a uniform bound for all smaller marginals. This proves $\psc>\pc$ under \eqref{input}. Taking instead $t=\pc-Cs^2$ with $C$ large proves $\pc-t_c(s)\le Cs^2$.
+
+\paragraph{The amenable direction.}
+For any $G$, the out-cluster law gives $\psc\ge\pc$. If $G$ is amenable and $p>\pc$, ordinary independent bonds have an almost surely unique infinite cluster by the Burton--Keane argument. We recall the quasi-transitive version. The number of infinite clusters is constant almost surely, and a finite number greater than one is ruled out by joining two inside a fixed finite connected set with positive probability. If there are infinitely many, some finite connected set meets three with positive probability. Outside it, three distinct infinite components then touch the set. By retaining three fixed attachments and a minimal connecting tree inside, closing the remaining incident edges, we get a vertex with positive probability of separating its cluster into at least three infinite parts on deletion. The three attachment edges are included in the tree when choosing the branch vertex.
+
+For a finite set $W$, the number of such vertices in $W$ is at most the number of exiting edges. Contract each exterior open component touching $W$ to a vertex and mark the infinite ones. In each resulting component, any minimal tree spanning the marks must have degree at least three at every such separating vertex in $W$. Count its leaves. On a F{\o}lner sequence this contradicts positive probability on an orbit, since each orbit is within bounded distance of every vertex and occupies a positive lower fraction of the sets. This proves uniqueness.
+
+Writing $\theta_*=\inf_x\Prob_p(x\leftrightarrow\infty)>0$ by finite orbits and insertion along paths, association gives, as in \cite[Theorem 1.3]{LRS},
+\[
+ \Prob_p(x\scn y)\ge T_p(x,y)^2\ge\theta_*^4 .
+\]
+Take a limsup over distinct $y$ to obtain an infinite strong component with positive probability. This proves equality for amenable $G$, with the case $\pc=1$ immediate.
+
+\paragraph{Scope.}
+The summability estimate is for a right neighbourhood of $\pc$. It does not give sharpness throughout $p<\psc$ or a tail bound for strong component volume. For a bridgeless skeleton containing cycles, we do not establish existence of a limiting quadratic coefficient.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{AV} T. Antunovi\'c and I. Veseli\'c.
+Sharpness of the phase transition and exponential decay of the subcritical cluster size for percolation on quasi-transitive graphs.
+\href{https://arxiv.org/abs/0707.1089v3}{arXiv:0707.1089v3}, Theorems 2 and 3.
+\bibitem{BK} J. van den Berg and H. Kesten.
+Inequalities with applications to percolation and reliability.
+\emph{J. Appl. Probab.} 22 (1985), 556--569.
+\bibitem{GS} G. R. Grimmett and A. M. Stacey.
+\href{https://doi.org/10.1214/aop/1022855883}{Critical probabilities for site and bond percolation models}.
+\emph{Ann. Probab.} 26 (1998), 1788--1812.
+\bibitem{L2} T. Hutchcroft.
+The $L^2$ boundedness condition in nonamenable percolation.
+\href{https://arxiv.org/abs/1904.05804v2}{arXiv:1904.05804v2}.
+\bibitem{H} T. Hutchcroft.
+Slightly supercritical percolation on nonamenable graphs I. The distribution of finite clusters.
+\emph{Proc. Lond. Math. Soc.} 125 (2022), 968--1013.
+\href{https://arxiv.org/abs/2002.02916v2}{arXiv:2002.02916v2}.
+\bibitem{LRS} Y. Liu, L. T. Rolla and Y. Shi.
+Percolation on Bidirected Graphs.
+\href{https://arxiv.org/html/2610.28762v2}{arXiv:2610.28762v2}, 19 November 2026.
+\bibitem{OA} OpenAI.
+\href{https://github.com/openai/math/blob/main/preprints/Nonuniqueness-of-percolation-on-nonamenable-quasi-transitive-graphs-September-24-2026/paper.pdf}{Nonuniqueness of percolation on nonamenable quasi-transitive graphs}.
+Preprint, 24 September 2026, Theorem 1.1.
+\bibitem{Sp} I. \v Spakulov\'a.
+Critical percolation of virtually free groups and other tree-like graphs.
+\href{https://arxiv.org/abs/0801.4153v2}{arXiv:0801.4153v2}.
+\end{thebibliography}
+\par\medskip\noindent AI tools used: ChatGPT
+\end{document}
+

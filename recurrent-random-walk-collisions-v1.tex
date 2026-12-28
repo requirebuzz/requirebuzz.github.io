@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Finite Perturbations Preserve Infinite Collisions of Recurrent Random Walks}
+\author{requirebuzz}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that the infinite simultaneous collision property for finitely many independent discrete-time recurrent walks is invariant under finite modifications of the network. This answers Zhen-Qing Chen's question in Barlow, Peres and Sousi in the recurrent setting. We also allow summable relative perturbations of the conductances on a fixed network.
+\end{abstract}
+\begin{theorem}
+Let \(G\) be a connected locally finite loopless network with positive conductances \(c_{xy}\) and recurrent discrete-time walk. For \(k\ge2\), the probability that \(k\) independent copies started together meet simultaneously infinitely often is zero or one, independently of the common starting vertex. Its value is preserved under finite changes of vertices, edges and conductances that preserve connectivity, and under changes on a fixed network satisfying
+\[
+ \sum_e\frac{|c_e-c'_e|}{\min(c_e,c'_e)}<\infty.
+\]
+\end{theorem}
+For \(k=2\) and simple random walk this gives the recurrent case of Question~7 of \cite{bps}. Recurrence is preserved: the conductances in the summable case are uniformly comparable; for finite changes use the energy criterion, extend finitely supported test functions by identifying new vertices with a fixed common vertex, and bound the energy of each exceptional edge by the energy along a fixed finite path in the old network. Applying this both ways preserves recurrence. We consider infinite networks below, the finite case being immediate.
+
+\paragraph{An edge multiplier.}
+Write \(D_{xx}=d_x=\sum_y c_{xy}\), \(A_{xy}=c_{xy}\), \(P=D^{-1}A\), and \(R_z(x,y)=\sum_{n\ge0}z^nP^n(x,y)/d_y\). The symmetric kernel \(R_z=(D-zA)^{-1}\) can equivalently be defined using the bounded normalized resolvent. For an edge \(uv\), the symbol \((1+z)(R_z(x,u)-z R_z(x,v))\) on \(z=\rho e^{it}\), \(0<\rho<1\), is an \(\ell^p(\mathbb Z)\) multiplier of norm at most \(C_p/c_{uv}\) for \(1<p<\infty\), uniformly in \(x,\rho\). By first entry into \(\{u,v\}\) it suffices to check endpoint rows, because the entry kernels have total coefficient mass at most one.
+
+Near \(1\) put \(h=|1-z|<1/2\), \(r=1-h\), \(F_z=\mathbb E_v z^{T_u}\), and \(B_r=1-\mathbb E_u r^{T_u^+}\). The first-entry identity gives \(R_z(u,v)=R_z(u,u)F_z\). Since \(|1-z^m|\lesssim1-r^m\), the first step to \(v\) gives \(|1-F_z|\lesssim d_u B_r/c_{uv}\). Spectral comparison on \([-1,1]\) gives \(|R_z(u,u)|+h|\partial_zR_z(u,u)|\lesssim R_r(u,u)=(d_u B_r)^{-1}\). To bound the derivative of \(F_z\), let \(Q\) be \(P\) killed at \(u\) and \(b(w)=P(w,u)\). Then \(\partial_z F_z=[(I-zQ)^{-2}b](v)\). By Cauchy--Schwarz, spectral comparison with \(r\), and positivity of the real resolvent, its absolute value is at most a constant times
+\[
+ c_{uv}^{-1}\|(I-rQ)^{-1}b\|_{\ell^2(d)}^2:
+\]
+use \(\delta_v/d_v\le b/c_{uv}\) on the evaluation side. The squared norm here equals
+\[
+ d_u\sum_{m\ge0}(m+1)r^m\mathbb P_u(T_u^+=m+2)
+ \le d_u B_r/h,
+\]
+by \((m+1)r^m\le (1-r^{m+2})/(1-r)\). The other endpoint follows by interchanging \(u,v\) and using \(F_z-z=(F_z-1)+(1-z)\) for that row. Hence the symbol and \((1-z^2)\) times its derivative are bounded by \(C/c_{uv}\) near \(1\). Near \(-1\), the spectral bounds \(O(|1+z|^{-1})\) for the resolvent and \(O(|1+z|^{-2})\) for its derivative give the same conclusion; away from both endpoints the bounds are uniform. For the endpoint matrix entries the evaluation norms introduce at most \(1/\min(d_u,d_v)\le1/c_{uv}\). Since \(|1-e^{2it}|\le2|1-\rho^2e^{2it}|\), the scalar multiplier theorem \cite[Theorem~1.3]{blunck} applies. For \(p=2\) the symbol bound and Parseval suffice. The same spectral estimates show that \((1-z^2)R_z(x,u)\) is an \(\ell^p\) multiplier of norm at most \(C_p/d_u\), by first entry into \(u\) and the diagonal resolvent estimate.
+
+\paragraph{Comparison of diagonal Green kernels.}
+Write \(H(x,y)=\sum_{n\ge0} P^n(x,y)^k\) and \(L_z=D-zA\). On the fixed network \(R'_z-R_z=R'_z(L_z-L'_z)R_z\); the contribution of \(uv\) to the \((x,y)\) entry is
+\[
+ (c_{uv}-c'_{uv})\left[
+ (R'_z(x,u)-zR'_z(x,v))R_z(u,y)
+ +(R'_z(x,v)-zR'_z(x,u))R_z(v,y)\right].
+\]
+In the \(D^{1/2}\) normalization each perturbation operator is \(O(a_e)\), where \(a_e=|c'_e-c_e|/\min(c_e,c'_e)\); thus the operator sum converges absolutely. Multiply the identity by \(1+z\) and take the coefficient \(\ell^k\) norm on the radius-\(\rho\) circle. Nonnegative coefficients bound the norm of \(R'_z\) by that of \((1+z)R'_z\). Apply the multiplier estimates and let \(\rho\uparrow1\); since \(d'_y/d_y\) is uniformly bounded this gives
+\[
+ H'(x,y)^{1/k}\lesssim H(x,y)^{1/k}
+ +\sum_{uv}a_{uv}\big(H(u,y)^{1/k}+H(v,y)^{1/k}\big).
+\]
+For \(\nu\) the normalized measure \(\delta_o+\sum_{uv}a_{uv}(\delta_u+\delta_v)\), Jensen's inequality now yields \(H'(x,y)\lesssim H(x,y)+H(\nu,y)\), where the first argument denotes integration. Integrating and reversing the roles gives \(H'(\nu,y)\asymp H(\nu,y)\).
+
+For finite changes let \(U\) pull back functions from the old network by collapsing new vertices onto a common vertex \(o\), and let \(J\) push masses forward by collapsing removed vertices onto \(o\). For common \(y\) use
+\[
+ R'_z\delta_y-UR_z\delta_y=R'_z(JL_z-L'_zU)R_z\delta_y.
+\]
+The middle operator has finitely supported entries linear in \(z\); at \(z=1\) its columns sum to zero. Express each column as a finite linear combination of edge differences along fixed paths in the new network plus \((1-z)\) times a finitely supported vector. After multiplication by \(1+z\), these are controlled by the edge and diagonal multipliers: a bare edge difference differs from its \(z\)-weighted version by \((1-z)\) times a vertex term. For the finitely many old columns \(a\), use \(H(a,y)\le P^\ell(o,a)^{-k}H(o,y)\) along a fixed path of length \(\ell\) to \(a\). Thus the same comparisons hold on common vertices with \(\nu=\delta_o\).
+
+\paragraph{Infinite visits.}
+The diagonal states belong to one irreducible class of the synchronous product chain: all coordinates can follow the same path. If this class is recurrent, all diagonal Green entries are infinite, and the two-way comparisons preserve this case. Otherwise all are finite and \(H(x,y)\le H(y,y)\). The start law \(\nu\) here means a random common vertex, not independent samples of start vertices. For a finite nonempty diagonal set \(B\), put \(K(x,y)=H(x,y)/H(\nu,y)\). The hitting probability from \(\nu\) is in \([(2I_B)^{-1}, I_B^{-1}]\), where \(I_B=\inf_{\sigma}\sum_{x,y}\sigma(x)K(x,y)\sigma(y)\) and \(\sigma\) ranges over probabilities on \(B\). Indeed the total visits weighted by \(\sigma(y)/H(\nu,y)\) have mean one and second moment at most twice this energy, giving the lower bound. For the upper bound take \(\sigma\) to be the conditional first-hit distribution; strong Markov gives \(\sum_x\sigma(x)H(x,y)=H(\nu,y)/\mathbb P_\nu(T_B<\infty)\) for \(y\in B\). This is the Martin capacity comparison \cite{bpp}. In particular \(I_B\ge1/2\). The comparisons give \(K'\lesssim K+1\) and conversely, so hitting probabilities are comparable uniformly in \(B\). Exhaust arbitrary sets by finite sets, then take complements of increasing finite sets in the common vertex set. In the transient class a finite diagonal set cannot be visited infinitely often. This compares the two probabilities of infinitely many collisions.
+
+Finally the tail of a recurrent coordinate walk started at a fixed state is trivial \cite[Proposition~2.1]{bps}. For finitely many independent coordinates apply reverse martingale convergence to products of bounded coordinate-path functions and their linear span to obtain triviality of the joint tail. The common zero--one value is the same at every diagonal start, since the product chain connects all diagonal states. This converts comparison from \(\nu\) into invariance.
+\begin{thebibliography}{9}
+\bibitem{bps} M.\ T.\ Barlow, Y.\ Peres and P.\ Sousi, \emph{Collisions of random walks}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ 48 (2012), 922--946. \href{https://doi.org/10.1214/12-AIHP481}{DOI: 10.1214/12-AIHP481}.
+\bibitem{blunck} S.\ Blunck, \emph{Maximal regularity of discrete and continuous time evolution equations}, Studia Math.\ 146 (2001), 157--176. \href{https://doi.org/10.4064/sm146-2-3}{DOI: 10.4064/sm146-2-3}.
+\bibitem{bpp} I.\ Benjamini, R.\ Pemantle and Y.\ Peres, \emph{Martin capacity for Markov chains}, Ann.\ Probab.\ 23 (1995), 1332--1346. \href{https://arxiv.org/abs/math/0404054}{arXiv:math/0404054}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

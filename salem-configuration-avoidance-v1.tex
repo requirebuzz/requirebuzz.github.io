@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\title{Sharp Salem-Set Avoidance of Hausdorff-Small Configurations}
+\author{requirebuzz}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For \(n\)-point configurations in the \(d\)-torus, we prove Denson's configuration-avoidance conjecture under the weaker assumption that the forbidden set has Hausdorff dimension at most \(\alpha\). The sharp avoidance dimension is \(\min\{d,(dn-\alpha)/(n-1)\}\), attained by compact Salem sets with the same upper box dimension. A single compact forbidden set gives the sharp worst-case intersection dimension above this threshold.
+\end{abstract}
+Let \(E^{[n]}\) denote the tuples in \(E^n\) with pairwise distinct coordinates. The Fourier dimension is the supremum of \(t\in[0,d]\) for which some probability supported on the set has Fourier coefficients \(O((1+|\xi|)^{-t/2})\); the measure may depend on \(t\). Set \(\kappa=dn-\alpha\) and \(\beta=\min(d,\kappa/(n-1))\). Denson's published Conjecture 1.1 \cite{denson} imposes a countable union of closed sets of lower box dimension at most \(\alpha\), which implies our Hausdorff-dimension assumption.
+
+\begin{theorem}\label{avoid}
+Let \(d\ge1\), \(n\ge2\), \(0\le\alpha<dn\), and \(Z\subset(\T^d)^n\) have Hausdorff dimension at most \(\alpha\). For each \(0<s\le\beta\) there is a compact \(E\subset\T^d\) with
+\[
+ E^{[n]}\cap Z=\varnothing,\qquad
+ \dim_F E=\dim_H E=\overline{\dim}_B E=s .
+\]
+If \(Z\) is a countable union of compact sets, or \((n-1)s<\kappa\), one probability on \(E\) has Fourier decay of every order \(t<s\).
+\end{theorem}
+\begin{theorem}\label{sharp}
+If \(d\le\alpha<dn\), there is one compact \(Z_*\subset(\T^d)^n\) with \(\dim_H Z_*=\dim_A Z_*=\alpha\) such that every compact \(E\) of Hausdorff dimension \(s>\beta\) has \(\dim_H(E^{[n]}\cap Z_*)\ge ns-\kappa\).
+For \(\beta\le s\le d\), set \(h_s(2^{-j})=2^{-sj+\sqrt j}\), interpolated monotonically at small scales. If \(\mathcal H^{h_s}(E)>0\), then \(\mathcal H^{ns-\kappa}(E^{[n]}\cap Z_*)=\infty\).
+Conversely, if \(\dim_H Z\le\alpha\) and \(\beta<s\le d\), some compact Salem set \(E\) of dimension \(s\) satisfies \(\dim_H(E^{[n]}\cap Z)\le ns-\kappa\).
+\end{theorem}
+
+\section{Finite selection}
+\begin{lemma}\label{finite}
+On a standard Borel probability space \((S,\lambda)\), let \(R\subset S^k\) be Borel, \(k,M\ge2\), \(\lambda^k(R)\le M^{1-k}\), and \(0<\vartheta\le1/4\).
+There are at most \(M\) independent samples with deterministic positive weights \(a_i\) and survival events \(D_i\) such that no ordered \(k\)-tuple of distinct surviving indices belongs to \(R\). For
+\[
+ P=\sum_i a_i\delta_{X_i},\qquad
+ Q=\sum_i \frac{a_i\1_{D_i}}{p_i(X_i)}\delta_{X_i},
+ \quad p_i(x)=\mathbb P(D_i\mid X_i=x),
+\]
+we have \(p_i\ge1-\vartheta\), \(\E Q=\E P\le\lambda\), and
+\[
+ \|Q(f)-\lambda(f)\|_q\le C_k\vartheta^{-1}q^{k-1/2}M^{-1/2}
+ \quad (q\ge2,\ |f|\le1).
+\]
+The expectation of the distinct-index part of \(P^{\otimes l}\) is at most \(\lambda^{\otimes l}\). If \(k=1\) and \(\lambda(R)\le M^{-1/2}\), the same conclusions except for inverse-survival correction and \(\E Q=\E P\) follow by independent uncorrected deletion.
+\end{lemma}
+\begin{proof}
+Index relations by subsets \(I\) of the coordinate positions, with \(R\) the initial top relation. In descending arity, for each \(J\subsetneq I\) of size at least two, move all fibres of \(R_I\) whose measure exceeds \(M^{|J|-|I|}\) to the relation on \(J\), retaining their bases there rather than their full tuples. The increase in \(M^{|J|-1}\lambda^J(R_J)\) is at most \(M^{|I|-1}\lambda^I(R_I)\). Thus the sum of normalized masses stays \(O_k(1)\). Every original forbidden tuple contains a final partial edge, and the final fibre bounds hold for all \(|J|\ge2\).
+
+Let \(A(x)\) sum the one-coordinate fibre masses at \(x\) in all positions of all final relations, weighted by \(M^{|I|-1}\). Let \(B(x)\) be \(1+A(x)/\vartheta\) rounded upwards to a power of two, so \(\int B\,d\lambda=O_k(\vartheta^{-1})\). For a stratum \(B=b\) of mass \(p_b\), draw \(K_b=\lfloor Mp_b/b\rfloor\) conditional samples, each of weight \(p_b/K_b\), discarding strata with \(b>\sqrt M\) or \(K_b=0\). The omitted mass is \(O_k(\vartheta^{-1}M^{-1/2})\) by Markov and a geometric sum. Each retained weight is at most \(2B_i/M\) and the sum of the sampling laws is bounded by \(M\,d\lambda/B\). Also \(\sum_i B_i^2\le M\int B\,d\lambda\). Designate a least-cost endpoint of each realized ordered partial edge and delete all designated endpoints simultaneously. Conditional on root \(X_i=x\), deletion requires an incident edge whose other endpoints all have cost at least \(B_i\). Use the product intensity and bound one of its denominators below by \(B_i\); the expected number of such edges is at most \(A(x)/B_i\le\vartheta\). This gives the survival bound and thus the expectation identity. For the distinct-index domination use independence and add the omitted nonnegative terms in \((\E P)^{\otimes l}\).
+
+Let \(H_i\) sum the minimum costs of realized edges incident to \(i\). Expand \(H_i^q\) over ordered lists of \(q\) incident edges. When integrating the last edge, fix the slots occupied by previously used indices (including the root) and their assignments; there are at most \((C_kq)^{k-1}\) choices after choosing the root position. If at least two slots are old, the edge cost is at most \(B_i\), and product intensity with the fibre bound gives an upper bound \(B_i\) for each choice, including entirely old edges. If only the root is old, cancel the intensity denominator at one fresh endpoint with its cost as an upper bound for the least cost, giving the corresponding summand of \(A(x)\). Iterating backwards gives \(\|H_i\|_{q\mid X_i}\le C_k q^{k-1}B_i\). When resampling \(X_i\), another endpoint changes survival only if designated by an old or a new edge through \(i\); at an unchanged location its correction factor is unchanged. Hence the change in \(Q(f)\) is at most \(C(B_i+H_i+H_i')/M\). Conditional Jensen gives the same \(L^q\) bound on the \(i\)-th Doob difference. The martingale inequality \(\|\sum_i U_i\|_q^2\le(q-1)\sum_i\|U_i\|_q^2\) for real differences follows by differentiating the squared \(L^q\) norm twice along each increment (the first derivative vanishes, the second is at most \(2(q-1)\|U_i\|_q^2\) by H\"older). Use it on both real and imaginary parts and add the omitted mass. The one-coordinate version follows from independent bounded sampling, with deletion bias at most \(M^{-1/2}\).
+\end{proof}
+
+\section{Multiscale selection}
+At level \(j\), put \(r_j=2^{-j}\) and allow at most \(2j\) predetermined operations. Given the past, an operation updates at most \(n\) labelled current probabilities by sampling from the uniform mixture on disjoint labelled copies; a geometric forbidden region \(U\) is tested with its prescribed list of labels, allowing repetitions. Use \(M=\lfloor2^{ju}\rfloor\), where \(0<u_0\le u\le d\), and \(\vartheta=j^{-4}\). Write \(e_k=\max(k-1,1/2)\) for \(k\) tested slots. Stop if the product mass of the labelled relation exceeds \(M^{-e_k}\). Otherwise select as above, normalize each updated type separately, and smooth with a fixed smooth probability bump of radius \(\rho_j=r_j/j^2\). Total subsequent motion per coordinate is \(O(r_j/j)\).
+
+For each type test the unnormalized correction against its label indicator times \(\exp(-2\pi i\xi\cdot x)\), \(|\xi|\le2^{2j}\). Take \(q=\lceil C_{d,n}j\rceil\) and apply Markov and the union bound. Except on conditional probability \(e^{-j}\), the errors after undoing the uniform label probability are at most \(C_{d,n}j^{n+5}2^{-ju/2}\). Stop on failure. The zero frequency ensures that normalization costs at most \((1-j^{-4})^{-1}\) when starting late. Writing \(\mu'_i=\mu_i*\varphi_{\rho_j}+\Delta_i\), one has for \(0\le t\le u\)
+\[
+ \sup_\xi (1+|\xi|)^{t/2}|\widehat{\Delta_i}(\xi)|
+ \le C_{d,n} j^{n+d+6}2^{-j(u-t)/2}.                 \tag{1}
+\]
+At tested frequencies multiply the error by \(O(\rho_j^{-t/2})\) using the bump. At larger frequencies use the trivial measure bound and a sufficiently high decay power of the bump. Convolution contracts these Fourier norms; at each fixed frequency its accumulated smoothing changes are summable. Weak compactness and (1) give a probability limit with every decay order below the lower limit of the exponents used on that type. Its support stays within the subsequent-motion neighbourhood of each surviving sample set at each update.
+
+For a fixed list of \(l\le n\) types let \(\Gamma\) be their product measure multiplied by the indicator of no previous stop. If \(Kf\) is the test obtained by smoothing the selected coordinates of a nonnegative \(f\), and \(Kf\) vanishes on the diagonals of the updated coordinates, then
+\[
+ \E[\Gamma'(f)\mid\text{past}]
+ \le (1-j^{-4})^{-2l}\Gamma(Kf).                       \tag{2}
+\]
+Indeed, the two losses are normalization and inverse-survival weights; they bound product weights pointwise. Repeated sample indices contribute zero, and the distinct-index part satisfies Lemma~\ref{finite} after undoing the label weights. In the uncorrected one-coordinate version the same pointwise majorization holds. No independence of current type measures is presumed. At a deterministic reference level \(b\) take density bound \(D_b=C_d\rho_b^{-d}\) just after all relevant types receive their regular update. For a region \(U\) separated from diagonals by \(\delta/2\), with all motion after \(b\) at most \(\delta/8\) per coordinate, iterate (2) backwards; the tests remain off the diagonals, smoothing preserves volume, and the factors have bounded product since \(\sum_j2j\,j^{-4}<\infty\). Thus \(\E\Gamma(U)\le C_n D_b^l |U|\).
+
+A \(\delta\)-separated target of Hausdorff dimension at most \(a\) has a dyadic open cover at arbitrarily late scales with counts \(N_j\) and \(\sum_j N_j r_j^h\le1\), \(h>a\). Enlarge the balls to \(4r_j\) after choosing centers in the target. At each level their union has volume \(O(2^{-j(dk-h)})\), so the probability of reaching and then failing its mass test is at most
+\[
+ C_{d,n}D_b^k 2^{-j(dk-h-u e_k)}.                     \tag{3}
+\]
+When the exponent is positive, its sum can be made arbitrarily small by delaying the start after fixing \(b\). Any forbidden limiting tuple within an original ball would have all its ancestors among distinct surviving indices inside the enlarged ball at that operation, since subsequent motion is \(O(r_j/j)\). This contradicts selection.
+
+\section{Avoidance}
+For a countable union of compacta, enumerate its compact pieces intersected with closed separation conditions \(1/l\), \(l\ge1\). Give piece \(m\) a consecutive block with exponent \(u_m<s\), where \(u_m\uparrow s\). Choose \(h_m>\alpha\) with \(dn-h_m>(n-1)u_m\), and finite covers so late that (3) sums to less than \(2^{-m-4}\) after a fixed reference level with small enough motion. At empty levels perform ordinary empty-relation updates. The Fourier failures sum to less than \(1/4\) by starting late. A nonstopping realization exists; its probability has all decay orders \(t<s\), and its support is covered at level \(j\) by at most \(2^{js}\) balls of radius \(O(2^{-j})\). This gives the three dimensions. For arbitrary \(Z\) with \((n-1)s<\kappa\) use \(u=s\) instead, an infinite cover for each separated piece started after both its reference and its index, and one regular operation per level even if there is no cover. There are at most \(2j\) operations, and the same estimates apply.
+
+At the remaining endpoint choose \(p\in\T^d\) such that all single-coordinate sections of \(Z\) at \(p\) have dimension at most \(\alpha-d\), or are empty if \(\alpha<d\). Indeed, if \(\alpha\ge d\), take covers with summable \((\alpha+\varepsilon)\)-costs and radii tending to zero. The integral of the sectional \((\alpha-d+\varepsilon)\)-cost is bounded by a constant times the original cost; let \(\varepsilon\downarrow0\) along a sequence. When \(\alpha<d\) use the null coordinate projections. Introduce disjoint smooth type measures in balls of radius \(2^{-i-6}\) centered at \(p+2^{-i-1}e_1\), at level \(J_0+i-1\). The motion estimate preserves disjointness for large \(J_0\). Choose \(0<u_1\le u_2\le\cdots<s\) tending to \(s\). Each active type has a regular empty update at its exponent each level. Enumerate separated pieces of both \(Z\) and the sections at \(p\), paired with every ordered type list. The operation for such a list uses exponent \(u_{i_*}\) with \(i_*\) the largest label. The dimension allowance for \(n-1\) coordinates is \(\alpha-d\), so \(dk-a=\kappa\) for both kinds of pieces; \(e_k u_{i_*}<\kappa\). Start each cover after its index and its fixed reference level when all labels are active and motion is small. There are again at most \(2j\) operations and total failure probability less than one. Each limit support \(E_i\) has Fourier dimension at least \(u_i\), and all \(E_i\) together with their sole accumulation point \(p\) form a compact set. A distinct tuple uses \(p\) at most once, so it is avoided by one of the assigned covers. At level \(j\) the \(O(j)\) active types each require at most \(2^{js}\) balls, and the inactive ones with \(p\) fit in one ball of radius \(O_{J_0}(2^{-j})\). The upper box dimension is at most \(s\), and \(\sup_i u_i=s\) supplies the lower bound.
+
+\section{The sharp forbidden set}
+Put \(b_j=C2^{-sj+\sqrt j}\), \(t=ns-\kappa\), \(T_k=2^{-tk-\sqrt k}\) for \(\beta\le s\le d\). Retain the full dyadic tree in the \(dn\)-cube to level \(L\). For \(j>L\) let
+\[
+ A_j=\lfloor\alpha(j-L)+(n+3)(\sqrt j-\sqrt L)\rfloor,\qquad
+ R_j=2^{dn(j-L)-A_j}.
+\]
+From each surviving parent choose uniformly \(2^{A_j-A_{j-1}}\) children, independently across parents; these are admissible for large \(L\). Write \(U_j\) for their union, using half-open cells for mass balances, and \(F_j(\nu)=R_j\nu(U_j)\). We select one tree so that simultaneously for \(j>L\), \(k=0\) or \(L\le k<j\), and all product vectors of depth-\(j\) cell masses with each factor's total at most \(b_k\) and each entry at most \(b_j\),
+\[
+ |F_j(\nu)-F_{j-1}(\nu)|
+ \le j^{-2}\big(F_{j-1}(\nu)+2^nT_k\big).              \tag{4}
+\]
+Both one-sided inequalities are multiaffine, so only extreme vectors of the constraints in each factor need testing. They have entries \(0\), \(b_j\), and at most one intermediate entry fixed by the total constraint. There are at most \(\exp(C_{d,n} j(1+b_k/b_j))\) product tests. Given the past, parental contributions are independent nonnegative, have total mean \(F_{j-1}\), and are bounded by \(D=2^{dn}R_j b_j^n\). For each bounded summand \(X\), expanding the exponential gives \(\E e^{z(X-\E X)}\le e^{Cz^2D\E X}\) when \(|z|D\le1\). With either sign of \(z\) and \(|z|=c j^{-2}/D\) the failure probability is at most \(2\exp(-c j^{-4} T_k/(R_j b_j^n))\) for the bound using \(T_k\). Compared with the logarithm of the number of tests, the exponent is bounded below up to fixed factors by
+\[
+ j^{-5}2^{\kappa L-(n+3)\sqrt L+((n-1)s-\kappa)(j-k)+4\sqrt j-2\sqrt k}.
+\]
+It grows uniformly at late levels. Round \(s\) down on the mesh \(\beta+j^{-1}\mathbb Z_{\ge0}\): the cell bounds increase and \(T_k\) changes by at most \(2^n\). The union bound over this mesh and \(k\) gives positive conditional probability of success at every step, so fix successful choices successively.
+
+For a product of probabilities \(\nu\) with each cell mass bounded by \(b_j\), (4) at \(k=0\) implies \(1/2\le F_j(\nu)\le2\) for large \(L\). Restricted to a product cell \(P\) at depth \(k\ge L\), \(F_k(\nu|_P)\le R_k b_k^n\lesssim T_k\), so (4) iterated gives \(\sup_{j\ge k} F_j(\nu|_P)\lesssim T_k\). Any weak subsequential limit of \(R_j\1_{U_j}\nu\) has mass at least \(1/2\), is supported in the limiting closed cells intersected with the factor supports, and has ball masses at scales \(2^{-k}\) bounded by \(O(T_k)\). For the latter use the open-set inequality and a bounded number of intersecting dyadic cells. Since \(T_k=o(2^{-kt})\), the support has infinite \(\mathcal H^t\) measure.
+
+For compact \(E\) with positive \(h_s\)-measure, the gauge mass distribution argument gives a probability with \(\mu(Q)\le C_Eh_s(\ell Q)\) on dyadic cells. To see it directly, in the finite dyadic tree of closures meeting \(E\), charge capacity \(h_s(2^{-j})\) at level \(j\); passing flow down the tree gives mass equal to the least cut cost. This cost has a uniform positive lower bound, since cuts of arbitrarily small cost have all diameters tending to zero and cover \(E\). Place the flow at a point of \(E\) per leaf and take a weak limit, using neighbouring cells at boundaries. Choose a cell \(Q\) of depth \(a\ge2\) at which \(\mu(Q)/h_s(\ell Q)\) is at least half its supremum over these depths. Restrict, normalize and rescale \(Q\) to a unit cube. Then the cell bounds are at most \(2h_s(2^{-j})\) by \(\sqrt{a+j}\le\sqrt a+\sqrt j\). Choose a fixed level \(k_0\) (uniform for \(s\ge\beta\)) at which every cell with neighbours has mass at most \(1/(4n)\). Sequential selection gives \(n\) mutually nonadjacent cells of mass at least \(2^{-dk_0-1}\). Retaining a compact subset of at least half that mass in each, and normalizing, gives product probabilities with common \(C=2^{dk_0+3}\); take \(L>k_0\) after \(C\). Their intersection measure is supported on the part \(K'\) of the limiting tree with nonadjacent coordinate addresses at level \(k_0\), hence off the diagonal.
+
+Let \(Z_*\) be the union of simultaneous dyadic copies of \(K'\) in every position cell \(Q\) at depth at least two, together with the full diagonal. It is compact as new limits at unbounded depth lie on the diagonal. Applying the argument in the chosen \(Q\) proves the gauge conclusion; approaching \(\dim_H E\) from below gives the claimed dimension lower bound. Equal branching measure from any allowed prefix yields \(\dim_H K'\ge\alpha\), and a cylinder has at most \(C_L2^{\alpha m+(n+3)\sqrt m}\) descendants \(m\) levels below. In a radius-\(2^{-k}\) ball, a copy of depth \(a<k\) that meets the ball has coordinate spread comparable to \(2^{-a}\). As the spread varies by \(O(2^{-k})\), only boundedly many such depths and locations per depth can meet the ball. At depth \(k+l\), \(0\le l<m\), there are \(O(2^{dl})\) copies in the ball, each using at most the descendant count at \(m-l\). Smaller copies lie within \(O(2^{-k-m})\) of the diagonal. Since \(\alpha\ge d\), the resulting cover uses at most \(C(1+m)2^{\alpha m+(n+3)\sqrt m}\) radius-\(O(2^{-k-m})\) balls, proving the Assouad upper bound.
+
+For the converse run the single-type empty-relation scheme with \(u=s\). At late level \(j\), for a ball centered at a separated tuple, hitting by the final \(E^{[n]}\) requires \(n\) distinct sampled indices in its enlargement. The sampling intensity (at most \(M\) times the current measure) and the distinct-index product estimate, followed by (2) from a fixed reference with sufficiently small motion, bound this probability on nonstopping realizations by \(C_\delta M^n r_j^{dn}\le C_\delta r_j^{n(d-s)}\). For \(q>ns-\kappa\) choose covers for the separated part of \(Z\) with summable \((q+n(d-s))\)-cost and radii tending to zero. The total \(q\)-cost of the balls hit on nonstopping realizations has finite expectation. The \(q\)-cost along these covers tends to zero almost surely on that event. Take countably many separations and exponents \(q\) down to the claimed bound; the event of no stop still has positive probability. This gives the converse.
+\begin{thebibliography}{9}
+\bibitem{denson} J.\ Denson, \emph{Large Salem sets avoiding nonlinear configurations}, Proceedings of the Royal Society of Edinburgh Section A: Mathematics. \href{https://doi.org/10.1017/prm.2025.10097}{DOI: 10.1017/prm.2025.10097}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

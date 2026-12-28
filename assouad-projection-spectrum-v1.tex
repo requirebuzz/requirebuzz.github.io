@@ -1,0 +1,281 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sharp Projection Spectra, Prescribed Profiles and Exceptional Directions}
+\author{requirebuzz}
+\date{}
+\usepackage{lmodern}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(0<d<1\). For every compact Ahlfors \(d\)-regular planar set, almost every orthogonal projection has Assouad spectrum at most
+\(\min\{1,d+\frac{d^2}{1+d}\frac{\theta}{1-\theta}\}\), simultaneously for all \(0<\theta<1\).
+We construct a single compact Ahlfors \(d\)-regular Lipschitz graph over a Cantor set whose projections attain this bound simultaneously on a closed arc of kernel directions, while having spectrum \(d\) in all other directions. Thus the almost-everywhere bound is optimal, and the projected spectrum need not be almost everywhere constant, even in this regular class.
+We classify direction-dependent excess profiles under a sharp Hausdorff condition, give endpoint formulas for capacity profiles, and determine sharp bounds on exceptional directions in the plane.
+\end{abstract}
+
+\section{Statement}
+For a bounded set \(Y\), let \(N_r(Y)\) denote the least number of radius-\(r\) balls required to cover it. Following \cite{FY}, write \(\dim_A^\theta Y\) for the infimum of the exponents \(s\) for which a constant \(C_s\) satisfies
+\[
+ N_{W^{1/\theta}}(Y\cap B(y,W))\le C_s(W/W^{1/\theta})^s
+ \qquad(y\in Y,\ 0<W<1).
+\]
+Restricting to sufficiently small \(W\) leaves the dimension unchanged. A compact set \(X\) of positive diameter is Ahlfors \(d\)-regular if it supports a probability measure with \(\mu(B(x,s))\asymp s^d\) for every \(x\in X\) and \(0<s\le\operatorname{diam}X\). For an unoriented kernel direction \(v\), \(\pi_v\) is the orthogonal projection onto the perpendicular line. Angular measure is Lebesgue measure on angles modulo \(\pi\).
+
+\begin{theorem}\label{main}
+Fix \(0<d<1\) and put \(\kappa=d^2/(1+d)\).
+For every compact Ahlfors \(d\)-regular \(X\subset\mathbb R^2\), there is a full angular measure set of directions \(v\) on which
+\[
+ \dim_A^\theta\pi_v X\le
+ \min\{1,d+\kappa\theta/(1-\theta)\}
+ \quad\text{for all }0<\theta<1.
+\]
+There is one compact Ahlfors \(d\)-regular \(X\) for which equality holds in every direction of a nondegenerate proper closed arc, while in every direction outside that arc \(\dim_A^\theta\pi_vX=d\), simultaneously for all \(0<\theta<1\).
+\end{theorem}
+
+The construction gives a negative answer to the almost-everywhere constancy question for the Assouad spectrum formulated for compact sets by Fraser \cite[Question 3.2]{Fraser} and for bounded planar sets by Falconer, Fraser and K\"aenm\"aki \cite[Question 2.12]{FFK}. The latter paper gave non-constancy examples for uniformly discrete unbounded sets \cite[Theorem 2.9]{FFK}; the construction here instead uses one compact regular set for every spectrum parameter. For an Ahlfors \(d\)-regular set, the tube bound of \cite[Theorem 2.4]{FFK} simplifies to \(d+\frac d2\frac{\theta}{1-\theta}\). Our coefficient \(\kappa<d/2\) when \(0<d<1\), before capping the bound at one. The assertion concerns the orthogonal images themselves, not dimension profiles of the original set.
+
+\section{The almost-everywhere upper bound}
+Fix a sufficiently small dyadic \(R\), and choose a maximal \(R\)-separated set \(P_R\subset X\). Regularity applied to the disjoint balls of radius \(R/3\) centered at its points shows
+\[
+ |P_R|\lesssim R^{-d},
+ \qquad |P_R\cap B(x,L)|\lesssim (L/R)^d\quad(L\ge R).
+\]
+For the local bound, if the ball meets \(P_R\), enlarge it by a fixed factor about one of its points before estimating its measure. The same estimates apply at scales beyond the diameter using total mass.
+
+Fix \(\beta>\kappa\), with \(\beta<d\), and let \(M=\lceil R^{-\beta}\rceil\). Let \(E_R\) be the directions admitting a strip parallel to \(v\) of width \(4R\) containing at least \(M\) points of \(P_R\). This is measurable: for each of finitely many \(M\)-tuples, the difference between the maximum and minimum of its signed perpendicular coordinates is a continuous function of angle (and unchanged after the sign reversal); compare it to \(4R\).
+
+Choose a small constant \(a>0\) and set \(L_0=aRM^{1/d}\). For each point in such an \(M\)-tuple, at most \(M/2\) points lie within \(L_0\): this follows from the local estimate by taking \(a\) small, and \(L_0\ge R\) holds eventually. Hence every direction in \(E_R\) admits at least a fixed multiple of \(M^2\) ordered pairs in its strip separated by at least \(L_0\). For any fixed pair at distance \(\ell\ge L_0\), the directions for which its projection distance is at most \(4R\) have measure \(O(R/\ell)\), by the elementary sine formula. The number of ordered pairs at distances in \([2^jL_0,2^{j+1}L_0)\) is at most \(O(R^{-d}(2^j L_0/R)^d)\). Integrating the pair count and using \(d<1\) gives
+\[
+ |E_R| M^2\lesssim R^{-d}
+ \sum_{j\ge0} (2^jL_0/R)^{d-1}
+ \lesssim R^{-d}M^{(d-1)/d}.
+\]
+Thus \(|E_R|\lesssim R^{-d}M^{-1-1/d}\), summable along dyadic \(R\) since \(\beta>\kappa\).
+
+By Borel--Cantelli, outside one null set the bad strips cease to occur for each \(\beta\) in a fixed countable sequence decreasing to \(\kappa\). For such a direction take arbitrary outer radius \(W\) and a dyadic \(R\in[W,2W)\). The preimage of the interval of radius \(W\) is a strip; every \(R\)-ball in the net cover meeting this preimage has center in the strip enlarged by \(R\), whose width is \(2W+2R\le4R\). There are at most \(M\) such balls for small \(W\). For \(r=W^{1/\theta}\), regularity gives a cover of \(X\) in each ball by \(O((R/r)^d)\) balls of radius \(r\), by taking a maximal separated subset there and comparing masses. Projecting these covers yields
+\[
+ N_r(\pi_vX\cap B(y,W))\lesssim
+ W^{-\beta}(W/r)^d=(W/r)^{d+\beta\theta/(1-\theta)}.
+\]
+Use the line upper bound \(1\) and take \(\beta\downarrow\kappa\). The same full-measure directions work for every \(\theta\), since the strip estimates did not involve the fine scale.
+
+\section{A graph with two different spectral regimes}
+
+Set \(\kappa=d^2/(1+d)\). We prove that there is a compact Ahlfors \(d\)-regular set \(X\subset\mathbb R^2\) with
+\[
+ \dim_A^\theta P_tX=
+ \begin{cases}
+ \min\{1,d+\kappa\theta/(1-\theta)\},&t\in I,\\
+ d,&t\notin I,
+ \end{cases}
+ \qquad (0<\theta<1),
+\]
+where \(I=[-1/4,1/4]\), \(P_t(x,y)=y-tx\), and the omitted vertical kernel also has spectrum \(d\). Dividing \(P_t\) by \(\sqrt{1+t^2}\) gives the scalar orthogonal projection with the same kernel. Changing the scale of a set by a fixed factor does not change the spectrum: in the defining covering bound the radii and corresponding linked fine scales change only by fixed factors, which can be absorbed by one-dimensional covering. We work with \(P_t\) throughout.
+
+\subsection{Reserved cylinders}
+Put \(\lambda=2^{-1/d}<1/2\), and let \(C\subset[0,1]\) be the two-branch Cantor set with contraction ratio \(\lambda\) and branches at the endpoints. Its depth-\(q\) cylinders have length \(\lambda^q\) and gaps at least a fixed multiple of that length. The probability assigning mass \(2^{-q}\) to each such cylinder is Ahlfors \(d\)-regular: for \(\lambda^q\le s<\lambda^{q-1}\), a ball of radius \(s\) centered on \(C\) contains its center's depth-\(q\) cylinder and intersects at most a fixed number of these cylinders. In particular a cylinder of length \(a\) is a scaled copy of \(C\); the portion of such a copy in an interval of radius \(u\) has covering number at radius \(v\le u\) at most \(O(\max\{1,(\min\{u,a\}/v)^d\})\). This last bound follows by counting depth cylinders of scale comparable to \(v\) via regularity; it also applies to the full \(C\). Consequently the left endpoints of cylinders of length \(a\) are \(ca\)-separated and any interval of radius \(u\) contains at most \(O(\max\{1,(u/a)^d\})\) of them, by regularity or the mass estimate.
+
+For every sufficiently large integer \(h\), write \(h=2^\ell+b\), \(0\le b<2^\ell\), and reserve the cylinder \(I_h\) whose address is \(0^\ell1\) followed by the \(\ell\)-digit binary expansion of \(b\). These cylinders are pairwise disjoint, have lengths \(D_h=\lambda^{2\ell+1}\), and lie where \(x\asymp\lambda^\ell\). Put \(\eta_h=2^{-h}\). Choose a list of at most \(2^h\) slopes \(t_j\in I\) whose \(\eta_h\)-neighborhoods cover \(I\); for instance divide \(I\) into \(2^h\) equal pieces and use their midpoints. Assign each label its own relative depth-\(h\) cylinder \(J\) in \(I_h\). Let \(L=D_h\lambda^h\) be the common length of these cylinders. Divide each \(J\) into all its relative depth-\(\lceil dh\rceil\) cylinders \(A\), of length \(R=L\lambda^{\lceil dh\rceil}\). Their number \(K=2^{\lceil dh\rceil}\) satisfies
+\begin{equation}\label{ratio}
+ R\asymp L\eta_h,\qquad
+ \lim_{h\to\infty}\frac{\log K}{\log(1/R)}=\kappa,\qquad K\le R^{-d}.
+\end{equation}
+The limit follows from \(\log(1/R)=(h/d+h+O(\log h))\log 2\).
+
+Write \(x_A,x_J\) for left endpoints and fix \(w=4\). On \(C\cap A\) define
+\[
+ f(x)=x_J^2+t_j(x_A-x_J)+U_A+w(x-x_A),
+ \qquad U_A\in[0,R].
+\]
+Elsewhere on \(C\) put \(f(x)=x^2\). This is uniformly Lipschitz for all the allowed choices. Inside \(A\) the slope is \(w\). Within one \(J\), it differs from the line of slope \(t_j\) through \((x_J,x_J^2)\) by \(O(R)\), absorbed by the gaps between distinct \(A\)'s. At points in different \(J\)'s, or one assigned \(J\) and its exterior, the individual perturbations from \(x^2\) are \(O(L)\); each associated \(J\) has a gap \(\gtrsim L\) from any point of \(C\) outside it. This remains true when the two \(J\)'s have different lengths, by applying the gap bound to each separately. Hence \(X=\{(x,f(x)):x\in C\}\) is bi-Lipschitz to \(C\), and pushing forward the Cantor probability makes \(X\) compact and Ahlfors \(d\)-regular.
+
+\subsection{Choosing shifts}
+Independently choose each \(U_A\) uniformly on \([0,R]\), initially for a single fixed \(J\). For \(|t-t_j|\le 2\eta_h\) its projected image lies in an interval of length \(O(R)\), because the coarse locations vary by at most \(2\eta_h L\) and the shifts and internal variations are \(O(R)\). In each \(A\) the image before adding \(U_A\) is a linearly scaled Cantor copy with size \(\asymp R\); here \(w-t\) is bounded above and away from zero. For \(r=R/T\) with large \(T\), choose \(b_0\asymp T^d\) points at distance at least \(3r\) from each other in each such copy, then use only the first \(k=\min\{K,\lfloor T^{1-d}\rfloor\}\) copies. For the shifted points let \(n_q\) be the count in half-open grid intervals of length \(r\), and \(Z\) the number of occupied intervals. A point pair from different copies has probability at most \(2r/R\) of lying in the same interval, by conditioning on one shift and testing the interval for the other. A pair from the same copy cannot collide. Thus \(\mathbb E\sum_q n_q^2\lesssim kb_0+(kb_0)^2/T\lesssim kb_0\). Since \((kb_0)^2\le Z\sum_q n_q^2\), Jensen's inequality gives \(\mathbb E Z\gtrsim kb_0\). Changing one shift affects \(Z\) by at most \(2b_0\), so the bounded differences inequality gives
+\[
+ \Pr\bigl(Z<c_0kb_0\bigr)\le e^{-c_1 k}
+\]
+with fixed positive constants. An interval of radius \(r\) meets at most four grid intervals, so this event's complement gives \(N_r\gtrsim\min\{KT^d,T\}\).
+
+For each dyadic \(T\) with \(2^{\sqrt h}\le T\le2^{h^4}\), test a net in \(|t-t_j|\le 2\eta_h\) of spacing at most \(r/L\). The total number of tests is \(\exp(O(h^4))\), using \(R\asymp L\eta_h\), while \(k\ge 2^{c_2\sqrt h}\) for a positive \(c_2\) and all large \(h\). The union bound therefore permits a choice successful in every test, separately in every \(J\). Moving from the net to any \(|t-t_j|\le\eta_h\) moves projected points relative to the common translation by at most \(r\); an \(r\)-cover of the new image becomes a \(2r\)-cover of the old image after undoing the translation. Covering at \(2r\) rather than \(r\) costs only a fixed factor. Monotonicity and comparison to the adjacent dyadic scale extend the bound to intermediate ratios. For every fixed \(0<\theta<1\), the ratio \(R/R^{1/\theta}\) belongs to the interior of the tested regime for all sufficiently large \(h\), by \eqref{ratio}. Therefore for \(t\in I\) and the matching cylinder at each such \(h\), the projected image has
+\[
+ N_{R^{1/\theta}}\gtrsim \min\{K(R/R^{1/\theta})^d,R/R^{1/\theta}\}.
+\]
+Its \(O(R)\) diameter allows subdivision into a fixed number of balls of radius \(R\) centered in the projected set; at least one has a corresponding lower bound up to a constant. Taking logs and using \eqref{ratio} gives the claimed spectral lower bound on \(I\).
+
+\subsection{Upper bounds in every direction}
+Fix finite \(t\), \(0<\theta<1\), and a target interval of radius \(W\), with fine scale \(\delta=W^{1/\theta}\). Constants may depend on \(t,d\). For one assigned \(J\), the points of its image differ from a translate of \((t_j-t)(C\cap J)\) by \(O_t(R)\) pointwise. If \(\delta\ge R\), the covering bound for the scaled Cantor copy gives \(O_t((W/\delta)^d)\) in the target interval: the corresponding original points are in an enlarged interval of radius \(O_t(W)\), and enlarging each fine interval by \(O_t(\delta)\) increases the number by a constant factor. If \(t=t_j\), the reference copy is just a point and the same estimate holds.
+
+If \(\delta<R\), cover each \(A\) separately, with at most \(O_t((\min\{W,R\}/\delta)^d)\) intervals per \(A\). For \(W\le R\), the factor relative to \((W/\delta)^d\) is at most \(K\); for \(W>R\) it is at most \(K(R/W)^d\). For any \(\epsilon>0\) and all large \(h\), \eqref{ratio} gives \(K\le R^{-c}\) with \(c=\min\{d,\kappa+\epsilon\}\). In either regime the factor is at most \(W^{-c}\), since \(c\le d\). If \(t\notin I\), the number of relevant \(A\)'s is at most \(O_t(\max\{1,(W/R)^d\})\): the endpoints \(x_A\) of contributing cylinders must map under the affine map of slope \(t_j-t\) into an interval of radius \(O_t(W+R)\); its slope is bounded below by \(\operatorname{dist}(t,I)>0\). The Cantor endpoint count then proves the assertion. Multiplying by the bound per \(A\) eliminates the loss \(W^{-c}\) entirely in this case.
+
+For clarity, we give the aggregation over \(J\)'s. If \(W\ge L>\delta\), the global covering number of one \(J\) is \(O_t((L/\delta)^d)\): the map \(x\mapsto f(x)-tx\) is Lipschitz with fixed constant and has domain a Cantor cylinder of length \(L\). The image is in an \(O_t(L)\)-neighborhood of \(x_J^2-tx_J\). On \(I_h\), the derivative \(2x-t\) has constant sign and modulus \(\gtrsim_t h^{-O_d(1)}\) for large \(h\): for \(t\ne0\) it is bounded away from zero for all sufficiently large \(h\); for \(t=0\) use \(x\asymp\lambda^\ell\). Thus the left endpoints of contributing \(J\)'s lie in an interval of radius \(O_t(h^{O_d(1)}(W+L))\). Counting these endpoints bounds their number by \(O_t(h^{O_d(1)}\max\{1,(W/L)^d\})\). When \(W<L\), multiply this count by the one-\(J\) local estimate above. When \(W\ge L\), multiply by the global estimate; the result is \(O_t(h^{O_d(1)}(W/\delta)^d)\). Fixed early \(h\) contribute only finitely many linearly projected Cantor copies (including copies collapsed to a point), so they contribute \(O_t((W/\delta)^d)\).
+
+Only \(O_d(1+\log(1/\delta))\) values of \(h\) satisfy \(L>\delta\). All remaining modified points are together within \(O_t(\delta)\) of the reference projection \(\{x^2-tx:x\in C\}\). The same is trivially true of unmodified points. That reference image has a local covering bound \(O_t((1+\log(1/\delta))(W/\delta)^d)\): around its critical point \(t/2\) split \([0,1]\) on both sides into dyadic distance bands down to distance comparable to \(\sqrt\delta\); on each band the map is uniformly bi-Lipschitz after dividing by its derivative scale, and below that distance its image is contained in an interval of diameter \(O(\delta)\). Pull back the target interval and apply the Cantor bound on each band, absorbing fixed-factor enlargements as above.
+
+The resulting power of \(1+\log(1/\delta)\) is subpolynomial as \(W\downarrow0\) for fixed \(\theta\). Letting \(\epsilon\downarrow0\) in the upper bound gives \(d+\kappa\theta/(1-\theta)\) on \(I\) (also bounded by one), and \(d\) outside \(I\). A noncritical unmodified cylinder exists in the rightmost branch for every finite \(t\). Its image is bi-Lipschitz to \(C\), so it gives the lower bound \(d\). For the vertical kernel the image is exactly \(C\). Finally \(I\) and its complement both contain a direction arc of positive angular measure, and the displayed values are distinct for every \(0<\theta<1\).
+
+% Requires amsmath, amssymb, amsthm and the theorem environment.
+% Bibliography keys: FFK = Falconer--Fraser--K\"aenm\"aki, arXiv:2606.28830v1.
+% OS = Orponen--Shmerkin, Projections, Furstenberg sets, and the ABC sum-product problem,
+% arXiv:2301.10199v5, Definition 2.23 and Corollary 4.9; DOI 10.1090/jams/1073.
+\section{Prescribing the excess spectrum}
+Let \(\pi_v\) project orthogonally along the kernel \(v\in\mathbb{RP}^m\) onto \(v^\perp\).
+\begin{theorem}\label{advanced-profile}
+Let \(0<d<1\), \(m\ge1\), and let \(g:\mathbb{RP}^m\to[0,d]\) be upper semicontinuous. There is a compact Ahlfors \(d\)-regular \(X\subset\mathbb R^{m+1}\) such that for every \(v,\theta\), \(0<\theta<1\),
+\[
+ \dim_A^\theta(\pi_v X)=\min\{m,d+g(v)\theta/(1-\theta)\}
+\]
+if and only if \(\dim_H\{g\ge c\}\le d^2/c-d\) for every \(0<c\le d\). For Borel \(g\) satisfying this condition and a specified finite Borel measure on directions, the same conclusion holds almost everywhere, simultaneously for all \(\theta\).
+\end{theorem}
+
+\begin{proof}
+For necessity, let \(\nu\) be an \(\alpha\)-Frostman probability on a superlevel set with dimension \(>\alpha>0\), where \(\alpha\ne d\). At a dyadic scale \(R\), choose a maximal \(R\)-net \(P\) in \(X\). Its size is \(O(R^{-d})\) and its count in any ball of radius \(L\ge R\) is \(O((L/R)^d)\). Let \(p\) be the \(\nu\)-mass of directions admitting a tube of radius \(2R\) containing \(M\) net points. A measurable \(M\)-point choice is possible: take the first ordered subset of the finite net satisfying the tube condition, which is closed in direction by compactness of the bounded tube offsets.
+
+If \(\alpha>d\), each selected subset has \(\gtrsim M^2\) ordered pairs at distance at least \(L_0=aRM^{1/d}\) with fixed small \(a>0\), for large \(M\), by the local net bound. For a fixed pair at separation \(\ell\ge L_0\) the admissible directions lie in a projective ball of radius \(O(R/\ell)\). Summing over separation shells gives
+\[
+ pM^2\lesssim R^{-d}\sum_{j\ge0}(2^jL_0/R)^{d-\alpha}
+ \lesssim R^{-d} M^{1-\alpha/d}.
+\]
+If \(\alpha<d\), define \(h(x)\) as the \(\nu\)-mass of bad directions for which \(x\) belongs to the chosen subset. For two directions with projective distance \(u\) the intersection of their tubes is contained in a ball of radius \(O(R/u)\): the difference of any two points in the intersection is \(O(R)\) from both kernel lines, which bounds its length by \(O(R/u)\). Cap this radius by \(\operatorname{diam}(X)\) if needed. Hence the number of common selected points is at most \(C\min(M,u^{-d})\), with the first bound at \(u=0\). Fixing one direction, integrating this minimum against \(\nu\) in dyadic annuli about \(M^{-1/d}\) gives \(O(M^{1-\alpha/d})\), using \(\alpha<d\). It follows that \(\sum_{x\in P}h(x)^2\lesssim p M^{1-\alpha/d}\). By Cauchy--Schwarz,
+\((pM)^2\lesssim R^{-d}pM^{1-\alpha/d}\).
+Both arguments yield \(p\lesssim R^{-d}M^{-1-\alpha/d}\). For \(M=\lceil R^{-\beta}\rceil\) with \(\beta>d^2/(d+\alpha)\) the resulting probabilities are summable. A projection ball of outer radius \(W\), with dyadic \(R\asymp W\) chosen so the relevant \(R\)-net centers fit one tube of radius \(2R\), meets contributions from at most \(M\) such net balls for almost every direction at all sufficiently small scales. Each contributes \(O((W/r)^d)\) at \(r=W^{1/\theta}\). Taking a countable sequence of \(\beta\) decreasing to \(d^2/(d+\alpha)\) yields the bound \(d+d^2\theta/((d+\alpha)(1-\theta))\) simultaneously for every \(\theta\). If the asserted dimension condition failed, we could choose \(\alpha\) exceeding \(d^2/c-d\) and below the superlevel dimension, unequal to \(d\). A small fixed \(\theta\) avoids clipping and gives a contradiction. The proof also gives the same necessity in the almost-everywhere statement whenever a Frostman measure is carried by the reported superlevel set on which equality holds.
+
+For sufficiency, use finitely many rotated closed charts where each kernel is \((1,t)\) with \(t\in[-1,1]^m\). Work on one chart with \(P_t(x,y)=y-tx\), \(y\in\mathbb R^m\); it differs from \(\pi_v\) by an invertible linear map of the target, which preserves the spectrum by fixed-factor radius comparisons. Eventually take a separated finite union of the constructions. For the Cantor set \(C\) and reservations \(I_h\) of the planar proof, keep \(\lambda=2^{-1/d}\) and \(D_h=|I_h|\). List rational \(c_n\in(0,d)\) with each appearing infinitely often. On the compact superlevel set at stage \(n\), take a finite cover by balls with centers there, radii \(\eta=2^{-h}\), and sum \(\sum\eta^a\le1\) for \(a=d^2/c_n-d+1/n\). Such covers follow from the definition of Hausdorff dimension, by adjusting radii by fixed factors and then taking a finite open subcover. Require all \(h\)'s to exceed the preceding stages and to satisfy \(h^{-1/3}\le a\le h\). If the target is empty take no balls. At a given \(h\) there are at most \(2^{ah}\) labels. Allocate relative depth-\(\lceil ah\rceil\) cylinders \(J\) in \(I_h\), one per label \(t_j\), and let \(A\) range over its \(\lceil dh\rceil\) relative depth cylinders. Then
+\[
+ L=|J|\asymp D_h\eta^{a/d},\qquad R=|A|\asymp L\eta,\qquad K=\#\{A\}\asymp\eta^{-d}.
+\]
+In particular \(\log K/\log(1/R)\le c_n+o(1)\) uniformly as \(h\to\infty\), tends to \(c\) along repetitions \(c_n=c\), and \(K\le R^{-d}\). Use \(f_0(x)=x^2e_1\) as reference, where \(e_1\) is the first coordinate vector of \(\mathbb R^m\). On \(C\cap A\subset J\) let
+\[
+ f(x)=f_0(x_J)+t_j(x_A-x_J)+U_A+w(x-x_A),
+ \qquad U_A\in[0,R]^m ,
+\]
+where \(|w|>\sqrt m+2\). Use \(f_0\) elsewhere. The graph is bi-Lipschitz to \(C\): on one \(A\) use its constant slope; between \(A\)'s of a fixed \(J\) use the \(O(R)\) errors from the slope \(t_j\) line and the gaps \(\gtrsim R\); between distinct \(J\)'s or their exterior use the \(O(L)\) error of each patch from \(f_0\) and the corresponding gaps \(\gtrsim L\).
+
+When \(|t-t_j|\le2\eta\), the image of a \(J\) has diameter \(O(R)\). For \(T=R/r\) and independent uniform \(U_A\)'s, place \(b\asymp T^d\) mutually \(10\sqrt m\,r\)-separated points in each of the first \(k=\min(K,\lfloor T^{m-d}\rfloor)\) copies, before shifting. Each pair from different copies meets the same grid cube of side \(r\) with probability \(O(T^{-m})\) by conditioning on one shift. There are no internal collisions. If \(Z\) cubes are occupied and \(n_Q\) counts each cube, then \(\mathbb E\sum n_Q^2\lesssim kb+(kb)^2T^{-m}\lesssim kb\) and \(\mathbb E Z\gtrsim kb\) by Cauchy--Schwarz and Jensen. Changing one shift changes \(Z\) by at most \(2b\), so the bounded differences inequality gives probability \(O(e^{-c k})\) of falling below a fixed multiple of \(kb\). For all dyadic \(T\) from \(2^{\sqrt h}\) to \(2^{h^4}\), use a direction net of mesh \(O(r/L)\) in the \(2\eta\)-ball. The number of tests is \(\exp(O_m(h^4))\) and \(k\ge2^{c'\sqrt h}\) there, so a choice succeeds for every test for large \(h\). Translating all points by a common vector, off-net movement is \(O(r)\); the same covering lower bound follows with fixed constants, also at intermediate \(r\) by comparison of adjacent dyadic ratios. Since \(\log(1/R)\) is between fixed multiples of \(h\) and \(O(h^2)\), every fixed linked \(r=R^{1/\theta}\) is eventually covered. Localize the \(O(R)\)-diameter image in a fixed number of radius-\(R\) balls. Thus each repeated rational \(c<g(v)\) gives the lower bound \(\min(m,d+c\theta/(1-\theta))\), and let \(c\uparrow g(v)\).
+
+For the upper estimate fix a finite chart slope \(t\) (not necessarily in the chart), an outer radius \(W\), and \(\delta=W^{1/\theta}\). If \(\delta\ge R\), the projection in \(J\) differs by \(O_t(R)\) from a scaled isometric copy of \(C\cap J\) or a point, up to translation, giving local cover \(O_t((W/\delta)^d)\). For \(\delta<R\), each \(A\) contributes \(O_t((\min(W,R)/\delta)^d)\) because it is a scaled Cantor copy or point. Using all \(K\) gives an extra factor \(K\min(1,(R/W)^d)\le W^{-c_n-o(1)}\), by the bounds on \(K\), considering \(W\le R\) and \(W>R\) separately. If \(|t-t_j|\ge b_*>0\), the contributing \(x_A\)'s lie in an interval of radius \(O_t((W+R)/b_*)\). The endpoint count reduces the extra factor to \(O_t(\max(1,b_*^{-d}))\). This is the only estimate carrying that loss.
+
+The aggregation is as in the planar construction, with Euclidean balls in place of intervals in the range. In detail, for \(L>\delta\) the centers \(P_t(x_J,f_0(x_J))\) of contributing cylinders lie within \(O_t(W+L)\) of the target center. The map \(x\mapsto x^2e_1-tx\) is bounded below on \(I_h\) by \(|t|/2\) for fixed nonzero \(t\) and large \(h\), since \(x\to0\) on \(I_h\); for \(t=0\) its lower Lipschitz bound is \(\gtrsim\lambda^\ell\) if \(2^\ell\le h<2^{\ell+1}\). The count of contributing \(J\)'s is therefore \(O_t(h^{O_d(1)}\max(1,(W/L)^d))\). If \(W\ge L\) use the global cover \(O_t((L/\delta)^d)\) for each such \(J\) by Lipschitz continuity; if \(W<L\) use the local estimate. Since \(a\ge h^{-1/3}\), there are only \(O_d((1+\log(1/\delta))^{3/2})\) relevant \(h\)'s. All \(L\le\delta\) modifications are uniformly \(O_t(\delta)\) from the reference projection. If \(t\) has a component perpendicular to \(e_1\), the reference projection is bi-Lipschitz to \(C\). Otherwise split about the parabolic critical point into dyadic bands down to distance \(\sqrt\delta\); each band is bi-Lipschitz after scalar renormalization and the remaining image has diameter \(O(\delta)\). Thus the reference contributes \(O_t((1+\log(1/\delta))(W/\delta)^d)\). A vertical kernel leaves the \(x\)-coordinate and its projection of this graph is bi-Lipschitz to \(C\). The finitely many chart graphs are placed at positive mutual distances. Each is Ahlfors \(d\)-regular and the same holds for their finite union; the spectrum of any finite union equals the maximum. If necessary add two disjoint nonparallel line copies of \(C\) at positive distance, so at least one of them projects to a nondegenerate Cantor copy in every direction.
+
+For upper semicontinuous \(g\), the closed set \(\{g\ge g(v)+\varepsilon\}\) is at positive distance from \(v\). The endpoint gain handles all these high labels, and all other patches have at most the factor \(W^{-g(v)-\varepsilon-o(1)}\). Let \(\varepsilon\downarrow0\); logarithmic losses disappear. For Borel \(g\), choose nested compact sets \(F_n\) whose union has full specified measure and on each of which \(g\) restricts continuously. This follows from Lusin's theorem by taking finite unions of the approximating compacts. At stage \(n\) cover \(F_n\cap\{g\ge c_n\}\), which is compact and satisfies the same dimension bound. Before taking the cover, require the maximal \(\eta\) so small that the \(\eta^{1/\sqrt n}\)-enlargements have union of measure at most \(2^{-n}\) outside this compact target: they lie in its neighborhood of radius \(\eta_{\max}^{1/\sqrt n}\), and continuity from above gives the assertion. By Borel--Cantelli, a typical \(v\) belongs to only finitely many enlarged neighborhoods of stages whose targets omit \(v\), so on all sufficiently late high labels with \(c_n\ge g(v)+\varepsilon\) the separation is \(\gtrsim\eta^{1/\sqrt n}\) in chart coordinates. The loss is at most \(O_t(\eta^{-d/\sqrt n})\) only when \(\delta<R\lesssim\eta\), hence is absorbed into \(\delta^{-o(1)}\). Finitely many early stages contain only finitely many Cantor copies and are harmless. The lower bound persists on the union of the \(F_n\)'s, simultaneously in \(\theta\).
+\end{proof}
+
+In particular, a closed direction set of dimension \(\alpha\) supports the excess coefficient \(d^2/(d+\alpha)\) on itself and zero outside by taking \(g\) equal to that coefficient times its indicator. For a fixed \(\theta\), an upper semicontinuous target \(H\) in \([d,m]\) is attainable exactly when \(g=(H-d)(1-\theta)/\theta\) is in \([0,d]\) and obeys the dimension condition: necessity follows from the same directional tube bound at that \(\theta\), since saturation at \(m\) cannot lower the required coefficient, and the global cover gives \(H\le d/(1-\theta)\). In the plane with Lebesgue angular measure, every Borel \(g\) with \(0\le g\le d^2/(1+d)\) satisfies the dimension condition.
+
+\section{Endpoints of the capacity spectrum}
+For a nonempty bounded \(Y\subset\mathbb R^N\), \(k>0\), let \(C_r^k(E)\) be the reciprocal of the infimum of the \(\min(1,(r/|x-y|)^k)\)-energy of probability measures on \(E\) (the value at \(x=y\) is 1). Define the spectrum \(D_{\theta,k}(Y)\) by using the supremum of these capacities on the closures of \(Y\cap B(y,R)\), \(y\in Y\), in place of the local covering number, with \(r=R^{1/\theta}\) as in \cite{FFK}. The spectrum is the limsup of the logarithm of this supremum divided by \(\log(R/r)\). Write \(\dim_{\mathrm{qA}}Y\) for the quasi-Assouad dimension: take the infimum of exponents of local power-law covering bounds over the windows \(r\le R^{1+\epsilon}\) and then let \(\epsilon\downarrow0\).
+\begin{theorem}\label{advanced-capacity}
+For \(v>0\), the function \(vD_{1/(1+v),k}(Y)\) is nondecreasing and \(k\)-Lipschitz. Moreover
+\[
+ \lim_{\theta\uparrow1}D_{\theta,k}(Y)=\min(k,\dim_{\mathrm{qA}}Y).
+\]
+For Ahlfors \(d\)-regular \(Y\) and \(k>d\), the profile is \(d\) for every \(\theta\).
+\end{theorem}
+\begin{proof}
+For \(r'<r\), kernel comparison gives \(C_r^k\le C_{r'}^k\le (r/r')^k C_r^k\). Use \(r=R^{1+v}\) and take the logarithmic limsup divided by \(\log(1/R)\) at fixed \(R\) before passage to the limit. The upper endpoint bound follows from \(C_r^k(E)\lesssim(R/r)^k\) by the diameter bound, and \(C_r^k(E)\lesssim N_r(E)\) by allocating the probability measure to a disjoint partition subordinate to a radius-\(r\) cover and using the sum of the squared partition masses. In the relevant windows the local covers are bounded by the quasi-Assouad dimension plus an arbitrarily small increment. Closure and fixed-factor scale changes preserve these bounds.
+
+For the lower endpoint, fix \(0<s<\min(k,\dim_{\mathrm{qA}}Y)\) and \(s<t<\dim_{\mathrm{qA}}Y\). There is \(\epsilon>0\) and a sequence of outer radii \(R\downarrow0\) with \(\rho\le R^{1+\epsilon}\) and \(\rho\)-separated \(P\subset Y\cap B(y,R)\) of cardinality at least \((R/\rho)^t\). Indeed, use failure of a covering bound in a fixed window at an exponent strictly between \(t\) and \(\dim_{\mathrm{qA}}Y\), and use maximal separated sets. Maximize \(|P\cap\overline B(x,L)|/L^s\) over \(x\in P,\rho\le L\le2R\); the maximum exists by finiteness and can be taken at a distance in the point set or an endpoint. Comparing with \(L=2R\) and using Euclidean packing gives \((L/\rho)^{N-s}\gtrsim(R/\rho)^{t-s}\). As \(\log(R/\rho)\ge\epsilon\log(1/\rho)/(1+\epsilon)\), this implies \(\rho\le L^{1+\sigma}\) for one fixed \(\sigma>0\) for all sufficiently small \(R\). The uniform probability on the selected ball satisfies \(\mu(B(z,a))\lesssim(a/L)^s\) for \(\rho\le a\le L\), by maximality (recenter at a point of \(P\) and double the radius where necessary). For fixed \(1/(1+\sigma)<\theta<1\) put \(r=L^{1/\theta}\ge\rho\), or use \(2L\) as the outer radius to cover the closed ball. Summing the kernel in dyadic annuli gives energy \(O((r/L)^s)\), since \(k>s\). Hence the profile is at least \(s\) for all those \(\theta\), proving the limit. The usual covering spectrum likewise tends to the quasi-Assouad dimension, by the same argument with \(k>N\) for the lower bound and the window definition for the upper bound. In the Ahlfors regular case, the normalized restriction of a regular measure to an outer ball has the same mass bound with \(s=d\) at all subscales, giving the final claim by the energy estimate and the regular covering upper bound.
+\end{proof}
+
+\section{A dimension bound for decreasing directions}
+\begin{theorem}\label{advanced-decrease}
+Let \(Y\subset\mathbb R^2\) be bounded and \(d=\dim_{\mathrm{qA}}Y\in(0,2]\). For \(0<u\le\min(d,1)\),
+\[
+ \dim_H\{v:\dim_{\mathrm{qA}}\pi_vY<u\}\le\max(2u-d,0).
+\]
+If \(\overline{\dim}_{\mathrm B}Y=d\), the same upper bound holds with projection upper box dimension in place of projection quasi-Assouad dimension, and hence for the set of directions in which some Assouad spectrum is less than \(u\).
+\end{theorem}
+\begin{proof}
+It is enough to prove the assertion for \(u<\min(d,1)\), since any endpoint exceptional set is the union of countably many lower-threshold sets. Suppose the dimension bound fails and choose \(\max(2u-d,0)<\alpha<\min(d,1)\) below the exceptional-set dimension. Let \(u<w<\min((d+\alpha)/2,1)\). Use Orponen--Shmerkin \cite[Corollary 4.9]{OS} at parameters \((\alpha,d,w)\), with tolerance \(\eta>0\): a \((\delta,d,\delta^{-\eta})\)-regular family of dyadic squares in the unit square and a \((\delta,\alpha,\delta^{-\eta})\)-set of directions have at least one direction in which the projected family needs at least \(\delta^{-w}\) intervals of mesh \(\delta\). This applies to the whole family, as allowed by that corollary.
+
+Take \(\zeta>0\) sufficiently small compared to \(\eta\). The definition of \(\dim_{\mathrm{qA}}\) gives some \(\epsilon>0\) and arbitrarily small \(R\) with \(r\le R^{1+\epsilon}\) and an \(r\)-separated point set of cardinality \(\gtrsim(R/r)^{d-\zeta}\) in a ball of radius \(R\) centered on \(Y\), by maximal separated subsets and failure of a bound at a larger exponent. The projected exceptional directions have a local cover bound of exponent \(u\) in this same fixed window (or the larger window for \(\epsilon/2\)), by their strict quasi-Assouad inequality. The sets of directions satisfying such a bound with fixed constant and starting scale are Borel: take the closure of \(Y\), test finite subsets of a countable dense subset, and use dyadic window scales with fixed-factor enlargement of outer and fine radii. More explicitly, failure of a given closed-scale packing bound is detected by a finite subset with strict separation after an arbitrarily small shrink of the fine radius and enlargement of the outer radius; these tests are continuous in direction. Countably many dyadic scale comparisons and rational exponent margins suffice to express the strict dimension inequality. Thus some countable piece given by uniform constants and starting scale has dimension \(>\alpha\) and carries an \(\alpha\)-Frostman probability.
+
+Rescale the witness ball into the interior of the unit square, put \(\delta\asymp r/R\) dyadic with a sufficiently small fixed comparison constant, and retain the \(\delta\)-squares containing a witness point. The family has cardinality \(\gtrsim\delta^{-d+\zeta}\). For dyadic \(\delta\le B\le A\le1\), the number of occupied \(B\)-squares in a given \(A\)-square is
+\[
+ \lesssim\delta^{-\zeta}(A/B)^{d+\zeta}.
+\]
+Indeed, fix a sufficiently small quasi-Assouad window parameter \(\xi>0\) for which the exponent \(d+\zeta\) is valid. Where the rescaled radii \(c_1RA,c_2RB\) (with harmless fixed constants) satisfy the \(\xi\) window, apply this bound to the whole set \(Y\) near one witness point and count grid squares per covering ball. Otherwise \(A/B\lesssim (RB)^{-\xi}\). Since \(RB\gtrsim r\) and \(\log(1/r)\lesssim_\epsilon\log(1/\delta)\), choose \(\xi\) small enough that the extra square-grid packing factor is at most \(O(\delta^{-\zeta})\); \(\xi\) can be taken arbitrarily small. Reducing exponent \(d+\zeta\) to \(d\) costs another \(\delta^{-\zeta}\). With \(B=\delta\) and normalization by total family cardinality, counts in balls of radius \(A\) are \(O(\delta^{-3\zeta}A^d)\) as a proportion. This proves both regularity requirements of \cite[Definition 2.23]{OS}, with fixed constants absorbed by \(\delta^{-\eta}\). For \(A\ge1\) use the unit-square bound.
+
+Partition directions into arcs of length comparable to \(\delta\); discard arcs of mass less than a fixed multiple of \(\delta^2\). Dyadic mass pigeonholing finds a family of arcs with comparable mass per arc and total mass \(\gtrsim1/\log(1/\delta)\). Choose one support direction from each active arc. An arc of radius \(a\ge\delta\) meets a proportion \(O(a^\alpha\log(1/\delta))\) of these points by the Frostman bound on an enlarged arc. The mesh counts are comparable to point counts up to fixed factors (only a bounded number can lie in any arc of length \(\delta\)). The required directional set property follows. Applying the projection theorem gives at least \(\delta^{-w}\) intervals at mesh \(\delta\); square thickness affects the comparison with the projected witness points by at most a fixed factor. Meanwhile the uniform exceptional bound gives \(O((R/r)^u)=O(\delta^{-u})\), a contradiction.
+
+In the upper-box version instead use a fixed outer ball containing \(Y\), arbitrarily small \(r\), and global upper-box witness sets. A local cover estimate on the witness squares follows as before, now using \(\log(1/r)\asymp\log(1/\delta)\). If the outer scale of a quasi-Assouad test is too large for its local bound's chosen start, cover the corresponding bounded region by a fixed finite number of admissibly small balls; when the fine radius is not small enough for that fixed-ball window, the scale ratio is bounded by a fixed constant and packing suffices. The upper bound on projected witnesses in this version is global by the strict projection upper box condition, with constants again uniformized. Finally \(\overline{\dim}_{\mathrm B}Z\le\dim_A^\theta Z\) for bounded \(Z\): cover first at outer scale \(r^\theta\), apply the local spectrum bound, and take logarithmic limsups, using fixed-factor comparisons. This proves the claimed spectrum conclusion.
+\end{proof}
+
+\section{Simultaneous sharpness of the decreasing-direction bound}
+\begin{theorem}\label{advanced-sharp-decrease}
+For \(0<d<2\), there is a compact perfect \(A\subset\mathbb R\) such that \(X=A\times A\) has Hausdorff dimension zero and has quasi-Assouad, upper box, packing, and every Assouad-spectrum dimension equal to \(d\). For every \(d/2<s<\min(d,1)\), the set of directions whose projections have all these latter dimensions equal to \(s\) has Hausdorff dimension exactly \(2s-d\). The same equality holds for the level set of any one fixed spectrum. In particular the upper bound of Theorem~\ref{advanced-decrease} is sharp for every threshold \(d/2<u\le\min(d,1)\) on this one set.
+\end{theorem}
+\begin{proof}
+Start with all integers \(n\ge n_0\) for a sufficiently large \(n_0\). Let
+\[
+ b_n=2^{n^2},\quad B_n=2^{b_n},\quad
+ \ell_n=\lfloor\sqrt n\rfloor,\quad \lambda_n=B_n^{-\ell_n},
+ \quad M_n=\lfloor B_n^{d/2}\rfloor.
+\]
+Define
+\[
+ A_n=\left\{\frac1{M_n}\sum_{j=0}^{n-1}a_j B_n^{-j}:0\le a_j<M_n,\ a_j\in\mathbb Z\right\},
+ \qquad
+ A=\left\{\sum_{n\ge n_0}\lambda_n x_n:x_n\in A_n\right\}.
+\]
+The sums converge uniformly, so \(A\) is compact, and varying just one arbitrarily late digit block proves perfection. There are at most \(\prod_{i\le n} M_i^{2i}\) prefixes in \(X\) through stage \(n\), and tails have diameter \(O(\lambda_{n+1})\). The logarithm of the prefix count is \(O(n\log B_n)=o(\log(1/\lambda_{n+1}))\), so \(\dim_H X=0\).
+
+Fix \(s\) in the stated range and put \(\alpha=2s-d\). Then \(0<\alpha<\min(d,2-d)\), so \(\alpha<1\). Work with projections \(x+ty\), \(t\in[1/2,1]\). These differ from orthogonal projections by a nonzero scalar. In stage \(n\) write \(B=B_n,M=M_n,H=\lfloor B^{\alpha/2}\rfloor,J=n^2\). Thus \(H=o(M)\), \(H^2=o(B)\), and \(nMH=o(B)\). We construct a slope set by nested intervals. Begin in a closed interval strictly inside \((1/2,1)\), starting at any stage \(n\) sufficiently large depending on \(s\). Inside the central half of any parent interval of length \(w_0\), take all reduced \(p_0/q_0\) there with \(H/2\le q_0\le H\). Their count is \(\asymp w_0H^2\), uniformly over the parents: for each divisor in M\"obius inversion, counts of lattice points in the triangular-sector annulus give the area times the reciprocal square of the divisor plus \(O(H/j+1)\) for divisor \(j\). The resulting main term is the area divided by \(\zeta(2)\), with error \(O(H\log H)\); it is negligible because the previous parent length is \(B_{n-1}^{-(n-1)^2}/10\) and \(b_n/((n-1)^2 b_{n-1})\to\infty\). Minimum separation of distinct fractions is \(H^{-2}\).
+
+Extend each fraction by independently choosing integers \(p_j,q_j\) in \([0,\lfloor H/10\rfloor]\) for \(1\le j<J\), and set
+\[
+ P=\sum_{j=0}^{J-1}p_jB^{-j},\qquad Q=\sum_{j=0}^{J-1}q_jB^{-j}.
+\]
+Keep the interval of length \(B^{-J}/10\) centered at \(P/Q\). All extensions remain in the parent because the slope perturbation is \(O(B^{-1})\). When two sequences first differ at \(j\ge1\), the difference of their numerators after cross multiplication is
+\[
+ B^{-j}\bigl(q_0(p_j-p'_j)-p_0(q_j-q'_j)\bigr)+O(H^2B^{-j-1}).
+\]
+The integer in parentheses is nonzero: if it were zero, coprimality forces \(q_j-q'_j\) to be a multiple of \(q_0\), hence zero by its size, and then the other difference is also zero. Thus the centers are separated by \(\gtrsim B^{-j}/H^2\). For \(j=0\) use the reduced-fraction separation and the \(O(B^{-1})\) perturbations. Subsequent extensions of a prefix through digit \(j\) are in an interval of size \(O(B^{-j-1})\). In particular the terminal intervals are disjoint.
+
+Let \(T_\alpha\) be the resulting limit slope set and assign equal conditional mass to all children at every fraction or digit choice. At stage \(n\), the first branching has \(\asymp w_0 H^2\) choices and each later one has \(\asymp H^2\). For a prefix through digit \(j\) its negative log mass is
+\[
+ -\log(\text{parent mass})+\log w_0+(j+1)\log(H^2)+O(j+1)
+   =(\alpha+o(1))(j+1)\log B
+\]
+uniformly in \(0\le j<J\), since both previous stage logarithms are \(o(\log B)\). At a prefix length scale comparable to \(B^{-j-1}\), its mass is therefore at most a fixed multiple of that length to the power \(\alpha'\), for every fixed \(\alpha'<\alpha\). For intermediate radii \(z\) between a child size and its parent size \(W\), child centers are separated by \(\gtrsim W/D\) for \(D\) children: for the first branching use \(W=w_0,D\asymp w_0H^2\), and at subsequent branchings use \(W\asymp B^{-j}, D\asymp H^2\). A ball at this scale meets a bounded number of parents by separation. Its mass within each parent is at most \(C\,\text{mass(parent)}(D^{-1}+z/W)\), bounded by \(O(z^{\alpha'})\) by the child mass bound and \(\alpha'<1\). Frostman's bound follows. The count of all terminal intervals is at most their inverse lengths raised to the power \(\alpha+o(1)\), by the uniform terminal mass estimate and total mass one. Thus \(\dim_H T_\alpha=\alpha\).
+
+For \(t\in T_\alpha\), its stage \(n\) rational approximation satisfies \(|t-P/Q|\lesssim B^{-J}\) and \(Q/H\asymp1\). After scaling by \(Q/H\), the block \(A_n+tA_n\) is within \(O(n B^{-J})\) pointwise of numbers
+\[
+ \frac1{MH}\sum_{j=0}^{J-1}c_j B^{-j},\qquad
+ c_j=\sum_{i+l=j}(q_i a_l+p_i a'_l),
+ \qquad 0\le c_j\le 2nMH,
+\]
+where \(a_l,a'_l\) are the base digits. Each coefficient has at most \(C nMH\) possible values. Distinct length-\(i\) coefficient prefixes are spaced at least \(B^{-(i-1)}/(MH)\) because coefficients fit in base \(B\), while their tails have size \(O(nB^{-i})\). Consequently a radius \(O(B^{-i})\) window meets only \(O(1)\) possible prefixes: the spacing divided by \(nB^{-i}\) tends to infinity. In the rescaled block \(\lambda_n(A_n+tA_n)\), for \(\lambda_n B^{-J}\le\delta\le\lambda_n\), round the outer radius \(\min(W,\lambda_n)\) upward and the fine radius \(\delta\) downward to powers of \(B\) times \(\lambda_n\). If they correspond to prefix lengths \(i,j\), use \(O(n)(CnMH)^{j-i}\) fine intervals: there are \(O(1)\) initial prefixes, at most \(CnMH\) choices per refined digit, and at most \(O(n)\) intervals for a tail of size \(O(nB^{-j})\). Thus a local logarithmic cover bound is
+\[
+ (s+o(1))\log(W/\delta)+O(\log B_n+\log n)
+ \quad (\delta\le W).
+\]
+For \(\delta<\lambda_n B^{-J}\), the block has at most \(M^{2n}\) points so the log cover is \(O(n\log B_n)=o(\log(1/\delta))\). For the entire \(A+tA\), pick \(n\) with \(\lambda_{n+1}<\delta\le\lambda_n\). Earlier blocks give \(\exp(o(\log B_n))\) translations, and later ones have diameter \(O(\delta)\). As \(\log B_n=o(\log(1/\delta))\), all errors are \(o(\log(W/\delta))\) in every fixed window \(\delta\le W^{1+\epsilon}\). This proves \(\dim_{\mathrm{qA}}(A+tA)\le s\). For \(X\) use the same estimate in each original coordinate with coefficient count \(M\), and truncate both prefix lengths at \(n\): no new choices occur below the scale of the final digit. The product of the two covering bounds gives \(\dim_{\mathrm{qA}}X\le d\).
+
+For the lower bounds, in the projected \(n\)-th block allow in each digit \(0\le a_l<M\), \(0\le a'_l<q_0\). In the first differing digit \(l\) the integer \(q_0\Delta a_l+p_0\Delta a'_l\) is nonzero by coprimality and \(|\Delta a'_l|<q_0\). All subsequent contributions and the approximation error \(O(nB^{-J})\) are negligible relative to \(B^{-l}/(MH)\), since \(nMH=o(B)\) and \(J=n^2\). The projected \(n\)-th block therefore has \((Mq_0)^n\) points separated by \(\gtrsim\lambda_n B^{-(n-1)}/(MH)\). As \(\ell_n=o(n)\), this proves upper box dimension at least \(s\). Similarly \(X\) has \(M^{2n}\) points separated by \(\gtrsim\lambda_n B^{-(n-1)}/M\), giving at least \(d\). For bounded sets, the spectrum lies between the upper box and the quasi-Assouad dimensions, so all three agree at the asserted values.
+
+Every nonempty relatively open subset of either compact set (original or projected) contains a translated copy of its full tail after some fixed stage: choose a point with a prefix representation and truncate far enough that all tails with that prefix remain in the open subset. The block lower bounds show that every such open subset has the full upper box dimension. In any countable cover take the relative closures of all cover sets, which does not change their upper box dimensions. Baire's theorem guarantees one has nonempty relative interior. Thus the modified upper box dimension, which equals packing dimension, is the same as the full upper box dimension. This proves the simultaneous equalities on \(T_\alpha\). Conversely, by Theorem~\ref{advanced-decrease} the dimension of the level set for simultaneous equality, or only for a single fixed spectrum, is at most \(2u-d\) for every \(s<u\le\min(d,1)\). Let \(u\downarrow s\). For a threshold-\(u\) strict sublevel take the union of the exhibited level sets for \(s\uparrow u\); their dimensions tend to \(2u-d\). This finishes the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{OS} T.\ Orponen and P.\ Shmerkin,
+\emph{Projections, Furstenberg sets, and the ABC sum-product problem},
+\href{https://arxiv.org/abs/2301.10199v5}{arXiv:2301.10199v5}, Definition 2.23 and Corollary 4.9.
+
+\bibitem{FFK} K. J. Falconer, J. M. Fraser and A. K\"aenm\"aki,
+\emph{On the Marstrand projection theorem for the Assouad spectrum},
+\href{https://arxiv.org/abs/2606.28830v1}{arXiv:2606.28830v1}, 2026.
+\bibitem{Fraser} J. M. Fraser,
+\emph{Applications of dimension interpolation to orthogonal projections},
+Res. Math. Sci. 12 (2025),
+\href{https://research-repository.st-andrews.ac.uk/handle/10023/31245}{author's repository record}.
+\bibitem{FY} J. M. Fraser and H. Yu,
+\emph{New dimension spectra: finer information on scaling and homogeneity},
+\href{https://arxiv.org/abs/1610.02334}{arXiv:1610.02334}, 2016.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+
+
