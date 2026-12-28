@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\VR}{\operatorname{VR}}
+\newcommand{\SO}{\operatorname{SO}}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\title{Transitions in the Open Vietoris--Rips Filtration of Round Spheres}
+\author{requirebuzz}
+\date{First edition}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the unit round two-sphere, we describe the homotopy cofiber of each canonical open Vietoris--Rips inclusion across a scale below \(2\pi/3\) as a wedge of Thom spaces indexed by stationary configurations. Thus every stationary diameter in this range is a persistent homology endpoint over \(\F_2\). The second transition occurs at \(\arccos(-1/\sqrt5)\) and is governed by the regular pentagonal pyramid. In particular, the first positive-length \(H_5\) bar over \(\F_2\) is born at chord length \(\sqrt{2+2/\sqrt5}\), as in the degree-five part of Saleh's prediction. In every dimension \(n\ge2\) we also show that the smallest accumulation point of actual persistence endpoints is \(\arccos(-1/n)\). The results concern the strict inequality and the usual weak topology on the abstract complex.
+\end{abstract}
+
+\section{Statements}
+Write \(K_t=|\VR_{<}(S^n;t)|\), where the unit sphere has geodesic distance. The simplices are the nonempty finite sets of diameter strictly less than \(t\). For \(0<d<\pi\), a finite set \(P\) of diameter \(d\) is stationary if the differentials of its diameter edges admit a nonzero linear relation with nonnegative coefficients, as covectors on the ordered tuple of distinct vertices. This condition is independent of ordering. For a representative \(P\) of a rotation orbit put \(\Gamma_P=\{g\in\SO(n+1):gP=P\}\) and
+\[
+ V_P=\left\{(z_x)_{x\in P}\in\mathbb R^P:\sum_{x\in P}z_x=0\right\}.
+\]
+Use the permutation action on this reduced real representation. The homotopy cofiber always refers to the canonical inclusion, not to an unspecified map between homotopy types.
+
+\begin{theorem}\label{main}
+For \(S^2\) and \(0<d<2\pi/3\), let \(\mathcal P_d\) be the set of rotation orbits of stationary configurations of diameter \(d\). It is finite. For all sufficiently small \(\epsilon>0\),
+\[
+ \operatorname{hocofib}(K_d\longrightarrow K_{d+\epsilon})
+ \simeq \bigvee_{P\in\mathcal P_d}
+ \Th\!\left(\SO(3)\times_{\Gamma_P}V_P
+       \longrightarrow \SO(3)/\Gamma_P\right).
+ \tag{1}
+\]
+An empty wedge is a point. In particular, a scale in this range is an endpoint in some degree over \(\F_2\) if and only if it is a stationary diameter.
+\end{theorem}
+
+\begin{theorem}\label{second}
+For \(S^2\), the second transition is at \(d_*=\arccos(-1/\sqrt5)\). Its integral relative homology just above \(d_*\) is
+\[
+ H_i(K_{d_*+\epsilon},K_{d_*};\Z)=
+ \begin{cases}
+ \Z & i=5,8,\\
+ \Z/10 & i=6,\\
+ 0 & \text{otherwise}.
+ \end{cases} \tag{2}
+\]
+There is no \(H_5\) over \(\F_2\) through the scale \(d_*\); it is one-dimensional just above \(d_*\). Thus its first bar is born at \(d_*\) in geodesic distance, or at \(\sqrt{2+2/\sqrt5}\) in chord distance. The degree-nine part of Saleh's prediction is not addressed here.
+\end{theorem}
+
+\begin{theorem}\label{acc}
+For each \(n\ge2\) and \(k\ge1\) put
+\[
+ \theta_{n,k}=\arccos\!\left(
+ -\frac{\cos(\pi/(2k+1))}{1+(n-1)\cos(\pi/(2k+1))}
+ \right).
+\]
+Every \(\theta_{n,k}\) is an endpoint of a positive-length bar in some degree over \(\F_2\). The union of such endpoints over all degrees, and the set of scales at which the canonical inclusions are not locally all homotopy equivalences, have the same smallest accumulation point, \(\arccos(-1/n)\).
+\end{theorem}
+
+\section{From configuration spaces to cofibers}
+\subsection{Ordered tuples and the right limit}
+For \(q\ge0\), let \(D_q^{<}(t)\) and \(D_q^\le(t)\) denote the subspaces of \((S^n)^{q+1}\) defined by diameter \(<t\) and \(\le t\), respectively. Repetitions are allowed; the face maps delete labels. We use fat realization \(\|-\|\), in which only the face relations are imposed. M\'emoli and Wang \cite[Propositions 2.6 and 2.9]{MW} give an inclusion-compatible comparison, through the neighborhood model, between \(K_t\) and \(\|D_\bullet^{<}(t)\|\). The neighborhood-to-complex square commutes up to homotopy; the incidence squares commute strictly. The former is enough for comparing homotopy cofibers by the induced map between mapping cones. All homotopy pushouts in this proof may be taken as derived pushouts in compactly generated spaces. Weak equivalences of the input diagrams therefore suffice. The two ends of (1) have CW type, so the resulting weak equivalence of types is a homotopy equivalence.
+
+For fixed \(q\) and a fixed \(d\), the inclusion
+\[
+ D_q^\le(d)\longrightarrow D_q^{<}(d+\epsilon_q)
+ \tag{3}
+\]
+is a homotopy equivalence for all sufficiently small \(\epsilon_q>0\). Indeed, the function \(\max_{i,j}(1-x_i\cdot x_j)\) on the compact space \((S^n)^{q+1}\) is continuous semialgebraic. Apply semialgebraic triangulation of a continuous function on a compact domain \cite[Theorem 1.11]{Coste} and cut the resulting piecewise-linear function at \(1-\cos d\), triangulating the cut cells. For right-hand levels smaller than the next vertex value, every simplex meeting the right-hand sublevel has a nonempty face at or below the cut. Normalizing the barycentric coordinates of its vertices at or below the cut gives a common face-compatible deformation retraction. The normalization denominator is positive at every point of the strict sublevel.
+
+Below \(2\pi/3\) on \(S^2\), stationary diameters are locally finite (as also follows directly from the geometric input below). Thus choose one \(\epsilon>0\) with no stationary diameter in \((d,d+\epsilon]\). For each \(q\), start with a sufficiently small \(\epsilon_q<\epsilon\), and extend (3) to this common \(\epsilon\) by the fixed-label deformation theorem \cite[Proposition 2.5]{MW}. In fact, a nonstationary tuple has a direction strictly decreasing all active distance functions by separation. In a neighborhood it supplies a local descent, so no weak-slope stationary value occurs in the indicated right interval. Repeated labels do not alter this test: an equilibrium relation on a repeated tuple pushes to an equilibrium relation on its distinct support by summing coefficients over each pair; conversely a relation on the support lifts by choosing one label per vertex. We conclude that
+\[
+ \|D_\bullet^\le(d)\|\longrightarrow
+ \|D_\bullet^{<}(d+\epsilon)\|
+ \tag{4}
+\]
+is a weak equivalence by degreewise weak invariance of fat realization \cite[Theorem 2.2]{ERW}. The space on the left is an auxiliary ordered space. It is not identified with the closed abstract complex.
+
+\subsection{Stationary sets on the two-sphere}
+The following input is due to Katz \cite[Theorems 1--2, Corollary 1, Corollaries 3.3--3.4 and Lemma 6.1]{Katz}. If \(P\subset S^2\) is stationary and \(d=\operatorname{diam}P<2\pi/3\), the diameter cannot decrease to first order even under Hausdorff perturbations: select one nearby point for each vertex, Taylor expand its active distances, and use an equilibrium relation normalized to total weight one. The maximum of the perturbed active distances is at least \(d-O(\operatorname{dist}_H^2)\). Thus \(P\) is critical in Katz's sense. It is pointwise extremal, is saturated (every point within distance \(d\) of all of \(P\) belongs to \(P\)), and no proper subset of diameter \(d\) is stationary. There are finitely many congruence types below any \(b<2\pi/3\). Passing from orthogonal to rotation orbits at most doubles their number.
+
+Moreover, the ordered tuple is a strict local minimum modulo rotations. In detail, there are \(2|P|-2\) diameter edges and every nonzero nonnegative equilibrium relation is positive on every edge. Two independent linear relations would allow a perturbation of a positive relation to a nonzero nonnegative one with some coefficient zero. Thus the linear relation space has dimension one. The common kernel has dimension three and equals the infinitesimal rotations. On the unit sphere in a normal slice, the maximum of the linearized edge distances is strictly positive: otherwise all the linearized distances vanish, by the positive relation. Its positive minimum and a uniform Taylor estimate imply strictness in a small slice. The setwise stabilizer is finite, since fixing two distinct non-antipodal vertices pointwise forces a rotation to be the identity.
+
+\subsection{The attached pair}
+Abbreviate \(D_\bullet=D_\bullet^\le(d)\) and \(A_\bullet=D_\bullet^{<}(d)\). Let \(E_q\) consist of the tuples whose support is stationary of diameter \(d\), and let \(B_q=D_q\setminus E_q\). The set \(E_q\) is closed by the finite number of compact rotation orbits of the labeled tuples. It is open in \(D_q\): around any chosen stationary tuple, select one representative label near each vertex. Strictness modulo rotations forces these representative labels to form the same configuration up to rotation. Saturation rules out every extra point. For the same reason, if a face of a tuple belongs to \(E_\bullet\), then its parent belongs to \(E_\bullet\). Therefore \(B_\bullet\) is semisimplicial.
+
+The map \(A_q\hookrightarrow B_q\) is a homotopy equivalence. On the compact boundary subset of diameter \(d\) in \(B_q\), choose local smooth vector fields strictly decreasing all active distances, using separation. Their partition-of-unity average on a thin band still decreases every active distance, with a uniform strict margin near that compact subset. The vector fields can be cut off away from the band. A short positive time of their flow carries \(B_q\) into \(A_q\), preserves \(A_q\), and stays in \(B_q\): at the boundary the diameter decreases, and a path in \(D_q\) cannot cross the open and closed decomposition \(E_q\sqcup B_q\). This proves the claim. No choice of flow commutes with the face maps or needs to do so; it is the inclusion that commutes.
+
+For \(P\in\mathcal P_d\), let \(W_q(P)=P^{q+1}\) be the set of words, and let \(U_q(P)\subset W_q(P)\) be the words missing at least one vertex. Evaluation makes \(D_\bullet\) the pushout obtained from \(B_\bullet\) by attaching
+\[
+ \SO(3)\times_{\Gamma_P}U_\bullet(P)
+ \ \longrightarrow\
+ \SO(3)\times_{\Gamma_P}W_\bullet(P)
+ \quad(P\in\mathcal P_d).
+ \tag{5}
+\]
+Indeed, by the proper-subset property every missing-letter tuple evaluates into \(B_\bullet\), and the full-support words give exactly \(E_\bullet\), with identifications only from the stabilizer. The induced map from the whole pushout is a homeomorphism in each degree, being a continuous bijection from a compact space to a Hausdorff space. The evaluation on the missing-letter part alone need not be injective. Realization preserves the pushout. The realized pair in (5) is a cofibration: \(\|U\|\subset \|W\|\) is a relative CW pair with cellular \(\Gamma_P\)-action; one may triangulate the compact base after trivializing the finite cover on small simplices. Thus \(\|B_\bullet\|\subset\|D_\bullet\|\) is a cofibration, with quotient the wedge of the associated pair quotients.
+
+Summing the weights of all occurrences of a letter gives an equivariant map
+\[
+ (\|W(P)\|,\|U(P)\|)\longrightarrow
+                 (\Delta(P),\partial\Delta(P)).
+ \tag{6}
+\]
+It is a weak equivalence on both terms. Any nonempty fixed alphabet gives a contractible word realization by prepending one letter. On the boundary, cover by the finitely many missing-letter subcomplexes and compare to the facets; the nonempty intersections on either side are contractible, and the identifications are along subcomplexes. This proves the boundary comparison by the finite homotopy gluing lemma. After passage to associated bundles, (6) is a weak equivalence on both terms by the long exact sequences of the fibrations over the same base. Radial identification of the simplex from its barycenter identifies the final pair quotient with the Thom space of the reduced permutation representation.
+
+Combining (4)--(6) with the ordered comparison proves (1). Over \(\F_2\) its relative group in degree \(i\) is the sum of
+\[
+ H_{i-|P|+1}(\SO(3)/\Gamma_P;\F_2).
+ \tag{7}
+\]
+In particular every term contributes its degree-zero and top classes. There is a stationary-free left interval, whose groups agree with those at \(d\), and a stationary-free open right interval. This follows from \cite[Corollary 3.19]{MW}; the upper endpoint in the left interval is permitted because the diameter condition is strict. The finite barcodes in each degree for the analytic round metric \cite[Corollary 3.23]{MW}, and the long exact sequence of a pair, now give the endpoint assertion in Theorem~\ref{main}.
+
+\section{The second transition and the first degree-five bar}
+Let \(d_*=\arccos(-1/\sqrt5)\). M\'emoli--Wang's separation bound \cite[Lemma 5.2]{MW}, with upper bound \(d_*\), gives
+\[
+        -1/\sqrt5\le x_i\cdot x_j\le 1/\sqrt5\quad(i\ne j)
+ \tag{8}
+\]
+for a stationary configuration of diameter at most \(d_*\). All vertices support the positive equilibrium relation by the preceding section. If \(G\) is the Gram matrix of its \(N\) vertices, Cauchy--Schwarz on its at most three nonzero eigenvalues gives
+\[
+ N^2\le3\operatorname{tr}(G^2)\le3N(1+(N-1)/5);
+\]
+hence \(N\le6\). Every vertex has diameter degree at least three. A single tangent direction cannot balance; two could balance only if opposite. In the latter case the two neighbors have inner product \(\cos(2d)<\cos d\), since the stationary diameter lies in \((\pi/2,2\pi/3)\), a contradiction.
+
+For \(N=4\), all pairs are diameter edges and the Gram rank forces the regular tetrahedron. For \(N=5\) the diameter graph has eight edges by Katz's theorem, so is \(K_5\) with two disjoint edges removed. Relative to its degree-four vertex the remaining vertices lie on one parallel, and their diameter graph is a four-cycle. A diameter edge changes longitude by \(\pm\alpha\), where
+\(\cos\alpha=\cos d/(1+\cos d)\) and \(\pi/2<\alpha<\pi\).
+A simple cycle cannot reverse sign between consecutive longitude increments, because it would immediately revisit the preceding vertex. Thus it would require \(4\alpha\) to be a multiple of \(2\pi\), which is impossible.
+
+For \(N=6\) both bounds in the Gram estimate are equalities. Therefore \(G^2=2G\); every off-diagonal entry is \(\pm1/\sqrt5\) and the diameter is exactly \(d_*\). Set \(S=\sqrt5(G-I)\), so \(S^2=5I\). Two distinct rows agree in two and disagree in two of the four shared off-diagonal columns. Their counts of negative signs have the same parity (their common mutual entry contributes equally). The degree sum is 20 and all degrees are at least three; the common parity forces the degree sequence \((5,3,3,3,3,3)\). The remaining vertices after deleting the pole give a five-cycle on a parallel. The longitude argument just used gives \(\alpha=4\pi/5\), hence the regular pentagonal pyramid. Such a pyramid exists and is stationary, for example as the one-layer lift of a regular pentagon \cite[Proposition 5.4]{MW}. Its mirror can be superimposed by an intrinsic reflection, so it constitutes one rotation orbit. Its rotation stabilizer is \(C_5\), fixing the pole and cycling the remaining vertices.
+
+In (1) the bundle for this orbit has rank five and is orientable, because a five-cycle is an even permutation. The base \(\SO(3)/C_5\) is an orientable lens space, with universal cover \(S^3\) and fundamental group \(C_{10}\). Its integral homology is \(\Z\) in degrees zero and three, \(\Z/10\) in degree one, and zero otherwise. This gives (2).
+
+At the first transition, the tetrahedral stabilizer is \(A_4\), and the Thom bundle has rank three. The base \(\SO(3)/A_4\) is an \(\F_2\)-homology three-sphere. To see this, the binary tetrahedral group is its fundamental group, and every homomorphism to \(C_2\) kills the central \(-1\), which is the square of a lift of a half-turn. It then factors through \(A_4\), itself generated by 3-cycles. Hence \(H_1(-;\F_2)=0\), and mod-two duality gives \(H_2(-;\F_2)=0\). Before and at this first transition the strict complex has the homotopy type of \(S^2\) \cite[Corollary 4.6]{MW}. The relative calculation and the exact sequence give \(H_4=H_5=0\) throughout the intervening interval, including its right endpoint \(d_*\) in the open convention. At \(d_*\), (7) gives the relative fifth homology over \(\F_2\) of dimension one. Since the fourth and fifth absolute homology groups at \(d_*\) vanish, the fifth absolute group just to the right has dimension one. This is the first positive-length degree-five bar. The monotone conversion to chord distance is
+\[
+        2\sin(d_*/2)=\sqrt{2+2/\sqrt5}.
+\]
+This proves the degree-five prediction of \cite[Conjecture 2.2.1]{Saleh} with \(\F_2\) coefficients. No coefficient-independent assertion is intended. In fact the first tetrahedral transition already creates \(H_5\) over \(\F_3\), since the binary tetrahedral group surjects onto \(C_3\) and its spherical quotient satisfies Poincar\'e duality. The degree-nine prediction and the death time of the first degree-five bar remain outside the scope of this argument.
+
+The first birth value for a positive-length bar is also valid under the closed abstract convention. For \(r<s\), the map from \(\VR_{\le r}\) to \(\VR_{\le s}\) factors through \(\VR_{<s}\). Before \(d_*\), this forces the rank in degree five over \(\F_2\) to be zero. On the right of \(d_*\), choose \(r<s<t\) in the stationary-free interval. The nonzero open persistence map from \(\VR_{<r}\) to \(\VR_{<t}\) factors through \(\VR_{\le r}\to\VR_{\le s}\). This proves the same first birth parameter for positive-length bars; it does not identify the closed homology at the critical parameter itself.
+
+\section{A local summand in any dimension}
+The following version does not require a critical-value-free interval to the right of \(d\).
+\begin{lemma}\label{localsummand}
+Suppose \(P\subset S^n\) has diameter \(d\in(0,\pi)\), finite rotation stabilizer, and the following three properties:
+\begin{enumerate}
+\item the ordered tuple is a strict local minimum of diameter modulo rotations;
+\item \(P\) is saturated at \(d\);
+\item no proper subset of diameter \(d\) carries a nonzero nonnegative equilibrium relation.
+\end{enumerate}
+For every sufficiently small \(\epsilon>0\), the relative homology of \((K_{d+\epsilon},K_d)\) over \(\F_2\) has a direct summand
+\[
+                H_{i-|P|+1}(\SO(n+1)/\Gamma_P;\F_2)
+ \tag{9}
+\]
+in degree \(i\le |P|-1+\dim\SO(n+1)\).
+\end{lemma}
+
+\begin{proof}
+In the closed tuple space \(D_\bullet^\le(d)\), let \(E_\bullet\) be the full-support words of the chosen orbit alone and \(B_\bullet\) their complement. As before \(E_q\) is open and closed, and \(B_\bullet\) is semisimplicial. Let \(A'_\bullet\) be \(A_\bullet=D_\bullet^{<}(d)\) together with all nonstationary tuples of diameter exactly \(d\). A face that is stationary at \(d\) would give a stationary relation on its parent at \(d\) by extending the weights by zero. Thus \(A'_\bullet\) is semisimplicial, and it is contained in \(B_\bullet\). The inclusion \(A_q\to A'_q\) is a weak equivalence: for a map of a compact test pair into \((A'_q,A_q)\) the part of its image at diameter \(d\) is compact and consists of nonstationary tuples. Create a decreasing field near this compact set as in the proof for \(B_q\). A short time pushes its whole image into \(A_q\), preserves the image already in \(A_q\) throughout, and remains in \(A'_q\). Both the path-component and relative homotopy tests follow. Realization takes this degreewise weak equivalence to a weak equivalence.
+
+Now let \(C'_\bullet=A'_\bullet\cup E_\bullet\), a semisimplicial subspace by property 3. The attachment (5) describes both \((C'_\bullet,A'_\bullet)\) and \((D_\bullet,B_\bullet)\), the latter with \(D_\bullet=D_\bullet^\le(d)\). In each degree, \(E_q\) and its complement lie in disjoint open and closed parts, so the attachment description holds also when \(A'_q\) is not compact. In both cases the realized left inclusion in the pair is a cofibration. Quotienting out the base leaves the same associated word-pair quotient. Hence
+\[
+ H_i(\|C'_\bullet\|,\|A'_\bullet\|;\F_2)
+ \longrightarrow H_i(\|D_\bullet\|,\|B_\bullet\|;\F_2)
+\]
+is an isomorphism. It factors naturally through \(H_i(\|D_\bullet\|,\|A'_\bullet\|;\F_2)\), providing the claimed direct summand before the comparison to \(K_{d+\epsilon}\). The natural map from the relative group using \(\|A_\bullet\|\) is an isomorphism by the absolute equivalence just proved and the long exact sequence.
+
+Finally fix \(L=|P|-1+\dim\SO(n+1)\). Apply the fixed-label semialgebraic comparison (3) only in dimensions \(0,\ldots,L+1\) and take the minimum of these positive widths. Fat realization through this skeleton compares the closed ordered model with the open ordered model. Including the \((L+1)\)-skeleton into the full realization is \((L+1)\)-connected \cite[Lemma 2.1]{ERW}, hence induces isomorphisms on homology in degrees at most \(L\). The comparison and the long exact sequence transfer the summand to \((K_{d+\epsilon},K_d)\) in precisely the claimed range. No uniform width across an unbounded set of label numbers is used.
+\end{proof}
+
+\section{The first accumulation point}
+Start in \(S^1\) with the regular odd polygon of \(m=2k+1\) vertices. The diameter graph is a cycle. The diameter-edge derivatives, ordered along this cycle, are, up to a simultaneous choice of sign, the cyclic differences of angular speeds. Their kernel is rotation and their relation space is generated by a positive relation. Saturation follows since the distance from the antipode of any point to the nearest polygon vertex is at most \(\pi/m\), with equality exactly when the original point is a vertex.
+
+A Lov\'asz one-layer lift \cite[Proposition 5.4]{MW} preserves these properties. In detail, let the original configuration lie on \(S^\ell\), with \(M\) vertices and diameter \(\alpha\in(\pi/2,\pi)\), and set \(a=\cos\alpha<0\). In \(S^{\ell+1}\) put a scaled copy on the parallel of height \(a/(1-a)\); add the north pole. The new diameter is \(D=\arccos(a/(1-a))\), attained by the old diameter edges and all the spokes. For an infinitesimal deformation keeping these edge lengths fixed, first subtract a rotation to fix the pole. The spoke equations then fix all colatitudes to first order, reducing the remaining equations to the original edge equations on the parallel. The kernel is therefore exactly rotations. The original edge count is \(\ell M-\ell(\ell+1)/2+1\), since there is exactly one relation. The lifted edge count is larger by \(M\), which is one more than the normal rank in the new product of spheres. The relation space remains one-dimensional and has a positive relation by the stress-lifting formula of \cite[Proposition 5.4]{MW}. The configurations span the Euclidean ambient space by induction, so their rotation stabilizers are finite.
+
+The normalized positive relation and the kernel statement give a strict local minimum modulo rotations by the same compact normal-slice estimate as in the proof on \(S^2\). A relation on a proper subset of the same diameter would extend by zeros on some diameter edges, contradicting uniqueness and positivity. For saturation, a point within distance \(D\) of the pole has colatitude \(t\in[0,D]\). If \(t>0\), take its direction on the lower-dimensional sphere. Original saturation implies that its least inner product with the bottom vertices is at most \(a\), and is strictly below \(a\) unless the direction is a bottom vertex. Its least inner product with the lifted bottom vertices is at most
+\[
+             \cos D\cos t+a\sin D\sin t.
+\]
+This function equals \(\cos D\) at \(0\) and \(D\), using \(\cos D=a/(1-a)\); between them it is strictly below \(\cos D\). Indeed the expression is \(\cos D\,\cos(t-D/2)/\cos(D/2)\), and \(\cos D<0\). Hence only \(t=0\), or \(t=D\) with direction an original vertex, is allowed. This proves saturation.
+
+Iterating to \(S^n\) gives \(N=2k+n\) vertices and diameter \(\theta_{n,k}\) by \cite[Corollary 5.5]{MW}. Lemma~\ref{localsummand} gives nonzero relative homology in degrees \(N-1\) and \(N-1+n(n+1)/2\), using the degree-zero and top classes of the compact mod-two base. The fixed-degree barcodes are finite by \cite[Corollary 3.23]{MW}. If \(d=\theta_{n,k}\) were not an endpoint in either degree of a nonzero relative group or the degree immediately below it, then for all sufficiently small positive \(\epsilon\) both absolute homology maps in the relevant exact sequence would be isomorphisms. This contradicts the relative calculation. The strict increasing limit of the \(\theta_{n,k}\) is \(\arccos(-1/n)\). Below it, stationary diameters are locally finite by \cite[Theorem 5.1]{MW}, and no other scales can be homotopy nonstationary by \cite[Corollary 3.19]{MW}. A neighborhood of zero is also stationary by the initial-range theorem. This proves Theorem~\ref{acc}.
+
+\section*{Scope and earlier work}
+Katz's deformation theory and the neighborhood work of Lim, M\'emoli and Okutan already determine the first open interval past the tetrahedral scale in \(S^2\) \cite[Corollary 7.5]{LMO}, and Jin's treatment of higher-dimensional spheres already use ordered tuples and word-pair attachments for the regular simplex \cite{Jin}. The results here concern separation of general stationary orbits and detection of actual transitions, not the geometric construction of the stationary spectrum itself. In particular, the all-dimensional accumulation conclusion does not give a converse for arbitrary stationary diameters. Apart from the degree-five positive-length birth parameter, we make no claim about the closed abstract filtration. The closed metric thickening and the homotopy types after all possible transitions are not computed here.
+
+\begin{thebibliography}{10}
+\bibitem{Coste}
+M.~Coste, \emph{An Introduction to Semialgebraic Geometry}, lecture notes,
+\href{https://perso.univ-rennes1.fr/michel.coste/polyens/RASroot.pdf}{Universit\'e de Rennes}.
+\bibitem{ERW}
+J.~Ebert and O.~Randal-Williams,
+Semisimplicial spaces, \emph{Algebr. Geom. Topol.} \textbf{19} (2019), 2099--2150.
+\bibitem{Jin}
+K.~Jin, The first Vietoris--Rips homotopy transition of round spheres, version~1.
+\url{https://clopen.solutions/submissions/aim-paper-main-47/v1/}.
+\bibitem{Katz}
+M.~Katz, Diameter-extremal subsets of spheres,
+\emph{Discrete Comput. Geom.} \textbf{4} (1989), 117--137.
+\href{https://doi.org/10.1007/BF02187719}{doi:10.1007/BF02187719}.
+\bibitem{LMO}
+S.~Lim, F.~M\'emoli and O.~B.~Okutan,
+Vietoris--Rips persistent homology, injective metric spaces, and the filling radius,
+\emph{Algebr. Geom. Topol.} \textbf{24} (2024), 1019--1100.
+\href{https://doi.org/10.2140/agt.2024.24.1019}{doi:10.2140/agt.2024.24.1019}.
+\bibitem{MW}
+F.~M\'emoli and Q.~Wang,
+Critical diameters and Vietoris--Rips filtrations,
+\href{https://arxiv.org/html/2609.33009v2}{arXiv:2609.33009v2}.
+\bibitem{Saleh}
+N.~Saleh, \emph{On Vietoris-Rips Complexes of the 2-Sphere},
+doctoral dissertation, Justus Liebig University Giessen, 2023.
+\href{https://jlupub.ub.uni-giessen.de/items/0a69b981-1372-4ab7-9e75-03b44faa5f67}{Institutional repository}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+
+\end{document}
+
