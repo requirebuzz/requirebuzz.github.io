@@ -1,0 +1,1632 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Integral determinants in equivariant Iwasawa theory},
+  pdfauthor={requirebuzz},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Integral determinants in equivariant Iwasawa theory}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{One auxiliary prime and descent to nonpositive Tate twists}
+\author{requirebuzz}
+\date{28 December 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Status.} Proof proposal for independent scrutiny. The assertions
+below labelled A and B have wide consequences. The local lemma, the
+arithmetic construction, the main conjecture and its application at
+finite level are distinguished throughout. No priority or external
+certification is asserted.
+
+\section{Main statements and
+dependence}\label{main-statements-and-dependence}
+
+\textbf{A. Proposed existence theorem.} Let \(p\) be odd, \(K\) a
+totally real number field and \(\mathcal L/K\) a totally real Galois
+extension containing the cyclotomic \(\mathbf Z_p\)-extension
+\(K_\infty\), finite over it and ramified at only finitely many places.
+Put \(G=\operatorname{Gal}(\mathcal L/K)\),
+\(\Lambda=\mathbf Z_p[[G]]\), and let \(\mathcal Q\) be its total
+quotient algebra. For every finite \(S\) containing infinity and
+ramification, the proposed conclusion is \[
+ \exists\zeta_S\in K_1(\mathcal Q),\qquad
+ \partial\zeta_S=-[C_S],\qquad \operatorname{nr}(\zeta_S)=\Phi_S .
+ \tag{A}
+\] The normalization is precisely {[}JN, Conjecture 5.4{]}. In
+particular \(C_S\) is the shifted compact complex in (5.2) there, and
+\(\Phi_S\) is a central unit in the total algebra defined by all the
+\(p\)-adic Artin functions. Uniqueness and vanishing of \(SK_1\) are
+outside this statement.
+
+\textbf{B. Proposed finite consequence.} Let \(L/K\) be a finite Galois
+CM extension of a totally real field. Write
+\(G_L=\operatorname{Gal}(L/K)\) and let \(j\) be complex conjugation.
+For every odd prime \(p\) and integer \(r\le0\), put
+\(e_r=(1-(-1)^r j)/2\). The proposed conclusion is \[
+ T\Omega_p(L/K,r)=0\quad\text{in}\quad
+ K_0(e_r\mathbf Z_p[G_L],e_r\mathbf Q_p[G_L]).
+ \tag{B}
+\] This is the \(p\)-part of the equivariant Tamagawa number conjecture
+for \(h^0(\operatorname{Spec} L)(r)\) in the stated sign. There is no
+Sylow restriction in A or B. At zero this is the minus part and includes
+leading coefficients when the truncated value is zero. No opposite-sign
+or dyadic statement is intended. For totally real Galois extensions the
+full negative odd result follows by adjoining an imaginary quadratic
+field and projecting the plus part. In this last step the idempotent
+projects to the identity and the quotient compatibility is the general
+base-change property of the ETNC.
+
+\textbf{Independent arithmetic result.} Part I gives an exact shift by
+\(h\) in each positive elementary-divisor exponent at \((p)\) over a
+suitable cyclic degree \(p^h\) auxiliary field. One prime suffices
+simultaneously for all characters of the fixed prime-to-\(p\) abelian
+group. Formula (5) gives a common leading residue for the actual special
+values with all nontrivial auxiliary characters and sufficiently
+ramified cyclotomic twists. This uses the known abelian EIMC. It would
+remain a separate argument if either nonabelian passage failed.
+
+\subsection{Proof structure}\label{proof-structure}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Part I computes an infinitesimal pairing on compact cohomology at the
+  generic point in characteristic \(p\). Varying one Frobenius,
+  including its variation by products of commutators, makes the pairing
+  nonsingular. The essential input for A is only the bounded order in
+  the new variable. The density refinement and the elementary-divisor
+  and special-value formulas are independent additions.
+\item
+  In Part II raw analytic and algebraic Möbius congruences are converted
+  into a congruence on their quotient. An annihilator in a trace
+  quotient cannot simply be cancelled. The auxiliary variable from Part
+  I makes cancellation valid \textbf{after projection} back to the
+  original tower.
+\item
+  Part III proves a finite integral determinant criterion and applies it
+  to this quotient. Its logarithmic part controls the coefficients, and
+  the normalizer tests also exclude torsion. Compactness recovers one
+  integral determinant on the infinite group. This finishes the proposed
+  proof of A.
+\item
+  Part IV proves the implication from A to B at negative integers, and
+  at zero with the additional known abelian minus leading term theorem.
+  At zero we specialize into a quotient order on which the complex is
+  acyclic. The missing characters are recovered by a trace divisibility
+  argument, with a finite layer bound. We never invert a regulator on
+  the unresolved characters.
+\end{enumerate}
+
+\textbf{Use of the literature.} {[}RW{]} provides an analytic trace
+congruence, {[}JN{]} the already established abelian main theorem, the
+characteristic complex, Artin formalism and elementary reduction, and
+{[}CPT{]} the integral logarithm theorem. We do not use an earlier
+private determinant or ETNC claim as a theorem. Parts II and III give
+two versions of the labelled permutation argument, with ordinary group
+coefficients at infinite level and Frobenius on unramified coefficients
+at finite level. The parts use local notation. In particular \(T\)
+denotes a variable in Part I and a set of auxiliary places in Part IV.
+All group characters in characteristic zero are taken over splitting
+fields.
+
+\newpage
+
+\section{I A single auxiliary prime and elementary
+divisors}\label{i-a-single-auxiliary-prime-and-elementary-divisors}
+
+\subsection{Statement}\label{statement}
+
+Let \(F\) be totally real, \(p\) odd, \(D/F\) totally real abelian with
+group \(\Delta\) of order prime to \(p\), and \(F_\infty/F\) the
+cyclotomic \(\mathbf Z_p\)-extension with group \(\Gamma\). Take finite
+\(S\) containing the infinite, \(p\)-adic and ramified places. Write
+\(T=\gamma-1\) for a topological generator, choose an unramified
+splitting coefficient ring \(\mathcal O\) for \(\Delta\) with residue
+field \(k\), and set \[
+R=k[[T]],\qquad B=k((T)),\qquad
+\mathfrak o=\mathcal O[[T]]_{(p)}.
+\] For a character \(\eta\) of \(\Delta\) let \(X_\eta(1)\) denote the
+\(\eta\)-component of the \(S\)-ramified abelian pro-\(p\) Iwasawa
+module over \(DF_\infty\), extended to \(\mathfrak o\). It has finite
+length. Write its nonzero elementary divisors as \(p^{a_{\eta,i}}\),
+\(1\leq i\leq d_\eta\), \(a_{\eta,i}>0\). For a cyclic extension \(E/F\)
+of order \(p^h\) disjoint from \(DF_\infty\), \(X_\eta(E)\) uses
+\(DEF_\infty\), \(S_E=S\cup S_{\rm ram}(E/F)\), and the same
+\(\Gamma\)-direction, forgetting the finite group
+\(A=\operatorname{Gal}(E/F)\) after localization.
+
+For every \(h\ge1\) a \textbf{single} prime \(v\notin S\) and a cyclic
+degree \(p^h\) extension \(E/F\) totally ramified at \(v\), unramified
+elsewhere and split completely at \(S\), can be chosen so that, for all
+\(\eta\) simultaneously, \[
+X_\eta(E)\simeq\bigoplus_{i=1}^{d_\eta}\mathfrak o/(p^{a_{\eta,i}+h})
+\quad\text{as }\mathfrak o\text{-modules}.
+\tag{1}
+\] One may require \(v\) split in any prescribed finite Galois
+extension. For fixed \(h\) the construction works for relative natural
+density one among the primes splitting in an explicit finite Galois
+extension \(L/F\) specified below. The \(\eta\)-component of the abelian
+equivariant \(p\)-adic \(L\)-function \(\Phi_{S_E}\) in the
+Johnston--Nickel convention belongs to \(\mathfrak o[A]\). Its reduction
+in \(B[X]/X^{p^h}\), \(X=\sigma-1\) for a generator of \(A\), has order
+exactly \(d_\eta\) if \(p^h>d_\eta\), and is zero otherwise. For any
+linearly disjoint cyclic \(E/F\) of degree \(p^h\) as above, even
+without the extra local conditions, one has \[
+\operatorname{length}_{\mathfrak o}X_\eta(E)
+\ \geq\ \operatorname{length}_{\mathfrak o}X_\eta(1)+h d_\eta .
+\tag{2}
+\] The elementary divisor assertion is about the localized Iwasawa
+module only. It makes no assertion that any \(d_\eta\) is positive. In
+particular this does not prove or refute cyclotomic \(\mu=0\).
+
+\subsection{The compact complex and its
+reductions}\label{the-compact-complex-and-its-reductions}
+
+Write \(G=G_{F,S}\), let \(\bar g\) be the image in \(\Gamma\), and let
+\(\omega\) be the mod-\(p\) cyclotomic character. Put \[
+M_\eta(g)=\omega(g)\bar\eta(g)^{-1}\bar g^{-1},\qquad
+N_\eta(g)=\bar\eta(g)\bar g
+\] on \(B\), where character values on \(\Delta\) are reduced. Their
+product is \(B(1)\). Use compact cochains in the cone convention \[
+D(u,(x_w))=(du,(\operatorname{res}_w u-dx_w)).
+\] The Tate-modified archimedean terms are acyclic and may be omitted
+since \(p\) is odd. For \(M_\eta\) ordinary real local terms would also
+be acyclic by oddness.
+
+For \(E\) as in the statement, put \(C=\mathfrak o[A]\), \(A=C_{p^h}\)
+or \(1\). The \(\eta\)-component of the compact complex of {[}JN,
+(5.2){]} before shifting, localized over \(\mathfrak o\), has only
+\(X_\eta(E)\) in degree two, of projective dimension at most one, by
+{[}JN, (5.1), Proposition 5.2 and proof of Proposition 7.4{]}. Indeed
+the extra trivial module is killed on inverting \(T\). The ring \(C\) is
+local with maximal ideal \((p,X)\), so the complex has a minimal square
+free presentation \(U(X)\) in degrees one and two, square by generic
+torsion. By {[}JN, Theorem 1.1, Proposition 7.4(v){]} its determinant
+generates the same ideal in \(C\) as \(\Phi_{S_E,\eta}\). These are
+abelian inputs. Taking the \(\eta\)-component is extension of scalars
+and a direct summand. The presentation base changes under augmentation
+of \(A\) to the presentation for the smaller tower with the same \(S_E\)
+by {[}JN, proof of Proposition 5.2(iii){]}. Removing unramified primes
+outside \(S\) does not change that localized module. For example, the
+kernel on removing such primes is generated by the abelianized pro-\(p\)
+tame inertia images. Each decomposition group of \(DF_\infty/F\) there
+is open since the Frobenius image in \(\Gamma\) has infinite order. The
+sum of the relevant tame inertia images is therefore finitely generated
+over \(\mathbf Z_p\), hence killed on localizing at \((p)\) by a monic
+characteristic polynomial of the \(\gamma\) action on its free part and
+the finite-module analogue on the torsion part. Equivalently use {[}JN,
+§9, immediately after (9.3){]}.
+
+The reduction of the complex modulo \(p\) computes compact cochains over
+\(B[A]\) of \[
+M_\eta\otimes_B B[A],\qquad
+g\longmapsto M_\eta(g)(1+X)^{-\tilde a(g)}
+\tag{3}
+\] where \(\tilde a\) is the character cutting out \(E\) in the given
+coordinates. The inverse and the Tate twist are those of {[}JN,
+(5.2){]}. Indeed multiplication by \(p\) on integral cochains gives the
+reduction triangle, as coefficients admit continuous set-theoretic
+sections modulo \(p\). After reduction inversion of \(T\) gives
+continuous \(B\)-cochains by boundedness of continuous images of compact
+spaces. Derived reduction further to \(X=0\) and \(X^2=0\) agrees with
+taking cochains with those coefficients. Here are details to exclude a
+possible issue with unbounded cochains. Map the bounded free
+representative quasi-isomorphically into the reduced cochains. For any
+finite \(B[A]\)-module \(U\), compare the free representative tensored
+with \(U\) to cochains with coefficients (3) tensored with \(U\). The
+cones of comparison form exact triangles for short exact sequences of
+\(U\) by continuous \(B\)-linear sections, and are uniformly bounded
+below. The ring \(B[A]\) has a perfect identity-coefficient pairing.
+Thus \(U\) embeds into a finite free module by dualizing a free cover of
+its \(B\)-dual. In \(0\to U\to P\to U'\to0\) with \(P\) free the cone
+for \(U\) is the cone for \(U'\) shifted by \(-1\). Iteration gives
+acyclicity in each fixed degree. These comparisons respect the
+connecting maps.
+
+Write \(V_\eta=H^1_c(G,M_\eta)\) and \(W_\eta=H^1(G,N_\eta)\). Then
+\(\dim_B V_\eta=d_\eta\) and \(H^2_c(G,M_\eta)=W_\eta^\vee\) also has
+this dimension. The first equality follows from the minimal presentation
+at \(A=1\) and the second from duality. For clarity about field
+coefficients, use the \(R\)-lattices of the two characters. Their
+ordinary and compact continuous cochain complexes are perfect over
+\(R\). The inverse systems for \(R/T^j\) have surjective transitions on
+cochains, and have finite bounded cohomology by finite Galois cohomology
+and Poitou--Tate. The limit cohomology groups are compact, separated
+since \(T^j\) kills the projection to level \(j\), and finite modulo
+\(T\) by the exact sequence for multiplication by \(T\) on cochains.
+Successive approximation then gives finite generation, hence perfection
+over this DVR. The compact trace for \(R(1)\) is truncation onto
+\(H_c^3=R\) via finite traces. Cup product into this trace identifies
+the compact complex with the shifted \(R\)-dual of the ordinary complex
+for the opposite character. Indeed the morphism reduces modulo \(T\) to
+finite Poitou--Tate {[}Lim, §4.2 and Theorem 4.2.6{]}, using the trace
+from \(k\) to \(\mathbf F_p\). To see the reduction, use bounded free
+models mapping to the cochains, the multiplication-by-\(T\) triangles,
+and the vanishing of compact degree four. Derived Nakayama and inversion
+of \(T\) give the assertion. Similarly one obtains local Tate duality
+with these coefficients.
+
+At every finite place both characters have zero invariants because the
+local cyclotomic direction is infinite. At an unramified prime away from
+\(p\) the Frobenius eigenvalues are neither one nor the residue
+cardinality, so \(H^1\) there vanishes by the unramified and tame
+calculation. Consequently \(V_\eta\) embeds into ordinary \(H^1\) as the
+kernel of the finite local restrictions. Adding primes outside \(S\)
+preserves \(V_\eta,W_\eta\) canonically. Indeed any new cocycle vanishes
+on added inertia because it is a local coboundary with inertia acting
+trivially. A compact class gets the unique additional local primitives.
+
+\subsection{The auxiliary character and the connecting
+pairing}\label{the-auxiliary-character-and-the-connecting-pairing}
+
+Enlarge \(S\) by the ramified primes of the prescribed finite splitting
+extension and primes killing the \(p\)-part of the \(S\)-class group.
+The preceding arguments justify undoing this enlargement at the end for
+localized modules. At the enlarged tower the newly removed fixed primes
+are unramified, their decomposition groups still open, so the same
+justification applies there. The \(S\)-class condition gives injectivity
+of \[
+H^2(G,B(1))\longrightarrow\bigoplus_{w\in S_f}H^2(F_w,B(1)).
+\] In fact the kernel with \(\mu_p\) coefficients is dual to everywhere
+unramified \(\mathbf F_p\)-characters split at \(S\), by Poitou--Tate,
+and this extends by finite scalar extension, limits and inversion of
+\(T\) since the \(T\)-direction is constant.
+
+Take a finite Galois extension \(L/F\), unramified off \(S\), containing
+\(D\), the prescribed field, \(\mu_{p^h}\) and the \(p^h\)-th roots of
+generators of the \(S\)-unit group. If \(v\notin S\) splits completely
+in \(L\), the local units modulo \(p^h\)-th powers inject into \[
+\mathbf A_F^\times\big/
+  (F^\times(\mathbf A_F^\times)^{p^h}
+    \prod_{w\in S}F_w^\times
+    \prod_{w\notin S\cup\{v\}}\mathcal O_w^\times).
+\] A global element in a relation has valuations divisible by \(p^h\)
+away from \(S\), including at \(v\). Its principal \(S\)-ideal has a
+\(p^h\)-th root that is principal by the \(S\)-class condition. Thus the
+element is an \(S\)-unit times a \(p^h\)-th power, and is a local
+\(p^h\)-th power at \(v\). The displayed quotient is finite by ray class
+theory. A faithful character of the cyclic local subgroup of order
+\(p^h\) extends to it by divisibility of \(\mathbf Q/\mathbf Z\), with
+image in the \(p^h\)-torsion. Reciprocity gives
+\(\tilde a:G_{F,S\cup\{v\}}\to\mathbf Z/p^h\) zero at old places and
+surjective on inertia at \(v\). It cuts out the desired cyclic extension
+disjoint from every Galois extension unramified there. Write \(a\) for
+the mod-\(p\) character.
+
+Fix \(\eta\) temporarily and omit it. Choose cocycles
+\(\alpha\in V,\ \beta\in W\) with local primitives \(dx_w=\alpha_w\) at
+the old places. The ordinary product \(\alpha\smile\beta\) has zero
+local classes, so choose a continuous one-cochain \(c\) on \(G\) with
+\(dc=\alpha\smile\beta\). Choose the data bilinearly on bases. At \(v\)
+take arithmetic Frobenius \(g_v\) with a chosen prolongation in \(G\).
+Then \(x_v=\alpha(g_v)/(M(g_v)-1)\) and the unramified cocycle
+\(c_v-x_v\smile\beta_v\) has value \[
+\mathcal B_v(\alpha,\beta)=
+c(g_v)-\alpha(g_v)\beta(g_v)/(M(g_v)-1).
+\tag{4}
+\]
+
+The connecting map on compact \(H^1\) for the deformation
+\(M(1-\epsilon a)\), \(\epsilon^2=0\), paired with \(\beta\), is a
+nonzero scalar times (4) independent of \(\alpha,\beta\). Indeed the
+cone differential of the constant lift of \((\alpha,x)\), divided by
+\(\epsilon\), is
+\((-a\smile\alpha,(\operatorname{res}_w a\smile x_w)_w)\). After right
+cup with \(\beta\) subtract \(D(a\smile c,0)\) to leave zero global
+component and the negatives of \[
+ \operatorname{res}_w a\smile(c_w-x_w\smile\beta_w).
+\] The compact trace on these local classes is up to the fixed sign the
+sum of invariants. The old terms vanish by splitting. At \(v\) the two
+local \(H^1\) spaces are both two-dimensional as \(v\nmid p\) and
+\(\mu_p\subset F_v\). Their unramified lines annihilate each other since
+the unramified quotient has cohomological dimension one. Tate duality
+thus pairs the ramified \(a\) nontrivially with the opposite unramified
+line. This proves the formula, with all old cochains inflated from
+\(G\).
+
+\subsection{Choosing one prime for all
+characters}\label{choosing-one-prime-for-all-characters}
+
+Put \(H=\operatorname{Gal}(F_S/LF_\infty)\). Choose \(g\in G\) trivial
+on \(L\) and nontrivial on \(F_\infty\), and set
+\(u=\bar g^{-1}\in B^\times\), of infinite order. Then \(g\) is central
+modulo \(H\) and acts on every \(M_\eta,N_\eta\) by \(u,u^{-1}\)
+respectively. On \(H\) all these modules and \(B(1)\) are trivial.
+Restriction from either ordinary \(H^1\) to \(H\) is injective by the
+central element argument. A cocycle \(f\) vanishing on \(H\) descends
+and satisfies \((s-1)f(x)=(x-1)f(g)\) where \(s=u\) or \(u^{-1}\), so is
+a coboundary. For bases \(\alpha_i,\beta_j\) denote evaluation columns
+by \(A_\eta(t)=(\alpha_i(t))_i\), \(C_\eta(t)=(\beta_j(t))_j\). Each
+family separately spans \(B^{d_\eta}\) for \(t\in H\) by injectivity.
+Choose \(s_{\eta,i},t_{\eta,i}\in H\) so that their respective columns
+form bases.
+
+On \(H\) one has \(c(st)=c(s)+c(t)-\alpha(s)\beta(t)\). Thus replacing
+\(g\) in (4) by \(g[s,t]\), with \([s,t]=sts^{-1}t^{-1}\), adds
+\(-A_\eta(s)C_\eta(t)^t+A_\eta(t)C_\eta(s)^t\) to the matrix. The
+denominators and the cocycle values of \(\alpha,\beta\) at \(g\) do not
+change. Products of commutators add these changes. Label the entire list
+of pairs by \(\ell\) and form \[
+g^*=g\prod_{\ell}[g^{n_\ell}s_\ell g^{-n_\ell},t_\ell].
+\] The matrix for each \(\eta\) at \(g^*\) is its matrix at \(g\) plus
+\[
+\sum_\ell\left(
+ -z_\ell A_\eta(s_\ell) C_\eta(t_\ell)^t
+ +z_\ell^{-1} A_\eta(t_\ell) C_\eta(s_\ell)^t
+\right),\qquad z_\ell=u^{n_\ell}.
+\] The determinant as a Laurent polynomial has nonzero coefficient at
+the product of the \(d_\eta\) variables assigned to \(\eta\), with all
+other exponents zero. It is \((-1)^{d_\eta}\) times the product of the
+two basis determinants, since all \(d_\eta\) linear choices must come
+from those positive powers. Empty determinants equal one. The product of
+the determinants is therefore nonzero as a polynomial, and has a nonzero
+value on the grid of nonnegative powers of \(u\) by infinitude of the
+latter. This produces a single \(g^*\) with every matrix invertible. All
+denominators stay nonzero in a neighbourhood of \(g^*\). By continuity
+choose a finite quotient retaining \(L\) so every element over the
+chosen representative works. Chebotarev gives a positive-density set of
+primes, with prolongations chosen to realize this representative. They
+split in \(L\).
+
+\subsection{Relative density one for the choice of
+prime}\label{relative-density-one-for-the-choice-of-prime}
+
+Fix \(h\) and the auxiliary field \(L\). The following strengthening of
+the preceding choice argument does not require the compact groups in
+question to be \(p\)-adic analytic. In
+\(G_L^0=\operatorname{Gal}(F_S/L)\) discard the Haar-null subgroup \(H\)
+with trivial image in \(\Gamma\). Fix any \(g\in G_L^0\setminus H\). For
+\(K=\overline{[H,H]}\), the values of all the matrices (4) on \(gK\) are
+their values at \(g\) plus a continuous additive homomorphism from \(K\)
+into a finite product of matrix spaces over \(B\). Indeed
+\(\alpha,\beta\) vanish on \(K\) and \(c|_K\) is additive for each pair.
+The product of the determinants is a polynomial on the resulting
+translated compact additive subgroup.
+
+This polynomial does not vanish identically on any nonempty relatively
+open subset. To see this, take any coset \(gk_0K'\) with \(k_0\in K\),
+\(K'\) open in \(K\). Choose an open normal subgroup \(U\) of \(G\) with
+\(U\cap K\subseteq K'\), and replace \(H\) in the choice of the basis
+pairs by \(H'=H\cap U\). The evaluations on \(H'\) still span each
+column space by the same restriction argument, using the larger finite
+Galois field \(LF_S^U\) to obtain a central element modulo \(H'\) acting
+by a nontrivial scalar. Conjugation by powers of the original \(g\)
+preserves \(H'\). All commutators in the Laurent-polynomial construction
+now belong to \(K'\). Applying the construction starting at \(gk_0\)
+therefore gives a nonzero determinant product on this coset.
+
+For any compact additive subgroup of a finite-dimensional vector space
+over \(B\), a relatively Zariski closed subset of positive Haar measure
+contains a nonempty relatively open set. In fact choose a minimal
+relatively Zariski closed subset \(Z\) of positive measure inside it,
+using Noetherianity. For all sufficiently small translations \(t\), the
+intersection \(Z\cap(Z+t)\) has positive measure by continuity of
+translations in \(L^1\). By minimality this intersection equals \(Z\).
+Using both signs gives \(Z=Z+t\), proving the assertion. The assertion
+also applies to translates. The pushforward of Haar probability on \(K\)
+is Haar probability on its compact image. Thus the bad set has measure
+zero on every such coset \(gK\), and hence on \(G_L^0\) by Haar
+disintegration.
+
+The bad set together with \(H\) is closed in \(G_L^0\) by continuity
+away from \(H\). It is stable under \(G\)-conjugation. Indeed writing
+(4) as \(\mathcal B(g)\), the cocycle identities and
+\(dc=\alpha\smile\beta\) give
+\(\mathcal B(xgx^{-1})=\omega(x)\mathcal B(g)\) for
+\(g\in G_L^0\setminus H\). Explicitly, with \(u=M(g)\), \(a=\alpha(g)\),
+\(b=\beta(g)\), the additive terms beyond \(\omega(x)c(g)\) in
+\(c(xgx^{-1})\) are \[
+-\alpha(x)N(x)b+(u^{-1}-1)\alpha(x)\beta(x)+u^{-1}M(x)a\beta(x),
+\] exactly the additive terms beyond \(\omega(x)ab/(u-1)\) in the
+fraction in (4). The original cochains are unramified at \(v\), so
+changing a lift by inertia has no effect, and changing the prolongation
+only conjugates Frobenius. Approximating the closed bad set from outside
+by inverse images of its images in finite quotients of \(G\), finite
+Chebotarev gives upper natural density zero. This proves the relative
+density assertion.
+
+\subsection{The elementary divisors}\label{the-elementary-divisors}
+
+The minimal matrix \(U(X)\) has size \(d=d_\eta\) by augmentation and
+reduction. Write a lift over the completion
+\(\widehat{\mathfrak o}[[X]]\) as \(U_0+X D(X)\). For the chosen prime
+\(D(0)\) is invertible modulo \(p\): its reduction is exactly the
+connecting matrix via (3), as seen by lifting a vector through the dual
+numbers and applying the differential. Consequently the reduction of
+\(\det U(X)\) has order \(d\) before truncation, proving the statement
+for \(\Phi\). For the stronger conclusion, let \(Z\) be the cokernel of
+the lifted matrix. It is finite over \(\widehat{\mathfrak o}\) by
+Weierstrass preparation, \(p\)-torsion-free by mod-\(p\) injectivity,
+and free of rank \(d\) since \(Z/pZ\simeq B^d\). On this module \(X\)
+acts by \(P\in p M_d(\widehat{\mathfrak o})\). Its cokernel is the
+completed base module by augmentation. Imposing the cyclic relation
+gives \[
+ Z/((1+P)^{p^h}-1)Z=Z/p^hP Z .
+\] Indeed factoring \(p^h P\) leaves a matrix congruent to the identity
+modulo \(p\), since \(j-1-v_p(j)\ge1\) for \(2\le j\le p^h\) and odd
+\(p\). The completed power series quotient by the cyclic relation is the
+completed group ring by Weierstrass division. Thus all elementary
+exponents shift by \(h\), and completion detects them. This proves (1).
+
+For any disjoint \(E\), evaluate \(U(X)\) at all roots \(\zeta-1\) with
+\(\zeta^{p^h}=1\). The determinant of the underlying
+\(\mathfrak o\)-linear map is the product of the resulting determinants
+by character decomposition over a splitting field. At \(1\) the
+valuation is the base length. At a primitive \(p^j\)-th root each entry
+has valuation at least \(1/\varphi(p^j)\) by minimality, so the
+\(\varphi(p^j)\) roots of that order together contribute at least \(d\).
+This proves (2). Equality for \(h\ge1\) is equivalent to invertibility
+of the linear matrix modulo \(p\), as \(p\) has valuation strictly
+greater than \(\zeta-1\) at every nontrivial root.
+
+\subsection{A common leading residue for classical special
+values}\label{a-common-leading-residue-for-classical-special-values}
+
+Keep the auxiliary prime and extension of (1), with a chosen generator
+\(\sigma\). Fix \(\eta\), write \(d=d_\eta\), \(X=\sigma-1\) and take
+\(\psi\) of order \(p^j>1\) on \(A\). Set \(\pi=\psi(\sigma)-1\). Write
+the localized pseudomeasure in the form \(\Phi_\eta=w(X)\det U(X)\) with
+\(w\) a unit, lifting coefficients using the same generator. Since
+\(U(0)\equiv0\bmod p\) and \(\pi^2\mid p\), the matrix \(U(\pi)/\pi\) is
+integral with invertible reduction \(\overline{U_1}\), where
+\(U_1=[X]U(X)\) denotes the linear coefficient. Hence \[
+ \pi^{-d}(\eta\psi)\Phi_{S_E}\bmod\pi
+ =\overline{w(0)}\det(\overline{U_1})=r_\eta(T)\in k((T))^\times .
+\] The right side is the same for all nontrivial \(\psi\), including
+those of smaller order. A different lift of a polynomial modulo
+\((1+X)^{p^h}-1\) changes the linear coefficient by a multiple of \(p\).
+For \(d<p^h\) the common residue is \([X^d]\overline{\Phi_\eta}\).
+
+In fact \(r_\eta(T)\in k[[T]]\). To justify the assertion and an
+effective range, use the identification with the unscaled abelian Serre
+pseudomeasure in Part II. Multiplication of the projected fraction by
+\(T\) and by \(\pi\) each gives an integral series over
+\(\mathcal O[\pi]\), by using respectively \(\gamma-1\) and \(\sigma-1\)
+in the defining pseudomeasure property. When deflating, this property
+follows by multiplying first by a group difference with nontrivial
+cyclotomic projection and cancelling it in the total algebra. The two
+parameters are relatively prime, so the projected fraction itself is
+integral. Its divisibility by \(\pi^d\) at the height-one localization
+therefore holds in the power series ring as well. Write \[
+ r_\eta(T)=c_\eta T^{\lambda_\eta}+\cdots,\qquad
+ \lambda_\eta\ge0,\qquad c_\eta\in k^\times .
+\] For a character \(\theta\) of \(\Gamma\) of order \(p^n\), \(n\ge1\),
+impose just \[
+ \varphi(p^n)>\lambda_\eta\varphi(p^j).
+\] Then for every positive multiple \(k_0\) of \(p-1\), in the fixed
+embedding convention of {[}JN, §5.5{]}, one has \[
+ \frac{\iota L_{S_E}(1-k_0,\iota^{-1}(\eta\psi\theta))}
+ {(\psi(\sigma)-1)^d(\theta(\gamma)-1)^{\lambda_\eta}}
+ \equiv c_\eta\pmod{\mathfrak m_{\mathbf C_p}} .
+ \tag{5}
+\] In particular the valuation normalized at \(p\) is \[
+ \frac{d_\eta}{\varphi(p^j)}
+      +\frac{\lambda_\eta}{\varphi(p^n)}.
+\] Indeed at \(T=\theta(\gamma)\kappa(\gamma)^{k_0}-1\) the valuation is
+\(1/\varphi(p^n)\), and \(T/(\theta(\gamma)-1)\) reduces to one. In the
+integral series after division by \(\pi^d\), terms below degree
+\(\lambda_\eta\) have coefficients divisible by \(\pi\) and hence
+strictly higher valuation than the indicated leading term. Higher
+degrees have strictly higher valuation as well. Apply interpolation with
+\(\omega^{-k_0}=1\). The formula concerns actual imprimitive complex
+values, with an embedding into \(\mathbf C_p\). The dependence of
+\(c_\eta\) on generators and of the data on the chosen prime is allowed.
+
+\subsubsection{A direct benchmark over the
+rationals}\label{a-direct-benchmark-over-the-rationals}
+
+Take \(F=D=\mathbf Q\), \(S=\{\infty,p\}\), and a prime \(q\) with
+\(v_p(q-1)=h\ge1\). Take the degree \(p^h\) subfield of
+\(\mathbf Q(\mu_q)\) as \(E\) without prescribing splitting at \(p\).
+Here we prove the valuation formula directly, without invoking a
+generic-prime argument. Write \(\Phi_0\) for the trivial cyclotomic
+branch with \(p\) omitted. Then \(T\Phi_0\) is an integral unit.
+Integrality is the pseudomeasure property. At
+\(T=\kappa(\gamma)^{p-1}-1\) of valuation one, \(\Phi_0\) takes the
+value \((1-p^{p-2})\zeta(2-p)\) of valuation \(-1\) by von
+Staudt--Clausen. Thus the constant coefficient of \(T\Phi_0\) is a unit.
+Under projection to \(\psi=1\) the enlarged measure is \[
+ (1-q^{-1}(1+T)^a)\Phi_0,\qquad
+ \kappa(\gamma)^a=q,\qquad v_p(a)=h-1.
+\] For any nontrivial \(\psi\) its reduction modulo \(\pi\) coincides
+with the reduction of this expression in \(k((T))\), by integrality
+after multiplying by \(T\). Since the first factor has order \(p^{h-1}\)
+modulo \(p\), the series for every such \(\psi\) has order
+\(\lambda=p^{h-1}-1\) modulo \(\pi\). Thus \(d=0\) here, and the same
+leading-term argument gives valuation \((p^{h-1}-1)/\varphi(p^n)\)
+whenever \(n\ge j+h-1\). No novelty is claimed for this benchmark.
+
+The companion computation evaluates the generalized Bernoulli formula
+independently for \(p=3\), \(k_0=2\), \(q=7,19\) and \(n\le5\) in this
+range. For \(M=q3^{n+1}\) and the resulting primitive even character
+\(\xi\), it computes \(-\sum_{a=1}^{M}\xi(a)a^2/(2M)\) exactly. It
+reduces the polynomial modulo the cyclotomic polynomial and changes
+variable to \(\zeta_{3^n}-1\). The different basis exponents have
+distinct fractional valuations, so the minimum gives the valuation
+without rounding. All 72 equalities passed. This example does not
+exhibit a positive cyclotomic \(\mu\)-invariant.
+
+\newpage
+
+\section{II A transfer congruence for the normalised determinant, and
+change of Euler
+factors}\label{ii-a-transfer-congruence-for-the-normalised-determinant-and-change-of-euler-factors}
+
+Fix an odd prime \(p\). The notation of Johnston--Nickel {[}JN,
+§§4--5{]} is used for \(C_S\), \(\Phi_S\), the reduced norm and the
+boundary. The group \(G\) is the Galois group of an admissible
+one-dimensional totally real extension \(\mathcal L/F\) containing
+\(F_\infty\), and \(S\) contains infinity and all ramified primes (in
+particular those over \(p\)). Write \(\Lambda=\mathbf Z_p[[G]]\),
+\(\mathcal Q\) for its total ring of fractions. Choose \[
+ y\in K_1(\mathcal Q),\qquad \partial y=-[C_S],\qquad d=\Phi_S/\operatorname{nr} y .
+\] Existence of \(y\) uses {[}JN, (4.2){]}. This choice does not assume
+the main conjecture.
+
+\subsection{1. Fixed normalization as places
+vary}\label{fixed-normalization-as-places-vary}
+
+Let \(v\notin S\) have absolute norm \(q\) and arithmetic Frobenius
+\(f\in G\). Put \(E_v=1-q^{-1}f\). The cyclotomic image of \(f\) is
+infinite since the projection of \(q>1\) to \(1+p\mathbf Z_p\) is
+nontrivial. A positive power \(f^m\) is in a central open
+\(\Gamma_0\simeq\mathbf Z_p\), so \(1-q^{-m}f^m\) is nonzero in the
+coefficient domain. Hence \(E_v\) acts injectively on \(\Lambda\) and is
+a unit of \(\mathcal Q\).
+
+Use {[}JN, (5.2){]} with \(\mathcal T=\Lambda^\#(1)\), where arithmetic
+Frobenius acts on coefficients by right multiplication by \(q f^{-1}\).
+The open-closed triangle for compact supports gives \[
+ C_{S\cup\{v\}}\longrightarrow C_S\longrightarrow
+ R\Gamma(k(v),\mathcal T)[3]\longrightarrow C_{S\cup\{v\}}[1].
+\] One can first apply the triangle to finite coefficient quotients
+unramified at \(v\) on \(\operatorname{Spec}\mathcal O_{F,S}\) and pass
+to derived inverse limits. The local term before shifting is the complex
+with map \(1-q f^{-1}\) in degrees \(0,1\), by procyclic cohomology. Its
+differential differs from \(E_v\) by the integral unit \(-q f^{-1}\).
+After shifting, its cokernel is in degree \(-2\), so in the convention
+of {[}JN, §§3,6.2, Remark 6.2{]}, \[
+ [C_S]-[C_{S\cup\{v\}}]=\partial [E_v].
+\]
+
+For an Artin character \(\chi\), \(j_\chi(\operatorname{nr}E_v)\) equals
+\(\det(1-q^{-1}\rho_\chi(f)\bar f)\), where \(\bar f\) is the cyclotomic
+group element. Indeed the determinant of right multiplication on the
+regular module in {[}JN, §4.4{]} is the usual determinant under
+\(g\mapsto\rho_\chi(g)\bar g\). Equivalently, after extension to a
+splitting coefficient field the last representation sends the central
+\(\gamma_\chi\) of {[}JN, §4.3{]} to \(\gamma^{w_\chi}\) and is
+irreducible, realizing the embedding \(j_\chi\). At
+\(\bar g\mapsto\kappa(g)^k\) with \(k>0\) divisible by \(p-1\) this is
+\[
+ \det(1-q^{k-1}\rho_\chi(f)).
+\] This multiplies the \(S\)-truncated \(L\)-value at \(1-k\) to give
+the new one by {[}JN, (5.3)--(5.6){]}, since \(\omega^{-k}=1\) and
+\(\kappa(f)^k=q^k\). Clearing denominators, equality on this infinite
+set determines the power series by Weierstrass preparation. {[}JN,
+(4.3){]} gives \[
+ \Phi_{S\cup\{v\}}=\Phi_S\operatorname{nr} E_v .
+\] In particular \(y_{S\cup\{v\}}=y_S[E_v]\) keeps \(d\)
+\textbf{identical}, and any other choice changes it by an integral unit
+determinant by {[}JN, (4.2){]}. No division by \(E_v\) in \(\Lambda\) is
+asserted. This argument works before reducing to elementary groups.
+
+\subsection{2. Abelian comparison without an inversion
+ambiguity}\label{abelian-comparison-without-an-inversion-ambiguity}
+
+Take \(G=\Delta\times\mathcal P\), with \(\Delta\) cyclic of order prime
+to \(p\), \(\mathcal P\) pro-\(p\). Let \(H\supset\Delta\) be abelian,
+normal and open, \(Q=G/H\). For \(U\le Q\) let \(V\) be its inverse
+image. Write \(y_V,\Phi_V,d_V\) for restriction to \(V\), deflation to
+\(V^{\rm ab}\) and evaluation as an abelian determinant. The kernel
+\(V'\) is finite. These operations preserve the boundary and \(\Phi\) by
+{[}JN, Propositions 5.2, 5.3{]} with the places above \(S\).
+Consequently \[
+ d_V\in\Lambda(V^{\rm ab})^\times
+\] by the abelian case of {[}JN, Theorem 1.1{]} and the abelian
+localization sequence. This statement is before height-one localization.
+
+The pseudomeasure in {[}RW, Proposition 6{]} for \(V^{\rm ab}\) is
+precisely \(\Phi_V\). To verify it let \(K=\mathcal L^V\) and use {[}RW
+II, §1, Proposition 2{]} on its maximal abelian extension outside the
+finite places above \(S\). For a finite-order character \(\chi\) through
+\(V^{\rm ab}\), take \(h\) with nontrivial cyclotomic projection.
+Evaluate the integral measure \((1-h)\lambda_K\) at
+\(\chi\mathcal N^k\), where the norm character \(\mathcal N\) is \(q\)
+at arithmetic Frobenius. In the finite approximations of that
+proposition, \(\mathcal N^k\) cancels the inverse power of the norm and
+summing the locally constant weights \(\chi\) gives \[
+ (1-\chi(h)\mathcal N(h)^k) L_S(1-k,\chi) .
+\] Here \(\lambda_K\) is unscaled, partial zeta values are understood in
+the fixed \(p\)-adic embedding and \(S\) is pulled back to \(K\). For
+the above \(k\), \(\mathcal N^k=\kappa^k\) factors through the totally
+real quotient and the prefactor is nonzero. Thus the deflated measure
+evaluated at \(\chi\kappa^k\) gives the same value as {[}JN,
+(5.3)--(5.6){]}. In the abelian case \(j_\chi\) is induced by
+\(g\mapsto\chi(g)\bar g\). Equality follows on clearing denominators as
+in §1. In particular neither the group inversion nor an extra cyclotomic
+twist occurs.
+
+Use {[}RW, Proposition 6, §3{]} with {[}RW II, Theorem{]} on the finite
+\(p\)-extension \(\mathcal L^H/F\), not the earlier all-cusps claim.
+This step needs no \(\mu=0\). For clarity, in passing from the scaled
+measures to the unscaled ones, if \(|U|=p^a>1\) and \(U\) is elementary
+abelian, the valuation of \[
+ \mu(1,U)\big(2^{-[K:\mathbf Q]}-2^{-[\mathcal L^H:\mathbf Q]}\big)
+\] is at least \(a(a-1)/2+1+v_p([K:\mathbf Q])\ge v_p(|Q|)\) by the
+lifting-the-exponent identity. For other nontrivial \(U\) the Möbius
+coefficient vanishes. The difference after summing is \(|Q|\) times an
+invariant, hence a trace. Indeed \([K:\mathbf Q]=[F:\mathbf Q]p^{s-a}\)
+for \(p^s=|Q|\), and \(a(a-1)/2+1\ge a\). The common factor \(1-h_L\)
+after transfer of the special-cusp measures has nontrivial cyclotomic
+projection in \(h_L\) and is invertible after central localization. This
+last fact follows by raising to a power in \(\Gamma_0\) with nontrivial
+image modulo \(p\). Transfer commutes with the final deflation by the
+coset formula of {[}RW, (3.3){]}. It follows that \[
+ \sum_{U\le Q}\mu(1,U)\operatorname{ver}_{V,H}(\Phi_V)\in\operatorname{tr}_Q R,
+ \qquad R=\Lambda(H)\otimes_{\mathbf Z_p[[\Gamma_0]]}\mathbf Z_p[[\Gamma_0]]_{(p)} .
+\] By {[}RW, Remark B{]} central localization is the intended one. We
+work in the uncompleted localization throughout.
+
+\subsection{3. An integral-matrix proof of the algebraic
+congruence}\label{an-integral-matrix-proof-of-the-algebraic-congruence}
+
+For any \(Q\)-equivariant array \(x_U\in R^U\) write
+\(a_S(x)=\sum_{U\ge S}\mu(S,U)x_U\) with \(S\) now a subgroup. If
+\(x,y\) obey \(a_S\in\operatorname{tr}_{N_Q(S)/S}(R^S)\) at each
+nontrivial \(S\), then \[
+ a_1(xy)\equiv a_1(x)y_1+x_1a_1(y)-a_1(x)a_1(y)
+ \pmod{\operatorname{tr}_Q R}.
+\] In fact Möbius inversion expands the left side into \(a_S(x)a_T(y)\)
+with \(S\cap T=1\). For nontrivial \(S,T\) express each term and its
+conjugates as translates of the two trace witnesses on \(Q/S,Q/T\). The
+diagonal orbits satisfying the intersection condition are free and
+contribute full traces.
+
+For a square matrix \(A\) over the centrally localized order of \(G\),
+define \(Y_U(A)\) by restriction of the right multiplication matrix to
+\(V\), ordinary determinant after abelianization, then transfer to
+\(H\). The congruence \[
+ a_1(Y(A))\in\operatorname{tr}_Q R
+\] holds even for singular \(A\). First suppose the entries are finite
+sums of group elements with nonnegative integer coefficients, considered
+as distinct labelled occurrences. Index the rows on restriction to \(H\)
+by \((q,i)\in Q\times\{1,\dots,n\}\). A term of the determinant is a
+permutation with one occurrence of \(g\) from \(A_{ij}\) selected at
+each row, sending \((q,i)\) to \((q\bar g,j)\). Its weight is its sign
+times the product in \(H\) of \(r_q g r_{q\bar g}^{-1}\) for
+representatives \(r_q\in G\). Representatives can even depend on the row
+index, provided the same choice is used in the target column. Changing
+them multiplies the source and target contributions by mutually
+cancelling factors. Left translation of the labels \(q\) with the
+occurrences retained gives a \(Q\)-action, and the weight changes by
+conjugation in \(H\) by a lift of the translating element.
+
+The terms fixed by \(U\) are exactly the lifts of decorated permutations
+on \((U\backslash Q)\times\{1,\dots,n\}\). Indeed a single choice on
+each orbit determines its equivariant lift because the row action is
+free, and each orbit maps bijectively to the selected orbit. For a
+source representative \(r_i\) and target representative \(r_j\), with
+the coset indices suppressed, put \(v=r_i g r_j^{-1}\in V\). Lift the
+representatives using \(w_a r_i\) and \(w_a r_j\) for \(w_a\)
+representing \(a\in H\backslash V\). The product over that source orbit
+is \[
+ \prod_a w_a v w_{a\bar v}^{-1}=\operatorname{ver}_{V,H}(v).
+\] The lifted sign is the downstairs sign because the orbit size is odd
+and each internal right translation has odd order. Thus \(Y_U(A)\) is
+the sum of the weights of the terms fixed by \(U\). Möbius inversion at
+\(1\) leaves precisely the permutations with trivial stabilizer, proving
+the trace assertion. Matrices over \(\Lambda(G)\) follow by density and
+compactness of the unlocalized trace image. In particular multiplicity
+of repeated integer coefficients has been accounted for by occurrences,
+not by replacing each coefficient by a power.
+
+To pass to the localization use induction on \(|Q|\). For \(S>1\) with
+preimage \(W\) apply the smaller case to \((N_G(W)/W', W/W')\) and the
+restricted, deflated matrix, and transfer from \(W^{\rm ab}\) to \(H\).
+This yields the required condition on \(a_S\): only \(S\triangleleft U\)
+can contribute since intersections of maximal subgroups of a finite
+\(p\)-group are normal. Transfer through the quotient by \(W'\) has
+identical coset representatives up to the map to \(W^{\rm ab}\), then
+transfer to \(H\) is transitive. No inclusion \(W'\subseteq H\) is
+required. All maps localize since on the central subgroup transfer
+substitutes \(\gamma_0\mapsto\gamma_0^{[W:H]}\), injective on the
+residual power series ring. Clear denominators by
+\(\delta\in\mathbf Z_p[[\Gamma_0]]\setminus(p)\). The arrays for
+\(\delta I\) and \(\delta A\) satisfy the assertion by the integral
+case. Applying the product identity to \(Y(\delta A)=Y(\delta I)Y(A)\)
+gives \(Y_1(\delta I)a_1(Y(A))\) in the trace. The first factor is the
+invariant unit \(\delta^{n|Q|}\), proving the assertion. The case
+\(Q=1\) is tautological.
+
+Finally \(y\) can be represented by such a matrix, not necessarily
+invertible in the order. At \((p)\) the trivial module in {[}JN,
+(5.1){]} vanishes. By {[}JN, Proposition 3.2{]}, the remaining torsion
+module \(X_S\) in degree \(-1\) has finite projective dimension. In an
+unramified \(\Delta\)-block the residual order is a twisted group
+algebra of \(\mathcal P/\Gamma_0\) over the residual coefficient field,
+self-injective by the identity-coefficient pairing. It is local. The
+augmentation ideal of the normal finite \(p\)-kernel of
+\(\mathcal P\to\Gamma\) generates a nilpotent ideal with quotient the
+field obtained by adjoining the residual cyclotomic parameter. Here take
+\(\Gamma_0\) inside a split copy of \(\Gamma\) as in {[}JN, §4.1{]}. A
+first syzygy of \(X_S\) is free over the central DVR. Its finite
+resolution therefore reduces exactly modulo \(p\) and yields finite
+projective dimension over the residual order, hence projectivity there.
+Lifting a residual free basis and using Nakayama and freeness over the
+central DVR gives a free syzygy. The square presentation now follows
+from generic torsion, padding to the same size over the blocks. Its
+boundary equals \(-[C_S]\) at this order. By the localization exact
+sequence, multiplying after stabilization by an invertible matrix over
+the order gives the image of the prescribed \(y\). This proof avoids any
+convergence assertion for nonunit matrices.
+
+\subsection{4. Cancellation after
+projection}\label{cancellation-after-projection}
+
+By Part I, for every such tower, every coefficient block \(\eta\) of
+\(\Delta\), and every sufficiently large \(h\) we can take an
+independent extension with Galois group \(A=(\mathbf Z/p^h)^m\) as in
+Part I, with \(m=1\). Indeed take \(D\) cut out by the projection to
+\(\Delta\), and note that the auxiliary inertia maps onto \(A\) and is
+trivial in the old tower. This also covers order zero. What is needed is
+just an upper bound, independent of \(h\), on the augmentation order of
+the mod-\(p\) abelian pseudomeasure projected to \(\eta\), retaining the
+full cyclotomic variable and \(A\). Enlarging \(S\) by primes unramified
+in the old extension is allowed. In this paragraph \(d\) always means
+the ratio, not an augmentation order.
+
+Let \(X_U=\operatorname{ver}_{V,H}d_V\), \(Y_U=Y_U(y)\),
+\(Z_U=\operatorname{ver}_{V,H}\Phi_V\). Then \(Z=XY\). We prove
+\(a_1(X)\in\operatorname{tr}_Q R\) simultaneously for all towers by
+induction on \(|Q|\). With \(Q=1\) there is nothing to prove. For
+nontrivial subgroup indices the normalizer construction in §3 proves the
+required trace conditions on \(a_S(X),a_S(Y)\) by induction and {[}JN,
+Propositions 5.2--5.3{]}. More explicitly, for \(W/H=S\) the evaluation
+at \(U/S\) in the smaller array is computed using \(V/W'\) for
+\(W\le V\le N_G(W)\). Its abelianization is \(V/V'\) since
+\(W'\subseteq V'\). Its transfer targets \(W/W'\). Postcomposition with
+\(\operatorname{ver}_{W,H}\) commutes with conjugation by \(N_G(W)\) and
+lands in \(S\)-invariants. This sends the smaller trace to the required
+trace, even when \(W'\) is not contained in \(H\). The smaller quotient
+is \(N_Q(S)/S\), of order strictly below \(|Q|\). Its fixed field is
+still totally real and its tower still contains the cyclotomic
+direction, since \(W'\) is finite and killed by that direction. Thus
+§§2--3 give \[
+ Y_1 a_1(X)\in\operatorname{tr}_Q R .
+\] The desired congruence is unchanged by multiplying \(d\) by any
+integral unit determinant. Indeed its array \(J\) satisfies every trace
+condition by §3, so \(a_1(XJ)\equiv J_1a_1(X)\) modulo trace with
+\(J_1\) an invariant unit. This uses only the induction for smaller
+indices.
+
+Apply the displayed relation also to \((G\times A,H\times A)\), using a
+subscript \(h\). Write \(R_0=\mathcal O[[\Gamma_0]]_{(p)}\) with
+\(\mathcal O=\mathbf Z_p[\eta(\Delta)]\) and \(k=\mathcal O/p\). In
+\(B[A]\) with \(B=\operatorname{Frac} k[[\Gamma]]\), projection of
+\((Y_h)_1\) modulo \(p\) by \(\eta\) and the cyclotomic quotient equals
+\[
+ \left(\overline{y_{\Delta\times\Gamma\times A,\eta}}\right)^{|Q|}.
+\] Indeed restricting the matrix from §3 to \(H\times A\), then applying
+the scalar homomorphism extending over \(G\times A\), gives the
+determinant of the original representation tensored with the regular
+representation of \(Q\). The latter has a filtration with trivial
+factors over \(k\), which extends to free successive quotients over
+\(B[A]\). The equality follows by block triangularity. The scalar map is
+defined on the localized order because \(\Gamma_0\) injects into
+\(\Gamma\) with open image. The target of the abelian projection is the
+tower \(DEF_\infty/F\). Indeed \(\mathcal P\) maps onto \(\Gamma\)
+because \(\Delta\) has order prime to \(p\), and the kernel of the
+projection to \(\Delta\times\Gamma\) is finite. Deflation in the larger
+tower keeps the full new \(A\). In this order the inner element differs
+from the abelian pseudomeasure by multiplication by a unit by §2. Its
+augmentation order \(d_h\) is therefore bounded independently of \(h\).
+
+Choose \(p^e\) killing \((H\cap\mathcal P)/\Gamma_0\). The invariant
+\(f_h=((Y_h)_1)^{p^e}\) belongs modulo \(p\) to \((R_0/p)[A]\) by
+Frobenius. Its order there is \(D_h=p^e|Q|d_h\) for large \(h\), since
+\(R_0/p\hookrightarrow B\) and the degrees in question are below
+\(p^h\). Choose a lift \(c_h\in R_0[A]\). The difference \(c_h-f_h\) is
+\(p\) times an invariant by torsion-freeness. In the invariants modulo
+trace, annihilated by \(|Q|=p^s\), the class of \(a_1(X_h)\) is
+therefore killed by \(c_h^s\).
+
+Use the permutation basis given by representatives of
+\((H\cap\mathcal P)/\Gamma_0\) lifted equivariantly. Any element of a
+stabilizer sending a lift \(x\) to \(x\gamma\) with
+\(\gamma\in\Gamma_0\) must fix it, since conjugation has finite order on
+\(H\) and \(\Gamma_0\) is central torsion-free. The quotient of
+invariants by trace is accordingly a sum of terms \(R_0[A]/p^b\), \(b\)
+the \(p\)-valuation of a stabilizer order. For \(b>0\) map to the
+polynomial ring over \(R_0/p^b\) truncated at total degree
+\(M=p^{h-b+1}\) by sending generators to \(1+X_i\). This is valid since
+\(v_p\binom{p^h}j\ge h-v_p(j)\ge b\) for \(0<j<M\). The multiplier has
+order \(L=sD_h\) modulo \(p\), with \(bL<M\) for large \(h\). If it
+kills \(z\), reduction modulo \(p\) forces \(z\) to vanish below degree
+\(M-L\) modulo \(p\) by the leading form in the polynomial domain.
+Truncate at \(M-L\) and divide \(z\) by \(p\) there, obtaining the same
+annihilation problem modulo \(p^{b-1}\). Iteration shows its original
+constant term is zero modulo \(p^b\). The argument includes \(L=0\). In
+particular, for the cyclic choice here one may take any \(h\ge s\) with
+\[
+ p^{h-s+1}>s^2p^e|Q|d_\eta,\qquad p^h>\max\{d_\eta,p^e|Q|d_\eta\}.
+\] Here \(d_\eta\) is the original number of elementary divisors in Part
+I for \(D/F\), independent of \(h\). This choice works for
+\(1\le b\le s\). No prime has to be fixed as \(h\) varies.
+
+Deflating \(A\) to \(1\) thus sends \(a_1(X_h)\) to a trace. Transfer
+commutes with this projection, since \(A\) lies in the target and the
+coset sets are unchanged. The deflated \(y\) has the required boundary
+for the enlarged set on the original tower. Section 1 and invariance
+under integral unit determinants transport the congruence back to the
+original data. Doing this for each block proves the induction. Finally
+\(X\) is unlocalized and each orbit coefficient of \(a_1(X)\) is
+divisible by the stabilizer order already over the original power series
+ring because its \(p\)-valuation is detected at \((p)\). Thus the
+resulting congruence is integral.
+
+\newpage
+
+\section{III Integral determinant criterion and finite
+descent}\label{iii-integral-determinant-criterion-and-finite-descent}
+
+In this section \(p\) is odd and \(O\) is the integer ring of a finite
+unramified extension \(E/\mathbf Q_p\), with Frobenius \(F\) acting on
+coefficients. All group transfers below are extended linearly,
+separately from \(F\). The notation \(\nu(U)\) means \(\log_p|U|\) for a
+finite \(p\)-group \(U\).
+
+\subsection{Labelled sets and the integral matrix
+congruence}\label{labelled-sets-and-the-integral-matrix-congruence}
+
+Let \(Q\) act on a commutative ring \(R\). Conjugation-equivariant
+arrays \(x_U\in R^U\) are indexed by all subgroups of \(Q\). Write
+\(a_S(x)=\sum_{U\ge S}\mu(S,U)x_U\). The conditions \[
+ a_S(x)\in\operatorname{tr}_{N_Q(S)/S}(R^S)
+ \qquad (S\le Q)                                                     \tag{F1}
+\] are equivalent to the existence of a finite \(Q\)-set \(X\) with
+equivariant labels \(b:X\to R\) such that \(x_U=\sum_{t\in X^U} b(t)\).
+Indeed, Möbius inversion counts labels with exact stabilizer \(S\).
+These points form free \(N_Q(S)/S\)-orbits. Conversely, for each
+representative \(S\) of a conjugacy class of subgroups, choose a trace
+witness \(b_S\in R^S\), and use the orbit \(Q/S\) with labels \(q b_S\).
+This also proves closure under addition, multiplication and restriction
+to any subgroup of \(Q\).
+
+When \(R\) is finite free over a DVR fixed by \(Q\), the ring of arrays
+satisfying (F1) contains inverses of its coordinatewise units. In fact
+it is a full lattice in the array ring \(\prod_{[U]}R^{N_Q(U)}\), since
+multiplying any array by \(|Q|\) gives (F1). Multiplication by such a
+unit preserves the lattice and has unit determinant on the larger ring,
+hence also on the lattice. Apply its inverse to the identity array.
+
+Let \(C\triangleleft D\) be finite groups with \(Q=D/C\) a \(p\)-group.
+For a square matrix \(B\) over \(O[D]\) and \(C\le V\le D\), let \(b_V\)
+be the determinant after restricting the free modules to \(O[V]\) and
+then abelianizing. With \(U=V/C\), put \[
+ x_U=F^{\nu(U)}\operatorname{ver}_{V,C}(b_V)\in O[C^{\rm ab}].
+\] These arrays satisfy (F1) with no invertibility assumption on \(B\).
+This is a matrix form of Ritter--Weiss, arXiv:1004.2578, Proposition 5.
+Here is a direct proof.
+
+Quotient by \(C'\) first, which preserves cosets, commutes with the
+determinant computation and leaves the target unchanged. We may assume
+\(C\) abelian. By continuity we may expand the matrix entries as finite
+labelled sums of terms \(a g\), where \(g\in D\) and \(a\) is a nonzero
+Teichmüller lift. This follows from the expansion in base \(p\),
+approximating modulo \(p^s\) by \(s\) digits and using repeated labels
+for integer multiples. Work on column vectors, with left multiplication
+on right modules. Choose representatives \(t_q\) of \(q\in Q\). In
+computing \(b_C\), a term consists of a permutation of the basis
+positions \((i,q)\) with a chosen summand \(ag\) of entry \((j,i)\) for
+the arrow \((i,q)\mapsto(j,gq)\). Its weight is the sign times the
+product over all arrows of \[
+                    a\,t_{gq}^{-1}g t_q.
+\] Changes of representatives cancel in this product. Right translation
+of every \(q\) by \(h^{-1}\), retaining the chosen summands, gives a
+left \(Q\)-action and conjugates the weight by \(h\).
+
+The terms fixed by \(U\) are exactly the lifts of the terms for \(b_V\).
+A labelled arrow on the quotient positions uniquely lifts, by using the
+same summand on the entire source orbit. In each orbit choose
+representatives \(t_{qU}r_u\) with \(r_u\) lifting \(u\in U\). For
+\(v=t_{gqU}^{-1}g t_{qU}\in V\) the factors in \(C\) multiply to \[
+                    \prod_{u\in U} r_{\bar v u}^{-1} v r_u
+                       =\operatorname{ver}_{V,C}(v).
+\] The scalar contributes \(a^{|U|}=F^{\nu(U)}a\). The permutation of
+blocks has the sign of the quotient permutation since \(|U|\) is odd.
+The permutations within blocks are translations by elements of odd order
+and have sign \(+1\). Thus \(x_U\) is the sum of the weights fixed by
+\(U\), proving (F1).
+
+The same calculation applies to the restriction of a matrix from a
+larger group to \(D\). The choice between right multiplication on row
+vectors over left modules and left multiplication on column vectors over
+right modules does not change the resulting abelian determinants. At a
+linear character \(\lambda\) both give
+\(\det((\operatorname{Ind}_V^D\lambda)(B))\). For example, using bases
+\(t_q\) on the right and \(t_q^{-1}\) on the left, an arrow
+\(g t_q=t_{gq}v\) becomes \(t_{gq}^{-1}g=v t_q^{-1}\) with exactly the
+same coefficient \(v\). In matrix indices the resulting coefficient
+arrays agree without inverting \(v\). It also applies to an integral
+matrix over an Iwasawa group with abelian open normal subgroup \(C\),
+finite \(p\)-group quotient and central open
+\(\Gamma_0\simeq\mathbf Z_p\) in \(C\). Use the finite quotients by
+\(\Gamma_0^{p^n}\). Compatible trace witnesses at all levels exist by
+compactness: lift a witness for \(S\) at one level, if necessary taking
+an \(S\)-invariant lift by a permutation basis. In detail, choose
+representatives in \(C\) for \(C/\Gamma_0\) equivariantly. A stabilizer
+must fix any representative, since it acts by translation by an element
+of the torsion-free central subgroup and has finite order. Hence the
+coefficient module is a permutation module over \(O[[\Gamma_0]]\), and
+fixed vectors lift. Equivalently one may test trace membership on each
+orbit coefficient, where it amounts to divisibility by the order of the
+stabilizer in \(N_Q(S)/S\) acting on the set of \(S\)-orbits.
+
+For localization at the prime \((p)\) in the central ring, clear a
+common central denominator \(h\notin(p)\) in the matrix. The array of
+\(hI\) is coordinatewise invertible in the localized ring, since the
+substitution on \(T_0=\gamma_0-1\) is \(T_0\mapsto(1+T_0)^{|U|}-1\),
+hence injective modulo \(p\), and \(F\) is an automorphism. The arrays
+for \(hB\) and \(hI\) satisfy (F1), and their quotient satisfies it by
+the lattice argument. The congruence extends by continuity to the
+\(p\)-adic completion, since trace images are closed submodules in
+finite modules over a complete DVR. If a prime-to-\(p\) central cyclic
+factor \(\Delta\) is retained one can use \(O=\mathbf Z_p\) and the old
+\(\Delta\)-coordinates throughout, or evaluate in each unramified
+character block. In the latter coordinates transfer raises elements of
+\(\Delta\) to \(|U|\), giving the Frobenius on that block.
+
+\subsection{A finite criterion using only
+normalizers}\label{a-finite-criterion-using-only-normalizers}
+
+Let \(P\) be a finite \(p\)-group. Let \(a\) be a multiplicative map on
+the additive group of virtual characters of \(P\) with values in
+\(\overline{\mathbf Q}_p^\times\), equivariant for
+\(\operatorname{Gal}(\overline{\mathbf Q}_p/E)\). For each \(V\le P\)
+suppose \(u_V\in O[V^{\rm ab}]^\times\) satisfies \[
+         \lambda(u_V)=a(\operatorname{Ind}_V^P\lambda)
+         \qquad(\lambda\text{ linear}).
+\] These elements are unique and conjugation-equivariant by Fourier
+inversion.
+
+\textbf{Proposition.} There is a unit of \(O[P]\) with determinant tuple
+\(a\) if and only if for one representative \(C\) of each conjugacy
+class of nontrivial proper subgroups, setting \(D=N_P(C)\) and
+\(Q=D/C\), one has \[
+ \sum_{C\le V\le D}\mu(1,V/C)F^{\nu(V/C)}
+           \operatorname{ver}_{V,C}(u_V)
+           \in\operatorname{tr}_{Q} O[C^{\rm ab}].                  \tag{F2}
+\] Necessity follows from the integral matrix calculation applied after
+restriction to \(D\). The restriction determinant evaluated at a linear
+character equals the induced determinant by the coset description of
+induction.
+
+For sufficiency we first deduce (F2) for every
+\(1\ne C\triangleleft D\le P\) by descending induction on \(|C|\), the
+case \(C=P\) being automatic. For the full normalizer \(D=N_P(C)\)
+consider the array of terms \(x_{V/C}\) inside the sum without \(\mu\).
+The hypothesis gives (F1) at \(1\). For \(1<S\le Q\) let \(W/C=S\).
+Apply induction to \((W,N_D(W))\), then apply
+\(F^{\nu(S)}\operatorname{ver}_{W,C}\). Transfer is transitive and
+equivariant, its image fixed by \(W\), and \(\mu(S,U)=0\) unless
+\(S\triangleleft U\), by the maximal subgroup formula for the Möbius
+function of a \(p\)-group. This yields (F1) at \(S\). Restrict the
+labelled set to any subgroup of \(Q\) to deduce (F2) for all smaller
+\(D\). The resulting conditions persist on division by any integral unit
+determinant by (F1) and the necessity argument.
+
+Lift \(u_P\) to a unit of \(O[P]\) by the local augmentation criterion
+and divide by its determinant, arranging \(u_P=1\). For \(1\ne g\in P\),
+use \(C=\langle g\rangle\), \(D=C_P(g)\) and \(Q=D/C\). Its array \(x\)
+belongs to the ring \(\mathcal B\) of (F1), now with trivial action on
+\(O[C]\). With \(\rho\) running over the \(p\) characters of \(C/C^p\)
+acting by \(c\mapsto\rho(c)c\), set \(L(z)=\prod_\rho\rho(z)\). This
+polynomial in the coefficients of \(z\) is defined over
+\(\mathbf Z_p[C]\) by Galois invariance. The polynomial \(z^p-L(z)\) has
+all coefficients divisible by \(p\), by reducing first modulo
+\(\zeta_p-1\) and then contracting to \(\mathbf Z_p\). Here \(Q\) acts
+trivially on \(O[C]\), so coefficient extraction in the group basis
+sends (F1) arrays to (F1) arrays over \(O\). Therefore the integral
+coefficient polynomial \((z^p-L(z))/p\) can be evaluated on these
+coefficient arrays. Since \(L(x)\) is a coordinatewise unit, the inverse
+lemma gives \[
+              \frac1p\log\big(x^p/L(x)\big)\in\mathcal B .
+\] Its coordinates equal the coefficients of \(\log x_U\) outside
+\(C^p\), with the others set to zero. This follows by evaluating the
+\(p\)-adic logarithm on characters, killing roots of unity, and summing
+twists. On \(1+p\mathcal B\) it is the usual convergent series.
+
+When \(U\ne1\) has nonzero Möbius weight, transfer sends \(v\) to
+\(v^{|U|}\) since \(C\) is central in \(V\). If this generates \(C\),
+the order of \(v\) is \(|V|\), so \(V\) is cyclic, and the elementary
+abelian group \(U\) has order \(p\). Otherwise the coordinate is
+supported on \(C^p\). At the coefficient of \(g\), (F1) at \(1\)
+therefore says \[
+ [g]\log u_C-\sum_{h^p=g} F([h]\log u_{\langle h\rangle})\in |Q|O.
+\] Every root commutes with \(g\) and generates its own cyclic
+overgroup.
+
+Let \(X\in E[\operatorname{Conj}(P)]\) have \(\chi(X)=\log a(\chi)\) for
+all irreducible \(\chi\), using character table inversion. Its image in
+\(E[P^{\rm ab}]\) vanishes since \(u_P=1\). Induction and Fourier
+inversion give \([g]\log u_C=|Q|X_{[g]}\). A conjugacy class of roots of
+\(g\) contributes \(|C_P(g)|/|C_P(h)|\) roots, each with coefficient
+factor \(|C_P(h)|/(p|C|)\). Consequently \[
+       (1-\Psi/p)X\in\phi(\mathfrak a),
+       \qquad \Psi(b[t])=F(b)[t^p],
+\] where \(\phi\) sends elements to conjugacy classes and
+\(\mathfrak a=\ker(O[P]\to O[P^{\rm ab}])\). The identity coefficient
+follows by augmentation, and \(\phi(\mathfrak a)\) is the full integral
+kernel of projection to the abelianization. By Chinburg--Pappas--Taylor,
+arXiv:0904.2563, (3.2), Lemma 3.2 and Theorem 3.16, there is
+\(v\in1+\mathfrak a\) with \((p-\Psi)\phi(\log v)=(p-\Psi)X\). On the
+augmentation kernel \(\Psi\) is nilpotent, hence division by \(\det v\)
+makes all logarithms zero and preserves \(u_P=1\).
+
+Descend on \(|C|\) to show \(u_C=1\). For \(C<P\) take
+\(C\triangleleft D\) of index \(p\) by the normalizer property. Then
+\(u_D=1\) and induction of the trivial character shows that \(u_C\) has
+augmentation one. Each character value has zero logarithm and is a unit,
+hence a root of unity. The unit \(u_C\) thus has finite order, so is a
+group element by loc. cit., Theorem 3.14 applied to the abelian group
+\(C^{\rm ab}\). It is fixed by \(D/C\). If \(C\ne1\), (F2) gives
+\(u_C-1\) in the trace ideal, impossible for distinct fixed elements
+since their coefficients in a trace are divisible by \(p\). For \(C=1\)
+augmentation suffices. All residual coordinates are \(1\) by monomiality
+of finite \(p\)-groups.
+
+\subsection{Passage to the infinite
+group}\label{passage-to-the-infinite-group}
+
+Apply Johnston--Nickel, arXiv:2010.03186, Theorem 11.14 for reduction to
+\(p\)-elementary subquotients at an odd prime. Equivalently use the
+first injection of Theorem 11.5 on central units modulo integral reduced
+norms. No injectivity of relative \(K_0\) is invoked. For
+\(\mathcal G=\Delta\times\mathcal P\), let \(\Gamma_0\) be a central
+open copy of \(\mathbf Z_p\), and form
+\(B_n=\mathcal G/\Gamma_0^{p^n}=\Delta\times P_n\). For \(d\) the
+characteristic defect, the restriction of \(j_\chi(d)\) to induced
+linear characters equals the abelian unit evaluated at the inducing
+character with the cyclotomic variable retained, by (4.3) and the
+restriction and quotient rules immediately following it. In particular
+it belongs to the unit group of a power series ring over some finite
+coefficient extension by monomiality. Evaluating at cyclotomic
+augmentation yields the finite tuple in each unramified \(\eta\)-block.
+There is no direct evaluation of arbitrary fractions at augmentation.
+
+For \(1\ne C\triangleleft D\le P_n\) take inverse images
+\(\widehat C,\widehat D\) including \(\Delta\). The commutator
+\(\widehat C'\) is finite, so the unlocalized defect congruence on
+\((\widehat D/\widehat C',\widehat C/\widehat C')\) projects to (F2),
+preserving cosets and yielding the coefficient Frobenius from transfer
+on \(\Delta\). Thus the proposition gives one unit for each block and
+hence a unit of \(\mathbf Z_p[B_n]\) with the required determinants. The
+images of \(\Lambda(\mathcal G)^\times\) in these finite group ring unit
+groups are surjective by the local augmentation criterion in each block.
+The unramified blocks are the Galois orbits of the prime-to-\(p\)
+characters. On a representative \(\eta\) the linear unit \(u_V\) is the
+projection of \(d_{\widehat V}\) to \(V^{\rm ab}\) with \(\Delta\)
+evaluated at \(\eta\). Indeed evaluating at a finite linear character of
+\(V\) is induction from \(\widehat V\) followed by cyclotomic
+augmentation. Thus these units do give the input required for every
+subgroup, with a single Galois-equivariant tuple. The nonempty closed
+conditions on \(\Lambda(\mathcal G)^\times\) giving all determinants at
+level \(n\) are nested, hence have a common unit \(u\) by compactness.
+For each open-kernel \(\chi\), the function
+\(j_\chi(d/\operatorname{nr}u)-1\) vanishes at all finite-order
+cyclotomic characters by the type W rule before (4.3). Weierstrass
+preparation over a fixed finite coefficient extension makes it
+identically zero. The isomorphism in (4.3) proves
+\(d=\operatorname{nr}u\).
+
+The \(p\)-elementary subquotients in this reduction have the required
+form. If the quotient by a central open \(\mathbf Z_p\) is
+\(\Delta\times P\), the preimage of the cyclic \(\Delta\) is abelian and
+its prime-to-\(p\) torsion lifts \(\Delta\) isomorphically, by the
+primary decomposition of this abelian profinite group. This lift is
+central since commutators with it lie in the torsion-free central
+kernel. The preimage of \(P\) is pro-\(p\) and complementary. Thus
+{[}JN, Theorem 11.14{]} applies. On the elementary towers the element
+\(yu\) has boundary \(-[C_S]\) and reduced norm \(\Phi_S\), proving the
+existence assertion A by that theorem.
+
+\newpage
+
+\section{IV Specialization and the integral ETNC for Tate
+motives}\label{iv-specialization-and-the-integral-etnc-for-tate-motives}
+
+This part is a separate implication. Suppose the \textbf{existence}
+assertion of the one-dimensional EIMC holds on the real cyclotomic tower
+used below. For \(r=0\) we also use the abelian minus ETNC at zero
+{[}BBDS, Theorem B(a){]}. We explain the descent without division by a
+regulator and without a characteristic-element specialization at a pole.
+
+\subsection{The datum at finite level}\label{the-datum-at-finite-level}
+
+Let \(L/K\) be finite Galois, \(K\) totally real, \(L\) CM, \(p\) odd,
+\(r\leq0\), \(k=1-r\), and \(j\) complex conjugation. Put
+\(e_r=(1+(-1)^k j)/2\). By functoriality we can first enlarge \(L\) to
+\(L(\mu_p)\), a Galois CM extension, and then project back {[}EN,
+§5.3{]}. Write \(L\) for this enlargement. Let \(L_\infty=LK_\infty\),
+let \(L_n\) have degree \(p^n\) over \(L\) in this tower, and write \[
+ \mathcal D=\operatorname{Gal}(L_\infty/K),\quad
+ G_n=\operatorname{Gal}(L_n/K),\quad
+ Z=\operatorname{Gal}(L_\infty/L),\quad
+ \mathcal G=\mathcal D/\langle j\rangle .
+\] The group \(Z\) is central by the embedding into
+\(\operatorname{Gal}(L/K)\times\operatorname{Gal}(K_\infty/K)\), and
+maps isomorphically to its image in \(\mathcal G\). The full cyclotomic
+character \(\chi_{\rm cyc}=\omega\kappa\) factors through
+\(\mathcal D\). Choose \(S\) containing infinity, primes over \(p\) and
+ramification and take \(T\) outside \(S\) containing primes of two
+different residue characteristics. These choices work at every layer,
+including the torsion-free condition for modified units.
+
+Use \(R_n=e_r\mathbf Z_p[G_n]\), \(A_n=R_n[1/p]\). Under
+\(\iota:\mathbf C\simeq\mathbf C_p\), our analytic coordinates are \[
+ \Theta_{n,\rho}(r)=
+ \iota L_S(r,\iota^{-1}\check\rho)\,
+ \prod_{v\in T}\det(1-q_v^k\rho(f_v^{-1})),
+\] where \(f_v\) is arithmetic Frobenius, \(q_v=Nv\), and \(\rho\) is in
+the \(e_r\) block. At zero write \(\Theta_n^*\) for the tuple using the
+first nonzero complex coefficients. Put \[
+ B_n=R\Gamma(\mathcal O_{K,S},R_n^\#(k)),\qquad
+ D_n=\operatorname{cone}\left(B_n\longrightarrow
+    \bigoplus_{v\in T} R\Gamma(k(v),R_n^\#(k))\right)[-1].
+\] Here \(k(v)\) denotes the residue field. On a free coefficient module
+the action is right multiplication by the inverse group element times
+the Tate character.
+
+We recall precisely the finite comparison being used. At \(r<0\), {[}Ni,
+Theorem 5.10{]} and {[}JN, proof of Theorem 12.4{]} give concentration
+of \(D_n\) in degree two with finite cohomologically trivial group. The
+ETNC in this sign is equality of the reduced determinant of a square
+presentation and \(\Theta_n(r)\) modulo \(\operatorname{nr}K_1(R_n)\).
+No abelian-Sylow assumption enters this equivalence. At \(r=0\) use the
+minus part of the canonical leading term class {[}BS, Lemma 7.4, (38),
+Proposition 11.3 and the ensuing comparison in §11.2{]}. The
+trivialization is the complex Dirichlet map on rational cohomology
+transported to \(\mathbf C_p\). We need the class only on a rational
+quotient where this cohomology is zero. Here are details fixing the
+degree and eliminating a possible ambiguity about the map at \(T\).
+
+Let \(W_T\) be the compact Weil complex in the notation of {[}BKS,
+Proposition 2.4, (6){]} with the nonabelian construction as in {[}BS,
+proof of Lemma 7.4{]}. Its derived linear dual shifted by \(-2\) is the
+integral regulator complex \(C_T^{\rm reg}\) in degrees zero and one for
+our auxiliary \(T\). With \(T\) first empty, the rational correction
+term in (6) dies after derived \(p\)-completion. The remaining compact
+complex is \(R\Gamma_c(\mathcal O_{L_n,S},\mathbf Z_p)\) by reduction
+modulo \(p^a\) and inverse limit, using the constant-sheaf
+multiplication-by-\(p^a\) triangles. The Weil complex is perfect so
+completion is tensoring by \(\mathbf Z_p\). Artin--Verdier duality
+therefore identifies the minus part of the completed
+\(C_{\varnothing}^{\rm reg}\) with \(B_n[1]\). Ordinary infinite-place
+terms at twist zero are killed by the minus projector.
+
+Let \(F_T\) be the \(p\)-part of the direct sum of residue
+multiplicative groups above \(T\). The triangle
+\(W_{\varnothing}\to W_T\to F_T^\vee[-2]\) after completion, dualized
+and shifted by \(-2\), gives on the minus part \[
+ F_T^-[-1]\longrightarrow (\mathbf Z_p\otimes C_T^{\rm reg})^-
+ \longrightarrow B_n[1]\longrightarrow F_T^-[0] .
+\] Here
+\(\operatorname{Ext}^1_{\mathbf Z_p}(F_T^\vee,\mathbf Z_p)=F_T\). By
+Shapiro and the finite field computation the first term is the direct
+sum of the local complexes below. Thus on any rational quotient where
+\(B_n\) is acyclic, the regulator complex has the same relative
+determinant as \(D_n[1]\), by multiplicativity. No identification of the
+connecting arrows is required. The shifts here agree with the units
+occurring in degree one of the mapping fibre {[}BS, (59){]} and degree
+zero of the regulator complex {[}BS, Lemma 7.4{]}. This calculation
+avoids relying on an implicit shift in (61).
+
+For a perfect complex acyclic in a rational summand, use the determinant
+\textbf{even to odd} of its split differential, meaning differential on
+the complements of cycles and inverse differential on boundaries. We use
+stable integral identifications of the two parity sums. Their choice
+changes the determinant by an integral \(K_1\) image. Thus a two-term
+map in degrees \(0,1\) gives its usual determinant. In the boundary
+convention where a module in degree zero has positive class, this is the
+determinant of the \textbf{negative} of the complex class. In \(D_n[1]\)
+the local factor is the determinant of \(1-q_v^k f_v^{-1}\), since the
+triangle is \[
+ \bigoplus_{v\in T} R\Gamma(k(v),R_n^\#(k)) \longrightarrow
+ D_n[1]\longrightarrow B_n[1]\longrightarrow .
+\] Each local differential is injective with rational inverse since
+\(q_v^k>1\) and the Frobenius has finite order. In a rational summand
+where \(B_n\) is acyclic the finite obstruction, up to a uniform inverse
+convention, is thus the ratio of the analytic value to the even-to-odd
+determinant for \(D_n[1]\). In using a projection of orders below we
+take the relative class over that projected order, not a list of
+separate equalities modulo maximal-order units. The regulator supplies
+no map on a zero cohomology space.
+
+\subsection{Specializing on the full acyclic
+quotient}\label{specializing-on-the-full-acyclic-quotient}
+
+Let \(\Lambda=\mathbf Z_p[[\mathcal G]]\), with \(C_S\) on
+\(L_\infty^+/K\) as in {[}JN, (5.2){]}. The map \[
+ \tau_{n,k}:\Lambda\longrightarrow R_n,\qquad
+ \bar x\longmapsto\chi_{\rm cyc}(x)^k e_r x_n
+ \quad (x\in\mathcal D)
+\] is well-defined since the two signs from \(j\) cancel. Its derived
+base change of \(C_S\) is \[
+ C_n=R\Gamma_c(\mathcal O_{K,S},R_n^\#(r))[3].
+\] Indeed the inverse action changes the twist \(1\) to \(1-k\). More
+explicitly the kernel of the surjection on orders is generated by the
+central non-zero-divisor \(z^{p^n}-\chi_{\rm cyc}(z)^{kp^n}\) for a
+generator \(z\) of \(Z\). This follows by monic power series division
+and the basis indexed by \(\mathcal G/Z\), or by twisting and taking the
+finite quotient. The resulting two-term resolution computes derived base
+change. On continuous compact cochains it gives precisely the cochains
+with quotient coefficients, since the quotient module is finite free
+over \(\mathbf Z_p\) and the coefficient surjection admits continuous
+\(\mathbf Z_p\)-linear sections. This is the coefficient change in
+{[}JN, proof of Proposition 5.2{]} with the twist included. The
+archimedean sign is \((-1)^{r+k}=-1\). By finite-level Poitou--Tate
+duality, \[
+ R\operatorname{Hom}_{\mathbf Z_p}(C_n,\mathbf Z_p)\simeq B_n .
+\] The dual is contragredient, identified with the group-ring dual by
+the identity-coefficient pairing. In particular the even-to-odd
+determinant of \(B_n[1]\) on an acyclic quotient is that of \(C_n\) with
+involution \(\#\), modulo integral determinants. Dualizing transposes
+each split map and reverses the direction of parity, and the shift
+reverses parity once more. Any determinant of minus identity on a
+rational boundary in this acyclic calculation is an integral
+determinant. Its projective class in the rational algebra is an
+alternating sum of the images of the integral term classes by downward
+splitting, so the determinant is the corresponding product of
+determinants of minus identity on those terms.
+
+For \(r<0\) use the full order. For \(r=0\) choose \(m\) so that
+\(Z^{p^m}\) is contained in the decomposition groups at every finite
+prime of \(S\). This is possible since each such group is open. Away
+from \(p\) use the infinite order of the cyclotomic Frobenius, and at
+\(p\) use the infinite local cyclotomic tower. For \(n>m\) set
+\(Z_{m,n}=Z^{p^m}/Z^{p^n}\) and take \[
+ b=1-|Z_{m,n}|^{-1}\sum_{z\in Z_{m,n}} z,\qquad
+ R'_n=bR_n,\qquad A'_n=bA_n.
+\] Here and below \(b=1\) for \(r<0\). The quotient \(R'_n\) is the
+\textbf{image order}, not its normalization. On the high part \(b\),
+\(D_n\) is rationally acyclic at zero. Indeed odd rational \(S\)-units
+and the transposed Selmer module rationally have the character of the
+minus part of the \(S\)-place module. Infinite places contribute
+nothing, and the finite permutation modules are trivial on \(Z_{m,n}\).
+The complex order-of-vanishing formula gives nonzero
+\(L_S(0,\check\rho)\) there. The same rational acyclicity for
+\(B_n,C_n\) follows from the local triangle and duality. At \(r<0\) it
+follows on the full block from {[}Ni{]}.
+
+We now justify the use of the EIMC on this entire quotient at once.
+Write \(\mathcal Z=\mathbf Z_p[[Z]]\) and let \(z\) generate \(Z\).
+Regard \(Z\) as the indicated subgroup of \(\mathcal G\). On
+\(\mathcal Z\) the map to \(A'_n\) is evaluation at \[
+ z\longmapsto \chi_{\rm cyc}(z)^k \xi,\qquad
+ \xi^{p^n}=1,
+\] with \(\xi^{p^m}\ne1\) when \(r=0\). Localize \(\mathcal Z\) away
+from the union of the finitely many kernels of these evaluations. For
+\(r<0\) include every root, including the trivial one. These kernels are
+height-one primes by Weierstrass preparation. The residue algebra of
+\(\Lambda\) at their product, after this localization, is \(A'_n\). More
+explicitly, the residue of the central ring is the product of the fields
+\(\mathbf Q_p(\xi)\), one per Galois orbit, by the Chinese remainder
+theorem. The algebra map onto \(A'_n\) is surjective since the images
+include the scaled group basis. The two sides have equal ranks over this
+central product, as lifts of \(\mathcal G/Z\) correspond to
+representatives of \(\mathcal D/(\langle j\rangle Z)\) and the sign cuts
+out one of each pair. This proves the assertion without assuming the
+tower a direct product.
+
+Take a bounded projective representative of \(C_S\) with a stable
+identification of its parity sums, possible by the boundary equality in
+the EIMC. At the indicated semilocal base it becomes split exact. In
+fact after reduction at each maximal ideal it is acyclic by the
+preceding identification. Starting from the top degree, Nakayama gives
+surjectivity of the last differential and its projective target permits
+splitting. Continue downwards. The even-to-odd isomorphism over this
+localization therefore gives a \(K_1\) element whose generic boundary is
+\(-[C_S]\). After extension to the total algebra its quotient with the
+EIMC element comes from \textbf{one} element of \(K_1(\Lambda)\) by
+exactness. We can thus adjust the isomorphism stably by that integral
+element to give generic reduced norm \(\Phi_S\). The residue gives the
+determinant of \(C_n\) modulo \(\operatorname{nr}K_1(R'_n)\). This
+construction never specializes a fraction with an unspecified
+denominator.
+
+For the coordinate \(\rho\) of \(B_n[1]\), duality requires evaluation
+for \(\check\rho\). The finite character on \(\mathcal G\) is
+\(\chi=\check\rho\,\omega^k\), and the cyclotomic parameter in
+\(j_\chi\) is evaluated at \(\kappa^k\). Indeed the split determinant is
+computed on \(g\mapsto\chi(g)\bar g\), so the adjusted isomorphism is
+regular here. The restriction of the central denominators is nonzero at
+the specialization by their construction. Equations (5.3)--(5.6) of
+{[}JN{]} give \[
+ L_{p,S}(1-k,\check\rho\,\omega^k)
+    =\iota L_S(r,\iota^{-1}\check\rho).
+\] For \(r<0\) this is direct. For \(r=0\) the linear interpolation at
+zero suffices. To see this, decompose \(\check\rho\) by Brauer induction
+projecting to its central character on \(\langle j\rangle Z_{m,n}\).
+Each term can be taken induced from a linear character of a subgroup
+containing that central group. Indeed extend from a subgroup \(U\) to
+\(U\langle j\rangle Z_{m,n}\) by the selected central character if it
+agrees on the intersection, and discard the term otherwise. This is
+precisely projection of the induced character to that central type. Each
+inducing character is odd, nontrivial on \(Z_{m,n}\), and its base field
+is totally real. There is no zero at any place of the pulled-back \(S\)
+by the decomposition-group choice. After twisting by \(\omega\), apply
+{[}JN, (5.4){]} at zero to each linear character and use induction of
+the \(p\)-adic functions and complex Artin formalism. Thus even virtual
+subtraction uses only nonzero values. Including the \(T\) terms proves
+the projected comparison.
+
+This proves the claimed ETNC implication for every \(r<0\). For \(r=0\)
+the remaining argument concerns the full leading term class, not the
+equality just proved on the quotient.
+
+\subsection{Recovering the missing leading terms at
+zero}\label{recovering-the-missing-leading-terms-at-zero}
+
+Let \(\alpha_n\) be the canonical finite minus ETNC obstruction class.
+It maps to zero over the order \(R'_n\) by the projected comparison.
+Work with \(\mathbf C_p\) coefficients on the rational side, using
+{[}BS, §11{]} with \(\iota\) fixed. The rational relative group injects
+into this group by the reduced norm isomorphism over local fields and
+the relative exact sequence. Also \(K_0(R_n)\to K_0(A_n)\) is injective
+by independence of projective characters. Represent \(\alpha_n\) by an
+invertible central tuple. Its restriction to the high coordinates comes
+from \(K_1(R'_n)\). Since \(R_n\) is semilocal, its units surject onto
+the units of \(R'_n\). Indeed the Jacobson radical maps into the radical
+of the quotient, and modulo the radical the quotient merely deletes
+simple factors. Units generate \(K_1\) of semilocal rings. Correcting by
+the lift gives a representative \(a_n\) such that \[
+ (a_n)_\rho=1\quad\text{whenever }\rho|_{Z_{m,n}}
+                        \text{ is nontrivial}.
+\] Extend the tuple by \(1\) in the plus part. No compatibility of these
+choices in \(n\) is needed.
+
+For \(U\le G_0\) containing \(j\), let \(U_n\) be its full inverse
+image. Its abelianization contains \(Z_{m,n}\) injectively, since
+commutators are trivial in the cyclotomic quotient and \(Z_{m,n}\)
+injects there. When \(j\) survives in \(U^{\rm ab}\), restriction to
+\(U_n\) and projection to \(U_n^{\rm ab}\) give a CM abelian extension
+of a totally real field. By {[}EN, §5.3{]} and {[}BBDS, Theorem B(a){]}
+the corresponding minus class vanishes. Thus a unit
+\(v_n\in\mathbf Z_p[U_n^{\rm ab}]^\times\) exists with \[
+ \lambda(v_n)=a_n(\operatorname{Ind}_{U_n}^{G_n}\lambda)
+\] for all odd linear \(\lambda\), and with value \(1\) on the even
+components. Here a tuple is extended multiplicatively to virtual
+characters. For \(\lambda\) nontrivial on \(Z_{m,n}\) all induced
+constituents retain this central character. Hence \(v_n-1\) is supported
+in Fourier coordinates trivial on \(Z_{m,n}\). It is invariant under
+translation by that group, as can be seen after extending scalars to
+\(\mathbf C_p\). Its \textbf{integral group-basis coefficients} are
+therefore constant along its cosets. In particular \[
+ \operatorname{pr}_{U^{\rm ab}}(v_n)
+       \in 1+p^{n-m}\mathbf Z_p[U^{\rm ab}].
+\] For any odd irreducible of \(G_0\), use Brauer induction projected
+just to the sign of \(j\) as above. Every inducing subgroup and odd
+linear character meets exactly the preceding condition on
+\(U^{\rm ab}\). Inflation to \(G_n\) commutes with induction from full
+preimages. Evaluating the congruences and multiplying with the integral
+Brauer coefficients gives \[
+ \operatorname{pr}_{G_0}(a_n)\longrightarrow 1
+         \quad\text{in every coordinate}.
+\] All projected tuples represent the same class \(\alpha_0\) by
+quotient functoriality. Their common coset of the integral determinant
+group is closed, since \(R_0^\times\) is compact and maps onto the
+determinant image. Therefore \(\alpha_0=0\). This proves the implication
+at zero, including characters whose \(S\)-truncated values vanish. It
+does not prove nonvanishing of the Gross regulator. In fact the proof
+makes no identification of a complex leading coefficient with a
+\(p\)-adic derivative.
+
+\subsection{An explicit finite bound for
+descent}\label{an-explicit-finite-bound-for-descent}
+
+The last limit can be replaced by a single layer. Set \(t=v_p(|G_0|)\)
+and \(n\ge m+t+1\). In a finite splitting field the projected tuple is
+congruent to \(1\) modulo \(p^{t+1}\). To make the following argument
+over \(\mathbf Q_p\) one can work from the start with the rational minus
+obstruction, which is rational by {[}EN, §5.2{]}. Equivalently any
+representative of its image over \(\mathbf C_p\) differs from a rational
+one by integral determinants and is therefore rational. For a projected
+coordinate \(a_\rho\), its logarithm divided by \(\rho(1)\) lies in
+\(p\mathcal O_{\overline{\mathbf Q}_p}\) since \(\rho(1)\) divides
+\(|G_0|\). The exponential gives a Galois-equivariant root \(b_\rho\),
+with \(v_p(b_\rho-1)\ge t+1-v_p(\rho(1))\). Consequently \[
+ 1+\sum_{\rho\ \mathrm{odd}}(b_\rho-1)
+       \frac{\rho(1)}{|G_0|}\sum_{g\in G_0}\rho(g^{-1})g
+       \quad\in 1+p\mathbf Z_p[G_0].
+\] Its determinant tuple is the projected tuple. The factor \(\rho(1)\)
+in the idempotent exactly pays for extracting the root. This gives the
+same conclusion with that one value of \(n\). The earlier closedness
+proof needs no explicit bound.
+
+The recovery argument can also be read as a detection statement. A class
+at level \(n\) having zero image both in the high quotient and on the
+indicated abelian subquotients has zero projection at level zero once
+\(n\ge m+t+1\), provided its projection is rational. The high quotient
+alone cannot supply this assertion. For example a scalar \(p\) on the
+trivial coordinate of a cyclic group of order \(p^n\) and \(1\) on all
+other coordinates has zero high class but nonunit augmentation. The
+analogous minus example is obtained by adding a central factor of order
+two and using its sign in place of the trivial coordinate. It fails the
+abelian test. This is a group-ring example, with no claim of motivic
+realization.
+
+\section{V Comparisons, checks and points for
+review}\label{v-comparisons-checks-and-points-for-review}
+
+\textbf{One-dimensional EIMC.} Johnston--Nickel {[}JN, arXiv v3, 6
+December 2024{]} formulate the existence question in Conjecture 5.4.
+Theorem 5.5 records the case with the vanishing \(\mu\) hypothesis from
+Ritter--Weiss and Kakde. Corollary 1.2 removes this hypothesis for
+abelian Sylow pro-\(p\) and includes uniqueness. Their Theorem 1.3 is
+the corresponding result for negative twists with abelian Sylow. The
+present proposal uses the abelian result with exactly its stated
+hypotheses. The analytic input from Ritter--Weiss is the congruence, not
+their conclusion with \(\mu=0\).
+
+\textbf{Same-day preprints.}
+\href{https://zenodo.org/records/25698628}{Wu--Peng, EIMC v1.0.0}
+require injectivity of abelianization on the \textbf{set} of \(p\)-th
+powers of the full Sylow pro-\(p\) subgroup. They also give uniqueness,
+and a separate rational \(SK_1\) assertion under centrality.
+\href{https://zenodo.org/records/25698968}{Wu--Peng, Tate twists v1.0.1}
+require \(P^p\cap P'=1\) for \(P^p\) the \textbf{subgroup} generated by
+the powers. These conditions should not be conflated. Both are violated
+by the group \(P=\langle a,b\mid a^9=b^3=1,\ bab^{-1}=a^4\rangle\) at
+\(p=3\), or its product with a central cyclotomic group in the infinite
+case. Our proposed existence proof does not impose either condition. We
+claim no extension of the uniqueness conclusion. Neither preprint is
+used as a premise.
+
+\textbf{Check on a nonabelian group.} In this example take the centre
+\(C=\langle a^3\rangle=P'=P^3\). For \(Q=P/C\) the subgroups have
+weights \(1,-1,3\) according as they have order \(1,3,9\). The transfer
+from the inverse image \(V\) to \(C\) is \(v\mapsto v^{[V:C]}\) by
+centrality. The companion script tests the integral matrix congruence
+for 160 elements of \(\mathbf Z[P]\), including 80 with zero
+augmentation. Of these, 136 give divisibility by \(9\) but not by \(27\)
+in at least one coefficient. It also checks 3,688 binomial valuations.
+These are algebra checks, not examples of a nonzero arithmetic
+obstruction. The separate 72 Dirichlet value checks in Part I do not
+test noncommutative descent.
+
+\textbf{Review priorities.} The most consequential step in Part I is the
+identification of the first-order compact connecting map with (4). In
+Part II it is essential that the trace calculation hold at every
+intermediate normalizer and that the auxiliary extension survive the
+abelian projection before applying Frobenius powers. In Part IV the base
+change must be made on the entire image order, and the specialization of
+an adjusted parity isomorphism must be used instead of evaluation of an
+arbitrary \(K_1\) fraction. A failure of the leading-term comparison at
+zero would not affect the negative twists. Neither finite descent step
+is used for A. The argument gives no proof of \(\mu=0\), no uniqueness
+in general and no result at \(p=2\). All new conclusions remain subject
+to independent review.
+
+\subsection{Sources by proof step}\label{sources-by-proof-step}
+
+\begin{itemize}
+\tightlist
+\item
+  {[}JN{]} H. Johnston and A. Nickel,
+  \href{https://arxiv.org/pdf/2010.03186}{An unconditional proof of the
+  abelian equivariant Iwasawa main conjecture and applications}. See
+  \href{https://preprint.press.jhu.edu/ajm/sites/default/files/AJM-johnston-nickel.pdf}{publisher's
+  preprint}. Use §§4--5 for conventions, Proposition 7.4 for the abelian
+  height-one comparison, §11 for elementary reduction, §12 for the
+  finite formulation.
+\item
+  {[}RW{]} J. Ritter and A. Weiss,
+  \href{https://arxiv.org/pdf/1004.2578}{On the ``main conjecture'' of
+  equivariant Iwasawa theory}, Propositions 5--6, Remark B and §3. {[}RW
+  II{]} \href{https://arxiv.org/pdf/1001.2091}{Congruences between
+  abelian pseudomeasures, II}, Theorem, Proposition 2 and the
+  special-cusp argument.
+\item
+  {[}Lim{]} M. F. Lim,
+  \href{https://arxiv.org/pdf/1104.1484}{Poitou--Tate duality over
+  extensions of global fields}, Theorems 4.1.2 and 4.2.6. We use finite
+  duality, local invariants, and compatibility of the cup and trace
+  maps. Other standard inputs in Part I are class field theory,
+  Chebotarev, and the \(S\)-unit theorem.
+\item
+  {[}CPT{]} T. Chinburg, G. Pappas and M. J. Taylor,
+  \href{https://arxiv.org/pdf/0904.2563}{The determinantal image}, §3,
+  especially Theorems 3.14 and 3.16. The coefficient ring in Part III is
+  unramified with its Frobenius automorphism.
+\item
+  {[}BF{]} D. Burns and M. Flach,
+  \href{https://www.maths.tcd.ie/EMIS/journals/DMJDMV/vol-06/21.html}{Tamagawa
+  numbers for motives with (non-commutative) coefficients}, Doc. Math. 6
+  (2001), 501--570. {[}EN{]} N. Ellerbrock and A. Nickel,
+  \href{https://arxiv.org/pdf/2203.12945}{Integrality of Stickelberger
+  elements and annihilation of natural Galois modules}, §§5.2--5.3,
+  rationality and functoriality in the required signs.
+\item
+  {[}Ni{]} A. Nickel,
+  \href{https://arxiv.org/pdf/1109.5525}{arXiv:1109.5525}, Theorem 5.10
+  and proof, with \(n=1-r>1\), \(S\) containing the \(p\)-adic places
+  and nonempty \(T\) away from \(S\).
+\item
+  {[}BKS{]} D. Burns, M. Kurihara and T. Sano,
+  \href{https://arxiv.org/pdf/1407.6409}{On zeta elements for the
+  multiplicative group}, Proposition 2.4. {[}BS{]} D. Burns and T. Sano,
+  \href{https://nms.kcl.ac.uk/david.burns/web_page/sbGm.pdf\#page=76}{On
+  non-abelian zeta elements for Gm}, author manuscript, Lemma 7.4 and
+  §11.2 for the nonabelian comparison. See pp.~76--77 in the indexed
+  copy. The numbering is version dependent and the old author URL can
+  redirect to the current homepage.
+\item
+  {[}BBDS{]} D. Bullach, D. Burns, A. Daoud and S. Seo,
+  \href{https://dominikbullach.github.io/scarcity.pdf}{Dirichlet
+  L-series at zero and the scarcity of Euler systems}, Theorem B(a),
+  abelian CM over totally real after inverting two. Used only in
+  recovery of the missing coordinates at zero.
+\end{itemize}
+
+AI tools used: ChatGPT
+
+\end{document}
