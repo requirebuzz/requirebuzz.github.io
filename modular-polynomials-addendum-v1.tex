@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\suppp}{\operatorname{Supp}_{\Q}}
+\title{Bounded prime support of cyclic modular polynomial values\\at singular moduli}
+\author{requirebuzz}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We deduce from the uniform prime-support theorem for differences of singular moduli that, for each fixed \(s\), only finitely many triples \((N,x,y)\) of a positive level and two singular moduli have a nonzero cyclic modular-polynomial value whose absolute norm has at most \(s\) distinct prime divisors. The level, the two singular moduli, and the allowed rational primes can all vary. This is an addendum to the first edition of the prime-support theorem.
+\end{abstract}
+For a nonzero algebraic integer \(a\), let \(\suppp(a)\) be the rational primes dividing \(\lvert N_{F/\Q}(a)\rvert\), where \(F\) is any number field containing \(a\). This set is independent of \(F\) by transitivity of the norm. Write \(\Phi_N\) for the monic cyclic modular polynomial; in particular \(\Phi_1(X,Y)=X-Y\).
+\begin{corollary}
+For every fixed integer \(s\geq 0\), there are only finitely many triples \((N,x,y)\), with \(N\geq1\) and \(x,y\) singular moduli, for which
+\[
+\Phi_N(x,y)\ne0,\qquad
+\bigl|\suppp\bigl(\Phi_N(x,y)\bigr)\bigr|\leq s.
+\]
+The two singular moduli are not required to be distinct.
+\end{corollary}
+
+\begin{proof}
+Let \(E_y\) be a complex elliptic curve with \(j(E_y)=y\). By the defining product formula for \(\Phi_N\),
+\[
+\Phi_N(x,y)=
+\prod_{\substack{C\subset E_y\\C\simeq\Z/N\Z}}
+\bigl(x-j(E_y/C)\bigr).
+\]
+The factors are algebraic integers, since an elliptic curve isogenous to \(E_y\) has complex multiplication. Taking norms in a number field containing all the factors proves that each nonzero factor has rational prime support contained in that of the product.
+
+Write \(E_y=\C/I\), with \(I\) a proper ideal lattice for the order \(\mathcal O_f=\Z+f\mathcal O_K\) of an imaginary quadratic field \(K\). At each rational prime \(\ell\), proper ideal lattices in a quadratic order are locally principal, so we may write \(I_\ell=a_\ell\mathcal O_{f,\ell}\) with \(a_\ell\in(K\otimes\Q_\ell)^\times\). Take the sublattice \(J\subset I\) with localizations \(J_\ell=a_\ell\mathcal O_{Nf,\ell}\). It exists by intersecting the specified completions with \(I\) and imposing the resulting finitely many congruence conditions. The quotient at \(\ell\) is \(\Z_\ell/N\Z_\ell\), by choosing a basis \(1,\theta_\ell\) of \(\mathcal O_{K,\ell}\) and comparing \(f\theta_\ell\) with \(Nf\theta_\ell\). Hence \(I/J\) is cyclic of order \(N\). The multiplier order of \(J\) is \(\mathcal O_{Nf}\), since its local multiplier orders are \(\mathcal O_{Nf,\ell}\).
+
+The inclusion \(J\subset I\) gives a cyclic isogeny \(\C/J\to E_y\) of degree \(N\). Its dual is cyclic and exhibits \(z=j(\C/J)\) among the roots of \(\Phi_N(X,y)\). If \(D_y,D_z<0\) denote the two CM order discriminants, then \(D_z=N^2D_y\). Since the modular-polynomial value is nonzero, \(x\ne z\); moreover \(\lvert\suppp(x-z)\rvert\leq s\). Applying Theorem A of the first edition~\cite{first} gives only finitely many pairs \((x,z)\). For each such pair, only finitely many \(N\) satisfy \(N^2\mid D_z\), and for each such \(N\) there are only finitely many singular moduli \(y\) with discriminant \(D_z/N^2\). This proves the corollary.
+\end{proof}
+
+For \(N=1\) this is Theorem A of \cite{first}. For \(s=0\) the set of triples is already known to be empty: Li's Corollary~1.3 at \(m=1\) states that a nonzero difference of distinct singular moduli is not a unit~\cite{li}. Apply it factorwise in the cyclic product above. Li's polynomial for general \(m\) includes subgroups that are not cyclic, so it is not identified here with \(\Phi_m\).
+
+\begin{thebibliography}{9}
+\bibitem{first}
+requirebuzz, \emph{Uniform growth of the prime support of differences of singular moduli}, first edition, 28 December 2026, Theorem~A,
+\href{https://requirebuzz.github.io/results/prime-support-singular-moduli/}{research note}.
+\bibitem{li}
+Y. Li, \emph{Singular units and isogenies between CM elliptic curves}, Compos. Math. \textbf{157} (2021), 1022--1035,
+\href{https://arxiv.org/abs/1810.13214v4}{arXiv:1810.13214v4}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\title{A compact set with an affine extended Fourier spectrum}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer \(d\ge1\) and real \(0<k<d\), we construct a
+positive-measure nowhere-dense compact subset of \(\R^d\) whose
+extended Fourier spectrum is \(2k+(d-k)t\) for all \(0\le t\le1\).
+A single probability measure gives all the lower bounds. Choosing
+\(k>d/2\) answers Question 3.1 of Fraser simultaneously at every
+spectrum parameter.
+\end{abstract}
+
+For a compactly supported probability measure \(\mu\), write
+\(\widehat\mu(\xi)=\int e^{-2\pi i x\cdot\xi}\,d\mu(x)\).
+For \(0<t\le1\), let \(D_\mu(t)\) be the supremum of \(0\) and the
+positive \(s\) such that
+\[
+\int_{\R^d}|\widehat\mu(\xi)|^{2/t}|\xi|^{s/t-d}\,d\xi<\infty.
+\]
+Let \(D_\mu(0)\) be the supremum of \(s\ge0\) for which
+\(|\widehat\mu(\xi)|=O((1+|\xi|)^{-s/2})\). Following
+Fraser~\cite[\S3]{fraser}, for compact \(E\) we take
+\(G_E(t)=\sup_{\mu}D_\mu(t)\) over probabilities supported in \(E\),
+without truncating at \(d\).
+
+\begin{theorem}
+For all \(d\ge1\) and \(k\in(0,d)\) there is a positive-measure
+nowhere-dense compact set \(E\subset(0,1)^d\) with
+\[
+G_E(t)=2k+(d-k)t\qquad(0\le t\le1).
+\]
+One probability measure supported in \(E\) has this same spectrum.
+\end{theorem}
+
+\begin{proof}
+Fix a closed cube \(K\subset(0,1)^d\). For \(x\in\R^d\) put
+\(\ang{x}=1+|x|\). For \(0\le t\le1\), write \(p=2/t\) (with
+\(p=\infty\) when \(t=0\)) and \(a=(s-dt)/2\). At \(s>0\), the
+condition in the definition of \(D_\mu(t)\) is equivalent to
+\[
+\|(\ang{n}^a\widehat\mu(n))_{n\in\Z^d}\|_{\ell^p}<\infty
+\tag{1}\label{eq:sample}
+\]
+for measures supported in \(K\). Indeed, the weight is integrable
+near zero in the original integral for \(s>0\), so one may work
+with the inhomogeneous weight. Take
+\(\eta\in C_c^\infty((0,1)^d)\) equal to \(1\) near \(K\).
+The Fourier series of the periodized measure, multiplied by
+\(\eta\), gives
+\(\widehat\mu(\xi)=\sum_{n\in\Z^d}\widehat\mu(n)\widehat\eta(\xi-n)\);
+conversely
+\(\widehat\mu(n)=\int\widehat\mu(\xi)\widehat\eta(n-\xi)\,d\xi\).
+Moving the weight across each kernel costs at most
+\(\ang{\xi-n}^{|a|}\).
+On each unit cube, the remaining Schwartz kernel is bounded by a
+summable sequence indexed by the cube displacement. Applying
+discrete Young's inequality, and in the integral-to-series
+direction first applying H\"older on each unit cube, proves the
+two estimates, including \(p=\infty\).
+
+Choose a nonnegative \(f_0\in C_c^\infty(\operatorname{int}K)\)
+of integral \(1\). Choose \(0\le \phi\le1\) smooth, supported in
+\(B(0,1/4)\), and equal to \(1\) on \(B(0,r)\) for some \(0<r<1/4\).
+For integers \(q,L\ge1\) write
+\[
+\Phi_{q,L}(x)=\sum_{m\in\Z^d}\phi(L(qx-m)).
+\]
+The terms have disjoint supports, so \(0\le\Phi_{q,L}\le1\).
+Its nonzero Fourier coefficients can occur only at \(q\ell\),
+\(\ell\in\Z^d\), and there the coefficient is
+\(L^{-d}\widehat\phi(\ell/L)\).
+At stage \(j\) take
+\(q_j=\lfloor R_j^{1-k/d}\rfloor\),
+\(L_j=\lfloor R_j^{k/d}\rfloor\), and
+\(f_j=f_{j-1}(1-\Phi_{q_j,L_j})\), with \(R_j\) increasing to infinity
+as fast as needed. With \(f=f_{j-1}\), \(R=R_j\), \(q=q_j\) and
+\(L=L_j\), weighted Young's inequality and the Schwartz decay of
+\(\widehat\phi\) give, for \(a\ge0\) and \(p=2\) or \(\infty\),
+\[
+\|(\ang{n}^a\widehat{f\Phi_{q,L}}(n))_n\|_{\ell^p}
+\le C_{f,a,p} \bigl(L^{-d}+L^{-d+d/p}(qL)^a\bigr).
+\tag{2}\label{eq:estimate}
+\]
+Indeed, the Fourier coefficients are a convolution, and the
+weighted \(\ell^1\) norm of \(\widehat f\) is finite. The zero
+coefficient of the other factor contributes \(O(L^{-d})\);
+on \(0<|\ell|\le L\) its weighted size is
+\(O(L^{-d}(qL)^a)\) at \(O(L^d)\) indices. On each annulus
+\(2^b L<|\ell|\le2^{b+1}L\) rapid decay supplies a summable geometric
+factor after counting the indices.
+
+The right-hand side of \eqref{eq:estimate} tends to zero for
+\(p=\infty\), \(0<a<k\), and for \(p=2\), \(0<a<k/2\), respectively.
+Choose sequences of such exponents tending to \(k\) and \(k/2\)
+and, at stage \(j\), make the norm of the increment at most
+\(2^{-j}\) for the first \(j\) exponents of both sequences.
+Also make the mass loss at most \(2^{-j-2}\): it is bounded by
+\(\|f_0\|_\infty L_j^{-d}\int\phi\), by computing the mean on the
+unit torus. The pointwise decreasing limit \(f_\infty\) exists,
+converges in \(L^1\), and has positive mass. Define
+\[
+E=K\setminus \bigcup_{j\ge1}\bigcup_{m\in\Z^d}
+ B\bigl(m/q_j,r/(q_j L_j)\bigr).
+\]
+It is compact, supports \(f_\infty\,dx\), and has positive
+measure. It has empty interior because \(q_j\to\infty\) and the
+hole centers are the \(q_j^{-1}\Z^d\) grid at stage \(j\).
+
+Normalize \(f_\infty\,dx\) to a probability \(\mu\).
+Summability of the increments and convergence of each coefficient
+show that its norms in \eqref{eq:sample} are finite at \(t=0\)
+for \(a_0<k\), and at \(t=1\) for \(a_1<k/2\), for all positive
+\(a_0,a_1\) in these ranges. At intermediate \(t\), put
+\(a=(1-t)a_0+ta_1\). Then
+\[
+\sum_n |\widehat\mu(n)|^{2/t}\ang{n}^{2a/t}
+ \le
+ \|(\widehat\mu(n)\ang{n}^{a_0})_n\|_\infty^{2(1-t)/t}
+ \sum_n|\widehat\mu(n)|^2\ang{n}^{2a_1}.
+\]
+Taking the endpoint exponents up to their suprema proves
+\(D_\mu(t)\ge2k+(d-k)t\) for all \(t\).
+We make no assertion about finiteness of the energy at its
+critical exponent.
+
+For the opposite bound fix any probability \(\nu\) supported in
+\(E\). Take a nonnegative nonzero \(\psi\in C_c^\infty(B(0,r))\).
+Since \(\sum_m\psi(L_j(q_jx-m))\) vanishes on \(E\), its absolutely
+convergent Fourier series gives, on multiplying by \(L_j^d\),
+\[
+0=\widehat\psi(0)+
+   \sum_{\ell\ne0}\widehat\psi(\ell/L_j)\widehat\nu(-q_j\ell).
+\]
+Suppose \(D_\nu(t)>2k+(d-k)t\). Choose \(s\) strictly between this
+last value and \(\min(2d,D_\nu(t))\), and let
+\(a=(s-dt)/2>0\) and \(p'=2/(2-t)\), the conjugate exponent to \(p\).
+Then \(ap'<d\). By \eqref{eq:sample} and H\"older, the nonconstant
+sum in absolute value is bounded, writing \(q=q_j,L=L_j,R=R_j\), by
+\[
+C_{\nu,s,t}q^{-a}
+ \left(\sum_{\ell\ne0}|\widehat\psi(\ell/L)|^{p'}
+                |\ell|^{-ap'}\right)^{1/p'}
+ \le C'_{\nu,s,t}q^{-a}L^{d/p'-a}
+ \asymp R^{(2k+(d-k)t-s)/2}.
+\]
+For the inequality, the sum on \(0<|\ell|\le L\) is
+\(O(L^{d-ap'})\) by counting lattice points in dyadic annuli,
+using \(ap'<d\); beyond \(L\), Schwartz decay gives the same bound
+by a geometric sum. The estimate includes \(t=0\), where \(p'=1\).
+It tends to zero as \(j\to\infty\), contradicting
+\(\widehat\psi(0)>0\). This gives the required upper bound for every
+\(\nu\), and completes the proof.
+\end{proof}
+
+If \(d/2<k<d\), the displayed spectrum lies strictly between \(d\)
+and \(2d\) for every \(t\in[0,1]\).
+
+\begin{thebibliography}{1}
+\bibitem{fraser}
+J.~M. Fraser, \emph{Fourier decay of product measures},
+\href{https://arxiv.org/abs/2405.05878v2}{arXiv:2405.05878v2},
+2024.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT.
+\end{document}
+

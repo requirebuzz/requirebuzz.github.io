@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Linear-color one-dependent colorings of general bounded-degree graphs}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite or countable simple graph of maximum degree $\Delta$ admits a
+one-dependent proper coloring with $q$ colors for every integer
+$q\ge\max(1,25\Delta)$. The laws are invariant under isomorphisms and color
+permutations and are consistent under induced restriction. Every proper
+finite pattern has positive probability. We prove a more general statement
+with prescribed positive one-site marginals and arbitrary edgewise
+forbidden tables, by combining a canonical minimum-norm extension with
+a uniform pointwise bound.
+\end{abstract}
+
+For a graph $G$, a random coloring is one-dependent if the restrictions to
+two disjoint vertex sets with no edge between them are independent.
+Tim\'ar~\cite{Timar} constructed four-dependent colorings of general
+bounded-degree graphs with a color bound exponential in the square of
+the degree, and two-dependent colorings in the unimodular setting.
+Holroyd and Liggett~\cite{HL} constructed a stationary one-dependent
+four-coloring of the integers. Here the number of colors is linear in the
+maximum degree on general graphs, with one-dependence and induced
+consistency. A clique on $\Delta+1$ vertices shows that the linear order
+cannot be improved in the worst case.
+
+\begin{theorem}
+Let $G$ be a finite or countable simple graph. For each vertex $v$, let
+$C_v$ be a nonempty finite palette with a strictly positive probability
+law $p_v$, and let each edge $e=vw$ have a set of forbidden pairs of
+colors in $C_v\times C_w$. Let $b_e$ be the maximum, in either direction,
+of the forbidden probability at one endpoint when the other endpoint's
+color is fixed. Suppose that
+\[
+ \sup_{v}\sum_{e\ni v} b_e\le \rho,\qquad \rho\le \frac1{25}.
+\]
+There is a law supported on admissible colorings, with one-site marginals
+$p_v$. The family of laws is invariant under isomorphisms preserving the
+data (including transport of palettes), consistent under induced
+restriction, and one-dependent. Every admissible pattern on a finite
+set has positive probability. Given an admissible coloring of a finite
+set not containing $v$, each color $a$ permitted at $v$ has conditional
+probability between $2p_v(a)/3$ and $4p_v(a)/3$.
+\end{theorem}
+
+\begin{proof}
+We work first on finite induced graphs $U$. Denote deletion of the
+coordinate $v$ by $M_v$, the average with respect to $p_v$. All densities
+and inner products refer to the original product measure; restricting a
+palette never renormalizes that measure. For lists $L_v\subset C_v$, let
+$E(U,L)$ denote the space of functions supported on colorings satisfying
+the lists and edge constraints, regarded as zero outside this support.
+Let $K(U,L)$ be the subspace of $E(U,L)$ on which all one-site deletions
+vanish. We use lists only under the budget
+\begin{equation}\label{budget}
+ p_v(C_v\setminus L_v)+\sum_{\substack{e\ni v\\e\subset U}} b_e\le\rho
+ \quad (v\in U).
+\end{equation}
+Write $f_U$ for the density on $U$ with full lists; set $f_\varnothing=1$.
+For the empty graph the joint deletion kernel is the entire scalar
+space.
+
+We simultaneously construct the densities and the following maps by
+induction on $|U|$. A map $T$ which shrinks one list, between two sets of
+lists satisfying \eqref{budget}, preserves the deletion at that vertex
+and intertwines every other deletion with the corresponding shrinking
+map on the smaller graph. In addition, $Tg-g$ is orthogonal to the
+joint deletion kernel for the target lists. Compositions imposing the
+same family of shrinkings at distinct sites are independent of their
+order. All maps use zero extension when comparing support subspaces.
+
+Fix a center $v$ and lists $L$ on $U$ for the current induction step.
+For $a\in L_v$, shrink each neighboring list on $U-v$ by excluding the
+colors incompatible with $a$. These shrinkings respect \eqref{budget}:
+the cost of each extra exclusion is at most the budget freed by its
+deleted edge to $v$. Let $B_a$ be the composition of these smaller-graph
+shrinking maps, and $J_a$ the corresponding mere mask, viewed as
+endomorphisms of $E(U-v,L|_{U-v})$. Put
+\[
+ A=\sum_{a\in L_v}p_v(a)B_a,\qquad H_a=B_aA^{-1}.
+\]
+The estimates below show invertibility. In particular,
+$\sum_{a\in L_v}p_v(a)H_a=I$. Removing $w\ne v$ commutes with any
+shrinking map away from $w$, using the smaller graph's map on the
+other side of the deletion; a shrinking at $w$ disappears on deletion.
+Thus $M_wB_a=B_a^{U-w}M_w$, where the superscript means the same
+construction with $w$ absent. The corresponding identities for $A$,
+its inverse, and $H_a$ follow.
+
+With full lists, set $(f_U)_a=H_a f_{U-v}$ for each slice at $v$. Its
+deletion at $v$ is $f_{U-v}$, and all other prescribed deletions follow
+from the intertwining and the smaller-graph construction. For arbitrary
+lists and $h\in K(U,L)$, the slice $h_a$ belongs to the joint deletion
+kernel on $U-v$ with the lists restricted by $a$. At every stage in
+$B_a$ this kernel is contained in the current target kernel. The
+orthogonality of each shrinking increment therefore gives
+\[
+ \sum_{a\in L_v}p_v(a)\langle h_a,B_a z\rangle
+  =\sum_{a\in L_v}p_v(a)\langle h_a,z\rangle=0
+\]
+for every $z$ in the initial smaller-graph space, since $M_vh=0$.
+With full lists and $z=A^{-1}f_{U-v}$ this proves $f_U\perp K(U,L)$.
+Candidates with the same deletions differ by an element of $K(U,L)$.
+The solution is consequently independent of the center and uniquely
+minimizes the squared norm among supported real densities with the
+prescribed deletions.
+
+For a map $T$ removing $D\subset L_v$, use $H_a$ associated to the
+\emph{target} lists, and set
+\[
+ (Tg)_a=g_a+H_a\sum_{c\in D}p_v(c)g_c
+ \quad (a\in L_v\setminus D);
+\]
+the deleted slices are zero. The weighted sum identity for $H_a$
+gives $M_vT=M_v$, and intertwining at every other vertex follows from
+the identity for $H_a$. In the inner product with any vector in the
+target kernel the deleted slices do not contribute. The displayed
+orthogonality argument, now with
+$z=A^{-1}\sum_{c\in D}p_v(c)g_c$, gives $Tg-g$ perpendicular to that
+kernel. Finally, two orders of imposing distinct-site shrinkings
+have the same deletions by smaller-graph order independence and the
+deletion identities just proved. The difference of their outputs is
+therefore in the final kernel. Each increment in either composition
+is perpendicular to the final kernel, so the difference is zero.
+This also applies when only one shrinking survives a deletion. On a
+singleton $A$ is multiplication by the allowed list mass, so the
+construction starts directly from the empty graph.
+
+Here are the quantitative estimates that validate the inverses and
+close the induction. Use the weighted maximum norm $\norm{g/f_U}_\infty$
+on the allowed support, even for restricted lists, using the reference
+density of the \emph{full-list} graph. Set $\theta=1/3$ and
+$K_0=(1+\theta)^2/(1-\theta)=8/3$. The smaller-size induction
+hypotheses are strict positivity, full-list slice ratios in
+$[1-\theta,1+\theta]$ on allowed configurations, and
+$\norm{T-J}\le K_0p_v(D)$ for each one-site shrinking, with $J$ its
+mask. The norm of a mask is at most one. In the estimates of $A$ and
+$H_a$ on the current step, all these operator norms use only the
+known $f_{U-v}$. Expansion of each product into mask and correction
+terms gives
+\[
+  \norm{B_a-J_a}\le
+      \prod_{e\ni v}(1+K_0 b_e)-1
+      \le E-1,\qquad E=\exp(K_0/25).
+\]
+For a fixed allowed coloring of $U-v$, the missing mass in the
+diagonal mask $\sum_{a\in L_v}p_v(a)J_a$ is at most $\rho$ by the
+union bound and \eqref{budget}, in the reverse endpoint direction for
+each forbidden probability. Consequently, with
+$\delta=1/25+E-1$,
+\[
+ \norm{I-A}\le\delta<1,\qquad
+ \norm{H_a-J_a}\le
+ \frac{E-1+\delta}{1-\delta}<\theta .
+\]
+For the first bound use $\sum_{a\in L_v}p_v(a)\le1$ and the mask bound;
+for the second expand
+$H_a-J_a=(B_a-J_a)A^{-1}+J_a(A^{-1}-I)$ and use the Neumann series.
+The strict numerical bounds follow, for example, from
+$E-1\le8/67$ and $4/25+7(8/67)<1$.
+
+Applied to the smaller density, this proves
+$(1-\theta)f_{U-v}(x)\le f_U(a,x)\le(1+\theta)f_{U-v}(x)$
+on every allowed configuration. We have established the algebraic
+identities independently of the current-size shrinking estimates;
+current-size positivity now gives those estimates. Indeed,
+$\norm{g/f_U}_\infty\le1$ implies
+$|g_c|\le(1+\theta)f_{U-v}$ on each slice, including its zero
+extension. The norm of $H_a$ is at most $1+\theta$. For an allowed
+output, divide the correction by
+$f_U(a,x)\ge(1-\theta)f_{U-v}(x)$ to get
+$\norm{T-J}\le K_0p_v(D)$. This closes the induction in the order
+smaller maps, current inverse and density, then current shrinking
+maps.
+
+The constructed densities have mass one and are strictly positive
+on the full allowed support. The conditional probability follows
+from the slice ratio and deletion consistency. To see component
+factorization, the product of the component densities has the
+prescribed deletions by induction. It is perpendicular to the joint
+kernel: fix all other component colors and use orthogonality to the
+kernel of the remaining component. Hence the product is the
+canonical density. This proves independence for finite disjoint
+sets with no edges between them, by induced restriction. For a
+countable graph the consistent finite laws extend by the
+Kolmogorov extension theorem, and independence for arbitrary such
+sets follows by the monotone class theorem. Canonical uniqueness
+gives invariance under all transport of the data. For the ordinary
+proper coloring constraints and uniform palettes, $b_e=1/q$,
+which proves the claimed ordinary-coloring statement.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{HL} A. E. Holroyd and T. M. Liggett,
+\emph{Finitely dependent coloring},
+Forum Math. Pi \textbf{4} (2016), e9.
+\href{https://arxiv.org/abs/1403.2448}{arXiv:1403.2448}.
+\bibitem{Timar} \'A. Tim\'ar,
+\emph{Finitely dependent random colorings of bounded degree graphs},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{62} (2026).
+\href{https://arxiv.org/abs/2402.17068}{arXiv:2402.17068}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+
