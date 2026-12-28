@@ -1,0 +1,839 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{144961}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\hypersetup{pdftitle={Relative uniqueness for Iwasawa algebras}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Relative uniqueness for Iwasawa algebras}}
+\fancyhead[R]{\small 28 December 2026}
+\fancyfoot[C]{\small\thepage}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ZZ}{\mathbf Z}
+\newcommand{\QQ}{\mathbf Q}
+\newcommand{\FF}{\mathbf F}
+\newcommand{\QG}{\mathcal Q}
+\newcommand{\J}{\mathcal J}
+\newcommand{\Nrd}{\operatorname{Nrd}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Irr}{\operatorname{Irr}}
+\newcommand{\IBr}{\operatorname{IBr}}
+\newcommand{\SK}{\mathrm{SK}_1}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Art}{\mathcal D}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Relative uniqueness for Iwasawa algebras}\\[6pt]
+{\large Integral determinants, finite actions and the relative boundary}\\[8pt]
+{\small 28 December 2026 \quad requirebuzz}
+\end{center}
+\begin{abstract}
+For every finite-by-$\ZZ_p^d$ group, the reduced norm and the relative
+boundary jointly determine an element of $K_1$ of the total quotient ring.
+This holds for every prime and every finite extension of $\QQ_p$.
+Under the hypotheses of Theorem~\ref{pinv}, we prove a stronger statement about inverting $p$ in the integral group ring.
+For an open normal abelian lattice with finite action group $V$, the ambiguity
+is killed by $|V|$. At a prime $\ell\ne p$ with abelian Sylow $\ell$-subgroups
+of $V$, we compute the ambiguity over splitting coefficients by alternating
+pairings attached to simple modules in characteristic $p$. For $p=5$ a
+four-dimensional example has ambiguity of order two over $\QQ_5$ itself.
+\end{abstract}
+
+\section{What the two invariants determine}
+
+Let $K$ be a finite extension of $\QQ_p$ with ring of integers $\OO$ and
+residue field $k$. Write $\Lambda_G=\OO[[G]]$ for a compact $p$-adic Lie
+group $G$. When $G$ has an open normal lattice $L\simeq\ZZ_p^d$, write
+$\QG_G$ for its semisimple total quotient ring, described in
+Section~\ref{sec:base}. Use the relative group for the ring map
+$\Lambda_G\to\QG_G$ and put
+\[
+ \J(G)=\ker\left(K_1(\QG_G)
+ \xrightarrow{(\Nrd,\partial)}
+ Z(\QG_G)^\times\times K_0(\Lambda_G,\QG_G)\right).
+\]
+Thus $\J(G)=\SK(\QG_G)\cap\operatorname{im}K_1(\Lambda_G)$ by exactness.
+Every nonempty fibre of the displayed map is a torsor for $\J(G)$.
+
+\begin{thm}[Relative uniqueness]\label{main}
+If $G$ has an open centre, then $\J(G)=1$. In particular this holds for
+every extension of $\ZZ_p^d$ by an arbitrary finite normal subgroup, with
+no splitting hypothesis, for all $d\ge0$, $p$ and $K$.
+\end{thm}
+
+One-dimensional equivariant Iwasawa theory asks for a common preimage
+of analytic and algebraic data. See the introduction and Lemma 3B of
+Ritter--Weiss \cite{RW}. Theorem~\ref{main} gives uniqueness whenever the
+two specified invariants are fixed. It makes no assertion of arithmetic
+existence. The full reduced Whitehead group need not be controlled by this
+argument. In fact the relative boundary embeds that entire group into
+relative $K_0$ in the setting of the theorem.
+
+For a normal lattice $L$ set
+\[
+ \Delta=G/L,\qquad C=C_G(L),\qquad N=C/L,\qquad V=G/C.
+\]
+The finite group $V$ acts faithfully on $L$ and acts on the isomorphism
+classes of simple $kN$-modules. Write $\J(G)_\ell$ for the $\ell$-primary
+subgroup. For the formula below use a sufficiently large splitting
+$p$-modular system. More explicitly we require splitting fields for
+$\Delta$ and its subgroups in both characteristics and for the twisted
+stabilizer algebras in Section~\ref{sec:cliff}. We require $K$ to contain
+all roots of unity of each order $h$ used below and of order the exponent
+of the Sylow $\ell$-group under study.
+We allow intertwiners rescaled to have root-of-unity
+multipliers over $K$. These finite requirements can always be met by a
+finite extension. No descent of the formula to arbitrary smaller fields is
+asserted.
+
+\newpage
+\begin{thm}[Finite actions]\label{finite}
+For arbitrary coefficients, $|V|$ annihilates $\J(G)$.
+Suppose $\ell\ne p$ and a Sylow $\ell$-subgroup of $V$ is abelian.
+Under the splitting assumptions, for each representative
+$\psi\in\IBr(N)/V$ choose a Sylow $\ell$-subgroup $T_\psi$ of $V_\psi$,
+the stabilizer of $\psi$. On $T_\psi$ take the alternating pairing of the
+Clifford multiplier of $\psi$, with radical $R_\psi$. Set
+\[
+ h_\psi=\sqrt{|T_\psi/R_\psi|},\qquad
+ e_\psi=\exp(T_\psi/R_\psi),\qquad q_\psi=h_\psi/e_\psi .
+\]
+With the trivial group assigned exponent one, there is an isomorphism
+\begin{equation}\label{formula}
+ \J(G)_\ell \simeq
+ \prod_{\psi\in\IBr(N)/V}\ZZ/q_\psi\ZZ .
+\end{equation}
+If $p\nmid |V|$ and every Sylow subgroup of $V$ is abelian, this
+determines the whole group.
+\end{thm}
+
+In a symplectic decomposition with pair orders
+$\ell^{a_1}\ge\cdots\ge\ell^{a_r}>1$, the order $q_\psi$ is the product of
+all pair orders except the largest, with empty product one. In particular
+there is no $\ell$-obstruction if the abelian Sylow $\ell$-subgroup needs at
+most three generators. Section~\ref{ex} gives sharp examples.
+
+\section{Inverting only the coefficient prime}\label{sec:p}
+
+Let $\Art(G)$ be the kernel on $K_1(\Lambda_G)$ of the determinants of
+all finite-image continuous representations over $\overline{\QQ}_p$,
+using the given coefficient embedding. A prime on a profinite group
+denotes its closed derived subgroup.
+
+\begin{thm}\label{pinv}
+Let $P$ be a pro-$p$ Sylow subgroup of $G$. Suppose $P'$ is finite, or
+$p\ge5$ and $P'$ has a finite normal subgroup with procyclic quotient.
+Then
+\[
+ \Art(G)=\ker\bigl(K_1(\Lambda_G)\longrightarrow
+                         K_1(\Lambda_G[1/p])\bigr).
+\]
+No splitting condition on $K$ is needed.
+\end{thm}
+
+\subsection*{Finite inputs}
+For a finite group $F$, use $\Art(F)$ in the same sense. We use Oliver's
+two results as stated in Izychev--Venjakob \cite[Theorems 2.23 and 2.43]{IV}.
+For a finite $p$-group $F$, $\Art(F)$ is isomorphic to
+\[
+ \widetilde B_0(F)=H_2(F,\ZZ)\big/\sum_{A\le F,\ A\ {\rm abelian}}
+                      \operatorname{im} H_2(A,\ZZ).
+\]
+For any finite $F$, $\Art(F)$ is generated by the images of the corresponding
+kernels for subgroups $D\times T$, with $D$ cyclic of order prime to $p$
+and $T$ a $p$-group, under extension of scalars. These are the
+$p$-elementary groups of \cite[p.~12]{Ol}. In particular the kernels are
+finite, since $\OO[D]$ is a product of integer rings of unramified extensions.
+Here one can identify the finite determinant kernel with the kernel of
+passage to $K_1(K[F])$ by the classical local-field theorem on reduced
+Whitehead groups. For the integral description over $\ZZ_p$ see also
+\cite[Theorem 1.7 and Section 6]{CPT}.
+
+\begin{lem}\label{cp}
+For finite $p$-groups $F$, $\Art(F)=1$ if $F'$ is cyclic, or if
+$p\ge5$ and $F'$ is generated by at most two elements.
+\end{lem}
+\begin{proof}
+If $\widetilde B_0(F)$ is nonzero, take a commutativity-preserving
+central stem cover by \cite[Theorem 4.2]{JM}, and quotient by a subgroup
+of index $p$ in its kernel. This gives a finite $p$-group $E$ mapping
+onto $F$ with central kernel of order $p$ contained in $E'$. Any two
+commuting elements of $F$ have commuting lifts and hence all their
+lifts commute. Thus no nonidentity element of the kernel is a single
+commutator. But $E'$ needs at most one more generator than $F'$.
+By \cite[Theorem A]{FH} in the two-generator case, including $p=2$,
+or \cite[Theorem A]{H} in the three-generator case for $p\ge5$, every
+element of $E'$ is a single commutator. This gives the contradiction.
+\end{proof}
+
+\subsection*{The pro-$p$ argument}
+By continuity for adic rings \cite[Proposition 1.5.1]{FK},
+\begin{equation}\label{adic}
+ K_1(\Lambda_G)=\varprojlim_U K_1(\OO[G/U]),\qquad
+ \Art(G)=\varprojlim_U\Art(G/U).
+\end{equation}
+Indeed one first takes finite ring quotients modulo a power of a
+uniformizer and an open normal subgroup, then applies the same continuity
+to the finite group orders. Completed group rings of compact $p$-adic Lie
+groups are adic, as is also seen using a normal open finitely generated
+pro-$p$ subgroup and its augmentation ideal together with a uniformizer.
+See \cite[Section 2]{Wit} for the continuity statement.
+
+First take $G=P$ pro-$p$. Choose $H\lhd P$ finite with $(P/H)'$
+trivial, or procyclic for $p\ge5$. In the infinite finite-by-procyclic
+case the kernel of the map from $P'$ onto $\ZZ_p$ consists of its
+torsion elements and is characteristic in $P'$. Work by induction on
+$|H|$, for all such pairs simultaneously. The case $H=1$ follows from
+Lemma~\ref{cp} on finite quotients.
+
+Choose a maximal $P$-normal abelian subgroup $A$ contained in $H$.
+Then $C_H(A)=A$. Otherwise the nonzero elementary abelian subgroup
+of elements of order dividing $p$ in the centre of $C_H(A)/A$ has a
+nonzero $P$-fixed vector. The inverse image of its line is a larger
+$P$-normal abelian group, since it centralizes $A$ and is cyclic modulo
+$A$. If $A$ is cyclic then $P'$ centralizes it. Thus $P'\cap H$ is
+cyclic and $P'$ needs at most one generator in the abelian quotient
+case and two in the procyclic derived quotient case. Lemma~\ref{cp}
+again applies at every finite level.
+
+Now suppose $A$ is noncyclic. In $K[A]$, sum the absolute character
+idempotents with a common kernel $B$ to obtain $e_B$. Each sum is
+rational and $B\ne1$, since finite subgroups of a field's multiplicative
+group are cyclic. Put $S=N_P(B)$, an open subgroup containing $A$,
+and $R_X=\Lambda_X[1/p]$. Orthogonality gives
+\[
+ e_B R_P e_B=e_B R_S,\qquad e_B R_S\simeq\bar e_B R_{S/B}.
+\]
+The second identification uses $e_B b=e_B$ for $b\in B$ and the
+averaging idempotent of $B$. The sum over the $P$-orbit of $e_B$
+is a central idempotent, and $e_B$ is full in that block.
+
+For clarity, on right modules the Morita functor on this block is
+$M\mapsto M e_B$. Applied to a projective $R_P$-module it is restriction
+to $R_S$ followed by the $e_B$-projection. Thus on $K_1$ it is precisely
+restriction, deflation to $S/B$, and projection to $\bar e_B$. Restriction
+of an integral determinant-kernel class stays in the kernel by evaluating
+on induced finite-image representations. Deflation does so by inflation.
+These operations commute with inverting $p$, by freeness for restriction
+and scalar extension for deflation. Since $B$ is nontrivial and normal in $S$, the finite normal subgroup
+$(S\cap H)/B$ has smaller order, and the quotient embeds in $P/H$.
+Induction kills the class in every orbit block, proving the assertion
+for pro-$p$ groups.
+
+\subsection*{From finite induction to closed subgroups}
+Fix a normal open pro-$p$ subgroup $U$ of $G$. For each $p$-regular
+element of $G/U$ choose a lift $c$ of the same order and a pro-$p$
+Sylow subgroup $P_c$ of $C_G(c)$. Write $D_c=\langle c\rangle\times P_c$.
+There are finitely many choices to retain. For each open normal $B\le U$,
+every $p$-elementary subgroup of $G/B$ is conjugate into the image of
+some $D_c$. Indeed existence and conjugacy of complements to the pro-$p$
+kernel in the preimage of a cyclic $p'$-subgroup give the choice of $c$
+and conjugacy at level $B$. Also $C_G(c)\to C_{G/B}(cB)$ is onto.
+An element centralizing $cB$ conjugates $\langle c\rangle$ to another
+complement in $B\langle c\rangle$. Adjusting by $B$ makes it centralize
+$c$ since the order is unchanged. The complement assertions follow
+from finite Schur--Zassenhaus and compactness. Sylow conjugacy now gives
+the claim.
+
+By finite induction and transitivity, the maps
+\[
+ \prod_c\Art(D_c/(D_c\cap B))\longrightarrow\Art(G/B)
+\]
+are surjective. They commute with projection since all component maps
+are induced by ring maps. The inverse limit is onto by compactness of
+the products of finite sets of lifts, as finitely many constraints can
+be met at one common deeper level. Equation~\eqref{adic} applies also
+to $D_c$, with the intersections cofinal. No openness of $D_c$ is
+required for extension of scalars. Each $P_c$ is contained in a
+conjugate of $P$ and inherits the hypothesis. Decomposing
+$\OO[\langle c\rangle]$ into unramified factors reduces each $D_c$ to
+the pro-$p$ argument over those factors. All images therefore die
+after inverting $p$. The opposite inclusion follows by evaluation in
+characteristic zero. This proves Theorem~\ref{pinv}.
+
+\begin{cor}[Canonical localization]\label{ore}
+Under the hypotheses of Theorem~\ref{pinv}, let $\OO=\ZZ_p$ and
+$\pi:G\to\Gamma\simeq\ZZ_p$ be onto. In the canonical localization at
+$S^*=\bigcup_{j\ge0}p^jS$ for $\ker\pi$, a class in $K_1$ is determined
+by its relative boundary and the determinants of the twists
+$g\mapsto\rho(g)\pi(g)$ for all Artin $\rho$, taken as fractions in
+the $\Gamma$ variable.
+\end{cor}
+\begin{proof}
+Here $S$ consists of the $s$ for which $\Lambda_G/\Lambda_Gs$ is
+finitely generated over $\Lambda_{\ker\pi}$. Use \cite[Theorem 2.4 and
+Lemma 3.3]{CF} for the localization and twists. Here the boundary is
+valued in relative $K_0$ for the localization map, equivalently in the
+$K_0$ of perfect complexes acyclic after localization. We do not assume
+identification with the Grothendieck group of all finitely generated
+torsion modules. By the relative exact sequence, a ratio with trivial
+boundary lifts to $K_1(\Lambda_G)$. Each twisted determinant of this
+lift equals one already in the power series ring, since it does so
+in its field of fractions. Augmenting gives all ordinary finite
+determinants. Theorem~\ref{pinv} applies since $p$ is inverted.
+\end{proof}
+
+\section{The generic ring and restriction}\label{sec:base}
+
+Write $A=\OO[[L]]$, $M=\Frac A$, $F=M^V$. A choice of section of
+$\Delta$ gives a crossed product $A* \Delta$ with factor set in $L$.
+Inverting nonzero elements of $A^V$ gives
+\[
+ \QG_G=M*\Delta,\qquad \dim_F\QG_G=|V||\Delta|.
+\]
+Indeed each nonzero denominator in $A$ divides the product of its
+$V$-translates. The algebra is semisimple by averaging a projection
+over $\Delta$ in characteristic zero. A regular element of the order
+remains regular here and is thus a unit by finite dimensionality.
+This identifies the total quotient ring without choosing a completion.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $G$ is finite-by-$\ZZ_p^d$ with finite kernel $H$, then $G'$ is
+finite. In a topologically finitely generated group with finite derived
+group the centralizers of a finite generating set are open, so the centre
+is open. Conversely an open centre gives a finite derived group by
+Schur's theorem, hence an epimorphism $\pi:G\to\Gamma\simeq\ZZ_p^d$
+with finite kernel by removing the torsion of the abelianization.
+Take $L$ central and torsion free, so it maps isomorphically onto an
+open subgroup of $\Gamma$.
+
+Take an integral lift of a joint-kernel class. For any Artin
+representation $\rho$ over a sufficiently large finite $K'/K$, with
+stable lattice, twist by $g\mapsto \rho(g)\pi(g)$ over
+$\OO_{K'}[[\Gamma]]$. On $L$ this is a diagonal sum after extending
+scalars, each term an injective lattice inclusion followed by a
+finite-order twist (or first the twist on $L$, then inclusion).
+Consequently each nonzero element of $A$ acts invertibly over the
+fraction field. The representation extends to $\QG_G$. In every such
+representation a class of reduced norm one has determinant one, by
+scalar extension to an algebraic closure and decomposition into simple
+modules. Augmenting the integral determinant shows that the lift
+belongs to $\Art(G)$. Theorem~\ref{pinv} kills it in $\QG_G$.
+\end{proof}
+
+For $T\le V$ let $G_T$ be the inverse image in $G$, $F_T=M^T$ and
+$Q_T=\QG_{G_T}$. Write $J_T=\J(G_T)$. If $T\le S\le V$, then
+\begin{equation}\label{res}
+ Q_S\otimes_{F_S}F_T
+ \ \simeq\ \End_{Q_T}((Q_S)_{Q_T})\simeq \Mat_{[S:T]}(Q_T),
+ \quad (a\otimes b)x=axb.
+\end{equation}
+In fact $M\otimes_{F_S}F_T\simeq\prod_{S/T} M$ supplies the projectors
+onto the right $Q_T$-summands indexed by left cosets. Left multiplication
+gives all the matrix entries between them. The dimensions agree.
+The scalar extension on $K_1$ followed by Morita equivalence is restriction.
+Its reverse transfer is induction by the inclusion of rings, as is
+seen by taking the projector onto the identity coset. Both preserve
+reduced norm one: restriction is scalar extension followed by Morita
+equivalence, and transfer multiplies the split determinants over the
+embeddings of the coefficient field. Both preserve integral
+images by coset freeness. Consequently
+\begin{equation}\label{coh}
+ \Ind_T^S\Res_T^S=[S:T]\quad\text{on }J_S
+\end{equation}
+in additive notation. The ordinary double coset decomposition of the
+bimodule $Q_S$ gives the Mackey formula. For $T=1$, $G_T=C$ has open
+centre, so $J_1=0$. This proves the exponent bound in
+Theorem~\ref{finite}.
+
+\section{One abelian Sylow subgroup}\label{sec:cliff}
+
+For now take $V=S$ an abelian $\ell$-group with $\ell\ne p$.
+Use the splitting hypotheses of Theorem~\ref{finite}. They include
+all subgroups encountered below. Write $\Irr$ and $\IBr$ for simple
+modules over $K$ and $k$, respectively.
+
+\subsection*{Splitting the lattice extension}
+Put $a=v_p(|\Delta|)$ and $L'=p^{-a}L$. The map
+$H^2(\Delta,L)\to H^2(\Delta,L')$ is zero since it identifies with
+multiplication by $p^a$ and $|\Delta|$ kills positive degree cohomology.
+Changing the section by an $L'$-valued cochain gives an embedding
+$G\to G'=L'\rtimes\Delta$ inducing the identity on $\Delta$.
+Here $G'$ denotes the enlarged group only in this section.
+Write $M'=\Frac\OO[[L']]$, $F'=(M')^S$. Since $S$ acts faithfully on
+$M$, Galois theory gives $M F'=M'$ and $M\otimes_F F'=M'$.
+Indeed the subgroup of $\operatorname{Gal}(M'/F')$ fixing $M$ is trivial,
+and $[M:F]=[M':F']=|S|$. Thus
+\[
+ [F':F]=[M':M]=p^{ad},\qquad
+ \QG_G\otimes_F F'\simeq\QG_{G'} .
+\]
+The latter map is onto by the section description and is an isomorphism
+by dimension. Transfer back multiplies by $p^{ad}$, so it detects $J_S$,
+which is killed by $|S|$. The enlarged lattice will be used only for
+detection. All realizing integral units will be constructed over $G$.
+
+\subsection*{Clifford pairings}
+For a simple $N$-module $\theta$ over either field, write $W=S_\theta$
+and choose lifts $s_w$ in $\Delta$ for $w\in W$. Put
+$f(w,t)=s_ws_ts_{wt}^{-1}\in N$. Choose intertwiners $P_w$ implementing
+conjugation by $s_w$ on $\theta$. Schur's lemma gives
+\[
+ P_wP_t=\beta(w,t)\theta(f(w,t))P_{wt}.
+\]
+Write $\alpha=\beta^{-1}$ and $b(w,t)=\alpha(w,t)/\alpha(t,w)$.
+The radical and all numerical invariants are unchanged upon inverting
+$b$. The multiplier may be taken root-valued by rescaling, since
+$|W|$ kills its cohomology class and we may adjoin finitely many roots.
+Write $R,h,e,q$ for the invariants of this pairing as in
+Theorem~\ref{finite}. We use them for ordinary and modular modules.
+
+For the twisted group algebra with basis $u_w$ and multiplication
+$u_wu_t=\alpha(w,t)u_{wt}$ the centre has basis $u_r$ for $r\in R$.
+It is split and the algebra is free of rank $|W/R|$ over the centre.
+Averaging proves semisimplicity, so all its simple modules have dimension
+$h$. An isotypic summand for $\theta$ is a tensor product of $\theta$
+with its multiplicity space, on which the action after removing $P_w$
+is this twisted action. Inducing from the stabilizer gives all simples
+above the orbit, without repetition. Indeed restriction of a simple
+to the normal subgroup is semisimple, since the sum of translates of a
+simple submodule fills it. Conversely the distinct translated isotypic
+spaces force simplicity of the induction from a simple multiplicity
+space. In particular, in either characteristic,
+\begin{equation}\label{cl}
+ \tau|_N=h_\theta\!\sum_{\theta'\in S\theta}\theta',\qquad
+ \Ind_N^\Delta\theta=h_\theta\!\sum_{\tau\mid\theta}\tau ,
+\end{equation}
+where $\tau\mid\theta$ means lying above its orbit. For the second
+identity the induced module is semisimple, since it is so on $N$ and
+one can average an $N$-linear projection over $S$.
+
+\subsection*{What constant matrices contribute}
+In the split enlargement the generic algebra is $M'\rtimes\Delta$.
+For each $\eta\in\Irr(N)/S$ the orbit block, after removing the orbit
+matrix units and the matrix algebra of $\eta$, is
+\[
+ B=M'*_\alpha W,\qquad u_w x=w(x)u_w\quad(x\in M').
+\]
+Indeed in the stabilizer block the elements $P_w^{-1}s_w$ centralize
+the $\eta$ matrix algebra and have factor set $\alpha$. The same
+reduction on the constants gives $B_0=K^\alpha W$. The field $M'^W$
+is the centre of $B$, and $B$ is central simple of degree $|W|$ by
+the crossed product construction.
+
+
+\begin{lem}\label{corner}
+For a primitive matrix idempotent $f$ of $B_0$, the algebra $D=fBf$
+is a division algebra of degree $h$. The kernel of
+$K^\times\to K_1(D)$ is exactly $\mu_e(K)$. In particular a constant
+matrix over $K[\Delta]$, with ordinary determinants $d_\chi$, contributes
+in the $\eta$-block the class of the scalar $\prod_{\chi\mid\eta}d_\chi$
+in $D$, with reduced norm $(\prod_{\chi\mid\eta}d_\chi)^{h_\eta}$.
+\end{lem}
+\begin{proof}
+Choose formal parameters $Y_1,\ldots,Y_d$ in $\OO[[L']]$ diagonal for
+$W$. Indeed the augmentation cotangent module is the scalar extension
+of $L'$. The character projectors of $W$ are integral, and lifting an
+eigenbasis by those projectors gives parameters by the invertible linear
+term criterion. Their characters generate $\widehat W$ by faithfulness.
+In particular every character occurs on a monomial. Conjugation by such
+monomials realizes every character twist of $B_0$. These twists permute
+the central blocks transitively since their central characters differ
+by characters of $R$ extending to $W$. All primitive matrix idempotents
+of $B_0$ are therefore conjugate in $B$.
+
+Every element of $D$ can be cleared by a nonzero $W$-invariant
+power series, using the product of the translates of a denominator.
+Expand the numerator by monomials. For a monomial $Y^a$ of character
+$\lambda_a$, the space $fY^a B_0 f$ vanishes if $\lambda_a$ is
+nontrivial on $R$, by commuting $u_r$ across the monomial.
+Otherwise choose $t_a$ with $\lambda_a(w)=b(t_a,w)$, possible by
+nondegeneracy on $W/R$. Then $z_a=Y^a u_{t_a}$ centralizes $B_0$,
+and the space is exactly $K z_a f$ since $fB_0 f=Kf$.
+The homogeneous generators are invertible in the corner and satisfy
+\[
+  [z_a f,z_c f]=b(t_a,t_c)^{-1}f ,
+  \qquad [x,y]=xyx^{-1}y^{-1}.
+\]
+Order monomials by total degree with lexicographic tie breaking.
+Least terms multiply without cancellation. This proves that $D$ is a
+domain and hence a division ring. It also defines multiplicative initial
+terms on fractions, since we clear by central series and their leading
+monomials have trivial character. The leading term of any product of
+commutators is in $\mu_e f$. Conversely the displayed commutators generate
+that whole group, by the definition of $e$ and the availability of all
+characters. This proves the scalar assertion using
+$K_1(D)=D^\times_{\rm ab}$.
+
+There are $|R|h$ orthogonal conjugate primitive matrix idempotents
+summing to one in $B_0$. Hence $\deg D=|W|/(|R|h)=h$. A determinant
+placed on a single diagonal entry of any simple matrix factor of the
+constants maps to the same scalar in this common division corner.
+Restoring the orbit and $\eta$ matrix units preserves that statement by
+Morita equivalence. This proves the formula with no extra multiplicity.
+\end{proof}
+
+The leading term argument computes only the image of scalars. Compare
+Hazrat--Wadsworth \cite[Corollary 3.6(ii)]{HW} for the whole group of
+a totally ramified graded division algebra. No identification of the
+full group of a valued completion with that of our field is used.
+
+\section{Which constants have integral lifts}\label{mod}
+
+Continue with $V=S$ an abelian $\ell$-group. Let $D_N=(d_{\eta\psi})$
+be the decomposition matrix of $N$ with ordinary rows and modular
+columns, and $D_\Delta$ the analogous matrix. Write $\bar D_N$ for
+its map on vectors constant on $S$-orbits, so
+\[
+ (\bar D_N)_{\eta\psi}=\sum_{\psi'\in S\psi}d_{\eta\psi'} .
+\]
+Write $\overline{D_N^t}$ for restriction of the transpose, which need
+not be the transpose of the restriction. For $\tau\in\IBr(\Delta)$ lying
+above $\psi$, applying reduction to \eqref{cl} and comparing the
+multiplicity of $\tau$ gives
+\begin{equation}\label{mat}
+ \sum_{\chi\mid\eta}(D_\Delta)_{\chi\tau}
+   = \frac{h_\psi}{h_\eta}(\bar D_N)_{\eta\psi}
+   =: E_{\eta\psi}.
+\end{equation}
+In particular $E$ is integral.
+
+\begin{lem}\label{lift}
+Let $x$ be an invertible matrix over $\Lambda_G$ and let $a_\tau\in k^\times$
+be its determinant on the simple modules of $k\Delta$. Set
+\[
+ t_\psi=\prod_{\tau\mid\psi}a_\tau,\qquad
+ y_\eta=\prod_\psi t_\psi^{E_{\eta\psi}} .
+\]
+If $x$ has generic reduced norm one, then $y_\eta^{h_\eta}=1$ for
+all $\eta$. Every tuple $(a_\tau)$ satisfying these equations occurs
+for such a lift. Two generic classes of reduced norm one represented
+by integral matrices agree exactly when their $y_\eta$ agree modulo
+$\mu_{e_\eta}(k)$ for all $\eta$.
+\end{lem}
+\begin{proof}
+The semisimple quotient of $\Lambda_G$ is $k\Delta/\Jac(k\Delta)$.
+Indeed the augmentation ideal of the normal pro-$p$ group $L$ lies in
+the radical after reduction, as seen on every finite quotient. Together
+with a uniformizer these ideals are topologically nilpotent in the
+adic topology. The remaining radical is nilpotent at the finite level.
+Denote the full radical by $I$.
+
+After adding identity matrices and multiplying by elementary matrices
+lifted from the semisimple quotient, the reduction of $x$ has one
+entry $a_\tau$ and all other diagonal entries one in each simple
+matrix block. This uses the determinant description of $K_1$ over
+a product of matrix rings over fields. Lift the chosen orthogonal
+diagonal idempotents to orthogonal idempotents $f_\tau$ by completeness.
+With $[a]$ the Teichm\"uller lift, take
+\[
+ u=1+\sum_\tau([a_\tau]-1) f_\tau .
+\]
+It has order dividing $m=|k|-1$, and the remaining factor is congruent
+to one modulo $I$.
+
+In the split enlargement let $u_0$ be obtained from $u$ by killing $L'$.
+Then $u$ and $u_0$ are conjugate, since
+$m^{-1}\sum_{j=0}^{m-1}u^j u_0^{-j}$ intertwines them and is one
+modulo the lattice augmentation ideal. On an ordinary $\chi$, the
+determinant of $u_0$ is the Teichm\"uller lift of
+$\prod_\tau a_\tau^{(D_\Delta)_{\chi\tau}}$, by reduction on a stable
+lattice and the order bound. Lemma~\ref{corner} and \eqref{mat} give the
+generic class of $u$ over the enlargement as the scalar $[y_\eta]$
+in each division corner.
+
+To compare an arbitrary $x$ with this lift, extend the enlarged generic
+algebra to $M'$. Its split factors are indexed by the ordinary simples
+$\eta$ of $N$. Explicitly use the right $M'[N]$-module $M'\rtimes\Delta$
+and tensor on the right with the left module $M'\otimes_K\eta$.
+Left multiplication gives a representation whose matrices on integral
+elements have entries in $\OO[[L']]$ in coset bases with a stable
+lattice for $\eta$. At lattice augmentation it becomes
+$\Ind_N^\Delta\eta$. These representations detect the reduced norm
+by \eqref{res} for the enlarged group with $T=1$. Thus the determinants
+after specialization and reduction of $x$ and $u$ agree. For $x$ of
+norm one this says $y_\eta^{h_\eta}=1$. Conversely these equalities
+force the norm of $u$ to be one, since they hold on Teichm\"uller
+lifts and field extension detects the reduced norm.
+
+Finally, any $v\equiv1\bmod I$ of reduced norm one has an $|S|$-th
+root $w\equiv1\bmod I$ by the binomial series, since $p\nmid |S|$.
+The split determinants of $w$ are $|S|$-th roots of unity, hence
+constants. Their reductions after augmentation are one because the
+radical acts trivially on simple factors of every finite module over
+$k\Delta$. As $p\nmid |S|$, these determinants are one. Thus $[w]\in J_S$
+and $[v]=[w]^{|S|}=1$ by \eqref{coh}. This applies to the factor left
+after removing $u$. Detection after lattice enlargement and
+Lemma~\ref{corner} finish the proof.
+\end{proof}
+
+\subsection*{Removing the ordinary decomposition matrix}
+The product $\overline{D_N^t}\bar D_N$ is the restriction of the Cartan
+matrix $D_N^tD_N$ to the invariant vectors. This matrix is invertible
+over $\ZZ_\ell$, since the determinant of the Cartan matrix is a power
+of $p$ by Brauer's theorem \cite[Section 10.2]{Webb}. Its inverse
+commutes with $S$, so the restriction is invertible there as well.
+The same argument works over $\ZZ/(|k|-1)$ since $|k|-1$ is prime to $p$.
+By \eqref{mat} the equations $y_\eta^{h_\eta}=1$ are therefore equivalent
+to $t_\psi^{h_\psi}=1$ for every $\psi$.
+
+Choose compatible primitive $\ell$-power roots in $k$ through the
+orders needed. Write $t_\psi=\zeta_{h_\psi}^{r_\psi}$. Then
+$y_\eta=\zeta_{h_\eta}^{(\bar D_N r)_\eta}$ by \eqref{mat}.
+Since $e_\eta\mid h_\eta$, Lemma~\ref{lift} detects the numerator
+$(\bar D_N r)_\eta$ modulo $q_\eta$. The following step is needed to
+determine the kernel of this operation on the modular side.
+
+\begin{lem}\label{div}
+For every pair of orbits,
+\[
+ q_\eta\mid(\bar D_N)_{\eta\psi}q_\psi,\qquad
+ q_\psi\mid(\overline{D_N^t})_{\psi\eta}q_\eta .
+\]
+\end{lem}
+\begin{proof}
+For a pairing $b$ on an abelian $\ell$-group $W$ use $h(b),e(b),q(b)$
+as before. The map $f_b:W\to\widehat W$ defined by $b$ has image of
+order $h(b)^2$ and exponent $e(b)$. A nondegenerate alternating
+quotient splits into orthogonal cyclic pairs by choosing an element of
+maximal order and a partner pairing to a root of the same order,
+then passing to the orthogonal complement.
+
+If $A\le W$, then $h(b|_A)$ divides $h(b)$ and
+$h(b)/h(b|_A)$ divides $[W:A]$. Indeed restricting the domain and
+then restricting characters each loses at most a factor $[W:A]$
+in image size. Also $q(b|_A)$ divides $q(b)$, since the new
+nondegenerate quotient is a subquotient of the old one. The ordered
+cyclic exponents of a subquotient decrease term by term, as follows
+by counting generators of the successive $\ell^j$-multiples for
+quotients and dualizing for subgroups. Removing the largest pair
+gives the claim. Since $e(b|_A)\mid e(b)$, we also have
+\[
+ q(b)\mid[W:A]\,q(b|_A).
+\]
+On a common group the following inequalities are useful:
+\[
+ h(b_1 b_2)\le h(b_1)h(b_2),\qquad
+ q(b)=\min_{c} h(b/c),
+\]
+where $c$ ranges over pairings with at most one nontrivial cyclic
+pair. The first follows from containment of images in a sum.
+For the second remove the largest pair to attain the bound. Conversely
+$\operatorname{im}f_b\cap\operatorname{im}f_c$ has at most two
+generators and exponent at most $e(b)$, so its order is at most
+$e(b)^2$. Modulo $\operatorname{im}f_c$ the image of $f_b$ agrees
+with that of $f_{b/c}$. This proves the lower bound. It follows that
+\begin{equation}\label{ineq}
+ q(b_1)\mid h(b_1/b_2)\,q(b_2),
+\end{equation}
+since these are powers of the same prime.
+
+Fix representatives $\eta,\psi'$ and set $A=S_\eta\cap S_{\psi'}$.
+On $A$ the two pairings can be compared by reduction of roots of
+unity. The integer $d_{\eta\psi'}$ is divisible by
+$h((b_\eta/b_{\psi'})|_A)$. To see this, take a lattice in $\eta$
+stable under $N$ and the projective intertwiners over $A$. Such a
+lattice exists by summing translates, since the multiplier is
+root-valued and the generated matrix group is finite. On reduction,
+filter by powers of $\Jac(kN)$, which the intertwiners preserve.
+In each semisimple layer the multiplicity space of $\psi'$ has
+projective $A$-action by composing the two intertwiners in opposite
+directions on the Hom space. The factors from $f(w,t)\in N$ cancel
+by $N$-linearity, leaving the quotient multiplier or its inverse.
+Every such multiplicity space has dimension divisible by the indicated
+$h$, by the twisted algebra calculation. Adding the dimensions proves
+the assertion.
+
+Partition $S\psi$ into $S_\eta$-orbits. The orbit of $\psi'$ contributes
+$[S_\eta:A]d_{\eta\psi'}$ to $(\bar D_N)_{\eta\psi}$.
+Restriction of $q_\eta$, then \eqref{ineq} and divisibility for the
+multiplicity, give
+\[
+ q_\eta\mid [S_\eta:A]q(b_\eta|_A)
+ \mid [S_\eta:A]d_{\eta\psi'}q_{\psi'} .
+\]
+Summing gives the first conclusion. Interchanging the two roles in
+the orbit count and inverting the quotient pairing gives the second.
+\end{proof}
+
+
+It follows that $\bar D_N$ induces an injection from
+$\prod_\psi\ZZ/q_\psi$ into $\prod_\eta\ZZ/q_\eta$. Indeed the reverse
+map induced by $\overline{D_N^t}$ composes with it to the restricted
+Cartan matrix. This composite is an automorphism on the first product by
+Cayley--Hamilton, since its determinant is prime to $\ell$ and the
+matrix preserves the indicated lattice. Every numerator $r_\psi$
+is attained, by assigning $t_\psi$ to one $\tau$ above $\psi$ and one
+to the others in Lemma~\ref{lift}. Thus
+\begin{equation}\label{small}
+ J_S\simeq\prod_{\psi\in\IBr(N)/S}\ZZ/q_\psi\ZZ,\qquad
+ [x]\longmapsto(r_\psi\bmod q_\psi)_\psi .
+\end{equation}
+This also proves that the coordinates do not depend on the integral lift.
+
+\section{Stable elements and the formula for general actions}
+
+Return to arbitrary $V$ and assume $S\in\operatorname{Syl}_\ell(V)$
+is abelian. All subgroups of $S$ satisfy \eqref{small} with the same
+$N$, using compatible roots. Write $q_\psi(A)$ for the invariant
+computed on $A\le V_\psi$ when $A$ is an abelian $\ell$-group.
+
+For $T\le S$, restriction to $T$ takes the coordinate for $S\psi$
+to its reduction modulo $q_\psi(T_\psi)$ in the $T\psi$ coordinate,
+where here $T_\psi=T\cap V_\psi$. Indeed the determinant of the
+restricted matrix at a simple module downstairs is the determinant
+upstairs on its induction. This follows by the coset basis and remains
+true on reduction since $L$ acts trivially on all the induced modules
+in question. For any simple $\tau$ above $S\psi$, the total number
+with multiplicity of constituents of its restriction above $T\psi$
+is $h_\psi(S\cap V_\psi)/h_\psi(T_\psi)$ by comparison on $N$ in
+\eqref{cl}. Frobenius reciprocity applies with ordinary multiplicities
+here because the modules under consideration are semisimple on $N$
+and the index of $N$ is prime to $p$ in both finite groups.
+Thus $t_\psi$ is raised to this ratio, giving reduction of its numerator.
+Conjugation permutes the coordinates by transport of simple modules.
+
+By \eqref{coh}, restriction identifies $(J_V)_\ell$ with the stable
+elements of $J_S$. For completeness, an element $x$ is stable if for
+$g\in V$ the restrictions of $x$ and $\,{}^g x$ to $S\cap{}^g S$ agree.
+Necessity is functoriality. Conversely the double coset formula gives
+\[
+ \Res_S^V\Ind_S^V x
+ =\sum_{g\in S\backslash V/S}[S:S\cap{}^g S]\,x
+ =[V:S]\,x .
+\]
+The index is invertible on $J_S$, and induction of an $\ell$-element
+is an $\ell$-element. This proves sufficiency.
+
+For each $V$-orbit choose $\psi_0$ with $S\cap V_{\psi_0}$ Sylow
+in $V_{\psi_0}$, by Sylow conjugacy. A stable tuple is determined by
+this coordinate on the orbit. Indeed for $\psi=g\psi_0$ one can
+multiply $g$ on the right by an element of $V_{\psi_0}$ so that
+$g^{-1}(S\cap V_\psi)g\le S\cap V_{\psi_0}$. The stability equality
+on $S\cap{}^g S$ then reads at $\psi$ as precisely reduction of the
+chosen coordinate. Conversely assigning all those reductions satisfies
+every stability equality, since further restriction is reduction again
+and conjugation preserves the pairing invariants. This proves
+Theorem~\ref{finite}.
+
+\section{Sharpness and an integral witness}\label{ex}
+
+\begin{cor}\label{sharp}
+Fix a faithful action of a finite abelian group $V$ on a lattice $L$.
+For $\ell\ne p$, the $\ell$-part of the ambiguity vanishes for every
+extension with this action and sufficiently large splitting coefficients
+if and only if the $\ell$-rank of $V$ is at most three.
+\end{cor}
+\begin{proof}
+At rank at most three any nondegenerate alternating quotient has
+at most one cyclic pair. At rank at least four, pull back the
+central extension of $\FF_\ell^4$ by $\FF_\ell$ with multiplication
+\[
+ (a,b,c)(a',b',c')=(a+a',b+b',c+c'+a\cdot b'),\qquad
+ a,b\in\FF_\ell^2,\quad c\in\FF_\ell ,
+\]
+along a surjection $V\to\FF_\ell^4$. Use the resulting group
+$\Delta$ in $G=L\rtimes\Delta$. Then $N=\FF_\ell$ and each nontrivial
+character gives two symplectic pairs of order $\ell$ on the Sylow
+subgroup. Thus $\J(G)_\ell\simeq(C_\ell)^{\ell-1}$.
+\end{proof}
+
+More generally with $a,b\in\FF_\ell^r$ and the faithful action of
+$V=\FF_\ell^{2r}$ one obtains $(C_{\ell^{r-1}})^{\ell-1}$ for $r\ge1$.
+Such a lattice exists for every $p\ne\ell$, for instance by using the
+regular permutation lattice. Thus the exponents of the simultaneous
+kernels are unbounded as the rank varies.
+
+\paragraph{A witness over the original field.}
+Let $p=5$, $K=\QQ_5$, $r=2$, $\ell=2$. Let $V=\FF_2^4$ act on
+$L=\ZZ_5^4$ by independent coordinate sign changes. Use the displayed
+group of order $32$, let $z=(0,0,1)$ and put $B=\{(0,b,0)\}$.
+For $i\in\ZZ_5$ with $i^2=-1$, define
+\[
+ f=\frac{1-z}{2}\cdot\frac{1}{4}\sum_{b\in B}b,\qquad
+ u=1+(i-1)f\ \in\ \ZZ_5[\Delta]^\times .
+\]
+The trivial central character gives the sixteen linear characters, and
+the nontrivial one gives the degree-four representation on functions on
+$\FF_2^2$ by translations and signs. In detail one may take
+$(a,b,c)\varphi(t)=(-1)^{c+b\cdot t}\varphi(t+a)$.
+The signs separate the four points and translations are transitive,
+so the image spans the full matrix algebra in both characteristics.
+The idempotent $f$ has rank one there and zero elsewhere.
+All subgroups have exponent dividing four. The field contains $\mu_4$,
+and for the indicated central characters the intertwiners can be
+taken to be one, with sign multipliers. The twisted algebras on
+subgroups are split as the corresponding central blocks of the
+preimages. Thus the splitting requirements hold already over $\QQ_5$.
+The corresponding $h=4,e=2$ give $\Nrd(u)=1$ and the nontrivial
+class of $i$ modulo $\{\pm1\}$ by Lemma~\ref{corner}. Integrality gives
+$\partial[u]=0$. Thus $\J(G)=C_2$ and $1,[u]$ are distinct preimages
+of the same pair. The corner argument alone detects this example.
+Adding a central $\ZZ_5$ direction preserves it, since the finite action
+data and formula do not change.
+
+\section{Scope and comparison}
+
+The finite-group and continuity inputs were used as stated. No
+unpublished result is required. The finite-group observation in
+Lemma~\ref{cp} is a short consequence of the cited theorems. The
+principal steps here are descent after inverting $p$, calculation of
+the integral image inside the generic scalar classes, and its passage
+to modular stabilizers and stable elements.
+
+Ritter--Weiss \cite[Lemma 3B, Proposition 3C]{RW} compare the integral
+determinant with the reduced norm in dimension one and give integral
+vanishing for a finite abelian $p$-kernel in that setting. Forr\'as
+\cite{For} treats the decomposition problem for higher-dimensional
+semidirect products. The public first edition \cite{Wild} treats
+absolute reduced norms and some examples with fixed boundary.
+Theorem~\ref{main} allows arbitrary finite kernels and arbitrary rank
+simultaneously. Theorem~\ref{finite} treats actions on the lattice,
+including cases in which fixing the boundary fails to give uniqueness.
+For $\ell=p$ the root extraction and the prime-to-degree detection in
+Section~\ref{sec:cliff} do not yield a classification. Nonabelian
+Sylow subgroups at the prime under study and descent to smaller
+coefficient fields also remain open in this argument.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{CF} J. Coates, T. Fukaya, K. Kato, R. Sujatha and O. Venjakob,
+\emph{The $\mathrm{GL}_2$ main conjecture for elliptic curves without
+complex multiplication}, \href{https://arxiv.org/abs/math/0404297v1}{math/0404297v1}.
+\bibitem{CPT} T. Chinburg, G. Pappas and M. J. Taylor,
+\emph{$K_1$ of a $p$-adic group ring II. The determinantal kernel $\SK$},
+\href{https://arxiv.org/abs/1303.5337v3}{arXiv:1303.5337v3}.
+\bibitem{FH} I. de las Heras and G. A. Fern\'andez-Alcober,
+\emph{Commutators in finite $p$-groups with 2-generator derived subgroup},
+\href{https://arxiv.org/abs/1709.10422v2}{arXiv:1709.10422v2}.
+\bibitem{H} I. de las Heras, \emph{Commutators in finite $p$-groups with
+3-generator derived subgroup}, \href{https://arxiv.org/html/1903.06245v1}{arXiv:1903.06245v1}.
+\bibitem{FK} T. Fukaya and K. Kato, \emph{A formulation of conjectures on
+$p$-adic zeta functions in noncommutative Iwasawa theory}, \href{https://doi.org/10.1090/trans2/219/01}{Amer. Math. Soc. Transl. (2) 219 (2006)}, Proposition 1.5.1, as cited in \cite{Wit}.
+\bibitem{For} B. Forr\'as, \emph{Total rings of quotients of higher
+dimensional Iwasawa algebras}, \href{https://arxiv.org/abs/2609.29956v1}{arXiv:2609.29956v1}.
+\bibitem{HW} R. Hazrat and A. R. Wadsworth, \emph{$\SK$ of graded division
+algebras}, \href{https://arxiv.org/abs/0812.3433v1}{arXiv:0812.3433v1}.
+\bibitem{IV} D. Izychev and O. Venjakob, \emph{Galois invariants of
+$K_1$-groups of Iwasawa algebras}, \href{https://arxiv.org/abs/1006.5357v1}{arXiv:1006.5357v1},
+Theorems 2.23 and 2.43.
+\bibitem{JM} U. Je\v zernik and P. Moravec, \emph{Commutativity preserving
+extensions of groups}, \href{https://arxiv.org/abs/1510.01536v1}{arXiv:1510.01536v1}.
+\bibitem{Ol} R. Oliver, \emph{Whitehead Groups of Finite Groups},
+London Math. Soc. Lecture Note Series 132, Cambridge, 1988.
+\bibitem{RW} J. Ritter and A. Weiss, \emph{On uniqueness in equivariant
+Iwasawa theory}, \href{https://arxiv.org/abs/2608.22601v1}{arXiv:2608.22601v1}.
+\bibitem{Webb} P. Webb, \emph{A Course in Finite Group Representation
+Theory}, \href{https://www-users.cse.umn.edu/~webb/RepBook/RepBookLatex.pdf}{author's text},
+Section 10.2, especially the paragraph following Corollary 10.2.4.
+\bibitem{Wild} requirebuzz, \emph{Wild cyclic algebras and reduced norms
+in Iwasawa theory}, \href{https://requirebuzz.github.io/results/iwasawa-wild-reduced-norms/}{first edition},
+28 December 2026.
+\bibitem{Wit} M. Witte, \emph{Unit $L$-functions for \'etale sheaves of modules
+over noncommutative rings}, \href{https://doi.org/10.5802/jtnb.930}{J. Th\'eor. Nombres Bordeaux 28 (2016)}, Section 2.
+\end{thebibliography}
+\par\smallskip\noindent AI tools used: ChatGPT.
+\end{document}
