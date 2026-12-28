@@ -1,0 +1,413 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,hyperref}
+\definecolor{navy}{HTML}{153452}
+\definecolor{accent}{HTML}{006D6C}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,pdftitle={Zero and transcendental Novikov--Shubin invariants of groups with finite classifying spaces}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Novikov--Shubin invariants of groups}
+\fancyhead[R]{\footnotesize\color{accent}28 DEC 2026}
+\fancyfoot[L]{\footnotesize\color{navy}Spectral realization in degree three}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\lk}{\operatorname{lk}}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\simeqd}{\simeq_{\mathrm{dil}}}
+\newcommand{\ind}{\mathbf{1}}
+\setlength{\parskip}{.25em}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy}Zero and transcendental Novikov--Shubin\\[4pt]
+invariants of groups with finite classifying spaces\par}
+\vspace{7pt}
+{\small Requirebuzz \quad\textbar\quad December 28, 2026}
+\end{center}
+\begin{abstract}
+We realize the small positive singular spectrum of an integral group-ring matrix, up to dilation, as that of the third differential of a finite classifying space. The construction preserves residual finiteness and has an $\ell^2$-acyclic version for weak isomorphisms. We obtain a residually finite group with an $\ell^2$-acyclic finite three-dimensional classifying space and third Novikov--Shubin invariant zero. Its spectral distribution satisfies an inverse-square logarithmic law with explicit coefficient. Other residually finite groups with finite three-dimensional classifying spaces have transcendental third invariants dense in the positive half-line. We give $\ell^2$-acyclic realizations of these exponents in dimension six.
+\end{abstract}
+
+\section{Results}
+
+For a bounded equivariant map $D$ of finite Hilbert modules over a discrete group put
+\[
+ F_D(s)=\tr\ind_{(0,s]}(|D|),\qquad
+ \alpha(D)=\liminf_{s\downarrow0}\frac{\log F_D(s)}{\log s}.
+\]
+Use the group trace and the unnormalized matrix trace. The gap case is denoted by $\infty^+$. We use $\alpha_j(G)=\alpha(\partial_j)$ for the $\ell^2$ boundary from degree $j$ to $j-1$ of a free contractible $G$-complex with finite quotient. Thus $s$ is a singular value. Write $F\simeqd H$ if $H(s/C)\le F(s)\le H(Cs)$ for all small $s$ and some fixed $C\ge1$. Write $\asymp$ for two-sided estimates by constant multiples.
+
+\begin{thm}\label{main}
+There is a torsion-free residually finite group $G_0$ with a finite three-dimensional $K(G_0,1)$, all $\ell^2$-Betti numbers zero, and
+\[
+ F_{\partial_3}(e^{-T})\sim C_0 T^{-2},\qquad
+ C_0=\sum_{q\ge1}\frac{\varphi(q)}{q^3}
+ \left(\int_0^1\log^+|1-2^{-q}e^{2\pi i t}|\,dt\right)^2>0 .
+\]
+Here $\log^+ u=\max(0,\log u)$ and $\varphi$ is Euler's totient function. In particular $\alpha_3(G_0)=0$.
+\end{thm}
+
+This gives a negative answer to the question about groups of type $F_\infty$ in Li, Löh, Moraschini, Sauer and Uschold \cite[Remark 4.10]{li}. It concerns a differential in a resolution of the trivial module. The distinction matters even for the Heisenberg group used below, whose own group invariants are positive \cite[Theorem 2.85]{luck}.
+
+\begin{thm}\label{powers}
+For an integer $a\ge2$ and a rational $b>1$ put
+\[
+ \beta=\frac{\log a}{\log b}.
+\]
+There are torsion-free residually finite groups with finite three-dimensional classifying spaces for which $F_{\partial_3}(s)\asymp s^{\beta}$. These estimates also hold for a family with finite six-dimensional classifying spaces and all $\ell^2$-Betti numbers zero. The exponents include all positive rationals and a dense set of transcendental numbers. The second family can be taken with the complete list
+\[
+ (\alpha_1,\ldots,\alpha_6)=(\infty^+,\infty^+,\beta,1,2,3).
+\]
+\end{thm}
+
+The zero exponent in Theorem~\ref{main} can also replace $\beta$ in this six-dimensional list, with the same coefficient $C_0$ as in dimension three (Section~\ref{three}).
+
+\begin{thm}[Realization]\label{realize}
+Let $\Ga$ have a finite classifying space $B$ of dimension $d$. Let $M$ be a finite rectangular matrix over $\Z\Ga$. There is a group $G$ with a finite classifying space of dimension at most $\max(d,3)$ such that
+\[
+ F_{\partial_3(G)}\simeqd F_M+F_{\partial_3(B)}.
+\]
+There is also a group $G'$ with a finite classifying space of dimension at most $2\max(d+1,3)$ satisfying
+\[
+ F_{\partial_3(G')}\simeqd F_M .
+\]
+If $M$ is injective with dense image on $\ell^2$, all $\ell^2$-Betti numbers of $G'$ vanish. Each group contains $\Ga$ as a retract and is residually finite if $\Ga$ is.
+\end{thm}
+
+Thus the second construction realizes any integral matrix over a group of type $F$ in a single specified degree. For the first the extra term disappears when $d\le2$. Section~\ref{man} gives consequences for closed manifolds in dimensions five and six.
+
+\paragraph{Context.}
+Grabowski \cite[Theorem 12]{irr} found irrational exponents for lamplighter group-ring elements and in \cite{large} proved much slower decay for other operators. Kotowski and Virág \cite[Theorem 4.2]{kv} proved an inverse-square logarithmic law for a switch-walk operator over a Sol lattice. Our Heisenberg operator is equivalent to Kammeyer's determinant example \cite[Theorem 2]{kam}. Kammeyer also realizes it as a third boundary block in an $\ell^2$-acyclic finite CW complex whose universal cover is not contractible \cite[Section 5.2, Eq.~(21)]{kam}. We compute its small singular distribution and realize that distribution in a finite classifying space, whose universal cover is contractible. Chen \cite{chen} studies finite quotient determinants of a different metabelian example with positive operator exponent. We use graph-wreath products in the sense of \cite{km}. An earlier private construction for a different problem used the cyclic vertex version and a cone. We describe the algebra explicitly and split off link terms using nonamenable vertex groups. No result from a private manuscript or from finite-level determinant calculations is assumed.
+
+
+\section{Spectral comparisons}\label{pre}
+
+All subspaces in dimension arguments are closed and equivariant. By the spectral theorem, $F_D(s)$ is the largest von Neumann dimension of a subspace of $(\ker D)^\perp$ on which $\|Du\|\le s\|u\|$. The spectral subspace gives equality, and a larger space meets the spectral subspace for $(s,\infty)$ nontrivially. One may equivalently work in the domain modulo the kernel with the quotient norm. Injective maps preserve dimension on closing the image, by polar decomposition. Restricting to the kernel of a map into a module of dimension $\delta$ costs at most $\delta$.
+
+Any two finite based free resolutions give dilation-equivalent distributions in each degree. Comparison maps and homotopies exist by lifting basis elements successively along the differentials and are bounded after completion. Indeed, given bounded chain homotopy inverses $a,b$, pass to the quotients by the kernels of the $j$th differentials. On a small singular subspace in the source,
+\[
+ \|ba u-u\|_{\rm quot}\le \|h_{j-1}\|s\|u\|
+\]
+by the homotopy formula, since the term through $\partial_{j+1}$ vanishes in the quotient. Thus $a$ is bounded below there for small $s$, and the target differential on its image has norm at most $2\max(1,\|b_j\|)\|a_{j-1}\|s$. Reverse the comparison for the other inequality. The same argument applies to cellular chain homotopy equivalences. In particular the leading constant of a $C_0|\log s|^{-2}$ law is preserved.
+
+\begin{lem}\label{cut}
+Let $d_j,d'_j$ be differentials in finite Hilbert chain complexes related by $P_{j-1}d_j=d'_jP_j$, where the $P_i$ are injective with dense image. For $0<\delta<1$ and $L\ge1$ bounding the norms of the $P_i$,
+\begin{align*}
+ F_{d_j}(s)&\le F_{d'_j}(Ls/\delta)+F_{P_j}(\delta),\\
+ F_{d'_j}(s)&\le F_{d_j}(Ls/\delta)+F_{P_{j-1}}(\delta).
+\end{align*}
+The reduced homology dimensions agree.
+\end{lem}
+\begin{proof}
+The composite in the intertwining identity has the rank of each differential, so kernel dimensions agree. On the full spectral subspace $[0,s]$ of $|d_j|$ discard codimension at most $F_{P_j}(\delta)$ to make $P_j$ bounded below by $\delta$. Mapping by $P_j$ gives the first estimate after subtracting kernels. Apply it to the adjoint identity for the second, using $F_{D^*}=F_D$. Subtract ranks of consecutive maps from chain dimensions for the homology assertion.
+\end{proof}
+
+\section{A finite resolution for the graph-wreath product}\label{cone}
+
+Take a cellular map $f:X\to B$ from a connected finite flag complex. Here a flag complex contains a simplex on every finite clique. Let $L\to X$ be the pullback of $E\Ga\to B$, with the induced map $\widetilde f:L\to E\Ga$. Its simplices have trivial stabilizers and finitely many orbits. The complex $L$ is flag, since a clique lifts the simplex spanned by its image, as seen from the star of any one vertex. We allow disconnected pullbacks.
+
+Choose the same vertex group $J$ at each vertex of $L$, from
+\[
+ \Z,\qquad F_2,\qquad F_2\times\Z.
+\]
+Let $N$ be their graph product, the free product with commutation imposed between adjacent vertex groups. Set $G=N\rtimes\Ga$, where $\Ga$ moves the factors by deck transformations and preserves their labels. Use as $Y=BJ$ respectively the circle, a two-petal rose, or its product with a circle, each with one vertex. Set $b=\dim Y$.
+
+\begin{lem}\label{finite}
+The group $G$ has a finite classifying space of dimension at most $\max(d,b(\dim X+1))$. If $\Ga$ is residually finite, so is $G$.
+\end{lem}
+\begin{proof}
+Use the union of the products $Y^\sigma$ with basepoint in the missing coordinates, over simplices $\sigma$ of $L$. This is a Salvetti complex: expand each vertex into a point, a discrete pair, or a pair joined to a third vertex, respectively, and put all edges between adjacent blocks. For finite induced subgraphs the universal covers are contractible by the flag link criterion for cube complexes. For the union, every sphere has image in a finite subcomplex, so all higher homotopy groups vanish. The fundamental group is $N$ by the two-skeleton.
+
+Lift the $\Ga$-action to fix the identity vertex of the universal cover. The resulting $G$-action has one vertex orbit with stabilizer $\Ga$. All positive cells have trivial stabilizer: a stabilizer must preserve the underlying simplex of $L$, and deck transformations of the Salvetti cover act freely on its oriented cells. There are finitely many cell orbits. Replace the vertices by $G\times_\Ga E\Ga$. Inductively lift the attaching map of one representative per orbit through the ordinary homotopy equivalence to the preceding old skeleton, using a homotopy inverse. Attach its translates freely. The homotopy between the composite and old attaching map defines the extended comparison on a collar. The gluing lemma makes the new comparison an ordinary homotopy equivalence. This produces a free cocompact contractible complex of the asserted dimension.
+
+An element with nonidentity projection to $\Ga$ is separated by that projection and a finite quotient. For a nontrivial word in $N$ preserve its finite induced support graph in a quotient of the vertex graph by a finite-index normal subgroup of $\Ga$. This is possible since the action is free on vertices and each vertex has finitely many neighbors: only finitely many nonidentity deck transformations must be excluded to prevent identifications, loops or new edges on the support (also exclude identifications on representative stars). Map each factor to its namesake on the finite graph. Retraction onto the support shows the word survives. The resulting graph product is a finite-graph right-angled Artin group, residually finite by the classical graph-product theorem \cite[Corollary 5.4]{green}. It has a characteristic finite-index subgroup missing the word, by intersecting all subgroups of bounded index. Take the induced finite semidirect product.
+\end{proof}
+
+\subsection{The chain model}
+
+Use free left modules, writing coefficients on the left of basis elements, so scalar entries act by right multiplication on coefficient rows. Use the same convention for $M$. Transposing conventions by inversion and adjunction preserves the nonzero singular distribution. For any subgroup, induction preserves this distribution since the trace on its group algebra is unchanged, first on moments and then on spectral projections.
+
+Let $V=\Z G\otimes_{\Z\Ga}C_*(E\Ga)$ and $U=\Z G\otimes_{\Z\Ga} C_*(L)$ with ordinary, unaugmented cellular chains. Form $W$ from the positive cells of the universal Salvetti complex, shifted down by one and truncating the map to vertices. Explicitly a generator at $\sigma$ chooses a positive-dimensional cell at each $v\in\sigma$. Its degree in $W$ is the sum of cell dimensions minus one. Take the product boundary with the usual alternating signs, omitting the empty output. When a factor maps to degree zero its coefficient multiplies the row and the vertex is deleted. A change of lift of $\sigma$ by $\gamma$ uses the corresponding action on all generators, with $\gamma$ moved to the coefficient by the induced-module relation. Order the vertices by an ordering downstairs. All local coefficients for a single clique commute across different factors. These descriptions give finite free $\Z G$-modules.
+
+Define $P:W\to U$ to vanish if some chosen cell has dimension greater than one. Otherwise apply every local degree-one boundary row, multiply the resulting coefficients, and retain the ordinary simplex. For a circle the coefficient at $v$ is $v-1$. This is equivariant by conjugation of the labels. It is a chain map by commutation in cliques and the local identity $\partial_1\partial_2=0$. Write $f_*$ for the induced map $U\to V$.
+
+\begin{lem}\label{resolution}
+The ordinary mapping cone $\Cone(f_*P)$, with terms $V_j\oplus W_{j-1}$ and differential $(v,w)\mapsto(dv+f_*Pw,-dw)$, augmented in degree zero, is a finite free resolution of $\Z$ over $\Z G$.
+\end{lem}
+\begin{proof}
+Restrict to $N$. The complex $V$ resolves $\Z N$, using the unique factorization $G=N\Ga$. The complex $W$ resolves the augmentation ideal of $\Z N$ by the truncated Salvetti resolution. On degree-zero homology the map $f_*P$ is the inclusion of this ideal: a generating edge maps after augmentation of the $E\Ga$ factor to the generator minus one. The cone therefore has only the stated homology. The augmentation is $G$-equivariant.
+\end{proof}
+
+
+\section{Splitting the spectrum in degree three}
+
+We now use either $J=F_2$ or $J=F_2\times\Z$. The key is to split the map $P$ by \emph{bounded} operators before estimating any spectral exponents.
+
+\subsection{Vertex splitting}
+Write $D=[a-1,b-1]$ for the boundary of a rose with loops $a,b$, displayed as a map from two copies to one. On $\ell^2(G)$,
+\[
+ DD^*\ge(4-2\sqrt3)I,\qquad R=D^*(DD^*)^{-1},\qquad DR=I .
+\]
+Indeed the adjacency operator of the four-regular tree is a sum of a shift of norm $\sqrt3$ and its adjoint, by orienting toward an end. Restricting to the free subgroup gives a sum of regular representations. Set $K=\ker D$. Degree one splits by $R$ and $I-RD$ into a copy of degree zero and $K$. Call the first component the section. The other component, in degree one, is the residual complex for the free vertex.
+
+In the product case write $Z=z-1$ for the circle boundary. The local differentials are
+\[
+ d_1(u,w)=Du+Zw,\qquad d_2(v)=(-Zv,Dv).
+\]
+The coordinates in degree one and degree two are respectively
+\[
+ (Rr,0)+(u_0,0)+(-RZw,w),\qquad v=v_0+Rw',
+ \qquad u_0,v_0\in K.
+\]
+The section $r$ maps identically onto degree zero. The residual complex is the sum of an identity pair $w'\mapsto w$ and $K\xrightarrow{-Z}K$ in degrees two and one. The latter has injective differential with dense image since $z$ has infinite order and its action commutes with the projection to $K$.
+
+\subsection{Collecting the summands}
+
+In a simplex make these changes in the coefficient indices of all its vertices. Their entries and adjoints commute at different vertices of one clique, including the inverses in $R$. In particular the residual projections at a set of vertices can be applied simultaneously. More explicitly, for a set $S$ of residual vertices use the intersection of the indicated projection ranges on $\ell^2(G)$ with the appropriate finite multiplicity indices, and insert the section $R$ at the remaining vertices. The inverse coordinates are the products of the local inverse coordinates. This construction does not take tensor products of independent copies of the regular representation. All maps are bounded with bounded inverses on the resulting direct sums, uniformly since simplex sizes are bounded. Changes of lift conjugate the local group elements and hence respect the decompositions.
+
+Deletion by a local boundary removes only a section vertex, with coefficient one. The residual differential stays within the same residual support. The map $P$ is the projection onto the summand with no residual vertices. Consequently, after completion, the empty-support part of Lemma~\ref{resolution} is exactly $\Cone(f_*)$. For each nonempty $S$ up to translation choose a lift. Its stabilizer is trivial, so each coface containing it may be written in those fixed coordinates, with no further deck identifications. The associated summand has the residual complexes on $S$ multiplied by the augmented finite simplicial chains of $\lk_L S$. A link simplex of degree $j$, including $j=-1$, contributes $j+1$ to total degree because it records that many section vertices. Ordering $S$ first gives the product signs up to the harmless cone sign. Links are finite since $X$ is finite and $L$ covers it.
+
+\begin{prop}\label{split}
+For $J=F_2$ all positive small singular distributions are dilation-equivalent to those in $\Cone(f_*)$. For $J=F_2\times\Z$ this holds for the third differential if every vertex link of $X$ is connected and nonempty and every edge belongs to a triangle. In the latter case all reduced $\ell^2$-homology dimensions, in every degree, equal those of $\Cone(f_*)$.
+\end{prop}
+\begin{proof}
+Split the finite augmented link complex by ordinary linear algebra into contractible pairs and reduced homology with zero differential. An identity pair in any factor contracts the entire corresponding summand by a bounded homotopy, hence all its differentials have closed range. In the free case what remains has zero differential.
+
+In the product case, after removing the identity pairs the residual differential is built from commuting operators $z_v-1$ on the joint kernel factors. The Laplacian in the remaining product complex is the sum of the positive operators $|z_v-1|^2$, since cross terms cancel by the alternating signs. It has zero kernel for $S\ne\varnothing$. Thus these terms have zero reduced homology. For $|S|=1$, a differential from total degree three to two requires link homology of degree zero. For $|S|=2$, it requires link homology of degree $-1$. For larger supports the target degree is too low. The hypotheses exclude both contributions, also on lifted links. Bounded changes of coordinates preserve dilation equivalence by Section~\ref{pre}.
+\end{proof}
+
+\subsection{Encoding a matrix}
+
+Write $M$ with $m$ input and $n$ output coordinates. Use a finite connected complex $B_0$ mapping to $B$ by inclusion and surjecting on $\pi_1$. Initially take a connected graph carrying generators of $\Ga$ in $B$ (the one-skeleton suffices). For the second version take $B_0=B$. Adjoin $n$ loops $b_j$ at a basepoint and attach $m$ disks, one for each input, along words
+\[
+ r_i=\prod_{j,g} w_g b_j^{\,m_{ijg}}w_g^{-1},
+ \qquad M_{ij}=\sum_g m_{ijg}g ,
+\]
+where the loops $w_g$ in $B_0$ represent $g$. Denote the result by $X_{\rm old}$. Map it to $B$ by killing the $b_j$ and extending the disks across cancelling backtracks in the one-skeleton. In the pullback cover the two passes through $w_g$ cancel as chains and the $b_j$ terms give exactly $M$. Thus the cone of the lifted chain map, induced to $G$, splits as
+\[
+ \Cone\big(C_*(\widetilde B_0)\to C_*(E\Ga)\big)
+ \ \oplus\ [\, M:3\longrightarrow2\,],
+ \tag{1}
+\]
+where the tilde here means the pullback cover. For the graph choice the third differential of the first cone is simply the third differential of $B$ with a possible zero target summand. For $B_0=B$ this cone is contractible.
+
+Replace $X_{\rm old}$ by a homotopy equivalent finite simplicial complex of the same dimension bound, transporting its map to $B$. This elementary CW replacement can be made by simplicial approximation of attaching maps and triangulated mapping cylinders capped by cones, successively over the skeleta. All changes preserve the lifted cone up to bounded chain homotopy: a homotopy-commuting square induces the triangular cone map with its homotopy as off-diagonal entry, and homotopy equivalences on both sides give an equivalence on cones. Equivalently, the cone of the latter comparison is an acyclic bounded complex of free modules and splits by induction from the lowest degree.
+
+Here are details for imposing the local hypotheses of Proposition~\ref{split}. Add a triangle with a new vertex to every edge in no triangle, and use a single triangle in place of an isolated point. When two neighbors $a,b$ of $v$ lie in different components of its link, add a fresh vertex $w$ and triangles $avw,bvw$ with all their faces. The addition collapses onto the old complex and joins these two components. In the links of $a,b$ it adds a leaf, and the new link at $w$ is a path. Repeating terminates. Barycentric subdivision is flag and preserves the two conditions: the link of a face barycenter is the join of its subdivided boundary and its subdivided link. For an edge this is the suspension of a nonempty complex, and for an old vertex it is the subdivided link. Every chain of two faces extends to one of at least three since maximal simplices have dimension at least two.
+
+\begin{proof}[Proof of Theorem~\ref{realize}]
+Use the graph choice with free vertices and the whole-space choice with product vertices. Apply Proposition~\ref{split} to (1) and use Lemma~\ref{finite}. The dimensions of the two flag complexes are at most $2$ and $\max(d,2)$ respectively. The semidirect product projection gives the retraction.
+\end{proof}
+
+
+\section{Exponents from expanding circle maps}
+
+For any integer $m\ge2$ take $\Ga=\langle y,U\mid UyU^{-1}=y^m\rangle$. This is $\Z[1/m]\rtimes\Z$. The cyclic groups generated by $U^{-j}yU^j$ are nested, their union is normal, and the affine action $y(t)=t+1$, $U(t)=mt$ identifies this union with the translations by $\Z[1/m]$. Moduli coprime to $m$ on the translations, together with the finite multiplicative order of $m$ modulo such a modulus, separate nonzero translations. Projection onto $\Z$ handles the other elements. The mapping torus of the degree-$m$ map of a circle is a finite two-dimensional classifying space. Its infinite cyclic cover is a telescope, whose compact spheres in degrees at least two contract in finite subtelescopes, each homotopy equivalent to a circle.
+
+\begin{prop}\label{bs}
+Let $1/m<c<1$, $r=\log_m(mc)$ and $T=c(1+y+\cdots+y^{m-1})U$. Then $A=1-T$ is injective with dense image and
+\[
+ F_A(s)\asymp s^{1/r}.
+\]
+\end{prop}
+\begin{proof}
+Use left multiplication for this scalar calculation. The spectral parameter $y=e^{2\pi i t}$ is Haar distributed by the trace. In the group algebra
+\[
+ T^j=c^j(1+y+\cdots+y^{m^j-1})U^j.
+\]
+For $E_\delta=\ind_{\{|1-y|\ge\delta\}}$, $0<\delta<1$, the series $S_\delta=\sum_{j\ge0}E_\delta T^j$ converges in norm, with
+\[
+ \|S_\delta\|\le\sum_{j\ge0} c^j\min(m^j,2/\delta)\le C\delta^{-r}.
+\]
+The last estimate follows by splitting at $m^j\approx1/\delta$. Telescoping gives $S_\delta A=E_\delta$, proving injectivity as $\delta\downarrow0$. The range is dense by equality of the initial and final trace dimensions. For $\delta=(2Cs)^{1/r}$ the spectral subspace of $|A|$ below $s$ has zero intersection with the range of $E_\delta$, so its dimension is at most $\tr(1-E_\delta)=O(\delta)$.
+
+For the lower estimate put $I_n=m^{-n}[1/4,1/3]$ on $\T=\R/\Z$. Choose $N\ge n$ with $N=O_{c,m}(n)$ and $c^{N+1}m^n\le1$. Delete from $I_n$ all points returning to it under $t\mapsto mt$ in $1,\ldots,N$ steps. The remaining set $J_n$ satisfies $|J_n|\gtrsim m^{-n}$: no return is possible up to time $n$, and at time $i>n$ the deleted length is bounded by $|I_n|(|I_n|+2\cdot m^{-i})$ by counting the equal-length preimage intervals.
+
+For $P=\ind_{J_n}(y)$ the projections $U^{-j}PU^j$ for $0\le j\le N$ are pairwise orthogonal. Indeed, conjugating two of them by the larger power reduces the intersection to that of $P$ with $\ind_{J_n}(y^{m^i})$ for $1\le i\le N$. The summands of
+\[
+ B_n=\sum_{j=0}^{N}(T^*)^j P
+\]
+have ranges in these projections. On $P$ the $n$th term alone has lower bound $c_1(mc)^n$ by $|1-y^{m^n}|\gtrsim1$ and $|1-y|\asymp m^{-n}$. Meanwhile $\|A^*B_n\|=\|P-(T^*)^{N+1}P\|\le1+C'c^{N+1}m^n$. The range of $B_n$ therefore gives
+\[
+ F_A(C''(mc)^{-n})=F_{A^*}(C''(mc)^{-n})\gtrsim m^{-n}.
+\]
+Monotonicity between successive scales finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of the degree-three assertions in Theorem~\ref{powers}]
+Choose $k\ge1$ sufficiently large that $m=a^{2k}>b$, and put $c=b/m$. Clear denominators with a positive integer $l$ and set $M=((lA)^*(lA))^k$. Its distribution is $F_A(s^{1/(2k)}/l)$, so the exponent is $\log m/(2k\log b)=\beta$. Apply both versions of Theorem~\ref{realize} with $d=2$.
+
+For $p,q\ge1$ the choice $a=2^p,b=2^q$ gives $p/q$. If $a,b$ are multiplicatively independent then $\beta$ is irrational and hence transcendental by the Gelfond--Schneider theorem, since $b^\beta=a$. Already $a=2$ with rational $b>1$ other than powers of two gives a dense set of transcendental exponents, by prime valuations and continuity. For instance $m=2$, $c=3/4$, $k=1$ in the operator construction gives $\log 2/(2\log(3/2))$, equivalently $a=2,b=9/4$ in the statement.
+\end{proof}
+
+\subsection{The other degrees}
+
+We verify the last assertion of Theorem~\ref{powers} separately. In both constructions for the group of the expanding map we may use $B_0=B$ and the same two-dimensional flag complex $X$ with the local properties of Proposition~\ref{split}. In the free version the comparison cone has only the $M$ block and contractible pairs. Nonempty residual supports contribute reduced homology only in total degree three: a vertex has connected graph link, an edge has nonempty discrete link, and a face has empty link. Thus the first and second differentials have gaps. The third Betti number is positive since any triangle contributes a joint kernel summand.
+
+In the product version, put $t=|S|$. A nonzero link homology summand has link degree $2-t$. Its residual factors after removing identity pairs form the Koszul chain complex on the $t$ commuting operators $z_v-1$, in total degrees $3$ through $3+t$. The joint kernel projection for the rose rows has trace one: each row has rank one on two inputs, and the traces multiply on the direct product of the vertex subgroups. The torus variables $z_v$ have joint Haar distribution independent of these projections, by the same direct product trace identity. At each torus point the differential from degree $3+p$ to $3+p-1$ is contraction by the vector of these $t$ scalars. For $1\le p\le t$, an orthonormal change of basis along that vector gives $\binom{t-1}{p-1}$ copies of its norm as the positive singular values, off the null set at the origin. Their distribution is $\asymp s^t$ by the volume of a small ball on the torus.
+
+Every $t=1,2,3$ occurs with nonzero reduced link homology. Take the barycenter of a triangle, the edge from that barycenter to the barycenter of one of its sides, and a small triangle of the subdivision. The links are a circle, two points and the empty complex, respectively. Thus the least exponent at degree $3+p$ is $p$ for each $p=1,2,3$. There are gaps at degrees one and two. This proves the complete list.
+
+\section{The Heisenberg law}\label{heis}
+
+Let $H=\langle x,y,z\mid xy=zyx,\ [x,z]=[y,z]=1\rangle$. Put $A=2x-2-y$. Left multiplication by the unitary $-y^{-1}$ changes it into $1-2a+2b$ for $a=y^{-1}x,b=y^{-1}$. These are again Heisenberg generators. This identifies the operator in \cite{kam} up to the central orientation and conventions.
+
+\begin{prop}\label{law}
+The operator $A$ is a weak isomorphism, and $F_A(e^{-T})\sim C_0/T^2$ with the constant of Theorem~\ref{main}.
+\end{prop}
+
+\subsection{Trace and a uniform estimate}
+
+Write $e(t)=\exp(2\pi i t)$. Represent $x$ by $(xu)_j=u_{j+1}$, $y$ by multiplication by $e(t+j\theta)$ and $z$ by $e(\theta)$ on $\ell^2(\Z)$. These operators satisfy the relations. The matrix coefficient at $\delta_0$ integrated over $t,\theta\in\T$ equals the regular trace by testing $x^a y^b z^c$. Moment approximation on a common compact interval thus gives the spectral measure of $|A/2|$ by averaging that of $|D|$, where
+\[
+ (Du)_j=u_{j+1}-w(t+j\theta)u_j,\qquad w(t)=1+e(t)/2.
+\]
+Let $\mu_\theta$ denote the origin measure of $|D|$ averaged in $t$. Restrict to $0\le j<N$ with $u_N=0$. The expected empirical singular measure tends weakly to $\mu_\theta$ as $N\to\infty$: for each power of $D^*D$ only boundedly many diagonal entries feel the ends, and averaging $t$ removes the choice of index. Throughout, finite-interval upper bounds may use $2e^{-T}$ and lower bounds $e^{-T}/2$. Weak convergence on open and closed intervals respectively then suffices for estimates at $e^{-T}$.
+
+On a block of length $l$ set the first entry to zero. Solving forward gives the estimate $\|u\|_{\rm block}\le l(3/2)^l\|Du\|_{\rm block}$. Taking $l=\lfloor T/4\rfloor$ on successive blocks, with a possible shorter last block, costs at most $\lceil N/l\rceil$ dimensions. Hence uniformly in $\theta$ for large $T$,
+\begin{equation}\label{uni}
+ m_T(\theta):=\mu_\theta([0,e^{-T}])\le C/T .
+\end{equation}
+There is no atom at zero, and the square operator has dense range as well.
+
+\subsection{A single rational direction}
+
+Set $f=\log|w|$. This smooth periodic function has mean zero by its absolutely convergent logarithm series. For a reduced $a/q$ let
+\[
+ f_q(t)=q^{-1}\sum_{j=0}^{q-1}f(t+ja/q)
+ =q^{-1}\log|1-(-1/2)^q e(qt)|.
+\]
+A periodic primitive $P_q$ of $f_q$ has one maximum and one minimum per period $1/q$: the level $|1-(-1/2)^q e(qt)|=1$ has two crossings. Their height difference equals
+\[
+ D_q=q^{-2}\int_0^1\log^+|1-2^{-q}e(t)|\,dt.
+\]
+We claim that for fixed $v\ne0$ with $|v|\ne D_q$,
+\begin{equation}\label{limit}
+ \lim_{T\to\infty}T m_T(a/q+v/T)
+   =q|v|\ind_{\{|v|<D_q\}} .
+\end{equation}
+
+Fix an integer $K\ge4$ and split the finite interval into blocks of length $l=\lfloor KT/(q|v|)\rfloor$. Ignore the last incomplete block in lower estimates and set it to zero in upper estimates. Its relative size disappears when $N\to\infty$ first. With initial phase $s$ on a block and $\theta=a/q+v/T$, define
+\[
+ S_j=\sum_{i=0}^{j-1} f(s+i\theta),\qquad
+ H(u)=(T/v)P_q(s+uv/T).
+\]
+Uniformly in $s$ and $0\le j\le l$ one has
+\begin{equation}\label{riem}
+ S_j=H(j)-H(0)+O_{K,q,v}(1).
+\end{equation}
+Indeed in each full packet of $q$ terms replace the slowly moving phase by its packet start. This costs $O(q^2|v|/T)$ by the Lipschitz bound, and replacing the packet sum by the integral of $f_q(s+uv/T)$ over the packet costs the same order. The incomplete packet is bounded. In particular forward propagation from $i$ to $j$ has modulus $\exp(H(j)-H(i)+O(1))$ and backward propagation has the reciprocal modulus. The constants are uniform in $T$ for fixed $K,q,v$.
+
+
+If $|v|>D_q$, impose zero at the start of each block. All products there are bounded by $\exp(TD_q/|v|+O(1))$. Forward substitution has norm at most $l$ times this bound, less than $e^T/2$ for large $T$. Thus $\limsup Tm_T\le q|v|/K$.
+
+If $|v|<D_q$, impose zero at the two ends of each block and at a nearest integer to each internal maximum of $H$. There are at most $K+O(1)$ constraints per block with absolute implied constant. On decreasing parts propagate forward from a zero, and on increasing parts backward from a zero. Each integer is covered by one such propagation, allowing rounding by one site. The resulting product bounds are $O_{K,q,v}(1)$ by \eqref{riem}, since $H'$ is bounded uniformly. For backward substitution $|w|\ge1/2$ as well. The norm cost is at most $O_{K,q,v}(l)$, giving an upper bound $(K+O(1))/l$ for $m_T$.
+
+For the matching lower bound use consecutive rounded minima $i,j$ strictly inside a block. On $[i,j)$ start at $u_i=1$ and solve the homogeneous recurrence forward, setting the vector to zero elsewhere. At the rounded maximum its modulus is at least $\exp(TD_q/|v|-O(1))$. The only errors occur at $i-1,j-1$, of sizes $1$ and $\exp(S_j-S_i)=O_{K,q,v}(1)$, using local block indices. Rounding changes the heights by bounded amounts. These vectors have disjoint supports, and their errors overlap at most twice. The whole span therefore has relative error less than $e^{-T}/2$ for all large $T$. There are at least $K-O(1)$ vectors per block. Taking $N\to\infty$, then $T\to\infty$ and finally $K\to\infty$ proves \eqref{limit} in both cases.
+
+\subsection{Controlling all other directions}
+
+Write $a_k=|\widehat f(k)|$ for $k\ne0$, and put
+\[
+ B(\theta)=\sum_{k\ne0}\frac{a_k}{|1-e(k\theta)|}.
+\]
+The coefficients decay exponentially. If $B\le T/4$, every partial sum on every interval has modulus at most $2B$ by the geometric sum formula. Imposing zero at the start of each block of length $\lfloor e^{T/4}\rfloor$ bounds the inverse cost by $e^{3T/4}$, so $m_T=O(e^{-T/4})$ there.
+
+For any set $I$ of nonzero frequencies and $u>0$ we have
+\[
+ \left|\left\{\theta:\sum_{k\in I}\frac{a_k}{|1-e(k\theta)|}>u\right\}\right|
+ \le \frac{C}{u}\left(\sum_{k\in I}\sqrt{a_k}\right)^2 .
+\]
+Indeed divide $u$ in proportion to $\sqrt{a_k}$, use $|1-e(t)|\ge4\operatorname{dist}(t,\Z)$ and sum the exceptional measures. Frequencies with zero coefficient can be omitted.
+
+Fix $Q$. If the sum over $0<|k|\le Q$ exceeds $T/8$, some reduced rational of denominator at most $Q$ is within $R/T$ on the circle, where $R$ can be an absolute constant larger than $2\sum_k a_k$ and all $D_q$. Outside these arcs the contribution to $T^2\int m_T$ is bounded by
+\[
+ O(T^2e^{-T/4})+O\left(\left(\sum_{|k|>Q}\sqrt{a_k}\right)^2\right)
+\]
+by \eqref{uni} and the tail estimate. On the disjoint arcs for large $T$, substitute $\theta=a/q+v/T$. Dominated convergence by \eqref{uni} and \eqref{limit} gives the contribution $q\int_{-D_q}^{D_q}|v|\,dv=qD_q^2$ per reduced rational, counting the arc of zero once on the circle. Letting $Q\to\infty$ proves the claimed constant. Passing from $A/2$ to $A$ translates $T$ by $\log 2$. This proves Proposition~\ref{law}.
+
+\section{Acyclic realization in dimension three}\label{three}
+
+The free vertex construction already supplies an unrestricted matrix realization. To retain acyclicity in dimension three we use cyclic vertices, with a loss small enough to preserve the coefficient in Proposition~\ref{law}.
+
+For $J=\Z$ the map $\Pi=(1,P)$ from $\Cone(f_*P)$ to $\Cone(f_*)$ is diagonal in cellular coordinates with entries $1$ or $\prod_{v\in\sigma}(v-1)$. Each nonempty product has joint spectral parameters in a torus with Haar measure, since the vertices generate a copy of $\Z^{|\sigma|}$ by retraction. It is injective with dense image. If the product is at most $\delta$ in modulus, one factor is at most $\delta^{1/|\sigma|}$. Thus for $\dim X\le2$,
+\[
+ F_{\Pi_j}(\delta)=O(\delta^{1/3})\quad(0<\delta<1).
+\]
+In Lemma~\ref{cut} take $\delta=e^{-\sqrt T}$. If the comparison distribution is asymptotic to $C_0/T^2$ at $e^{-T}$, the same is true in the resolution. Indeed the upper estimate uses the comparison distribution at $e^{-T}L/\delta$, and the lower uses it at $e^{-T}\delta/L$, both with additive error $O(e^{-\sqrt T/3})$. The two shifts $T\mapsto T\pm(\sqrt T+\log L)$ preserve the leading term.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use a finite triangulation of the compact Heisenberg nilmanifold $B$ obtained as the quotient of the real unitriangular group of size three by its integer lattice $H$. The real group is contractible. Reduction of integer entries modulo integers separates elements of $H$.
+
+Take a spanning tree in the dual graph and one additional dual edge whose fundamental cycle represents $h\ne1$ in $H$. Such an edge exists since the dual one-skeleton surjects on the fundamental group. Let $B_0$ consist of the whole primal one-skeleton and all triangles except those dual to the chosen edges. The relative complex of $(E H,\widetilde B_0)$ has only degrees three and two. Its differential is the incidence map from dual vertices to the selected dual edges, with deck labels and opposite signs on the two sides of each face. More explicitly, orient tetrahedra coherently and choose their lifts successively along the tree. Each tree coordinate of the output is a difference of the two incident inputs, up to a sign and a unit. Using these differences and the root input as coordinates, then eliminating the differences in the last row, leaves $h-1$ up to units and possibly inversion. Thus the relative complex splits by invertible changes into identity pairs and $h-1$. The latter has zero kernel, dense image and $F_{h-1}(s)=O(s)$ since $h$ has infinite order.
+
+Use this $B_0$ in the matrix construction (1) with $M=A=2x-2-y$. Passing from the cone of the inclusion to relative chains is a chain homotopy equivalence, since the quotient map has contractible kernel and is degreewise split. Hence $\Cone(f_*)$ is $\ell^2$-acyclic and its third distribution has the asymptotic in Proposition~\ref{law}. The simplicial replacement and flag subdivision have dimension at most two. Apply the cyclic comparison above, Lemmas~\ref{finite} and \ref{resolution}, and Section~\ref{pre}. This yields the claimed group. A finite-dimensional classifying space also implies torsion-freeness, by restriction to a putative cyclic subgroup of prime order and its nonvanishing cohomology in arbitrarily high degrees.
+\end{proof}
+
+
+\paragraph{Isolating the zero exponent.}
+Apply the product vertex construction to the same $B_0$ and $M=A$, now imposing the local link conditions before barycentric subdivision. The comparison complex has no small spectrum outside the third differential, and there its two contributions come from $A$ and $h-1$. The latter is negligible on the logarithmic scale. The link computation of Section~5.1 applies without change to this two-dimensional nerve. This gives a residually finite group with an $\ell^2$-acyclic finite six-dimensional classifying space, with $F_{\partial_3}(e^{-T})\sim C_0/T^2$ and list $(\infty^+,\infty^+,0,1,2,3)$.
+
+\paragraph{Numerical check of the scale.}
+For $r=2^{-q}$ and $b=\arccos(r/2)$, integration of the Fourier series on the arc of positive logarithm gives
+\[
+ \int_0^1 \log^+|1-re(t)|\,dt
+ =\frac{1}{\pi}\sum_{m\ge1}\frac{r^m\sin(mb)}{m^2}.
+\]
+Both direct integration and the series give $C_0\approx 0.0264357291860750$. The tail of the outer sum beyond $Q$ is at most $4^{-Q}/(3(Q+1)^2)$, since the integral is at most $r$. This numerical value only checks the normalization. Squaring the singular value multiplies the logarithmic coefficient by four.
+
+\section{Low-dimensional manifold consequences}\label{man}
+
+\begin{cor}\label{closed}
+There is a closed connected oriented smooth five-manifold $M$ with $\pi_1 M=G_0$, all $\ell^2$-Betti numbers zero on its universal cover, and $F_{\partial_3(\widetilde M)}(e^{-T})\asymp T^{-2}$. There are closed connected oriented smooth six-manifolds with $\alpha_3(\widetilde M)=\alpha_3(\pi_1M)=\beta$ for the parameters in Theorem~\ref{powers}. These closed examples are not aspherical.
+\end{cor}
+
+\begin{proof}
+We spell out the thickening and degree argument, since a retraction of fundamental groups alone does not compare these spectra. Thicken a finite connected three-dimensional classifying complex from Theorem~\ref{main} or the first part of Theorem~\ref{powers} to an oriented handlebody $W$ of dimension $n=6$ or $7$, respectively, using handles of indices at most three. To see existence, use 0- and 1-handles for a graph and embedded disjoint circles in the boundary for the relators. Their normal bundles are trivial. Choose the framings to extend a stable trivialization, possible since $\pi_1 SO(n-2)\to\pi_1 SO$ is onto. For the resulting $W_2$, the pair $(W_2,\partial W_2)$ has relative handles of index at least $n-2\ge4$. The attaching two-spheres thus lift up to homotopy to the boundary. General position in boundary dimension at least five gives disjoint embeddings. Their normal bundles are stably trivial, hence trivial by rank at least three over $S^2$. Attach the three-handles. This realizes the original homotopy type by the handle cores.
+
+The boundary $M=\partial W$ has the same fundamental group as $W$ and is connected by the dual handle indices $n-3\ge3$. Let $C=C_*(\widetilde W)$ be the handle complex in degrees $0$ through $3$, and use the dual handles for the relative complex $R$, with $R_i=C_{n-i}^*$ up to signs and choices of lifts. This is cellular Poincaré--Lefschetz duality: dual attaching and belt spheres interchange the incidence numbers and invert the group labels. The boundary complex is chain homotopy equivalent to the shifted cone of the quotient map $C\to R$ in these models. Indeed in cellular models the quotient is degreewise split with kernel the boundary chains, and replacing either model by its handle chains transports this cone by homotopy equivalences. The degree $i$ term is $C_i\oplus R_{i+1}$.
+
+For $n=7$ the third differential is $D=\partial_3(C)$ with an extra zero source summand, proving the assertion. For $n=6$ the third differential, up to signs, has the form
+\[
+ L=\begin{pmatrix}D&0\\ B&D^*\end{pmatrix}.
+\]
+Here $D$ is injective on $\ell^2$ since $C$ has no fourth term and has zero third reduced homology. Thus $\ker L=0\oplus\ker D^*$. The subspace in the second domain factor gives $F_L(s)\ge F_D(s)$. In the orthogonal complement of the kernel discard the two positive small singular subspaces of $D,D^*$ at threshold $\delta$. If $\|L(u,v)\|\le s\|(u,v)\|$, the two rows give
+\[
+ \|u\|\le s\delta^{-1}\|(u,v)\|,\qquad
+ \|v\|\le s(\delta^{-1}+\|B\|\delta^{-2})\|(u,v)\|.
+\]
+Take $\delta=C\sqrt{s}$ with $C$ sufficiently large. The remaining subspace then contains no nonzero such vector, giving $F_L(s)\le 2F_D(C\sqrt{s})$. The claimed two-sided logarithmic order follows. For acyclicity, in degrees one and two the differential ranks are those of $C$, in degrees four and five those of the dual, and the central rank is twice that of $D$ by the kernel formula. These are the ranks of the direct sum with the shifted dual, so all reduced Betti numbers vanish. Finally the groups have cohomological dimension at most three, whereas a closed oriented aspherical manifold of dimension at least five has nonzero top cohomology of its fundamental group.
+\end{proof}
+
+\paragraph{Scope.}
+The results do not decide positivity for closed aspherical manifolds or in degree two for arbitrary groups. The agreement of the two degree-three invariants in Corollary~\ref{closed} is a consequence of the chain calculation. The comparison for the five-manifold gives an order of decay rather than the constant $C_0$.
+
+
+\begin{thebibliography}{99}
+\small
+\bibitem{chen} S. Chen, \emph{Arbitrary closed cluster sets for log determinants on cofinal chains in Baumslag's metabelian group}, \href{https://hexagonmath.org/2612.04023v1}{Hexagon 2612.04023v1} (2026).
+\bibitem{irr} Ł. Grabowski, \emph{Irrational $\ell^2$-invariants arising from the lamplighter group}, Groups Geom. Dyn. \textbf{10} (2016), 795--817. \href{https://doi.org/10.4171/GGD/366}{doi:10.4171/GGD/366}.
+\bibitem{large} Ł. Grabowski, \emph{Group ring elements with large spectral density}, \href{https://arxiv.org/abs/1409.3212}{arXiv:1409.3212}.
+\bibitem{green} E. R. Green, \emph{Graph products of groups}, PhD thesis, University of Leeds (1990). \href{https://etheses.whiterose.ac.uk/id/eprint/236/}{White Rose eTheses 236}.
+\bibitem{kam} H. Kammeyer, \emph{A counterexample to the determinant approximation conjecture}, \href{https://arxiv.org/abs/2609.15567v2}{arXiv:2609.15567v2} (2026).
+\bibitem{kv} M. Kotowski and B. Virág, \emph{Dyson's spike for random Schroedinger operators and Novikov--Shubin invariants of groups}, \href{https://arxiv.org/abs/1602.06626}{arXiv:1602.06626}.
+\bibitem{km} P. H. Kropholler and A. Martino, \emph{Graph-wreath products and finiteness conditions}, J. Pure Appl. Algebra \textbf{220} (2016), 422--434. \href{https://doi.org/10.1016/j.jpaa.2015.07.001}{doi:10.1016/j.jpaa.2015.07.001}.
+\bibitem{li} K. Li, C. Löh, M. Moraschini, R. Sauer and M. Uschold, \emph{The algebraic cheap rebuilding property}, \href{https://arxiv.org/abs/2409.05774v2}{arXiv:2409.05774v2} (2025), Remark 4.10.
+\bibitem{luck} W. Lück, \emph{$L^2$-Invariants: Theory and Applications to Geometry and $K$-Theory}, Ergebnisse der Mathematik, vol. 44, Springer (2002), Chapter 2.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT.
+\end{document}
