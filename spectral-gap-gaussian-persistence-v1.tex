@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\title{The Persistence Scale of Stationary Gaussian Fields with a Spectral Gap}
+\author{requirebuzz}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a real centered stationary Gaussian field on \(\mathbb R^d\) have compact spectral support, a gap at the origin, and a nonzero absolutely continuous spectral component. For any fixed convex body, the negative logarithm of the probability that the field stays positive on its dilate by \(T\) is of order \(T^{d+1}\). This differs for \(d\ge2\) from the \(T^{2d}\) scale expected by Feldheim, Feldheim, and Muirhead. We prove the corresponding lattice theorem without a smoothness or lower-density assumption on the entire spectral support.
+\end{abstract}
+\begin{theorem}\label{thm:rate}
+Fix \(d\ge1\) and a compact convex body \(\Omega\subset\mathbb R^d\) with nonempty interior.
+\begin{itemize}
+\item For a real centered stationary Gaussian field on \(\Z^d\), suppose its spectral measure has a nonzero absolutely continuous component and its support on \(\mathbb T^d\) avoids \((1,\ldots,1)\). Then
+\[
+ -\log\Pp(X_k>0\text{ for all }k\in T\Omega\cap\Z^d)
+ =\Theta(T^{d+1}).
+\]
+\item For a real centered stationary Gaussian field on \(\mathbb R^d\), suppose its spectral measure is compactly supported, its support avoids \(0\), and it has a nonzero absolutely continuous component. Then for its continuous version
+\[
+ -\log\Pp(X(t)>0\text{ for all }t\in T\Omega)=\Theta(T^{d+1}).
+\]
+\end{itemize}
+Both results hold with nonnegativity in place of positivity. Constants may depend on the field and \(\Omega\).
+\end{theorem}
+Feldheim, Feldheim and Muirhead \cite[p.~2, discussion after the three regimes in Sec.~1]{FFM} expect order \(T^{2d}\) when the spectral support avoids the origin. Theorem~\ref{thm:rate} shows that this scale does not hold in the class described here for \(d\ge2\); it does not address the main theorems of \cite{FFM} on spectral singularities at the origin. In one dimension the quadratic scale agrees with the existing theory \cite{KK,FFJNN}. Normalize the variance to one.
+\section{A polynomial coefficient estimate}
+\begin{lemma}\label{lem:poly}
+For a finite measure \(\mu\) with nonzero absolutely continuous component on \(\mathbb T^d\), the coefficients of a Laurent polynomial with all coordinate degrees in \([-m,m]\) satisfy
+\[
+ \max_j |a_j|\le e^{C(m+1)}\Big\|\sum_j a_j z^j\Big\|_{L^2(\mu)}.
+\]
+The same bound holds for algebraic polynomials of coordinate degrees at most \(m\) and a finite measure on a fixed bounded box with a nonzero absolutely continuous component.
+\end{lemma}
+\begin{proof}
+After normalization in \(L^2(\mu)\), the polynomial is bounded by a fixed constant on a set of fixed positive Lebesgue measure: restrict to a set where the density is bounded below, then use Chebyshev's inequality. We explain why boundedness by \(K\) on a set of Lebesgue measure at least \(\eta>0\) gives an exponential coefficient bound uniformly over the set.
+
+In one dimension restrict an angular set to one of two semicircles if necessary, and for a Laurent polynomial first multiply by \(z^m\). For a degree \(q\) polynomial choose \(q+1\) points in order on the real interval (or angular interval) separated by \(\eta/(4(q+1))\), using quantiles of Lebesgue measure on the set, or their arbitrarily close approximations. Chord distances on the semicircle are bounded below by a constant times angular distances. The interpolation denominator at index \(j\) is bounded below by \((c\eta/(q+1))^q j!(q-j)!\). The coefficient sum of its numerator is at most \(C_1^q\) since the nodes are uniformly bounded. The binomial theorem and \(q!\ge(q/e)^q\) bound each interpolated coefficient by \(K e^{C_2(q+1)}\). In dimension \(d>1\), Fubini supplies a set of base points of uniformly positive measure having first-coordinate fibres of uniformly positive length. Bound each first-coordinate coefficient there by the one-dimensional result, then apply induction to each coefficient as a polynomial in the base coordinates. Constants depend on the measure bound and box, not on the polynomial.
+\end{proof}
+\section{The lattice result}
+Let \(\Lambda=T\Omega\cap\Z^d\), \(N=|\Lambda|\), and \(K\) be the covariance matrix on it. The Rayleigh quotient of \(K\) is the squared \(L^2(\mu)\) norm of the Laurent polynomial whose coefficients are the entries of the test vector. Lemma~\ref{lem:poly} gives \(K\ge e^{-CT}I\), allowing a change of constant because \(N=O(T^d)\). Also \(K\le NI\) because its trace is \(N\). A positive Euclidean ball of radius \(e^{-(C+1)T}\) about \(2e^{-(C+1)T}\mathbf{1}\) has Gaussian mass at least \(\exp(-C'T^{d+1})\): on this ball the quadratic form involving \(K^{-1}\) is at most one for large \(T\), the determinant is at most \(N^N\), and the logarithm of the volume of a unit \(N\)-ball is \(-O(N\log(2N))\). This proves the lower probability bound.
+
+For the reverse bound, let \(E\) be the spectral support and
+\[
+ \rho=\max_{z\in E}\left|2^{-d}\prod_{j=1}^d(1+z_j)\right|<1.
+\]
+The absolutely continuous component also ensures \(\rho>0\).
+Place a translated lattice cube of side \(m\asymp T\) inside \(\Lambda\). The nonnegative coefficients \(b_i\) of a monomial translate of
+\[
+ \rho^{-m}2^{-dm}\prod_{j=1}^d(1+z_j)^m
+\]
+are supported in that cube, and \(\operatorname{Var}(\sum b_i X_i)\le1\). By the binomial formula and Stirling's bounds, throughout a centered subcube of side \(\eta m\) all coefficients are at least \(e^{bT}\) for some fixed \(\eta,b>0\). Indeed the binomial entropy tends uniformly to its maximum as the normalized index tends to \(1/2\), so the loss can be taken less than \(-\tfrac12\log\rho\) per unit \(m\).
+
+Select a cube \(I\) of side \(\lfloor\delta T\rfloor\) in this subcube. Its cardinality \(M\) is of order \(T^d\) for any fixed \(\delta>0\) small enough. Its covariance \(K_I\) satisfies \(K_I\ge e^{-C_3(\delta T+1)} I_M\) by translation and Lemma~\ref{lem:poly}; the polynomial support has degree at most \(\delta T\), and any volume factor from the number of coefficients can be absorbed into \(C_3\). Choose \(\delta\) so that \(C_3\delta<b/2\). Write \(X=K^{1/2}G\) with \(G\) standard normal. On the positivity event, for \(i\in I\),
+\[
+ 0\le X_i\le e^{-bT}\sum_j b_jX_j\le e^{-bT}\|G\|,
+\]
+where the last step is Cauchy--Schwarz and the variance estimate. The probability that \(\|G\|>T^{d+2}\) is at most \(\exp(-cT^{2d+4})\) by the Gaussian norm moment-generating function. Otherwise \(X_I\) lies in a cube of side \(T^{d+2}e^{-bT}\); bounding its mass by volume times maximum density gives
+\[
+ \Pp(\text{positivity})\le e^{-cT^{2d+4}}
+ +(T^{d+2}e^{-bT})^M(2\pi)^{-M/2}\det(K_I)^{-1/2}
+ \le e^{-c'T^{d+1}}.
+\]
+Each marginal has no atom at zero, so the nonnegative event has the same probability.
+\section{The continuous result}
+Write the field in the spectral form \(X(t)=W(e^{it\cdot\xi})\) with an isonormal process \(W\) on the real Hilbert space of complex-valued functions satisfying \(f(-\xi)=\overline{f(\xi)}\). Here covariance is the \(L^2(\mu)\) inner product, real for these functions by symmetry of \(\mu\). Let \(\|\xi\|_\infty\le B\) on the support and take \(B\ge1\). Put \(Z_\alpha=W((i\xi)^\alpha)\) for multiindices \(\alpha\), with total degree \(|\alpha|\). On a probability-one event their absolute values are at most \((eB)^{|\alpha|}\) for all sufficiently large \(|\alpha|\). More precisely, failure of this bound for some \(|\alpha|>m\) has probability at most \(\exp(-e^{c m})\), by the Gaussian scalar tail and the polynomial number of multiindices at any fixed degree. The series \(\sum_\alpha Z_\alpha t^\alpha/\alpha!\) thus gives a continuous version, since it converges locally uniformly and agrees in \(L^2\) at each fixed point with the spectral representation.
+
+Fix \(R\ge1\) such that \(\Omega\subset[-R,R]^d\). For \(m=\lceil AT\rceil\), \(A>0\) a constant to be chosen, truncate at degree \(m\) to obtain \(Q(t)\). Off the failure event just described, on \(T\Omega\) the remainder is bounded by
+\[
+ \sum_{k>m}\frac{(edBRT)^k}{k!}
+ \le 2(e^2 dBR/A)^{m+1}
+\]
+for \(A\) sufficiently large. Lemma~\ref{lem:poly} gives the lower covariance bound \(e^{-C_4m}I\) for the vector \(Z=(Z_\alpha)_{|\alpha|\le m}\), absorbing its dimension \(r=\binom{m+d}{d}\) in the constant. Indeed the quadratic form is the squared \(L^2\) norm of the polynomial with coefficients multiplied by \(i^{|\alpha|}\). The upper covariance bound is \(rB^{2m}I\) by the trace. Choose \(K>C_4+1\) and set \(\eta=e^{-Km}\). Choose \(A\) after \(K\), large enough that the remainder is at most \(\eta\).
+
+If \(\|Z-3\eta e_0\|\le \eta e^{-dRT}/2\), then \(Q(t)\ge2\eta\) throughout \(T\Omega\), as \(\sum_\alpha |t^\alpha|/\alpha!\le e^{dRT}\). The ball in coefficient space has log-volume \(-O(r(m+T+\log r))=-O(T^{d+1})\). Its Gaussian density has an exponential lower bound of the same scale by the determinant upper bound and the covariance inverse bound, with the quadratic form uniformly at most one for large \(T\). Hence the ball probability is at least \(e^{-C T^{d+1}}\). Subtracting the doubly exponential failure event proves this same lower order for strict positivity on \(T\Omega\).
+
+For the other direction choose a fixed mesh \(h>0\) small enough that the map \(\xi\mapsto(e^{ih\xi_1},\ldots,e^{ih\xi_d})\) is injective on the support box. Its image avoids \((1,\ldots,1)\), and the pushforward spectral measure has a nonzero absolutely continuous component. Restrict the field to \(h\Z^d\) and apply the lattice result at scale \(T/h\). This bounds continuous nonnegativity above by \(e^{-cT^{d+1}}\) and completes the proof.
+\begin{thebibliography}{9}
+\bibitem{FFM} N. Feldheim, O. Feldheim and S. Muirhead, \emph{Persistence and entropic repulsion of stationary Gaussian fields with spectral singularity at the origin}, \href{https://arxiv.org/abs/2605.20587v1}{arXiv:2605.20587v1}.
+\bibitem{KK} M. Krishna and M. Krishnapur, \emph{Persistence probabilities in centered, stationary, Gaussian processes in discrete time}, \href{https://arxiv.org/abs/1602.00098v1}{arXiv:1602.00098v1}.
+\bibitem{FFJNN} N. Feldheim, O. Feldheim, B. Jaye, F. Nazarov and S. Nitzan, \emph{On the probability that a stationary Gaussian process with spectral gap remains non-negative on a long interval}, \href{https://arxiv.org/abs/1801.10392v2}{arXiv:1801.10392v2}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

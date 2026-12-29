@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Transition eigenvalues for moving time and frequency windows}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We count the eigenvalues in the transition region of a time--frequency concentration operator when the threshold tends to the ends of the spectrum. For a bounded number of moving intervals on the line or on a finite cyclic grid, the leading term is a logarithmic scale integral of the product of two effective endpoint counts. The count at a scale keeps precisely the odd components formed by joining consecutive endpoints whose gap is at most the scale. Each half of the transition region has the same leading term. A simultaneous one-dimensional block decomposition extends the result to moving finite unions of axis-parallel boxes without counting artificial internal faces. We also prove confluent Hilbert-matrix and Hermite-mask singular-value asymptotics and derive logarithmic local and tail probabilities for the associated Bernoulli count.
+\end{abstract}
+
+\section{Statements and notation}
+Write \(N_t(H)=\#\{j:s_j(H)>e^{-t}\}\), with multiplicity. Let \(T,F\) be finite unions of bounded intervals in \(\R\), considered modulo null sets. The Fourier transform uses \(e^{-2\pi i x\xi}\). Write \(P=1_T\), \(Q=\mathcal F^{-1}1_F\mathcal F\), \(S=PQP\) restricted to \(P L^2\), and \(H=(1-P)QP\). The same notation applies to a cyclic group of order \(N\) with its unitary Fourier transform: the time circle has length \(N\), with endpoints at half-integers, and frequency endpoints are half-open integer endpoints divided by \(N\), on the circle of length one. For an endpoint set \(E\), join adjacent endpoints whose gap is at most \(r\); let \(\nu_E(r)\) be the number of resulting components of odd size. On the line adjacency is linear; on a circle it is cyclic. Put
+\[
+ I(t)=\int_0^\infty\nu_T(r)\nu_F(t/r)\,\frac{dr}{r}.
+\]
+The number of intervals is always bounded by a fixed constant. Constants in uniform estimates may depend on that bound.
+\begin{theorem}\label{th:one}
+For the line and the cyclic grid, in any moving family with \(t\to\infty\) and \(I(t)\to\infty\),
+\[
+ N_t(H)\sim tI(t)/\pi^2 .
+\]
+If \(\varepsilon(1-\varepsilon)=e^{-2t}\), \(0<\varepsilon<1/2\), each of the counts in \((\varepsilon,1/2]\) and \((1/2,1-\varepsilon)\) for \(S\) is asymptotic to \(tI(t)/(2\pi^2)\). The same main term applies to \(\#\{\lambda>\varepsilon\}-\Tr S\) and \(\Tr S-\#\{\lambda>1-\varepsilon\}\). Uniformly for sufficiently large \(t\), all transition counts are \(O(t(1+I(t)))\).
+\end{theorem}
+\begin{theorem}\label{th:box}
+Let \(A,B\subset[-C,C]^d\) be unions of a fixed bounded number of axis-parallel boxes, possibly moving with \(c\). Let \(A_{j,u}, B_{j,v}\) be their one-dimensional sections in direction \(j\) and put
+\[
+ \mathcal I_c(t)=\sum_{j=1}^d\int\!\!\int I_{c A_{j,u},B_{j,v}}(t)\,du\,dv.
+\]
+For \(t\to\infty\), \(t=o(c)\) and \(\mathcal I_c(t)\to\infty\), the two half-counts for the concentration operator on \(cA,B\) are each asymptotic to \(c^{d-1}t\mathcal I_c(t)/(2\pi^2)\). Uniformly for sufficiently large \(t\le c\), they are \(O(c^{d-1}t(1+\mathcal I_c(t)))\). For fixed sets of positive volume,
+\[
+ \mathcal I_c(t)=W(A,B)\log(c/t)+O_{A,B}(1),
+ \qquad
+ W(A,B)=\int_{\partial A}\!\!\int_{\partial B}
+             |n_x\cdot n_\xi|\,dS_\xi\,dS_x.
+\]
+Here boundaries consist of the essential faces. In particular, with \(L=\log(1/\varepsilon)\to\infty\), \(L=o(c)\), each half-count is asymptotic to
+\(W(A,B)c^{d-1} L\log(c/L)/(4\pi^2)\).
+\end{theorem}
+We use the elementary perturbation rule: if a perturbation is the sum of a rank-\(l\) operator and an operator of norm \(\delta\), the singular-value count at \(\sigma>\delta\) lies between the original counts at \(\sigma+\delta,\sigma-\delta\), minus or plus \(l\), respectively. This follows from the singular-value min--max principle and restriction to the kernel of the rank term.
+
+\section{Confluent Hilbert matrices}
+Let rows and columns range over positive shifted unit lattices in \([a,b]\), with \(a\) bounded away from zero; each point has jets of orders \(0,\ldots,K-1\). Put
+\[
+ M_{(x,i),(y,j)}=[u^iv^j](x+y+u+v)^{-1}.
+\]
+\begin{lemma}\label{lem:hilbert}
+If \(d_0=t/K\to\infty\), \(D=\max(a,d_0)\) and \(L_0=\log(b/D)\to\infty\), then \(N_t(M)\sim tL_0/\pi^2\). The upper bound \(O(t(1+(L_0)_+))\) is uniform when \(d_0\) is sufficiently large. Changing the endpoints on either side by fixed factors does not change the asymptotic.
+\end{lemma}
+\begin{proof}
+Drop the \(O(t)\) rows and columns below \(D\). For fixed \(\eta>0\) and \(h=\pi^2/((1+\eta)t)\), set
+\[
+ r(X)=\prod_{jh\in[\log D-\sqrt{L_0},\,\log b+\sqrt{L_0}]}
+                  \frac{X-e^{jh}}{X+e^{jh}}.
+\]
+Telescoping the product expresses \((1-r(X)r(Y))/(X+Y)\) as a sum of as many separated terms as factors: the single-factor numerator divided by \(X+Y\) is \(2q/((X+q)(Y+q))\). Taking jets preserves this rank bound. For \(|X-x|\le1/4\), \(|\arg X|=O(D^{-1})\). Let \(g_\theta(v)=-\log|\tanh((v+i\theta)/2)|\). For small \(\theta\) this is nonnegative and decreases in \(|v|\) and \(|\theta|\), and its real-axis integral is \(\pi^2/2\), by expanding as \(2\sum_{k\ {\rm odd}}e^{-k|v|}/k\). Monotone comparison of the lattice sum with the integral omits at most a central interval of width \(O(h)\) and tails \(|v|>\sqrt{L_0}-O(1)\). Uniformly for the possible centre shifts, the product of two \(r\)'s is thus bounded by \(\exp(-(1+\eta/2)t)\) for large parameters. Cauchy estimates for jets give an entry error \(\exp(CK-(1+\eta/2)t)/(x+y)\). For a shifted unit lattice, \(\sum_y (x+y)^{-1}y^{-1/2}\le Cx^{-1/2}\); its transpose version gives the Schur bound, with the extra factor \(K\) absorbed since \(K=o(t)\). This proves the leading upper bound. For a bounded log length, extend the product a sufficiently large fixed distance at each end and increase its density by a fixed factor; the same estimate gives rank \(O(t(1+(L_0)_+))\). If \(b<D\), use the row count directly. The same Cauchy and Schur arguments on fixed small circles yield \(\|M\|\le e^{CK}\).
+
+For the lower bound take \(h=\pi^2/t\). Choose \(m=t(L_0-O(1))/\pi^2+O(1)\) log centres \(q_i\) spaced by \(h\) between \(\log(C_0D)\) and \(\log(b/2)\), with \(C_0\) fixed and large. In each lattice separately, if \(he^{q_i}\ge100\) use the normalized sum of zero-order rows at \(|\log x-q_i|\le h/8\); their number is comparable to \(he^{q_i}\). Otherwise round to the nearest lattice point in log distance, using consecutive jet orders when a point is repeated. The log width of a rounding cell is \(O(1/x)<Kh/2\) by the choice of \(C_0\), so no repetition needs more than \(K\) orders. The averaging intervals are disjoint, including from neighbouring rounded cells at the change of rule. Both sets of compression vectors are orthonormal. Actual log locations \(s_i,r_i\) satisfy \(|s_i-q_i|,|r_i-q_i|\le AKh\).
+
+In the determinant of this compression, every term of the averaging expansion has the same positive sign in increasing lattice order. The Cauchy formula yields
+\(\prod_{i<j}(x_j-x_i)(y_j-y_i)/\prod_{i,j}(x_i+y_j)\); on confluence the intra-group Vandermonde factors are removed, leaving the same formula with those factors replaced by one. This is the jet formula by Taylor expansion, including the factorial normalization in Taylor coefficients. The ordinary formula follows by clearing denominators, using alternation and the total degrees, and identifying the constant by the residue at \(x_m=-y_m\). The averaging normalization contributes the square root of the number of choices on each averaged side. Thus, including both sides, each diagonal factor contributes at least \(c_0h\): in the averaged regime use \(e^{-q_i}(he^{q_i})\), and in the rounded regime use \(e^{-q_i}>h/100\). The off-diagonal factor for \(i<j\) is exactly
+\[
+ \frac{F(s_i,s_j)F(r_i,r_j)}
+ {(1+e^{r_i-s_j})(1+e^{s_i-r_j})},\qquad
+ F(u,v)=\begin{cases}1-e^{u-v},&u<v,\\e^{-v},&u=v.\end{cases}
+\]
+For \(k=j-i>BK\), with \(B>2A+2\), this is at least \(\tanh^2((k-BK)h/2)\). The summed negative log in this regime is at most \(2m\sum_{\ell\ge1} g_0(\ell h)\le m\pi^2/(2h)=mt/2\). For \(k\le BK\), distinct locations have log separation at least \(3kh/8\): rounding centres lie within half the log gap towards the next site on either side, and averaging shifts are at most \(h/8\). For repeated locations the rounding-cell width is \(O(e^{-v})\) and at least \(kh\). It follows that \(F\ge c_0kh\) in the short regime, where denominators are bounded. The total short loss is \(O(mK(1+\log(t/K)))=o(mt)\); the diagonal loss \(O(m\log t)\) is also \(o(mt)\). Since a compressed determinant is bounded by the first \(m\) singular values' product,
+\[
+ \sum_{j\le m}-\log s_j(M)\le mt/2+o(mt).
+\]
+Truncation of negative log values at zero costs at most \(O(mK)\). The layer-cake identity yields \(\int_0^1\min(1,N_{ut}(M)/m)\,du\ge 1/2-o(1)\). For fixed \(0<u\le1\), the upper bound just proved gives upper limit at most \(u\) for the integrand, since the logarithmic width changes by \(O_u(1)\). If \(N_t/m\le1-\delta\) along a subsequence, monotonicity bounds the integral's upper limit by \(\int_0^1\min(u,1-\delta)\,du=(1-\delta^2)/2\), a contradiction. Rectangles with bounded endpoint ratios are squeezed between square compressions with log widths differing by \(O(1)\).
+\end{proof}
+
+\section{Hermite-mask application}
+For \(n=2R\) set \(z_j(a)=e^{2\pi i(j+a)/n}\), \(a=0,1/2\), and let \(A_a\) take the coefficients of a polynomial of degree \(<nK\) to its jets \([y^r]f(z_j(a)(1+y/n))\), \(0\le r<K\). Give both spaces their Euclidean norms. Write \(P\) for the first \(R\) sites' coordinate projection and \(M_a=A_a^{-1}PA_a\).
+\begin{theorem}\label{th:mask}
+If \(d_0=t/K\to\infty\) and \(d_0=o(R)\), the counts for \((1-P)A_{1/2}A_0^{-1}P\) and \(M_{1/2}-M_0\) are asymptotic, respectively, to \(2t\log(R/d_0)/\pi^2\) and \(4t\log(R/d_0)/\pi^2\).
+\end{theorem}
+\begin{proof}
+A unitary transform in \(j\) reduces \(A_a/\sqrt n\), up to unit phases, to blocks with entries \(p_r(q)=n^{-r}\binom{b+nq}r\), \(0\le q,r<K\), \(0\le b<n\). Their entries are bounded by \(e^K\). In the inverse, the coefficient of \(p_r\) in the Lagrange polynomial \(\ell_q\) for integer nodes \(0,\ldots,K-1\) is \(n^r\Delta_{1/n}^r\ell_q(-b/n)\). The finite-difference integral formula and Cauchy's estimate on circles of radius \(K\) bound it by
+\(r!K^{-r}(3K)^{K-1}/(q!(K-1-q)!)\le e^{CK}\).
+This gives condition number \(e^{O(K)}\) uniformly in \(n\).
+
+For inversion, divide each local datum by \(T(X)=(X^n-e^{2\pi ia})^K\), retain the principal part of its Laurent expansion at its node, sum these parts and multiply by \(T\). The output has the prescribed jets and degree below \(nK\), which proves the formula. This is the uniform-depth specialization of the circle interpolation construction in \cite{SAC}. The regularized factors \((((1+y/n)^n-1)/y)^{-K}\) at an input site and \((-(1+y/n)^n-1)^K\) at a half-shifted output site, together with their inverses, have truncated coefficient norm \(e^{O(K)}\) by Cauchy estimates on a sufficiently small fixed circle. The off-diagonal kernel is therefore, up to invertible factors of condition \(e^{O(K)}\), the jet kernel of
+\[
+ \frac{z/n}{w(1+v/n)-z(1+u/n)}.
+\]
+Indeed expanding in \(u\) gives coefficient \((n(w(1+v/n)/z-1))^{-r-1}\). Make the analytic substitutions \(1+u/n=e^{2\pi iU/n}\), \(1+v/n=e^{2\pi iV/n}\); the triangular transforms, inverses and the separated factors have norms \(e^{O(K)}\) on fixed small circles. It remains to consider the jets of \(G_n(s)=[n(e^{2\pi is/n}-1)]^{-1}\), with \(s\) a site difference plus shift and \(V-U\).
+
+Near either of the two boundaries take windows of size \(n/16\), placing the cut between nodes of both grids and at distance at least \(1/4\) from each. The corner kernels have \(s=\pm(x+y)\) plus the signed jet variables. On \(|s|\le n/2\), \(G_n(s)-(2\pi is)^{-1}\) is analytic and bounded by \(C/n\). Taylor truncation to degree \(l\) on the corner gives error \(O(2^{-l}/n)\), and rank at most \(l+1\), including jets, since the polynomial is in a sum or difference of two variables. The rest has fixed finitely many rectangles at distance comparable to \(n\) from all poles, refined into fixed smaller rectangles where the same estimate follows by Taylor expansion. Cauchy estimates in jet variables and the matrix size give error \(O(Ke^{CK}2^{-l})\). With \(l=C't\) this is negligible, and the two corner counts follow from Lemma~\ref{lem:hilbert}. The log spectral shift \(O(K)\) from the basis changes does not change the main term. Finally, with \(U=A_{1/2}A_0^{-1}\) one has \(A_{1/2}(M_{1/2}-M_0)A_0^{-1}=PU-UP\). Its two off-diagonal blocks each have the same asymptotic by the preceding argument. This completes the proof.
+\end{proof}
+
+
+\section{Separated frequencies}
+\begin{lemma}\label{lem:phase}
+Let \(x,y\) range over the same shifted unit lattice in \([a,b]\). Let \(p\) be bounded, \(c_0\le |c_j|\le C_0\), and let the distinct circle frequencies \(\theta_j\) be separated by \(\Delta\). If \(a\ge C_*t\), \(a\Delta\ge C_*t\), and \(b/a\to\infty\), then
+\[
+ N_t\left(\left[\sum_{j=1}^p
+     c_j e^{2\pi i\theta_j(x+y)}/(x+y)\right]_{x,y}\right)
+       \sim \frac{pt}{\pi^2}\log(b/a).
+\]
+Here \(t\to\infty\) and \(C_*\) is a sufficiently large absolute constant; for \(p=1\) take \(\Delta=1\). For bounded \(b/a\) the count is \(O(t)\).
+\end{lemma}
+\begin{proof}
+Approximating each summand at norm error \(e^{-t}/p\) gives the upper bound by Lemma~\ref{lem:hilbert}. For the lower bound choose \(J=\lceil A/\Delta\rceil\), \(l=\lceil C_1t\rceil\),
+\[
+ U_J(z)=J^{-1}\sum_{k=0}^{J-1}e^{2\pi ikz},\qquad
+ W(z)=\frac{(U_J(z)U_J(-z))^l}{\int_0^1|U_J(v)|^{2l}\,dv}.
+\]
+Here \(A,C_1\) are sufficiently large fixed constants. The denominator is at least \(c/(J\sqrt l)\), by expanding the average about zero on an interval of radius \(c/(J\sqrt l)\). The geometric sum gives
+\(|U_J(\pm z)|\le C/(J\|\Re z\|_{\R/\mathbb Z})\) on \(|\Im z|\le1/J\). Integrating this bound raised to \(2l\) horizontally outside \(\|\Re z\|<\Delta/4\) gives \(O(e^{-6t})\): after the substitution \(s=J\|\Re z\|\) the prefactor is \(O(\sqrt l)\) and the lower limit is at least \(A/4\). Let \(f_j(z)\) be the convolution of \(W(z)\) with the indicator of the interval of radius \(\Delta/4\) around \(\theta_j\). The filters are in \([0,1]\) on the real axis, and the full circle convolution equals one even on parallel complex lines. Thus for \(0\le u\le10t/a\),
+\[
+ |f_i(\theta_j+iu/(2\pi))-\mathbf1_{i=j}|\le C e^{-6t}.
+\]
+Their degree is \(w=l(J-1)\le a/4\) and \(10t/(2\pi a)\le1/J\) by increasing \(C_*\). For all \(u\ge0\), \(|f_j(\theta+iu/(2\pi))|\le e^{wu}\): multiply the Laurent polynomial by the \(w\)-th power of the disk variable and use the maximum principle.
+
+Let \(L_i\) apply the shifts with the Laurent coefficients of \(f_i\), with outputs restricted to \([2a,b/2]\). Each norm is at most one by zero extension and the unitary Fourier transform on the lattice. The vertical stack \(L\) has norm at most \(\sqrt p\). In the \((i,j)\) block of \(LFL^{\mathsf T}\) (transpose, not adjoint), apply
+\[
+ e^{2\pi i\theta(x+y)}/(x+y)
+     =\int_0^\infty e^{(2\pi i\theta-u)(x+y)}\,du.
+\]
+The shifts simply insert the product \(f_i(\theta+iu/(2\pi))f_j(\theta+iu/(2\pi))\). For \(u\le10t/a\) use the displayed estimate; for larger \(u\), use \(x+y\ge4a\) and \(2w\le a/2\). The error in either case is \(C e^{-6t}/(x+y)\), with Schur norm \(O(e^{-6t})\). Thus \(LFL^{\mathsf T}\) agrees, up to this error, with the direct sum of the \(p\) individual modulated Hilbert blocks on the shorter interval. Now use \(s_k(LFL^{\mathsf T})\le p s_k(F)\) and Lemma~\ref{lem:hilbert}.
+\end{proof}
+
+\section{Moving endpoints on a cyclic grid}
+We prove the cyclic version of Theorem~\ref{th:one}. For each frequency endpoint attach its alternating start/end sign \(\sigma_\theta\). For distinct sites \(x,y\),
+\[
+ Q(x,y)=\frac{\sum_\theta \sigma_\theta e^{2\pi i\theta(x-y)}}
+                    {N(1-e^{2\pi i(x-y)/N})}.
+ \tag{1}\label{eq:cyclic}
+\]
+Changing the Fourier sign conjugates the formula and has no spectral effect. All numerator exponentials are separated diagonal unitary factors in approximation estimates.
+
+Let \(\rho(x)\) be the circle distance from a time site to the nearest endpoint. Opposite time colours satisfy \(d_N(x,y)\ge\rho(x)+\rho(y)\), since a shortest connecting arc crosses an endpoint. Cut the log scale at \(t,N\), and at all intermediate time gaps and numbers \(t/g\) for frequency gaps \(g\). There are boundedly many cuts. On each interval \((L,U)\) between cuts, \(\nu_T(r),\nu_F(t/r)\) are constant (\(\alpha,\beta\), say), and the contribution to \(I(t)\) is \(\alpha\beta\log(U/L)\). Outside \([t,N]\) the cyclic integral vanishes.
+
+We justify precisely the approximation type used across the cuts. Rows or columns with \(\rho<t\) number \(O(t)\). In each fixed-ratio strip \([L/C_2,C_2L]\) about a cut, split the sites on that side into a bounded number (depending on \(C_2\)) of short intervals with length much smaller than \(L/C_2\). Take a site \(z\) as centre in each occupied interval. An opposite-colour site \(y\) is at distance \(D_y=d_N(z,y)\ge L/C_2\). The reciprocal denominator in \eqref{eq:cyclic} is bounded by \(C/D_y\) throughout the complex \(D_y/2\)-disk around \(z\); this follows from the simple poles spaced by \(N\), after scaling by \(N\). Truncating the Taylor series at \(C_3t\) gives rank \(O(t)\) for each interval, and entry error \(Ce^{-5t}/D_y\). The squared sum is bounded by \(Ce^{-10t} L\sum_{j\gtrsim L/C_2}j^{-2}\). The same argument works on each entire scale interval with bounded \(U/L\).
+
+Remaining rectangles connecting distinct scale bands have a cut \(U\) with one side within \(U/C_2\) of the endpoints and the other at distance at least \(C_2U\) from the endpoints. Use the same Taylor argument centred on short intervals of the small side. For a scale interval \((L,U)\), the time clusters of endpoints joined by gaps \(\le L\) have width at most \(2m_0 L\), where \(m_0\) bounds the interval count, and different clusters are separated by gaps \(\ge U\). A cluster that wraps around with no separating gap can occur only when \(N\le2m_0L\), already a bounded-width case. Choose a representative endpoint in each cluster. Keep equal wings, at distances \(a=C_2L\) through \(b=U/C_2\) on both sides of the representative. Differences from the \(\rho\)-partition lie in fixed-ratio boundary strips, just estimated. Cross-cluster rectangles at this scale satisfy the same Taylor estimate with separation \(\gtrsim U\). The two exterior wings of an even cluster have the same colour, while those of an odd cluster have opposite colours. Thus what remains of \(H\) is a direct sum \(H_0\) of \(\alpha\) square odd-cluster blocks per scale, retaining the \emph{original} entries of \(Q\). The discarded terms in total have rank \(O(t)\) plus norm \(O(e^{-4t})\), since there are only boundedly many intervals and rectangles.
+
+Within a retained block the site difference is \(\pm(x+y)\) in distance order. Since \(2b\le2N/C_2\), replace its reciprocal denominator by \(\mp(2\pi i(x+y))^{-1}\), with rank \(O(t)\) and norm \(O(e^{-4t})\) error, by the regular Taylor expansion as in Theorem~\ref{th:mask}. A frequency cluster connected by gaps at most \(t/U\) has all frequencies within \(2m_0t/U\) of its representative \(\theta_0\) modulo the circle. For the signed difference \(\delta\) from this representative,
+\[
+ e^{\pm2\pi i\theta_0(x+y)}
+     \frac{e^{\pm2\pi i\delta(x+y)}-1}{x+y}
+\]
+is a separated rank-\(O(t)\) polynomial up to error \(O(e^{-5t}/(x+y))\), by truncating the exponential at \(C_4t\), since \(|\delta|(x+y)=O(t)\), and the constant term cancels. Use the Schur bound for the error. The sum of endpoint signs is zero for even clusters and \(\pm1\) for odd clusters; the remaining \(\beta\) representatives are at circle distances \(\ge t/L\), with \(a(t/L)=C_2t\). Lemma~\ref{lem:phase} now gives the block count for each divergent scale width, with \(\log(b/a)=\log(U/L)-O(1)\). Bounded scale widths contribute \(O(t)\) instead. Apply the perturbation rule and sum. To justify uniform little-oh along a moving sequence, extract from every subsequence a further subsequence on which each of the boundedly many log widths is either bounded or tends to infinity. This proves the claimed transition sum and uniform upper bound. The same argument holds for a fixed bounded change of \(t\).
+
+\section{Separating the two halves}
+Set \(C=PQP|_{\operatorname{im}P}\), \(D=(1-P)Q(1-P)|_{\ker P}\). From \(Q^2=Q\) we have \(H^*H=C(1-C)\) and \(DH=H(1-C)\). For the left and right singular projections \(E_L,E_R\) of \(H\) above \(e^{-t}\), put \(M=N_t(H)\). The polar correspondence gives
+\(\Tr(CE_R)+\Tr(DE_L)=M\).
+For the unaltered square blocks \(H_0\) above, the left singular projections are conjugates of the right projections, since each block is complex symmetric in distance order. The two within-wing compressions of \(Q\) are also conjugate because the site differences reverse sign. Off-rectangle terms do not contribute to these traces. Hence \(\Tr(CE_R^0)=\Tr(DE_L^0)\), with the superscript denoting the same threshold for \(H_0\).
+
+Here is the needed comparison in trace norm. Write \(H-H_0=R+E\) with \(\rank R=O(t)\), \(\|E\|\le e^{-3t}\). A vector \(v\in\operatorname{im}E_R\) has the unique representation \(v=H^*u\) in \(\operatorname{im}E_L\), \(\|u\|\le e^t\|v\|\). Impose \(R^*u=0\) at codimension \(O(t)\), and lower the threshold for the right projection \(J_0\) of \(H_0\) to \(e^{-t-\sqrt t}\). On that subspace
+\[
+ \|(1-J_0)v\|\le(e^{-\sqrt t}+e^{-2t})\|v\|.
+\]
+By the perturbation rule and the count for \(H\), \(J_0,E_R^0\) have ranks \(M+o(M)\): here \(I(s)-I(t)=O(|\log(s/t)|)\), as follows by translating the finitely many frequency steps on the log axis. Hence \(\Tr((1-J_0)E_R)=o(M)\). The formula for the squared Hilbert--Schmidt norm of a difference of projections, followed by the bound \(O(M)\) on its rank, yields \(\|J_0-E_R\|_1=o(M)\). Since \(E_R^0\le J_0\), the same holds with \(E_R^0\); use adjoints for the left side. It follows that \(\Tr(CE_R)=M/2+o(M)\).
+
+By layer cake,
+\[
+ V=\Tr(C(1-C))=2\int_0^\infty e^{-2u}N_u(H)\,du
+             =O(1+I(t)+\log t)=o(M).
+\]
+The uniform count and log-Lipschitz estimate give the integral bound on \(u\ge t_0\); below \(t_0\) use monotonicity. Now \(|\lambda-\mathbf1_{\lambda>1/2}|\le2\lambda(1-\lambda)\), so the upper half-count differs from \(\Tr(CE_R)\) by \(O(V)\), and the midpoint has multiplicity \(O(V)\). Each outer threshold has multiplicity \(o(M)\) by taking the difference between the counts at \(t+1,t-1\). The same trace comparison on the full space gives \(\#\{\lambda>1/2\}=\Tr C+O(V)\), yielding the asserted trace offsets.
+
+For the line, approximate each fixed pair with a cyclic grid \(N=q^2\), putting the intervals in the middle of circles of physical length \(q\) and rounding both meshes at step \(1/q\). Time conversion multiplies grid distances by \(q\), and frequency conversion divides by \(q\), leaving \(I\) unchanged apart from endpoint rounding. The new wrap-around gaps are larger than all others and do not change odd counts. The movement of finitely many log steps gives convergence of \(I_q(t)\) at every fixed \(t\). The restricted Fourier matrix has entries \(q^{-1}e^{-2\pi i(j/q)(k/q)}\) in normalized cell bases. Its corresponding piecewise constant kernel has amplitude one on occupied time--frequency cells and converges in \(L^2\) to \(1_F(\xi)e^{-2\pi i x\xi}1_T(x)\), since all domains are bounded for the fixed pair. The matrix products converge in trace norm by \(\|A_q^*A_q-A^*A\|_1\le(\|A_q\|_2+\|A\|_2)\|A_q-A\|_2\), with 2 denoting Hilbert--Schmidt norm. For moving pairs select \(q\) at each step so that the errors in \(I_q(t),I_q(t\pm1)\) and trace are \(o(1)\), and the eigenvalue errors are \(o(e^{-2t})\). The counts at the outer thresholds are squeezed by \(t\pm1\). The error from the middle threshold is \(O(V)\), since eigenvalues near \(1/2\) contribute a uniformly positive amount to \(V\). Trace-norm convergence also transfers \(V\). This proves Theorem~\ref{th:one}.
+
+
+\section{Non-product box unions}
+We prove Theorem~\ref{th:box}. Let \(R=t(1+\log(c/t))\). In each coordinate partition time and frequency at the finitely many distinct endpoint values into bounded elementary intervals \(I_i\) and \(J_k\). Empty intervals can be discarded. In the time direct sum of \(L^2(cI_i)\), write \(P_i\) for its summand projections and \(Q_k\) for compression of the frequency projection onto \(J_k\). Put \(\eta=e^{-20t}\), and let \(G_{ik}\) denote the spectral subspace of \(P_i Q_kP_i\) for eigenvalues \(>1-\eta\). The uniform part of Theorem~\ref{th:one}, with parameter \(10t+O(1)\), gives
+\[
+ \dim G_{ik}=c|I_i||J_k|+O(R),\qquad
+ \#\{\eta<\lambda(P_iQ_kP_i)\le1-\eta\}=O(R).
+ \tag{2}\label{eq:dim}
+\]
+Indeed the product of the fixed endpoint bounds and the log of the ratio of the largest permitted scale \(O(c)\) to the smallest scale \(\gtrsim t\) bounds \(I\) uniformly; bounded or empty scale ranges contribute \(O(t)\). The middle count differs from the trace by \(O(1+\log c)=O(R)\) by the layer-cake bound of the previous section, and moving a little past an endpoint threshold controls its multiplicity. These bounds are independent of lower bounds for cell lengths.
+
+For fixed \(i\), vectors in distinct \(G_{ik}\) have inner-product bound \(O(\sqrt\eta)\) in operator norm: extending to the line, each differs by at most \(\sqrt\eta\) times its norm from its projection into the appropriate one of the mutually orthogonal bands. The sum map \(U_i\) from their external orthogonal sum satisfies \(\|U_i^*U_i-1\|=O(\sqrt\eta)\). Replace it by \(U_i(U_i^*U_i)^{-1/2}\), producing orthogonal spaces \(\widetilde G_{ik}\) that collectively span the same space, at a change \(O(\sqrt\eta)\) to the map. On \(\widetilde G_{ik}\), \(Q_l\) differs by \(O(\sqrt\eta)\) from \(\mathbf1_{l=k}\) times the identity, including the component in other cells.
+
+Let \(Z_i\) be the complement to the sum of the \(\widetilde G_{ik}\) inside the span of the spectral spaces for \(\lambda(P_iQ_kP_i)>\eta\) over all \(k\). Let \(D_i\) be the orthogonal complement to that span in \(L^2(cI_i)\). By \eqref{eq:dim}, \(\dim Z_i=O(R)\). The original band projection has norm at most \(\sqrt\eta\) on \(D_i\), by its squared norm as a quadratic form of \(P_iQ_kP_i\). Thus, letting \(Z=\bigoplus_i Z_i\),
+\[
+ \widehat Q_k=\sum_i P_{\widetilde G_{ik}}+P_Z Q_kP_Z
+ \quad\hbox{satisfies}\quad \|Q_k-\widehat Q_k\|=O(\sqrt\eta).
+\]
+Indeed, all terms with an input outside \(Z\) have the preceding estimates, and the off-diagonal terms with an output outside \(Z\) follow by taking adjoints. The number of blocks is bounded. The time projections preserve the decomposition exactly.
+
+The time region \(cA\) is a union of the product time cells, and \(B\) a union of product frequency cells. The corresponding projections are sums of their respective tensor product operators. Substitute \(\widehat Q_k\) throughout; the operator changes by \(O(e^{-10t})\) by telescoping products. This substituted operator is a positive contraction: in each coordinate the \(\widehat Q_k\) are positive and their sum is at most the identity, which follows directly from the orthogonal \(\widetilde G\) blocks and the compression on \(Z\); summing a subset of the product cells preserves these bounds. Each block with a \(D_i\) in any factor is zero. Blocks consisting entirely of \(\widetilde G_{ik}\) have eigenvalues zero or one. Blocks with two or more \(Z\)-directions have total dimension
+\[
+ O(R^2c^{d-2})=O(c^{d-1}t),
+\]
+and this is \(o(c^{d-1}t)\) when \(t=o(c)\), since \(R^2/(ct)=(t/c)(1+\log(c/t))^2\).
+
+For a block with precisely one \(Z\)-direction \(j\), the remaining factors fix time and frequency cells \(I',J'\) transverse to \(j\), with multiplicity \(c^{d-1}|I'||J'|+O(Rc^{d-2})\) by \eqref{eq:dim}. The remaining operator is exactly the \(Z\)-block of the substituted concentration operator for the one-dimensional section pair \(cA_{j,u},B_{j,v}\) on those cells. This is because the fixed transverse time and band indices select precisely the product boxes containing the transverse cells. In the full substituted one-dimensional operator the other blocks are zero or one. The count in its \(Z\)-block is therefore squeezed by the counts for the true section pair, with thresholds moved by \(O(e^{-10t})\). The global substitution error allows the same squeeze with enlarged constants. For the centre use the variance bound \(O(1+I(t)+\log t)\) of the section pair, and for the outer endpoints use \(t\pm1\). The one-dimensional result now gives each divergent section term its asserted coefficient; bounded section terms are \(O(t)\), and all are \(O(R)\). The multiplicity errors contribute \(O(R^2c^{d-2})\). Along subsequences where each of the boundedly many section-pair scale integrals is bounded or divergent, the field of weights \(|I'||J'|\) is bounded and their weighted sum is exactly \(\mathcal I_c(t)\). Thus \(\mathcal I_c(t)\to\infty\) absorbs all \(O(c^{d-1}t)\) terms and weighted relative errors, proving the asymptotic. The same decomposition and uniform one-dimensional estimate give the claimed bound without a divergence condition.
+
+For fixed boxes, every nonempty section pair has fully separated endpoints throughout a log interval of width \(\log(c/t)+O(1)\), and only a bounded log width can contribute outside it. The directional section integral of the product of the two original endpoint counts equals the product of the areas of the corresponding parallel face sets. Summing directions gives \(W(A,B)\). This proves the fixed-set formula and the theorem. Null faces do not affect the result. Simultaneously replacing \(A,B\) by \(LA,L^{-\mathsf T}B\) for an invertible linear map \(L\) preserves the spectrum by unitary change of variables.
+
+\subsection{An example with both kinds of merger}
+Take two time intervals of length \(c\) with gap \(c^\alpha\), and two frequency intervals of length one with gap \(c^{-\beta}\), where \(0<\alpha<1\), \(\beta>0\). Set \(t=c^\gamma\), \(0<\gamma<1\). For \(t<r<c\), the endpoint counts are \(2+2\mathbf1_{r<c^\alpha}\) and \(2+2\mathbf1_{r>c^{\gamma+\beta}}\), and their product vanishes outside that range. Hence
+\[
+ \frac{I(t)}{4\log c}
+ =1-\gamma+(\alpha-\gamma)_+
+       +(1-\gamma-\beta)_++(\alpha-\gamma-\beta)_+ .
+\]
+For \((\alpha,\beta,\gamma)=(2/3,1/3,1/6)\), the value is \(I(t)=8\log c\), versus an extrapolated \((40/3)\log c\) if all sixteen endpoint pairs were counted independently at every scale. Thus the ratio is \(3/5\), and the last, mixed term cannot be obtained by independent time and frequency corrections.
+
+\section{Bernoulli count and its tails}
+Write \(B_*=1\) and \(J=I\) in dimension one, and \(B_*=c^{d-1}\), \(J=\mathcal I_c\) for box unions. Let \(X\) be the sum of independent Bernoulli variables with parameters the eigenvalues of \(S\), with \(\mu=\Tr S\). The sum is almost surely finite by summability. Its generating function is \(\det(1+(z-1)S)\) by the eigenvalue product. This also treats a determinantal point-process count with this kernel: integration of its local correlation functions gives the Fredholm coefficients; the positive-semidefinite Hadamard inequality and finite trace justify absolute convergence.
+\begin{theorem}\label{th:tail}
+Let \(h=k/B_*\), \(J(h)\to\infty\), and \(h/J(h)\to\infty\). If \(m_\pm\) are integers at distance at most one from \(\mu\pm k\), then
+\[
+ -\log\Pr(X=m_\pm)\sim-\log\Pr(\pm(X-m_\pm)\ge0)
+              \sim\frac{2\pi^2k^2}{B_*J(h)} .
+\]
+\end{theorem}
+\begin{proof}
+The function \(J\) is uniformly Lipschitz in log scale by the finitely many steps and the bounded transverse integration volume. For boxes \(J(h)\to\infty\) also implies \(h=o(c)\) by the bounded log width when \(h/c\) is bounded below. Let \(A_\pm(u)\) be the number of non-deterministic bits in the indicated direction (\(+\) for \(\lambda\le1/2\), \(-\) otherwise) whose absolute log odds are at most \(u\). The threshold corresponding to \(u\) is \(\log(2\cosh(u/2))\), so the uniform upper bounds give
+\[
+ A_\pm(u)\le C B_*(1+u)
+       \bigl(1+J(h)+|\log((1+u)/h)|\bigr).
+ \tag{3}\label{eq:odds}
+\]
+For bounded \(u\) increase the threshold to a suitable fixed constant; one may also increase it by a fixed constant to count endpoint equality. For boxes this proves \eqref{eq:odds} up to \(u=c\) for all large \(c\). For \(u>c\) a crude bound \(C(c+u)^d\) suffices: truncate the Fourier kernel in each coordinate at degree \(C'(c+u)\). Since the phase products are \(O(c)\), the factorial bound gives a uniform error \(O(e^{-3(c+u)})\); the polynomial rank is \(O((c+u)^d)\), and the Hilbert--Schmidt kernel error also bounds the operator error. Use the singular-value threshold for the square root of the concentration eigenvalues.
+
+Summing \eqref{eq:odds} on unit \(u\)-intervals with an exponential weight gives \(V=\sum\lambda(1-\lambda)=O(B_*(1+J(h)+\log h))=o(k)\). The most probable bit configuration sets the \(\lambda>1/2\) bits to one, and its sum \(n_0\) obeys \(|n_0-\mu|\le2V\). That configuration has probability at least \(\exp(-O(V))\). Flipping a bit of absolute log odds \(u_j\) changes its probability by factor \(e^{-u_j}\). Let \(z=4\pi^2h/J(h)\to\infty\). For any fixed \(s>0\), the threshold is \(\log(2\cosh(sz/2))=sz/2+o(1)\) and \(J(sz/2)\sim J(h)\) by log-Lipschitz continuity. The two half-count asymptotics give \(A_\pm(sz)/k\to s\). In particular there are enough bits on either side to attain \(m_\pm\). Flipping the \(m=|m_\pm-n_0|\sim k\) cheapest bits costs
+\(\int_0^\infty(m-A_\pm(u))_+\,du\sim kz/2\):
+rescale \(u=sz\), apply bounded convergence up to \(s=2\), and note that the integrand vanishes thereafter for large parameters. This proves the lower probability bound, including for the point probability.
+
+For the opposite bound, a point or tail event in the chosen direction requires at least \(m\) flips in that direction, regardless of other flips. The generating function bound at \(e^z\) gives log probability at most
+\[
+ -mz+\sum_j\log(1+e^{z-u_j})
+ \le -mz+\int_0^z A_\pm(u)\,du+\sum_j e^{-|z-u_j|}.
+\]
+The integral is \(kz/2+o(kz)\) by the same rescaling. For \(u_j\le2z\) the residual sum is at most \(A_\pm(2z)=O(k)\). Beyond \(2z\), summing \eqref{eq:odds} over unit intervals gives \(O(B_*e^{-z}(1+z)(1+J(h)+\log h+\log(2+z)))=o(kz)\). Beyond \(c\) in the box case the polynomial count bound is sufficient since \(z=o(c)\). This proves both logarithmic asymptotics.
+\end{proof}
+For the unit-density sine process on an interval of length \(c\), \(I(h)=4\log(c/h)\). For \(\log c\ll k\ll c\), the negative log point and tail probabilities are therefore asymptotic to \(\pi^2 k^2/(2\log(c/k))\). For fixed box unions use the estimate
+\[B_*J(h)\sim c^{d-1}W(A,B)\log(c^d/k).\]
+The hypotheses hold when \(k/(c^{d-1}\log c)\to\infty\) and \(k/c^d\to0\).
+
+\section*{Relation to earlier estimates}
+Fedele's fixed-threshold Hankel spectral density \cite{Fedele} does not give Lemma~\ref{lem:hilbert} at a varying exponentially small singular threshold. In the scalar single-window setting Azimifard \cite[Theorems 1.2 and 1.8]{Azimifard} gives quantitative formulas in narrower head and tail ranges; the exact one-tail tensor block and its consequences are already there (Theorems 1.5 and 1.6). We do not claim to improve their additive errors where the ranges overlap. Gomez--Huber--Mayeli \cite[Theorem 1.5]{GHM} prove effective-boundary upper bounds for multiband prolate matrices with one time interval. The moving-window result here concerns both sides simultaneously and gives an asymptotic constant including a lower bound. The tensor proof retains a common exceptional space per direction before taking section operators, to avoid counting artificial internal faces of a non-product union. The Hermite-mask application uses classical principal-part interpolation as presented in \cite{SAC}. The localized-average construction there also motivates the filters of Lemma~\ref{lem:phase}; no global arithmetic comparison theorem is used. The sine-process example is stated as a consequence of the present analytic result rather than as a priority claim about that special case; see also \cite{HolcombValko}.
+ 
+\begin{thebibliography}{9}
+\bibitem{Fedele} E. Fedele, \emph{The spectral density of Hankel operators with piecewise continuous symbols}, \href{https://arxiv.org/abs/1903.11572v1}{arXiv:1903.11572v1}.
+\bibitem{Azimifard} A. Azimifard, \emph{Uniform sine-kernel determinant asymptotics, tail-side quantiles, and prolate eigenvalue bounds}, \href{https://arxiv.org/abs/2608.15808v2}{arXiv:2608.15808v2}.
+\bibitem{GHM} L. Gomez, H. Huber, and A. Mayeli, \emph{Displacement structure and eigenvalue bounds for multiband prolate matrices}, \href{https://arxiv.org/abs/2610.32082v1}{arXiv:2610.32082v1}.
+\bibitem{SAC} OpenAI, \emph{Synthetic arithmetic cohomology II: Comparison to Galois cohomology}, 25 December 2026, Section 44, \href{https://github.com/openai/math/blob/5fb5af031f96140e0879663415a68e2969072960/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex}{fixed source}.
+\bibitem{HolcombValko} D. Holcomb and B. Valk\'o, \emph{Large deviations for the Sine-\(\beta\) and Sch-\(\tau\) processes}, \href{https://arxiv.org/abs/1311.2981}{arXiv:1311.2981}.
+\end{thebibliography}
+\par\medskip\noindent AI assistance was used.
+\end{document}

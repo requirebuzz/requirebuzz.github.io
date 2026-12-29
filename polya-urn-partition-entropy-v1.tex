@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\codim}{\operatorname{codim}}
+\title{Sharp contraction and the high-entropy limit for partition observations of P\'olya urns}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We analyze relative entropy under weighted collections of partition-sum observations of a P\'olya urn. For every fixed positive parameter vector we characterize when the maximum pair-separation bound is sharp in the Dirichlet limit or uniformly over the number of draws. We also determine the exact limiting contraction coefficient as the input relative entropy diverges, in both the finite and continuous models, and give a logarithmic additive remainder. For pairwise redistribution, the high-entropy coefficient reduces to an explicit minimum over subsets and their partitions. It can differ from the optimum over all input densities.
+\end{abstract}
+
+\section{Statements}
+Let $V=[n]$, $n\ge2$, and fix $\alpha_i>0$, writing $\alpha(S)=\sum_{i\in S}\alpha_i$. Let $P_m$ be the Dirichlet--multinomial law after $m$ draws and $P_\infty$ the Dirichlet law. For any partition $\pi$ of $V$, $T_\pi$ takes block sums, and $P_{m,\pi}=(T_\pi)_*P_m$. Fix nonnegative weights $w_\pi$ on a finite collection of partitions and define
+\[
+ s_{ij}=\sum_{\pi:C_\pi(i)\ne C_\pi(j)}w_\pi,\quad K=\max_{i\ne j}s_{ij}.
+\]
+For a probability law $Q$ absolutely continuous with respect to the reference law, write $D=D(Q\Vert P_m)$ and $D_\pi=D((T_\pi)_*Q\Vert P_{m,\pi})$. Define $L_m=\sup_{0<D<\infty}\sum_\pi w_\pi D_\pi/D$. If $K=0$ all observations have zero relative entropy, so assume $K>0$ when discussing sharpness. Set
+\[
+ B=\max_{\varnothing\ne S\subsetneq V}
+ \frac{\sum_{i\in S}\alpha_i\sum_{\pi:C_\pi(i)\subseteq S}w_\pi}{\alpha(S)}.
+\]
+\begin{theorem}\label{thm:sharp}
+For all $m$ one has $L_m\le K$. The following are equivalent: $B=K$, $L_\infty=K$, and $\sup_{m<\infty}L_m=K$. If $B=K$, then $L_m\to K$. If $B<K$, there is a common positive improvement over $K$, including the continuous law. For each fixed finite $m\ge1$, $L_m=K$ if and only if the positive-weight nontrivial partitions have a common proper nonempty union of blocks.
+\end{theorem}
+
+For nonempty $T\subseteq V$ let $E_T$ be the rational zero-sum space on $T$ and let $S=V\setminus T$. Let $A_\pi:E_T\to E_{\pi|T}$ be the restricted block-sum map and $S_\pi$ the union of blocks not meeting $T$. Write
+\[
+d(T,U)=\alpha(S)+\codim_{E_T}U,\quad
+d_\pi(T,U)=\alpha(S_\pi)+\codim_{E_{\pi|T}}A_\pi U
+\]
+for a rational subspace $U\le E_T$, and set
+\[
+R_*=\max_{\substack{T,U\\d(T,U)>0}}
+ \frac{\sum_\pi w_\pi d_\pi(T,U)}{d(T,U)}.
+\]
+The maximum is over finitely many possible dimension data.
+\begin{theorem}\label{thm:large}
+Uniformly over finite $m$ and the continuous law, one has
+\[
+ \sum_\pi w_\pi D_\pi\le R_*D+O(\log(2+D)).
+\]
+The coefficient $R_*$ is exact as $D\to\infty$ both for finite $m$ allowed to vary and, separately, for $m=\infty$. In particular it is the infimum coefficient in an upper bound with a common additive constant.
+\end{theorem}
+
+\section{The one-step identity and the Dirichlet limit}
+Write $d(f)=f\log f-f+1$. For a one-step law $p$ and a perturbation $q\ll p$, put $r_i=q_i/p_i$ on the support of $p$. For $t>0$ put $u_i=p_i(r_i-t)_+$ and $v_i=p_i(t-r_i)_+$, with totals $U,V'$ and block sums $U_C,V_C$. The usual second-derivative representation of $d$ as a mixture of positive parts gives $D(q\Vert p)=\int \min(U,V')\,dt/t$, since $U-V'=1-t$. On merging a block, the integrand decreases by $\min(U_C,V_C)$. Consequently the defect for the weighted inequality with upper constant $K$ is the integral, against $dt/t$, of
+\[
+ \frac{\sum_{i\ne j}(K-s_{ij})u_iv_j}{M}
+ +\sum_\pi w_\pi\sum_{C\in\pi}\left(\min(U_C,V_C)-\frac{U_CV_C}{M}\right),
+ \qquad M=\max(U,V'),
+ \tag{1}
+\]
+with zero terms when $M=0$. Both quantities are nonnegative. With another convex entropy the same identity holds upon replacing the integration weight by its second derivative.
+
+In the P\'olya process the conditional probability of color $i$ is $(\alpha_i+k_i)/(\alpha(V)+m)$ after observing counts $k$ from $m$ draws. At each step the reference law for the next observed block depends only on the coarse past, not on the precise fine past. For the perturbed law average the conditional next-block distributions over the fine past; Jensen's inequality shows that the coarse-history relative entropy at each step is no larger than the mean fine-past one-step entropy. The chain rule thus gives $\sum w_\pi D_\pi\le KD$ on histories, with defect at least the sum of the fine-past means of (1). The law of counts is
+\[
+P_m(k)=\frac{m!}{(\alpha(V))_m}\prod_i\frac{(\alpha_i)_{k_i}}{k_i!}.
+\]
+Lift $Q$ to histories via the reference conditional order given counts; this preserves total entropy and gives exchangeable coarse histories, for which the relative entropy is itself the count relative entropy. Thus the same inequality and defect statement hold on counts.
+
+Alternatively sample $X\sim P_\infty$ first and then draw independent colors with probabilities $X$. Integration gives the same P\'olya sequence. Under a density $f(X)$, its finite likelihood ratios are conditional expectations of $f$, and those of a coarse sequence predict from $T_\pi X$. Since empirical frequencies recover these variables almost surely, conditional Jensen and martingale convergence show that count relative entropies under this sampling tend monotonically to their continuous counterparts, both before and after every partition. In particular $L_\infty\le\liminf_{m\to\infty}L_m$, and after taking limits the one-step total still bounds each fixed finite segment of the continuous defect.
+
+\section{A boxed entropy inequality for rational maps}
+\begin{lemma}\label{lem:box}
+Let $A_j:E\to E_j$ be rational surjections in fixed finite dimensions $d,d_j$. Suppose a random vector $Z$ takes values in a translate of a fixed lattice in a box of diameter $O(L)$, $L\ge1$. For fixed $v_j,r\ge0$,
+\[
+ \sum_jv_j(d_j\log L-H(A_jZ))-r(d\log L-H(Z))
+ \le \log L\max_{U\le E}\left(\sum_jv_j\codim A_jU-r\codim U\right)+O(1).
+ \tag{2}
+\]
+The maximum is over rational subspaces and the constant is uniform over distributions, translates, and scales.
+\end{lemma}
+\begin{proof}
+For nonnegative $a_j$, first consider the two homogeneous criteria
+\[
+ \sum a_j\dim A_jU\ge\dim U\ (\forall U)
+ \ \Longrightarrow\ \sum a_j H(A_jZ)\ge H(Z),
+\]
+\[
+ \sum a_j\codim A_jU\le\codim U\ (\forall U)
+ \ \Longrightarrow\
+ \sum a_j(d_j\log L-H(A_jZ))\le d\log L-H(Z)+O(1).
+\]
+Both follow by induction in dimension. For each criterion it suffices to treat vertices of its coefficient polyhedron, after omitting trivial outputs: there are finitely many dimension tuples, the first polyhedron is pointed and its nonnegative objective is bounded below, and the second is bounded by $a_j\le1$ from $U=\ker A_j$. A tight nontrivial proper subspace yields the same criterion on the restriction and quotient, since the required inequalities there are obtained directly or by subtracting the tight one. Apply induction to the quotient distribution, then to each conditional fiber, and use the chain rule; conditioning on the input quotient cannot increase entropy relative to conditioning only on the output quotient. Rational restrictions and quotients still have fixed lattices and $O(L)$ diameter in fixed coordinates. If no proper nontrivial subspace is tight, a vertex has at most one positive coefficient, since only one nontrivial dimension constraint remains active. In the first criterion a single map must be injective and its coefficient at least one. In the second the coefficient is at most one, and fiber and image cardinalities are $O(L^{d-d_j})$ and $O(L^{d_j})$; the conclusion follows from the entropy chain rule and these bounds. The zero-coefficient case is immediate.
+
+If $r=0$, use $U=0$ in (2). Otherwise select a maximizing subspace $U$ and divide coefficients by $r$. Comparing to subspaces of $U$ gives the codimension criterion on the restriction. Comparing to superspaces gives the dimension criterion on the quotient. Apply the latter in the quotient and the former on fibers. The constant multiple of $\log L$ remaining from the quotient is exactly the maximum in (2).
+\end{proof}
+
+\section{The high-entropy upper bound}
+Write $b=\lceil\log_2(m+1)\rceil$ and classify each count vector $k$ by the first maximizing coordinate $o$ and the list of binary lengths $r_i=\lceil\log_2(k_i+1)\rceil$, setting $r_o=b$ (a change of bounded length). Let this classification be $Z$. Consecutive numbers $l<h$ in the sorted list $0,b,r_1,\ldots,r_n$ form blocks of binary digits. At one such block put $L=2^{h-l}$, $T=\{i:r_i\ge h\}$ and $S=V\setminus T$. Read blocks in decreasing order, omitting coordinate $o$. Let $Y=(\lfloor k_i/2^l\rfloor\bmod L)_{i\in T\setminus\{o\}}$ and let $P$ denote already-read input digits. The zero-sum space on $T$ is expressed in these coordinates. After omitting the output block containing $o$, $A_\pi Y$ is given by ordinary sums of these digits.
+
+The elementary fixed-shape asymptotic $(a)_k/k!\asymp_a(k+1)^{a-1}$ follows by comparison of the logarithm of the product with the harmonic sum (the second-order remainder is summable). Using the displayed probabilities,
+\[
+ -\log P_m(k)=(n-1)b\log2+\sum_i(\alpha_i-1)(b-r_i)\log 2+O(1).
+\]
+The omitted count is fixed by the total; using the entropy chain rule yields
+\[
+ D+H(Z)=
+ \E\sum_{[l,h)}
+ \big[(\alpha(S)+|T|-1)\log L-H(Y\mid Z,P)\big]+O(1).
+ \tag{3}
+\]
+Here each conditional entropy is evaluated in the indicated conditional distribution before averaging; the blocks and spaces can depend on $Z$.
+
+Each coarse block sum has length within $O_n(1)$ of the maximum length of a constituent. Thus the negative log of its count law has the analogous expression with $\alpha(S_\pi)$ and $k_\pi=\#(\pi|_T)$ (the number of nonempty blocks in the restricted partition). For its entropy, conditional on $Z,P$ the already-read coarse digits $P'$ differ from sums of the already-read fine upper integers only by a carry from below at the cut $h$, with each carry bounded by $n$. The currently read coarse digits $Y'$ differ from $A_\pi Y$ modulo $L$ by bounded carries, and each value of $A_\pi Y$ is less than $nL$. It follows that
+\[
+ H(Y'\mid Z,P')\ge H(Y'\mid Z,P)-H(P'\mid Z,P)
+ \ge H(A_\pi Y\mid Z,P)-O_n(1).
+\]
+This estimate also applies to nonactive blocks, whose output digits can be discarded in a lower bound. The number of intervals is at most $n+1$, independent of $m$. Hence
+\[
+ D_\pi\le
+ \E\sum_{[l,h)}
+ \big[(\alpha(S_\pi)+k_\pi-1)\log L-H(A_\pi Y\mid Z,P)\big]+O(1).
+\]
+Apply Lemma~\ref{lem:box} to each conditional distribution with $r=R_*$. Adding the shape terms makes each maximum nonpositive by the definition of $R_*$; zero denominators have zero numerators. We get $\sum w_\pi D_\pi\le R_*(D+H(Z))+O(1)$. Each conditional $H(Y)$ is at most $(|T|-1)\log L$. Thus (3) bounds $\sum_i\alpha_i\E(b-r_i)$ by $O(1+D+H(Z))$. Entropy of a nonnegative integer with mean $u$ is at most $1+\log(1+u)$ by a geometric-law comparison. Applying this bound to the coordinate deficits and including the finite choice of $o$ yields $H(Z)\le C_0+C_1\log(2+D+H(Z))$, so $H(Z)=O(\log(2+D))$. This proves the uniform upper estimate for finite $m$ and by the sampling limit also for $m=\infty$.
+
+For the matching lower bound fix $T,U$ with positive denominator. For finite $m$ take the counts on $S$ to be zero. Center the counts on $T$ at an integer point within bounded distance of equal proportions, and move uniformly along an integer basis of $U$ with independent integer coefficients in $[-cm,cm]$. Fix $c>0$ small enough that active counts stay a positive fraction of $m$. The input and image entropies are $\dim U\log m+O(1)$ and $\dim A_\pi U\log m+O(1)$. For the latter, the upper bound is lattice count in a box and the lower bound follows by conditioning on all coefficients except those with linearly independent images. The negative log probabilities are $(\alpha(S)+|T|-1)\log m+O(1)$ and $(\alpha(S_\pi)+k_\pi-1)\log m+O(1)$. Their differences give the claimed ratio. For the continuous lower bound, condition $P_\infty$ on the event that all coordinates on $S$ lie in $[\epsilon,2\epsilon]$ and the normalized coordinates on $T$ lie in a fixed interior ball within $O(\epsilon)$ of a translate of $U_\mathbb R$ through its center. The reference probability is comparable to $\epsilon^{d(T,U)}$ by the Dirichlet density and interior tube volume. Its image is contained in an output event of reference probability $O(\epsilon^{d_\pi(T,U)})$, by the same density and volume estimate for coarse coordinates. Entropy of a law supported on that event is at least its negative log reference probability. Taking $\epsilon\downarrow0$ attains $R_*$. An additive-constant estimate at any coefficient greater than $R_*$ follows from the logarithmic error. This proves Theorem~\ref{thm:large}.
+
+\section{The uniform strict-improvement criterion}
+Rescale positive weights to $c_\pi=w_\pi/K$ and discard trivial partitions. Thus the maximum pair separation is one. Below, work in this normalization and let $\beta=B/K$.
+
+\paragraph{A local strictness test.}
+If all $p_i>0$ and the defect (1) vanishes at nonconstant ratios $q_i/p_i$, every retained block must have constant ratio. To prove this, choose a threshold just below the largest ratio and above one. For any mixed block at that threshold, the smaller factor in its product must have the opposite factor equal to the full larger total, by equality in the block contribution of (1). Thus any block containing a maximum and some smaller value must contain all nonmaximal values, including the minimum. The symmetric argument near the minimum shows it must contain every nonminimal value, so would be the whole set. A block containing neither extreme but containing two distinct values is mixed for a threshold between them, different from one, and its necessary saturation would include one extreme, again impossible. The same reasoning applied to the quadratic entropy, with positive affine ratios chosen from any nonconstant vector of mean zero, gives strictness for the quadratic loss. Thus if there is no common proper nonempty union of blocks, for $p_i\ge\eta>0$ the defect is bounded below by a positive multiple of the one-step entropy: away from $q=p$ use compactness, and at $q=p$ use a uniform quadratic Taylor expansion. On each fixed finite horizon the reference predictions have a uniform positive lower bound. Conversely, a density depending only on the count in a common proper nonempty union attains equality, since all retained observations keep it and their weights sum to one by the pair-separation constraint. This proves the fixed-$m$ characterization.
+
+\paragraph{A uniform additive improvement.}
+For $U\le E_T$ of codimension $r>0$, we have
+\[
+ \sum_\pi c_\pi\codim A_\pi U\le r.
+ \tag{4}
+\]
+Indeed, represent $U^\perp$ by $r$ functions on $T$ modulo constants and denote their joint evaluation at $i$ by $v_i\in\Q^r$. Select an affine basis $I$ of $r+1$ evaluation points. Let $r_\pi$ be the dimension spanned by the evaluation differences within blocks. Then $\codim A_\pi U=r-r_\pi$. By affine independence,
+\[
+r_\pi\ \ge\sum_{C\in\pi}(|I\cap C|-1)_+
+ \ \ge\frac{2}{r+1}\sum_{C\in\pi}\binom{|I\cap C|}{2}.
+\]
+Consequently $r-r_\pi$ is bounded by $2/(r+1)$ times the number of separated pairs in $I$; summation proves (4). In the case $T=V$, equality in (4) would force equality for every affine basis and every retained partition. If $r_\pi>0$, the first inequality requires some same-block pair in each basis and the second requires a block containing the entire basis. Because the partition is nontrivial and not all evaluations coincide, some pair across blocks has distinct evaluations and extends to an affine basis, a contradiction. Thus every $r_\pi=0$. A fiber of the evaluation map is then a common nonempty proper union, which implies $\beta=1$. This proves strictness for $T=V$ if $\beta<1$. For proper $T$, $\sum c_\pi\alpha(S_\pi)\le\beta\alpha(S)<\alpha(S)$, so even the nonstrict (4) is enough. Since the possible dimension data are finite, Theorem~\ref{thm:large} proves that if $\beta<1$, some $0<b<1$ and $C<\infty$ satisfy
+\[
+ \sum_\pi c_\pi D_\pi\le bD+C. \tag{5}
+\]
+
+\paragraph{A uniform variance contraction.}
+Let $R_\pi^{(m)}$ be the conditional expectation on block counts, and $R_\pi^{(\infty)}$ that on block masses. If $\beta<1$ then for a fixed $\lambda<1$ and every finite $m$,
+\[
+ \sum_\pi c_\pi\operatorname{Var}(R_\pi^{(m)}h)\le\lambda\operatorname{Var}(h).
+ \tag{6}
+\]
+Indeed $J_mh(x)=\E[h(N)\mid X=x]$ is the restriction to the simplex of a homogeneous polynomial in $x$; coefficient comparison after extending by homogeneity shows $J_m$ is injective. Independence of relative block proportions conditional on block masses (from independent gamma variables) proves $J_mR_\pi^{(m)}=R_\pi^{(\infty)}J_m$ and mean preservation. For a polynomial $g$ let $\ell_{ij}$ be its largest absolute derivative on the simplex in direction $e_i-e_j$. If $i,j$ fall in the same block, the conditional mass average has derivative zero; otherwise the derivative is the average of convex combinations of directions $e_u-e_v$ for $u\in C_\pi(i),v\in C_\pi(j)$, with mean weights $\alpha_u\alpha_v/[\alpha(C_\pi(i))\alpha(C_\pi(j))]$. Thus the derivative vector for $\sum c_\pi R_\pi^{(\infty)}g$ is bounded by a fixed nonnegative matrix $M$ times $\ell$. Its row sums are at most one.
+
+We show that the rows of sum one contain no nonempty closed class. If they did, make a graph with its edges the unordered pairs in a closed class. Every edge has separation one. If a retained partition separates such an edge, the two endpoint blocks are completely joined in this graph by positivity of their transition coefficients. In particular each block is a module: any vertex outside it is adjacent to all or none of it. Restrict to one connected component $C$ containing an edge. A block meeting $C$ but not containing it or disjoint from it lies entirely in $C$, by connectedness and complete joins between separated endpoint blocks. Thus for a proper subset of $C$, statements that a block is contained in this subset are unchanged by restriction. Ignore partitions whose restriction is the whole component.
+
+If the complement graph on $C$ is disconnected, take a complement component $T$ and $S=C\setminus T$. For $i\in S$, a block containing $i$ which meets $T$ must contain all of $T$: otherwise a complement edge within $T$ crosses the block boundary, whereas its outside endpoint is adjacent to $i$, contradicting the module property. Thus the weight of blocks containing $i$ and lying in $S$ is its separation weight from a fixed point of $T$, namely one. If the complement is connected, choose an inclusion-maximal proper nonempty module $S$ of $C$. The union of intersecting modules is a module. If a proper block intersected $S$ and was not contained in it, maximality would force their union to be $C$. Their two differences and intersection are nonempty, and by the module property all three cross joins are simultaneously complete or simultaneously empty. This contradicts connectedness of the graph or its complement. So all retained restricted proper partitions separate $S$ from its complement. An edge leaving $S$ has separation one, showing the weight of blocks wholly inside $S$ for every $i\in S$ is again one. Both cases imply $\beta=1$, a contradiction. The finite substochastic $M$ therefore satisfies $\|M^d\|_\infty<1$ for some fixed integer $d$. The operator $\sum c_\pi R_\pi^{(m)}$ is self-adjoint and positive semidefinite. Transport any nonconstant mean-zero eigenvector by $J_m$: its derivative vector is nonzero, and iteration of the bound shows its eigenvalue is at most $\|M^d\|_\infty^{1/d}$. This proves (6).
+
+\paragraph{Vanishing variation for purported near extremizers.}
+Suppose finite-horizon densities have positive $D$ and retained entropy ratio tending to one. Estimate (5) makes $D$ bounded and the absolute defect tends to zero. Lift the density to the exchangeable histories. Stop before the first step with a reference prediction below $\eta$ in any coordinate, or at the terminal horizon. At each preceding step the local strictness test applies; summation shows the stopped-history relative entropy tends to zero for fixed $\eta$. Hence their total variation tends to zero (e.g. binary coarse graining gives Pinsker's bound). In the infinite reference process the predictions converge almost surely to a strictly positive Dirichlet vector; their infimum over all times and coordinates is strictly positive almost surely. Thus reference early stopping tends uniformly to zero as $\eta\downarrow0$. Compare stopped histories under the two laws, noting that on no early stop they recover the full observations. This proves $\|f-1\|_1\to0$ for the near-extremizing sequence, without assuming $D\to0$.
+
+\paragraph{Small and rare deviations.}
+Write $g_j=R_j^{(m)}f$ and $D_j=\E d(g_j)$ for retained partitions. The entropy variational formula applied to (5) gives for nonnegative output-measurable functions $h_j$
+\[
+ \E\prod_j h_j^{c_j/b}\le e^{C/b}\prod_j(\E h_j)^{c_j/b}.
+ \tag{7}
+\]
+Let $z=\min(D,\|f-1\|_1)\to0$. Choose $b<b'<1$ and small $0<a<1/4$ with $(1-4a)b'/b>1$. Choose $t\downarrow0$, $t\ge z^a$, so the middle band $N=\{t^4<|f-1|\le t\}$ has $D_N=\E[1_Nd(f)]=o(D)$. To see this, use thresholds $t=\exp(-4^k)$: the admissible number tends to infinity, and choosing from its latter half gives disjoint bands and $t\to0$. Let $L=\{|f-1|\le t^4\}$, $H=\{|f-1|>t\}$ and $s=t^2$.
+
+For small outputs put $y_j=(g_j-1)1_{\{|g_j-1|\le s\}}$ and $A=\sum c_j\E y_j^2=O(D)$, by Taylor expansion and entropy monotonicity. The relation $A=\sum c_j\E[y_j R_j(f-1)]$ allows us to split the input. The contribution from $N$ is $o(D)$ by Cauchy--Schwarz and $L^2$ contraction, since its squared deviation is $O(D_N)$. That from $H$ is $O(sD/t)=o(D)$. For $u=(f-1)1_L$, $\E u^2\le(2+o(1))D_L$ and $(\E u)^2=o(D)$: on $N$ use $O(\sqrt{D_N})$ and on $H$ the lesser of $O(D/t)$ and $\|f-1\|_1$, hence $O(z/t)=o(\sqrt D)$. Estimate (6) and Cauchy--Schwarz then bound the contribution from $L$ by $\sqrt A\sqrt{(2+o(1))\lambda D_L+o(D)}$. It follows, using the same Taylor expansion for the outputs, that small outputs contribute at most $\lambda D_L+o(D)$.
+
+For large outputs set $A_j=\{|g_j-1|>s\}$, $I=\{j:A_j\}$ at each point, and $q=\sum_{j\in I}c_j$. Their total weighted entropy is the expectation of
+\[
+ T=\sum_{j\in I}c_j(f\log g_j-g_j+1),
+\]
+by conditional expectation on the output. At $g_j=0$ use $f=0$ almost surely on that fiber. Each bracket is at most $d(f)$, and on $L$ it is nonpositive: at the boundaries $g_j=1\pm t^2$ the negative quadratic term dominates the $O(t^6)$ linear perturbation from $|f-1|\le t^4$, and moving outside only decreases it. On $N$ this gives $o(D)$ in total, while on $H$ with $q<b'$ we have $T\le b'd(f)$. For a fixed remaining pattern $I=J$ (so $q\ge b'$), the exponential/logarithmic Young inequality gives
+\[
+ T\le b\,d(f)+b\prod_{j\in J}g_j^{c_j/b}+q .
+\]
+Both last terms have expectation $o(D)$ on that pattern. Indeed for each $j$, $\E[g_j1_{A_j}]+\Pr(A_j)=O(z/s^2)$ by both KL and $L^1$ contraction and the corresponding elementary bounds for $g_j+1$ on $A_j$. Apply (7) to $g_j1_{A_j}$ or $1_{A_j}$ for $j\in J$, and 1 elsewhere. The bound is $O((z/s^2)^{q/b})=O(z^{(1-4a)b'/b})=o(D)$. A finite sum over patterns yields $\sum c_jD_j\le\lambda D_L+b'D_H+o(D)$, contradicting the ratio tending to one. Thus $\sup_{m<\infty}L_m<K$ if $B<K$, also implying the bound at infinity.
+
+Finally if $B=K$, choose a maximizing $S$ and condition on all its counts vanishing. The probability is $(\alpha(V)-\alpha(S))_m/(\alpha(V))_m$, giving input entropy $\alpha(S)\log(m+1)+O(1)$. For each observation all blocks contained in $S$ have zero count, giving the corresponding output lower bound with their combined shape. In the continuous model condition on $X(S)\le\epsilon$ and use the same beta tail estimates. This shows $\liminf L_m\ge B$ and $L_\infty\ge B$, completing Theorem~\ref{thm:sharp}.
+
+\section{Pairwise redistribution and prior bounds}
+For pairwise heat-bath updates let $w_{ij}$ be the selection probabilities of the unordered pairs. The observation merges the two coordinates. The selected-update, high-KL entropy dissipation coefficient is $1-R_*$, and Theorem~\ref{thm:large} gives the equivalent explicit formula
+\[
+ \min_{\substack{\varnothing\ne T\subseteq V,\ \mathcal P\text{ partition of }T\\
+ \alpha(V\setminus T)+|\mathcal P|-1>0}}
+ \frac{\displaystyle
+ \sum_{i\notin T,\ j\in T}\alpha_i w_{ij}+
+ \sum_{\substack{\{i,j\}\subseteq T\\
+ \mathcal P(i)\ne\mathcal P(j)}}w_{ij}}
+ {\alpha(V\setminus T)+|\mathcal P|-1}. \tag{8}
+\]
+To prove this, if both endpoints are inactive the merging costs zero; if one is inactive the loss is its shape parameter. For two active endpoints the rank/codimension contribution to the loss is one exactly when $e_i-e_j\notin U$, by the one-dimensional merging kernel. The relation $e_i-e_j\in U$ is an equivalence relation, and $U$ can be replaced by the span of the within-class differences to increase the denominator without changing this loss. Conversely every partition arises this way. Forgetting the selected edge changes the entropy by at most the finite entropy of the edge-selection law, by the chain rule for the edge and output. Hence the high-KL limit is unchanged for the mixed update.
+
+For completeness, the combinatorial criterion $B=K$ is independent of the positive shapes. It holds precisely when there is a nonempty proper $T$ such that every cross pair $i\notin T,j\in T$ has separation $K$ and each positive-weight block containing an external point, if it meets $T$, contains all of $T$. This follows by comparing the inner sum defining $B$ for $S=V\setminus T$ to the separation from each $j\in T$; equality of positive averages forces equality at every comparison. To find such a set, start from each possible singleton and add any outside point forced by a violated condition. Failure of a cross comparison against a current point of $T$, or a block containing one but not another of its points, forces the outside point to be added in every allowable enlargement. So a singleton whose closure is proper detects the criterion. In the pairwise case, when all pair weights are positive this is equivalent to some vertex having every incident weight equal to the smallest edge weight. If the smallest weight is zero, the zero lower bound is optimal exactly when the positive-weight graph is disconnected.
+
+For equal shapes one and uniformly sampled edges of a tree on $n$ vertices, (8) is exactly $1/(n-1)^2$: the denominator is at most $n-1$, positive denominator and connectedness force at least one nonzero term in the numerator, and a leaf as the unique active coordinate attains equality. On the four-vertex path the all-density dissipation constant is at most $(2-\sqrt2)/6<1/9$. Indeed the linear function with coefficient vector $\cos((i-\tfrac12)\pi/4)$ is an eigenfunction of the averaged conditional-expectation operator with eigenvalue $1-(1-\cos(\pi/4))/3$; on linear functions that operator is $I-L_{\rm path}/6$. A small density perturbation in this direction and second-order entropy expansion give the bound. The input law can be either the continuous Dirichlet law or a positive-particle finite law.
+
+For a block-resampling observation the basic bound $\sum w_\pi D_\pi\le KD$ also gives the continuous cone-measure inequality in the formulation of Caputo--Salez \cite{CS}. Write the coordinates as $\epsilon_i X_i^{1/p}$ for independent uniform signs, with all $\alpha_i=1/p$. The retained signs can be handled by conditional relative entropy and the chain rule: after averaging over full magnitudes, each sign contributes at most its retention probability times its increment conditioned on all preceding signs. That probability is at most $K$. The basic bound for magnitudes and this signed bound give the desired inequality for every $p>0$. The magnitude inequality is also implied by Barthe et al.\ \cite[Proposition 15]{BCLM}, with the same independent-sign argument. We do not claim new priority for that basic cone-measure inequality. The finite-particle sharpness equivalence and the large-entropy dimension formula are the two principal issues here. The induction used for the rational-map estimate follows the finite-dimensional entropy form of group Brascamp--Lieb arguments, compare Christ \cite{Christ}.
+
+\begin{thebibliography}{9}
+\bibitem{BCLM} F. Barthe, D. Cordero-Erausquin, M. Ledoux, and B. Maurey, \emph{Correlation and Brascamp--Lieb inequalities for Markov semigroups}, \href{https://www.math.univ-toulouse.fr/~ledoux/BrascampLieb.pdf}{author manuscript}.
+\bibitem{CS} P. Caputo and J. Salez, \emph{Entropy factorization via curvature}, J.\ Funct.\ Anal., \href{https://arxiv.org/abs/2407.13457}{arXiv:2407.13457}.
+\bibitem{Christ} M. Christ, \emph{The optimal constants in H\"older--Brascamp--Lieb inequalities for discrete Abelian groups}, \href{https://arxiv.org/abs/1307.8442}{arXiv:1307.8442}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

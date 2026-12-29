@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,microtype,hyperref}
+\geometry{hmargin=1.12in,vmargin=0.98in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\title{Density and simultaneous ramification profiles on curves}
+\author{requirebuzz}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(C\) be a smooth projective geometrically integral curve over a number field. Fix a splitting profile and multiply all its ramification indices by a common integer \(d\) varying in an invertible congruence class. We compute the density of places admitting such a profile, and the largest limiting proportion of places at which one closed point realizes the profile simultaneously. Both answers are fixed-point proportions for finite Galois sets of divisor roots, but the optimization takes place in a different order and the resulting numbers can differ. For index-one curves, total ramification is realizable at a density-one set of places as \(d\) varies; one closed point can simultaneously realize it at a proportion tending to one of the places of bounded norm.
+\end{abstract}
+
+\section{Statement}
+Let \(C/K\) be a smooth projective geometrically integral curve of genus \(g\), and \(J\) its Jacobian. Fix positive integers \(e_i,f_i\), \(1\leq i\leq s\), such that \(E=\sum_i e_if_i\) is a multiple of the index of \(C\). Choose a \(K\)-rational divisor \(D\) of degree \(E\); it need not be effective. Fix a modulus \(m\geq 1\) and a class \(a\in(\mathbb Z/m\mathbb Z)^\times\), and allow positive \(d\equiv a\bmod m\). A degree \(dE\) closed point realizes the profile at a finite place \(v\) if the splitting profile of its residue field at \(v\) consists of the pairs \((de_i,f_i)\), with multiplicities. Let \(T_d\) be the set of \(v\) for which one such closed point exists, and write \(\pi_K(X)=|\{v:Nv\le X\}|\).
+
+Let \(j\) be the part of \(\gcd_i(e_i)\) supported on the primes dividing \(m\), and \(h=E/j\). Let \(H\subset J(K)\) be the group of classes of actual \(K\)-rational divisors of degree zero. In particular, we do not identify \(H\) with all \(K\)-rational points of the Picard scheme. For \(u\) ranging over representatives of \(H/jH\), form the finite Galois sets
+\[
+ \Omega_u=\{R\in\Pic^{h}(C_{\overline K}):jR=D+u\}.
+\]
+Let \(G\) be the Galois group of a finite Galois extension splitting them all, and let \(S_u\subset G\) be the elements with a fixed point on \(\Omega_u\). Both sets of proportions below are independent of the choices: changing \(u\) by \(jH\) translates \(\Omega_u\) by a rational class, and enlarging the splitting field pulls each \(S_u\) back through a surjection. Put
+\[
+ \Delta=\frac{|\bigcup_u S_u|}{|G|},\qquad
+ \Delta_*=\max_u\frac{|S_u|}{|G|}.
+\]
+
+\begin{theorem}\label{thm:main}
+The set \(\bigcup_{d\equiv a\bmod m}T_d\) has natural density \(\Delta\). Moreover,
+\begin{align*}
+ \lim_{X\to\infty}\max_{d\equiv a\bmod m}
+ \frac{|\{v\in T_d:Nv\le X\}|}{\pi_K(X)}&=\Delta,\\
+ \lim_{X\to\infty}\max_{\substack{d\equiv a\bmod m\\ \deg x=dE}}
+ \frac{|\{v:Nv\le X,\ x\text{ realizes the profile at }v\}|}{\pi_K(X)}
+ &=\Delta_* .
+\end{align*}
+In the two limits the lower bounds can be achieved asymptotically with, respectively,
+\(\log d\le(g\Delta+o(1))X\) and \(\log d\le(g\Delta_*+o(1))X\).
+\end{theorem}
+
+The distinction is that the first optimization may use different points at different places, while the second uses one point throughout. No assertion about an asymptotic for each individual fixed degree is made.
+
+\section{Necessary conditions}
+After removing finitely many places once and for all, the curve, the Jacobian, \(D\), the finitely many \(u\), and their finite divisor-root schemes have good reduction, and the latter schemes have Frobenius actions as prescribed by \(G\). If \(x\) is a point realizing the profile at one of these places, write \([x]-dD=v_x\in H\) and choose \(u\) so that \(v_x\equiv du\bmod jH\), possible since \(\gcd(d,j)=1\). The reduction of \(x\) as a divisor has the form
+\[
+ d\sum_i e_i\Tr_{\F_{q^{f_i}}/\F_q}P_i,\qquad P_i\in C(\F_{q^{f_i}}),
+ \quad q=Nv.
+\]
+Here the trace of a point counts multiplicities if its image on the special fibre has smaller residue degree; the local multiplicity follows by pushing forward the special fibre of the closure of the point from its ring of integers. Thus
+\[
+ d\,[\textstyle\sum_i e_i\Tr P_i-(D+u)]\in jJ(\F_q).
+\]
+Cancelling \(d\) in \(J(\F_q)/jJ(\F_q)\), and using \(j\mid e_i\), shows that \(D+u\) is \(j\)-divisible in \(\Pic^h(C_{\F_q})\). For a fixed \(x\), the same \(u\) works at every place. Chebotarev gives the upper bounds in all three assertions of Theorem~\ref{thm:main}, including the uniform upper bounds needed before taking maxima, since the list of \(u\) is finite.
+
+\section{Local abundance and simultaneous lifting}
+
+For an abelian finite group write \(A_{(m)}\) for the direct sum of its primary parts at the primes dividing \(m\). Write \([P-P_0]_{(m)}\) for the projection of the corresponding divisor class.
+
+\begin{lemma}\label{lem:finite}
+Fix \(f\geq1\) and \(\beta>0\). On a set of good places of natural density one,
+\[
+ |J(\F_{q^f})_{(m)}|\le q^\beta.
+\]
+At every sufficiently large good place and for a fixed \(P_0\in C(\F_q)\), if \(Q=q^f\), \(L_f=J(\F_Q)_{(m)}\), then every \(y\in L_f\) occurs as \([P-P_0]_{(m)}\) for
+\[
+ \frac{Q+1}{|L_f|}+O_g(\sqrt Q)
+\]
+points \(P\in C(\F_Q)\).
+\end{lemma}
+\begin{proof}
+For each \(\ell\mid m\), consider the compact image of the Galois representation on the \(\ell\)-adic Tate module after the finite exceptional places have been omitted. The locus \(\det(1-M^f)=0\) has Haar measure zero. To see this, fix a good-place Frobenius \(F\) in the image. For each \(M\), embed the characteristic-zero field generated by their finitely many entries in \(\mathbb C\). All eigenvalues of \(F\) have absolute value greater than one, so \((MF^n)^{-1}=F^{-n}M^{-1}\) tends to zero and eventually \(\det(1-(MF^n)^f)\ne0\). Haar invariance under right multiplication by \(F^n\) and dominated convergence now show that the zero locus has measure zero. The finite congruence neighborhoods \(\det(1-M^f)=0\bmod\ell^k\) decrease to it. By Chebotarev their proportions bound the upper density of places where the \(\ell\)-valuation of \(|J(\F_{q^f})|\) is unbounded beyond any fixed \(k\). For the desired statement, for any small tolerance first choose \(k\) so that these neighborhoods have total measure below the tolerance, then let \(q\) increase so that fixed bounds on all the valuations imply \(q^\beta\).
+
+For the second assertion, take the Lang cover of \(J\) over \(\F_Q\), quotient its deck group by the prime-to-\(m\) part, and pull back along \(P\mapsto[P-P_0]-y\). The Abel--Jacobi map induces an isomorphism on the abelianized geometric fundamental group \cite[Proposition~9.1]{Milne}; hence this étale cover is geometrically connected. Its genus is \(1+(g-1)|L_f|\), and every fibre has either no rational points or \(|L_f|\), with the latter case exactly the prescribed label. Apply the Weil bound for its rational points and divide by \(|L_f|\).
+\end{proof}
+
+For all the finitely many \(f_i\) we may apply Lemma~\ref{lem:finite} at the same places, with \(\beta<1/2\). The number of points from proper subfields of \(\F_{q^{f_i}}\) is \(O_{g,f_i}(q^{f_i/2})\) (zero when \(f_i=1\)). The lemma therefore supplies points of exact degree \(f_i\) in any requested labels; the corresponding closed points can be chosen pairwise distinct.
+
+Suppose now that \(v\) is one of these good places and its Frobenius belongs to \(S_u\). Take \(R\) over \(\F_q\) with \(jR=D+u\). We may impose
+\[
+ \Big[\sum_i(e_i/j)\Tr P_i-R\Big]_{(m)}=0.
+ \tag{1}
+\]
+After subtracting suitable multiples of \(P_0\), this is an equation in \(J(\F_q)_{(m)}\). The trace \(1+F+\cdots+F^{f_i-1}:J(\F_{q^{f_i}})\to J(\F_q)\) is surjective: its composite with \(F-1\) is the isogeny \(F^{f_i}-1\), so the trace is surjective on geometric points and every preimage of a point fixed by \(F\) is fixed by \(F^{f_i}\). It is consequently surjective on each primary part. For every prime dividing \(m\) at least one coefficient \(e_i/j\) is a unit; thus (1) admits labels, realized by distinct exact-degree points as above. This makes
+\[
+ [\textstyle\sum_i e_i\Tr P_i-(D+u)]
+\]
+have order \(t_v\) prime to \(m\), dividing \(|J(\F_q)|\).
+
+Take any finite set of such local requirements, possibly with different \(u\), and choose \(d\equiv a\bmod m\) divisible by every \(t_v\), with \(dE\ge 2g+1\). For each \(u\) use the system \(|d(D+u)|\). At the assigned places the prescribed effective divisor is in that system over the residue field by the order condition. Since \(dE\ge2g+1\), section reduction is onto and evaluation at any closed point is not the zero map: by \(H^1\)-vanishing reduction is onto, and the complete linear system on the smooth special fibre is geometrically basepoint-free. Surjectivity onto the whole residue field at a degree-\(f_i\) point is not needed. Lift a section and change it by a uniformizer times a section. In a formal smooth parameter about each prescribed point, over the unramified extension of degree \(f_i\), this makes the constant coefficient have valuation exactly one. The excluded corrections for a point are a proper affine subspace of the residue section space, since ordinary geometric global generation ensures the evaluation map is nonzero at that point. If the residue field has more than \(s\) elements their union cannot exhaust the section space. Weierstrass preparation gives an Eisenstein polynomial of degree \(de_i\) on each lifted disc, so the block has ramification degree \(de_i\) and residue degree \(f_i\). Conjugation permutes the \(f_i\) discs transitively, giving a unique local closed point for that block. These conditions are open in the space of sections.
+
+To make the divisor a single closed point over \(K\), apply Hilbert irreducibility with weak approximation on the projective parameter space of sections. The universal incidence space of point and section is a projective bundle over \(C\), hence geometrically integral. Over the dense open of simple divisors its projection is finite étale of degree \(dE\). In characteristic zero Hilbert irreducibility makes the fibre an integral point of degree \(dE\) while preserving all the finite open local conditions \cite[Section~3.5]{Serre}. This is the simultaneous version of the local lifting construction in \cite[Theorem~4.1]{VirayVogt}; the local argument and the Hilbert step above are included explicitly.
+
+These arguments establish the lower bounds. For the first maximum, assign each qualifying place one \(u\), then use a common \(d\) and one point for each \(u\). For the second maximum use just one \(u\) maximizing \(|S_u|\). For the union it is enough to do the construction at a single place. In both maxima, the logarithm of the least common multiple of the required \(t_v\) is at most the sum of \(\log|J(\F_v)|\), and
+\[
+ \log|J(\F_v)|\le 2g\log(\sqrt{Nv}+1).
+\]
+Chebotarev and partial summation give \(\log d\le (g\Delta+o(1))X\) or \((g\Delta_*+o(1))X\), respectively. Selecting a positive multiple of the least common multiple in the prescribed class with \(dE\ge2g+1\) costs a bounded factor. This finishes the proof of Theorem~\ref{thm:main}.
+
+\section{Total ramification and strict inequality of the optima}
+
+For index-one curves take \(e_1=f_1=1\); then \(j=1\) and both \(\Delta,\Delta_*\) are one. Thus the varying-degree union has density one in every invertible congruence class and one point achieves total ramification at a proportion \(1-o(1)\) of all places of norm at most \(X\). For \(g\ge1\) the degree bound also gives
+\[
+ \limsup_{\substack{d\to\infty\\d\equiv a\bmod m}}
+ \frac{|T_d|\log\log d}{\log d}\ \ge\ 1/g.
+\]
+To justify use of this bound when the chosen degree might stay small, multiply it by an integer congruent to one modulo \(m\) between \(X\) and \(X+O(m)\) when necessary. It then tends to infinity at a logarithmic cost \(O(\log X)\). The function \(\log t/\log\log t\) is increasing for large \(t\), and the bound follows by comparison with \(\log d\le(g+o(1))X\). For any fixed prescribed finite set of realizations the congruence and common multiple work for all sufficiently large \(d\) satisfying them. These conclusions address the varying-degree questions in \cite[p.~24]{VirayVogt}; the fixed-degree asymptotic question is distinct.
+
+Here is an index-two example with \(\Delta=3/4\) and \(\Delta_*=1/2\). Take the smooth projective model of
+\[
+ C:\qquad y^2=-2(x^2+1)(x^2+4).
+\]
+It has genus one, no real points, and a degree-two map to \(\mathbb P^1\); hence it has index two. Use the profile \((e_1,f_1)=(2,1)\) and \(m=2\). The four branch points \(\pm i,\pm2i\) are acted on by a double transposition, so the three partitions into pairs are fixed and \(J[2]\) is rational. Each degree-two root set in \(\Pic^1\simeq C\) has no rational point and is a four-element torsor under \(J[2]\); each fixed-point set is the kernel of a nontrivial translation action. In particular its proportion is at most \(1/2\).
+
+The involutions \((x,y)\mapsto(x,-y)\) and \((x,y)\mapsto(-x,y)\) yield \(K\)-rational divisor classes of degree two (the second quotient conic has the point \((-1,0)\) in coordinates \((x^2,y)\)). Their ramification roots split over \(\Q(i)\) and \(\Q(\sqrt{-2})\), respectively, yielding \(\Delta_*=1/2\) and \(\Delta\ge3/4\). To see these are all the field conditions that can increase the union, first determine \(J(\Q)\). The map
+\[
+ (x,y)\longmapsto(-2x^2,-2xy)
+ \quad\text{to}\quad B:Y^2=X(X-2)(X-8)
+\]
+shows that \(J\) is isogenous to \(B\). The curve \(A:y^2=x(x+2)(x+18)\) is also \(2\)-isogenous to \(B\), since the isogeny with kernel \((0,0)\) has target \(y^2=x(x-8)(x-32)\). For \(y^2=x(x^2+a x+b)\), the usual square-class map is \([x]\), with values \(1\) at infinity and \([b]\) at \((0,0)\). Its image computes the quotient by the dual isogeny; the inverse-point equation for the isogeny has discriminant \((X-a)^2-4b=Y^2/X\). Thus the product of the two image orders is \(2^{2+\operatorname{rank}A}\). The image on \(B\) is \(\{1,2\}\): \(x\ge0\), only primes dividing \(b\) occur, and both classes occur. On \(A\) it contains \(\{1,-2\}\) and it suffices by multiplication by \(-2\) to rule out \(-1,3,-3\). For a square-free \(q\) representing an image class there are primitive \(U,V\) satisfying
+\[
+ N^2=qU^4+20U^2V^2+(36/q)V^4.
+\]
+For \(q=-1,3\), reduction modulo \(4\) gives a contradiction with \(U\) odd; if \(U\) is even use \(V\) odd, divide by \(4\), and reduce again. For \(q=-3\) reduction modulo \(3\) forces \(3\mid UV\), and then the right side has valuation one. Hence the rank is zero. Direct point counts give \(|C(\F_5)|=4\) and \(|C(\F_7)|=8\), which equal the Jacobian counts, and prime-to-characteristic torsion injectivity gives \(|J(\Q)|=4\).
+
+There are exactly four rational degree-two classes in \(\Pic^2(C)(\Q)\). In addition to the preceding two they are the classes of fibres of the geometric quotients by
+\((x,y)\mapsto(2\epsilon/x,2\epsilon y/x^2)\), \(\epsilon=\pm1\). These are rational classes since the involutions are rational, and they are distinct since a geometric degree-two class determines its involution. It is immaterial whether each of the last two classes has an actual rational divisor representative, since we seek an upper bound. Their fixed points satisfy \(x^2=2,y^2=-36\) and \(x^2=-2,y^2=4\), respectively, so their fixed-point conditions have the same two quadratic splitting fields as above. Thus the union proportion is exactly \(3/4\).
+
+\begin{thebibliography}{99}
+\bibitem{Milne} J.~S. Milne, \emph{Jacobian Varieties}, notes, June 12, 2021.
+\bibitem{Serre} J.-P. Serre, \emph{Topics in Galois Theory}, notes by H.~Darmon, 1991.
+\bibitem{VirayVogt} B.~Viray and I.~Vogt, \emph{Likely and unlikely ramification of algebraic points on curves}, arXiv:2610.17262v1.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

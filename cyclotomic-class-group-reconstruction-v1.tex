@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Recovering Local mod-\(p\) Iwasawa Data from Cyclic Subfields of a Single Degree}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a $\mathbb Z_p^d$-extension of number fields, $d\ge2$, the labelled Galois modules of the mod-$p$ ideal class groups of all cyclic subfields of a single sufficiently large degree recover the free rank and the local elementary divisors of the mod-$p$ unramified Iwasawa module at primes of the form $(h-1)$, to any prescribed direction precision. A separate list of local indices measures the inertia corrections. The depth threshold depends on the tower; no cross-layer norm data are needed. For abstract modules, $(h-1)$ are precisely the height-one primes at which all cyclic observations determine the local type. When the arithmetic decomposition groups at ramified places are open, labelled $p$-ranks alone recover a coarser, sharp list of truncated sums.
+\end{abstract}
+
+\section{Observation and statement}
+Let $L/K$ be a $\Zp^d$-extension, $\Gamma=\operatorname{Gal}(L/K)$, and $\Lambda=\Fp[[\Gamma]]$. Let $X$ be the Galois group of the maximal unramified abelian pro-$p$ extension of $L$, with splitting at real places, and $Z=X/pX$. Write $r=\operatorname{rank}_{\Lambda}Z$. Let $h$ be primitive in $\Gamma$, considered up to a $\Zp^\times$ power, and write $P_h=(h-1)$. These primes are distinct for distinct projective directions: a basis beginning with $h$ identifies the quotient with $\Fp[[\Gamma/\langle h\rangle]]$, in which $\Gamma/\langle h\rangle$ injects into the units. Let $m_{h,i}$ denote the elementary-divisor exponents of the torsion part of $Z_{P_h}$, sorted decreasingly and padded by zeros.
+
+Our observations at depth $n$ are the modules $V_n(a)=\Cl(E_n(a))/p$ with their action and their labels, where $a:\Gamma\twoheadrightarrow\Zp$ is primitive, $E_n(a)=L^{\ker(a\bmod p^n)}$, and a label is taken modulo changing a cyclic generator. We define the correction indices $\delta_{h,i}$ in Section 2.
+
+\begin{theorem}\label{thm:I}
+There is a tower-dependent $C$ such that for all $M\ge1$ and $n\ge M+C$, the observations at the one depth $n$ determine $r$ and, for each primitive projective residue class modulo $p^M$, the sums of the lists $(m_{h,i})_i$ and $(\delta_{h,i})_i$ over the directions in that class, coordinate by coordinate. The nonzero directions form a finite set. Consequently, once $M$ separates them, their individual index lists are recovered. The input uses neither norms nor observations at any other depth. The conclusion does not certify that a given input has reached its tower-dependent depth threshold.
+\end{theorem}
+
+\section{The augmentation module and local estimates}
+Write $G=\operatorname{Gal}(M_L/K)$, where $M_L$ is the maximal unramified abelian pro-$p$ extension of $L$, and $\mathfrak a_G$ for the augmentation ideal of $\Fp[[G]]$. Put
+\[
+ Y=\Lambda\widehat\otimes_{\Fp[[G]]}\mathfrak a_G,\qquad d(g)=1\otimes(g-1).
+\]
+For each ramified prime $v$ of $K$, fix a prolongation and let $J_v\subset G$ be its inertia group, mapping isomorphically to $I_v\subset\Gamma$. Such primes are among the places above $p$, because the abelian pro-$p$ tame inertia elsewhere is finite. There is at least one ramified prime, by finiteness of the unramified abelian class field of $K$. The group $G$ is finitely generated as a pro-$p$ group: its mod-$p$ abelianization is finite by the finite local unit quotients and the class group of $K$. Thus $Y$ is a finite $\Lambda$-module. The induced augmentation sequence gives
+\[
+ 0\longrightarrow Z\longrightarrow Y\longrightarrow\mathfrak a_\Gamma\longrightarrow0.
+ \tag{2.1}
+\]
+For a finite quotient $Q=\Gamma/\Delta$, with preimage $G_\Delta$ in $G$, the analogous kernel in $Y_\Delta\to\mathfrak a_Q$ is $H_1(G_\Delta,\Fp)$; the class group $V_\Delta$ is that kernel modulo the images $d(J_v\cap G_\Delta)$ and their conjugates. To verify the sequences, tensor $0\to\mathfrak a_G\to\Fp[[G]]\to\Fp\to0$ with the quotient group algebra over $\Fp[[G]]$. Shapiro's lemma identifies the first Tor with the homology of the kernel. For the infinite quotient one may use the continuous section given by ordered products of lifts of a basis of $\Gamma$, so that completed induction is topologically free over the kernel algebra. The map on $H_1$ takes the abelianization class of $u$ to $d(u)$. Killing inertia gives exactly the ordinary Hilbert class field: its compositum with $L$ is already in $M_L$, and conversely the obtained quotient is unramified and abelian \cite{Milne}.
+
+Let $F_h$ be the free quotient of $Y_{P_h}$. For a nontrivial $\tau\in I_v$ let $\widetilde\tau$ denote its unique inertia lift, and add the image of $d(\widetilde\tau)/(\tau-1)$ to $F_h$ to generate a lattice $F_h^+$. The choice of $\tau$ for each $v$ is immaterial since commutativity inside $J_v$ and the crossed homomorphism identity give $(\sigma-1)d(\widetilde\tau)=(\tau-1)d(\widetilde\sigma)$. The indices $\delta_{h,i}$ are the elementary divisors of $F_h^+/F_h$. The augmentation map has image $R_h=\Lambda_{P_h}$ on $F_h$, since $d\ge2$, and on $F_h^+$. The added lattice changes at most $r$ indices: its quotient is the corresponding quotient on the kernel of the augmentation, which has rank $r$.
+
+Put $q=p^n$, and use the specialization $\rho_a:\Lambda\to\Fp[[u]]$ given by $\gamma\mapsto(1+u)^{a(\gamma)}$. Let $Y_a$ be the corresponding quotient specialization over the discrete valuation ring $\Fp[[u]]$, $T_a$ its torsion submodule, and $F_a$ its free quotient. For generic $a$, these have free rank $r+1$ and nontrivial images of each $I_v$. Define $F_a^+$ analogously and write $\tau(a)=\operatorname{length}T_a$, $\eta(a)=\operatorname{length}(F_a^+/F_a)$.
+
+We will use the following elementary specialization fact. For a nonzero series $f$ in a power series ring in $D$ variables over $\Fp$, evaluation along primitive directions is nonzero almost everywhere. Indeed induct in $D$: after evaluating the first $D-1$ variables, choose a nonzero coefficient of the remaining series. The remaining evaluation is zero only if the resulting nonzero series in $(u,X_D)$ is divisible by $X_D-((1+u)^z-1)$ for that last direction $z$. There are finitely many such distinct prime factors, bounded by the maximal-ideal order. The initial $D=1$ assertion is injectivity of substitution at a nonzero direction. At a fixed $h$, write $f=(h-1)^e g$. For almost every primitive $a_0$ with $a_0(h)=0$, $g$ has finite order and hence locally constant order near $a_0$. Consequently, for $a\to a_0$ with $j=v_p(a(h))$ finite,
+\[
+  \ord_u\rho_a(f)=e\,p^j+O_{a_0}(1).
+  \tag{2.2}
+\]
+Apply this to the finitely many nonzero minors in a presentation of $Y$. Consecutive determinantal orders recover its torsion elementary divisors. In view of (2.1), at $P_h$ the augmentation quotient is free of rank one, so their asymptotic values near $a_0$ are $p^jm_{h,i}+O_{a_0}(1)$. The same reasoning works for lattice pairs. With a rank-$s$ free quotient of a $b$-generator presentation, compute full determinants of $b-s$ relation columns and $s$ additional columns, at most $i$ of the latter from the fractional generating columns of the larger lattice. If the minimum determinant valuation is $D_i$, then $D_0-D_i$ is the sum of the largest $i$ elementary divisors of the lattice quotient. This follows by putting the relation matrix in Smith form and then diagonalizing the two free lattices. Clearing denominators before applying (2.2) gives the estimates $p^j\delta_{h,i}+O_{a_0}(1)$ for the specialized lattice-pair indices. In particular
+\[
+ \tau(a)=p^j\sum_i m_{h,i}+O_{a_0}(1),\qquad
+ \eta(a)=p^j\sum_i\delta_{h,i}+O_{a_0}(1).
+ \tag{2.3}
+\]
+Only finitely many $h$ can occur in these nonzero index lists, by the finitely many determinant numerators and denominators and unique factorization in $\Lambda$.
+
+\begin{lemma}\label{lem:local}
+Sort the cyclic block lengths $\beta_i(n,a)$ of $V_n(a)$, and pad with zeros. For almost every $a$ and all $n$,
+\[
+ \beta_{r+1}(n,a)\le 1+\tau(a),\qquad
+ q-\beta_r(n,a)\le\eta(a)\quad(r>0).
+ \tag{2.4}
+\]
+For almost every primitive tangential direction $a_0$, as $j,n-j\to\infty$ in the transverse decomposition $a=a_0+p^j b$ with $b(h)$ a unit, the normalized small block lengths $\beta_{r+i}/p^j$ and large-block deficits $(q-\beta_{r+1-i})/p^j$ tend respectively to $m_{h,i}$ and $\delta_{h,i}$.
+\end{lemma}
+\begin{proof}
+Before killing inertia, the augmentation kernel modulo $u^q$ has $r$ free-derived blocks of length $q$, the truncation of $T_a$, and one block of length one: the free image of augmentation is $(u)$, and the extra block is the kernel of its inclusion modulo $u^q$. This proves the first inequality on passing to a quotient.
+
+Choose $\tau_v$ projecting to a generator of $a(I_v)$, and put $w_v=\ord_u\rho_a(\tau_v-1)$. The inertia elements in $I_v\cap\ker a$ have image annihilated by $u^{w_v}$, by commutativity. When $w_v\le q$, the remaining generator in the layer gives the free-lattice relation
+$u^q d(\widetilde\tau_v)/\rho_a(\tau_v-1)$, by the geometric sum; when $w_v>q$ its free image is in $u^{w_v}F_a^+$. Thus if $\eta<q$, the final augmentation kernel surjects onto
+\[
+   F_a^0/u^q(F_a^+)^0,
+\]
+where the superscript denotes the kernel of augmentation over the fraction field. A representative whose augmentation is in $(u^q)$ lifts to the augmentation kernel modulo $u^q$, proving the surjection. This gives the second inequality, and $\eta\ge q$ is immediate.
+
+For the asymptotic assertion, if $I_v$ has rank one the kernel of $a$ in it is trivial; otherwise one can choose $\tau_v$ with $w_v=O_{a_0}(1)$, since the generic tangential restriction is nonzero on an element outside $\langle h\rangle$. In all cases $w_v=O_{a_0}(p^j)$ and $q-w_v>\tau(a)$ eventually. Thus the geometric-sum relation has zero torsion component in a fixed splitting of $Y_a$; the remaining inertia removes at most a bounded length from the torsion (its bounded-exponent submodule has length at most that exponent times the fixed generator bound). On the free part this gives exactly $F_a/u^q F_a^+$ before taking the augmentation kernel. The latter kernel is $F_a^0/u^q(F_a^+)^0$. The exact sequence
+\[
+ 0\to (F_a^+)^0/F_a^0\to F_a^+/F_a\to \Fp[[u]]/(u)\to0
+\]
+changes the lattice indices by at most one. Inserting the determinantal estimates proves the assertion. A change of bounded total length in a submodule or quotient changes each sorted block length by at most that bound, by monotonicity of the sorted lengths.
+\end{proof}
+
+\section{One-depth reconstruction}
+Use the vector
+\[
+ B_n(a)=\big((\beta_{r+i})_{i\ge1},(q-\beta_{r+1-i})_{1\le i\le r}\big),
+ \qquad b(h)=\big((m_{h,i})_{i\ge1},(\delta_{h,i})_{1\le i\le r}\big).
+\]
+The support of $b$ is the finite set $\mathcal P$. The rank $r$ is obtained by dividing the average dimension of $V_n$ by $q$ and rounding: for each generic direction the augmentation calculation and (2.4) give limit $r$, and the fixed generator bound gives dominated convergence. For an integer $0\le j<n$ and a primitive $h'$ write $T_j(h')$ for the strict majority value, if any, of $p^{-j}B_n(a)$ rounded coordinatewise among labels with $v_p(a(h'))=j$, and put $T_j(h')=0$ if there is no majority. This depends on $h'$ only modulo projective precision $p^{j+1}$. Conditional Haar distributions give the same averaging as the finite observations, since each primitive cyclic label has the same number of primitive generators.
+
+For a true direction $h\in\mathcal P$, $T_j(h)=b(h)$ whenever $j,n-j$ are sufficiently large. This is Lemma~\ref{lem:local} and dominated convergence applied to the indicator of correct rounding: conditionally the primitive tangential component and transverse unit are independent and uniform. Here is the uniform exclusion of false directions. Let $R_0$ and $j-R_0$ both tend to infinity and suppose $h'$ does not agree modulo $p^{R_0}$ with $\mathcal P$. Then $p^{-j}B_n(a)\to0$ in probability under $v_p(a(h'))=j$, uniformly for such $h'$ along the indicated limit. To prove this, take a counterexample sequence, choose bases whose first columns are its $h'$, and use compactness to make those bases converge to a basis whose first column is $h$. Couple their conditional directions by using the same coordinates $(p^j\xi,y)$ in these bases, with $\xi$ a random unit and $y$ a random primitive $(d-1)$-vector. The directions converge almost surely to a primitive generic direction annihilating $h$. If $h\notin\mathcal P$, (2.3) is bounded. If $h\in\mathcal P$, the last $d-1$ coordinates of $h$ in the moving bases have the form $p^s z$, with $s<R_0$ and $z$ primitive. On a further subsequence $z$ converges to a primitive vector, so $v_p(y(z))$ is eventually finite and constant almost surely. It follows that $v_p(a(h))=s+O(1)\le R_0+O(1)$, because the first-coordinate term is a multiple of $p^j$. Equations (2.3)--(2.4) now force $p^{-j}B_n(a)\to0$ almost surely in the coupling, a contradiction. Null sets for all the moving bases and all the finite families of minors may be discarded simultaneously.
+
+To reconstruct, put $D=n-M$, $R_0=M+\lfloor D/3\rfloor$, and $j=M+\lfloor2D/3\rfloor$. Form all the nonzero $T_j(h')$, retaining their labels modulo $p^{R_0}$. For $D$ sufficiently large these labels are exactly the reductions of $\mathcal P$, by the uniform exclusion and the true-direction test. Distinct true directions are separate at this depth. For each retained label compute $T_{R_0-1}$ at any lift: it depends only on the retained label, hence returns the index vector of the corresponding true direction. Reducing the labels to precision $M$ and adding the vectors proves Theorem~\ref{thm:I}. The proof uses two observation windows within the same finite dataset, not observations at two different degrees.
+
+\section{What cyclic quotients cannot detect}
+\begin{theorem}\label{thm:J}
+For general finite $\Lambda$-modules, the only height-one primes whose local type is determined by all labelled cyclic coinvariants are $P_h$. At all other height-one primes there are two cyclic modules with identical observations at every depth, including all natural quotient maps, and different local types.
+\end{theorem}
+\begin{proof}
+The affirmative proof is the same majority test with $Y=Z$ and no inertia: in each one-variable specialization the free blocks are exactly of length $q$, and the other blocks are the torsion lengths truncated at $q$.
+
+For the negative statement let $(f)$ be any other height-one prime. The zero set of $f$ on primitive directions is a finite union of primitive parts of proper saturated linear sublattices. Moreover, outside the zero set, if $K(a)$ is the maximum congruence depth of $a$ to this union (zero if none), there is a constant $C$ such that
+$\ord_u\rho_a(f)\le C p^{K(a)}$. Here is a self-contained verification. Center a projective congruence ball at the first coordinate by a basis change, expand $f=\sum_i X_1^i f_i(X_2,\ldots,X_d)$ and take $N$ such that the first $N+1$ coefficients generate the coefficient ideal. On the normalized ball $(1,p^c b)$ with $p^c>N$ the order is $\min_{i\le N}(i+p^c\ord_u\rho_b(f_i))$: Frobenius gives the formula and the residues of the candidate orders are distinct. Later coefficients cannot attain the minimum by ideal membership. Use the finite disjoint congruence cover supplied by compactness; apply the same argument recursively to the coefficient ideals, keeping all generators in each recursion. If the coefficient ideal is the unit ideal, the order on the current ball is bounded. Otherwise the center axis is a zero direction. Write $b=p^s b_0$ with $b_0$ primitive. Its order grows by $p^s$ and an approximation to a lower-dimensional zero sublattice at depth $k$ lifts to an approximation at depth $c+s+k$, using the sublattice enlarged by the center axis. Induction gives the order bound. The zero set itself is exactly covered by these enlarged saturated sublattices: the coefficients vanish identically as multi-variable series on each lower zero sublattice by the induction statement, and the converse inclusion in the local ball is the displayed minimum formula. At dimension one there is either no primitive zero or the series is zero. For a common zero set, the same arguments apply to the minimum over a finite set of generators. The direction $b=0$ is treated by the center axis.
+
+Choose one primitive annihilating vector for each zero sublattice and let $g$ be the product of their differences $h_i-1$ (choose an arbitrary one if the union is empty). Then $f\nmid g$, and $g$ evaluates to zero on the zero set of $f$. Off it, $\ord_u\rho_a(g)\ge p^{K(a)}$ since a factor kills a closest zero sublattice. Hence for an integer $N>C$, $f$ and $f+g^N$ have identical evaluated principal ideals at every primitive direction, including directions of zero. The modules $\Lambda/(f)$ and $\Lambda/(f+g^N)$ consequently have the same cyclic observations and natural maps; at $(f)$ the first has length one and the second is zero.
+\end{proof}
+
+\section{The rank-only version}
+\begin{theorem}\label{thm:K}
+Assume the decomposition groups in $\Gamma$ at the ramified primes of $K$ are open. The labelled ranks $\dim_{\Fp}V_n(a)$ at one depth, in the same eventual precision regime as Theorem~\ref{thm:I}, determine $r$ and the lists
+\[
+ S_l(h)=\sum_i\min(m_{h,i},p^l)\quad(l\ge0)
+\]
+for the nonzero directions, as a multiset of lists when their reductions agree. The same holds for arbitrary finite $\Lambda$-modules using their cyclic coinvariant dimensions. In this abstract setting these lists are the sharp universal height-one information at $P_h$.
+\end{theorem}
+\begin{proof}
+The arithmetic ranks differ from $\dim_{\Fp} Z_\Delta$ by a uniform constant. Indeed the abelianization of the central extension after taking mod-$p$ $\Delta$-coinvariants changes the rank from $\dim_{\Fp} Z_\Delta+d$ by at most $\binom d2$, from commutators of basis lifts. The inertia images are generated by at most $d$ elements per conjugate, and the number of distinct conjugate inertia images in the mod-$p$ abelianization is bounded by the fixed decomposition-group indices (the decomposition group centralizes inertia before passing to that abelianization). Thus the error is uniform.
+
+The preceding majority argument, with the centered dimension in place of the block vector, first gives each direction modulo $p^{R_0}$ and its total exponent $\sum_i m_{h,i}$. Set $k=n-l$, for each fixed $l$ up to the logarithm of that total, rounded up. To get $S_l(h)$, maximize the lower quartile over all lifts $u$ of the recovered direction to precision $p^k$, conditionally on $a(u)=0\bmod p^k$, for centered dimension divided by $p^k$. Round the result to the nearest integer. In coordinates with $h$ first, write $u=(1,v)$ with $v\in p^{R_0}\Zp^{d-1}$. Conditional directions can be written $(x,y)$, $x=-y(v)+p^kz$, with $y$ primitive uniform and $z$ uniform. By (2.2) applied to the minors, there is a set of $y$ of probability $>7/8$ on which all residual orders are bounded by a fixed $B_0$. For $p^{R_0}>B_0$ these orders are unchanged for every $x\in p^{R_0}\Zp$ because specialization agrees modulo $u^{p^{R_0}}$. Thus, uniformly in the lifts on this event, with $j=v_p(x)$, the statistic is
+\[
+ \sum_i\min(m_{h,i}p^{j-k},p^l)+O(p^{-k});
+\]
+the implied constant includes the uniform arithmetic error. The true lift forces $j\ge k$, hence yields the lower bound. For every lift $j\le k$ occurs with probability at least $1-1/p$ for each $y$, by excluding at most one residue class of $z$. The simultaneous good event has probability $>1/4$, giving the upper bound for the lower quartile. The same computation includes $p=2$, and yields the exact rounded value. Finally, abstract direct sums of cyclic modules at a single $P_h$ with the same $S_l$ have the same dimensions at every depth, because the truncated contribution at $j=\min(n,v_p(a(h)))$ is $p^jS_{n-j}(h)$. This proves sharpness, not arithmetic realizability of every abstract example.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Milne} J.~S.~Milne, \emph{Class Field Theory}, version 4.03, 2020.
+\bibitem{Monsky} P.~Monsky, \emph{Some invariants of $\mathbb Z_p^d$-extensions}, Math.\ Ann.\ 255 (1981), 229--233.
+\bibitem{OS} T.~Ochiai and K.~Shimomoto, \emph{Specialization method in Krull dimension two and Euler system theory over normal deformation rings}, \href{https://arxiv.org/abs/1706.01571v1}{arXiv:1706.01571v1}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT.
+\end{document}
+

@@ -1,0 +1,254 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{Sparse heat jets on closed manifolds: local replacement and singular values}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize when a point source has the same sparse heat observations as a smooth signed source supported in a prescribed open set of a closed Riemannian manifold. The criterion consists of a summability condition on the observation times with multiplicity and a strict distance inequality at each observation point. It remains exact for sources in \(H^{-1/2}\), and this exponent is sharp over the class of configurations. For sparse observations we also estimate the singular values of the continuation map between two ordered open sets. The leading logarithmic scale is determined by the products of inverse observation times and squared-distance gaps.
+\end{abstract}
+
+\section{Statements}
+Let \(M\) be a closed connected smooth Riemannian manifold of dimension \(d\ge2\), \(A=-\Delta_g+V\), \(V\) smooth and real, and \(p_i\) a finite nonempty list of distinct points. At \(p_i\) observe all space derivatives through order \(k_i\) and time derivatives through order \(m_{in}-1\) at distinct times \(t_{in}\downarrow0\), with \(m_{in}\ge1\). One may also observe finitely many coefficients against eigenfunctions of \(A\). Write \(\mathcal O\) for this observation map and \(d_i(x)=d(p_i,x)\).
+\begin{theorem}[Local replacement]\label{local}
+For a nonempty open set \(D\) and \(y\in M\), a real \(g\in C_c^\infty(D)\) satisfies \(\mathcal Og=\mathcal O\delta_y\) if and only if for every \(i\)
+\begin{equation}\label{criteria}
+ \sum_n m_{in}t_{in}<\infty,\qquad d_i(y)>\inf_Dd_i .
+\end{equation}
+Under the time condition, for any compact \(K\) with \(\min_Kd_i>\inf_Dd_i\) for all \(i\), there is a single smooth kernel \(Q\) with input variable near \(K\) which sends every \(f\) supported in \(K\) to a function with support in a common compact subset of \(D\), preserves \(\mathcal O\), and satisfies \(\norm{Qf}_{C^j}\le C_{j,N,K}\norm{f}_{H^{-N}}\) for every \(j,N\ge0\).
+\end{theorem}
+\begin{theorem}[Endpoint]\label{endpoint}
+The same criterion holds if the replacement source is allowed to lie in \(H^{-1/2}(M)\) and have support in \(\overline D\). No strictly lower exponent works uniformly over the allowed configurations.
+\end{theorem}
+\begin{theorem}[Transfer]\label{transfer}
+Assume the time conditions. Let \(D,F\) be nonempty open sets, \(b_i(G)=\inf_Gd_i^2\), and \(\Delta_i=b_i(F)-b_i(D)>0\) for all \(i\). Let \(\mathcal V\) be the finite linear span of the smooth representers of the heat samples by themselves, and \(\mathcal H_D=\overline{\mathcal V|_D}^{L^2(D)}\). Then continuation \(u|_D\mapsto u|_F\) induces a well-defined compact operator \(J:\mathcal H_D\to L^2(F)\). List in nondecreasing order the numbers \(q=\Delta_i/(4t_{in})\), repeating each according to its multiplicity
+\[
+ w_{in}=\sum_{k=0}^{k_i}h_{d,k}
+              \left(m_{in}+\left\lfloor(k_i-k)/2\right\rfloor\right),
+\]
+where \(h_{d,k}\) is the dimension of the degree \(k\) homogeneous harmonic polynomials in \(d\) variables. Write \(N(L)=\#\{j:q_j\le L\}\). For \(\epsilon\in(0,1)\) there are \(C_\epsilon,c_\epsilon\), with \(c_\epsilon\) a nonnegative integer, such that for all large \(L\),
+\[
+ s_{N(L)+1}(J)\le C_\epsilon e^{-(1-\epsilon)L},
+ \qquad s_{N(L)-c_\epsilon}(J)\ge C_\epsilon^{-1}e^{-(1+\epsilon)L}.
+\]
+If \(q_{j+1}/q_j\to1\), then \(-\log s_j(J)\sim q_j\). For general time sequences no removal of the finite index loss in the lower bound is asserted.
+\end{theorem}
+
+Adding a constant to \(A\) gives an invertible triangular change of the time jets and preserves the eigenfunction coefficients. Hence take \(A\ge1\). Write \(C(s)=\cos(s\sqrt A)\), \(S(s)=\sin(s\sqrt A)/\sqrt A\). Spectral calculus gives
+\begin{equation}\label{wave}
+ e^{-tA}=(\pi t)^{-1/2}\int_0^\infty e^{-s^2/4t}C(s)\,ds .
+\end{equation}
+For point evaluation of a differential operator \(B\) at \(p\), \(C(s)B^*\) is uniformly bounded in a fixed negative Sobolev space and has support in \(d(p,x)\le |s|\). Use finite propagation for the normally hyperbolic wave equation on \(\R\times M\) \cite[Theorem 3.2.11]{bgp}, followed by duality. If a smooth weight vanishes near \(s=0\), decays, and has integrable derivatives, then
+\begin{equation}\label{parts}
+ A^L\int_0^\infty w(s)C(s)B^*\,ds=(-1)^L
+                  \int_0^\infty w^{(2L)}(s)C(s)B^*\,ds .
+\end{equation}
+This also holds for smooth even weights at zero. Sobolev embedding and elliptic estimates bound the \(C^j\) norm by finitely many \(L^1\) derivative norms of \(w\). Locally away from \(p\) weights may be cut off below the minimum distance by finite propagation.
+
+\section{Wave response at a regular first arrival}
+In normal coordinates at \(p_i\) choose a real basis \(Y_\ell\) of homogeneous harmonic polynomials for degrees \(k(\ell)\le k_i\), and let \(B_{i\ell}\) be the evaluation of the associated constant-coefficient derivative. By harmonic decomposition of each principal symbol and downward induction, all differential evaluations of order at most \(k_i\) are spanned by \(B_{i\ell}A^j\), \(k(\ell)+2j\le k_i\). Conversely each has the indicated order. Thus each row \(\ell\) requires exactly \(M_{i\ell n}=m_{in}+\lfloor(k_i-k(\ell))/2\rfloor\) time-jet orders (counting order zero), since multiplication by \(A\) equals minus time differentiation.
+
+At a regular point \(x_*\ne p\) outside the cut locus put \(u=d(p,x)^2,\ v=s^2,\ r=\sqrt u\), let \(\theta\) denote direction at \(p\), and let \(\Theta\) be the normal volume density. Put \(\alpha=(d-1)/2\), \(\chi_b(z)=z_+^b/\Gamma(b+1)\), extended to distributions by differentiation. Until shortly after the first arrival the kernel has the finite expansion
+\begin{equation}\label{param}
+ S(s;p,x)=\sum_{j=0}^J U_j(p,x)\chi_{j-\alpha}(v-u)+R_J,
+ \qquad U_0=(2\pi^\alpha)^{-1}\Theta^{-1/2}.
+\end{equation}
+Here \(R_J\) is causal and as smooth as desired to any prescribed finite order by taking \(J\) sufficiently large, including a fixed number of center derivatives. To see this, substitution in the wave equation using \(|\nabla u|^2=4u\) and \(\Delta u=2d+2r\partial_r\log\Theta\) gives
+\[
+ (4r\partial_r+2r\partial_r\log\Theta+4j)U_j=-A_x U_{j-1},\qquad U_{-1}=0 .
+\]
+The integrating factor \(\Theta^{1/2}r^j\) gives smooth solutions by radial integration. The initial velocity is the point mass: in Euclidean coordinates the radial beta integral for \(\chi_{-\alpha}(s^2-|x|^2)\) equals \(2\pi^\alpha s\); higher terms are \(O(s^{1+2j})\) against a smooth test. Smooth metric density and \(U_0\) do not change the leading coefficient. Cut off in the normal domain, identically one near the whole minimizing geodesic. The cutoff error has a strict positive broken-geodesic excess \(d(p,z)+d(z,x_*)-d(p,x_*)\) on its support. Finite propagation excludes it from the local first arrival. The last residual is a smooth multiple of \(\chi_{J-\alpha}\); Duhamel with zero initial data and Sobolev estimates gives the claimed regularity. The same excess holds on small neighborhoods of both endpoints, so the center derivatives are legitimate.
+
+Fix a small polar rectangle around \(x_*\), with a radial-square interval \([a,a+4\eta]\) inside it, \(a>0\). For arbitrary smooth row inputs \(h_\ell\) supported in \([a,a+2\eta]\), there is a smooth \(f\) in the rectangle, with
+\begin{equation}\label{response}
+ \frac{B_\ell C(\sqrt v)f}{2\sqrt v}=h_\ell(v)\quad(0<v<a+3\eta),\qquad
+ \norm f_{L^1}\le C\sum_\ell \norm{h_\ell}_{L^1}.
+\end{equation}
+The source can be chosen linearly with common compact support and continuous dependence in all smooth norms. Its radial support begins no earlier than the first input. Indeed set \(f=\rho(\theta)\sum_\ell Y_\ell(\theta)F_\ell(u)\) with a nonnegative angular bump positive on a patch. The left side of \eqref{response} is \(B_\ell\partial_v S\) applied to \(f\). The leading derivatives of \(\chi\) contribute \((2r)^{k(\ell)}Y_\ell(\theta)\); all other terms have fewer \(\chi\)-derivatives. Apply \(I^{\alpha+k(\ell)}\), where \(I^b\) is causal convolution by \(\chi_{b-1}\), \(I^0=1\). The semigroup rule follows from the beta integral and differentiation. The leading term gives a multiplier \(G(v)\); the remaining terms are Volterra integrals with smooth kernels, including the causal remainder after taking \(J\) large for any fixed regularity. The row of \(G\) is \((2\sqrt v)^{k(\ell)}\) times the corresponding row of the Gram matrix with weight \(\rho U_0\Theta v^{d/2-1}/2\). This Gram matrix is positive definite since a finite sum of spherical harmonics cannot vanish on an open patch of the connected sphere without vanishing identically. Solve
+\[
+ G(v)F(v)+\int_a^v L(v,u)F(u)\,du
+       =\big(I^{\alpha+k(\ell)}h_\ell(v)\big)_\ell
+\]
+by successive approximations, with the \(n\)-fold Volterra integral bounded by \(C^n/n!\) times the interval length to the \(n\)th power. The same convergent iteration gives the \(L^1\) estimate, and differentiation gives smooth dependence. The kernel of the residual is independent of the choice of truncation off the diagonal, so the finite-regularity arguments give one smooth solution. Cut it smoothly after \(a+3\eta\), and invert the causal fractional integration by complementary integration and integer differentiation. Causality proves the assertion about initial support.
+
+\section{Coordinates without time separation}
+For each row separately, list \(\lambda=(4t_{in})^{-1}\) with its row multiplicities as \(\lambda_j\), in nondecreasing order, so \(\sum_j\lambda_j^{-1}<\infty\). Let \(E\subset L^2(0,\infty)\) be the closed span of the functions \(r^b e^{-\lambda r}\) with \(0\le b\) less than the multiplicity. An orthonormal basis \(\psi_j\) has Laplace transforms
+\begin{equation}\label{basis}
+ P_j(z)=\frac{\sqrt{2\lambda_j}}{z+\lambda_j}
+                      \prod_{h<j}\frac{\lambda_h-z}{\lambda_h+z}.
+\end{equation}
+Partial fractions give the triangular span; the zeros at earlier positive exponents give orthogonality, and Plancherel gives norm one since the product has modulus one on the imaginary axis.
+
+Let \(\omega\) be the convolution of the uniform probability measures on \([0,\eta 2^{-h}]\), \(h\ge1\). It is supported in \([0,\eta]\) and smooth since its Fourier transform decays faster than any power by using finitely many factors at a time. Its Laplace transform \(H(z)\) has no zeros for \(\Re z>0\), and on \(\Re z\ge |z|/\sqrt2\),
+\begin{equation}\label{H}
+ \log^+|H(z)^{-1}|\le C\sum_{h\ge1}\log(1+\eta 2^{-h}|z|)=o(|z|).
+\end{equation}
+For a factor with \(\eta 2^{-h}|z|\le1\) use its expansion at zero; otherwise the numerator \(1-e^{-\eta2^{-h}z}\) is bounded away from zero. Dominated convergence proves the last estimate. Expand \(\psi_j=\sum_{\lambda,b}c_{j\lambda b}r^b e^{-\lambda r}\) and set
+\[
+ \Psi_j(r)=\sum_{\lambda,b}c_{j\lambda b}(-\partial_\lambda)^b
+                          \big(e^{-\lambda r}/H(\lambda)\big).
+\]
+For \(|r|\ge\delta>0,\ |\arg r|\le\nu<\pi/4\), one has
+\begin{equation}\label{sector}
+ |\partial_r^q\Psi_j(r)|+|\partial_r^q\psi_j(r)|
+          \le C_{\delta,\nu,q}\lambda_j^{-1/2}|r|^{-q-1}.
+\end{equation}
+Indeed use the inverse Laplace contour on the two rays \(\arg z=\pm3\pi/4\), oriented from the lower ray to the upper through zero, with integrand \(e^{zr}P_j(z)/H(-z)\). Finite partial fractions and residues identify \(\Psi_j\), including higher poles; the closing arcs on the negative side vanish by \eqref{H}. The same holds for \(\psi_j\) without \(H\). Along the rays,
+\[
+ |P_j(z)|\le C\lambda_j^{-1/2}
+    \exp\!\Big(C\sum_h\min(|z|/\lambda_h,\lambda_h/|z|)\Big).
+\]
+Use \(|\lambda+z|\ge c(\lambda+|z|)\) and the squared ratio of numerator and denominator. The exponent is \(o(|z|)\) by dominated convergence using \(\sum_h1/\lambda_h<\infty\). Since \(|e^{zr}|\le e^{-c_\nu |z||r|}\), one absorbs the subexponential factors against part of this decay and integrates \(|z|^q\). In particular, for \(a=r_0^2>0,\ s\ge r_0+\delta\) one has
+\begin{equation}\label{tail}
+ |\partial_s^q\Psi_j((s+\zeta)^2-a)|\le
+ C_{q,\delta}\lambda_j^{-1/2}(1+s)^{-2-q}
+\end{equation}
+uniformly for suitably small complex shifts \(\zeta\).
+
+Use the coordinates
+\[
+ D_f(\lambda)=\frac{e^{a\lambda}\sqrt{\pi t}}{H(\lambda)}B e^{-tA} f,\quad
+ t=(4\lambda)^{-1},\qquad
+ S_j(f)=\sum_{\lambda,b}c_{j\lambda b}(-\partial_\lambda)^bD_f(\lambda).
+\]
+The change from any finite complete prefix of the original jet data to these coordinates is invertible by the finite triangular span, the nonvanishing multiplier and the change of variable; repeated exponents are taken in jet order. The wave formula gives
+\begin{equation}\label{coordinate}
+ S_j(f)=\int_0^\infty\Psi_j(s^2-a)BC(s)f\,ds .
+\end{equation}
+On compact sets with \(d(p,x)>r_0\), \eqref{parts} and \eqref{tail} give \(C^q\) bounds \(O(\lambda_j^{-1/2})\) on the representers. If the response \(BC(\sqrt v)f/(2\sqrt v)\) contains the component \((\omega*g)(v-a)\) for \(g\in L^2(0,\eta)\) extended by zero, then this component contributes exactly \(\langle g,\psi_j\rangle\) by convolution and Laplace transformation. A remaining component supported in \(s^2\ge a+\delta\) and bounded in the \(s\)-density contributes \(O(\lambda_j^{-1/2})\) times that bound.
+
+\section{A closed range with finite codimension}
+If \(\min_Kd_i>\inf_Dd_i\), choose \(x_i\in D\) outside the cut locus of \(p_i\) such that \(0<r_i=d_i(x_i)<\min_Kd_i\) and \(d_i(x_j)>r_i\) for \(j\ne i\). The \(r_i\) can also be chosen arbitrarily close to their respective infima. Here is the selection argument. Choose one candidate for each strict upper bound and perturb all candidates to avoid centers and cut loci, distinct candidates tying under any given \(d_i\), and coincident gradients for distinct centers. Regular loci are open and dense, as follows by backing up along a minimizing geodesic. Coincident gradients at a regular point can only occur on a geodesic extension joining the two centers; that segment must be the unique minimizing geodesic, since one center is interior to the unique minimizing segment from the other. In \(d\ge2\) the excluded extension has no interior. For each \(i\) take the closest candidate \(c_i\) to \(p_i\). Move \(c_i\) to \(x_i=\exp_{c_i}(-\tau\nabla d_i)\) with a common small \(\tau>0\). If \(c_i=c_j\), the comparison difference is \(\tau(1-\langle\nabla d_i,\nabla d_j\rangle)+O(\tau^2)>0\); if they are distinct it was strict before perturbation.
+
+Set \(a_i=r_i^2\) and choose small rectangles as in \eqref{response}, all inside \(D\), with \(d_i^2>a_i+4\eta\) on the rectangles of all other centers. For each row put \(h_{i\ell}(v)=(\omega*g_{i\ell})(v-a_i)\) and let \(P g\) be the sum of the resulting smooth sources. The Hilbert domain \(X\) is the direct sum of the \(L^2(0,\eta)\) row spaces. \(P\) has common compact support and is bounded to every \(C^q\) norm, by the smoothing convolution and the Volterra construction. Let \(Y\) be the row coefficient \(\ell^2\) direct sum, with an additional Euclidean block for the selected eigenfunction coefficients if present, and let \(\mathcal S\) denote all these coordinates together.
+
+By finite propagation and \eqref{response}, \(T=\mathcal SP:X\to Y\) is a compact perturbation of the restriction coefficient map \(J_0:g\mapsto(\langle g,\psi_j\rangle)\) (zero in the finite block). The late responses are uniformly bounded by the smooth norm of \(Pg\), using spectral calculus; the coefficient bound \(O(\lambda_j^{-1/2})\) makes their map Hilbert--Schmidt. On each row \(J_0J_0^*\) is identity minus the Gram operator of \(\psi_j|_{(\eta,\infty)}\); this latter operator is compact by \eqref{sector} and summability. Thus \(TT^*=I_Y+\text{compact}\). Its restriction to the orthogonal complement of its kernel has bounded inverse by the compact self-adjoint spectral theorem. It follows that \(\operatorname{Ran}T=(\ker T^*)^\perp\) is closed and of finite codimension.
+
+For \(U(r)=\{x:d_i(x)>r_i\ \forall i\}\), \(D\cap U(r)\) is nonempty by moving slightly outward from any \(x_i\). Define the closed finite-codimension subspace
+\begin{equation}\label{range}
+ \mathcal R=\operatorname{Ran}T+\mathcal S(C_c^\infty(D\cap U(r))).
+\end{equation}
+The second term makes sense by \eqref{tail}; a finite list of fixed test functions suffices modulo \(\operatorname{Ran}T\). The resulting bounded surjection from \(X\) plus a finite-dimensional space onto \(\mathcal R\) has a bounded right inverse by restriction to the orthogonal complement of its kernel. Therefore every element of \(\mathcal R\) is realized by a source of common compact support in \(D\), continuously in all smooth norms.
+
+\section{Eliminating the annihilator on the exterior}
+For \(c\in\mathcal R^\perp\), let its row weights be
+\[
+ W_{i\ell}(s)=\sum_j c_{i\ell j}\Psi_{i\ell j}(s^2-a_i),\qquad s>r_i .
+\]
+They are real analytic with the tail bound \(O_q((1+s)^{-2-q})\), including small complex shifts, by \eqref{tail} and Cauchy--Schwarz. The smooth function
+\begin{equation}\label{dual}
+ \mathcal F=\sum_{i,\ell}\int_{r_i}^\infty
+             W_{i\ell}(s)C(s)B_{i\ell}^*\,ds+\sum_\beta b_\beta\phi_\beta
+\end{equation}
+is defined on \(U(r)\), using a local lower cutoff below the relevant distances; no integrability of \(W\) at the endpoint is required. It is zero on \(D\cap U(r)\) by \eqref{range}. For each \(i\), let \(R_i\in[0,r_i]\) be the smallest lower endpoint of the common interval of real analytic continuation of its rows on the positive real axis. Uniqueness on overlapping intervals means all rows are defined on \((R_i,\infty)\). Formula \eqref{dual} with local cutoffs now extends \(\mathcal F\) to \(U(R)\).
+
+The extension vanishes on the components of \(U(R)\) meeting \(D\cap U(r)\). For this, on a small relatively compact coordinate neighborhood in \(U(R)\), use smooth cutoffs whose derivatives are supported below every relevant distance. Replace each weight by its average at \(s+i\tau,s-i\tau\) times the cutoff, and each spectral term by \(b_\beta\phi_\beta\cosh(\sqrt{\mu_\beta}\tau)\). For small real \(\tau\) this produces a smooth function \(\widetilde{\mathcal F}\) by \eqref{parts}, compact-interval analyticity and the tail estimate. It satisfies \((A-\partial_\tau^2)\widetilde{\mathcal F}=0\): the second shift derivative is the negative second \(s\)-derivative and cutoff errors vanish by finite propagation. Its Cauchy data at \(\tau=0\) are \((\mathcal F,0)\). If \(\mathcal F\) vanishes on an open subset, the equation forces infinite-order vanishing at an interior point there. The operator is elliptic with smooth principal coefficients and bounded lower coefficients on local compact sets; Aronszajn's theorem \cite{aronszajn} applies. Overlapping neighborhoods then give the vanishing on each stated component.
+
+Assume some \(R_i>0\) and take a point \(z\) in such a component \(U_*\), regular with respect to all centers and with distinct gradients as above. Perturb so that \(d_i(z)-R_i\) for the positive \(R_i\)'s are distinct. Take the smallest and follow its minimizing geodesic from \(z\) to \(x_*\) with \(d_i(x_*)=R_i\). The others with positive radii retain a strict margin by the Lipschitz property of distance; no zero-radius center lies on the segment, by distinct gradients. The endpoint is regular since it lies strictly inside the minimizing geodesic from \(z\) to \(p_i\). Its polar rectangle on the outer side lies in \(U_*\) and all other distance inequalities have a positive margin there.
+
+Fix one of this center's rows. Use \eqref{response} from \(a=R_i^2\), with its sole nonzero input \(\varphi_\varepsilon(\sqrt v-b)/(2\sqrt v)\), where \(\varphi_\varepsilon\) is a nonnegative smooth approximate delta on \((-\varepsilon,\varepsilon)\) and \(R_i<b<R_i+\gamma\), \(0<\varepsilon<(b-R_i)/4\). For a common small \(\gamma>0\) the source \(f_\varepsilon\) has bounded \(L^1\) norm, is supported in the rectangle at radii at least \(b-\varepsilon\), and produces exactly \(\varphi_\varepsilon(s-b)\) in the chosen row below \(R_i+4\gamma\); the remaining rows at every center vanish up to \(R_j+4\gamma\). By finite propagation \(C(t)f_\varepsilon\) is supported in \(U_*\) for real \(|t|<(b-R_i)/4\). Insert it in \(\langle\mathcal F,C(t)f_\varepsilon\rangle=0\). Using \(2C(s)C(t)=C(s+t)+C(s-t)\) and changing variables in the integrals gives
+\begin{equation}\label{reflect}
+ 0=\frac12\int\varphi_\varepsilon(u-b)\big(W(u+t)+W(u-t)\big)\,du
+                     +L_\varepsilon(t).
+\end{equation}
+The late term uses weights \(\kappa_j(u)(W_{j\ell}(u+t)+W_{j\ell}(u-t))/2\), where \(\kappa_j\) changes from zero to one strictly between \(R_j+2\gamma\) and \(R_j+3\gamma\), in addition to the finite spectral terms with multiplier \(\cos(t\sqrt{\mu_\beta})\). Lower-end terms vanish by the prescribed responses and finite propagation, also for zero-radius rows using evenness in time. On the support of the late weights there is fixed clearance from the analytic endpoints. Thus \(L_\varepsilon\) is holomorphic on one disk \(|t|<\rho\), with bound independent of \(b,\varepsilon\), by \eqref{parts}, the tail bound including shifts, and the uniform \(L^1\) norm of \(f_\varepsilon\). Only the weights, not the wave group, have been shifted by complex parameters.
+
+With \(b\) fixed let \(\varepsilon\to0\) along a normal-family subsequence. Equation \eqref{reflect} gives \(W(b-t)=-2L(t)-W(b+t)\) on a small real interval. Its right side is real analytic along \(0\le t<\rho\), regardless of whether \(W(b+t)\) has a uniformly sized complex neighborhood as \(b\downarrow R_i\). Taking \(b-R_i<\rho/2\) extends \(W\) left of \(R_i\). The finitely many rows of \(i\) all extend some common positive amount, contradicting its definition. Thus every \(R_i=0\). The complement of finitely many points in \(M\) is connected since \(d\ge2\), so \(\mathcal F\) vanishes there.
+
+It follows that \(\mathcal S f\in(\mathcal R^\perp)^\perp=\mathcal R\) for every distribution supported in \(K\). Composing with the bounded source realization proves the sufficiency in Theorem~\ref{local}. Indeed \(x\mapsto\mathcal S\delta_x\) is a smooth \(Y\)-valued function on \(U(r)\), by the square-summable \(C^q\) estimates above. Compose this map with the realization, then cut off in the input variable on a neighborhood of \(K\). The resulting jointly smooth kernel has the common compact support and all asserted Sobolev bounds. The invertible changes of coordinates preserve the original observations.
+
+\section{Necessity and the sharp endpoint}
+For every fixed \(p,y\), the heat kernel of \(A\) satisfies, with \(l=d(p,y)\),
+\begin{equation}\label{hlower}
+ H_t(p,y)\ge c_{p,y}t^{-d/2}e^{-l^2/(4t)}
+\end{equation}
+for sufficiently small \(t\). Indeed on a compact non-cut neighborhood the leading coefficient in the short-time expansion is positive (the scalar coefficient \(\Theta^{-1/2}\)); we use Ludewig's Theorem 1.1 and Corollary 1.2 \cite{ludewig}. If \(l>0\), take a midpoint \(z_0\) of a minimizing segment. Both half segments are non-cut. The sum of the two squared distances is smooth nearby, has a minimum \(l^2/2\), and is at most \(l^2/2+C d(z,z_0)^2\) there. Positivity of the scalar heat kernel follows from the maximum principle. In the time-\(t/2\) composition restrict integration to a ball of radius \(\sqrt t\) around \(z_0\). This gives \eqref{hlower} without assuming any Hessian nondegeneracy. At \(l=0\) use the same non-cut expansion on the diagonal. It gives also the spectral projector estimate
+\begin{equation}\label{spect}
+ \sum_{\sqrt{\mu_\beta}\le L}|\phi_\beta(p)|^2\le C L^d
+ \qquad(L\ge1),
+\end{equation}
+by evaluating the diagonal kernel at \(t=L^{-2}\).
+
+Suppose \(g\in H^{-1/2}(M)\). If \(l>0\) and \(C(s)g(p)=0\) on \(|s|<l\) as a time distribution, then
+\begin{equation}\label{small}
+ (e^{-tA}g)(p)=o(t^{-d/2}e^{-l^2/(4t)}).
+\end{equation}
+To prove this let \(\chi\) be smooth, zero below \(-1\) and one above \(-1/2\), and use the cut weight \(w_t(s)=(\pi t)^{-1/2}\chi((s-l)/t)e^{(l^2-s^2)/(4t)}\) in \eqref{wave}, after extracting \(e^{-l^2/(4t)}\). Even extension at zero justifies removing the omitted part using the assumed support in signed time. Write \(W_t(\xi)\) for the cosine transform of \(w_t\) over \(s>0\). The substitution \(s=l+tu\) gives a weight \(\chi(u)e^{-lu/2-tu^2/4}\) with all derivative \(L^1\) norms uniformly bounded, whence \(|W_t(\xi)|\le C_N t^{1/2}(1+t|\xi|)^{-N}\). From \eqref{spect} by dyadic summation,
+\[
+ \norm{W_t(\sqrt A)\delta_p}_{H^{1/2}}^2
+ \le C_N t\sum_\beta(1+\sqrt{\mu_\beta})
+          (1+t\sqrt{\mu_\beta})^{-2N}|\phi_\beta(p)|^2\le C t^{-d}.
+\]
+After multiplying by \(t^{d/2}\), each fixed spectral component tends to zero, hence the vectors converge weakly to zero. Pair with \(g\) to obtain \eqref{small}. At \(l=0\), \eqref{spect} with the heat multiplier instead gives \(O(t^{-(d+1)/4})=o(t^{-d/2})\), since \(d\ge2\).
+
+If \(l\le\inf_D d(p,x)\) and \(g\) is supported in \(\overline D\), finite propagation gives the zero time interval for \(l>0\). In both cases the bound just proved contradicts \eqref{hlower} along the observations. If instead the time sum at one center diverges, \(f=\delta_y-g\) gives the holomorphic function \(Z(z)=(e^{-zA}f)(p)\), bounded by \(C(\Re z)^{-N}\) on \(|z-1|<1\), for an integer \(N\), by spectral calculus between Sobolev spaces. Thus \(z^{2N}Z(z)\) is bounded there since \(2\Re z>|z|^2\). If it is not identically zero, Jensen's formula implies the finite sum of the distances of its zeros to the circle, with multiplicities (remove any zero at the disk center first). The zeros \(t_{in}\) have multiplicities at least \(m_{in}\) by the observed time jets; their sum of distances to the boundary diverges. Thus \(Z=0\). Taking large positive times successively isolates each distinct eigenvalue's contribution to the heat expansion, proving equality of the two wave observations as time distributions by the rapid decay of cosine transforms of smooth time tests. Finite propagation for \(\delta_y\) gives the zero interval for \(g\) when \(l>0\); at \(l=0\) use the diagonal argument. This proves necessity for Theorems~\ref{local} and \ref{endpoint}.
+
+To see sharpness, use the round \(S^d\), \(V=0\), one observation center \(p\), and \(0<d(p,y)=l<\pi\). A normalized smooth surface density on the latitude \(\Sigma=\{d(p,x)=l\}\) reproduces all time values at \(p\) by rotation invariance when taken constant over \(\Sigma\). More generally, it can be supported in an arbitrary open patch of \(\Sigma\), with signs, and reproduce arbitrary fixed finite spatial order, all time derivatives, and finitely many chosen spectral coefficients. On the latitude the heat kernel is a function of \(p'\cdot x\); its derivatives in \(p'\) of bounded order at \(p\) restrict to a finite-dimensional space of angular polynomials. Add the restrictions of the chosen eigenfunctions, still a finite-dimensional space of analytic functions on \(\Sigma\). A weighted Gram inverse with a bump positive on an open subpatch represents the evaluation at \(y\) on that space. The resulting nonzero smooth surface density is in \(H^{-1/2-\epsilon}\) for every \(\epsilon>0\) but not \(H^{-1/2}\): in flattened coordinates, the Fourier transform in the normal variable is constant, and the one-dimensional frequency integral tests exactly the claimed threshold. Taking a divergent time sequence and \(D\) containing the support provides a failure of the criterion at every lower exponent.
+
+Two consequences of the proof are useful. Under the time conditions there are infinitely many smooth null sources in any open region, with arbitrary initial restrictions on a sufficiently small ball there: choose a regular \(y\), move a little towards each center to choose a disjoint \(D\) inside the region, and use \(f-Qf\) for arbitrary \(f\) supported in a small ball about \(y\). If \(V=0\), include the constant coefficient to preserve mass; add a common sufficiently large smooth nonnegative bump on the support of \(Qf\), then normalize. This gives distinct smooth probability densities with identical observations, or, starting from a point source, an atomic-containing probability measure and a smooth density with identical observations. The replacement source itself need not be nonnegative.
+
+\section{The singular-value estimates}
+Write \(b_i(G)=\inf_G d_i^2\). For either \(G=D\) or \(G=F\), perform the closed-range construction in \(G\) with \(a_i\) arbitrarily close above \(b_i(G)\), and let \(\mathcal R_G\) denote the resulting space. No additional spectral coordinates are needed here. By the finite changes of coordinates, every \(u\in\mathcal V\) can be written \(u=\mathcal S_G^*c\) for a finite row vector \(c\), with the output on all of \(M\). If \(c_0\) is its orthogonal projection onto \(\mathcal R_G\), the bounded right inverse in \eqref{range} gives
+\begin{equation}\label{proj}
+ \norm{c_0}\le C_G\norm{u}_{L^2(G)}.
+\end{equation}
+Indeed test against the unit ball of \(\mathcal R_G\), each element of which is represented on \(G\) by a source of uniformly bounded \(L^2\) norm. The annihilator proof shows \(u=\mathcal S_G^*c_0\) on \(U(r_G)\), where the infinite expansion represents smooth functions on compact subsets. Only finite expansions are used outside this exterior. Summability implies \(\sum_j q_j^{-1}<\infty\) and \(N(L)=o(L)\): after any finite initial segment, bound the count divided by \(L\) by the tail reciprocal sum.
+
+\paragraph{Upper bound.}
+Use \(G=D\) and choose \(a_i\) so close above \(b_i(D)\) that \(F\subset U(r_D)\) with uniform positive margins. In each \(E\), retain the closed subspace generated by the exponents \(\lambda>\Lambda_i=L/\Delta_i\) alone, with all their copies. Its codimension is at most the number removed, since the sum of a closed subspace and a finite-dimensional space is closed. The total discarded dimension is at most \(N(L)\). Decompose \(c_0\) with respect to these subspaces; the complement contributes rank at most \(N(L)\) on \(F\). In the retained subspaces redo \eqref{basis} using only the retained exponents. The formula for \(\Psi\) is the same linear operation on each exponential polynomial, and the representations agree by density and the smooth boundedness of the exterior kernel.
+
+For a retained row, fix small \(0<\theta<\pi/4\) and \(0<\sigma<1\). Use the rays \(\arg z=\pm(\pi-\theta)\), \(|z|\ge\sigma\Lambda_i\), joined by the arc on the negative side with radius \(\sigma\Lambda_i\). The poles \(-\lambda\) are inside the left closure. Uniformly on the contour, \(|z+\lambda|\ge c_{\theta,\sigma}(\lambda+|z|)\), and
+\[
+ \log \left|(\lambda-z)/(\lambda+z)\right|
+       \le C_{\theta,\sigma}|z|/\lambda.
+\]
+The whole sum over retained exponents is \(o(1)|z|\) as \(L\to\infty\). The inverse \(H(-z)^{-1}\) gives another uniform \(o(1)|z|\) by \eqref{H}, because \(|z|\ge\sigma\Lambda_i\). Closing at infinity and integrating gives, for \(r\ge r_*>0\), any fixed derivative order \(q\), and \(\kappa<\sigma\cos\theta\),
+\[
+ |\partial_r^q\Psi_j^>(r)|\le C_{q,r_*,\kappa}\lambda_j^{-1/2}
+                                       e^{-\kappa\Lambda_i r}.
+\]
+Indeed the exponent from \(e^{zr}\) is at most \(-\cos\theta |z|r\); a fixed fraction of the slack absorbs the polynomial factors and radial integration. The same argument with part of this slack reserved bounds the integrals in \(s\) after \(r=s^2-a_i\). On \(F\) insert a cutoff below \(b_i(F)\) by finite propagation, leaving \(r\ge(1-\delta)\Delta_i\) on its support, with \(\delta>0\) arbitrarily small by the initial choice of \(a_i\). Choose \(\sigma,\kappa\) near one and \(\theta,\delta\) near zero. Estimate \eqref{parts} then gives \(C_\epsilon\lambda_j^{-1/2}e^{-(1-\epsilon)L}\) for each retained representer in \(L^2(F)\). Summing squares and using \eqref{proj} gives the same exponential operator-norm bound up to a constant. In particular any \(u\) zero on \(D\) is zero on \(F\) by \eqref{proj} and the annihilator argument, and the map is bounded (already by the exterior estimates) and compact by finite-rank approximation. The upper singular-value estimate follows.
+
+\paragraph{Lower bound.}
+Now use \(G=F\) with \(a_i\) arbitrarily close above \(b_i(F)\). In the finite coefficient span of the first \(N(L)\) basis functions (rowwise \(\lambda\le L/\Delta_i\)), intersect with \(\mathcal R_F\). This costs at most \(c_\epsilon=\operatorname{codim}\mathcal R_F\) dimensions. On this intersection \eqref{proj} says \(\norm u_{L^2(F)}\ge C_F^{-1}\norm c\).
+
+On each row, set \(\Lambda=L/\Delta_i\). Invert Laplace by the two segments of arguments \(\pm3\pi/4\) from zero to radius \((1+\delta')\Lambda\) and the arc closing them on the left. All poles of each low basis element are enclosed. On the arc every denominator obeys \(|z+\lambda|\ge\delta'\Lambda\); on the segments it is bounded below by \(c(\lambda+|z|)\). Each product factor is therefore bounded by \(C_{\delta'}\), and their number is \(O(N(L))=o(L)\). The prefactor and finitely many derivative powers of \(z\) grow at most polynomially, while \eqref{H} bounds the inverse smoothing multiplier by \(e^{o(L)}\) uniformly. On any bounded real \(r\)-interval this gives
+\[
+ |\partial_r^q\Psi_j(r)|\le
+ \exp\big((1+\delta')\Lambda\max(-r,0)+o(L)\big),
+\]
+uniformly over the low basis elements. For large positive \(r\) use \eqref{tail}. On \(D\) cut below \(s^2=b_i(D)-\delta\) when \(b_i(D)>0\); if \(b_i(D)=0\), retain the even weight near zero so that \eqref{parts} has no boundary terms. For the finite expressions in question this imposes \(\max(a_i-s^2,0)\le\Delta_i+2\delta\). Taking \(\delta,\delta'\) small and applying \eqref{parts}, with the square-root loss from summing at most \(N(L)\) vectors absorbed in \(e^{o(L)}\), gives \(\norm u_{L^2(D)}\le C_\epsilon e^{(1+\epsilon)L}\norm c\). The map from the intersection to \(u|_D\) is injective by well-definedness of \(J\) and the lower norm bound on \(F\). Apply the singular-value variational principle on the resulting subspace of dimension at least \(N(L)-c_\epsilon\).
+
+For the asymptotic use \(L\) just below \(q_j\) in the upper bound, and \(L=q_{j+c_\epsilon}\) in the lower one. This gives
+\[
+ (1-\epsilon)q_j-O_\epsilon(1)\le-\log s_j
+       \le(1+\epsilon)q_{j+c_\epsilon}+O_\epsilon(1).
+\]
+Fix \(\epsilon\), apply the adjacent-ratio hypothesis, and then let \(\epsilon\downarrow0\). Adding finitely many prescribed eigenfunction coefficients to the span only changes the upper rank bound by their number (use the closed range with finite block) and does not change the asymptotic or require dropping the lower bound. For example, for one value sensor with \(t_n=c n^{-\beta}\), \(\beta>1\), the leading logarithm is \((\Delta/(4c))j^\beta\).
+
+\section*{Scope}
+We have used finite sets of fixed sensors, finite fixed spatial jet orders, smooth closed manifolds, real smooth scalar potentials, and positive observation times tending to zero. The transfer result compares the restrictions of a span of sampling kernels, not the singular values of the initial-data-to-time-record observation map. It does not remove the finite index loss for irregular sequences or address general moving sensors or boundaries.
+
+\begin{thebibliography}{9}
+\bibitem{bgp}
+C. B\"ar, N. Ginoux and F. Pf\"affle, \emph{Wave Equations on Lorentzian Manifolds and Quantization}, EMS, 2007;
+\href{https://arxiv.org/abs/0806.1036}{arXiv:0806.1036v1}.
+\bibitem{aronszajn}
+N. Aronszajn, A unique continuation theorem for solutions of elliptic partial differential equations or inequalities of second order,
+\emph{J. Math. Pures Appl.} \textbf{36} (1957), 235--249.
+\bibitem{ludewig}
+M. Ludewig, Strong short-time asymptotics and convolution approximation of the heat kernel,
+\href{https://arxiv.org/abs/1607.05152}{arXiv:1607.05152v3}.
+\bibitem{fl}
+E. Fricain and P. Lef\`evre, \(L^2\)-M\"untz spaces as model spaces,
+\href{https://arxiv.org/abs/1706.03347}{arXiv:1706.03347v2}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT.
+\end{document}
+

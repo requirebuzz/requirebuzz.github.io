@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,microtype,hyperref}
+\geometry{hmargin=1.12in,vmargin=0.98in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\A}{\mathbb A}
+\newcommand{\G}{\mathbb G}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\red}{\operatorname{red}}
+\title{The integral weak Hilbert property for punctured homogeneous spaces}
+\author{requirebuzz}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(X\) be a geometric homogeneous space of a connected algebraic group over a number field \(K\). After one finite extension of \(K\), chosen independently of the puncture, the complement of every closed subscheme of codimension at least two has a model with a Zariski-dense set of integral points avoiding the rational images of any finite family of ramified covers. The allowed finite set of places is chosen before the covers. The proof gives many integral points in a fixed finite-rank subgroup of a semiabelian variety, handles vertical ramification by Frobenius equidistribution on that subgroup and horizontal ramification by restriction to a one-dimensional torus, and then descends along smooth and finite étale morphisms. This establishes the connected-algebraic-group case of the punctured integral weak Hilbert property in Luger's Conjecture~1.5.
+\end{abstract}
+
+\section{Statement and conventions}
+
+A cover means a finite surjective morphism from a normal integral variety. Ramification means that the cover is not étale. A subset of rational points of a normal variety is \emph{not strongly thin} if, after removing the rational images of any finite family of ramified covers, it is still Zariski dense. All fields in the proof are number fields unless otherwise indicated, and models are of finite type. Enlarging a finite set of places is allowed before the family of covers is specified. Models of the same generic fibre become isomorphic after inverting finitely many primes.
+
+\begin{theorem}\label{thm:main}
+Let \(X\) be a geometric homogeneous space of a connected algebraic group over \(K\). There is a finite extension \(L/K\) depending only on \(X\) and the action such that, for every finite extension \(L'/L\) and every closed subscheme \(Z\subset X_{L'}\) of codimension at least two, there are a finite set \(S\) of places of \(L'\) and a model of \(X_{L'}\setminus Z\) over \(\OO_{L',S}\) whose integral points are not strongly thin. In particular, \(S\) is independent of the covers.
+\end{theorem}
+
+Zero-dimensional homogeneous spaces are immediate after choosing the orbit point. In the group case, this is the assertion in part (5) of \cite[Conjecture~1.5]{Luger}; the linear case is \cite[Theorem~1.4]{Luger}. The argument below uses the translated evaluation and point--prime counting method of \cite{Sakar} and supplies the estimates needed for semiabelian extensions. Strong thinness concerns the punctured variety. Any ramified cover of it extends by normalization to a ramified cover of the original smooth variety, so it is enough to work with covers of the original variety. We may replace all punctures by their reductions.
+
+\section{Large reduction images and vertical covers}
+
+Fix a geometrically simple abelian variety \(B\) of dimension \(b>0\) and a torsion-free subgroup \(\Gamma_0\) of rank \(r\), all over \(L\). For a finite set of good places removed once and for all, the reduction map has target \(B(\F_v)\).
+
+\begin{lemma}\label{lem:det}
+For any real \(M\geq 1\),
+\[
+ \sum_{|\red_v\Gamma_0|\le M}\log Nv\ll M^{1/b+2/r}.
+\]
+\end{lemma}
+\begin{proof}
+Fix a symmetric very ample embedding, put \(t=\lceil cM^{1/b}\rceil\) with \(c\) sufficiently large, and take a box \(\Omega\subset\Gamma_0\) of side \(O(t^{b/r})\) containing \(0\) and sufficiently many constant times \(t^b\) points. There is no nonzero restriction to \(B\) of a degree \(t\) form vanishing on the \(b\)-fold sum \(b\Omega\). Indeed, if \(Z_0\) is its zero divisor, set \(Z_j=\bigcap_{u\in j\Omega}(Z_0-u)\). Each \(Z_j\) contains \(0\) for \(j\le b\), so there are consecutive equal dimensions \(d\). A maximal component \(W\subset Z_{j+1}\) gives translates \(W+u\), \(u\in\Omega\), that are maximal components of \(Z_j\). They are all distinct: a nonzero element of the lattice generates a Zariski-dense subgroup and cannot stabilize a nonempty proper closed set. The number of these components is \(O(t^{b-d})\), by cutting a component at each step with a translated degree \(t\) divisor that does not contain it and applying Bézout. To see the bound even though the translated line bundles need not be isomorphic, use that they are numerically equivalent; at each cut the sum of degrees grows by at most \(t\). All maximal components of the common zero set are retained in this cutting process. This is a contradiction for a large enough box.
+
+The restriction space of degree \(t\) forms has dimension at least \(N=\lceil 2M\rceil\) by the Hilbert polynomial. Evaluation on \(b\Omega\) thus has a nonzero \(N\)-row, \(N\)-column monomial minor. At every place in the sum its locally primitive version drops rank to at most \(\lfloor M\rfloor\), since the points have at most that many distinct reductions. The determinant has valuation at least \(N-\lfloor M\rfloor\) there. The archimedean determinant bound and the product formula give a total valuation weight, after locally removing common row factors, of at most
+\[
+ O\!\left(t\sum_{i=1}^N h(P_i)+\log(N!)\right).
+\]
+In fact, in any fixed coordinate representatives, subtracting the row common factors at each finite place amounts to subtracting the row's local minimum coordinate valuation times \(t\); the archimedean bound is by the product of the \(t\)-th powers of the row coordinate norms times \(N!\). The global height absorbs both. Since \(h(P_i)\ll t^{2b/r}\) by the quadratic canonical height, division by \(N-\lfloor M\rfloor\) proves the estimate.
+\end{proof}
+
+Let \(A\) be an abelian variety of dimension \(g>0\) isogenous over \(L\) to a product of geometrically simple \(B_i\). Fix an integer \(s>\max(3,4g-2)\), and in each \(B_i(L)\) take a free lattice of rank \(s\dim B_i\). Let \(\Gamma_A\) be the image of the product lattice under the isogeny. The rank of each factor can be made this large after a single finite extension: a positive-dimensional abelian variety has infinite rank over \(\overline L\). Here is one proof of the last fact. If its rank were finite, a basis of the rationalized group could be taken over a finite extension \(L_1\). For any point of degree at most \(d\) over \(L_1\), all conjugate differences would be torsion of degree at most \(d^2\). Northcott and a common multiplication would send all such points into the finitely generated \(B(L_1)\), with bounded fibres. A finite morphism to projective space of degree \(d\), however, gives exponentially many bounded-degree points of logarithmic height \(O(T)\) as \(T\) grows, whereas \(B(L_1)\) has only polynomially many, by the positive-definite canonical height. The morphism can be taken from a sufficiently ample projective embedding, and the height comparison follows from ampleness of the pullback. This is a contradiction.
+
+Lemma~\ref{lem:det}, applied to each factor and to places of norm in \([X,2X]\), gives, outside \(O(X^{1-\eta})\) places for some \(\eta>0\),
+\[
+ |\red_v\Gamma_A|\gg (Nv)^{g-1/2+\eta}.
+\]
+Indeed the exponent on a factor of dimension \(b\) can be any number slightly less than \(bs/(s+2)\); the product of these exponents exceeds \(g-1/2\), and the fixed isogeny loses only a bounded factor. The estimate remains valid for any fixed finite-index subgroup, up to a constant depending on its index; it also holds over further finite extensions with the original lattice.
+
+\begin{lemma}\label{lem:vertical}
+Let \(Y\to A\) be a ramified cover. In coefficient boxes of side comparable to \(R\) in any fixed translate of \(\Gamma_A\), the points in the rational image of \(Y\) have proportion tending to zero.
+\end{lemma}
+\begin{proof}
+Take a Galois closure over a nonempty open \(U\subset A\), a connected finite étale torsor with constant group \(G\). Let \(N\trianglelefteq G\) be the image of the geometric kernel of \(\pi_1(U)\to\pi_1(A)\). Its quotient torsor extends over \(A\). The group \(N\) acts without fixed points on the set of sheets in the following sense: no sheet is fixed by the whole of \(N\). Indeed the \(N\)-orbits all have equal size by normality and transitivity of \(G\), and if they were singletons the original cover would extend étale to \(A\).
+
+Put \(m=|G|\) and partition the lattice modulo \(m\Gamma_A\). On each coset use the pullback by \(x\mapsto a+[m]x\). The geometric monodromy of the pullback is \(N\): the geometric quotient factors through the abelian \(\pi_1(A)\) and is killed by \([m]\), while the kernel defining \(N\) is unchanged. After a fixed finite extension one geometric component of this pullback is an \(N\)-torsor. It has geometric ramification image \(N\). It is enough to prove that the specialization group of this torsor contains \(N\) for a density-one subset of the lattice. The finite extension makes this sufficient for the original rational points, because lifting over \(L\) would imply lifting over the larger field.
+
+At a sufficiently good finite place \(v\), with \(q=Nv\), give an \(N\)-conjugacy class \(C\) the test function
+\[
+ T_C(P)=\mathbf 1_{P\in U(\F_v)}
+       \mathbf 1_{\operatorname{Frob}_{P}\in C}-|C|/|N|,
+ \qquad P\in A(\F_v).
+\]
+All normalized Fourier coefficients of this function on \(A(\F_v)\) are \(O(q^{-1/2})\), with a bound independent of the character. To justify this, use the Lang torsor \(F_q-1\) for each character. In the character expansion of the class indicator the nontrivial irreducible representations have no invariants under the geometric ramification kernel; the Lang twist is trivial on this kernel. Thus their top compactly supported cohomology vanishes by duality. The trivial representation contribution cancels in top degree against the constant term, since the complement of \(U\) has smaller dimension. The geometric monodromy statement holds outside finitely many places: the geometric connected components of the single pullback by \([m]\) and their permutation action spread out, and for characteristics prime to \(m\) the quotient on the geometric fundamental group of the abelian variety is still killed by \([m]\).
+
+For completeness, the Betti numbers in this trace argument are bounded uniformly over all twists, including twists whose order has a factor equal to the residue characteristic. Over a strict henselian good model of the proper variety \(A\), the finite étale Lang cover of the special fibre lifts by the equivalence for proper schemes over henselian local rings \cite[Tag~0A48]{Stacks}. Work with a fixed auxiliary \(\ell\) different from the residue characteristic. A single smooth projective compactification of the covering variety mapping to \(A\), with simple normal crossings boundary, exists in characteristic zero, and its intersections are smooth proper at all sufficiently good places. The pullback of the twisted local system extends to it. Proper smooth comparison on each intersection with finite \(\ell\)-power coefficients, followed by the boundary complex and passage to the coefficient field, gives the comparison of compactly supported cohomology. In characteristic zero a fixed finite triangulation bounds the dimensions of rank-one twists. Larger fixed representations are bounded by the regular cover, whose cohomology is treated this way. This proves uniformity. The trace formula and the weight bound \cite[Théorème~3.3.1]{Deligne} now give the stated estimate.
+
+On any coset of a reduction subgroup \(H\subset A(\F_v)\), Fourier inversion bounds the deviation of the class proportion from \(|C|/|N|\) by \(O(q^{-1/2}[A(\F_v):H])\). Thus on any fixed finite-index lattice coset, a sufficiently large good \(v\) with the large reduction bound ensures that the proportion realizing \(C\) is at least \(|C|/(2|N|)\). The classes of the kernel of reduction in that coset have uniform limiting density in coefficient boxes. Refine the finitely many remaining lattice cosets and repeat. At each fixed depth the exceptional upper density is at most \((1-|C|/(2|N|))^{k}\), where \(k\) is the depth. Let \(k\) tend to infinity. This works also for the trivial group, with its sole class, and then rules out the boundary.
+
+For each of the finitely many classes, outside a density-zero set a good reduction gives a Frobenius in that class for the specialized torsor. A proper subgroup cannot meet every conjugacy class: in the transitive action on its cosets the mean number of fixed points is one and the identity fixes more than one. Thus the specialization group is all of \(N\). It cannot fix a sheet of the original ramified cover. This proves the lemma.
+\end{proof}
+
+\section{Integral points in a semiabelian lattice}
+
+Let \(1\to T\to B\overset p\longrightarrow A\to 1\) be semiabelian with \(T\) split and \(n=\dim B>0\). Take the above lattice in \(A\), and choose lifts of its basis (Hilbert~90). Add \(s\) independent rational primes, one of which is \(2\), in each torus coordinate. The resulting \(\Gamma\subset B(L)\) is free of rank \(sn\); its torus kernel is exactly the chosen torus lattice. Let \(I_R\subset\Gamma\) be the coefficient box \([-\lfloor R\rfloor,\lfloor R\rfloor]^{sn}\). Choose a finite set \(S_0\) so that the lattice generators, the split torus, the group structures, and the compactification data used below are defined over \(\OO_{L,S_0}\). Then all lattice elements extend to sections.
+
+Compactify \(B\) by the \((\PP^1)^{\dim T}\)-bundle associated to the split torus torsor. Its factors are the projective completions of the line-bundle torsors from \(\operatorname{Pic}^0(A)\). Translation extends and preserves each boundary divisor. Let \(M\) be the bundle of the boundary sum and choose a symmetric ample bundle \(N_A\) sufficiently positive so that \(L_B=(M\otimes p^*N_A)^k\) is very ample for some fixed \(k\). The theorem of the square gives
+\[
+ t_a^*L_B\otimes t_{-a}^*L_B\simeq L_B^2
+ \tag{1}
+\]
+over each algebraically closed fibre. These identities follow from the invariance of the boundary and the theorem of the square on the abelian base, and so persist in good reduction. Further, \([2]^*M=M^2\) because the fibre coordinates are squared; on the chosen lattice the height of \(M\) is \(O(R)\). Indeed, write a lattice element recursively as \(2P+a\) with finitely many possible digits \(a\); the height recursion is \(h_M(2P+a)=2h_M(P)+O(1)\), uniformly for those digits. The abelian height is \(O(R^2)\), so \(h_{L_B}=O(R^2)\) on \(I_R\).
+
+\begin{lemma}\label{lem:integral}
+For every closed subscheme \(Z\subset B\) of codimension \(c\ge 2\), some finite \(S\supset S_0\) gives a positive lower proportion of \(I_R\) integral in \(B\setminus Z\), as \(R\to\infty\). That proportion can be made arbitrarily close to one. Any fixed proper closed subset of \(B\) has density zero in these boxes.
+\end{lemma}
+\begin{proof}
+Use the scheme-theoretic closure of \(Z_{\rm red}\) in the projective model. Inverting finitely many places if needed, its fibres are flat of dimension \(n-c\) and their degree \(e\) section spaces have dimensions \(O((e+1)^{n-c})\) uniformly (relative Serre vanishing and the Hilbert polynomial). All intersections outside the boundary agree with the model of \(Z\).
+
+For \(m\ge1\) put \(D_m=\lceil C m^s\rceil\). In characteristic zero evaluation of \(L_B^{D_m}\) is onto on \(I_{2m}\) by \cite[Corollary~1.2(i), \(T=1\)]{FischlerNakamaye}. For its hypothesis, given a translate of an \(h\)-dimensional connected subgroup, the \(h\)-fold sum of its intersection with \(I_{2m}\) has \(O(m^{sh})\) elements. To see this, let its image in \(A\) have dimension \(a\). Under the isogeny, select successive nonzero coordinate projections of the connected inverse image of the subgroup, restricting at each step to the connected kernel. Simplicity of each selected factor makes the combined selected target dimension \(a\) and the kernel finite. On the free product lattice those coordinates distinguish the possible abelian labels up to a bounded factor, and there are \(O(m^{sa})\) such labels in the larger box \(I_{2hm}\). In each abelian fibre select \(h-a\) torus coordinates whose projection has finite kernel on the identity component of the torus intersection. It also has finite kernel on the full intersection, and any residual differences in a fixed abelian label lie in the torsion-free torus lattice. There are \(O(m^{s(h-a)})\) choices. Increasing \(C\) ensures the strict interpolation inequality uniformly.
+
+Let \(E_m\) denote the set of places at which evaluation of degree \(2D_m\) on the labelled box \(I_m\) fails to be surjective. Use \(b=|I_{2m}|\) independent monomial columns at degree \(D_m\) to form a nonzero determinant. The use of monomials is valid after increasing \(C\) by projective Serre vanishing. A nontrivial degree \(2D_m\) relation on \(I_m\) at \(v\in E_m\) gives \(|I_m|\) independent degree \(D_m\) relations on \(I_{2m}\): for each \(a\in I_m\), multiply \(t_a^*\) of an arbitrary degree \(D_m\) section by a section of \(t_{-a}^*L_B^{D_m}\) that is nonzero at all labels in the relation, using (1). Work over the algebraic closure of the residue field when choosing the second section. This transports the relation with support translated by \(a\), after rescaling coefficients by nonzero factors. Distinct translated relations have distinct lexicographically least labels, so are independent, even if the underlying points have collided. The determinant has local primitive valuation at least \(|I_m|\gg b\). The product formula and the height bound, as in Lemma~\ref{lem:det}, therefore give
+\[
+ \sum_{v\in E_m}\log Nv\ll m^{s+2}.
+ \tag{2}
+\]
+If \(v\notin E_m\), evaluation of degree \(4D_m\) is onto on every translate of \(I_m\), by (1): combine an interpolating section of one translated factor with a section of the opposite factor which is nonzero on the labels. Count the labels reducing into \(Z_v\) by restriction to its closure, and cover \(I_R\) by translates of \(I_m\). For \(m\le R\) this gives
+\[
+ |\{P\in I_R:P_v\in Z_v\}|/|I_R|\ll m^{-sc}.
+ \tag{3}
+\]
+In characteristic zero interpolation also shows that a nonzero degree \(D=o(R^s)\) form vanishes on a fraction \(O(D/R^s)\) of \(I_{2R}\): at a degree \(e\asymp R^s\) the evaluation at its zero labels factors through the quotient by multiplication with the form, and the dimension of the quotient is \(O(De^{n-1})\) by the Hilbert polynomial. A fixed proper closed subset is contained in the zero set of a fixed nonzero form, proving the last assertion.
+
+Let \(m_*\) be the largest power of two at most \(R\). For every point in \(C_R\subset I_R\) that violates the puncture at a place outside \(S_0\cup E_{m_*}\), choose one such place \(v(P)\). By (3) each label \(v\) occurs at most \(O(|I_R|R^{-sc})\) times. Put \(J=\lceil R^{s+2}\rceil\). Choose \(J\) independent uniform translates \(Q_i\in I_R\). The expected number of collisions among the pairs \((P+Q_i,v(P))\) is at most \(O(J^2|C_R|R^{-sc})\): different translations can collide for a pair with the same label with probability at most \(|I_R|^{-1}\), and there are no collisions within one translation. Since \(sc>s+2\), some list of translates gives at least \(J|C_R|/2\) distinct pairs.
+
+There is a form \(F\), nonzero on \(\bar B\), of degree \(D\asymp J^{1/c}\), vanishing on all \(\bar Z+Q_i\), and with coefficient height \(O(DR^2)\). Here are the height details. Work in a monomial basis for restrictions to \(\bar B\), of length \(\asymp D^n\). Each translate imposes only \(O(D^{n-c})\) linear conditions: (1) and multiplication by a section nonzero on every component inject the restriction space into that of degree \(2D\) on the original closure. The rank \(k'\) of the imposed conditions is at most half the basis length for a sufficiently large constant in \(D\). Algebraic points of bounded height are dense in every component of \(Z\) in the open semiabelian variety. Indeed one may pull back points with root-of-unity coordinates by a finite linear projection of the component's closure, and discard the proper image of its boundary. Ampleness gives a height bound for the lifts. After translation by \(Q_i\), their heights are \(O(R^2)\) by the height estimate for the fixed addition morphism on the semiabelian open. A finite set of projective coordinate formulas for that morphism suffices for this upper estimate. Thus the \(k'\) independent evaluation rows can be chosen to have height \(O(DR^2)\). The condition space is defined over \(L\); its Plücker height is \(O(k'(DR^2+\log(2D)))\) by the minor bounds. The subspace version of Siegel's lemma \cite[Theorem~1.1]{Fukshansky}, applied in codimension \(k'\), gives the claimed solution height.
+
+For each counted pair \((Y,v)\), the locally primitive form vanishes modulo \(v\) at \(Y\). Indeed the translated closures are flat over the base and the translations are integral; generic vanishing therefore extends to them. If \(F(Y)\ne0\), the product formula bounds the number of such places for a fixed \(Y\) by \(O(DR^2)\). If \(F(Y)=0\), there are \(O(|I_R|D/R^s)\) such \(Y\), by the characteristic-zero bound above, and at most \(J\) labels for each \(Y\). Consequently
+\[
+ |C_R|/|I_R| \ll DR^2/J+D/R^s
+        \ll R^{-(sc-s-2)/c}.
+\]
+Finally fix a power of two \(m_0\) and enlarge \(S_0\) by \(E_{m_0}\). A remaining violating place that fails at \(m_*\) has a first failed scale \(2m\), in \(E_{2m}\setminus E_m\). Combining (2) and (3), the contribution at that scale is \(O(m^{s+2-sc})\). Summing the dyadic scales gives a tail \(O(m_0^{s+2-sc})\), which can be made arbitrarily small. This completes the proof.
+\end{proof}
+
+\section{Ramified covers of the semiabelian variety}
+
+Fix the set \(S\) from Lemma~\ref{lem:integral}, then specify finitely many ramified covers of \(B\) and a proper closed subset \(W\) to avoid. By purity \cite[Tag~0BMB]{Stacks}, the branch locus is detected in codimension one. Call a cover vertical if every component of its branch divisor is invariant under \(T\). Such a cover is étale above \(p^{-1}(U)\) for some common dense open \(U\subset A\), since the invariant closed locus is saturated and \(p\) is open.
+
+Let \(m\) be a common multiple of the orders of the sheet permutation groups of the vertical covers (or \(1\) if none). In each coset \(a+m\Gamma\), pull back by the finite étale map \(x\mapsto a+[m]x\). Over the corresponding open of \(A\), the covering comes from the base: multiplication by \(m\) on the torus fibres kills their geometric monodromy. The fundamental-group sequence for the torus bundle is right exact. This follows by complex comparison and the homotopy sequence of a locally trivial bundle on the geometric fundamental groups; the exact sequence over \(L\) follows, since arithmetic monodromy maps to the same absolute Galois group. Each connected descended cover remains ramified on normalization over \(A\), since an étale extension would pull back to an étale extension over \(B\). Indeed each connected component of a finite étale base change of the original ramified cover remains ramified: its projection to the original integral cover is finite étale surjective, and étaleness of the base-changed structure map would then descend through this faithfully flat projection. For the same reason the ramification cannot disappear after an étale base change. Lemma~\ref{lem:vertical} now shows that the vertical images among lattice points have density zero. The avoidance condition is preserved along the subgroup \(T\cap m\Gamma\), since the descended covers and the base point do not change.
+
+For each remaining cover choose a geometric branch divisor component that is not \(T\)-invariant. There exists a primitive cocharacter with image \(T_1\simeq\G_m\) outside all its stabilizers, since a finite union of proper rational linear subspaces cannot cover the cocharacter lattice. Each selected divisor dominates \(B/T_1\): otherwise it would contain the torus fibres over a dense subset of its image and be invariant. On a sufficiently general fibre of \(B\to B/T_1\), all geometric components of each restricted cover are ramified. At the generic fibre the cover is integral and its geometric components are conjugate; the dominating ramification survives on that fibre and hence on every geometric component. Shrinking the base after spreading out the components preserves their geometric integrality and a nonempty ramification locus. This gives one dense open valid for the finitely many covers.
+
+Pick an integral lattice point \(P\) outside the vertical images, \(W\), the exceptional closed sets for these fibres, and the closure of the \(T_1\)-saturation of \(Z\). Each closed condition has density zero; in particular the saturation has dimension at most \(\dim B-1\). The orbit \(PT_1\) is disjoint from \(Z\) in characteristic zero and meets its model above only finitely many places, by constructibility of the image of the intersection. At those places, choose a power of \(2\) reducing to one, and take a further \(m\)-th power. The corresponding cocharacter value generates infinitely many orbit points that preserve integrality and vertical avoidance. Outside the finitely many places the entire integral orbit already avoids the closure of \(Z\); at the exceptional places these points reduce to \(P\). The orbit meets \(W\) only finitely often because \(P\notin W\).
+
+On the fixed orbit, a geometrically connected ramified cover of \(\G_m\) with smooth projective compactification of genus \(g'\) and \(h'\) points over \(0,\infty\) satisfies \(2g'-2+h'>0\) by Riemann--Hurwitz. Thus Siegel's theorem gives only finitely many rational lifts of the specified \(S\)-units. To apply it one may extend the field to define the components and enlarge the places on that individual curve; neither operation changes the already fixed set \(S\) in the assertion about points of \(B\). A finite model of the cover ensures that lifts of integral points are integral after this enlargement. The remaining orbit points avoid every cover. If there are no nonvertical covers, no orbit argument is needed; this includes \(T=0\). Varying \(W\) proves the required weak Hilbert property for punctures of semiabelian varieties.
+
+\section{Affine bundles and descent}
+
+\begin{lemma}\label{lem:affine}
+Suppose a smooth geometrically integral variety \(Y\) has the asserted integral weak Hilbert property after every codimension-two-or-higher puncture over a fixed field. Then any Zariski locally trivial affine-space bundle \(f:X\to Y\) has the same property over that field.
+\end{lemma}
+\begin{proof}
+Let \(Z\subset X\) be the puncture and \(D=Y\setminus f(X\setminus Z)\). This is closed, and has codimension at least two by local triviality and the fibre dimensions. Spread out the data and discard any finitely many places needed so that the locus where the model fibres are contained in \(Z\) has underlying set equal to the closure of \(D\); this locus is closed by openness of the affine-space bundle. Apply the assumption to \(Y\setminus D\) with this fixed model, enlarging its set of places as necessary. The remaining finite fibres of \(Z\) over integral base points are proper closed subsets of affine space. They are cut out by a fixed bounded degree collection of polynomials in the finitely many bundle charts. At primes larger than that degree their complements therefore have rational points. Exclude the finitely many smaller places now, independently of covers.
+
+Given ramified covers of \(X\), those without dominating branch divisor descend from covers of a dense open of \(Y\) because affine-space fibres are geometrically simply connected and the bundle is locally trivial. The continued base covers by normalization are ramified, since an étale continuation would pull back to one on \(X\). Choose an integral point \(y\) of \(Y\setminus D\) that avoids their images and lies in the open where \(Z_y\) has codimension at least two, where the given proper closed exceptional set does not contain the fibre, and where the remaining covers restrict to covers all of whose geometric components have degree at least two. The last open exists by the same generic-fibre argument as for the torus, using geometric normality in characteristic zero and its persistence on a dense open.
+
+Work on the fibre with its affine coordinates away from finitely many additional places. Each remaining cover can be ruled out there by finitely many nonempty open local conditions at new \(S\)-external places. For each arithmetic component, take an irreducible specialization of degree at least two by Hilbert irreducibility, with the specializing point outside the puncture and the exceptional set. A derangement in its Galois group exists by the fixed-point average. Chebotarev supplies infinitely many places whose Frobenius is such a derangement. Take a good one, also ensuring the specializing point is integral and outside the closed subset in reduction; the absence of a lift holds in a residue neighborhood. Use distinct places for the components, and add a local condition avoiding the proper closed exceptional set if needed.
+
+These finitely many local conditions can be met by a point integral in the complement at every place outside \(S\). Here is a direct verification. Fix a nonzero polynomial \(F\) over the number field vanishing on \(Z_y\), and choose an integral direction \(u\) on which its highest homogeneous part is nonzero. Outside finitely many additional places the bundle coordinates are integral, \(F\) vanishes on the model of \(Z_y\), its degree is less than the residue-field size, and that leading coefficient is a unit. At the exceptional places choose local integral points in the complement; they exist by the finite fibre point bound and smooth lifting, and can be incorporated in the local conditions. By weak approximation with integrality outside these places, choose an initial point \(b\) satisfying the conditions. Choices contain an entire coset of a full integral lattice; hence one can also ensure that the line \(b+tu\) misses \(Z_y\) in characteristic zero. Indeed the closure of the image of \(Z_y\) in the quotient by the direction of \(u\) is a proper closed subset, by the codimension-two assumption. The chosen line can meet the model of \(Z_y\) at only finitely many residual places. At each such place outside the exceptional set, the polynomial \(F(b+tu)\) has unit leading coefficient and degree smaller than the residue-field size; choose a residue of \(t\) where it is nonzero. At the exceptional places require \(t\) sufficiently near zero. The Chinese remainder theorem gives an integral \(t\) satisfying all these conditions. This proves the lemma, including Zariski density, by treating the proper closed exceptional set as arbitrary.
+\end{proof}
+
+Two descent operations will be used. A smooth surjection with geometrically integral fibres pulls back a normal integral ramified cover to a normal integral ramified cover: normality is preserved by smooth base change, integrality follows from the integral generic fibre and smooth openness, and ramification persists by faithfully flat descent of étaleness. For a finite étale surjection each connected component of the pullback is normal integral and remains ramified, by the faithfully flat argument used above. In both cases flatness preserves the codimension of a puncture. Spread out the morphism before any covers are chosen; the image of the integral set upstairs is then integral. If it were strongly thin downstairs, pulling the relevant covers and excluded closed set back would contradict the property upstairs. This proves descent in both cases.
+
+\section{Algebraic groups and homogeneous spaces}
+
+For a connected group \(G\), let \(U\) be the unipotent radical of its maximal connected affine normal subgroup, and put \(H=G/U\). The maximal connected affine normal subgroup \(R\) of \(H\) is reductive. After a finite extension it is split. By the Rosenlicht decomposition, \(H=R H_{\mathrm{ant}}\), with \(H_{\mathrm{ant}}\) a central connected commutative subgroup \cite[Proposition~3.1]{Brion}. Then \(B=Z(R)^0H_{\mathrm{ant}}\) is semiabelian: the connected affine subgroup of \(B\) is central and lies in \(R\), where it is a torus. The multiplication map \(D\times B\longrightarrow H\), \(D=R^{\mathrm{der}}\), is finite étale surjective, since its kernel is the anti-diagonal copy of the finite central subgroup \(D\cap B\). Enlarge the field once to split the torus and arrange the lattice construction on its abelian quotient.
+
+The open Bruhat cell \(O\) of the split semisimple group \(D\) is a product of an affine space and a split torus \cite[Theorem~21.84]{Milne}. The map \(O\times O\to D\) by multiplication is smooth surjective with geometrically integral fibres: the fibre over \(d\) identifies with the intersection \(O\cap dO^{-1}\), a nonempty open subset of the geometrically integral group. Smoothness follows by restricting smooth multiplication on \(D\times D\). First apply the semiabelian result and Lemma~\ref{lem:affine} to \(O\times O\times B\), then descend to \(D\times B\) and \(H\) using the preceding descent operations. The map \(G\to H\) is a split-unipotent torsor and is Zariski locally a product with an affine space: the filtration of \(U\) with additive-group quotients gives sections over affine opens, where additive torsors are trivial. Lemma~\ref{lem:affine} therefore applies to \(G\).
+
+Finally choose a point of \(X\) over a finite extension and denote its stabilizer by \(J\). In characteristic zero \(J\) is smooth. The orbit map factors through \(G/J^0\), first a smooth surjection with geometrically integral fibres and then a finite étale surjection associated to \(J/J^0\). The intermediate space exists by descent of the finite étale \(J/J^0\) set along the \(J\)-torsor. Applying descent along both maps proves Theorem~\ref{thm:main}. All the initial field extensions were used to choose the rational orbit point, to split the groups, or to arrange the fixed lattices. These choices persist over every further finite extension and do not depend on the puncture or on the covers.
+
+\begin{thebibliography}{99}
+\bibitem{Brion} M.~Brion, \emph{Anti-affine algebraic groups}, arXiv:0710.5211v3.
+\bibitem{Deligne} P.~Deligne, \emph{La conjecture de Weil II}, Publ. Math. IHÉS \textbf{52} (1980), 137--252.
+\bibitem{FischlerNakamaye} S.~Fischler and M.~Nakamaye, \emph{Seshadri constants and interpolation on commutative algebraic groups}, arXiv:1205.4088v1.
+\bibitem{Fukshansky} L.~Fukshansky, \emph{Siegel's lemma with additional conditions}, arXiv:math/0409375v3.
+\bibitem{Luger} C.~Luger, \emph{Hilbert irreducibility for integral points on punctured linear algebraic groups}, arXiv:2410.13403v3.
+\bibitem{Milne} J.~S. Milne, \emph{Algebraic Groups}, Cambridge University Press, 2017.
+\bibitem{Sakar} C.~Sakar, \emph{Arithmetic puncturing for abelian varieties}, Hexagon 2612.09763v1 (2026).
+\bibitem{Stacks} The Stacks Project Authors, \emph{Stacks Project}, \url{https://stacks.math.columbia.edu}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

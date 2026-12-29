@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,microtype,hyperref}
+\geometry{hmargin=1.10in,vmargin=0.98in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\red}{\operatorname{red}}
+\newcommand{\Char}{\operatorname{Char}}
+\title{A power-saving Hilbert irreducibility theorem for abelian varieties}
+\author{requirebuzz}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a small-prime mean-square Frobenius estimate for specializations of finite étale torsors over opens of an abelian variety over a number field. On each simple isogeny factor the lattice rank is assumed to exceed twice the dimension. The geometric ramification image gives the centred Frobenius statistic; the unramified quotient is retained in the main term. For any ramified finite cover of the abelian variety, the rational image on the lattice has a power-saving upper bound in coefficient boxes. The same holds for all rational points in canonical-height balls when the full Mordell--Weil ranks satisfy the factorwise condition. The proof combines a determinant bound uniform in moving sublattices with the structure of cohomology support loci on complex abelian varieties.
+\end{abstract}
+
+\section{Setup and statement}
+Let \(A\) be an abelian variety of dimension \(g>0\) over a number field \(K\). Fix a \(K\)-isogeny \(\prod_i A_i\to A\) with \(K\)-simple factors. Let \(\Gamma_i\subset A_i(K)\) be free lattices of ranks \(r_i>2\dim A_i\), and let \(\Gamma\) be their product image, of rank \(r=\sum_i r_i\). We also allow the case where each factor need not be simple but every nonzero point of its lattice generates a Zariski-dense subgroup of that factor. For a \(K\)-simple factor, the Zariski closure of a cyclic group has connected component defined over \(K\), giving that condition. Use a fixed basis of \(\Gamma\); a box of size \(R\) means a translate of an integer coordinate box with each side between two fixed positive multiples of \(R\).
+
+Let \(\pi:V\to U\) be a connected finite étale torsor under a constant finite group \(G\), where \(U\) is a nonempty open of \(A\). Let \(N\trianglelefteq G\) be the image of the kernel of \(\pi_1(U_{\overline K})\to\pi_1(A_{\overline K})\). The quotient \(G/N\)-torsor extends over \(A\): by the arithmetic fundamental group exact sequences, the kernel of \(\pi_1(U)\to\pi_1(A)\) is precisely the indicated geometric kernel. Denote the extended torsor by \(V'\). Use good reductions and exclude finitely many places throughout. For a conjugation-invariant function \(c_v:G\to\mathbb C\), with \(|c_v|\leq1\), let \(\bar c_v\) be its average on each \(N\)-coset. Set
+\[
+ T_v(P)=\mathbf 1_{P_v\in U(\F_v)}
+               c_v(\operatorname{Frob}_{P_v,V})
+                  -\bar c_v(\operatorname{Frob}_{P_v,V'}),
+\]
+where the first term is declared zero outside \(U\). Either consistent convention of Frobenius may be used.
+
+\begin{theorem}\label{thm:main}
+Let \(P_0\in A(K)\) be fixed, let \(0<\theta<1/g\), and put \(X=R^\theta\). For arbitrary complex numbers \(|w_v|\le 1\), there exists \(\kappa>0\) such that
+\[
+ \frac1{|\mathcal B|}\sum_{\gamma\in\mathcal B}
+ \left|\frac{\log X}{X}
+       \sum_{X\le Nv\le2X}w_v\,T_v(P_0+\gamma)\right|^2
+ \ll R^{-\kappa}
+ \tag{1}
+\]
+for every box \(\mathcal B\) of size \(R\). The constants are independent of the centre, the weights and the choices of \(c_v\).
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+Outside \(O(R^{r-\alpha})\) points of any such box, for some \(\alpha>0\), the point \(P_0+\gamma\) is in \(U\) and its specialization group contains \(N\). The specialization of the quotient \(G/N\) is constant up to conjugacy on each coset of \(|G|A(K)\). Hence a ramified finite surjective morphism \(Y\to A\) from a normal integral variety has at most \(O(R^{r-\alpha})\) points of its rational image on the box. If every simple factor has \(\operatorname{rank}A_i(K)>2\dim A_i\), the number of such points in \(A(K)\) of canonical height at most \(R^2\) is likewise \(O(R^{r-\alpha})\), now with \(r=\operatorname{rank}A(K)\).
+\end{corollary}
+
+The finite-index-coset avoidance results of \cite{CDJLZ} apply without our rank restriction to dense subgroups over finitely generated fields. Our claim is different: a quantitative estimate outside a power-saving exceptional set in boxes, and the weighted Frobenius statistic (1).
+
+\section{Reduction size uniform in moving sublattices}
+
+\begin{lemma}\label{lem:det}
+Let \(B\) be an abelian variety of dimension \(b>0\) over a number field, and let \(\Gamma_0\subset B(K)\) be a free lattice of rank \(r>0\). Suppose every nonzero lattice point generates a Zariski-dense subgroup. Uniformly for every subgroup \(\Lambda\) of finite index \(D\) and real \(M\geq 1\),
+\[
+ \sum_{|\red_v\Lambda|\le M}\log Nv\ll M^{1/b}(DM)^{2/r}.
+\]
+\end{lemma}
+\begin{proof}
+Fix a symmetric very ample embedding, put \(t=\lceil cM^{1/b}\rceil\) with \(c\) sufficiently large, and take a box of side \(O((Dt^b)^{1/r})\) in \(\Gamma_0\). By pigeonholing modulo \(\Lambda\) and translating by one of the selected points, obtain a set \(\Omega\subset\Lambda\) in a box of the same order, containing \(0\) and sufficiently many constant times \(t^b\) distinct points. There is no nonzero restriction to \(B\) of a degree \(t\) form vanishing on the \(b\)-fold sum \(b\Omega\). Indeed, if \(Z_0\) is its zero divisor, set \(Z_j=\bigcap_{u\in j\Omega}(Z_0-u)\). Each \(Z_j\) contains \(0\) for \(j\le b\), so there are consecutive equal dimensions \(d\). A maximal component \(W\subset Z_{j+1}\) gives translates \(W+u\), \(u\in\Omega\), that are maximal components of \(Z_j\). They are all distinct: a nonzero element of the lattice generates a Zariski-dense subgroup and cannot stabilize a nonempty proper closed set. The number of these components is \(O(t^{b-d})\), by cutting a component at each step with a translated degree \(t\) divisor that does not contain it and applying Bézout. To see the bound even though the translated line bundles need not be isomorphic, use that they are numerically equivalent; at each cut the sum of degrees grows by at most \(t\). All maximal components of the common zero set are retained in this cutting process. This is a contradiction for a large enough box.
+
+The restriction space of degree \(t\) forms has dimension at least \(N=\lceil 2M\rceil\) by the Hilbert polynomial. Evaluation on \(b\Omega\) thus has a nonzero \(N\)-row, \(N\)-column monomial minor. At every place in the sum its locally primitive version drops rank to at most \(\lfloor M\rfloor\), since the points have at most that many distinct reductions. The determinant has valuation at least \(N-\lfloor M\rfloor\) there. The archimedean determinant bound and the product formula give a total valuation weight, after locally removing common row factors, of at most
+\[
+ O\!\left(t\sum_{i=1}^N h(P_i)+\log(N!)\right).
+\]
+In fact, in any fixed coordinate representatives, subtracting the row common factors at each finite place amounts to subtracting the row's local minimum coordinate valuation times \(t\); the archimedean bound is by the product of the \(t\)-th powers of the row coordinate norms times \(N!\). The global height absorbs both. Since \(h(P_i)\ll (Dt^b)^{2/r}\) by the quadratic canonical height, division by \(N-\lfloor M\rfloor\) proves the estimate.
+\end{proof}
+
+For a lattice as in Lemma~\ref{lem:det} with \(r>2b\), there is \(\epsilon>0\) such that, uniformly in \(\Lambda\) and \(D=[\Gamma_0:\Lambda]\),
+\[
+ |\red_v\Lambda|\sqrt D\ge X^{b/2+\epsilon}
+ \quad\text{for all but }O(X^{1-\epsilon})
+       \text{ places } X\le Nv\le2X. \tag{2}
+\]
+Indeed take \(M=X^{b/2+\epsilon}/\sqrt D\); if \(M<1\) there is nothing to prove. Otherwise the determinant bound is at most a constant times
+\(X^{1/2+b/r+\epsilon(1/b+2/r)}D^{1/r-1/(2b)}\).
+The exponent in \(D\) is negative and the leading exponent in \(X\) is strictly below one for \(\epsilon\) sufficiently small, proving (2).
+
+The estimate persists for the image of any finite-index \(\Lambda\subset\Gamma\) in a fixed geometric abelian quotient \(f:A\to B\) of dimension \(b>0\), after fixing a number field where the quotient is defined. Replace \(f\) by its composite on the product. Let \(B_j\) be the image of the first \(j\) factors and \(C_j=B_j/B_{j-1}\). The images \(\Lambda_j\) in the \(j\)-th lattice of the intersection of \(\Lambda\) with the first \(j\) lattices have indices \(D_j\) with \(\prod_j D_j=D\), by the exact sequences for the product filtration. Any positive-dimensional \(C_j\) receives a nonzero quotient of \(A_j\); the \(j\)-th lattice maps injectively and its cyclic density condition persists. Thus (2) applies to \(C_j\). The order of the image of the original lattice in \(B_j(\F_v)\) is at least the product of the corresponding order in \(B_{j-1}(\F_v)\) and the order in \(C_j(\F_v)\). Zero-dimensional steps contribute no order requirement and \(\sqrt{D_j}\ge1\). Multiplying the estimates proves (2) for the quotient. All models and quotient maps can be spread out after discarding finitely many places.
+
+\section{A same-frequency correlation bound}
+
+For one fixed such quotient \(B\), let \(E_v\subset\Gamma^\vee=\operatorname{Hom}(\Gamma,\mathbb S^1)\) be the dual of the image of \(\Gamma\) in \(B(\F_v)\), and write \(h_v=|E_v|\). Exclude the exceptions in (2) for \(\Gamma\). Suppose coefficient vectors \(u_v\) have support contained in a coset of \(E_v\), Euclidean norm bounded by one, and all entries bounded by \(C X^{b/2}/h_v\). For each dyadic range \(H\le h_v<2H\) there is \(\delta>0\) such that for any fixed \(v\), at most \(O(X^{1-\delta})\) places \(w\) in the same range have
+\[
+ |\langle u_v,u_w\rangle|\ge X^{-\delta}. \tag{3}
+\]
+To prove this, put \(\mu(\xi)=|u_v(\xi)|^2\), a measure of mass at most one. For every such \(w\), Cauchy--Schwarz gives mass at least \(X^{-2\delta}\) to its support coset. In the \(t\)-fold product of \(\mu\), let \(F\subset E_v\) be the group generated by differences of the samples, and \(D=|F|\). If \(D<H^2X^{-b-\eta}\), they all lie in a coset of a small group of this order. Each such coset has mass \(O(X^{-\eta})\); there are \(O(X^{b(1+r)})\) choices of a group and coset, since a subgroup of the dual of a finite quotient of \(\Gamma\) is generated by at most \(r\) elements and \(h_v\ll X^b\). Taking \(t\) fixed sufficiently large makes the total measure \(O(X^{-3})\).
+
+If \(D\ge H^2X^{-b-\eta}\) and all samples are in the coset for \(w\), then \(F\subset E_w\). The annihilator of \(F\) in \(\Gamma\) has index \(D\) and reduces in this quotient to a group of order \(h_w/D\). Thus its order times \(\sqrt D\) is at most \(2X^{(b+\eta)/2}\). Choose \(\eta<2\epsilon\) in (2). For each fixed sample this can hold for only \(O(X^{1-\epsilon})\) places \(w\). Integrate over the samples and use the lower bound \(X^{-2\delta t}\) on the probability of membership in each \(w\)-coset. Taking \(\delta<\epsilon/(2t+1)\) proves (3). No independence between places is used.
+
+\section{Cohomological support and non-split places}
+
+At a good place \(v\) put \(q=Nv\) and use Fourier coefficients normalized by \(|A(\F_q)|\). A character of \(A(\F_q)\) corresponds via the Lang cover \(F_q-1\) to a rank-one finite-monodromy local system on \(A\) in characteristic \(\operatorname{char}\F_q\). We choose the inverse convention so that its trace computes the Fourier coefficient. This construction is functorial and injective on geometric characters (the Lang cover is geometrically connected).
+
+The top degree \(2g\) cancels for \(T_v\). Indeed decompose the class function into characters and project onto the \(N\)-invariant representations. The non-invariant representations have no invariants under the geometric ramification kernel, and the Lang twist is trivial there, so top compact cohomology vanishes by duality. For the invariant part the extended local system and extension by zero have equal top cohomology, with the same identification, since the complement has smaller dimension. Here the geometric ramification kernel has image \(N\) on every sufficiently good reduction. To verify that, after \([|G|]\) the geometric monodromy is \(N\) in characteristic zero because the quotient extends to an abelian fundamental group. All geometric connected components of this fixed pulled-back cover and the action of \(G\) on them persist at good reduction. In the residue characteristic away from \(|G|\), the quotient over the abelian variety is killed by the same multiplication, and the geometric ramification kernel is unchanged by that base change. This identifies the image.
+
+All remaining contributions come from the two fixed complex constructible complexes on \(A(\mathbb C)\)
+\[
+ K_1=j_!\pi_*\mathbb C_V[g],\qquad K_2=\pi'_*\mathbb C_{V'}[g],
+ \tag{4}
+\]
+where \(j:U\hookrightarrow A\) and \(\pi':V'\to A\). Representations are direct summands of regular representations, so their cohomology loci and dimensions are bounded by those in (4). Here is the comparison needed uniformly over all Lang twists. Over a strict henselian good model of the proper variety \(A\), finite étale covers and their actions lift from the special fibre \cite[Tag~0A48]{Stacks}. The specialization map on geometric fundamental groups is surjective \cite[Tag~0C0P]{Stacks}, so the lifted finite characters are compared in characteristic zero, including those of order divisible by the residue characteristic. For \(V\) take one smooth projective compactification mapping to \(A\), with a simple normal crossings boundary, by resolution of the graph in characteristic zero, and spread out the compactification and all boundary intersections. The corresponding smooth proper base change on intersections and the localization complex compare compactly supported cohomology of every twist, since the Lang local system is pulled back from \(A\) and extends to the compactification and the boundary. Work first with a finite stable coefficient lattice modulo powers of \(\ell\), for one fixed \(\ell\) different from the residue characteristic, and then pass to the coefficient field. The cover \(V'\) is proper and simpler. In characteristic zero use comparison with the complex constructible complexes, and a fixed finite triangulation to bound the dimensions uniformly for rank-one twists. These bounds and Deligne's trace and weight estimates \cite[Théorème~3.3.1]{Deligne} bound the normalized contribution of cohomological degree \(j\le 2g-1\) by \(O(q^{j/2-g})\).
+
+Both \(K_i\) satisfy \({}^pD^{\le0}\) by the dimension of their sole ordinary cohomology support and the shift by \(g\). For \(j=g+s\), \(s>0\), Schnell \cite[Definition~7.2 and Theorems~7.3(a), 7.4]{Schnell} confines the characters with nonzero contribution to a finite union of sets
+\(\rho f^*\Char(B)\), where \(f:A\to B\) is an abelian quotient with connected kernel and \(\dim B\le g-s\). Indeed its complex codimension is at least \(2s\). Only torsion characters occur here; if such a coset has any torsion point choose it as \(\rho\), otherwise drop it. The finitely many translates are thereby killed by a fixed integer \(e\). For \(j\le g\) use the identity quotient. Each resulting contribution on a coset with \(b=\dim B\) is \(O(q^{-b/2})\), and when \(b=0\) it is \(O(q^{-1/2})\).
+
+To descend these support bounds at places where the quotient need not split, take a fixed finite Galois extension over which all the kernels \(D=\ker f\) are defined. At a place above \(v\), form the sum \(D'\) of the Frobenius conjugates of \(D\). There are only finitely many possibilities for \(D'\) and their fields of definition. Its reduction is defined over \(\F_q\), since the decomposition group stabilizes \(D'\) and the place is unramified. Write \(B'=A/D'\) and \(b'=\dim B'\le b\). A character contributing to the original coset has its \(e\)-th power geometrically trivial on \(D\), by specialization on that subgroup, and therefore also on all its Frobenius conjugates. The sum map from their product to \(D'\) has geometric fundamental group image of index bounded independently of the place: factor through the connected-kernel quotient and a fixed isogeny in characteristic zero, and discard its finitely many bad primes. Consequently a fixed power \(l\), a multiple of \(e\) common to the finitely many possibilities, is geometrically trivial on \(D'\). By functoriality and injectivity of Lang characters, the \(l\)-th power of the original character is trivial on \(D'(\F_q)\). Since \(A(\F_q)\to B'(\F_q)\) is surjective by Lang's theorem, it comes from \(B'(\F_q)\).
+
+Thus the contributing characters are in a bounded number of cosets of the dual of \(B'(\F_q)\): restriction to \(D'(\F_q)\) lands in its \(l\)-torsion dual, of order at most \(l^{2g}\). On restricting to \(\Gamma\), the result is supported on
+\[
+ E_v^+ = \{\xi\in\Gamma^\vee:l\xi\in E_v\},\qquad |E_v^+|\le l^r h_v,
+\]
+for \(E_v\) the dual reduction group for \(B'\). Combining the terms defining a single restricted frequency loses at most a factor \(O(|B'(\F_q)|/h_v)\), so the restricted coefficients are \(O(X^{b'/2}/h_v)\). For \(b'=0\) the sum of these boundedly many frequencies is \(O(X^{-1/2})\). Estimate (2) applies for \(B'\) by working in its fixed field of definition: the place considered induces a place with residue field \(\F_q\) because the decomposition group is contained in the stabilizer of \(D'\). For each possible quotient one chooses one such place over each relevant \(v\); its exceptions project to at most the same number of exceptions downstairs.
+
+Finally, individual cohomological summands need not have bounded Parseval norm after restriction. To preserve this bound, sum them at each restricted frequency and assign the full coefficient there to a type with maximal absolute contribution. The number of types is fixed, so this preserves the entry bounds up to a fixed factor. Each component now has Euclidean norm bounded by that of the original restricted function, at most \(2\), by Parseval. Split each support \(E_v^+\) into the bounded number of its \(E_v\)-cosets. This supplies the vectors required in (3), rescaled by harmless constants.
+
+\section{Proof of the mean-square estimate}
+
+Discard places exceptional in (2) for any relevant quotient; the contribution of their whole bounded functions to the normalized sum has uniform bound \(O(X^{-\epsilon}\log X)\). Types of dimension zero contribute \(O(X^{-1/2}\log X)\). Treat one of the finitely many remaining quotient types, one support coset index, and one dyadic range for \(h_v\) at a time, at the expense of powers of \(\log X\). For the selected quotient let \(b>0\) denote its dimension. We may absorb \(w_v\) into the coefficient vector and take \(\|u_v\|_2\ll1\).
+
+Expand the squared average over the coefficient box. Identical frequencies contribute in absolute value at most \(O(X^{2-\delta})\) before normalization, by (3) and the norm bound; there are \(O(X)\) places in the range. For distinct frequencies whose difference is \(z\), the absolute value of the box average is bounded by \(\min(1,C/(R\|z\|_\infty))\), where distance in each coordinate is to the nearest integer. For a finite subgroup \(T\subset(\mathbb R/\mathbb Z)^r\) of order \(n\), the number of its nonzero points at sup distance at most \(t\) from zero is \(O_r(nt)\) for \(0<t\le1/2\). Indeed project successively on the coordinate groups and continue in the kernels. The successive image orders \(n_i\) have product \(n\); each fibre at stage \(i\) contributes at most \(1+2n_it\) possible next coordinates. Subtracting the zero point gives the claim by expanding the product, since every product of distinct \(n_i\)'s is at most \(n\). The smallest nonzero distance is at least \(1/n\); hence the inverse-distance sum is \(O_r(n\log(2n))\).
+
+For two places use \(T=E_v^++E_w^+\), not a translated subgroup. Each frequency difference has multiplicity at most \(|E_v^+\cap E_w^+|\). Thus the distinct-frequency contribution for this pair is at most
+\[
+ \frac{C X^b}{h_vh_w}
+ \frac{|E_v^+\cap E_w^+|\,|T|\log X}{R}
+ \ll \frac{X^b\log X}{R},
+\]
+using \(|T|\,|E_v^+\cap E_w^+|=|E_v^+|\,|E_w^+|\).
+After normalization and recombining the types, (1) follows from the bound
+\[
+ (\log X)^{O(1)}
+ \bigl(X^{-\delta}+X^{-2\epsilon}+X^{-1}+X^g/R\bigr),
+\]
+which saves a power for \(\theta<1/g\). Translations of the box and of the lattice affect only phases in these estimates.
+
+\section{Specialization and rational images}
+
+Partition \(\Gamma\) into cosets modulo \(m\Gamma\), \(m=|G|\). For the coset with representative \(a\), pull the torsor back via \(x\mapsto P_0+a+[m]x\). Its geometric monodromy is \(N\) since the étale quotient factors through the abelian geometric fundamental group and is killed by \([m]\); its geometric ramification kernel has the same image. Over a fixed finite extension choose one geometric component, then a geometrically connected \(N\)-torsor. The original lattice retains the cyclic-density property under field extension, so Theorem~\ref{thm:main} applies with each \(N\)-class test function. The number of exceptional coefficient vectors on the coset is \(O(R^{r-\alpha})\) by Markov's inequality and the prime ideal theorem: for each class the expected normalized count is bounded below by a positive constant for large \(X\), whereas (1) bounds deviations of that size. Points outside the open can never realize any of the classes at good reduction, so are included in the same exceptional set. A proper subgroup of \(N\) cannot meet every class, because the transitive coset action has mean fixed-point count one and its identity fixes more than one point. Hence already over this fixed extension the specialized group contains \(N\), and therefore so does the original group over \(K\). The quotient is constant on \(mA(K)\)-cosets because its pullback by each translated multiplication map is geometrically constant over all of \(A\).
+
+For the Galois closure of a ramified finite cover, \(N\) acts nontrivially on the sheets, otherwise the cover would extend étale; because \(N\) is normal and the sheets form a transitive \(G\)-set, all its orbits have the same size and none is a singleton. A \(K\)-rational point over the specialization would be a fixed sheet. This proves the box bound. If the full rank satisfies the hypothesis, take full-rank free lattices in each factor, so the product image has finite index in \(A(K)\). There are only finitely many translates. In each the canonical-height ball is contained in a box of side \(O(R)\), by positive definiteness of the canonical height modulo torsion. This proves the height bound and Corollary~\ref{cor:main}.
+
+The specialization theorem also determines the generic splitting profile up to the unramified quotient. Indeed, once the specialized subgroup contains the normal subgroup \(N\), it is the full inverse image of its image in \(G/N\). If the geometric cover has no nontrivial geometrically étale intermediate cover and is geometrically integral, \(N\) is transitive on its sheets: its orbit set would otherwise give such an intermediate cover. In that case the specialized fibre is integral outside the same power-saving exceptional set.
+
+For a torsor with \(N=G\), fix \(t\ge 2\) and take the exterior-product torsor on \(U^t\subset A^t\). Its ramification image is \(G^t\), because the geometric fundamental-group kernels on the factors act independently. Applying the theorem to the product lattice shows that outside a proportion \(O(R^{-\alpha_t})\) of \(t\)-tuples, the specialized \(G\)-extensions have joint compositum degree \(|G|^t\). In particular a graph on the box points, connecting pairs that do not give linearly disjoint extensions, has only \(O(R^{2r-\alpha_2})\) edges after discarding individually exceptional points. Its greedy or random-order independent-set bound gives a set of size a positive power of \(R\) whose specialization fields are pairwise linearly disjoint. This does not assert joint disjointness for a growing number of fields.
+
+\begin{thebibliography}{99}
+\bibitem{CDJLZ} P.~Corvaja, J.~L. Demeio, A.~Javanpeykar, D.~Lombardo, and U.~Zannier, \emph{On the distribution of rational points on ramified covers of abelian varieties}, Compos. Math. \textbf{158} (2022), 2109--2155.
+\bibitem{Deligne} P.~Deligne, \emph{La conjecture de Weil II}, Publ. Math. IHÉS \textbf{52} (1980), 137--252.
+\bibitem{Schnell} C.~Schnell, \emph{Holonomic D-modules on abelian varieties}, arXiv:1307.1937v1.
+\bibitem{Stacks} The Stacks Project Authors, \emph{Stacks Project}, \url{https://stacks.math.columbia.edu}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

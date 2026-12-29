@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Sharp root mass at the tree spectral edge in high-girth expanders}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer $q\ge2$ we construct finite connected $(q+1)$-regular bipartite graphs with uniform edge expansion and girth at least $R-O_q(\log R)$, and with adjacency eigenvalues exactly $\pm2\sqrt q$. Their eigenfunctions asymptotically attain the sharp root-mass bound imposed by a prescribed tree ball of radius $R$. The construction supports any number of orthogonal modes with disjoint supports, at a cost of $q^R R^{O_q(1)}$ vertices per mode. It does not impose the Ramanujan bound on the remaining spectrum.
+\end{abstract}
+\begin{theorem}\label{thm:main}
+Fix $q\ge2$. For every sufficiently large integer $R$ and every integer $t\ge1$, there exists a finite simple connected $(q+1)$-regular bipartite graph $G$ on between $c_q t q^R$ and $t q^R R^{O_q(1)}$ vertices, with edge expansion bounded below by a positive constant depending only on $q$, and with girth at least $R-O_q(\log R)$. There are $t$ unit adjacency eigenvectors at eigenvalue $2\sqrt q$ with pairwise disjoint supports and with respective centers $o_i$ whose radius-$R$ balls are tree balls. Their supports have size $q^R R^{O_q(1)}$, and
+\[
+ |u_i(o_i)|^2=(1+O_q(R^{-1}))\,C_R^{-1},\qquad
+ C_R=1+\frac{q+1}{q}\sum_{r=1}^R
+       \left(1+\frac{q-1}{q+1}r\right)^2 .
+\]
+The same conclusion holds at $-2\sqrt q$. The constant $C_R^{-1}$ is the upper bound for any normalized eigenfunction at that energy whenever the root ball of radius $R$ is a regular tree ball.
+\end{theorem}
+Taking $t=1$ gives girth at least $(1-o(1))\log_q |V(G)|$. Taking $t=\lceil q^{aR}\rceil$ gives $|V(G)|^{a/(1+a)+o(1)}$ disjointly supported modes at either endpoint for any fixed $a>0$. The radii here refer to the prescribed balls; we do not assert a best leading constant in terms of girth alone. The exact endpoint and the sharp mass at one center distinguish this construction from earlier high-girth localized-mode constructions, which also made other spectral guarantees \cite{AGS,GS}.
+
+\section{The tree bound and the terminal gadget}
+Put $s=\sqrt q$, $d_0=q+1$, and $c=(q+1)/(q-1)$. For a tree ball, spherical averages $f_r$ of an eigenfunction at $2s$ satisfy $d_0 f_1=2s f_0$ and $f_{r-1}+q f_{r+1}=2s f_r$ at the inner radii. Thus $f_r=f_0(1+r/c)s^{-r}$. Applying Cauchy--Schwarz on each shell gives norm squared at least $C_R|f_0|^2$. We build a graph by starting with the radial values $f_r=(1+r/c)s^{-r}$.
+
+Give each level-$R$ leaf $q$ children, forming a main shell of $N_1=d_0q^R$ vertices with value $u_1$. Write $u_0=f_R$. At each subsequent nonterminal main shell $j$ every vertex has a single parent and $b_j\in\{1,q\}$ children. At the final main shell $L$ every vertex has $d_0$ parents and no children. Hence $N_{j+1}=b_jN_j$ except for the final shell, where $N_L=b_{L-1}N_{L-1}/d_0$.
+
+When $b_j=q$ no auxiliary vertices are needed. For $b_j=1$ put $N=N_j$ and add the following vertices, respecting the two colors:
+\begin{itemize}
+\item Add $N(q-1)/2$ side vertices of value $u_j/s$, with two neighbors each among the main vertices, which receive $q-1$ such edges each.
+\item Add $N$ auxiliary vertices of value $-u_j$, of the same color as the main shell. Their $q-1$ edges per vertex go to side vertices of value $-u_j/s$ as above. Their other two edges go to $2N/d_0$ terminals of value $-d_0u_j/(2s)$, each of degree $d_0$.
+\item The remaining $q-1$ edges at each signed side vertex lead to zero vertices, one edge from each sign at each zero vertex. The number of these is $Z_j=N(q-1)^2/2$. Each subsequently receives $q-1$ additional edges to zero-valued vertices of the ambient graph.
+\end{itemize}
+The nonterminal $N$ are multiples of $d_0$ and for even $q$ their quotients by $d_0$ are even (use $R\ge1$); this guarantees all required integrality, including $d_0\mid Z_j$. The $-u_j$ auxiliary equation follows from $2(q-1)+2d_0=4q$, while the side, terminal, and zero equations follow immediately from their prescribed neighbor values.
+
+Define $x_j=s u_j/u_{j-1}$. The remaining terminal, main-shell, and original leaf equations are, respectively,
+\[
+ x_L=d_0/2,\qquad q/x_j+b_jx_{j+1}+q-b_j=2q,\qquad
+ x_1=1+\frac{1}{R+c}.
+\]
+For $y_j=1/(x_j-1)$ the recurrence is $y_j=(q/b_j)y_{j+1}-1$, starting from $y_L=2/(q-1)$. On $Y=y-1/(q-1)$, the backward operations are multiplication by $q$ or subtraction of one. To reach $Y=R+q/(q-1)$ from $1/(q-1)$, choose the least $m$ with $q^m\ge(q-1)R+q$ and express the integer
+\[
+ D=\frac{q^m-q}{q-1}-R
+\]
+in $m$ base-$q$ digits, including leading zeros. In order from the leading digit, multiply by $q$ and then subtract one as many times as the digit. The outcome is exactly the desired value. After digit $i$ the current value is at least the final value divided by $q^{m-i}$ and therefore exceeds $q^{i-1}/(q-1)$. Intermediate values are also positive. There are at most $q-1$ consecutive subtraction steps, the first backward step is a multiplication, and $\sum_j y_j^{-1}=O_q(1)$; hence $\prod_j x_j=O_q(1)$.
+
+The squared mass in main shell 1 is $O_q(R^2)$, and the ratios across consecutive main shells are at most $(b_j/q)x_{j+1}^2$. Multiplication steps give $b_j=1$, at uniformly bounded gaps. Together with the bounded product of $x_j$, this makes the total mass on main shells $O_q(R^2)$. All auxiliary mass is bounded by the same order since the size and squared value of each type are within constant multiples of those for its main shell. The tree-ball squared mass is $C_R\asymp_q R^3$. There are $O_q(\log R)$ shells with size at most $O_q(q^R R^{q-1})$, since at most $(q-1)m$ operations have $b_j=q$ and $q^m=O_q(R)$. Thus normalizing gives the stated mass and support bound.
+
+\section{Girth and uniform expansion}
+\begin{lemma}\label{lem:kernel}
+For fixed $q\ge2$ and all sufficiently large $M$, there is a simple $d_0$-regular bipartite graph with $M$ vertices per color, uniform edge expansion, and girth at least
+\[
+ g=\left\lfloor \log_q M-4\log_q\log M\right\rfloor .
+\]
+\end{lemma}
+\begin{proof}
+Use the bipartite configuration model with $d_0M$ labelled stubs per color; a parallel pair counts as a cycle of length two. The expectation of cycles of length $2l<g$ is
+\[
+\frac{(M)_l^2[d_0(d_0-1)]^{2l}}
+ {2l(d_0M)_{2l}}\le C_q q^{2l}/l ,
+\]
+where the falling factorials count distinct vertices and matched stubs. Markov's inequality ensures with probability at least one half that $O_q(q^g)$ edges, counted with multiplicity over the short cycles, lie in these cycles. Switch an edge of a short cycle with an edge whose endpoints are at distance more than $g$ from both of its endpoints and which is on no short cycle, swapping opposite-color endpoints. Forbidden candidates number $O_q(q^g)=o(M)$. Any new short cycle using one new edge would contradict the distance condition. A new cycle using two must either connect old distant endpoints by an old path or contain the old-edge alternative path of length at least $g-1$ at the chosen good edge. No short cycle is created. After $O_q(q^g)$ switches none remains. Each resulting matching has at most $\exp(O_q(q^g\log M))$ inverse histories (at each step choose two labelled pairs). The girth event accordingly has probability at least $\exp(-o(M))$.
+
+Condition on girth and a prescribed compatible set of $k\le d_0M/2$ stub pairs. Then any additional given pair occurs with probability at most $C_q/M$. From a matching containing it there are $\gtrsim M$ switches with an unfixed edge at distance greater than $g$, preserving both girth and the prescribed pairs, but removing the given pair. The inverse is determined by the mates of its two stubs. This yields the conditional estimate by counting.
+
+If a set of $u\le\delta M$ vertices has fewer than $\eta u$ boundary edges, it has at least $k=\lceil(d_0-\eta)u/2\rceil$ internal edges. Conditional on girth, a union bound over vertex and stub choices bounds the probability by
+\[
+ \binom{2M}{u}\frac{(d_0u)^{2k}}{k!}(C_q/M)^k
+ \ \le\left[C'_q(u/M)^{(d_0-\eta)/2-1}\right]^u.
+\]
+For $\eta\le1/2$ and fixed sufficiently small $\delta>0$, summing gives $o(1)$, by splitting at $\sqrt M$. For $\delta M\le u\le M$, work unconditionally. If the set has $a,b$ vertices of the two colors, the union bound for $k$ internal edges is
+\[
+ \binom{M}{a}\binom{M}{b}
+ \frac{\binom{d_0b}{k}\binom{d_0(M-b)}{d_0a-k}}
+      {\binom{d_0M}{d_0a}} .
+\]
+Its log divided by $M$ is a continuous binomial entropy expression with uniform $O_q(\log M/M)$ error on feasible triples. At zero boundary, $a/M=b/M=x\in[\delta/2,1/2]$, $k=d_0a$, and the expression is $-(d_0-2)H_{\rm bin}(x)$, strictly negative. Compactness allows fixed sufficiently small positive $\eta$ with the same uniform negative bound for all feasible triples with boundary at most $\eta u$. Sum over triples; the resulting probability is exponentially small, hence still $o(1)$ after conditioning on girth. This proves the lemma.
+\end{proof}
+
+Make $t$ copies of the gadget. Let $Z_+,Z_-$ be total existing zero vertices by color and put $M=2(Z_++Z_-)$. In the graph of Lemma~\ref{lem:kernel} subdivide any $M$ of its edges into paths of length three, producing $M$ new intermediate vertices in each color. For each color separately, join each existing zero vertex to $q-1$ intermediate vertices of the opposite color, counted with multiplicity as necessary at this intermediate stage. Add $(q-1)(M-Z_\pm)/d_0$ fresh zero vertices of that color with $d_0$ edges each to the opposite intermediate vertices, so that every intermediate vertex receives exactly $q-1$ extra edges. Since $d_0\mid Z_\pm$ and $d_0\mid M$, these degree specifications are integral. Use value zero at all vertices of the subdivided graph and all fresh vertices. Each mode equals its gadget vector on its own copy and zero elsewhere; all neighbor equations follow from the matching of positive and negative values separately within each gadget.
+
+Make the choices of edges initially in the indicated bipartite degree classes. Freeze the original tree balls and subdivided expander. The other edges can be arranged by matching prescribed stubs separately by layer and endpoint type in each gadget; edges from existing zeros to the intermediate vertices are distinguished from edges from fresh zeros to intermediates. Within each type all endpoints have prescribed roles, so switching two edges of the same type preserves equations and regularity. Nonempty variable types have $\gtrsim_q q^R$ edges, using $N_j\ge d_0q^R$ at nonterminal shells; $M\asymp_q$ the total gadget size because multiplication steps have bounded gaps and the only mass of vertices off zero-producing layers is within a bounded size multiple of those layers. The frozen part has girth at least $R-O_q(\log R)$ by the lemma and $M\gtrsim_q t q^R$. Pick $g_0=R-C_q\log R$ sufficiently below it. A shortest cycle of length $l<g_0$ contains a variable edge. Switch it with a same-type edge whose endpoints are farther than $g_0$ from the endpoints of the first, possible since the number ruled out is $O_q(q^{g_0})=o_q(q^R)$. A new cycle of length at most $l$ using only one new edge contradicts the distance condition. If it uses both, either an old path connects distant endpoints or there are two alternative old-edge paths of length at least $l-1$ each by the shortest-cycle choice. In the latter case the new length is at least $2l>l$. The length-$l$ cycle count decreases and no shorter cycle appears. Iterate lexicographically through short-cycle counts. The resulting graph is simple with the asserted girth. The frozen balls keep the advertised radius, since the only connections of their vertices to the outside leave from their outermost shell.
+
+Finally, bounded subdivision preserves the edge expansion of the frozen expander. For clarity, assign each inserted vertex to an incident old endpoint, so that each old endpoint has a connected cluster of bounded size. Any split cluster costs a cut edge. Old edges joining representatives on opposite sides give edge-disjoint cut paths. Expansion of the old graph bounds the smaller side of representative vertices, and hence the smaller side in the subdivided core, by a constant times the cut size.
+
+To lift the expansion to the entire graph, route one unit per vertex outside the core to the core. In each tree ball distribute its routing along children evenly, starting at each vertex. The load per edge is uniformly bounded by a geometric series (the root has $d_0$ children and the other internal tree vertices have $q$). The contribution arrives at leaves with uniformly bounded load per leaf. The leaves, and every other vertex outside the core, can route the remaining distance along uniformly bounded-length paths to an intermediate core vertex: a main shell reaches one with $b_j=1$ within uniformly many steps, a terminal routes backward if needed, and auxiliaries reach the relevant zero vertices, which are adjacent to core intermediate vertices. A fresh zero vertex is directly adjacent to the core. This holds after switches because all layer incidences were preserved. Bounded degree and bounded path length give a uniform bound on total additional edge loads and core arrival loads. For any cut consider the side with fewer core vertices. Core expansion bounds their number in terms of the entire cut's edge boundary (if one side has no core vertices this bound is zero). Every outside unit starting on that side either crosses the cut or gets absorbed at one of these core vertices. Thus this side, and hence the smaller full side, has size bounded by a fixed multiple of the cut. This proves uniform expansion and connectedness. The assembly has $O(M)$ vertices and $M\asymp_q t q^R R^{O_q(1)}$ in the upper-bound sense proved above, with the lower bound provided directly by the tree balls. Bipartite sign reversal gives the negative endpoint. This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{AGS} N. Alon, S. Ganguly, and N. Srivastava, \emph{High-girth near-Ramanujan graphs with localized eigenvectors}, \href{https://arxiv.org/abs/1908.03694}{arXiv:1908.03694}.
+\bibitem{GS} S. Ganguly and N. Srivastava, \emph{On non-localization of eigenvectors of high girth graphs}, \href{https://arxiv.org/abs/1803.08038}{arXiv:1803.08038}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

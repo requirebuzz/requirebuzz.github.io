@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,microtype,hyperref}
+\geometry{hmargin=1.1in,vmargin=0.93in}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\depth}{\mathcal D}
+\newcommand{\GL}{\mathrm{GL}}
+\title{A minimal-rank spectral probe for marked hyperbolic surfaces\\ and recovery from sparse frequency windows}
+\author{requirebuzz}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each genus \(g\ge2\) we construct a single generic irreducible unitary probe of rank three, fixed before the metric or unknown bundle is chosen. Its full spectrum determines a marked hyperbolic metric and an unknown flat unitary bundle, provided at least one of the compared metrics has full marked-trace transcendence degree and the bundles are either both abelian of arbitrary rank or both of rank two. Rank three is optimal. We also prove an independent spectral rigidity theorem: for any two closed hyperbolic surfaces of equal area with equal-rank flat unitary twists, arbitrarily sparse high-frequency windows of half-width \(\pi^{-1}\log\log T+L\), \(L\to\infty\), determine the whole spectrum under an \(o(L)\) partial-matching error along a subsequence. The two assertions combine to give optimal-rank joint recovery from windows of zero spectral density.
+\end{abstract}
+
+\section{Statements and setup}
+
+Let \(S\) be a closed connected oriented surface of genus \(g\ge2\), \(\Gamma=\pi_1(S)\), and \(d=6g-6\). For a marked hyperbolic metric \(h\), write \(\ell_h(v)\) for the length of a nontrivial conjugacy class and set
+\[
+ T_h(v)=2+2\cosh\ell_h(v),\qquad
+ \depth(h)=\operatorname{trdeg}_{\mathbb Q}\mathbb Q(T_h(v):v\ne1).
+\]
+A unitary representation is called abelian here if it is a direct sum of unitary characters. Spectra include zero and are counted with multiplicity.
+
+\begin{theorem}\label{thm:probe}
+There is a generic irreducible \(\sigma:\Gamma\to U(3)\) with the following simultaneous property, for all \(n\ge1\). Consider two pairs \((h,\rho),(h',\rho')\), with unknown flat unitary representations of equal rank. Suppose \(\depth(h)=d\) or \(\depth(h')=d\). If both representations are abelian, or both have rank two, equality of the \(\sigma\)-twisted spectra implies equality of the marked metrics and unitary equivalence of the bundles. The set of metrics with \(\depth=d\) is conull and a dense \(G_\delta\) in Teichmüller space. No probe of rank one or two has this simultaneous property, even at a fixed metric.
+\end{theorem}
+
+In the abelian case one also has the following version without transcendence degree. Say that \(h\) satisfies (H) if equal length classes have equal integral homology up to sign. The same probe works whenever both metrics satisfy (H). The earlier result \cite{Earlier} treats compact families with one finite-image probe and a finite prefix, and all metrics with finitely many labelled probes of substantially greater ranks. Our one-probe assertion instead uses the generic metric condition on one side and obtains the sharp rank.
+
+For a twisted Laplacian put \(r=\sqrt{\lambda-1/4}\), choosing \(r\ge0\) for \(\lambda\ge1/4\) and \(r\in i(0,1/2]\) otherwise. The frequency matching cost between two finite multisets in an interval is the minimum, over all partial matchings, of the number of unmatched entries on both sides plus the sum of \(\min(1,|r-r'|)\) on matched pairs.
+
+\begin{theorem}\label{thm:window}
+Compare two closed hyperbolic surfaces of equal area carrying equal-rank flat unitary bundles. Let \(T_j\to\infty\), \(L_j\to\infty\), \(L_j\le T_j/2\), and set
+\[
+ R_j=\pi^{-1}\log\log T_j+L_j,\qquad
+ I_j=[T_j-R_j,T_j+R_j].
+\]
+If the frequency matching costs \(E_j\) in \(I_j\) satisfy
+\(\liminf_j E_j/L_j=0\), then the entire two spectra agree. There is no restriction on the gaps between the windows. In particular the theorem applies at half-width \((\pi^{-1}+\varepsilon)\log\log T_j\) with \(o(\log\log T_j)\) errors.
+\end{theorem}
+
+Combining the theorems gives recovery of both metric and bundle from such windows for the stated unknown bundles. Weyl's law determines the rank from the full spectrum. The independence of Theorem~\ref{thm:window} from metric and probe genericity should be noted. Windows can be chosen so lacunary that the observed eigenvalues have natural density zero, using the Weyl asymptotic and \(R_j=o(T_j)\) in the double-logarithmic case.
+
+\section{Shell coefficients and generic probes}
+
+Using oriented conjugacy classes \(v\), with \(k(v)\) their positive power exponents, the twisted heat trace formula \cite[Theorem~3.7.1, weight zero]{BFS} identifies the shell coefficient
+\[
+ \sum_{\ell_h(v)=t}\frac{\tr\sigma(v)\tr\rho(v)}{k(v)}.
+ \tag{1}
+\]
+For two spectra of equal total rank and area, subtract the identity terms. The residual terms in heat time \(u>0\) are the shell sums times \(t/(2\sinh(t/2))\), a common factor \(e^{-u/4}/\sqrt{4\pi u}\), and \(e^{-t^2/(4u)}\). A common convention-dependent normalization of the entire geometric term is immaterial. Absolute convergence and local finiteness permit extraction of the shortest nonzero difference as \(u\downarrow0\), then induction. There are \(O(e^t)\) conjugacy classes of length at most \(t\): move each axis to meet a fixed compact fundamental region and count orbit points of displacement at most \(t+O(1)\) by separated balls.
+
+Write \(V_k=\Hom(\Gamma,\GL_k(\mathbb C))\), an irreducible variety \cite[Theorem~1]{RBKC}. On the unitary irreducible locus every point is smooth and its local real dimension equals the complex dimension of \(V_k\). Indeed the product-of-commutators relation has differential onto the traceless unitary Lie algebra at an irreducible point, and onto its complexification on \(V_k\). To verify the surjectivity, for \(C=ABA^{-1}B^{-1}\) the right-trivialized differential is
+\[
+ (1-\operatorname{Ad}_{ABA^{-1}})X+
+ (\operatorname{Ad}_A-\operatorname{Ad}_C)Y .
+\]
+Its invariant-pairing annihilator consists of matrices fixed by both \(ABA^{-1}\) and \(CA^{-1}\), hence by \(A\) and \(B\). For the product, apply the same condition successively after transport by the preceding commutator product; a matrix annihilating the first condition is fixed by the first commutator, so induction gives simultaneous invariance. The only matrices commuting with every generator of an irreducible representation are scalars. Such unitary irreducible points exist: take all the second handle generators equal to the identity and take the first generators on two distinct handles to be a diagonal matrix with distinct entries and a cyclic permutation. The real unitary locus is totally real at its smooth points by the conjugate-inverse real form, so no nonzero regular function can vanish on an open patch of the irreducible unitary locus. Consequently a countable union of proper complex algebraic loci can be avoided by a common irreducible unitary \(\sigma\in V_3\); their intersections with each smooth real chart have measure zero. Generic below refers to this exclusion.
+
+A recurring use of genericity is as follows. Any finite list of shells constitutes a finite list of finite sets of words with their fixed power weights, so there are only countably many such patterns. A system of polynomial or Laurent-polynomial equalities in the unknown complex eigenvalues and regular functions of \(\sigma\) has a constructible solvability locus in \(V_3\). If it is solvable for \(\sigma\) outside the closure of every nondense such list, its solvability locus is dense. A dense constructible set in an irreducible complex variety is Euclidean dense. Its image under a regular coefficient map is likewise constructible and dense in the image closure. This allows limits of solvable systems at algebraic specializations of their coefficients. We explicitly prevent the unknowns from escaping to infinity at each specialization.
+
+\section{Abelian bundles and the metric condition}
+
+Assume first that both metrics satisfy (H) and both unknowns are abelian, of rank \(n\). If a nonempty shell of length \(t\) has zero homology, its coefficient is \(n\) times the sum of the probe traces with their weights. This regular function is nonzero at the trivial probe, hence nonzero for the generic probe. The other metric has a nonempty shell at \(t\). If its homology were \(\pm b\ne0\), in the shell at \(jt\) all homologies would be \(\pm jb\), by taking powers and using (H). Write the equalities from (1) as
+\[
+ n A_j(\sigma)
+  = B_j^+(\sigma)\sum_i y_i^j+
+    B_j^-(\sigma)\sum_i y_i^{-j},
+ \qquad 1\le j\le 6n ,
+ \tag{2}
+\]
+where \(A_j\) sums the weighted probe traces on the first side, \(B_j^\pm\) on the two parts of the other shell, and \(y_i\) are its character values at \(b\).
+
+Choose a character \(\xi\) with \(\xi(b)\) a primitive cube root of unity, and specialize to \(1\oplus\xi\oplus\xi^{-1}\). At this point \(A_j>0\), \(B_1^\pm=0\), and \(B_{3v}^+=B_{3v}^->0\) for \(1\le v\le2n\); inverse words carry equal weights. If the generic system were solvable, take a sequence of solutions approaching this specialization as above. If \(M=\max_i(|y_i|,|y_i|^{-1})\to\infty\), pass to a subsequence of the scaled \(2n\) coordinates. At least one limit has modulus one, while the equations \(j=3,6,\ldots,6n\), divided by \(M^j\), make the first \(2n\) power sums of the cubes vanish. Newton's identities contradict this. If \(M\) is bounded, the \(j=1\) equation contradicts \(A_1>0\). Therefore the zero-homology shell lengths agree in both directions.
+
+The word sets of all their zero-homology shells agree as well. At any common such length the difference of the weighted probe sums is a regular function; generic equality forces it to vanish identically. Evaluate at the trivial probe and at the adjoint of the first metric's Fuchsian holonomy, with character \(1+2\cosh\ell_h(v)\). If there were a first shell where the sets differ, every class on the second side at that length has first-metric length at least that length, since earlier zero-homology shells agree. The two evaluations give equal total weights and equal weighted sums of the strictly increasing adjoint character. Hence every other-side class also has the same first-metric length. Since weights are positive and fixed per class, the subsets must coincide.
+
+In particular all separating simple lengths agree. They determine all simple lengths: given a nonseparating simple \(a\), choose a separating simple \(b\) intersecting it, and use
+\[
+ \lim_{|m|\to\infty} \frac{\ell_h(T_a^m b)}{|m|}
+       = i(a,b)\,\ell_h(a).
+ \tag{3}
+\]
+Such a \(b\) exists on every surface in question: a separating boundary of a one-handle subsurface is crossed by a nonseparating loop obtained by joining essential arcs on the two sides, then apply transitivity on nonseparating simple curves. The formula is valid for a closed curve \(b\) crossing a simple \(a\), not only for simple \(b\). One proof cuts its axis at the successive lifts of \(a\) that it crosses. The holonomy of the twist is a product of the original translation factors with inserted \(m\)-th powers of the translations about these lifts, with signs from the crossings. In matrix form the latter have eigenline projection decomposition \(\exp(m\ell_h(a)/2)P+\exp(-m\ell_h(a)/2)(1-P)\), after swapping \(P\) for negative signs. In the trace expansion the term of order \(\exp(mi(a,b)\ell_h(a)/2)\) is the cyclic product of the corresponding nonzero pairings: the attracting and repelling endpoints at consecutive distinct lifted axes, including the translated last--first pair, are distinct. Lifts of a simple geodesic in this cocompact group cannot share one endpoint unless they coincide, since a discrete torsion-free cocompact Fuchsian group has cyclic endpoint stabilizers. The top coefficient is therefore nonzero; comparison with \(2\cosh(\ell/2)\) proves (3). The same argument with signs reversed treats \(m<0\).
+
+We record also why all simple lengths recover the metric and its trace field. Lift a Fuchsian holonomy to \(\mathrm{SL}_2(\mathbb R)\); this is possible since the Euler obstruction has even degree \(2g-2\). Pick compatible continuous lifts over the contractible marked Teichmüller space. Simple traces have fixed sign along that space, and their squares are the simple \(T_h\). The elementary identity \(\tr A\,\tr B=\tr(AB)+\tr(AB^{-1})\), applied by resolving crossings of immersed loops, expresses every trace as an integer polynomial in simple traces. More explicitly, at a crossing of distinct components the product is the sum of the traces of the two smoothings; at a self-crossing solve the same identity for the original trace, obtaining a product of traces of the split components minus the other smoothing. Each step decreases the total crossing count in a multicurve, and contractible components have trace two. Thus all \(T_h\) are algebraic over the simple trace-square field. Equality of simple lengths gives all adjoint traces, hence equality of the complete marked length spectra and of the marked metrics by marked length rigidity \cite{Otal}.
+
+We next recover the abelian bundle once the metric is known. Fix \(a\in H_1(S,\mathbb Z)\setminus\{0\}\). In the part of a shell with homology \(a\) write
+\[
+ W_t=\sum\frac1{k(v)},\quad
+ P_t(\sigma)=\sum\frac{\tr\sigma(v)}{k(v)},\quad
+ Q_t(\sigma)=\sum\frac{\tr\sigma(v^{-1})}{k(v)} .
+\]
+There are \(t,s\) with \(W_t,W_s>0\) for which \(P_tQ_s-P_sQ_t\) is not identically zero. To see this, suppose all such identities held. Substitute \(\sigma=\eta\oplus\zeta\), with \(\eta\) an \(\mathrm{SU}(2)\) representation and \(\zeta\) a character with \(\zeta(a)\ne\zeta(a)^{-1}\). The traces of \(\eta\) are equal on inverses, and expansion shows that \(P_t(\eta)/W_t\) is independent of \(t\). Choose an irreducible \(\eta\) close enough to the trivial representation that this common constant \(c\) is positive (it suffices to use one nonempty shell). Such \(\eta\) exist by taking two noncommuting small rotations on different first handle generators and all second generators trivial.
+
+Now take the \(a\)-th Fourier coefficient, over the full character torus, of the heat traces for \(\eta\otimes\zeta\) and for \(\zeta\), respectively. The identity term integrates to zero, and (1) shows that the first coefficient is \(c\) times the second for every positive heat time. The first is exponentially small at large times, because every \(\eta\otimes\zeta\) has no invariant section and the ground-state gap on the compact torus is positive uniformly. The second has real part at least a positive multiple of \(u^{-g}\) for large \(u\). Indeed near the trivial character, in harmonic-form coordinates \(s\in\mathbb R^{2g}\), the constant-section trial bound is \(\lambda_0\ll |s|^2\), and the real part of \(\zeta(a)\) is positive there. Integrate over \(|s|\le u^{-1/2}\), and note that the heat traces on the complement of a fixed such neighborhood are exponentially small by a uniform positive gap. The needed spectral continuity follows from local identification of characters with flat connections differing by harmonic forms and min--max; at fixed positive time the heat traces are uniformly bounded, by the same quadratic-form comparison or (1). This is a contradiction.
+
+The nonzero determinants can be excluded from vanishing simultaneously for all such word lists by genericity. Under (H), the two shell equations on the difference of the two abelian characters at \(a\) and \(-a\) now have invertible coefficient matrix. Hence their difference vanishes at every \(a\), including zero by rank. Characters identify their finite multisets of torus points (trigonometric polynomials separate a finite support). This proves the abelian assertion under (H).
+
+For the one-sided metric hypothesis, on \(V_2\) the regular coordinate \(T(v)=\tr(v)^2/\det(v)\) is invariant under conjugacy and tensoring by characters. The dimensions are \(\dim V_2=8g-3\) and a general orbit under these actions has dimension \(3+2g\): a projective centralizer has trivial connected part at irreducible points and a stabilizing character is two-torsion by the determinant. Thus the closure of any finite \(T\)-coordinate projection has dimension at most \(d\); these closures are irreducible and defined over \(\mathbb Q\). In particular \(\depth(h)\le d\). At a point of transcendence degree \(d\), any rational polynomial relation between \(T_h\)-coordinates is a universal relation on \(V_2\): include finitely many extra coordinates giving a transcendence basis, so that the point cannot lie on any proper \(\mathbb Q\)-defined closed subvariety of that \(d\)-dimensional image closure.
+
+To verify the genericity of \(\depth=d\), the adjoint traces of finitely many words furnish a real-analytic injective map of Teichmüller space into a real affine space. Words of length at most \(17\) suffice since the span of simultaneous evaluations in the two \(3\)-dimensional blocks grows in dimension at most \(18\), and once it stops growing it is stable by right multiplication by generators. Thus equality of those traces gives equality on all words and marked rigidity. An injective analytic map of a \(d\)-manifold has full rank somewhere, by the constant rank theorem at a point of maximal rank. Some \(d\) coordinates then have open image, so their rational polynomial zero sets are proper analytic sets on the connected Teichmüller space. Their countable union has measure zero and meagre complement of the corresponding full-degree locus.
+
+For a full-degree metric, any equal-length relation is universal. Testing it on diagonal representations \(\operatorname{diag}(\chi,1)\) for all characters shows that the homologies agree up to sign, giving (H). Moreover, each shell at \(j\ell_h(s)\) for simple \(s\) consists just of \(s^{\pm j}\): any further class would have that equal length for all marked metrics. Pinch \(s\) while fixing the other pants parameters. Classes crossing \(s\) diverge by the collar lemma; a disjoint nonperipheral class converges to a positive length on the cut surface with cusps and cannot shrink to zero. Only powers of \(s\) remain. The convergence for disjoint classes follows from the standard pants-coordinate degeneration and smooth convergence on compact subsets of the punctured cut surface, or directly from convergence of its nonperipheral holonomy traces.
+
+If spectra agree and \(\depth(h)=d\), for every simple \(s\) one of the first \(6n\) coefficients at \(j\ell_h(s)\) is nonzero: use Newton's identities for the \(6n\) invertible eigenvalues of \((\sigma\otimes\rho)(s)\) and its inverse, and the common factor \(1/j\). Thus the second metric has a class at that length. The Chebyshev relation makes \(T_h(s)\) algebraic over its trace field. Since the simple coordinates generate the first trace field up to algebraicity, \(\depth(h')\ge d\), hence both metrics satisfy (H) and the isolated-simple-power assertion. In the abelian case the result follows. This transfer step does not require abelian unknown bundles.
+
+\section{Unknown bundles of rank two}
+
+First recover the metric. On a full-degree metric, classes of equal length and equal oriented homology have equal traces in every \(\GL_2\) representation: their squared traces divided by determinants are identical on \(V_2\), the determinants agree by homology, and the sign is plus by irreducibility of \(V_2\) and evaluation at the trivial representation. In particular in the shell at \(j\ell_{h'}(u)\) all classes can be oriented with the homology of \(u^j\), and the resulting traces are \(\tr\rho'(u)^j\), where the exponent denotes the matrix power. If the homology is zero, choose one class from each inverse pair; the two traces agree in this situation.
+
+Fix a separating simple \(s\), and choose \(k\) with nonzero coefficient at \(t=k\ell_h(s)\). Let \(u\) be any class in the other shell at \(t\). If \(u\) is not a power of \(s\), for \(1\le j\le12\) the equal shell equations have the form
+\[
+ A_j(\sigma)(x^j+x^{-j})
+ =B_j^+(\sigma)(y_1^j+y_2^j)
+  +B_j^-(\sigma)(y_1^{-j}+y_2^{-j}).
+ \tag{4}
+\]
+Here \(x,x^{-1}\) are the first unknown's eigenvalues at \(s^k\) (the determinant is one since \(s\) separates), and \(y_1,y_2\) are the other unknown's eigenvalues at \(u\). The \(A_j\) sum the probe terms at \(s^{\pm kj}\), and the two \(B_j\)'s sum the probe terms for the two orientations in the counterpart shell, all with their power weights.
+
+In the coefficient closure of (4), consider adjoints of variable Fuchsian metrics \(q\). They give
+\[
+ A_j=\frac{2}{kj}(1+z^j+z^{-j}),\qquad
+ B_j^\pm=b_j(1+w^j+w^{-j}),\qquad b_j>0,
+ \tag{5}
+\]
+where \(z=\exp(k\ell_q(s)),\,w=\exp(\ell_q(u))\). The common \(b_j\) comes from inverse pairs, and equal lengths in the second full-degree metric are universal, so all its \(jt\) classes have length \(j\ell_q(u)\). The parameters \((z,w)\) from these metrics are Zariski dense in the two-dimensional torus. For any fixed positive length of \(s\), vary a twist about \(s\) when \(u\) crosses it; otherwise use a simple curve on the complementary component intersecting the disjoint nonperipheral \(u\). Such a curve exists by a filling system on the one-boundary positive-genus component: disjointness from the system would force a class peripheral or trivial. Formula (3) makes the \(u\)-length unbounded without changing the \(s\)-length. Varying the latter now gives Zariski density.
+
+Consequently the coefficient closure includes (5) for real \(z>1\) and \(w\) a primitive cube root of unity. If (4) were solvable for a generic probe, take a sequence of solutions approaching that coefficient point. There \(A_j>0\), the first two \(B_j^\pm\) are zero, and \(B_j^+=B_j^->0\) for \(j=3,6,9,12\). If the maximum modulus \(M\) of \(x,x^{-1},y_1,y_2,y_1^{-1},y_2^{-1}\) tends to infinity, extract limits of the variables divided by \(M\), at least one of modulus one. By \(j=1\) their \(x,x^{-1}\) limits sum to zero, and both vanish since their product tends to zero. The equations for \(j=3,6,9,12\) and Newton's identities then force all four other limits to vanish. If the variables stay bounded, the first two equalities would instead force \(x+x^{-1}=x^2+x^{-2}=0\). Both contradictions show that the counterpart shell consists of powers of \(s\).
+
+For a generic probe, \(\tr\sigma(s^k)+\tr\sigma(s^{-k})\ne0\) for every \(s,k\), by evaluating at the trivial representation. Also at least one of the first two traces of an \(\mathrm{SU}(2)\) matrix is nonzero. Applying the preceding argument in both directions, \(\ell_h(s)/\ell_{h'}(s)\) and its reciprocal are rationals with reduced denominators at most two. Ratios \(2\) and \(1/2\) are impossible: in units of the shorter length, the shorter-side twelve eigenvalues (tensor and inverse) would have zero odd power sums and even sums twice those of the longer-side twelve eigenvalues at half the power, because the shell weights are \(1/k\). This is exactly the power-sum sequence of the twenty-four signed square roots of the longer-side eigenvalues. Nonzero finite multisets are identified by all positive power sums, by the Vandermonde system, so their unequal cardinalities contradict equality. Hence separating simple lengths agree and the metric is recovered.
+
+It remains to recover the rank-two representations on this known metric. We use the following algebraic observation.
+
+\begin{lemma}\label{lem:two}
+Let \(\lambda_1,\lambda_2,\lambda_3\) be unit complex numbers with \(X=\lambda_2/\lambda_1\), \(Y=\lambda_3/\lambda_1\) multiplicatively independent. If two two-element multisets \(A,B\subset U(1)\) have the same multiset after multiplication by the three \(\lambda_i\)'s and adjoining all inverses, then either \(A=B\), or
+\[
+ \frac{\prod_{a\in A}a}{\prod_{b\in B}b}
+       =(\lambda_i/\lambda_j)^3
+       \quad\hbox{for some }i\ne j .
+\]
+\end{lemma}
+\begin{proof}
+Work in the group ring of the discrete \(U(1)\), with involution \( * \) given by inversion. Put \(P=1+X+Y\) and \(D=\lambda_1(\sum_{a\in A}a-\sum_{b\in B}b)\). Then \(PD+P^*D^*=0\). Decompose into cosets of \(\langle X,Y\rangle\); each block is free rank one over \(\mathbb Z[X^{\pm1},Y^{\pm1}]\). The two Laurent polynomials \(P,P^*\) are nonassociate primes there, so \(D=P^*E\) on all blocks and cancellation of \(PP^*\) blockwise gives \(E=-E^*\). A nonzero block of \(D\) has at least three terms, since its Newton polygon is the Minkowski sum of a triangle and the block's Newton polygon. The total coefficient absolute sum of \(D\) is at most four, so there is only one block, invariant under inversion. The polygon of \(E\) is centrally symmetric. It cannot be a point by antisymmetry; if two-dimensional its sum with the triangle has at least five edge normals (a triangle has no antipodal pair). A segment not parallel to a side also yields at least five. Thus the block is on a line parallel to a side. After a monomial translation and a unimodular basis change the product has rows \(E(U)\) and \((1+U)E(U)\), with the triangular factor \(1+U+V\). Each row has at least two nonzero terms, so both have exactly two, with coefficient magnitudes one. This forces \(E(U)\) to be the difference of two neighboring monomials: two nonneighboring terms would give four in the second row. The ratio of the product of positive symbols to that of negative symbols in the product is the cube of this unit step, because the cancelled symbol cancels on both sides; the step or its inverse is a side ratio \(\lambda_i/\lambda_j\).
+\end{proof}
+
+The eigenvalue ratio independence holds for every simple \(v\) for the generic probe. For a nonseparating \(v\) test on direct sums of free character choices. For separating \(v\), a diagonal matrix and a cyclic permutation on one handle give an arbitrary determinant-one diagonal commutator, and an inverse commutator on the other side extends this to the surface relation. Thus every nontrivial candidate multiplicative relation is a proper algebraic exception, after multiplying over permutations of the eigenvalues. For each nonseparating \(v\) there is also a simple \(w\) with the same oriented homology for which the sets of cubed nontrivial probe eigenvalue ratios at \(v\) and \(w\) are disjoint. Take \(w\) to be a large twist of \(v\) about a separating curve crossing it. Its homology is unchanged and for a fixed test metric its length exceeds twice that of \(v\), by (3). Evaluation of the probe at the adjoint of this metric gives disjoint cubed ratio sets, proving that equality of any of the ratios is a proper algebraic exception.
+
+All positive power sums of the tensor and inverse at each simple \(v\) are observed since its powers are isolated. The determinant ratio \(\det\rho/\det\rho'\) is a character of homology. At a nonseparating \(v\), if the ratio were not one, Lemma~\ref{lem:two} would force it to lie in the cubed ratio sets of both \(v\) and its partner \(w\), impossible. It is automatically one on separating curves. Consequently the determinants agree, and Lemma~\ref{lem:two} gives the actual eigenvalues of the unknowns on the simple curves. Divide by a common square-root character of the determinant (integral homology is free). The resulting \(\mathrm{SU}(2)\) traces on simple curves recover all traces by the crossing identity already used above. The compact-group character theorem applied to the closure of the joint image gives unitary equivalence.
+
+Finally a rank-one probe fails at any fixed metric by taking unknown characters \(\bar\sigma\chi,\bar\sigma\bar\chi\), with \(\chi\ne\bar\chi\). The twists are complex conjugate and therefore isospectral. For a rank-two probe choose \(\psi^2=(\det\sigma)^{-1}\). Then \(\overline{\sigma\otimes\psi}\simeq\sigma\otimes\psi\), since \(\bar\sigma\simeq\sigma\otimes(\det\sigma)^{-1}\). Unknown characters \(\psi\chi,\psi\bar\chi\) give the same obstruction. Repeating each character handles every abelian rank and in particular rank two. This completes Theorem~\ref{thm:probe}.
+
+\section{Sparse spectral windows}
+
+For the two spectra in Theorem~\ref{thm:window}, write \(\sum_r m(r)\) for their signed frequency measures and \(d_t\) for the coefficients of the signed geometric difference, including the factor \(t/(2\sinh(t/2))\) in the normalization
+\[
+ \sum_r m(r)e^{-u r^2}
+       =(4\pi u)^{-1/2}\sum_{t>0}d_t e^{-t^2/(4u)} .
+ \tag{6}
+\]
+As above, \(\sum_{j\le t<j+1}|d_t|\ll (1+j)e^{j/2}\), while the cumulative counts of real frequencies are \(O((1+T)^2)\) by Weyl's law (or the small-time heat bound). We first justify an admissible test at the boundary of the natural strip. Use \(\widehat f(t)=\int f(r)e^{-itr}\,dr\). For even \(f\) with compactly supported smooth transform one has
+\[
+ \sum_r m(r) f(r)=\frac1{2\pi}\sum_{t>0}d_t\,\widehat f(t).
+ \tag{7}
+\]
+One can obtain (7) directly from (6), without a stronger strip hypothesis on an external trace formula. The even distribution
+\[
+ W=\sum_r m(r)\cos(rt)-\tfrac12\sum_{t_0>0}
+                 d_{t_0}(\delta_{t_0}+\delta_{-t_0})
+\]
+has vanishing pairings with \(e^{-a t^2}\) for all \(a>0\). Its real-frequency term is tempered and its imaginary-frequency term finite, and the geometric sum has only exponential growth. Thus the pairing is holomorphic for \(\operatorname{Re}a>0\) and zero there. For a fixed positive \(a\), push the Gaussian-weighted distribution forward by \(t\mapsto t^2\). It is tempered, and its Fourier transform is zero by the pairings at \(a+i\xi\). Precisely, Schwartz Fourier inversion may be inserted under the pairing because the Gaussian-weighted test seminorms grow at most polynomially in \(\xi\); the geometric term is absolutely summable with the Gaussian weight. Every even smooth compactly supported test function of \(t\) is a smooth function of \(t^2\) on the half-line, with a smooth extension at zero by its even Taylor expansion. The pushforward is injective on these even distributions, so \(W=0\), proving (7).
+
+Fix \(a=10\) and \(b\in\mathbb R\), and set
+\[
+ F_b(z)=\exp(-a\cosh(\pi z)-z^2+ibz),\qquad
+ f_x(r)=F_b(r-x)+F_b(-r-x).
+\]
+On \(|\operatorname{Im}z|\le1/2\) the cosh term has nonnegative real part, and on the two boundary lines the Gaussian term makes every derivative in the real direction rapidly decreasing (its derivatives absorb at most exponential factors). Shifting the Fourier contour exactly to a boundary line and then integrating by parts gives
+\(\widehat F_b(t)=O_{N,b}(e^{-|t|/2}(1+|t|)^{-N})\), also after any fixed number of \(t\)-derivatives. This applies to \(\widehat f_x\) for every fixed \(x\). Approximate this transform by smooth compactly supported cutoffs to use (7). The real-frequency sums converge in Schwartz seminorms; on the imaginary frequencies the \(e^{|t|/2}\) loss is compensated by rapid decay; the same cancellation and the shell growth bound give absolute convergence on the geometric side. Thus (7) holds for these tests.
+
+Fix a potential length \(\tau>0\), set \(b=\tau\), multiply (7) by \(e^{ix\tau}\) and average over \(x\in J_j=[T_j-L_j,T_j+L_j]\). The geometric sum for this test is
+\[
+ \frac1{2\pi}\sum_{t>0}d_t
+    \bigl(e^{-ixt}\widehat F_\tau(t)
+          +e^{ixt}\widehat F_\tau(-t)\bigr).
+\]
+Since \(L_j\to\infty\), the average converges to
+\(d_\tau\widehat F_\tau(\tau)/(2\pi)\), defining \(d_\tau=0\) off the shell set. Absolute convergence permits passage through the sum, and \(\widehat F_\tau(\tau)=\int_{\mathbb R}\exp(-10\cosh(\pi y)-y^2)\,dy>0\).
+
+On the spectral side the finitely many imaginary frequencies and the reflected real terms \(F_b(-r-x)\) contribute \(o(1)\) by Gaussian decay and \(x\ge T_j/2\). For a real frequency outside \(I_j\) one has \(|r-x|\ge \pi^{-1}\log\log T_j\), hence
+\[
+ |F_b(r-x)|\le T_j^{-5}e^{-(r-x)^2}.
+\]
+The Weyl bound makes the Gaussian sum \(O((1+T_j)^2)\) uniformly on \(J_j\), so the full tail is \(o(1)\). For each unmatched frequency the integral before dividing by \(2L_j\) has modulus at most \(\|F_b\|_1\). For a matched pair its difference has modulus at most
+\(\min(2\|F_b\|_1, |r-r'|\|F'_b\|_1)\).
+Therefore the spectral average is \(O_\tau(E_j/L_j)+o(1)\). On the hypothesized subsequence it tends to zero, proving \(d_\tau=0\) for every \(\tau\). By (6) all heat traces then agree, and uniqueness of the discrete Laplace transform gives equality of all eigenvalues, including the ones below \(1/4\). Moreover the same average, computed against any fixed known reference spectrum of the same area and rank, explicitly recovers \(d_\tau\). The factor \(\pi^{-1}\) is sufficient; no sharpness is claimed.
+
+Kelmer \cite{Kelmer} proved spectral rigidity when the cumulative multiplicity discrepancy from zero to \(T\) is \(o(T)\) for untwisted uniform lattices. Our hypothesis is instead on arbitrarily sparse moving windows and allows arbitrary flat unitary twists; the proof above does not use that theorem.
+
+\begin{thebibliography}{99}
+\bibitem{BFS} L.~Bénard, J.~Frahm and P.~Spilioti, \emph{The twisted Ruelle zeta function on compact hyperbolic orbisurfaces and Reidemeister--Turaev torsion}, J. Éc. polytech. Math. \textbf{10} (2023), 1391--1439, \href{https://doi.org/10.5802/jep.247}{doi:10.5802/jep.247}.
+\bibitem{Kelmer} D.~Kelmer, \emph{A refinement of strong multiplicity one for spectra of hyperbolic manifolds}, arXiv:1108.2977v2.
+\bibitem{Otal} J.-P.~Otal, \emph{Le spectre marqué des longueurs des surfaces à courbure négative}, Ann. of Math. \textbf{131} (1990), 151--162.
+\bibitem{RBKC} A.~Rapinchuk, V.~Benyash-Krivetz and V.~Chernousov, \emph{Representation varieties of the fundamental groups of compact orientable surfaces}, Israel J. Math. \textbf{93} (1996), 29--71.
+\bibitem{Earlier} requirebuzz, \emph{Recovering marked hyperbolic surfaces and flat bundles from finitely many twists}, Hexagon 2612.06328, first edition.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

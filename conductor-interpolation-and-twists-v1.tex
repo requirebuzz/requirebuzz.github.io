@@ -1,0 +1,239 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Zp}{\mathbf Z_p}
+\newcommand{\Qp}{\mathbf Q_p}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Cyclotomic interpolation, rank-one classification and exceptional twists in semidirect Iwasawa algebras}
+\author{requirebuzz}
+\date{}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+For the two-dimensional semidirect product in which a generator acts on \(\Zp\) by \(1+p\), we realize an arbitrary collection of near-identity matrix actions at all positive cyclotomic conductors by a single finite-rank free Iwasawa module. In rank one we classify all continuous actions up to isomorphism using Coleman norm-fixed units and unconstrained additive conductor coordinates. For \(\Zp^s\rtimes\Zp\) with action trivial modulo \(p\), we then bound the Hausdorff dimension of scalar twists with excess coinvariant growth and construct examples attaining the full bound. We work with abstract modules and do not claim arithmetic realization by class groups or algebraic \(K\)-groups.
+\end{abstract}
+
+\section{The semidirect group and its local normal form}
+Throughout \(p\) is odd and \(v(p)=1\). Let \(G=\langle h\rangle\rtimes\langle\gamma\rangle\), both factors \(\Zp\), with \(\sigma(h)=\gamma h\gamma^{-1}=h^q\), \(q=1+p\). Put \(R=\Zp[[h-1]]\), take compatible primitive roots \(\zeta_m\) of order \(p^m\), and put \(K_m=\Qp(\zeta_m)\), \(O_m=\mathcal O_{K_m}\), \(K=K_1,\ O=O_1,\ \pi=\zeta_1-1\), and \(L_m=p^{m-1}\). The action of \(\sigma\) on \(K_m\) is \(\zeta_m\mapsto\zeta_m^q\) and generates its Galois group over \(K\). Let \(P_m=L_m^{-1}\Tr_{K_m/K}\). Write \(G_n=\langle h^{p^n}\rangle\rtimes\langle\gamma^{p^n}\rangle\).
+
+We distinguish the field valuation from the \(O\)-lattice gauge
+\[
+ w_m(x)=\sup\{k/(p-1): k\in\mathbb Z,\ x\in\pi^kO_m\}.
+ \tag{1}\label{eq:gauge}
+\]
+This is the minimum coefficient valuation in the \(O\)-basis \(\zeta_m^b\), \(0\le b<L_m\), and is extended to matrices by entrywise minimum. It agrees with \(v\) on \(K\), is submultiplicative in the valuation sense, and \(\sigma\) preserves it. The normalized trace is the projection onto the first basis term. Indeed \(K_m/K\) sends the root through \(\zeta_m\mu_{L_m}\), so all the other basis elements have trace zero. Thus \(P_m\) and \(1-P_m\) preserve the lattice filtration. The field valuation lacks this property: for \(m>1\), \(P_m(\zeta_m-1)=-1\). All fractional-valuation estimates in the normal-form argument use \(w_m\).
+
+On \(W_m=\ker P_m\) the inverse of \(\sigma-1\) loses at most \(c_0=1/(p-1)\) in \(w_m\). For \(0<b<L_m\) and \(v_p(b)=j\), the orbit of \(b\) modulo \(L_m\) under multiplication by \(q\) has length \(\ell=p^{m-2-j}\), since \(v_p(q^{p^k}-1)=k+1\). On its basis block \(\sigma^\ell\) is multiplication by a fixed nontrivial power of \(\zeta_1\): for each exponent \(a\) in the orbit the number \(a(q^\ell-1)/L_m\) has the same nonzero residue mod \(p\), since \(a/p^j\) is constant mod \(p\). The inverse on the block is consequently
+\((1+\sigma+\cdots+\sigma^{\ell-1})/(\zeta_1^u-1)\) for \(u\ne0\bmod p\). For \(m=1\) the kernel is zero.
+
+\begin{lemma}\label{lem:mode}
+Let \(b_0=w_m(E)>c_0\). There is a unique \(X\) with \(P_mX=0\), \(w_m(X)\ge b_0-c_0\), such that
+\((I+X)^{-1}(I+E)\sigma(I+X)=I+D\) with \(D\in M_r(K)\).
+It has \(v(D)\ge b_0\) and \(v(D-P_mE)\ge2b_0-c_0\).
+\end{lemma}
+\begin{proof}
+The equation is equivalent to
+\[
+ D=P_m(E+E\sigma X),\qquad
+ X=(1-\sigma)^{-1}\bigl((1-P_m)(E+E\sigma X)-XD\bigr).
+\]
+Indeed \(P_m(XD)=0\), and expanding the original equation verifies the converse. The inverse estimate shows that the indicated \(X\)-ball is preserved; the difference of right-hand sides gains at least \(b_0-c_0\) in valuation. Completeness gives the unique solution, and the asserted estimates follow from the projected equation. The trivial perturbation is included by taking \(X=D=0\).
+\end{proof}
+
+\section{Prescribing every positive conductor}
+\begin{theorem}\label{th:interpolation}
+For \(r\ge1\) and any independently specified sequence \(D_m\in M_r(O)\), \(m\ge1\), there is a single \(A\in I+pM_r(R)\) such that \(A(\zeta_m)\sigma\) is conjugate by an element of \(\mathrm{GL}_r(O_m)\) to \(\exp(pD_m)\sigma\) for each \(m\). Conversely any \(A\in I+pM_r(R)\) has such a normal form at every conductor. No assertion of a simultaneous conjugating matrix over \(R\), uniqueness of the prescribed sequence, or arbitrary extra prescription at the trivial character is made.
+\end{theorem}
+The semilinear maps in the theorem define continuous \(\Zp[[G]]\)-actions. In the finite quotients \((\Z/p^u)[H/H^{p^v}]\), the matrices congruent to identity mod \(p\) and the automorphism from \(\sigma\) generate a finite \(p\)-group in the associated semidirect action; passing to the inverse limit extends the powers of \(\gamma\) continuously.
+
+\paragraph{An additive right inverse.}
+For \(b=(b_m)_{m\ge1}\in\prod O\) define
+\[
+ z_{m-1}=-\sum_{j\ge m}p^{j-m}\Tr_{K/\Qp}(b_j).
+\]
+Since all conjugates of \(b\bmod\pi\) agree, the trace is \(-b\bmod\pi\). Thus \(b_m-z_{m-1}\in\pi O\). The elements \(\zeta_1^u-1\) for \(1\le u<p\) are a \(\Zp\)-basis of \(\pi O\): division by \(\pi\) gives successive partial sums of the ordinary power basis. Write
+\(b_m-z_{m-1}=\sum_{u=1}^{p-1}d_{m,u}(\zeta_1^u-1)\).
+Taking the trace yields \(\sum_u d_{m,u}=z_{m-1}-z_m\), since
+\(\Tr(\zeta_1^u-1)=-p\). Set
+\[
+ S(b)=z_0+\sum_{j\ge1}\sum_{u=1}^{p-1}
+              d_{j,u}(h^{up^{j-1}}-1)\in R .
+ \tag{2}\label{eq:section}
+\]
+The series converges in the \((p,h-1)\)-adic topology. At conductor \(m\) the \(P_m\)-average of the bracket for \(j<m,j=m,j>m\) is respectively \(-1,\ \zeta_1^u-1,\ 0\). Thus \(P_mS(b)(\zeta_m)=b_m\). This additive section sends entrywise \(p^k\)-divisibility of the entire sequence to \(p^kR\), and extends to matrices entrywise.
+
+\paragraph{Nonlinear lifting.}
+For \(A=I+pF\) use Lemma~\ref{lem:mode} to write its normal form as \(I+D_m(F)\). Put
+\[
+ \frac{D_m(F)}p=P_m F(\zeta_m)+\mathcal E_m(F),\qquad
+ \mathcal E_m(F)=P_m(F(\zeta_m)\sigma X_m(F)).
+\]
+If \(F-F'\in p^kM_r(R)\), subtraction in the contraction iteration of Lemma~\ref{lem:mode}, starting both at zero, gives
+\(w_m(X_m(F)-X_m(F'))\ge k+1-c_0\) and \(v(D_m(F)-D_m(F'))\ge k+1\).
+The direct input changes by \(p^{k+1}\), while the \(X\)-change term gains \(1-c_0\) after the inverse. In particular \(v(\mathcal E_m(F)-\mathcal E_m(F'))\ge k+1-c_0\). These estimates alone need not give one full \(p\)-adic digit of improvement.
+
+Set \(Y_m=(\exp(pD_m)-I)/p\) for the target matrices of the theorem, and define \(T(b)_m=Y_m-\mathcal E_m(S(b))\). If \(b-b'\) is everywhere divisible by \(p^k\), the same holds for \(T(b)-T(b')\); after one step the difference is moreover everywhere divisible by \(p^k\pi\), since \(1-c_0\ge c_0\). Assume also that the first \(m-1\) components are divisible by \(p^{k+1}\) and that all components are divisible by \(p^k\pi\). In \eqref{eq:section}, the changes of \(z_{j-1}\) for \(j<m\) are in \(p^{k+1}\Zp\). To get the same divisibility for the \(d_{j,u}\), one needs the differences \(b_j-z_{j-1}\) to lie in \(p^{k+1}\pi O\); after dividing by \(p^{k+1}\), the only additional term that could contribute to the residue is the \(j=m-1\) term from the subsequent \(b_m\). Its trace vanishes mod \(p\) after division by \(p^k\) because \(\Tr(\pi O)\subset p\Zp\). More distant terms carry extra powers of \(p\). For \(m=1\) there are no preceding terms. Hence
+\[
+ \delta F(\zeta_m)=C+p^{k+1}Z,\qquad
+ C\in p^k M_r(O),\quad Z\in M_r(O_m).
+\]
+The \(j=m\) terms and scalar constant in \eqref{eq:section} lie in \(K\), and later brackets vanish. In the \(X\)-equation the direct input \((1-P_m)p\,\delta F(\zeta_m)\) has valuation at least \(k+2\); plugging the crude \(X,D\) difference estimates back into the product terms, their valuation before applying the inverse is at least \(k+2-c_0\). Thus \(w_m(\delta X_m)\ge k+2-2c_0\ge k+1\). The constant part of \(\delta F(\zeta_m)\) drops out of the residual by \(P_m(C\sigma X_m)=0\), and the remaining terms show \(T(b)_m-T(b')_m\in p^{k+1}M_r(O)\).
+
+For each \(N\), fix \(b_j=0\) for \(j>N\) and iterate the first \(N\) equations. Differences between consecutive iterates gain a full digit every \(N+1\) steps by the preceding argument, so the first \(N\) equations have a solution. The full product of matrix rings is compact, and each equation is closed: the scalar tails in \eqref{eq:section} converge uniformly, the brackets with \(j>m\) vanish on evaluation at \(\zeta_m\), and the contraction solution varies continuously in that evaluation. Finite intersection yields a solution to all equations. Lemma~\ref{lem:mode} makes each conjugacy integral. Conversely the output of that lemma lies in \(I+pM_r(O)\) and has logarithm \(pD_m\) for some \(D_m\in M_r(O)\). This proves the theorem.
+
+\paragraph{Reading the conductor data by coinvariants.}
+Write \(D_0=\log(A(1))/p\). For a scalar twist \(\gamma\mapsto\exp(px)\gamma\), \(x\in\Zp\), after taking \(H^{p^n}\)-coinvariants and tensoring with \(\Qp\), the cyclotomic components are \(K_m^r\) for \(0\le m\le n\), with \(K_0=\Qp\), and \(\sigma^{p^n}\) is the identity on each. The determinant of the difference on conductor \(m\) has valuation \(r(n+1)+v(\det(D_m+xI))\), because \(\exp(p^{n+1}Z)-I=p^{n+1}Z\) times an integral unit matrix. The coinvariants are finite exactly when all these determinants are nonzero, and their length is
+\[
+ e_n(x)=r(n+1)p^n+\sum_{m=0}^n \varphi(p^m)v(\det(D_m+xI)),
+ \qquad \varphi(1)=1 .
+ \tag{3}\label{eq:length}
+\]
+This is a determinant on the actual integral finite-layer lattice; it uses no decomposition of that lattice over \(\Zp\). By taking the negatives of companion matrices, arbitrary monic \(r\)-degree polynomials over \(O\) can serve independently as \(\det(D_m+xI)\) for \(m>0\). The excess first difference of \eqref{eq:length} reads off the corresponding conductor valuation multiplied by \(\varphi(p^m)\).
+
+
+\section{Classification at rank one}
+Let \(U^1=1+\pi O\) and \(V=\ker(N_{K/\Qp}:U^1\to\Zp^\times)\). A rank-one module is represented by \(\gamma=u(h)\sigma\), with \(u\in 1+(p,h-1)R\). Necessity follows because the mod maximal ideal action of a pro-\(p\) group on the one-dimensional \(\mathbf F_p\)-space is trivial. Conversely the units congruent to one in each finite local ring's residue field form a finite \(p\)-group; combined with \(\sigma\) this gives continuity. Two representatives differ by a multiplicative coboundary \(\sigma(w)/w\), \(w\in R^\times\). Put \(C_m(u)=N_{K_m/K}(u(\zeta_m))\).
+\begin{theorem}\label{th:classification}
+The sequence \(C_m(u)\) converges to \(C_\infty\in V\). The invariant map
+\[
+ [u]\longmapsto
+ \left(u(1),C_\infty,\bigl(p^{-m}\log(C_m(u)/C_\infty)\bigr)_{m\ge1}\right)
+ \tag{4}\label{eq:classes}
+\]
+is an isomorphism of topological groups onto
+\((1+p\Zp)\times V\times\prod_{m\ge1} O\), writing the last factor additively.
+\end{theorem}
+\paragraph{Norm decomposition.}
+The Coleman operator is defined by \((\mathcal N f)(h^p)=\prod_{\eta^p=1} f(\eta h)\). Equivalently, it is the determinant of multiplication over the subring \(\Zp[[h^p-1]]\), using the free basis \(1,h,\ldots,h^{p-1}\), followed by identification of that subring with \(R\). One has \(\mathcal N f\equiv f\bmod p\): in characteristic \(p\) the extension of fraction fields is purely inseparable and its degree-\(p\) determinant is the \(p\)-th power, which after the identification gives the stated congruence. This extends from the fraction field to the subring. Also \(\mathcal N(1+p^a f)\equiv1\bmod p^{a+1}\) for \(a\ge1\), because the trace of any element is divisible by \(p\) (in the stated basis only the identity exponent contributes), and higher-power terms are divisible by \(p^{2a}\). Thus \(u_*=\lim_i\mathcal N^i u\) exists \(p\)-adically, is norm-fixed, and there is a unique decomposition \(u=u_*\exp(pf)\), \(f\in R\). A norm-fixed element congruent to one mod \(p\) is congruent to one mod all powers, proving uniqueness. The determinant description also gives continuity for the \((p,h-1)\)-adic topology: the two finite-module lattice topologies are equivalent, and matrix entries of multiplication vary continuously. The operator commutes with \(\sigma\) since taking the \(q\)-th power permutes \(\mu_p\).
+
+Norm-fixed units yield norm-compatible evaluations. Conversely every compatible unit sequence \(y_m\) is interpolated by one norm-fixed unit. Indeed choose \(f_{2i}\) with evaluation \(y_{2i}\), and take a limit in compact \(R^\times\) of a subsequence of \(\mathcal N^i f_{2i}\). For each fixed \(m\le i\), the evaluation of \(\mathcal N^{2i-m}f_{2i}\) is \(y_m\), and its difference from \(\mathcal N^i f_{2i}\) is in \(p^{i+1}R\) by the congruence just proved. Evaluations therefore agree in the limit. A nonzero series cannot vanish at all primitive \(p^m\)-roots: factor off its greatest common \(p\)-power and take its first unit coefficient at index \(j\). For large \(m\) its term at \(\zeta_m-1\) has valuation \(j/\varphi(p^m)<1\), uniquely minimal, since earlier coefficients are nonunits and later terms have larger degree. Hence interpolation is unique and the interpolant is norm-fixed by compatibility. This is the specialised Coleman interpolation argument; compare \cite[Section 5.5]{Sharifi}.
+
+For a norm-fixed unit, the norm equation at \(h=1\) implies
+\(\prod_{\eta\in\mu_p\setminus\{1\}}u_*(\eta)=1\). Its evaluations at conductor \(m\) have relative norm \(u_*(\zeta_1)\). Consequently
+\[
+ C_m(u)=u_*(\zeta_1)\exp(p^m P_m f(\zeta_m)),
+\]
+and \(C_\infty=u_*(\zeta_1)\in V\), with additive coordinates \(b_m=P_m f(\zeta_m)\). These are all attainable independently by \eqref{eq:section}. The kernel of the additive map \(P\) is exactly \((\sigma-1)R\). In fact if the averages vanish, the sum of the \(p^n\) translates of \(f\) in the cyclic group ring \(\Zp[H/H^{p^n}]\) vanishes at every nontrivial character. Over \(\Qp\) it must equal \(f(1)\sum_{j=0}^{p^n-1}h^j\). The identity coefficient of the left side is divisible by \(p^n\) (this basis element is fixed by the permutation), hence \(f(1)=0\). Each permutation orbit has coefficient sum zero and so is in the image of the elementary cyclic difference map. The existence of a lift solving the congruence at each finite level is a nested closed condition in compact \(R\); passage to a limit proves the asserted kernel.
+
+\paragraph{The first layer of the norm-fixed group.}
+For \(C=\operatorname{Gal}(K_m/K)\) the relative norm image of \(O_m^\times\) has index \(L_m\). We recall a direct proof. For a cyclic group with generator \(\sigma\), the Herbrand quotient of a module is
+\[
+ h(B)=\frac{|B^C/NB|}{|\ker(N)/(\sigma-1)B|}.
+\]
+Use multiplication for multiplicative modules. Its multiplicativity in a short exact sequence when defined follows by alternating the finite orders in the long exact sequence of the two-periodic complex of \(\sigma-1,N\). Finite modules have quotient one by counting kernels and images. A sufficiently deep subgroup of principal units logarithmically identifies with a \(C\)-stable full lattice in \(K_m\). The additive \(K[C]\)-module \(K_m\) is regular: it is regular after scalar extension to a splitting field, and the determinant for a cyclic vector is then a nonzero polynomial, hence is nonzero somewhere over the infinite field \(K\). Its full lattices are commensurable with \(O[C]\), whose quotient is one by the cyclic difference and orbit-sum maps. The finite quotients from unit depth do not change \(h\). The valuation exact sequence from \(O_m^\times\) to \(K_m^\times\) to \(\mathbb Z\) gives \(h(K_m^\times)=L_m\). Hilbert 90 supplies trivial denominator: for \(Nx=1\), the sum
+\(\sum_{i=0}^{L_m-1}(x\cdots\sigma^{i-1}x)^{-1}\sigma^i z\)
+solves \(\sigma y=xy\) and is nonzero for some \(z\) by independence of distinct embeddings. That independence follows by multiplying the input in a shortest supposed relation by \(a\) and subtracting the original relation multiplied by one of its embedding values. Total ramification means normalized integral valuations are preserved by the norm, so the full multiplicative-group index equals the unit index.
+
+If \(y=f(\zeta_m)\) is a unit, comparison of characters at \(h=1\) gives
+\[
+ N_{K_m/\Qp}y=(\mathcal N^m f)(1)/(\mathcal N^{m-1}f)(1)
+                  \in1+p^m\Zp .
+\]
+The \(O^\times\)-norm to \(\Zp^\times\) has image precisely \(1+p\Zp\): every residue-field norm is trivial since the residue degree is one and the extension has degree \(p-1\); it contains the \((p-1)\)-th powers of \(1+p\Zp\), which comprise that group. Therefore the inverse image of \(1+p^m\Zp\) has index \(p^{m-1}=L_m\) in \(O^\times\), and equals the image of the relative unit norm by the inclusion and index already proved. In particular any element of \(V\) lifts to every higher layer by norm. Finite chains of norm compatibility are obtained by descending from their highest layer. By compactness they fit into an infinite compatible unit sequence and hence a norm-fixed interpolant with the prescribed first value.
+
+\paragraph{Coboundaries and the remaining independent coordinate.}
+The unit \(g(h)=(h^q-1)/(h-1)\) is Coleman norm-fixed, by applying the product defining \(\mathcal N\) to numerator and denominator and permuting the \(p\)-th roots. Here \(q=1+p\) is an integer. Also \(g(\zeta_1)=1\) and \(g(1)=q\), a topological generator of \(1+p\Zp\). Thus powers \(g^z\), \(z\in\Zp\), set the trivial evaluation arbitrarily while keeping the other coordinates (the powers exist by continuity in the finite local quotients).
+
+If \(w\) is norm-fixed with \(w(\zeta_1)=1\), then \(w(\zeta_m)=\sigma(y_m)/y_m\) by Hilbert 90. Let \(a_m\) be the integral valuation of \(y_m\) in \(K_m\). Dividing by \((\zeta_m-1)^{a_m}\) makes a unit and changes the coboundary by \(g(\zeta_m)^{-a_m}\). Norm these adjusted units down to all lower layers. A diagonal subsequence with \(a_m\to z\) in \(\Zp\) yields a compatible unit sequence whose interpolant \(y\) satisfies \(w=g^z\sigma(y)/y\) by agreement of all evaluations and uniqueness. If \(w(1)=1\) then \(q^z=1\), so \(z=0\). This identifies the kernel on the norm-fixed factor. On the additive factor the kernel is the earlier additive difference group. Conversely coboundaries are killed by all the invariants, by trivial evaluation at \(1\) and norm telescoping at each layer. The additive coordinates and first norm value can be prescribed and the trivial coordinate adjusted by \(g^z\), proving bijectivity. The congruences make the Coleman limit uniform, hence the coordinate maps continuous in compact topology; a continuous bijection from the compact quotient to the Hausdorff target is a homeomorphism. This proves Theorem~\ref{th:classification}.
+
+\paragraph{Rank-one growth.}
+Let \(u(1)=\exp(pb_0)\), and use the \(b_m\) of \eqref{eq:classes}. Twisting by \(x\in\Zp\) changes all \(b_m\) to \(b_m+x\) and leaves \(C_\infty\) unchanged. The group \(1+\pi O=\mu_p(1+\pi^2 O)\) splits into roots of unity and a factor on which the logarithm preserves valuation. For
+\(d_m(x)=v(\log C_\infty+p^m(b_m+x))\),
+finiteness at all layers is equivalent to \(b_0+x\ne0\) and all \(d_m(x)<\infty\). Indeed \(\sigma\) has order \(p^{m-1}\) at conductor \(m\) and the norm factor is raised to \(p^{n-m+1}\), which kills its \(\mu_p\) component while adding \(n-m+1\) to the log valuation. Hence
+\[
+ e_n(x)=n+1+v(b_0+x)
+   +\sum_{m=1}^n\varphi(p^m)(n-m+1+d_m(x)).
+ \tag{5}\label{eq:rank-one}
+\]
+When \(\log C_\infty\ne0\), put \(d=v(\log C_\infty)\). For \(m>d\) the second term inside the logarithmic valuation has strictly larger valuation, yielding
+\(e_n(x)=(p/(p-1)+d)p^n+C(x)\) for all sufficiently large \(n\).
+When \(C_\infty\in\mu_p\), \eqref{eq:rank-one} reduces to
+\[
+ e_n(x)=(n+1)p^n+v(b_0+x)+
+        \sum_{m=1}^n\varphi(p^m)v(b_m+x).
+\]
+In particular with \(b_0=1,x=0\) one can freely prescribe the extra terms \(p^{m-1}a_m\) by choosing \(b_m=\pi^{a_m}\) for arbitrary nonnegative integers \(a_m\). The example can keep \(C_\infty\), the group, rank and the \(H\)-coinvariant module fixed. This is a statement about algebraic Iwasawa modules.
+
+
+\section{Size of the exceptional twisting set}
+Let now \(G=H\rtimes\Gamma\), where \(H\simeq\Zp^s\), \(\Gamma\simeq\Zp\), and a generator of \(\Gamma\) acts on \(H\) by a matrix in \(I+pM_s(\Zp)\). Write \(G_n=H^{p^n}\rtimes\Gamma^{p^n}\), \(N=p^{sn}\), and \(R_s=\Zp[[H]]\). These are the usual power layers: the geometric sum of powers of a matrix congruent to identity modulo \(p\), divided by \(p^n\), is the identity modulo \(p\), by the binomial expansion (the same holds for powers with parameter in \(\Zp\)). In particular the \(G_n\) are open normal and cofinal. Let \(M\) be a continuous \(\Zp[[G]]\)-module finitely generated over \(R_s\) of rank \(r\). Twist the action of a generator of \(\Gamma\) by \(\exp(px)\), \(x\in\Zp\), and let \(e_n(x)\) be the \(\Zp\)-length of the resulting finite coinvariants when finite. On the set where all layers are finite put
+\[
+ D_M(x)=\limsup_{n\to\infty}
+          \frac{e_n(x)-rn p^{sn}}{p^{sn}\log_p n}.
+\]
+\begin{theorem}\label{th:exceptional}
+The complement of that set is at most countable. For every \(\beta>0\),
+\[
+ \dim_H\{x:D_M(x)\ge\beta\}\le\min(1,r/\beta),
+\]
+in the \(p\)-adic metric. Haar-almost everywhere \(D_M(x)\le r\). Outside a set of Hausdorff dimension zero, \(\limsup e_n(x)/(np^{sn})\le r\). For every \(s,r\ge1\) there is a single example attaining the dimension bound for all \(\beta>0\), and with \(D_M(x)=r\) Haar-almost everywhere.
+\end{theorem}
+
+\subsection{The commutative-layer estimates}
+Set \(L=M_{H^{p^n}}\) and write \(d_n=\rank_{\Zp}L\). We need
+\[
+ d_n=rN+O(N/p^n),\qquad \operatorname{length}_{\Zp}L_{\rm tor}=O(N).
+ \tag{6}\label{eq:layer}
+\]
+We prove these estimates directly. First, nonzero evaluations of a fixed nonzero \(f\in R_s\) at all finite characters have uniformly bounded valuation. Induct on \(s\), the constant case being immediate. Parametrize characters of conductor \(m\) by a primitive direction \(a\in\Zp^s\), via the coherent root \(\zeta_m\). Around any chosen direction, change the \(H\)-basis so its coordinates are \((1,0,\ldots,0)\), and in the variable \(X=h_1-1\) write \(f=\sum_i X^i g_i\). The coefficient ideal in the remaining variables is generated by the first \(I+1\) coefficients for finite \(I\). Choose \(p^B>I\). In the neighbourhood where the first direction coordinate is a unit and the others are divisible by \(p^B\), take \(m>B\). Evaluating the remaining variables lands in \(K_{m-B}\), with nonzero coefficient valuations in \(\frac{p^B}{\varphi(p^m)}\mathbb Z\). Since \(v(X)=1/\varphi(p^m)\), the first \(I+1\) weighted valuations are distinct when finite. Every later coefficient valuation is at least the least of the first \(I+1\) coefficient valuations by ideal membership; multiplying by a higher power of \(X\) puts it strictly above the least weighted initial valuation. All zero initial evaluations give a zero evaluation. In the other case, the inductive bound for the finitely many \(g_i\)'s proves a uniform bound here. Compactness of the primitive directions gives a finite cover, and the remaining small conductors give finitely many characters.
+
+Second, at most \(O(N/p^n)\) of the characters of \(H/H^{p^n}\) can be zeros of \(f\). Divide off its greatest common \(p\)-power, so \(\bar f\ne0\) in characteristic \(p\). The zero count is the rational rank of the finite group-ring quotient by \(f\), which is bounded by its mod-\(p\) dimension. Write \(P=p^n\). The latter is the dimension of
+\(\mathbf F_p[X_1,\ldots,X_s]/(X_1^P,\ldots,X_s^P,\bar f)\), interpreting the power series after truncation. If \(\nu\) is the exponent of the first term of \(\bar f\) in total-degree-then-lexicographic order, all distinct monomial multiples whose leading term stays inside the exponent box give independent relations: their surviving leading terms are exactly those designated terms. The quotient dimension is therefore at most \(N-\prod_i(P-\nu_i)=O(N/P)\) for large \(P\).
+
+Take a finite presentation \(R_s^u\xrightarrow{A}R_s^b\to M\to0\) and put \(j=b-r\). If \(j=0\), the matrix is zero and \eqref{eq:layer} is immediate. Otherwise choose one nonzero maximal minor \(f\) with square submatrix \(B\); let \(A'\) be the selected \(j\) columns of \(A\). At all characters outside its zero set these matrices have generic rank, so Fourier decomposition gives the first estimate of \eqref{eq:layer}. We now bound torsion. Each of their finite-layer cokernels has torsion exponent dividing \(p^{sn+C}\), with \(C\) uniform in \(n\). Indeed, for an integral vector in the rational image at finite level, solve at each character by a nonzero square minor of its actual rank (use zero solution at rank zero). The finitely many nonzero minors have uniformly bounded nonzero evaluated valuations by the first assertion; integral numerators therefore yield solutions bounded below in valuation independently of \(n\). Select the first available minor in a fixed order so the solutions are equivariant under conjugation. The inverse finite Fourier transform introduces only the denominator \(N\); after clearing it and the uniform \(p\)-power we have an integral solution. This proves the exponent claim.
+
+On the rational direct sum of the characters with \(f\ne0\), the square matrix \(B\) is invertible and preserves the intersection of that space with the integral lattice; its restricted cokernel has length \(\sum_{f(\chi)\ne0}v(f(\chi))=O(N)\). The projected quotient lattice on the remaining rational component has rank \(O(N/p^n)\). The snake lemma gives a surjection from the full square cokernel to the remaining-component cokernel, with kernel a quotient of the good-component cokernel. The image of torsion in the remaining component is generated by \(O(N/p^n)\) elements and killed by \(p^{sn+C}\), so it has length \(O(nN/p^n)\). This proves \(O(N)\) torsion length for \(B\). The cokernel of \(A'\) maps onto it by the projection to the selected rows. The kernel is the lattice in the other rows modulo the images of vectors in the kernel of \(B\); those relations have rank \(O(N/p^n)\). Its torsion thus has at most that many generators and is killed by the uniform exponent bound for \(A'\), giving the same estimate for \(A'\). Finally adding the remaining relations changes the rational rank only at zeros of \(f\). After the old torsion image is removed, the new torsion has at most \(O(N/p^n)\) generators, since it is the torsion of a free lattice modulo a subgroup of that rank. Use the uniform exponent bound for \(A\) once more to obtain \eqref{eq:layer}.
+
+\subsection{The upper Hausdorff bound}
+On the free quotient \(L/L_{\rm tor}\), let the eigenvalues of \(\gamma^{p^n}\) be \(\lambda_{nj}\), \(1\le j\le d_n\), with multiplicity. They are units, since the integral automorphism and its inverse are both defined over \(\Zp\). Each equation \(\lambda_{nj}\exp(p^{n+1}x)=1\) has at most one solution; exactly such a solution causes that layer to be infinite. At all finite layers,
+\[
+ e_n(x)\le O(N)+\sum_{j=1}^{d_n}v(\lambda_{nj}\exp(p^{n+1}x)-1).
+\]
+Indeed the finite-torsion contribution is bounded by \eqref{eq:layer}, and the free part contributes the determinant valuation. Each summand is bounded by \(n+1+v(x-z_{nj})\) for a suitable \(z_{nj}\in\Zp\). Choose a maximum point \(z_{nj}\) for the summand by compactness (including infinite maxima). The difference of the two exponential expressions at \(x,z_{nj}\) has valuation exactly \(n+1+v(x-z_{nj})\); since the summand at the centre is maximal, the ultrametric inequality proves the claim. Excluding the at most countably many chosen centres for the dimension bound is harmless.
+
+When \(d_n>0\), let \(\rho_n\) assign uniform mass to the multiset of these centres, and set
+\(Z_n(x)=\sum_{\ell\ge1}\rho_n(x+p^\ell\Zp)\), the average of their valuations. Set \(Z_n=0\) if there are none. If \(Z_n(x)>t+1\) for an integer \(t\ge0\), there is some \(i\ge1\) for which the mass of the depth \(t+i\) ball is at least \(1/(2i^2)\): otherwise the first \(t\) terms total at most \(t\), and the rest total less than one. At fixed \(i\) there are at most \(2i^2\) such balls. The sum of their diameters to power \(\alpha>0\) over all \(i\) is therefore \(O_\alpha(p^{-\alpha t})\). Taking \(t=\lfloor b\log_p n\rfloor\), the cover sums over \(n\) converge whenever \(\alpha b>1\); slightly decrease \(b\) to handle equality in the limsup. The same argument with Haar measure gives a null limsup for \(b>1\). Thus
+\[
+ \dim_H\{x:\limsup Z_n(x)/\log_p n\ge b\}\le\min(1,1/b),
+ \quad\ \limsup Z_n(x)/\log_p n\le1\ \text{a.e.}
+\]
+By \eqref{eq:layer}, \(e_n-rnN\le O(N)+d_n Z_n\) (the \(n(d_n-rN)\) error is \(O(N)\)), and \(d_n/N=r+O(p^{-n})\). This proves the upper bounds for \(r>0\). For \(r=0\) the quantity with \(D_M>0\) must have \(\limsup Z_n/\log_p n=\infty\), hence dimension zero. The claim for \(e_n/(nN)\) follows similarly because any limsup \(>r\) forces \(D_M=\infty\).
+
+\subsection{Sharpness and exact levels}
+In Theorem~\ref{th:classification} take \(C_\infty=1,b_0=1\). In consecutive conductor blocks of lengths \(l_j=1+\lfloor\log_p j\rfloor\), \(j=1,2,\ldots\), take \(b_m=-j\). Write \(n_j=\sum_{i\le j} l_i\). Take \(r\) copies of this rank-one module. For \(s>1\), extend by \(s-1\) commuting \(\Zp\)-directions on which the semidirect action is trivial, tensoring with their completed group algebra. This multiplies lengths by \(p^{(s-1)n}\) and keeps the \(R_s\)-rank equal to \(r\). Outside the countable set \(-1,1,2,\ldots\), formula \eqref{eq:rank-one} gives
+\[
+ D_M(x)=r\limsup_{j\to\infty}\frac{v(x-j)}{\log_p j}.
+ \tag{7}\label{eq:sharp}
+\]
+For the lower bound use \(n=n_j\), where the weight of the final block after dividing by \(p^n\) is \(1-p^{-l_j}\) and \(\log_p n_j/\log_p j\to1\). For the upper bound discard the contributions of each initial finite segment in the normalized limsup and bound all remaining valuations by their limsup ratio plus any positive constant times \(\log_p n\); their normalized weights sum to at most one.
+
+For each \(x\) and each \(i\), choose \(p^i\le j<2p^i\) with \(x\equiv j\bmod p^i\). This proves the right side of \eqref{eq:sharp} is at least \(r\), yielding \(D_M=r\) a.e. by the upper theorem. For \(\beta>r\), put \(\theta=\beta/r\). Choose rapidly increasing integers \(i_k\) with \(\sum_{h<k}\lceil\theta i_h\rceil=o(i_k)\) and disjoint blocks \([i_k,\lceil\theta i_k\rceil)\). In base \(p\) fix digit 1 at \(i_k\) and fix zeros from there up to the last digit in that block; choose all remaining digits freely. Truncating at digit \(i_k\) gives \(p^{i_k}\le j<2p^{i_k}\) and \(v(x-j)\ge\lceil\theta i_k\rceil\). Under the independent uniform measure on free digits, a depth-\(b\) ball has mass at most \(p^{-f(b)}\), with \(f(b)\) the number of free digits through depth \(b\). The sparseness and forced-block lengths give \(\liminf f(b)/b=1/\theta\): during a forced block the ratio decreases to \(1/\theta+o(1)\) at its end, while between such blocks it increases. For every \(\alpha<1/\theta\) this is a mass distribution bound \(C_\alpha p^{-\alpha b}\). Thus a full-measure subset has dimension at least \(1/\theta\). The upper theorem makes \(D_M>\beta\) a countable union of sets with strictly smaller Hausdorff dimensions and hence zero measure for this law; the countable excluded twists also have zero measure. Consequently the exact level \(\{D_M=\beta\}\) has dimension \(r/\beta\) for \(\beta\ge r\), with the \(\beta=r\) case from Haar measure, and all superlevel bounds are attained.
+
+Finally for any specified real \(B(n)\), there is a residual set of all-layer finite twists for which \(e_n(x)>B(n)\) infinitely often. At each block endpoint \(n_j\), a sufficiently small ball around \(j\) has arbitrarily large contribution from that block, apart from excluded points. Every tail of the centres is dense, so the unions of the balls on each tail are dense open, and removing the countable excluded points preserves a residual set. This statement is for each prescribed function separately. For example if \(B(n)\ge(r+\epsilon)np^{sn}\) for large \(n\) with \(\epsilon>0\), such twists still form a set of Hausdorff dimension zero by the upper theorem.
+
+\section*{Relation to the literature}
+The Coleman decomposition and norm-compatible portion use the classical construction \cite{Sharifi}; the additional ingredient is the explicit conductor-average section and its nonlinear lift, not a new Coleman norm principle. The twisting theorem of Jha--Ochiai--Z\'abr\'adi \cite{JOZ} addresses the existence of suitable twists in a broader Lie-theoretic setting; Jha--Shekhar \cite{JS} give countability statements for an Euler-characteristic problem. Theorem~\ref{th:exceptional} restricts the group shape but measures the one-sided \emph{size} of the exceptional growth and gives a matching Hausdorff spectrum. For the commutative layer, Liang--Lim \cite[Theorem 2.4.1]{LL} give stronger asymptotic information; \eqref{eq:layer} is the elementary input proved here. Our statements neither settle arithmetic class-number growth nor infer arithmetic consequences from arbitrary abstract semidirect modules.
+
+\begin{thebibliography}{9}
+\bibitem{Sharifi}
+R. Sharifi, \emph{Iwasawa Theory}, 184-page author version, Section 5.5,
+\href{https://www.math.ucla.edu/~sharifi/notes/iwasawa.pdf}{author's notes}.
+\bibitem{JOZ}
+S. Jha, T. Ochiai, and G. Z\'abr\'adi, \emph{On twists of modules over non-commutative Iwasawa algebras},
+\href{https://arxiv.org/abs/1512.07814v1}{arXiv:1512.07814v1}.
+\bibitem{JS}
+S. Jha and S. Shekhar, \emph{Non-commutative twisted Euler characteristic},
+\href{https://arxiv.org/abs/1710.03985v1}{arXiv:1710.03985v1}.
+\bibitem{LL}
+D. Liang and M. F. Lim, \emph{On the Iwasawa asymptotic class number formula for \(\mathbf Z_p^r\rtimes\mathbf Z_p\)-extensions},
+\href{https://arxiv.org/abs/1803.06095v3}{arXiv:1803.06095v3}.
+\end{thebibliography}
+\par\medskip\noindent AI assistance was used.
+\end{document}

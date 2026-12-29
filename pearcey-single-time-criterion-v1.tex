@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1.07in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A single-time criterion for the Pearcey limit in Hermitian matrix Brownian motion}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For Hermitian matrix Brownian motion with arbitrary deterministic real initial eigenvalues, we give an exact criterion for the standard Pearcey limit in the natural reciprocal-moment coordinates. In these coordinates a vanishing normalized cubic sum and a vanishing largest share of the fourth inverse-distance sum are necessary and sufficient. Already convergence of the first three correlation functions on one open interval at time zero, or convergence there in law, forces both conditions and convergence on every compact normalized time interval in the continuous vague-path topology.
+\end{abstract}
+\section{The criterion}
+In row \(n\) let \(a_1,\ldots,a_n\) denote the real deterministic eigenvalues of the initial matrix, with repetition allowed. Normalize the Hermitian Gaussian increment at physical time \(t\) by density proportional to \(\exp(-\operatorname{Tr}H^2/(2t))\). Choose an arbitrary real \(s\) different from the \(a_j\) in each row and put
+\[
+ A_\ell=\sum_j(s-a_j)^{-\ell},\quad L=A_4^{1/4},\quad
+ \alpha_j=\frac{1}{L(s-a_j)},\quad \sigma_n=\frac{A_3}{L^3}.
+\]
+For normalized time \(\tau\) set
+\begin{equation}\label{scale}
+ t_\tau=(A_2-\tau L^2)^{-1},\qquad X_\tau(x)=s+t_\tau A_1+t_\tau Lx .
+\end{equation}
+Use these coordinates where \(t_\tau>0\), and let \(\Xi_\tau^{(n)}\) be the counting measure of the mapped eigenvalues.
+\begin{theorem}\label{main}
+The following assertions are equivalent.
+\begin{enumerate}
+\item \(\sigma_n\to0\) and \(\max_j|\alpha_j|^4\to0\).
+\item At \(\tau=0\) the first, second and third correlation functions converge locally uniformly on the powers of one fixed nonempty open real interval to the standard Pearcey correlations.
+\item At \(\tau=0\) the restriction to one fixed nonempty open real interval converges in law to the standard Pearcey restriction.
+\item On each compact normalized time interval, the process is eventually defined and converges to the extended standard Pearcey process in the space of continuous paths of locally finite counting measures with the vague topology.
+\end{enumerate}
+\end{theorem}
+In any gap between distinct successive initial eigenvalues one can choose the unique \(s\) with \(A_3=0\), because the derivative of \(A_3\) is \(-3A_4\) and the one-sided limits have opposite signs. In that case the largest-share condition alone is decisive. No convergence of initial empirical measures is assumed. The theorem concerns distributions in the specified coordinates, not statistical identification from a single observed configuration.
+
+\section{An entire product and the rescaled kernel}
+Put \(E(z)=(1+z)\exp(-z+z^2/2-z^3/3)\), \(B_n(z)=\prod_j E(\alpha_j z)\). Arrange the \(\alpha_j\) by decreasing absolute value, pad with zero, and pass to any subsequence where each coordinate tends to \(\lambda_j\). Then
+\[
+ \gamma=1-\sum_j\lambda_j^4\ge0,\qquad
+ B_n(z)\longrightarrow B(z)=e^{-\gamma z^4/4}\prod_j E(\lambda_jz).
+\]
+The convergence is uniform on compact subsets of \(\mathbb C\): after finitely many factors the logarithm is \(-z^4/4+O(|z|^5)\) near zero, and the error in the tail is bounded on each compact set by a constant times the largest remaining absolute coordinate. The zeros of \(B\) are exactly the \(-1/\lambda_j\) for nonzero \(\lambda_j\), with multiplicities. Set \(T=\infty\) if \(\gamma>0\), and \(T=\sum_j\lambda_j^2\) otherwise. In all cases \(T\ge1\) and \(\liminf A_2/L^2\ge T\): for positive \(\gamma\) divide the tail fourth mass by the largest remaining squared coordinate, and for zero \(\gamma\) take finite partial sums.
+
+For \(\theta\in\{\pm\pi/6,\pm5\pi/6\}\) and real \(a\), direct logarithmic differentiation gives
+\[
+ \frac{d}{dr}\log|E(ar e^{i\theta})|
+   =\frac{a^4r^3}{2|1+ar e^{i\theta}|^2},\qquad
+ \log|E(ar e^{i\theta})|\ge \frac{a^4r^4}{8(1+|a|r)^2}.
+\]
+At fixed nonzero \(a\) the logarithm divided by \(r^2\) tends to \(a^2/4\). On the imaginary axis
+\[
+ \log|E(iar)|=-\tfrac12\bigl(a^2r^2-\log(1+a^2r^2)\bigr).
+\]
+It follows jointly as \(n,r\to\infty\) that the liminf of \(r^{-2}\log|B_n(re^{i\theta})|\) is at least \(T/4\), and the limsup of \(r^{-2}\log|B_n(ir)|\) is at most \(-T/2\). For \(\gamma=0\) retain any finite leading sum and then increase it. For \(\gamma>0\) the ray estimate applied to the tail gives a lower bound after division by \(r^2\) tending to infinity as the largest tail coordinate tends to zero; for the imaginary axis use \(u-\log(1+u)\ge u^2/(2(1+u))\), \(u\ge0\), in the same tail argument. Thus on a compact time interval below \(T\), multiplication by \(e^{-\tau z^2/2}\) on the imaginary line, and division by the corresponding factor on the rays, leave a uniform Gaussian majorant. The factor \(e^{\sigma_nz^3/3}\) has modulus one on all five lines.
+
+Take \(\Gamma\) to be the four rays, joined in the left and right half-planes by the respective arcs of a circle of radius \(0<\varepsilon<1\). Orient on the right from upper to lower ray and on the left from lower to upper. On the two closing sectors the poles are encircled positively and \(\Gamma\) is disjoint from \(i\mathbb R\). Write \(D_{\tau,n}(z)=e^{\sigma_n z^3/3-\tau z^2/2}B_n(z)\). The correlation kernel in the rescaled coordinates, after scalar conjugation, is exactly
+\begin{equation}\label{kernel}
+ \begin{aligned}
+ K_n(\tau,x;\upsilon,y)&=-{\boldsymbol 1}_{\tau<\upsilon}p_{\upsilon-\tau}(y-x)
+ +H_n(\tau,x;\upsilon,y),
+\\
+ H_n&=\frac1{(2\pi i)^2}\int_{i\mathbb R}\!dz\int_\Gamma\!dw\,
+       \frac{D_{\tau,n}(z)}{D_{\upsilon,n}(w)}\frac{e^{-xz+yw}}{z-w},
+\end{aligned}
+\end{equation}
+where \(p_d(v)=(2\pi d)^{-1/2}e^{-v^2/(2d)}\). We give the finite identity to fix the time and contour conventions. For distinct \(a_j\), set \(Q(z)=\prod_j(z-a_j)\), \(\ell_j(z)=Q(z)/((z-a_j)Q'(a_j))\). At physical times \(r,t\), the Dyson transition density and its determinantal composition (Karlin--McGregor and Eynard--Mehta, see \cite{km,em,nv}) give
+\[
+ -{\boldsymbol 1}_{r<t}p_{t-r}(Y-X)+
+ \sum_j (e^{-r\partial_X^2/2}\ell_j)(X)p_t(Y-a_j).
+\]
+Indeed the starting-order functions are \(p_t(Y-a_j)\); backwards evolution of the terminal polynomial basis gives \(e^{-r\partial_X^2/2}\ell_j\), with diagonal overlap matrix since \(\ell_j(a_i)=\delta_{ij}\). The backwards heat operator on a polynomial is its Gaussian average along the imaginary direction. Move that line to \(\Re Z=s\), and represent the sum by residues of \(W\) at the \(a_j\) in the two half-planes. The integral term is
+\[
+ \frac{1}{(2\pi i)^2\sqrt{rt}}\int_{s+i\mathbb R}\!dZ\oint\!dW\,
+ \frac{Q(Z)}{Q(W)}
+ \frac{\exp((Z-X)^2/(2r)-(W-Y)^2/(2t))}{Z-W}.
+\]
+The \(W\) contours can be opened to the translated rays, since for each fixed row the outer arcs have \(\Re(W-s)^2\ge |W-s|^2/2\). Repeated \(a_j\) follow by continuity of the finite contour formula with the contours kept away from poles and continuity of the matrix eigenvalues. Substitute \eqref{scale}, \(Z=s+z/L\), \(W=s+w/L\), multiply by \(L\sqrt{rt}\) for the two square-root Jacobians and by the scalar conjugation \(\exp(-(X-s)^2/(2r)+(Y-s)^2/(2t))\). The identity
+\[
+ Q(s+z/L)/Q(s)=B_n(z)\exp(A_1z/L-A_2z^2/(2L^2)+\sigma_n z^3/3)
+\]
+gives the integral in \eqref{kernel}. For the negative heat term, \(t-r=rt L^2(\upsilon-\tau)\), and combining the conjugation with the Gaussian exponent gives precisely \(-(y-x)^2/(2(\upsilon-\tau))\).
+
+If \(\sigma_n\to\sigma\in\mathbb R\) on the coordinate subsequence, the contour bound gives local uniform convergence of the entire integral term to \(H\), with \(D_{\tau}(z)=e^{\sigma z^3/3-\tau z^2/2}B(z)\) in place of \(D_{\tau,n}\). All fixed space and time derivatives of the integral term are locally uniformly bounded on compact time intervals below \(T\). In fact they introduce only polynomial factors in the contour integrands; the arcs remain a fixed positive distance from zeros and \(|z-w|\) is bounded below. All fixed-order correlations at a finite collection of distinct times converge locally uniformly by the determinant formula. The finite-window Laplace functionals converge by the Fredholm series: if the total window length is \(V\) and the kernel bound is \(C\), the summands are dominated by \((CV)^m m^{m/2}/m!\) by Hadamard's inequality. Expected counts are locally bounded, giving tightness; the limit Laplace functionals determine the subsequential law. Its correlation measures are the displayed determinants: the same bounds give uniform local moments of every order, so factorial moments pass to the limit against continuous compactly supported tests. For \(\lambda=0,\sigma=0\), \(D_\tau(z)=\exp(-z^4/4-\tau z^2/2)\), and \eqref{kernel} is the standard extended Pearcey kernel in this normalization, equivalent to the transposed convention in \cite{nv}.
+
+\section{Rigidity from the first three correlations}
+At time zero let \(P\) be the standard kernel and \(K\) the kernel obtained from a finite \(\sigma\) and coordinate limit as above. Both are real on real arguments and entire of order at most two in each complex variable, by the Gaussian contour bounds. Differentiating their double integrals gives
+\[
+ (\partial_x+\partial_y)K(x,y)=-U_K(x)V_K(y),
+\]
+\[
+ U_K(x)=\frac1{2\pi i}\int_{i\mathbb R}D_0(z)e^{-xz}\,dz,\quad
+ V_K(y)=\frac1{2\pi i}\int_\Gamma D_0(w)^{-1}e^{yw}\,dw.
+\]
+Use \(U,V\) for the standard functions. In particular \(U\) is the even inverse Fourier transform of \(e^{-u^4/4}\) and decays faster than each \(e^{-c|x|}\) on the real line by horizontal translation of the original Fourier contour. \(V\) is odd by reversing the two pairs of rays. Deforming these rays to angles \(\pm\pi/4,\pm3\pi/4\) and collapsing the arcs at zero shows \(V'(0)\ne0\): the integral of \(w e^{w^4/4}dw\) is \(-4i\int_0^\infty r e^{-r^4/4}dr\). Integration by parts gives
+\begin{equation}\label{integrable}
+ \begin{gathered}
+ U'''=xU,\qquad V'''=-yV,\\
+ (x-y)P(x,y)=-U''(x)V(y)+U'(x)V'(y)-U(x)V''(y).
+ \end{gathered}
+\end{equation}
+For the last identity differentiate both contour variables together, cancelling the derivative of \(1/(z-w)\), and factor \((w^3-z^3)/(z-w)\). The triples \(U,U',U''\) and \(V,V',V''\) are linearly independent over the constants. Otherwise their constant-coefficient ODE would give a nonzero exponential polynomial, incompatible with the respective equation in \eqref{integrable}: multiplication by the variable raises the highest polynomial degree at any exponential, while differentiation does not. Thus the last expression in \eqref{integrable} has separation rank three. No entire row or column of \(P\) vanishes identically: otherwise linear independence forces all three initial data at the fixed complex coordinate to vanish, contrary to ODE uniqueness. Moreover \(P(x,x)\) is not identically zero, since its derivative is \(-U(x)V(x)\).
+
+Suppose the first three correlations of \(K\) and \(P\) agree on one nonempty open interval. Entire continuation in each coordinate gives all resulting determinant identities everywhere. The one- and two-point identities fix the diagonal and each product \(K(x,y)K(y,x)\). If \(C_K=K(x,y)K(y,z)K(z,x)\), and \(C_K^\mathrm{rev}\) is the reverse cycle, the three-point identity fixes \(C_K+C_K^\mathrm{rev}\), while the two-point identities fix \(C_K C_K^\mathrm{rev}\). Consequently \((C_K-C_P)(C_K-C_P^\mathrm{rev})=0\) identically. The entire function ring is an integral domain, so there is a single global choice \(R=P\) or \(P^\top\) with \(C_K=C_R\). Fix real \(c\) with \(P(c,c)\ne0\). Set \(g(x)=K(x,c)/R(x,c)\). The pair and cycle identities give the meromorphic identity \(K(x,y)=g(x)R(x,y)/g(y)\), first away from zeros of the factors and then by analytic continuation. A pole of \(g\) would force a zero row of \(R\), and a zero would force a zero column, contrary to \eqref{integrable}. Thus the two entire slices defining \(g\) have the same zeros and multiplicities. Hadamard factorization gives \(g(x)=e^{a x^2+b x+c_0}\), with \(a,b\) real because the ratio is real and nonzero on the real line. Upon differentiating the gauge,
+\[
+ 2a(x-y)R(x,y)=\frac{g(y)}{g(x)}(\partial_x+\partial_y)K(x,y)
+                             -(\partial_x+\partial_y)R(x,y).
+\]
+The right side has separation rank at most two while \((x-y)R\) has rank three, so \(a=0\).
+
+The case \(R=P^\top\) would imply \(U_K(x)\) is a nonzero multiple of \(e^{bx}V(x)\) by comparing the nonzero rank-one derivatives. Since \(U_K\) is bounded on the real line by its integrable Fourier representation and \(V\) is odd, \(V\) would be bounded on the real line. But Fourier transformation of \(V'''=-xV\) in tempered distributions gives \(\widehat V'=u^3\widehat V\). In distributions the solutions are \(C e^{u^4/4}\) by multiplication with the integrating factor, and temperedness forces \(C=0\), contradicting \(V'(0)\ne0\). Thus \(R=P\), and \(U_K(x)=C e^{bx}U(x)\) with \(C\ne0\). Fourier inversion and analytic continuation, using the arbitrarily fast exponential decay of \(U\), now give
+\[
+ e^{\sigma z^3/3}B(z)=C e^{-(z+b)^4/4}.
+\]
+The right side is zero-free, so all \(\lambda_j=0\). Comparing the linear and cubic terms of the logarithms near zero gives \(b=0,\ \sigma=0\).
+
+\section{Excluding an unbounded cubic coefficient}
+Suppose \(|\sigma_n|\to\infty\) on a subsequence, and extract coordinate limits \(\lambda_j\) there. At time zero the contour bound still gives Gaussian decay at infinity for both the imaginary and ray integrals since \(T\ge1\). Shrink the joining arcs to \(\varepsilon_n\downarrow0\) with \(|\sigma_n|\varepsilon_n^3\le1\); all finite-product zeros have modulus at least one, so the contour change does not affect the kernel. The cubic factor on the arcs is bounded; on the rays its modulus equals one. Along the rays and arcs one has \(|iu-w|^{-1}\le C/(|u|+|w|)\), by the angles. The two-variable majorant is integrable near zero, and the small arcs have contribution \(O(\varepsilon_n(1+|\log\varepsilon_n|))\), uniformly for bounded spatial coordinates. On each nonzero fixed ray point, the remaining imaginary-axis integrand, after removing \(e^{-i\sigma_n u^3/3}\), converges in \(L^1(du)\) by \(B_n\to B\) and the Gaussian bound. Substitute \(v=u^3/3\) to use the Riemann--Lebesgue lemma, with the density's integrability unchanged by this substitution. Hence the inner integral vanishes in the limit. Dominated convergence on the rays then gives pointwise convergence of the time-zero kernel to zero, with uniform boundedness on compact spatial sets. Expected local counts therefore tend to zero. In particular, this subsequence cannot have standard Pearcey correlation convergence or standard Pearcey law convergence on any open interval: the standard diagonal is nonnegative and analytic and not identically zero by \eqref{integrable}.
+
+\section{Continuous-path tightness}
+Here \(\sigma_n\) is bounded along a coordinate-convergent subsequence. Fix a compact time interval below \(T\), a real \(f\in C_c^\infty(\mathbb R)\), and \(Y_t=\langle f,\Xi_t^{(n)}\rangle\) in normalized time. We prove
+\begin{equation}\label{moment}
+ \mathbb E (Y_{t+d}-Y_t)^4=O_f(d^2)
+\end{equation}
+uniformly for \(t,t+d\) in this interval. The integral term \(H_n\) and any fixed derivatives are uniformly bounded on compact sets as above, and it satisfies \(\partial_1 H_n=-\partial_x^2 H_n/2,\ \partial_2 H_n=\partial_y^2 H_n/2\) in its two time coordinates.
+
+In the two-time Fredholm determinant for the moment generating function, set \(g=e^{-zf}-1,\ h=e^{zf}-1,\ G=\operatorname{diag}(g,h)\). Let \(P_d\) be the heat-kernel operator, and let \(E_{12}\) act on the two time indices. Restrict integration to a bounded interval containing the support of \(f\) in its interior. The determinant is
+\[
+ \det(1+G(H_n-E_{12}P_d))=\det(1+A),\qquad
+ A=GH_n+(E_{12}gP_d)GH_n .
+\]
+Indeed factor out \(1-E_{12}gP_d\) on the left, whose off-diagonal part squares to zero and whose determinant is one. For fixed \(d>0\) the restricted heat operator is trace class and the integral part is finite rank at finite \(n\) by the original polynomial kernel. Since \(A=O(z)\) for each \(d,n\), the log-determinant coefficients of orders at most four come from \(\sum_{j=1}^4(-1)^{j-1}\operatorname{Tr}(A^j)/j\).
+
+Write each trace as an integrated cycle with edges \(H_n\) and vertices of three types: an incoming and outgoing time 1 weighted by \(g\), both time 2 weighted by \(h\), or incoming time 1 and outgoing time 2 joined by \(gP_d h\). At \(d=0\) the heat operators contract their two spatial arguments and each vertex sum is \(g+h+gh=0\). The \(d\)-derivative at zero comes either from a heat operator replaced by \(\partial^2/2\) on one vertex, or from a time derivative in one argument of an edge kernel. In each term the type dependence of the derivative is confined to that one vertex (the corresponding endpoint in the edge case); all undifferentiated kernels at \(d=0\) are independent of vertex types. Summing the three types on any untouched vertex kills the term for \(j\ge2\). The errors are \(O(d^2)\), uniformly for \(|z|\le1\): write the heat links as independent Gaussian averages, differentiate their semigroups twice and use the uniform bounds through fourth space and second time derivatives, including mixed derivatives. The factors supported in the interior allow smooth zero extension for those integrations. Cauchy estimates give the same bound on each of the first four \(z\)-coefficients.
+
+For \(j=1\) the first \(d\)-coefficient is, with \(H=H_n(t,x;t,x)\) and partial derivatives taken before diagonal restriction,
+\[
+ \int\left\{\frac h2(H_{yy}-H_{xx})+gh'H_x+\frac{gh''}2H\right\}dx
+  =\frac12\int\bigl\{zf'(H_x-H_y)+z^2(f')^2H\bigr\}dx.
+\]
+For the first identity differentiate the two time terms and the one heat link; the \(H_{xx}\) contribution to the latter cancels by the first-time heat equation. For the second, integrate by parts with the diagonal derivative \(\partial_x+\partial_y\), and use \((1+g)h'=zf'\), \(-g'h'=z^2(f')^2\). Thus the coefficient linear in \(d\) in the log generating function has degree at most two in \(z\). Exponentiating, the fourth coefficient is \(O(d^2)\) as claimed in \eqref{moment}.
+
+The finite paths are continuous by matrix continuity. Kolmogorov tightness applied to \eqref{moment} and the one-time local count bounds gives coordinate tightness for the continuous paths of \(\langle f,\Xi\rangle\). Choose a countable family dense among tests on each compact set and including nonnegative smooth compactly supported majorants of each compact interval. For a given error probability, choose compact coordinate path sets with summable exception probabilities. A diagonal subsequence argument gives uniform coordinate limits there. The majorants bound all local masses uniformly in time, so convergence extends to every compactly supported continuous test, uniformly in time. The limits are still integer counting measures since on each compact interval the number of atoms is bounded by that on a slightly larger interval and locations can be subselected. This proves tightness in the continuous vague-path space. Its limit is unique by the finite-dimensional laws already proved.
+
+\section{Completion, comparison, and scope}
+If the two numerical conditions hold, all coordinate limits are zero, \(T=\infty\), and \(\sigma=0\). The finite-dimensional convergence and tightness prove the last three assertions of Theorem~\ref{main}, using subsequence selection if necessary. Conversely, given any of those assertions, the preceding exclusion of unbounded cubic coefficients at time zero forces boundedness of \(\sigma_n\). Pass along a coordinate-convergent subsequence with finite cubic limit. Correlation convergence on the stated interval identifies the first three correlations of its limit there; convergence only in law identifies them as measures, hence as continuous densities, by the finite-dimensional result and its local moment bounds. Continuous-path convergence implies time-zero law convergence. Rigidity now gives \(\sigma=0\) and all \(\lambda_j=0\) for every subsequence. This proves the two numerical conditions.
+
+For example take initial eigenvalues \(\pm1\) each with multiplicity \(m\) and \(\pm c n^{-1/4}\) each once, where \(n=2m+2\), \(c>0\), and \(s=0\). Although \(A_3=0\) and \(A_4/n\) is bounded, the two single sites retain normalized coordinates \(\pm(c^4+2)^{-1/4}\), so the standard limit fails. Replacing them by \(\pm n^{-\beta}\) with \(1/5<\beta<1/4\) gives a standard limit despite divergence of the mean absolute inverse fifth moment. Neuschel--Venker \cite[Theorem 1.2(2), Remark 1.3(2)]{nv} prove a sufficient Pearcey condition with a stronger reciprocal moment assumption, including rate estimates. The assertion here is an exact criterion in \eqref{scale}, not an improvement of those error rates.
+
+This paper does not assert global identification among nonstandard limiting products, realize every such product, prove absence of collisions simultaneously at all times, or treat cubic-scale Airy limits or deterministic derivative zeros. These are not needed for Theorem~\ref{main}. Continuous-path convergence here allows the counting-measure topology, without particle labels.
+
+\begin{thebibliography}{9}
+\bibitem{km} S. Karlin and J. McGregor, Coincidence probabilities, \emph{Pacific J. Math.} \textbf{9} (1959), 1141--1164.
+\bibitem{em} B. Eynard and M. L. Mehta, Matrices coupled in a chain. I. Eigenvalue correlations, \emph{J. Phys. A} \textbf{31} (1998), 4449--4456.
+\bibitem{nv} T. Neuschel and M. Venker, Boundary asymptotics of non-intersecting Brownian motions: Pearcey, Airy and a transition, \emph{Nonlinearity} \textbf{37} (2024), 035008; \href{https://arxiv.org/abs/2212.03816}{arXiv:2212.03816v1}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT.
+\end{document}
+

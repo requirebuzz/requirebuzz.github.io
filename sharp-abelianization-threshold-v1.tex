@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The sharp degree threshold for abelianization of class-two Cayley walks}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For simple symmetric Cayley walks on finite nilpotent groups of class at most two, write \(N\) for the abelianization order and \(d\) for the degree. Below the leading threshold \(4\log N/\log\log N\), the entire total-variation mixing curve is determined by the projection, up to uniformly vanishing error. At leading coefficient \(4\), the full walk can mix arbitrarily later and have cutoff while the projection does not, even with equal gaps. We also give two walks on the same group with identical projected increments and gaps but different cutoff behavior and diverging mixing-time ratio.
+\end{abstract}
+
+\section{Uniform comparison}
+Let \(C=[G,G]\), \(A=G/C\), and let \(P_s,Q_s\) be the unit-start laws on \(G,A\) with one rate-one clock per generator. Denote their distances to uniform in total variation by \(d_G(s),d_A(s)\). Common rescaling of the clocks does not change any ratio, comparison, or cutoff assertion. For \(0<\epsilon<1\), write \(t_G(\epsilon)=\inf\{s:d_G(s)\le\epsilon\}\), and likewise for \(A\).
+
+\begin{theorem}
+If \(\limsup d\log\log N/\log N<4\) and \(N\to\infty\), then
+\[
+ \sup_{s\ge0}|d_G(s)-d_A(s)|\longrightarrow0.
+\]
+In particular, the two walks have cutoff simultaneously.
+\end{theorem}
+
+\begin{proof}
+For a character \(v\) of \(A\) let
+\(\lambda(v)=\sum_{g\in S}(1-\Re v(\bar g))\).
+First, for \(1\le b\le s/2\), an absolute \(c>0\) gives
+\begin{equation}
+ \|P_s-P_s*U_C\|_{\rm TV}\le d\left(e^{-cs}+Ne^{-cs/b}
+  +\tfrac12\left[\sum_{v\ne1}e^{-cs\min(1,b\lambda(v))}\right]^{1/2}\right).
+ \label{estimate}
+\end{equation}
+Indeed, remove the clock of a fixed \(g\), condition on the remaining path \(Y\) and the removed count \(M\), and reinsert at \(M\) independent uniform times. Sorting does not matter for the product of the resulting central factors: moving the copies of \(g\) to the left gives \(g^MY_s\) times the product of \([Y_u,g]\) at the insertion times. A character on \(K_g=[G,g]\) pulls back injectively to a character \(v\) of \(A\) trivial on \(\bar g\). Its conditional Fourier coefficient is \(Z_v^M\), with \(Z_v=s^{-1}\int_0^s v(\overline{Y_u})\,du\). The deletion does not affect this phase. Partition into full blocks of length \(b\); with block averages \(Z_j\), the variables \(B_j=1-|Z_j|^2\) are independent and \(1-|Z_v|^2\ge (b/s)\sum B_j\). The two-point phase expectation is \(e^{-\lambda(v)|u-w|}\), giving \(\mathbb E B_j\ge c\min(1,b\lambda(v))\). The bound \(\mathbb E B_j^2\le C_0\min(1,b^2\lambda(v)^2)\) follows by writing \(B_j\) as the pair average of \(1-\cos\) of phase increments. Use opposite principal angles for inverse pairs and fair signs for involution angles. The resulting real compound Poisson increment of length \(t\) has fourth moment \(t\sum\alpha_h^4+3t^2(\sum\alpha_h^2)^2\), with \(\sum\alpha_h^2\ll\lambda(v)\); use Jensen for the pair average. Paley--Zygmund and a binomial lower-tail bound now give \(1-|Z_v|^2\ge c\min(1,b\lambda(v))\) except with probability \(e^{-cs/b}\). Union bound over characters, the Poisson lower tail for \(M\), and Parseval give the error for smoothing by \(U_{K_g}\). The \(K_g\) generate \(C\); telescope using contraction by convolution to obtain \eqref{estimate}.
+
+Second, if \(s\ge1\) and \(d_A(s)\le1-\eta\), then
+\begin{equation}
+ \sum_{v\ne1}e^{-C_\eta s(\log(2d))^2\lambda(v)}\le\tfrac12,
+ \qquad \min_{v\ne1}s\lambda(v)\ge c_\eta.
+ \label{lattice}
+\end{equation}
+For this, take a generator from each inverse pair (including each involution), giving a quotient \(\mathbb Z^k/\Gamma=A\). The signed independent Poisson counts \(W\) can be taken with half rates for each sign of an involution. Add an independent uniform point in the unit cube to obtain \(Z\), with covariance at most \(3sI\). On \(\mathbb R^k/\Gamma\), its distance from Haar is exactly \(d_A(s)\), by partition into translated unit cubes. Every rank-\(j\) sublattice of \(\Gamma^*\), with basis rows \(B\), yields a surjective map to \(\mathbb R^j/\mathbb Z^j\). The ellipsoid \(\|(BB^\top)^{-1/2}BZ\|\le\sqrt{6sj/\eta}\) has probability at least \(1-\eta/2\), so its image has Haar mass at least \(\eta/2\). The Euclidean volume bound therefore gives \((\det BB^\top)^{1/(2j)}\ge c_\eta/\sqrt{s}\). Apply the reverse Minkowski theorem of Regev and Stephens-Davidowitz~\cite{RSD}, Theorem 1.2, to the scaled dual lattice: its sum with weights \(e^{-C_\eta s\log^2(2d)\|x\|^2}\) is at most \(3/2\). The characters have distinct representatives \(x_v\in[-1/2,1/2)^k\) in the dual lattice with \(\lambda(v)\ge8\|x_v\|^2\). This proves the first claim of \eqref{lattice}; rank one gives the second.
+
+Finally let \(2h+j=d\), with \(h\) non-involution pairs and \(j\) involutions. The \(h\) signed counts lie in a ball of radius \(\sqrt{4hs/\eta}\) with probability at least \(1-\eta/2\), and there are at most \((C_\eta\sqrt{1+s})^h\) integer points therein, by enclosing their unit cubes in a larger ball. Involutions only contribute parities. Comparing the resulting set's mass to uniform gives
+\[
+  (\eta/2)N\le 2^j(C_\eta\sqrt{1+s})^h,\qquad
+  \log N\le(d/4)\log(1+s)+O_\eta(d).
+\]
+The hypothesis forces \(s\ge(\log N)^{1+\delta}\), for some fixed \(\delta>0\), whenever \(d_A(s)\le1-\eta\). Set \(b=s/(K\log N)\) with fixed sufficiently large \(K\). In \eqref{estimate}, characters with \(b\lambda(v)\ge1\) contribute at most \(Ne^{-cs}\); the rest contribute at most \(\tfrac12 e^{-c_\eta' b}\) by \eqref{lattice}, since \(b/\log^2(2d)\to\infty\). Hence \(\|P_s-P_s*U_C\|_{\rm TV}=o(1)\) uniformly in these times. Outside these times projection bounds the curve difference by \(\eta\). Let \(\eta\) decrease to zero. Monotonicity and comparison at each pair of fixed levels on either side of the target cutoff levels then yield cutoff equivalence.
+\end{proof}
+\section{Sharpness and cutoff on the same group}
+\begin{theorem}
+There are simple symmetric walks with injective generator projections such that
+\[
+ d\log\log N/\log N\longrightarrow 4,\qquad
+ t_G(\epsilon)/t_A(\epsilon)\longrightarrow\infty
+ \quad\text{for every fixed }0<\epsilon<1.
+\]
+The full walk has cutoff, the projected walk does not, and their spectral gaps are equal. There are also pairs on the same group with the same degree, projection, and gap, only one of which has cutoff, with the cutoff walk mixing arbitrarily later. In the paired examples the actual degree coefficient is \(8\) with injective projections, or the projected coefficient is \(4\) with repeated projections.
+\end{theorem}
+\begin{proof}
+Let \(p\to\infty\) through odd primes and \(k=\lceil p^2(\log p)^6\rceil\). Take \(H=\mathbb F_p^k\times\bigwedge^2\mathbb F_p^k\) with product \((x,z)(y,w)=(x+y,z+w+x\wedge y/2)\) and increments \((\pm e_i,0)\). The commutator is \(x\wedge y\); these increments generate \(H\) and project injectively. At \(s=c_0k\) the step count is at most \(4c_0k^2\) with probability \(1-o(1)\). The corresponding word ball has log size at most \((4c_0+o(1))k^2\log k\), versus log group order \((1/4+o(1))k^2\log k\); take \(c_0<1/16\). The projected independent cyclic walks have squared \(L^2\) distance plus one at most
+\[
+ (1+2\sum_{n\ge1}e^{-32sn^2/p^2})^k
+\]
+since \(\lambda(v)\ge16\|v\|^2/p^2\) for the integer representatives. Thus their TV is at most \(k^{-10}\) at a sufficiently large constant times \(p^2\log k\).
+
+We claim the full walk is within \(k^{-10}\) at \(s=C_0k\) for large fixed \(C_0\). Use the proof of \eqref{estimate}, treating the energies \(\lambda\le1\) by blocks of length one. There are at most \([C(1+p/\sqrt k)]^k\) such characters (surround the integer points with unit cubes). The exceptional probability is exponentially small in \(k\), and the sum of squared Fourier coefficients is bounded by \((1+2\sum_{n\ge1}e^{-csn^2/p^2})^k-1\), smaller than any fixed inverse power of \(k\). For higher energies, put \(z_t=v(\overline{Y_t})\); the martingale
+\[
+ M_t=z_t-1+\lambda\int_0^t z_u\,du
+\]
+has jumps bounded by two and predictable squared-jump rate \(2\lambda\). Applying the exponential supermartingale to the signed real and imaginary parts gives \(\Pr(|Z_v|\ge u)\le4e^{-cs\lambda u^2}\) when \(0<u\le1\) and \(s\lambda u\ge4\). Indeed the compensated jump exponent is at most \(C\theta^2\lambda\) for \(\theta\le1/2\), and choosing \(\theta\) a sufficiently small constant times \(u\) gives the estimate. For dyadic \(R\ge1\) the shell \(R<\lambda\le2R\) contains at most \((C'\sqrt R)^k\) points by the same ball bound. Choose \(u=R^{-1/4}/2\). Both the union bound \(\sum_R4(C'\sqrt R)^k e^{-cs\sqrt R}\) and the squared coefficient sum \(\sum_R(C'\sqrt R)^k (R^{-1/4}/2)^s\), on the good count event, are exponentially small. Telescope over the generators and use the projected estimate. This proves the claim.
+
+Write \(h(s)=1-\sum_x\sqrt{P_s(x)/|H|}\). This continuous, nonincreasing quantity satisfies \(h\le d_H\le\sqrt{1-(1-h)^2}\) and affinity \(1-h\) multiplies in products. Let \(J=\lfloor(\log k)^{1/3}\rfloor\) and \(u_j\) be the first time \(h\le e^{-(j+1)J}\), \(0\le j\le J\). These times lie between \(c_0k\) and \(C_0k\). Some consecutive times satisfy \(u_{j+1}/u_j\le(C_0/c_0)^{1/J}\). For \(m=\lceil e^{(j+3/2)J}\rceil\), the product \(W=H^m\) consequently has cutoff at \(u_j=\Theta(k)\): \(mh(u_j)\to\infty\) and \(mh(u_{j+1})\to0\). Also \(m=k^{o(1)}\), so the projected product mixes by \(O(p^2\log k)\).
+
+Adjoin an independent nearest-neighbor cycle of order \(q=\lfloor\sqrt{k}/\log k\rfloor\). Its fixed-level mixing times are \(\Theta_\epsilon(q^2)\): Fourier gives the upper bound, and the lifted walk's variance \(2s\), via concentration on a short interval, gives the lower. Its gap is \(\lambda_q=2(1-\cos(2\pi/q))\). The cycle is negligible for cutoff of the full walk but dominates its projection, since \(p^2\log k\ll q^2\ll k\). The projection lacks cutoff because \(\lambda_qt_A(1/4)\) is bounded, whereas for every finite reversible continuous-time chain cutoff requires the gap times the mixing time to diverge, by the eigenfunction lower bound \(d(s)\ge e^{-\lambda s}/2\). The gap of \(H\) is \(\gtrsim p^{-2}\): on the trivial central character use the projected Fourier gap, and on any other central character a commutator of two generators acts by a nontrivial \(p\)th root. Its displacement on a unit vector is at least \(c/p\) and at most twice the sum of the two generator displacements by telescoping, giving the gap bound by the Dirichlet form. Thus both gaps are exactly \(\lambda_q\) on the common clock. Finally \(d=2km+2\), \(N=p^{km}q\), and \(\log\log N\sim2\log p\).
+
+For the paired construction write \(r=\dim[W,W]=m\binom k2\), \(l=\lceil r\log k\rceil\), and take the group \(W\times\mathbb F_p^l\times\mathbb Z_q\). Both walks contain the coordinate generators of all three factors. Add pairs with projected increments \(\pm(b_i+b_{i+1})\), \(1\le i\le r\), where \(b_i\) are coordinate basis vectors. Give them no central shift in the slow walk; in the fast walk give the positive increments shifts equal to distinct members \(z_i\) of a basis of \([W,W]\), and the negative increments opposite shifts. The slow walk retains \(W\) independently and the auxiliary vector factor mixes no later than its basis walk. For the fast walk the \(l+r\) central increment pairs are a basis of \([W,W]\times\mathbb F_p^l\). Their walk is independent and mixes by \(C p^2\log k\); replacing it by uniform makes the remaining \(W\)-increments relevant only modulo \([W,W]\). The fast walk therefore has cycle-determined mixing and lacks cutoff. Both gaps are exactly \(\lambda_q\) by the shared subset Dirichlet form and the cycle eigenfunction. Here \(d=2(km+l+r+1)\), \(N=p^{km+l}q\), and \(\log l\sim2\log k\), giving coefficient \(8\).
+
+For a paired example with projected coefficient \(4\), take \(W_1\times W_2\times\mathbb Z_q\) with two copies of \(W\), and write \(C_i=[W_i,W_i]\). Replace each positive standard increment \(g\) and its inverse by the coset \(gC_i\) and its inverse. In the slow walk use \(i=2\) everywhere; in the fast walk use \(i=1\) for the \(W_1\) increments and \(i=2\) otherwise. All cosets have equal size. On the rate-one-per-projected-increment clock, every jump has an independent uniform mark in its assigned center. Conditioning on the standard increments, a center with even one mark is uniform; the probability of missing a mark in an assigned center tends to zero at every divergent time used here. The slow walk retains \(W_1\); the fast walk mixes as the abelianization up to the missing-mark probability, proving the same cutoff contrast and time ratio. In a central-character sector, an increment pair with a nontrivial averaged mark contributes its rate to the spectral lower bound; otherwise the slow sector reduces to \(W_1\times(W_2/C_2)\times\mathbb Z_q\), and the fast sector to the abelianization. Again the gap is \(\lambda_q\). The projected degree is \(4km+2\) and \(N=p^{2km}q\), giving coefficient \(4\), whereas the actual degree is multiplied by \(p^r\).
+\end{proof}
+
+\paragraph{Scope.} The coefficient concerns recovery from the abelianization, not the largest degree range for the product condition alone to imply cutoff on the full group. These conclusions sharpen the small-degree comparison of Hermon, Huang and Salez~\cite{HHS} in class two for the results stated here; they do not address their general nilpotency-class or all-norm assertions.
+
+\begin{thebibliography}{9}
+\bibitem{HHS} J. Hermon, X. Huang and J. Salez, \emph{Cutoff for random walks on nilpotent groups}, \href{https://arxiv.org/abs/2610.35561v1}{arXiv:2610.35561v1}, 2026.
+\bibitem{RSD} O. Regev and N. Stephens-Davidowitz, \emph{A reverse Minkowski theorem}, \href{https://arxiv.org/abs/1611.05979}{arXiv:1611.05979}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

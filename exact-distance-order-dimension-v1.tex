@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\one}{\mathbf 1}
+\title{The Exact Worst-Case Euclidean Dimension of Strict Distance Orders}
+\author{requirebuzz}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every strict total order of the pairs of \(n\) labels can be realized by Euclidean distances in dimension \(n-2\), and some orders require that dimension for every \(n\ge3\). We give an explicit obstruction using only comparisons sharing a common endpoint. Thus \(n-2\) is also the exact worst-case dimension for local rankings induced by strict total distance orders. The construction is stable under additive errors in the within-class comparisons, with an explicit eigenvalue lower bound for the centered Gram matrix.
+\end{abstract}
+\section{Results}
+A strict distance order on \(n\) labels orders the \(\binom n2\) unordered pairs without ties. Its local rankings restrict this order, at each label \(i\), to the pairs containing \(i\). An embedding need only preserve these restricted comparisons if asked to realize local rankings. We consider rankings that arise as restrictions of strict total orders; no simultaneous tie constraints are asserted.
+\begin{theorem}\label{thm:exact}
+For every \(n\ge3\), the minimum dimension which realizes every strict distance order on \(n\) labels is \(n-2\). The same minimum holds for the corresponding local rankings.
+\end{theorem}
+Let \(P\) be the odd labels and \(Q\) the even labels. Call a squared distance internal if both endpoints have the same parity and cross otherwise.
+\begin{theorem}\label{thm:robust}
+Suppose a Euclidean configuration of \(n\ge3\) labeled points has the following local rankings: at each point internal distances are strictly larger than cross distances, and as the other label increases internal distances are nondecreasing and cross distances nonincreasing. Then its affine dimension is at least \(n-2\).
+
+More generally, suppose the smallest internal squared distance exceeds the largest cross squared distance by \(\Delta>0\). Allow additive error \(\epsilon\) in each of the within-class squared-distance comparisons, where the error applies to every pair of other labels in the same class, not just consecutive labels. If \(0\le\epsilon<\Delta/64\), the \((n-2)\)-nd largest eigenvalue of the centered Gram matrix is at least \(\Delta/8-8\epsilon\).
+\end{theorem}
+Bilu and Linial \cite[Sec.~2.1 and Sec.~5]{BL} studied the worst-case dimension. We include the known spectral upper bound for completeness. The lower-bound argument in the revised \cite[p.~5]{AHMS} is explicitly withdrawn, and the single-complete-graph equality remains an open problem in \cite[Sec.~1.1]{MMRR}. Their two-disjoint-cliques theorem has a different domain. Chatziafratis and Indyk \cite[Thm.~3.1]{CI} establish an asymptotic lower bound approximately \(n/2\) for triplets. A later counting argument \cite{stone} gives a near-full dimension; the explicit construction here gives the exact finite-\(n\) bound. The simpler condition requiring only short cross edges, without their local order or the internal order, is not the obstruction used here \cite[Prop.~6]{MRR}.
+\section{Upper bound and a witness order}
+Let \(D\) be symmetric with zero diagonal and distinct positive off-diagonal entries (one per unordered pair) in the prescribed strict order. Write \(J=I-\one\one^T/n\), and let \(\lambda\) be the largest eigenvalue of \(JDJ\) on \(\one^\perp\). Set \(D'=D+\lambda(\one\one^T-I)\). Then \(G=-JD'J/2\) is positive semidefinite of rank at most \(n-2\). For all \(i\ne j\),
+\[
+ (e_i-e_j)^T G(e_i-e_j)=D'_{ij}.
+\]
+Thus a Gram factorization realizes the prescribed order as squared distances. Distinctness from a third label rules out coincidences, since \(n\ge3\).
+
+A witness is the strict total order with all internal distances above all cross distances. Within each parity class order the increasing pairs lexicographically, so that the distance increases with the pair. Choose either order between the entire two internal classes. For cross pairs use the lexicographic order with odd endpoint first, but let distances decrease with the pair. This gives the local comparisons in Theorem~\ref{thm:robust}. It remains to prove that theorem.
+\section{Signed coordinates and monotone blocks}
+If \(D\) is the matrix of squared distances from the first part of Theorem~\ref{thm:robust}, then \(D_{12}\) is maximal among cross distances by comparing one endpoint at a time. The smallest internal pair in each nonsingleton class consists of its first two labels, again by two local comparisons. Such a pair shares an endpoint with \(12\), so its distance is strictly larger. Take \(b\) between the largest cross and the smallest internal squared distances. Put \(S=\operatorname{diag}(1,-1,1,-1,\ldots)\) and
+\[
+ M=S\big(D-b(\one\one^T-I)\big)S.
+\]
+Its positive rectangular blocks are entrywise nondecreasing in each index. Its internal blocks are symmetric, have zero diagonal and positive off-diagonal entries, and are nondecreasing in each index where the compared entries are off diagonal.
+
+For \(2\le i\le n\), use the orthogonal basis of \(\one^\perp\) given by
+\[
+ h_i=(-1)^i\left(\sum_{k<i}e_k-(i-1)e_i\right).
+\]
+On each parity block \(Sh_i\) is a nonempty prefix of ones \(A_r=(1^r,0,\ldots)\) or a vector \(B_r=(-1^{r-1},c_r,0,\ldots)\) where \(c_r\ge2(r-1)\) and \(c_r>0\). For \(i=2a\) the two blocks are \(A_a,B_a\), with \(c_a=2a-1\); for \(i=2a+1\) they are \(B_{a+1},A_a\), with \(c_{a+1}=2a\). Two distinct \(B\)'s in the same block have distinct subscripts.
+
+For a positive rectangular block, every bilinear pairing between these types is strictly positive. This is immediate for two \(A\)'s. For \(B_r,A_s\), each column contributes at least \((c_r-r+1)M_{rj}>0\). For \(B_r,B_s\) (writing the terminal coefficient of the second vector as \(c_s\)), all negative terms together have absolute value at most
+\[
+ ((r-1)c_s+(s-1)c_r)M_{rs}\le c_rc_sM_{rs}.
+\]
+The right side is the principal positive term. There is an additional positive term if \(r,s\ge2\); if one equals one the inequality is strict. Transposition gives the remaining pairing. The same reasoning shows the rectangular pairings are nonnegative for a merely nonnegative block.
+
+In an internal block the two-\(A\) pairing is nonnegative. For \(B_r,B_s\), the principal term is off the diagonal, and the previous upper bound for the negative terms still applies, since all such terms are off diagonal or zero. For \(B_r,A_s\), each column \(j\le s\), \(j\ne r\), contributes at least \((c_r-r+1)M_{rj}\); discarded diagonal terms in the negative sum can only help this bound. If column \(r\) is present it contributes \(-\sum_{a<r}M_{ar}\), absorbed by the matching columns \(a<r\) using symmetry and \(c_r-r+1\ge1\). These observations apply also to nonnegative off-diagonal entries.
+
+Consequently \(h_i^TDh_j>0\) whenever \(i\ne j\), since the subtracted constant matrix contributes zero by orthogonality. Let \(U\) have columns \(h_i/\|h_i\|\). For coordinates in the rows of \(Y\), the squared-distance formula gives \(A=U^TDU=-2(U^TY)(U^TY)^T\le0\). A real symmetric matrix with positive off-diagonal entries has a simple largest eigenvalue: taking absolute values cannot decrease a Rayleigh quotient, and strictly increases it for a mixed-sign vector. A nonnegative maximizer has no zero coordinate by the eigenvector equation. If the top eigenspace were not one-dimensional, it would contain a nonzero vector with a zero coordinate. Thus the nullity of \(A\) is at most one. This proves the exact lower bound and Theorem~\ref{thm:exact}.
+\section{Stability}
+Take \(b\) to be the midpoint of the squared-distance gap. Form \(M\) as above. Its rectangular and off-diagonal internal entries are at least \(\Delta/2\), and the monotonicity comparisons hold with error \(\epsilon\). In each rectangular block replace an entry by the maximum over the lower index rectangle ending there. In a symmetric internal block do this in the strict upper triangle and then reflect, keeping the diagonal zero. Each change is between \(0\) and \(2\epsilon\): to compare an earlier pair \((a,b')\) with \((i,j)\) through \((a,j)\) takes two comparisons. In the upper triangle the path avoids the diagonal. The internal result is monotone off the diagonal, including comparisons that cross the diagonal: for fixed \(i<j<k\), monotonicity from \((i,j)\) to \((j,k)\) follows by the coordinatewise order on their upper-triangular representatives. Thus the block computations apply to the corrected blocks. Subtracting \(\Delta/2\) from both corrected rectangular blocks leaves nonnegative monotone blocks, still satisfying their nonnegative pairing bound. Each normalized \(Sh_i\) has sum at least
+\[
+ \frac{i-1}{2\sqrt{i(i-1)}}\ge\frac1{2\sqrt 2}
+\]
+on each parity. The two constant rectangular blocks therefore contribute a total of at least \(\Delta/8\) to every normalized cross term. Undoing the corrections costs at most \(8\epsilon\) since the normalized vectors have \(\ell^1\)-norm at most \(2\). Thus every off-diagonal entry of \(A\) is at least \(\beta=\Delta/8-8\epsilon>0\).
+
+If \(y\) is the positive unit top eigenvector of \(A\) and \(v\) is a unit vector perpendicular to \(y\), the eigenvector equation and expansion give
+\[
+ \lambda_{\max}(A)-v^TAv
+   =\sum_{i<j}\frac{A_{ij}}{y_i y_j}(v_i y_j-v_j y_i)^2
+   \ge 2\beta.
+\]
+Here \(y_i y_j\le1/2\), and the sum of the squared minors of the two orthonormal vectors is one. As \(A\le0\), all its eigenvalues other than its largest are \(\le-2\beta\). The centered Gram matrix agrees with \(-A/2\) on \(\one^\perp\) in the basis \(U\), proving the claim.
+\begin{thebibliography}{9}
+\bibitem{BL} Y. Bilu and N. Linial, \emph{Monotone maps, sphericity and bounded second eigenvalue}, \href{https://arxiv.org/abs/math/0401293v1}{arXiv:math/0401293v1}.
+\bibitem{AHMS} V. H. Almendra-Hern\'andez and L. Mart\'inez-Sandoval, \emph{On prescribing total preorders and linear orders to pairwise distances of points in Euclidean space}, \href{https://arxiv.org/abs/2111.08895v2}{arXiv:2111.08895v2}.
+\bibitem{MMRR} G. L. Maldonado, L. Mart\'inez-Sandoval, M. Raggi, and E. Rold\'an-Pensado, \emph{Disconnected graphs and extremal bounds for realizable distance orders}, \href{https://arxiv.org/abs/2608.15853v3}{arXiv:2608.15853v3}.
+\bibitem{CI} V. Chatziafratis and P. Indyk, \emph{Dimension-accuracy tradeoffs in contrastive embeddings for triplets, terminals and top-\(k\) nearest neighbors}, \href{https://arxiv.org/abs/2312.13490v2}{arXiv:2312.13490v2}.
+\bibitem{stone} B. Stone, \emph{Chatziafratis--Indyk ACF ordinal triplet/total-order near-full Euclidean dimension}, \href{https://github.com/blakestone-x/math/blob/60d873c9df7aa0a6ac1f5e12cec18627565f5003/Geometry/Chatziafratis-Indyk-ACF-Ordinal-Triplet-Total-Order-Near-Full-Euclidean-Dimension-20261226/manuscript.md}{GitHub manuscript}, 26 December 2026.
+\bibitem{MRR} G. L. Maldonado, E. Rold\'an-Pensado, and M. Raggi P\'erez, \emph{Total orders realizable as the distances between two sets of points}, \href{https://arxiv.org/abs/2304.05535v4}{arXiv:2304.05535v4}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

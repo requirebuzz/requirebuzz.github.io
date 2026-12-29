@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Multiplicity, localization, and entropy of eigenbases on finite periodic quotients}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study fixed finite-range Hermitian matrix symbols on arbitrary finite quotients of a discrete torus. On standard period-$n$ quotients the full eigenvalue multiplicity histogram is quasi-polynomial. On every finite quotient, each eigenspace of dimension $m$ on $N$ cells has an orthonormal basis with cell entropy $\log(N/m)+O(1)$, and an explicit uniform rearrangement bound. For a fixed symbol on standard quotients, the exponent ranks of the irreducible Floquet factors determine the minimum mean entropy and classify all attainable limiting empirical entropy laws by first-order stochastic dominance. The same classification holds for real eigenbases when the operator is real. A square-lattice line-graph example shows that the localization theorem cannot extend to a uniform $\ell^1$ bound.
+\end{abstract}
+
+\section{Setting and results}
+Let $A(z)=\sum_{a\in S}A_a z^a$, where $S\subset\Z^d$ is finite, the matrices are $b$ by $b$, and $A_{-a}=A_a^*$. For a finite subgroup $B\le\T^d$, the operator on $\ell^2(\widehat B;\C^b)$ is Fourier multiplication by $A|_B$. Write $N=|B|$, and let $m_\lambda=\sum_{z\in B}\dim\ker(A(z)-\lambda I)$. A unit vector $u$ determines the cell probabilities $p_x=\|u(x)\|^2$. Write $H$ for Shannon entropy and $H_\alpha=(1-\alpha)^{-1}\log\sum_xp_x^\alpha$ for R\'enyi entropy, with the continuous definition at $\alpha=1$. Logarithms are natural.
+
+\begin{theorem}\label{thm:hist}
+On $B=\mu_n^d$, there is a fixed period such that, on each residue class, the multiplicity multiset consists of finitely many polynomial values $P_i(n)$ repeated $Q_i(n)$ times. The polynomials are rational of degree at most $d$ and terms whose values coincide are combined. In particular the number of distinct eigenvalues is an exact quasi-polynomial.
+\end{theorem}
+\begin{theorem}\label{thm:loc}
+Let $m=m_\lambda>0$, $L=N/m$, and $d\ge1$. The smallest possible number of cells in the union support of a $k$-dimensional subspace of this eigenspace is $\asymp kL$, uniformly for $1\le k\le m$. There are $\gtrsim m$ pairwise disjointly supported unit eigenvectors supported on $O(L)$ cells. There is an orthonormal eigenbasis each of whose members has decreasing rearrangement
+\[
+u^*(k)\le C\min\{L^{-1/2},\,L^{1/(2d)}k^{-(d+1)/(2d)}\}.
+\]
+In particular $H(u)=\log L+O(1)$ for every member; for every unit eigenvector $H(u)\ge\log L$. The constants depend on the fixed dimensions and support (and on $p$ for the corresponding $\ell^p$ bounds), not on the matrix coefficients or finite quotient.
+\end{theorem}
+\begin{theorem}\label{thm:entropy}
+Fix $d/(d+1)<\alpha_-<1<\alpha_+<\infty$. In an eigenspace of dimension $m$ all basis vectors can simultaneously have $H_\alpha=\log(kL)+O(1)$ for any prescribed integer $1\le k\le m$, uniformly for $\alpha\in[\alpha_-,\alpha_+]$. More generally, for target values $y_1,\ldots,y_m\in[\max(0,\log L),\log N]$ the fraction of errors exceeding $C+s$ (uniformly over these orders) is $O(e^{-s})$.
+
+For the standard quotients, factor the characteristic polynomial over the complex Laurent ring as $\prod_j F_j(z,t)^{a_j}$ with monic distinct irreducible factors. Put $e_j=\deg_t F_j$ and let $r_j$ be the rational rank of all exponents occurring in its coefficients. The infimum of the mean Shannon entropy over eigenbases is
+\[
+\left(\sum_j\frac{a_je_j}{b}r_j\right)\log n+O(1).
+\]
+All possible weak limits of the full empirical distributions of $H/\log n$ are precisely
+\[
+\sum_j\frac{a_je_j}{b}\nu_j,\qquad \supp\nu_j\subset[r_j,d],
+\]
+with $\nu_j$ arbitrary probability measures on their indicated intervals. Equivalently these are the probability laws on $[0,d]$ dominating the minimum law $\sum_j (a_je_j/b)\delta_{r_j}$ in first-order stochastic order. Every listed law is attained by one basis sequence for all indicated orders. These conclusions, including the finite-dimensional assertions and localization, hold with real orthonormal eigenbases when the operator is real.
+\end{theorem}
+
+\section{Torsion fibers and the histogram}
+\begin{lemma}\label{lem:torsion}
+For a Laurent-polynomial system with fixed supports, its torsion zero set is the torsion part of a union of uniformly boundedly many torsion cosets of connected subtori, each with direction drawn from a fixed finite list.
+\end{lemma}
+\begin{proof}
+For one polynomial, span the evaluation rows $(z^a)_{a\in S}$ over its torsion zeros. The basis rows may be chosen from the zeros. A torsion point is a zero precisely when its evaluation row lies in their span: one inclusion is by construction and the other follows because the coefficient vector annihilates the span. Rank membership amounts to vanishing of fixed-sized minors. Their determinant terms are monomials in the new point times roots of unity from the fixed rows (including signs). At a torsion solution, partition each vanishing sum into minimal vanishing subsums. In a minimal rational vanishing sum of $k$ roots, ratios have orders dividing the product of primes at most $k$. Indeed, divide by one root, write the minimal common order $M=p^\nu m$ with $p\nmid m$, and group by exponent modulo $p$ in the $p^\nu$ part. For $\nu\ge2$ the extension of $\Q(\mu_{M/p})$ has degree $p$, so each group is zero independently; minimality gives only one group, contradicting the minimal order. For $\nu=1$ the only relation among the $p$ powers over $\Q(\mu_m)$ is their sum; an empty group would force all group values zero, again contradicting minimality. Thus $\nu=1$ and $p\le k$. The ratios in the determinant subsums hence have finitely many possibilities; keep only choices for which the subsums vanish. This gives systems of monomial equalities with torsion right sides and fixed exponent vectors. Smith normal form gives the finite direction list and uniform bound on components. Intersect the resulting finite unions for a finite system. Empty or identically zero equations cause no difficulty.
+\end{proof}
+
+Set $Z_j(t)=\{z:\dim\ker(A(z)-tI)\ge j\}$, specified by minors. Lemma~\ref{lem:torsion} gives fixed direction lists. Every maximal torsion coset in $Z_j(t)$ occurs among the cosets supplied by the lemma: its torsion points are Zariski dense and it is irreducible, so it lies in one supplied coset. The conditions that $zH$ lies in $Z_j(t)$ and is maximal are constructible conditions in $(z,t)$: compare Laurent coefficients in the $H$ directions, then exclude each larger direction in the finite list. For a tuple $I=(j,H_1,\ldots,H_k)$ let $a_I(t)$ count ordered tuples of distinct maximal cosets with these directions and a common point of $B$. A tuple with common representative $z$ is exactly $(zH_i)_i$, and the directions must be distinct. The number of common representatives is
+$D_I(B)=|B\cap\bigcap_iH_i|$. Inclusion--exclusion yields
+\[
+m_t=\sum_I(-1)^{k-1}D_I(B)a_I(t)/k!.
+\]
+Every $a_I$ is a uniformly bounded nonnegative integer. To compute a positive-degree mixed moment of these counts, choose one representative in $B$ for each occurrence of a tuple; sum the number of distinct values of $t$ satisfying the associated constructible conditions and divide by the corresponding product of $D_I(B)$. There are finitely many candidate $t$ at fixed representatives because one of the conditions is a monic characteristic equation. Branching on leading coefficients in the Euclidean algorithm, and using the square-free gcd of the equations after excluding roots of nonzero conditions, shows that the number of admissible $t$ is a constructible function of the representatives. Lemma~\ref{lem:torsion} and inclusion--exclusion count each constructible stratum on $\mu_n^{du}$ by a quasi-polynomial. In fact the cardinality of the intersection of a connected torsion coset with the standard grid is either zero or $n^{\dim H}$, according as the order of the coset in the quotient fails to divide, or divides, $n$. For $D_I(B)$ use the same count for the connected components of the possibly disconnected intersection; its identity component always contributes and all components have the same dimension. Thus mixed moments are Laurent polynomials in $n$ on residue classes. Their integer values eliminate negative powers: multiplying by a common denominator of the polynomial coefficients makes the nonnegative part integral, while the remainder tends to zero. On the fixed finite lattice of possible count vectors, interpolate each nonzero type's indicator by Lagrange interpolation. Its constant term vanishes, so only positive-degree moments are used. This gives its count $Q_i(n)$ and the inclusion--exclusion formula gives the multiplicity $P_i(n)$. Their degree bounds follow from the dimension and total counting bound $b n^d$; a type occurring at all on a residue class occurs eventually there, since a nonzero polynomial has finitely many zeros. This proves Theorem~\ref{thm:hist}.
+
+\section{Support and localization}
+The cell trace of the eigenspace projector is $m/N$ by translation invariance. A rank-$k$ subprojection therefore needs at least $kN/m$ cells in its support. For the reverse inequality, the coset cover of $Z_1(\lambda)\cap B$ has a coset $z_0K$ of size $h\gtrsim m$. On this coset choose an $r$ by $r$ minor of $A-\lambda I$ attaining its maximal rank, and use it with one extra column to form the alternating cofactor vector. This vector, extended by zero on other columns, is in the kernel everywhere on the coset by the $(r+1)$-minor identities and is nonzero at some point. At rank zero use a constant coordinate vector. The cofactor vector has a bounded number of Laurent terms, so its inverse Fourier transform after multiplying by $1_{z_0K}$ is supported in a bounded number of cosets of $K^\perp$. Greedy translations in the quotient of order $h$ pack at least a constant times $h$ disjoint copies, because a support set of bounded size has bounded difference set. They give both assertions for $k$ up to the number of copies and the whole space gives the bound for larger $k$.
+
+Now take the finite cover $C_i=z_iK_i$ and disjointify it in order by subtracting the preceding cosets. Orthogonal Fourier decomposition gives one space per resulting part. In physical coordinates the space on $C_i$ is isometrically identified by modulation and pullback with a space $V_i$ on $\Gamma_i=\widehat K_i$, a quotient of $\Z^d$. If $h_i=|K_i|$, each cell value on $\Gamma_i$ repeats $N/h_i$ times, up to phases, with normalization factor $(h_i/N)^{1/2}$. The equations on $\Gamma_i$ are the bounded-range equations of $A-\lambda I$, plus vanishing of the Fourier transform on each removed intersection. An intersection is either empty or a coset of $K_i\cap H_j$, where $H_j$ is one of the fixed directions. In physical space, for each coset of $D=(K_i\cap H_j)^\perp$, it imposes one vector-valued modulated-sum equation. The annihilator $D$ is generated by the images of the fixed integral characters defining $H_j$: this is finite-group duality applied to their common kernel. Their word lengths are uniformly bounded.
+
+If a partition $\mathcal P$ of $\Gamma_i$ cuts $T$ directed standard-generator edges, then
+\[
+\dim V_i-\sum_{F\in\mathcal P}\dim(V_i\cap\ell^2(F;\C^b))=O(T).
+\]
+Indeed, in the direct sum of restriction images, all non-crossing constraints already hold. The extra constraints for zero extension have rank $O(T)$ for bounded-range equations, by charging every equation that meets several parts to a bounded neighborhood of a cut edge. For a modulated-sum equation on a $D$-coset meeting $a\ge2$ parts, its graph using the fixed generators of $D$ is connected and has at least $a-1$ edges between parts. Sum the additional constraints over all such cosets: each generator edge between parts uses a cut standard edge along a prescribed bounded word. For a fixed word and step there is at most one starting point giving a prescribed standard edge. This gives the same $O(T)$ bound, including the factor $b$ for vector equations.
+
+At each dyadic scale $R$, partition $\Gamma_i$ into sets of size $O_d(R^d)$ with $O_d(h_i/R)$ cut edges. To see this, choose a maximal $R$-separated family of centers, choose a common integer radius uniformly between $R$ and $2R$, and assign each vertex to the first ball covering it. The number of centers within $2R+1$ of a fixed vertex is uniformly bounded: an integer lattice ball, and thus its image in the quotient, is covered by $O_d(1)$ balls of radius $R/3$ (small $R$ is trivial). For each such center an edge is split with probability at most $1/(R+1)$. Above the diameter take a single part. Refining each partition by those at all coarser scales gives nested partitions with the same bounds by geometric summation. Extend orthonormal bases from fine to coarse scales, using a separate orthogonal complement in each parent part. At scale $R$, the new vectors are supported on $O(R^d)$ points and number $O(h_i/R)$; at the first scale use $\dim V_i\le bh_i$.
+
+On pulling back, label each resulting vector by $t=Rm/h_i$. There are $O(m/T)$ vectors with label at least $T$, by dyadic summation and the bounded number of cosets, and a vector with label $t$ is supported on $O(Lt^d)$ cells. Order the basis in decreasing $t$. Row $j$ thus has at most $CL(m/j)^d$ cells. Apply a real orthogonal Haar matrix: rows are the constant row and the normalized differences of child averages in a binary tree that splits each set as equally as possible. Rows are ordered breadth first. At depth $\ell$ each column has at most one nonzero difference coefficient, of size $O((2^\ell/m)^{1/2})$, and the row index is $\gtrsim 2^\ell$. For a new basis vector, drop rows with $m/2^\ell>T$ and the constant row when needed. The squared error is $O(1/T)$ by summing coefficients, and the remaining support has $O(LT^d)$ cells. For $k$ larger than a fixed multiple of $L$, choose $T$ a small constant times $(k/L)^{1/d}$: at least $k/2$ cells of size at least $u^*(k)$ lie off the remaining support. This gives the second rearrangement bound. The first follows directly from the projector trace; it also covers the small $k$ regime. Summation proves $\|u\|_p\asymp L^{1/p-1/2}$ for $2d/(d+1)<p<2$; the lower bound follows from normalization and the maximum cell estimate. R\'enyi comparison gives the stated entropy estimate. For every unit vector, the maximum cell probability bound also gives $H_\alpha\ge \log L$. This proves Theorem~\ref{thm:loc}.
+
+For real coefficients in physical space, pair each cover coset with its inverse and remove previous pairs. Distinct cosets in a pair are disjoint and exchanged by conjugation of physical-space vectors; the real and imaginary parts of basis vectors on one coset, times $\sqrt2$, give the required basis on the pair with unchanged support bounds. On a self-inverse coset the induced conjugation on $\Gamma_i$ is pointwise conjugation times a unit phase. It preserves the part-supported spaces and their orthogonal complements. Their real forms admit orthonormal bases of the same size. The final Haar mixing is real, so the construction preserves reality.
+
+\section{Mixing an eigenbasis}
+Take any $k$ vectors $v_i$ of the localized basis and let $Vg=\sum_i g_iv_i$ for independent real standard Gaussian $g_i$. With $\rho_x=\sum_i\|v_i(x)\|^2$ we have $\sum_x\rho_x=k$ and $\rho_x\le1/L$. For $p=2\alpha_-<2<r=2\alpha_+$,
+\[
+\E\|Vg\|_p^p\le\sum_x\rho_x^{p/2}\le C kL^{1-p/2},
+\qquad
+\E\|Vg\|_r^r\le C_r\sum_x\rho_x^{r/2}\le C_r kL^{1-r/2}.
+\]
+The first inequality uses Jensen and subadditivity of the $p/2$ power; the second follows by diagonalizing the real covariance at each cell and applying convexity with normalized eigenvalues as weights. The Lipschitz constants of the corresponding norms as functions of $g$ are at most $C\sqrt{k}L^{1/p-1/2}$ and $L^{1/r-1/2}$, respectively (use the triangle inequality for $p$, and the maximum cell norm and interpolation for $r$). For any fixed $a\ge1$ a $D$-Lipschitz Gaussian function satisfies $\|f-\E f\|_{L^a}\le C_aD$. Indeed, couple an independent copy and interpolate by $g\cos t+g'\sin t$; its derivative is an independent Gaussian at each $t$, and integration and Jensen give the bound, after smoothing if necessary. Markov's inequality now bounds the probabilities that the two norms exceed sufficiently large fixed multiples of the displayed moment scales by $O_a(k^{-a(1/p-1/2)})$ and $O_a(k^{-a/r})$. Also $\Pr(\|g\|_2<\sqrt{k}/2)$ is exponentially small by a Gaussian Laplace bound. Normalize $g$ to the sphere and use the union bound over the $k$ columns of a Haar orthogonal matrix (only the column marginals are needed). For sufficiently large fixed $a$ this yields one orthonormal basis of the span for which every member has
+\[
+\|u\|_p\le C(kL)^{1/p-1/2},\qquad
+\|u\|_r\le C(kL)^{1/r-1/2}.
+\]
+Absorb finitely many small $k$ by enlarging constants and using the localized basis directly. The bounds at orders $\alpha_-$ and $\alpha_+$ and monotonicity sandwich every intermediate entropy within $O(1)$ of $\log(kL)$. Group all $m$ vectors into groups of sizes $[k,2k)$ to obtain the uniform target. For unequal targets let $c_j$ count those in $[\log L+j,\log L+j+1)$, $0\le j\le\lfloor\log m\rfloor$. Use groups in $[k_j,2k_j)$ among the $c_j$ vectors with $k_j=\min(c_j,\lfloor e^j\rfloor)$. Errors are at most $C+(j-\log c_j)_+$, and the number with error above $C+s$ is at most $\sum_{j\le\log m}e^{j-s}=O(me^{-s})$. This proves the finite-dimensional assertions. All unit vectors have entropies in the stated target interval by the projector bound and the total cell count.
+
+\section{Floquet factors and limiting distributions}
+For factor $F_j$, take the saturated lattice spanned by its coefficient exponents and pass to the connected quotient of dimension $r_j$. An integral coordinate change shows that a point of the standard $n$ grid in that quotient lifts to exactly $n^{d-r_j}$ grid points. The case $r_j=0$ is a constant eigenvalue and contributes roots with full order $n^d$. Let $r=r_j>0$ and work in its quotient. Given one positive-dimensional direction $H$ from Lemma~\ref{lem:torsion} applied to $F_j(z,t)$ at fixed $t$, the condition that all $F_j(zh,t)$, $h\in H$, have a common root is a closed condition on $z$. Separate the $H$-characters in the expansion: the constant-character coefficient is monic in $t$. Over the finite free algebra given by this monic coefficient, the ideal generated by the remaining coefficients fails to span the algebra exactly when their multiplication maps together have deficient rank. This establishes closedness. If the condition held everywhere, the generic common nonconstant divisor would divide the irreducible $F_j$ (specialize $h=1$). All the nonconstant-character coefficients have lower $t$ degree, so they would vanish. This contradicts full exponent rank in the quotient.
+
+A nonzero Laurent polynomial in $r$ variables has $O(n^{r-1})$ zeros on the standard grid: induct on variables, using one nonzero coefficient polynomial and the degree bound on the remaining fibers. Therefore all but $O(n^{r-1})$ grid points are on no positive-dimensional constant-root torsion coset. For each root appearing at a good point, Lemma~\ref{lem:torsion} bounds the number of good points at which it appears. We may also discard all the root values represented at the exceptional points; this again removes $O(n^{r-1})$ roots counted with grid occurrence. A factor of lower rank $r'<r$ produces only $O(n^{r-1})$ distinct competing values. For a factor of rank $r'\ge r$, ordinary occurrences contribute $O(n^{d-r'})$ to any multiplicity. Its total number of exceptional occurrences is $O(n^{d-1})$, hence it contributes more than $C n^{d-r}$ to at most $O(n^{r-1})$ different values. Removing these from the ordinary occurrences of our factor costs only $O(n^{d-1})$ occurrences upstairs. Summing over factors leaves all but $O(n^{d-1})$ occurrences of factor $j$ with full operator multiplicity $\asymp n^{d-r_j}$. This bound also handles repeated roots within a fiber, since the size of a fiber is fixed and the number of grid occurrences above counts roots with multiplicity.
+
+Each factor contributes fraction $a_je_j/b$ of the occurrences. The lower bound $\log L$ for every basis vector and the localized basis with upper bound $\log L+O(1)$ give the minimum mean entropy. For necessity of the distribution claim, assign basis vectors to factor occurrences within each eigenspace arbitrarily and take subsequential limits per factor; the exceptional fraction vanishes and typical normalized entropies lie in $[r_j-o(1),d]$. For sufficiency, in each factor approximate the prescribed law by equally weighted targets and multiply by $\log n$. Clip to the permitted interval in the actual eigenspace; the clipped average error is $O(1)+O(n^{-1}\log n)$. The unequal-target theorem adds only $O(1)$ mean error, uniformly in $\alpha$, so the normalized laws converge. The equivalent stochastic formulation follows by the quantile coupling with the atomic minimum law. On arbitrary finite quotients the same argument shows that if the empirical law of $\max(0,\log(N/m_\lambda))/\log N$ over occurrences converges to $\sigma$, then all limits of normalized eigenbasis entropies are precisely the laws on $[0,1]$ dominating $\sigma$: for sufficiency sort the lower endpoints and target quantiles and clip; boundedness and almost-everywhere convergence of the empirical quantiles give vanishing normalized clipping error.
+
+For completeness, the preceding arguments also determine multiplicity moment orders. Write $K_\gamma=\sum_{\lambda:m_\lambda>0}m_\lambda^\gamma$ and $r_*=\max_j r_j$. For $\gamma\le1$, every multiplicity is at least $n^{d-r_*}$; summing $m_\lambda^{\gamma-1}$ over all occurrences gives the upper bound, and typical occurrences in a factor of maximal rank give the reverse. Thus $K_\gamma\asymp n^{r_*+\gamma(d-r_*)}$. For $\gamma\ge1$ the exponent on a residue class is $\max_i(\deg Q_i+\gamma\deg P_i)$ among nonzero types. There is also a quotient-independent description: for each direction $H$ of the torsion cover, including the trivial direction, consider the set $Y_H$ of quotient points such that the $H$-fiber has a common eigenvalue. As before it is closed, so in quotient coordinates its torsion points lie in finitely many torsion cosets $X$. Then
+\[
+K_\gamma(B)\asymp\max_{H,X}|\pi_H(B)\cap X|\,|B\cap H|^\gamma ,
+\quad \gamma\ge1 .
+\]
+For the lower bound choose one common eigenvalue per fiber and group equal values, using superadditivity of the power on disjoint fibers. For the upper bound, use the uniformly bounded coset cover separately for each eigenvalue; per quotient point at most $b$ eigenvalues can be common. On a standard grid, this gives the largest $\dim X+\gamma\dim H$ over cosets whose shift order divides $n$. As an example, for $F=t-z_1-z_1^{-1}-z_2-z_2^{-1}$, a positive-dimensional constant-energy coset requires both exponents to move, at equal or opposite slopes, so that all nonconstant monomials cancel. The cosets are $z_2=-z_1$ and $z_2=-z_1^{-1}$ at energy zero. Their union has size $2n-2$ for even $n$ and is absent for odd $n$; remaining multiplicities are bounded. The moment exponent for $\gamma\ge1$ is $\max(2,\gamma)$ on even levels and $2$ on odd ones.
+
+\section{A line-graph obstruction to strong $\ell^1$ localization}
+\begin{proposition}
+For the line graph of the even $n$ by $n$ square torus ($n\ge6$), the multiplicity of $-2$ is $n^2+1$ and every orthonormal basis $\mathcal U$ of this eigenspace satisfies
+\[
+(n^2+1)^{-1}\sum_{u\in\mathcal U}\|u\|_1^2\gtrsim\log n .
+\]
+\end{proposition}
+\begin{proof}
+If $B_0$ is the unsigned incidence matrix, the line-graph adjacency is $B_0^*B_0-2I$. Multiplying row and column signs using the bipartition turns $B_0$ into oriented incidence, preserving absolute entries of its kernel projector. In Fourier coordinates the incidence row is $(1-e^{2\pi i a_j/n})_{j=1,2}$, up to conjugation. Only the origin has rank zero. The first diagonal entry of the kernel projector symbol is
+\[
+ F(a)=\frac{\sin^2(\pi a_2/n)}
+ {\sin^2(\pi a_1/n)+\sin^2(\pi a_2/n)}\quad(a\ne0),\qquad F(0)=1.
+\]
+Writing $K$ for its inverse Fourier transform with $1/n^2$ normalization, the entrywise absolute sum of the corresponding physical-space block is $n^2\|K\|_1$, at most $\sum_u\|u\|_1^2$ by expanding the projector.
+
+For dyadic $1\le R\le n/32$ put
+\[
+U_R=\{R,\ldots,2R-1\}\times\{0,\ldots,\lfloor R/8\rfloor\},
+\]
+and let $\nu_R$ be the difference of uniform probabilities on its axis-swapped image and itself. The values of $F$ on these two rectangles are separated by an absolute positive constant, since on $U_R$ it is at most $(\pi/16)^2$ and the swapped values sum with it to one. For nonzero $x$, let $\rho$ be the maximum absolute coordinate in its least absolute representative. The Fourier transform of $\nu_R$ is bounded by $C\min(R\rho/n,n/(R\rho))$: the first bound uses zero total mass and subtraction of the constant, and the second uses the geometric sum on the longest-in-frequency coordinate, whose support length is at least $R/8$. At zero the transform vanishes. The dyadic sum of the bounds is uniform. Pairing $\sum_R\nu_R$ against $F$ and using Fourier inversion gives $c\log n\le C\|K\|_1$, after adjusting constants for small $n$. This proves the assertion and excludes both a uniform strong $\ell^1$ bound and a uniform exact support bound in Theorem~\ref{thm:loc}.
+\end{proof}
+
+\section*{Relation to earlier work}
+Torsion-coset decompositions and uniform bounds for fixed algebraic systems are known; see Aliev--Smyth \cite{AS}. Here the counting argument tracks all moving eigenvalues together. Xie, Zhao, and Zhao obtain sharper multiplicity constants in particular discrete tori \cite{XZZ}; we do not claim those constants in general. Compact support spanning for infinite periodic graphs \cite{Kuchment} concerns a different question from simultaneous finite-dimensional orthonormal-basis bounds. Nor are the entropy laws a statement about correlations with fixed observables as in periodic quantum ergodicity \cite{MS}. The endpoint between $\ell^1$ and the proved rearrangement range, and arbitrary joint laws across different R\'enyi orders, are not decided here.
+
+\begin{thebibliography}{9}
+\bibitem{AS} I. Aliev and C. Smyth, \emph{Solving algebraic equations in roots of unity}, \href{https://arxiv.org/abs/0704.1747}{arXiv:0704.1747}.
+\bibitem{XZZ} B. Xie, Y. Zhao, and Y. Zhao, \emph{On the multiplicity of the eigenvalues of discrete tori}, \href{https://arxiv.org/abs/2411.18874}{arXiv:2411.18874}.
+\bibitem{Kuchment} P. Kuchment, \emph{Quantum graphs II: Some spectral properties of quantum and combinatorial graphs}, \href{https://arxiv.org/abs/math-ph/0411003}{arXiv:math-ph/0411003}.
+\bibitem{MS} T. McKenzie and M. Sabri, \emph{Quantum ergodicity for periodic graphs}, \href{https://arxiv.org/abs/2208.12685}{arXiv:2208.12685}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

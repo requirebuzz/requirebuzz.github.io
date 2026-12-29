@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Zp}{\mathbb Z_p}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\heightideal}{\operatorname{ht}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Detecting Pseudo-null Iwasawa Modules from One Finite Class Group per Index}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $L/F$ be a $\mathbb Z_p^d$-extension of number fields, with $d\ge 2$, and let $M$ be its unramified Iwasawa module. We prescribe a sequence of finite subfields using a basis of the Galois group and show that pseudo-nullity of $M$ is equivalent to two growth conditions on elementary-divisor counts of the finite $p$-class groups. The criterion uses neither the class-group action nor norm or transfer maps as data. With the action retained, the same sequence determines, for each fixed height-one prime, the corresponding local elementary divisors. We make no assertion that the pseudo-nullity criterion holds for every tower.
+\end{abstract}
+
+\section{Statement}
+Fix a basis $\gamma_1,\ldots,\gamma_d$ of $\Gamma=\operatorname{Gal}(L/F)$, put $X_j=\gamma_j-1$, and set $R=\Zp[[X_1,\ldots,X_d]]$. Our convention for unramified extensions includes splitting at real places. Set
+\[
+ B_j=2^{j-2}\quad(2\le j\le d),\qquad B=2^{d-2},
+ \qquad A_j=4B\,2^{j-2},\qquad A=A_d,\qquad Q=2B .
+\]
+For each $n\ge1$, put
+\[
+ m=An,\qquad \ell=(A+B+1)n,\qquad
+ k=(2A+B+4)n,\qquad t=(A+1)n.
+\]
+Let $K_n$ be the subfield determined by the quotient
+\[
+ \Gamma\twoheadrightarrow C_{p^m}\times\Zp,\qquad
+ \gamma_1\longmapsto (1,\gamma),\quad
+ \gamma_j\longmapsto
+ (\delta^{p^{(A-A_j)n}},\gamma^{p^{B_jn}})\quad(j\ge2).
+\]
+Here $\delta$ and $\gamma$ generate the first and second factors. Let $E_n$ be the fixed field of $\langle\gamma^{p^k}\rangle$ in $K_n$ and put $C_n=\Cl(E_n)[p^\infty]$. For a finite abelian $p$-group $C$, write $d_s(C)=\dim_{\Fp}(p^sC/p^{s+1}C)$.
+
+\begin{theorem}\label{thm:main}
+Let $M=X(L)$ be the unramified Iwasawa module. Then $M$ is pseudo-null if and only if
+\[
+ d_0(C_n)=o(p^{m+k}),\qquad d_t(C_n)=o(p^m).
+\]
+Equivalently, both normalized counts are less than $1/2$ for infinitely many $n$. In degree $d=2$, these are the counts $d_0,d_{5n}$ on a field of degree $p^{17n}$, with normalizations $p^{17n},p^{4n}$.
+\end{theorem}
+
+For a height-one prime $P$ of $R$, write $b_{P,j}=\operatorname{length}_{R_P}(M_P/P^jM_P)$ for $j\ge1$. For $f\notin(p)$, let $D_n(f)$ be the order of the series obtained from $\bar f$ by substituting $X_1=T$ and $X_j=T^{p^{B_jn}}$ for $j>1$. We only use it for all sufficiently large $n$, when this series is nonzero.
+
+\begin{theorem}\label{thm:action}
+The $\Gamma$-module structure on $C_n$ gives, for each fixed $P=(f)\ne(p)$ and fixed $j\ge1$,
+\[
+ \frac{d_t(C_n/f^jC_n)}{p^m}
+ =D_n(f)b_{P,j}+O_{f,j}(p^{-Bn}).
+\]
+If $M_{(p)}=0$, the same formula without taking a quotient has main term $D_n(F_M)$, with $F_M$ a characteristic element of $M$. For the vertical prime one has
+\[
+ \frac{\log_p|C_n/p^jC_n|}{p^{m+k}}
+ =b_{(p),j}+O_j(p^{Bn-k}+p^{\ell-k}).
+\]
+Consequently successive differences of $b_{P,j}$ determine the elementary divisors of $M_P$. This is a statement for each fixed $P,j$, not a simultaneous enumeration of unknown primes from one finite group.
+\end{theorem}
+
+\section{Uniform specialization in a band of conductors}
+Let $0\le a\le Qn$ be integral, fix compatible primitive roots of unity, and put
+\[
+ S_{n,a}=\Zp[\zeta_{p^{m-a}}][[T]],\quad
+ X_1\mapsto T,\quad
+ 1+X_j\mapsto\zeta_{p^{A_jn-a}}(1+T)^{p^{B_jn}} .
+\]
+All the conductor exponents above are positive. These are surjective local maps: $\gamma_1$ supplies $1+T$ and $\gamma_d(1+T)^{-p^{B_dn}}$ supplies the coefficient root.
+
+\begin{lemma}\label{lem:band}
+For a fixed pseudo-null finite $R$-module $N$, the modules $N\otimes_R S_{n,a}$ have finite length and are killed by a fixed power of $p$, uniformly in $a$ for all sufficiently large $n$. For every fixed $g\notin(p)$, the specialization of $g$ is distinguished up to a unit, of degree $D_n(g)=O_g(p^{Bn})$.
+\end{lemma}
+
+\begin{proof}
+For the second claim, reduce modulo the uniformizer of the coefficient ring. The least monomial in the support of $\bar g$ in the lexicographic order reading $X_d,\ldots,X_1$ is eventually the unique one of least weighted degree, with weights $p^{B_dn},\ldots,p^{B_2n},1$. Indeed an increase of one in the first differing exponent eventually outweighs the entire contribution of the lower-priority exponents of that fixed monomial. Weierstrass preparation now applies.
+
+By a prime filtration it suffices for the first claim to consider $R/P$ with $\heightideal P\ge2$. Let $f_1,\ldots,f_u$ generate $P$. If $p\in P$, the specialized ideal contains $p$ and a nonzero series in the residue variable: otherwise its image modulo the uniformizer would vanish, which the preceding least-monomial argument excludes for any $f_i\notin(p)$. Thus the quotient is of finite length. Suppose $p\notin P$, and choose $f_1\notin(p)$. Fix $c$ with $B<c<2B$. We claim that for every algebraic $z$ in the open $p$-adic unit disk and every permissible $a$, once $n$ is large,
+\[
+   \min_i v_p(f_i(z,\zeta_{p^{A_jn-a}}(1+z)^{p^{B_jn}}-1))\le p^{-cn}.
+   \tag{1}
+\]
+If not, take a sequence of counterexamples. Write $s=v_p(z)$ and
+$b_j=p^{1-A_jn+a}/(p-1)$. The root contributions have the distinct scales $b_j=O(p^{-2Bn})$. If $s/\max_j b_j\to\infty$, the $d-1$ backward coordinates have values exactly $b_j$ eventually. Otherwise pass to a subsequence on which $s=O(p^{-2Bn})$. Each backward coordinate has candidates $b_j$ and $p^{B_jn}s$. The actual valuation is their minimum if they have different scales. This follows from
+$v_p((1+z)^{p^u}-1)\ge\min(1,p^u s)$, with equality when $p^u s<1$, by reduction of the binomial coefficients modulo $p$. The forward coordinate has valuation $s$.
+
+After taking ratios along a subsequence, the two candidate families can share at most one scale: two coincidences would imply $A_i+B_j=A_{i'}+B_{j'}$ for two distinct pairs of indices. This also follows from the disjoint binary positions of the $A_j$ and $B_j$. Within each family all scales are distinct. Among the $d$ coordinate minima, a repeated scale for two different coordinates loses one choice, and a tie in one coordinate loses one choice; there cannot be both, since each candidate is assigned to only one coordinate. Therefore at least $d-1$ unequal scales of actual coordinate valuations remain, all $O(p^{-2Bn})$.
+
+Write them $\alpha_1\gg\cdots\gg\alpha_{d-1}$. On evaluation along the chosen sequence set
+\[
+ J_i=\{f\in R:v_p(f(\text{evaluated coordinates}))/\alpha_i\to+\infty\}.
+\]
+These are ideals. Make all of them simultaneously stable under passage to subsequences, by choosing a maximal tuple among all subsequences; this follows from the ascending-chain condition on the product of the $d-1$ ideal lattices. Each is then prime: if a product has ratio tending to infinity, one factor has ratios tending to infinity along an infinite subsequence. The displayed coordinate valuations show that $J_1\subsetneq\cdots\subsetneq J_{d-1}\subsetneq\mathfrak m_R$. But (1) failing implies $P+(p)\subset J_1$ and $\dim R/(P+(p))\le d-2$. This is a contradiction.
+
+Apply (1) to the roots of the distinguished polynomial of the specialized $f_1$, with multiplicity. A finite unramified coefficient extension lets one choose a linear combination of the $f_i$ whose valuation at each root is the minimum there, by avoiding one proper residue hyperplane per root. The determinant of multiplication by that linear combination on the quotient by the distinguished polynomial has valuation at most $D_n(f_1)p^{-cn}<1$. Thus it divides $p$ in the extended coefficient ring. The adjugate gives $p$ in the specialized ideal; faithful flatness descends this containment. The same distinguished polynomial now gives finite length. A finite prime filtration yields a uniform power of $p$ for $N$.
+\end{proof}
+
+\begin{lemma}\label{lem:height}
+If $P=(f)\ne(p)$ is a height-one prime, the module $R/P^j$ specializes in the conductor band to a coefficient-ring free module of rank $jD_n(f)$. For any fixed finitely generated torsion $R$-module $Z$ with $Z_{(p)}=0$, $Z\otimes_R S_{n,a}$ has uniformly bounded $p$-power torsion exponent and $\Zp$-rank
+\[
+ \varphi(p^{m-a})D_n(F_Z).
+\]
+\end{lemma}
+\begin{proof}
+The first assertion is Weierstrass preparation. For the second, map the direct sum of the elementary cyclic modules of $Z$ to $Z$ by lifting the local cyclic generators after clearing denominators. One can arrange that each lift is killed by the indicated power of its prime generator by multiplying by a further element outside that prime. The map is an isomorphism at all height-one primes, so its kernel and cokernel are pseudo-null. Reduce modulo the specialization ideal: for a map with kernel and cokernel killed by a fixed ideal $J$, the induced map modulo any finitely generated ideal has kernel and cokernel killed by $J^2$. For the kernel, write the image as a sum of multiples of the generators, multiply those coefficients by an element of $J$ so that they lift, and apply $J$ a second time to the discrepancy. Choose $J$ of height at least two. Lemma~\ref{lem:band} controls the errors in the conductor band, even if reduction is not flat. The specialized source is coefficient-ring free, so its finite kernel is zero. The rank and torsion bound follow.
+\end{proof}
+
+\section{Descent and deep norm relations}
+Write $W_n=X(K_n)$ and $\mathcal R_n=\Zp[C_{p^m}][[T]]$. The comparison
+$M_{\operatorname{Gal}(L/K_n)}\to W_n$ has kernel and cokernel killed, for all sufficiently large $n$, by one fixed ideal of height at least two. Here are details of this assertion. View the maximal unramified abelian pro-$p$ extension of $L$ over $F$, with Galois group $G$, and take the preimage of $\Delta_n=\operatorname{Gal}(L/K_n)$. In its abelianization, the kernel of the map from $M_{\Delta_n}$ is generated by the commutators of lifts of a basis of $\Delta_n$; the commutator pairing descends to $\bigwedge^2\Delta_n$ and has trivial $\Gamma$-action. To get $W_n$ take the quotient by all inertia. Away from $p$ no primes of $F$ ramify in the original tower, since tame abelian pro-$p$ inertia there is finite and $\Gamma$ is torsion-free. The inertia over $K_n$ at a ramified place $v$ projects isomorphically to $I_v\cap\Delta_n$, where $I_v$ is inertia in $\Gamma$. If $I_v$ has rank one, this intersection is eventually zero: for each fixed nonzero $z=(z_i)\in I_v$, the free-coordinate exponent $z_1+\sum_{j>1}z_jp^{B_jn}$ is eventually nonzero, by the unique least valuation term. In rank at least two, the lift of the decomposition group centralizes inertia, because inertia injects into the abelian quotient $\Gamma$. Therefore the action of $I_v$ on the inertia image in the abelianization is trivial. Also $\Delta_n$ itself is killed by the augmentation ideal of $\Gamma$ as a module. Taking the product of this augmentation ideal with the augmentation ideals of the finitely many $I_v$ of rank at least two annihilates the comparison errors. Each factor has height at least two (diagonalize the closed subgroup in $\Gamma$). This proves the claimed control. Finite generation of $M$ follows from compact Nakayama: $M_\Gamma$ differs from a submodule of $G^{\rm ab}$ by the finite-rank commutator image, and $G^{\rm ab}$ is finitely generated over $\Zp$ by the inertia groups and the finite unramified quotient. The number of generators needed for $W_n$ over $\mathcal R_n$ is bounded by a fixed number of generators of $M$ plus $d$.
+
+Let $E_n^0$ be the fixed field of $\gamma^{p^\ell}$ in $K_n$. All primes where $K_n/E_n^0$ ramifies are totally ramified. Indeed raising a fixed nonzero inertia element to the $p^m$th power kills its finite component, and its free exponent has valuation at most $(A+B)n+O(1)$. At least one place has nonzero inertia, since an infinite unramified abelian extension of $F$ is impossible. The comparison $W_n\to C_n$ is surjective, and its kernel lies in the image of
+\[
+ U=\sum_{i=0}^{p^{k-\ell}-1}\gamma^{ip^\ell},
+\]
+and contains $(\gamma^{p^k}-1)W_n$. In fact a lift of the generator of $\operatorname{Gal}(K_n/E_n^0)$ in a reference inertia group splits the extension by $W_n$. Other inertia generators are $x_v\tau$ for this lift $\tau$. Restricting to $E_n$ and taking $p^{k-\ell}$th powers produces precisely the relations $Ux_v$, after the reference inertia and the commutators have been removed. Their conjugates are still multiples of $U$. Hilbert class field theory gives the finite class group quotient with these relations, including the real-place convention. In particular $W_n$ is torsion over $\Zp[[T]]$. For fixed $n$, as $k$ increases the vector spaces over $\mathbb Q_p$ of the $\gamma^{p^k}-1$ quotients have dimension at least the free rank times $p^k$, whereas the added inertia relations have uniformly bounded rank (there are finitely many primes of $E_n^0$, each with one prolongation). Finiteness of class groups implies zero free rank. The comparison in the top conductor then shows that $M$ is torsion: a positive free rank of $M$ gives positive rank after specialization by a presentation, while the comparisons have finite error by Lemma~\ref{lem:band}. We use the classical Hilbert class field and norm compatibility, as in \cite{Milne,Greenberg,LaiTan}.
+
+\section{Reassembling the characters integrally}
+First take $D=W_n/f^jW_n$ and $D'=C_n/f^jC_n$. If $M_{(p)}=0$, we also allow $D=W_n$, $D'=C_n$. There is a fixed $g\notin(p)$ annihilating $D$ (in the first case use $f^j$; in the second multiply a fixed annihilator of $M$ outside $(p)$ by one of the comparison annihilators outside $(p)$). The number of generators of $D$ is bounded. The comparison of the preceding section descends to every $S_{n,a}$, and to quotients by $f^j$, with errors annihilated by the square of a fixed ideal of height at least two. Lemmas~\ref{lem:band} and~\ref{lem:height} give, for $0\le a\le Qn$,
+\[
+ \operatorname{rank}_{\Zp}(D\otimes S_{n,a})
+  =\varphi(p^{m-a})H_n,\qquad
+ H_n=D_n(f)b_{P,j}\ \ \text{or}\ \ D_n(F_M),
+\]
+and the $\Zp$-torsion is killed by a uniform $p^c$. In the first case $M/f^jM$ has only one possible height-one prime, $(f)$, with local length $b_{P,j}$. Here and below constants in the fixed-prime case may depend on $f,j$.
+
+Let $V$ be the image of $D$ in the direct sum of the free quotients of those high conductor specializations. After inverting $p$, the distinct cyclotomic polynomials are comaximal. Thus $V$ is a $\Zp$-lattice of rank
+\[
+   (p^m-p^{m-Qn-1})H_n .
+\]
+The norm $U$ acts by a multiple of $p^{k-\ell}$ on $D$. To see this \emph{integrally}, in $\mathcal R_n/(g)$ the element $T^{D_n(g)}$ is in $(p,\delta-1)$. Indeed the quotient modulo that ideal is $\Fp[[T]]/(T^{D_n(g)})$. Since $(\delta-1)^{p^m}=0$ modulo $p$, and $p^\ell\ge p^mD_n(g)$ for large $n$, one has $\gamma^{p^\ell}\equiv 1\bmod p$. The product of the $k-\ell$ successive degree-$p$ norm factors is therefore divisible by $p^{k-\ell}$. (If $g$ is a unit then $D=0$.) The kernel of $D\to D'$ lies in $UD$, so $D'$ surjects onto $V/p^{k-\ell}V$. Therefore $d_t(D')\ge\operatorname{rank} V$, since $t<k-\ell$.
+
+For the upper bound, set $b=m-Qn-1$ and let $e_{\rm low}$ be the rational idempotent projecting to the factors of conductor at most $p^b$. For the cyclotomic idempotents $e_i$, $p^me_i$ belongs to $\mathcal R_n$ and $\Phi_{p^i}(\delta)p^me_i=0$: this follows by taking differences of successive normalized subgroup sums. If $x\in\ker(D\to V)$, then on each high conductor $(p^c x)\bmod \Phi_{p^i}(\delta)D$ is zero, so
+\[
+ p^{m+c}x\in (p^me_{\rm low})D=:D_{\rm low}.
+\]
+This low part is killed by $\delta^{p^b}-1$ and $g$. Its number of $\Zp$-generators is $O(p^bp^{Bn})$: modulo $p$, filter by the powers of $\delta-1$, with at most $p^b$ steps, and use the degree of $g$ modulo $(p,\delta-1)$ on each step. Finite generation over $\Zp$ follows from Weierstrass division over the finite complete local coefficient group ring. Lift a basis of $V$. For large $n$, $t\ge m+c$, so $p^tD$ is generated by the $p^t$ multiples of those lifts and a submodule of $D_{\rm low}$. A submodule of a finitely generated $\Zp$-module needs no more generators than the ambient module. It follows that
+\[
+  \operatorname{rank}V\le d_t(D')\le \operatorname{rank}V+O(p^bp^{Bn}).
+\]
+Dividing by $p^m$ proves the horizontal assertions, since $Q=2B$.
+
+\section{Vertical data and pseudo-nullity}
+For $A$ equal to either $U$ or $\omega_k=\gamma^{p^k}-1$, compare $W_n/(A,p^j)W_n$ with $M/(A,p^j,\Delta_n)M$. The comparison errors are annihilated by a fixed $g\notin(p)$, by the kernel and cokernel argument in Lemma~\ref{lem:height}, and have length $O_j(p^{m+Bn})$. For clarity, for finite modules over $\mathcal R_n/(A,p^j)$ with bounded generator number, the cokernel is bounded by the length of that many copies of $\mathcal R_n/(g,A,p^j)$. The kernel is in the $g$-annihilator of the source; on a finite module the length of the $g$-kernel equals that of the $g$-cokernel. Filtering by $p$ and then by $\delta-1$ gives the claimed bound. One may compare the latter source to the elementary cyclic module for $M$ by the same estimate, since the elementary-module map has pseudo-null kernel and cokernel. Each nonvertical cyclic summand has length at most the error bound. A summand $R/(p^u)$ contributes $\min(u,j)p^m\deg A$, because $A$ is monic. The class group quotient of the preceding section lies between the quotients by $\omega_k$ and by $U$; their degrees are respectively $p^k$ and $p^k-p^\ell$. This gives the vertical formula.
+
+If $M$ is pseudo-null, all the local lengths vanish and the characteristic element is a unit; the two asserted little-$o$ conditions follow. If $M_{(p)}\ne0$, the first normalized count tends to a positive integer. Otherwise, if $M$ is not pseudo-null, its characteristic element is a nonunit not divisible by $p$. It has $D_n(F_M)\ge1$ eventually, so the second normalized count is at least $1/2$ eventually. This proves both characterizations and completes the proof of the two theorems.
+
+\begin{thebibliography}{9}
+\bibitem{Greenberg} R.~Greenberg, \emph{Topics in Iwasawa Theory}, chapter 1, 2006.
+\bibitem{LaiTan} K.~F.~Lai and K.-S.~Tan, \emph{Capitulation kernels of class groups over $\mathbb Z_p^d$-extensions}, \href{https://arxiv.org/abs/1903.03262v2}{arXiv:1903.03262v2}.
+\bibitem{Milne} J.~S.~Milne, \emph{Class Field Theory}, version 4.03, 2020.
+\bibitem{OS} T.~Ochiai and K.~Shimomoto, \emph{Specialization method in Krull dimension two and Euler system theory over normal deformation rings}, \href{https://arxiv.org/abs/1706.01571v1}{arXiv:1706.01571v1}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT.
+\end{document}
+

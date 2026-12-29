@@ -1,0 +1,210 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\tr}{\operatorname{tr}}
+\title{Long cycles and zeros of the alpha-permanent for dense stochastic matrices}
+\author{requirebuzz}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $A$ be an $n$ by $n$ nonnegative doubly stochastic matrix whose entries are $O(1/n)$ and whose second singular value is bounded away from one. Give a permutation probability proportional to the product of its chosen entries. We show that the relative probabilities of any two cycle types having all parts longer than a sufficiently large multiple of $\log n$ agree, to any prescribed polynomial accuracy, with the relative probabilities for a uniform permutation. The method controls arbitrarily rare individual types by contracting two marked paths. We then prove a locally uniform inverse-Gamma asymptotic for the cycle-generating function on the full complex plane. All zeros in a disk of radius $a\log n/\log\log n$, $a<1/4$, are real, simple and exponentially close to successive nonpositive integers; the coefficient $1/2$ in the $n\log n$ exponent is sharp.
+\end{abstract}
+
+\section{Statements}
+Fix $C\ge1$ and $0<\rho<1$. We assume $\max A_{ij}\le C/n$ and $\|A-J\|\le\rho$, where every entry of $J$ is $1/n$ and the norm is the Euclidean operator norm. For a permutation $\pi$ put $w_A(\pi)=\prod_iA_{i,\pi(i)}$ and let $\Pp_A(\pi)=w_A(\pi)/\per(A)$. Hall's theorem ensures the denominator is positive. Put
+\[
+ P_A(z)=\E_A z^{\kappa}=\frac{\per_z(A)}{\per(A)},\qquad
+ D_A=\det(I+J-A),
+\]
+where $\kappa$ is the number of cycles, including fixed points, and $\per_z$ is the weighted sum with factor $z^\kappa$. For a partition $\lambda$ of $N$, write $z_\lambda=\prod_j j^{m_j}m_j!$, with $m_j$ the multiplicity of $j$. If $B$ is obtained by deleting equally many rows and columns of $A$ and giving the remaining rows and columns common labels by any bijection, write $f_B(\lambda)=z_\lambda\Pp_B(\text{cycle type } \lambda)$.
+
+\begin{theorem}\label{thm:cycles}
+For every $D>0$ there exist $K$ and $\delta>0$ such that, when at most $\delta n$ rows and columns are deleted, and $h=\lceil K\log n\rceil$,
+\[
+ \sup_{\min\lambda>h}|f_B(\lambda)-f_B((N))|\le n^{-D}.
+\]
+For $B=A$ the same statement is a relative estimate, since $f_A((n))$ is bounded below uniformly.
+\end{theorem}
+
+\begin{theorem}\label{thm:gamma}
+For each fixed $R\ge1$, there is a finite $b_R$ such that
+\[
+ \sup_{|z|\le R}\left|
+ (n/D_A)^{1-z}P_A(z)-\Gamma(z)^{-1}\right|
+ =O_{C,\rho,R}\bigl(n^{-1}(\log n)^{b_R}\bigr).
+\]
+The complex power uses the real logarithm of its positive base.
+\end{theorem}
+
+\begin{theorem}\label{thm:zeros}
+Fix $0<a<1/4$ and let $q=\lfloor a\log n/\log\log n\rfloor$. For all sufficiently large $n$, in $|z|\le q+1/2$ the polynomial $\per_z(A)$ has exactly $q+1$ zeros. They are real and simple, one within $1/3$ of each $-k$ for $0\le k\le q$. The zero near zero is exactly zero, and the others satisfy uniformly
+\[
+ |r_{n,k}+k|\le \exp(-\tfrac12 n\log n+O_{C,\rho}(n\log\log n)).
+\]
+The coefficient $1/2$ is attained asymptotically and simultaneously for all $1\le k\le q$ along a sequence of uniformly positive matrices.
+\end{theorem}
+
+The assumptions here are on dense matrices and a fixed singular gap. In particular the results do not settle the revised cycle-factor conjecture of Christoph et al.\ \cite[\S4]{cyclefactors} for all $d\to\infty$. Divoux and Wang's permanent and Hamilton-cycle estimates already give the asymptotic probability of the single type $(n)$ \cite[Propositions 3.1 and 5.1]{DW}. Theorem~\ref{thm:cycles} additionally handles every long type uniformly. Conditional Poisson short-cycle limits occur in other weighted permutation settings \cite{Muk}; they do not imply the individual type estimates or the growing complex zero region here.
+
+\section{Switching a small set of edges}
+\begin{lemma}\label{lem:edge}
+Any compatible prescribed set of $s$ edges in the original matrix has probability equal to its product weight times
+\[
+ \exp\{O((s\log^2n+s^2\log n)/n)\},
+\]
+provided $s\log n=o(n)$. The same argument for a single edge in a submatrix with $d$ rows and columns deleted has relative error $O((\log^2 n+d\log n)/n)$ when this tends to zero. Moreover, for every $\epsilon>0$ there exists $\eta>0$ such that after any deletion of at most $\eta n$ rows and columns, each retained edge has probability between $\exp(-\epsilon)$ and $\exp(\epsilon)$ times its entry.
+\end{lemma}
+\begin{proof}
+Given a positive-weight bijection $\sigma$ on the remaining rows, arrange columns so that the current matches are indexed by the same rows, and extend this ordering arbitrarily to all rows and columns. Let $M$ be the resulting full matrix. Its row and column sums are one, its positive powers have entries at most $C/n$, and
+\[
+ |M^\ell_{ij}-1/n|\le C\rho^{\ell-2}/n\quad(\ell\ge2)
+\]
+by applying the gap between the first row and last column, whose Euclidean norms are at most $\sqrt{C/n}$. For fixed endpoints, discarding a specified interior vertex costs at most $C^2/n^2$. A collision between two times, except for the prescribed equality of endpoints, also costs at most $C^2/n^2$: bound the closed segment by $C/n$ and the positive-length remaining path by $C/n$. Therefore paths of length $k$ or $k-1$ with specified endpoints that avoid deleted vertices and are otherwise simple have total weight
+\[
+ \frac1n\bigl(1+O(C\rho^{k-3}+(dk+k^2)/n)\bigr).
+\]
+Consider an edge $i\to j$ not used by $\sigma$. Rotate the selected columns along a simple row cycle of length $k$, with first row $i$ and second row $\sigma^{-1}(j)$. Give the transition the product of the new entries on its changed rows. Multiplying by the old permutation weight gives exactly the opposite weight for the reversed rotation. For a permutation containing the specified edge, all simple cycles of length $k$ based at $i$ supply the reverse transitions. Summing in both directions, the ratio $p/(1-p)$ for the event that the edge is used lies between $A_{ij}(1-O(\zeta))$ and $A_{ij}(1+O(\zeta))$ for the error $\zeta$ just displayed, whenever $\zeta$ is sufficiently small. Since $A_{ij}\le C/n$, this gives the asserted relative bounds for $p$. Taking $k$ comparable to $\log n$ and iterating the single-edge estimates proves the first statement.
+
+For the last statement choose a sufficiently large fixed $k$ first, then choose $\eta$ small and take $n$ large. The path lower bound is valid for every extension, even before a positive bijection is found. If Hall's condition failed on a proper subset of retained rows, one could order columns so that all the neighbors of that subset have inverse image in the subset. No path could leave it inside the retained matrix, contradicting the positive path bound. Failure on all retained rows is ruled out by the positive retained column sums. The switching ratios now apply with the desired precision.
+\end{proof}
+
+\section{Two paths, and a recursive bound}
+Take two vertex-disjoint oriented paths of length $L$ in a permutation. For each step between the unordered pairs $(a,c)$ and $(b,d)$, the products for the two connections are $p=A_{ab}A_{cd}$ and $q=A_{ad}A_{cb}$. Put $H=\prod |p-q|/(p+q)$, with zero ratio interpreted as zero. Under two independent $A$-walks started uniformly, the mean one-step loss of the corresponding factor is
+\[
+ n^{-2}\sum_{a,c,b,d}\min(p,q)
+ \ \ge\ C^{-2}\tr((AA^\top)^2)\ \ge\ C^{-2}.
+\]
+The equality between the loss average and this sum uses exchange of $b,d$; the lower bound is $\min(p,q)\ge pq/(C/n)^2$. In a fixed number of steps each entry of a power of $A$ is at least $1/(2n)$ by the gap. Ignoring intermediate losses, successive blocks of steps therefore contract the product expectation by a fixed amount. The unnormalized mass of the two paths, summed over all ordered starts and with repeated labels even allowed, is at most $n^2\exp(-cL+O(1))$ when weighted by $H$.
+
+Given a type $\lambda$ with two parts longer than $L$, choose an abstract segment of length $L$ on each part. Exchanging the last two outgoing arrows gives the type $\lambda'$ in which these two parts are merged. Uniformly label the abstract vertices by the $N$ remaining labels. The ratio $f_B$ is the average weight multiplied by $N!/\per(B)$. Hold fixed all outside labels and the endpoint labels; hold fixed the unordered pair of labels at every intermediate level. The possible assignments of internal labels are in bijection with the even and odd connection patterns for the two abstract types. The sum of their weights has factor $\prod(p+q)$ and their difference has factor $\prod(p-q)$, times the same outside weight. This proves that
+\[
+ |f_B(\lambda)-f_B(\lambda')|\le b_B(\lambda)+b_B(\lambda'),       \tag{1}
+\]
+where $b_B$ is the normalized mean weight with the extra $H$ on the specified paths. On the probability scale $u(\nu)b_B(\nu)$, where $u(\nu)=1/z_\nu$, each term is at most the expectation of the sum of $H$ over all ordered starts on type $\nu$. This conclusion does not require either type to have positive probability: the estimate comes from sums of weights.
+
+First consider a submatrix obtained after only $s=o(\sqrt{n/\log n})$ prescribed edges with equally many removed vertices, and $L=\lceil K_0\log n\rceil$. Lemma~\ref{lem:edge} and the two-walk bound give $\sum_\nu u(\nu)b_B(\nu)\le 2n^2\exp(-cL+O(1))$ when for each type the relevant pair of paths is chosen in any fixed manner. Equivalently, for each type the total-start expectation can be used in (1) for every comparison. Merge all other parts into the largest part until the one-part type is reached. The total $u$-mass of starting types whose path visits a type $\nu$ is at most $Nu(\nu)$: to count them, remove the largest part of size $q$ from $\nu$, denote the remainder by $\nu_0$, and bound the sum by
+\[
+ \sum_{\xi\vdash q}\frac1{z_{\nu_0\cup \xi}}\le \frac1{z_{\nu_0}}\le Nu(\nu).
+\]
+The first inequality follows from $\sum_{\xi\vdash q}1/z_\xi=1$. Thus the sum of $u(\nu)|f_B(\nu)-f_B((N))|$ over all-long types is at most $n^{-E}$ for any fixed $E$ by increasing $K_0$.
+
+For individual types, return to deletions of arbitrary rows and columns, and choose $\epsilon<c/8$ and $\eta$ as in Lemma~\ref{lem:edge}. In a merge of two parts longer than $h$, condition on any actual pair of marked paths. Contract each path by identifying its terminal row and its initial column as one new label. The remaining conditional law is exactly that of a further square submatrix $B'$; the new type $\nu^-$ is obtained by subtracting $h$ from each of two parts, or $2h$ from one part on the merged side. Location constraints on the contracted vertices can be relaxed for an upper bound. The cost of specifying the paths, with $H$, is at most $e^{2\epsilon h}n^2e^{-ch+O(1)}$, by Lemma~\ref{lem:edge} and the walk estimate. Dividing by $u(\nu)$ and inserting the bound on the type probability after contraction incurs $z_\nu/z_{\nu^-}\le n^2$. Indeed, removing one part multiplies the inverse type mass by at most $n$, and inserting its shortened version helps the ratio. If at most two new short parts have appeared, remove them by summing over their actual cycles. The product weight sum of cycles of length $j$ is at most $\tr((B')^j)/j\le C/j$, and the probability cost is at most $e^{2\epsilon h}$ in this additional step. The type normalization contributes at most another $n^2$. Thus each merge error is at most
+\[
+ n^6\exp(-ch/2+O(1))\sup f_{B''}(\mu),
+\]
+over further deletions of at most $4h$ and all-long $\mu$. Summing along at most $n$ merges gives the bound with $Q_0=n^8e^{-ch/2}$ in place of the coefficient.
+
+Now start with at most $\eta n/3$ deletions and iterate this inequality $R_0=\lfloor\eta n/(12h)\rfloor$ times. The Hamilton term of any intermediate submatrix is at most $n$. The final all-long type has $z_\mu\le n^{n/h}$, since removing a part at a time costs at most $n$. Hence the original difference is at most
+\[
+ n\sum_{j=1}^{R_0}Q_0^j+ Q_0^{R_0}n^{n/h}.
+\]
+By taking $K$ large, $Q_0\le \min(n^{-D-3},e^{-ch/4})$, and the last term is exponentially small. This proves the absolute estimate in Theorem~\ref{thm:cycles}.
+
+\section{Normalization and the short-cycle expansion}
+For a principal submatrix obtained by deleting a vertex set $F$ of size $s$ at most any fixed power of $\log n$, set
+\[
+ T_l=\sum_{j\le l}\tr(A^j)/j,\qquad H_l=\sum_{j\le l}1/j,\qquad l=\lceil K_0\log n\rceil .
+\]
+The identity $\tr(A^j)-1=\tr((A-J)^j)$ and the bound
+$|\tr((A-J)^j)|\le C\rho^{j-2}$ for $j\ge2$ follow from the bounded Hilbert--Schmidt norm and the gap. Thus $D_A$ is positive and bounded above and below by constants, and
+\[
+ \exp(H_l-T_l)=D_A(1+O(n^{-E}))
+\]
+for $K_0$ sufficiently large. This also follows directly from the convergent power series for $\log\det(I-(A-J))$.
+
+Let $Z$ count cycles of length at most $l$ in the principal submatrix. For $0\le r\le20\log n+2$, compare $\E\binom Zr$ with $T_l^r/r!$, the sum over $r$ ordered closed walks divided by their lengths and by $r!$. Distinctness and avoidance of deleted vertices reduce the walks to a family of vertex-disjoint actual cycles. Lemma~\ref{lem:edge} makes the assignment probability equal to its product weight with relative error $O((\log^5n+s\log^3n)/n)$ in this range. The total cost of discarded families after summing the terms in $r$ is
+\[
+ O\bigl(e^{T_l}(sl+l^2)/n\bigr).                         \tag{2}
+\]
+For the deleted vertices, mark the visited vertex and its cyclic location to cancel the division by length. This gives $\sum_{j\le l}\sum_{v\in F}(A^j)_{vv}\le Csl/n$. For a collision of two visits in one walk, split the walk at the repeated vertex; the product is bounded on summing the vertex by $C^2/n$ for each pair of positive time lengths. Including the number of cyclic locations and the original reciprocal length gives $O(l^2/n)$. For a meeting of two walks, mark one location on each, cancelling the two length factors, and use the same product of two diagonal entries. The remaining freely ordered walks sum to $e^{T_l}$, proving (2). Including cancellations by Bonferroni and the negligible exponential-series tail gives
+\[
+ \Pp_B(Z=0)=e^{-T_l}\left(1+O((\log^7 n+s\log^5n)/n)\right).
+\]
+For a uniform permutation, the identical factorial expansion is exact on vertex-disjoint walks with $T_l$ replaced by $H_l$ (the descending factorial from vertex assignments cancels the edge probability). It gives $u(Z=0)=e^{-H_l}+O(n^{-E})$ for any fixed $E$. The averaged all-long comparison of the preceding section now yields
+\[
+ f_B((N))=D_A\bigl(1+O((\log^7 n+s\log^5n)/n)\bigr).     \tag{3}
+\]
+In particular the uncut Hamilton term is bounded away from zero, completing Theorem~\ref{thm:cycles}.
+
+\section{Uniform analytic asymptotics}
+We first establish a tail bound used to truncate the number of short cycles. For any matrix $0\le B\le A$ with row sums $r_i$ and $a_0=C/n$, the entropy identity for the weighted permutation gives
+\[
+ \per(B)\le e^{-n}\prod_i(r_i+\Delta),
+ \qquad \Delta=a_0(3+2\log(1+1/a_0)).
+\]
+For positive permanent, reveal the images in an independent uniform order of the rows. By the log-sum inequality, conditional entropy plus expected log weight in a row is bounded by the log of its available weight. Condition on the permutation and the priority of this row. With remaining fraction parameter $t$, Jensen bounds the contribution by $\int_0^1\log(tr_i+a_0)\,dt$. For $r_i>0$ this equals
+\[
+ -1+\log(r_i+a_0)+(a_0/r_i)\log(1+r_i/a_0).
+\]
+Since the last term belongs to $[0,1]$, exponentiation and $e^x\le1+2x$ on $[0,1]$ prove the claim. Zero row sums yield a trivial bound.
+
+Color all vertices with $M$ colors for any integer $M\ge2$ and sum the bound over colorings, keeping same-color entries. Its left-hand side is $\per_M(A)$. On the right, row-sum expansion for $A+\Delta I$ yields the sum over all maps of $M$ raised to their number of weak components, each of which contains a unique directed cycle. With $V=(A+\Delta I)/(1+\Delta)$ and independent row choices from $V$, the right-hand side is at most
+\[
+ e^{-n}(1+\Delta)^n\exp\left((M-1)\sum_{j\le n}\tr(V^j)/j\right).
+\]
+Here we expanded the factor $M$ over cycles and relaxed disjointness of the resulting selected cycles. The maximum entry of each $V^j$ is $O_C(\log n/n)$. Also $\per(A)\ge e^{-n-O(\log^2 n)}$: interpolate $A(t)=(1-t)J+tA$, divide the marginal estimate from Lemma~\ref{lem:edge} by the edge entry and differentiate $\log\per(A(t))$. The constant term sums to zero and the variation bound is $O(\log^2 n)$, since $\sum_{ij}|A_{ij}-1/n|\le2n$. Integrate for $t<1$ and use continuity and $\per(J)=n!/n^n\ge e^{-n}$. We have shown that
+\[
+ \E_A M^\kappa\le\exp(O_{C,\rho}(M\log^2n)).                \tag{4}
+\]
+
+Fix $|z|\le R$ for now. Let $h=\lceil K\log n\rceil$ with $K$ large. By (4) with $M>2R$, profiles with more than $\log^3n$ short cycles contribute a superpolynomially small error. For a specific disjoint family $F$ of $k\le\log^3 n$ short cycles of product weight $w(F)$ and total length $s\le h\log^3 n$, the remaining cycles are all long. Summing them by Theorem~\ref{thm:cycles} gives the contribution
+\[
+ z^kw(F)(1+O(\log^9n/n))\,
+ \left\{ f_{B_F}((n-s))\,L_{n-s,h}(z)+O_R(n^{-E+R})\right\},        \tag{5}
+\]
+where $B_F$ is the remaining principal submatrix and
+\[
+ L_{N,h}(z)=[x^N](1-x)^{-z}\exp\left(-z\sum_{j\le h}x^j/j\right).
+\]
+The second error uses the bound $O_R(n^{R-1})$ for the moment of $R^\kappa$ of a uniform permutation, given by the coefficient of $(1-x)^{-R}$. The prefactor in (5) comes from Lemma~\ref{lem:edge}; it is independent of the remaining type. This preserves complex cancellation before taking absolute values.
+
+Write $b_i=[x^i]\exp(-z\sum_{j\le h}x^j/j)$. Then $\sum_i|b_i|e^{i/h}\le \exp(RH_h+O(R))$. Terms $i>\log^3n$ contribute superpolynomially little. For $m=n-s-i$ in the remaining terms, Stirling's formula gives, uniformly on compact sets of $z$,
+\[
+ n^{1-z}[x^m](1-x)^{-z}
+   = \frac1{\Gamma(z)}+O_R((s+i+1)/n).
+\]
+The formula extends over the nonpositive integers by the zeros of $1/\Gamma$. Thus $n^{1-z} L_{n-s,h}(z)=e^{-zH_h}/\Gamma(z)+O_R((\log n)^{R+6}/n)$, uniformly at the relevant $s$. The short family sum is
+\[
+ \sum_{F:\,k\le\log^3n} z^k w(F)=e^{zT_h}+O_R(h^{R+2}/n);
+\]
+the proof is the same as (2), with $\lvert z\rvert\le R$ on each free or marked walk and no deletions. Apply (3) in (5) and combine. The resulting main term in $n^{1-z}P_A(z)$ is $D_A e^{z(T_h-H_h)}/\Gamma(z)$, which is $D_A^{1-z}/\Gamma(z)$ up to a superfluous error $O_R(n^{-E})$ on choosing $K$ large. All the other errors are $O_R((\log n)^{b_R}/n)$, proving Theorem~\ref{thm:gamma}.
+
+\section{The growing zero disk}
+Use $R=q+1/2$, $h=\lceil\log^2n\rceil$ and a cutoff $U=\lceil\log^4 n\rceil$ on the number of short cycles and on $i$. The recursive proof of Theorem~\ref{thm:cycles} now gives error $\exp(-c'\log^2 n)$, and (4) with $M=\lceil2R+2\rceil$ makes the tail smaller than $\exp(-c''\log^4n)$. The relevant deleted or marked sizes are $O(\log^6n)$. Set $G_n(z)=(n/D_A)^{1-z}P_A(z)$. Away from the circles' centers, more precisely whenever $|z|\le R$ and $\operatorname{dist}(z,\{0,-1,\ldots\})\ge1/3$, we claim
+\[
+ G_n(z)\Gamma(z)=1+O(n^{-1+4a+o(1)}).                       \tag{6}
+\]
+Indeed the ratio relevant to the coefficient expansion, after multiplying by $\Gamma(z)$, is
+$n^{1-z}\Gamma(m+z)/\Gamma(m+1)=1+O((R+1)(s+i+R+1)/n)$ by the uniform right-half-plane Stirling formula. The absolute sum of the $b_i$ is at most $\exp(RH_h+O(R))$ and the absolute short-family sum at most $\exp(RT_h)$. The walk-collision cost is bounded by $O((R+R^2)h^2e^{RT_h}/n)$ by the marked-walk argument. Along with the relative assignment and normalization errors this bounds the combined terms by
+\[
+ O\left(n^{-1}\log^{16}n\ \exp(RT_h+RH_h+O(R))\right).
+\]
+Here $H_h=2\log\log n+O(1)$ and $T_h=H_h+O(1)$, giving (6). The discarded coefficients are exponentially small in $\log^2n$: their exponential moments at radius $e^{1/h}$ give $\exp(-\Omega(U/h))$; polynomial coefficient bounds for $(1-x)^{-z}$ and all normalizations together cost at most $\exp(O(R\log n+R\log(R+2)))=\exp(o(\log^2n))$. The bound on $|\Gamma(z)|$ here follows by the recurrence, shifting to the right by $\lceil R\rceil+2$; the excluded disks ensure that the denominator never vanishes. The recursive long-type error is absorbed with the same inflation. This proves (6).
+
+On the outer circle and the circles of radius $1/3$ about the nonpositive integers inside, (6) allows Rouch\'e comparison with $1/\Gamma(z)$. This proves the count and uniqueness, and real coefficients imply that the unique zero in each small disk is real. On $|z+k|\le1/3$ the function $Q_k(z)=(z+k)G_n(z)\Gamma(z)$ is analytic. On its boundary it differs from $z+k$ by $O(n^{-1+4a+o(1)})$ by (6). The maximum principle places the zero $o(1)$ from the center, and a Cauchy estimate gives $Q_k'=1+O(n^{-1+4a+o(1)})$ on the disk of radius $1/6$. By the real mean value theorem, including the possibility of exact equality with the center,
+\[
+ r_{n,k}+k=-(1+O(n^{-1+4a+o(1)}))
+ \frac{(-1)^k}{k!}(n/D_A)^{1+k}\frac{\per_{-k}(A)}{\per(A)}.       \tag{7}
+\]
+For $k\ge1$, $(-1)^n\per_{-k}(A)$ is the sum, over $k$-colorings, of the product of the principal block determinants. This is the coloring expansion with the sign identity $\operatorname{sgn}\pi=(-1)^{n-\kappa}$. Each row of each block has Euclidean norm at most $\sqrt{C/n}$. Hadamard's inequality and the lower permanent bound therefore show that the right-hand side of (7) has absolute value at most
+$\exp(-\tfrac12 n\log n+O_{C,\rho}(n\log\log n))$.
+The $k=0$ zero is exact by $\kappa\ge1$.
+
+For sharpness, take primes $p\equiv3\bmod4$, let $\chi$ be the quadratic character with $\chi(0)=0$, and put $W_{ij}=\chi(i-j)$, $A=J+\theta W/p$ for fixed $0<\theta<1$. The character matrix is skew-symmetric, annihilates the all-ones vector, and satisfies $WW^\top=pI-\mathbf1\mathbf1^\top$: the off-diagonal correlation is $-1$, since the ratio $(i-t)/(j-t)$ runs through the field minus $1$ as $t\ne j$ varies. The gap hypothesis is satisfied for large $p$, the minimum entry is at least $(1-\theta)/p$, and $\det A=(\theta/\sqrt p)^{p-1}$. Every principal submatrix has real symmetric part positive semidefinite, so its eigenvalues have nonnegative real parts and its determinant is nonnegative, by pairing complex conjugates. Therefore the $k$ monochromatic terms alone give $|\per_{-k}(A)|\ge k\det A$ without cancellation. Since $\per(A)\le1$ and the remaining factors in (7) change logarithms by only $o(p\log p)$, the lower bound has logarithm $-(1/2+o(1))p\log p$ uniformly in $1\le k\le q$. Infinitely many primes of the indicated class exist by the usual product-times-four-minus-one argument. This completes the proof of Theorem~\ref{thm:zeros}.
+
+\begin{thebibliography}{9}
+\bibitem{cyclefactors} M. Christoph, N. Dragani\'c, A. Gir\~ao, E. Hurley, L. Michel, and A. M\"uyesser, \emph{Cycle-factors of regular graphs via entropy}, \href{https://arxiv.org/abs/2507.19417v3}{arXiv:2507.19417v3}.
+\bibitem{DW} A. Divoux and S. Wang, \emph{The maximum number of Hamiltonian cycles in tournaments}, \href{https://arxiv.org/abs/2610.23755}{arXiv:2610.23755}.
+\bibitem{Muk} S. Mukherjee, \emph{Fixed points and cycle structure of random permutations}, \href{https://arxiv.org/abs/1509.04552}{arXiv:1509.04552}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

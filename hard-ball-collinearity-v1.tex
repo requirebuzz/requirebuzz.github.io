@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.16in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Conf}{\operatorname{Conf}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\title{Collinearity and the first transitions of hard-ball configuration spaces}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $K_r$ be the space of $n$ labelled, equal-radius hard balls in the unit ball of $\R^d$, with contact permitted. In every dimension $d\ge2$, if $r\le3/(2n+1)$ and $1/k<r\le1/(k-1)$, then $K_r$ is a strong deformation retract of the point configuration space with the locus of $k$ collinear points removed. This answers Alpert's deformation-retract question for disks and extends the radius range and dimension. We identify the first failure of this description for an infinite planar family, including the relative homology of the transition, and compute the universal covers at the high-collinearity stages in the plane.
+\end{abstract}
+
+\section{Statements}
+Write $F=\Conf_n(\operatorname{int} B^d)$ and let $\Delta_k$ be the set of configurations with at least $k$ distinct labelled points on a common affine line. Put $X_k=F\setminus\Delta_k$ and $X_{n+1}=F$. Set
+\[
+ \tau(x)=\min\left(\min_i(1-\lVert x_i\rVert),
+                    \min_{i<j}\frac{\lVert x_i-x_j\rVert}{2}\right),
+ \qquad K_r=\{\tau\ge r\}.
+\]
+\begin{theorem}[The collinearity range]\label{thm:range}
+For $d\ge2$ and $n\ge2$, if $0<r\le1/n$, then $K_r$ is a strong deformation retract of $F$. If
+\[
+ 2\le k\le n,\qquad 1/k<r\le1/(k-1),\qquad r\le3/(2n+1),
+\]
+then the natural inclusion $K_r\hookrightarrow X_k$ is a strong deformation retract.
+\end{theorem}
+A line segment joining the extreme centers of $k$ collinear balls has length at least $2r(k-1)$ and at most $2(1-r)$. This proves that the displayed inclusion is defined. Alpert \cite[Conjecture 16 and Questions 17 and 19]{alpert} asked for a deformation retraction in the planar range $r\le3/(2n+3)$, the corresponding description of the restriction kernel, and a dimension-independent extension of the planar balance theorem. The use of the natural inclusion gives the restriction-kernel assertion immediately. This result describes the inclusion throughout the stated range, not merely an abstract homotopy type.
+\begin{theorem}[First planar failure]\label{thm:sharp}
+Let $d=2$ and $n=3\ell+3$ with $\ell\ge1$. Put
+\[
+ R_*=\ell+1/\sqrt3,\qquad r_*=(2R_*+1)^{-1}.
+\]
+The description of Theorem~\ref{thm:range} persists up to and including $r_*$.
+For $r>r_*$ sufficiently close to $r_*$, the relative integral homology of $(X_{2\ell+3},K_r)$ is free of rank $n!/3$ in degrees $3\ell$ and $3\ell+1$, and vanishes elsewhere. In particular $3/2$ is the sharp leading constant in a uniform radius guarantee of the form $c/n$.
+\end{theorem}
+\begin{theorem}[Planar universal cover]\label{thm:cover}
+If $d=2$, $5\le k\le n$ and $2k\ge n+2$, then $\pi_1 X_k=P_n$, the pure braid group, and the universal cover of $X_k$ is homotopy equivalent to a wedge of countably infinitely many $(k-3)$-spheres. Its first nonzero homotopy group admits a $P_n$-invariant filtration with graded pieces
+\[
+ \bigoplus_{\substack{T\subseteq[n]\\ |T|=t}}
+ \Z[P_n/H_T]^{\oplus (t!/2)\binom{t-1}{k-1}},
+ \qquad k\le t\le n,
+\]
+where $H_T$ is the inverse image of the full-rotation subgroup under the forgetting homomorphism $P_n\to P_T$.
+\end{theorem}
+
+\section{Positive stresses}
+Scale the centers at a candidate radius by $1/(2r)$, so contact has length one and the centers lie in a ball of radius $R=(1/r-1)/2$. The gradients of all active distance and wall inequalities admit a common strictly increasing direction unless a nonzero nonnegative combination of them is zero. The latter alternative is a positive stress, written at vertices of positive contacts as
+\[
+ \sum_y c_{xy}(x-y)=b_xx .
+\]
+Here $c_{xy}=c_{yx}>0$ on the selected contacts and otherwise zero; $b_x\ge0$ is supported on the wall. This follows from finite-dimensional separation; factors from differentiating distances are absorbed into the coefficients. We discard vertices and edges not carrying stress. A nontrivial connected component must have a loaded wall point: otherwise the harmonic equation and the finite maximum principle make every point of the component coincide. A vertex with only a wall load cannot satisfy the equation.
+
+\begin{lemma}[Unit-contact blocks]\label{lem:block}
+Let $B$ be a maximal two-vertex-connected block of a stressed component, with $b$ vertices. Let $T$ consist of the wall-loaded vertices in $B$ and the vertices where outside components are attached. Then $B$ lies in $\conv T$, $0\in\conv T$, and $T$ is not collinear. For each $x\in T$ there are at least $R-|x|$ vertices outside $B$ reserved for $x$, disjointly for different $x$. Any three vertices of $B$ have Euclidean perimeter at most $b$.
+\end{lemma}
+\begin{proof}
+An outside component can meet $B$ at only one vertex: a path outside $B$ between two distinct vertices would enlarge the block by an ear. An outside component with no wall load is impossible by the maximum principle with the attaching vertex as its only boundary value. A path to an outside wall point accounts for at least $R-|x|$ outside vertices, by unit edge lengths. Interior vertices of $B$ off $T$ are harmonic, so $B\subset\conv T$.
+
+Sum $x\wedge$ (the force balance at $x$) over the vertices of any outside component. Internal forces cancel in pairs and wall forces give zero. The force received by its attachment $x$ in $B$ is therefore parallel to $x$ if $x\ne0$. If $0\notin\conv T$, a linear functional $L$ is positive on $B$. For each $x\in B$, the forces in $B$ give $\sum_y c_{xy}(x-y)=\beta_xx$, allowing a signed $\beta_x$. Applying $L$ shows that $x/L(x)$ is a weighted average of $y/L(y)$ with positive weights proportional to $c_{xy}L(y)$. All the normalized points therefore coincide. A unit-contact graph of distinct points on a line has no cycle. This is impossible for a block, and also shows that $T$ cannot be collinear.
+
+Two vertices lie on a common simple cycle, so their distance is at most $b/2$. Given three, there is either a cycle containing all three or a theta graph whose three branches contain the respective vertices. Indeed, start with a cycle through two vertices and use two internally disjoint paths from the third to the cycle with distinct endpoints. If one arc of the cycle between the attachments contains both initial vertices, use it and the two paths to obtain a cycle through all three. Otherwise the arcs and the path through the third yield the required theta graph (a specified vertex can be at a branch endpoint). This is the two-path form of Menger's theorem.
+
+The cycle case gives the perimeter bound directly. In the theta case let the branch lengths be $a_i$ and the specified positions along them be $a_i/2+e_i$, measured from the same branching vertex. The two paths through the branching vertices bound distance $ij$ above by $(a_i+a_j)/2-|e_i+e_j|$. The branch lengths sum to at most $b+1$. These three distance bounds are integers (each is the shorter of two integral path lengths), so their sum is at most $b$ if any $e_i\ne0$: then some $e_i+e_j$ is nonzero and the sum falls strictly below $b+1$. For all $e_i=0$, let $M$ be the midpoint of the branching vertices, which are at least unit distance apart. The midpoint identity gives $2|P_i-M|\le\sqrt{a_i^2-1}$. If the triangle is nondegenerate, write its angles as $\theta_i$ and let $u_i$ be the sum of the two inward-to-$P_i$ edge unit directions. Its perimeter is
+\[
+ \sum_i u_i\cdot(P_i-M)
+ \le\sum_i \cos(\theta_i/2)\sqrt{a_i^2-1}
+ \le\sum_i(a_i-\sin(\theta_i/2))\le b.
+\]
+The middle inequality is Cauchy--Schwarz with vectors $(\sqrt{a_i^2-1},1)$ and $(\cos(\theta_i/2),\sin(\theta_i/2))$; the last uses $\sin s\ge 2s/\pi$ on $[0,\pi/2]$. In the degenerate case twice the diameter bounds the perimeter.
+\end{proof}
+
+\begin{lemma}[Non-diameter stress bound]\label{lem:stress}
+If a stressed component is not a straight diameter chain, the total number of centers is at least $3R+1$. In particular, if $R>(n-1)/3$, the whole stress is supported on one diameter chain (when a stress exists).
+\end{lemma}
+\begin{proof}
+For a bridge, summing torque on one side shows both endpoints and the origin are collinear. In a tree all nonzero vertices therefore continue in the same radial line along every incident edge. Its leaves must be wall points. A tree cannot have a loaded wall vertex of degree two because its only possible interior radial unit neighbor is unique. Thus it is a straight diameter chain, or contains the origin and at least three disjoint radial arms of length $R$; the latter requires $1+3R$ points. Two diameter chains require $2(2R+1)>3R+1$ points.
+
+Now suppose a stressed component contains a block $B$. If three points of $T$ have the origin in their triangle, the sum of the distances from the triangle vertices is a convex function of the variable point. Its value at zero is at most the maximum at a vertex, at most the perimeter minus one. All assertions remain true for a degenerate triangle. Lemma~\ref{lem:block} and the three disjoint outside-path counts give $n\ge3R+1$.
+
+Assume instead $n<3R+1$ and no triangle of $T$ contains zero. Then $|T|\ge4$ and every $T$ point is nonzero. Choose $x$ of maximum norm, and $y$ with $x\cdot y\le0$; take $z$ of maximum norm among the remaining points. If $Z$ is a $T$-valued random point with mean zero, the perimeter bound and Jensen give
+\[
+ b\ge |x-y|+\mathbb E|x-Z|+\mathbb E|y-Z|
+ \ge |x-y|+|x|+|y|>2|x|+|y|.
+\]
+Thus $b>|x|+|y|+|z|$, and after reserving outside vertices for $x,y,z$ there are fewer than one left. All other $T$ points are wall points, and maximality forces $x,z$ to lie on the wall too.
+
+If all $T$ points lie on the wall, take independent mean-zero samples $X,Y,Z$ from $T$. By the perimeter bound, $\mathbb E|X-Y|\le b/3$. Distances are bounded by the largest graph distance, at most $\lfloor b/2\rfloor$. Thus
+\[
+  2R^2=\mathbb E|X-Y|^2\le \lfloor b/2\rfloor b/3.
+\]
+This contradicts $R>(b-1)/3$ for $b\ge8$ and for odd $b\ge5$ (by squaring and comparing integers). For $b=4,6$, the same contradiction follows if all wall-pair graph distances are at most $b/2-1$. Otherwise two wall points at graph distance $b/2$ lie on a common cycle, whose two arcs both have length at least $b/2$; the cycle contains every vertex of $B$. Keep only wall points in its polygonal order. The resulting closed polygon has length at most $b$ and at least $4R$: for a random hyperplane through the origin, the signs along the cyclic sequence change at least twice almost surely, and a pair with center angle $\theta$ is separated with probability $\theta/\pi$, at most its chord length divided by $2R$. Since $4R>b$, this is again impossible.
+
+If just $y$ is interior, all pairs of wall points have positive dot product. Indeed a wall pair with nonpositive dot product, together with a third wall point, would by the preceding Jensen estimate use up the vertex budget, leaving no outside vertex for $y$. Let $s=|y|$ and $\delta$ be the diameter of the wall points. The unit vector $-y/s$ is a normalized convex combination of the wall directions, and has inner product at least $c_0=1-\delta^2/(2R^2)>0$ with every wall direction. The diameter pair of wall points with $y$ gives
+\[
+ b\ge\delta+2\sqrt{R^2+s^2+2Rsc_0}.
+\]
+Here $R>4/3$ since $n\ge b+1\ge5$. The right side exceeds $2R+s+1$: when $\delta\le R$ its excess over $2R+s$ is at least $\delta+s(1-\delta^2/R^2)>1$; when $R\le\delta\le 1.1R$ the same lower estimate is at least $0.89R>1$; when $\delta\ge1.1R$ use $2\sqrt{R^2+s^2}-s\ge\sqrt3 R$. The outside path at $y$ gives $n\ge b+R-s>3R+1$, a contradiction.
+\end{proof}
+
+\section{Crossing a diameter-chain level}
+\begin{lemma}[Fixed obstacle chain]\label{lem:fixed}
+Fix a unit-spaced diameter chain in a ball of radius $R$. For $p<R$ additional free centers separated from one another and from the fixed centers by at least one, every active inequality involving a free center can be made strict simultaneously by a velocity of free centers alone. One may add an active lower bound $h\le1$ on the distance to the axis. The same assertion holds without the fixed centers if mutual and axis distance bounds are both $t$ with $0<t\le1$.
+\end{lemma}
+\begin{proof}
+Free centers cannot be on the axis in the fixed-chain problem, since every point of the diameter is within $1/2$ of a fixed center. If the velocities do not exist, separate the gradients as above. Positive stresses involving a fixed center or the axis have an anchor on the axis, using the perpendicular foot for the latter. Consider a connected free-center component. If it has no wall load, the maximum principle forces its centers into the convex hull of its anchors, or makes them all coincide if there are no anchors (a lone free point with no stress is omitted). If there is a loaded wall point $w$, every free center and anchor of the component is within path distance $p<R$ of $w$ along unit-or-shorter edges. Hence $w\cdot x>0$ for every one of them. Normalize as in Lemma~\ref{lem:block} using $L(x)=w\cdot x$. The finite maximum principle with anchors makes the normalized free coordinates lie on the normalized axis, hence the original free coordinates lie on the axis. If there are no anchors, all free points lie on the same ray and summing the nonzero wall forces gives a contradiction. In the last variant the positive bound $t$ ensures all free points avoid the axis, and all remaining arguments are unchanged.
+\end{proof}
+
+On a positive compact band of values of $\tau$, the active wall terms are smooth: $x_i=0$ cannot be an active wall point for $n\ge2$. Where there is no stress, local strict increase directions extend to a smooth field by a partition of unity, and compactness bounds the increase away from zero on closed bands of regular values. Stopping the field on first hitting a regular upper level produces a strong deformation retraction; the hitting time is continuous by the positive local lower bound for the rate of change. The same statement applies to an open lower level, using compactness above each positive initial value. At a closed critical upper endpoint $c$, triangulate $\tau$ on a positive compact band as a piecewise-linear function, compatibly with any prescribed finite list of semialgebraic subspaces \cite[Theorems 1.10--1.11]{coste}. Subdivide along level $c$ and choose $\epsilon>0$ so that no vertex value lies in $(c-\epsilon,c)$. On $\{\tau>c-\epsilon\}$ discard the barycentric coordinates of vertices of value less than $c$ and renormalize the others. The straight interpolation in each simplex stays above the lower level and agrees on all faces. It is a strong deformation retraction to $K_c$. This argument does not assert that configurations just above a critical value have the topology of $K_c$.
+
+For an integer $m$ with $c=1/m$ strictly below the final radius, the non-diameter bound gives $(m-1)/2>(n-1)/3$, so $p=n-m<(m-1)/2$. In $X_{m+1}$ the stratum $D=\Delta_m\cap X_{m+1}$ is a disjoint union of closed smooth submanifolds of codimension $(m-2)(d-1)$, distinguished by the labels and their order up to reversal. Indeed two distinct $m$-subsets share at least two labels in the range in use, and their lines, if both collinear, must coincide. The assertion is immediate for $m=n$. The nonempty set of critical configurations at $c$ is $C=K_c\cap D$: the length and wall inequalities on the $m$ collinear centers force equality and a unit-spaced diameter chain after scaling. By Lemma~\ref{lem:stress} and compactness no other critical level occurs in a sufficiently small band about $c$. For $a<c<b$ sufficiently close, with $a>1/(m+1)$, put $Y=\{\tau>a\}\subset X_{m+1}$.
+
+Near $C$ use the endpoint direction $e$ of the chain, and write the $m$ ordered centers as $x_i=s_i e+B+z_i$, with $B,z_i\perp e$, $z_1=z_m=0$, and $g_i=s_{i+1}-s_i>0$. Here $s_1<0<s_m$. Set the transverse velocities equal to $-B+z_i$ and choose axial velocities $v_i$ by
+\[
+ s_1v_1=s_mv_m=|B|^2-\lambda,\qquad
+ g_i(v_{i+1}-v_i)=\lambda-|z_{i+1}-z_i|^2,
+\]
+where
+\[
+ \lambda=
+ \frac{(1/s_m-1/s_1)|B|^2+\sum_i|z_{i+1}-z_i|^2/g_i}
+      {1/s_m-1/s_1+\sum_i1/g_i}.
+\]
+The system is compatible by summation. For each adjacent chain contact and each chain-end wall constraint, the derivatives of the corresponding half squared distance or negative half squared radius are exactly $\lambda$. The other chain constraints are inactive near $C$. On $C$ the chain velocity is zero, so Lemma~\ref{lem:fixed} supplies the free-center components, with strict inequalities on their active constraints. Use local extensions and a partition of unity, keeping the chain component fixed in this neighborhood. The resulting field keeps $e$ constant and satisfies $\dot z_i=z_i$. It is tangent to $D$ and strictly increases $\tau$ off $D$.
+
+For $m<n$, compactness puts all of $Y\cap D$ in the region near $C$ where the chain field is used, upon increasing $a$ toward $c$. Glue there to a regular increasing field away from $C$, without using the latter on a still smaller neighborhood of $C$. A trajectory starting outside $D$ cannot meet $D$ in finite time by uniqueness. If it never reaches $b$, its accumulation points lie in the non-strict-increase locus contained in the chain neighborhood of $D$. Indeed, a strict lower rate on a neighborhood of a putative accumulation point outside that locus, together with bounded velocities on a compact band, would force a fixed increase on infinitely many visits. Near the accumulation set the chain field is unmodified, so nonzero $(z_i)$ grows exponentially, a contradiction. This proves that $Y\setminus D$ retracts onto $K_b$ by first arrival.
+
+For $m=n\ge3$, one may instead take $Y=F$. On $D\setminus C$ interpolate in the chain coordinates toward the centered equally spaced chain: take $\dot s_i=s_i^*-s_i$, $\dot B=-B$, $\dot z_i=0$, $\dot e=0$. At a collinear point with $\tau<c$ each active distance strictly increases (its spacing tends to $2c$), and each active wall constraint strictly increases by convexity of the norm and the smaller target norm. Extend these directions to the neighborhood on which they remain strictly increasing. Use them together with the local field, choosing the coefficient $\chi$ of the local field to be one near $C$; other regular fields may be used only on open sets off $D$. A locally finite subordinate partition can be chosen with each such off-$D$ support closed in $F$ and disjoint from $D$. The zero-increase locus is on $D$ where $\chi=1$. Compactness of a positive band and local finiteness give a neighborhood of the accumulation set on which no off-$D$ field is used and $\chi>1/2$. There $\dot z_i=\chi z_i$, again impossible along a trajectory with a bounded nonzero $z$ that never reaches $b$. The same first-arrival retraction follows. When $n=2$ the upper stage has empty source and target.
+
+For the auxiliary stratum comparison, triangulating the restriction of $\tau$ to the compact set $D$ above a positive lower level gives a retraction $Y\cap D\to C$, since the maximum of $\tau|_D$ is $c$. To see that $C\hookrightarrow D$ is a homotopy equivalence, enlarge the ambient ball to all of $\R^d$; a continuous common radial shrink to the ball gives a homotopy inverse to enlargement, preserving all collinearity conditions. In a fixed label order, $D$ over $e\in S^{d-1}$ is described by a perpendicular offset $B$, ordered axial coordinates, and the axis-avoiding configuration of the remaining $p$ points after subtracting $B$. The offset and axial coordinates have convex fibers and contract to their standard values. These descriptions are locally trivial over $S^{d-1}$ by orthogonal rotations.
+
+In the fiber at fixed $e$, let $E$ be the free configurations in the rescaled radius-$(m-1)/2$ ball, avoiding the fixed chain by distance at least one and mutually separated by at least one. Let $P_t$ impose instead the mutual and axis distances at least $t$. Thus $P_1\subset E$. Increasing the axis distance threshold from $0$ to $1$ in $E$ keeps all constraints feasible, by Lemma~\ref{lem:fixed}: on the total compact feasible set choose local velocities strict on the active constraints and amplify them to move the threshold with unit derivative, then patch. A trajectory cannot cross a feasible boundary where every active derivative is positive. The same construction started at parameter $h_0$ and ended at 1, for $0\le h_0\le1$, gives a homotopy inside $P_1$ from the terminal map restricted to $P_1$ to the identity. Indeed, the starting point is feasible at every $h_0$, the terminal point is in $P_1$, and at $h_0=1$ the trajectory has zero duration. Hence $P_1\hookrightarrow E$ is an equivalence. Starting the analogous construction for $P_t$ at the smaller of 1 and the actual minimum of the two distances proves that $P_1$ includes equivalently in the bounded axis-avoiding configurations; use locally finite parameter neighborhoods for $t>0$. The whole-space version follows by a positive radial shrink. Fields may be averaged over rotations fixing the axis by convexity of the strict inequalities. The constructions thus work fiberwise. In particular both $P_1\hookrightarrow E$ and $P_1\hookrightarrow$ the whole-space fiber are equivalences, proving the assertion for $C$. The case $p=0$ simply uses a one-point free fiber.
+
+We use the following complement principle. If $Y\subset X$ is an open inclusion of manifolds, $D\subset X$ is a closed smooth submanifold of codimension at least three, and both $Y\hookrightarrow X$ and $Y\cap D\hookrightarrow D$ are homotopy equivalences, then $Y\setminus D\hookrightarrow X\setminus D$ is one too. Relative general position preserves $\pi_0,\pi_1$ under removal in this codimension. Pass to the universal cover component by component; the restrictions of the pulled-back coverings over $D$ still give homotopy equivalences by covering-space classification and Whitehead's theorem. The relative homology of each complement pair is, by excision and the Thom isomorphism, the homology of the lifted $D$ shifted by codimension with the normal orientation local system. These isomorphisms are natural for the open restriction. The long exact sequences of the pairs give homology equivalence on the simply connected complement covers, and Whitehead gives the result downstairs.
+
+The induction now starts with the $m=n$ crossing. Before the first level $1/n$, a stress would have to contain a diameter chain of $n+1$ or more points, which is impossible (the non-diameter case is excluded by Lemma~\ref{lem:stress}). For $m<n$, the previous stage and the regular band give $Y\simeq X_{m+1}$ through the inclusion. The stratum comparison gives $Y\cap D\simeq D$ through the inclusion. For $m<n$ and $1/m<r\le3/(2n+1)$ one has $m\ge5$, and the codimension is at least three. The complement principle followed by first arrival gives $K_b\simeq X_m$. The regular-band or closed-endpoint steps interpolate to the target $r$. Finally $K_r$ is a closed semialgebraic subspace of $X_k$ (or $F$ in the initial range); compatibly triangulating a compact neighborhood makes it a neighborhood deformation retract and its inclusion a cofibration. A cofibration which is a homotopy equivalence is a strong deformation retract \cite[Corollary 0.20]{hatcher}. This proves Theorem~\ref{thm:range}.
+
+\section{Sharpness in the plane}
+We give the extra argument needed to cross the general bound for $n=3\ell+3$. A planar contact graph has no edge crossings: on each crossing unit edge choose an endpoint at distance at most $1/2$ from the crossing; the endpoints from the two edges are then strictly less than one apart. A two-connected planar block has a simple outer boundary cycle through every extreme point. Triangulating the convex hull, choose extreme vertices $X,Y,Z$ whose triangle contains the origin. Write $r_i=|X_i|$, $P$ for the perimeter, and $k_{ij}$ for the lengths of the three successive outer arcs. These extreme points belong to $T$. Convexity gives $\sum_i r_i\le P-\min_{i<j}|X_i-X_j|\le P-1$.
+
+Suppose $R\ge R_*$. The branched-tree case is impossible, because it needs integral $R\ge\ell+1$ and then at least $3\ell+4$ centers. In a block, the preceding convexity inequality and outside paths imply $R\le\ell+2/3$. Write $R=\ell+t$, $1/\sqrt3\le t\le2/3$. Let $L_i$ be the shortest lengths of outside paths to wall loads from the three extreme vertices, taking length zero at a wall load. The four terms on the right of
+\[
+ 2-3t=(n-b-\sum_i L_i)
+       +\sum_i(L_i+r_i-R)+(b-P)+(P-\sum_i r_i-1)
+\]
+are nonnegative. Since $2-3t<1$, the first term vanishes. All outside vertices are on the three paths. There can be no shortcuts within a path, edges between paths at different attachment points, or intermediate loaded wall vertices; any of these would contradict shortestness or the attachment property. Force balance from the wall end shows each path is a straight radial chain ending at its extreme vertex, and $r_i=R-L_i$. Alternatively $L_i\le\ell$ follows already from $L_i+r_i-R\ge1-t>2-3t$ if $L_i\ge\ell+1$. Put $q_i=\ell-L_i\ge0$, so $r_i=t+q_i$ and $b=3+\sum_iq_i$. Since $P\le\sum_{ij}k_{ij}\le b$ and $b-P<1$, the arc lengths sum to $b$. Also
+\[
+ |X_i-X_j|\le k_{ij}\le |X_i-X_j|+(b-P)
+           \le q_i+q_j+2-t,
+\]
+so $k_{ij}\le q_i+q_j+1$. The shortest triangle edge has length at most $1+(2-3t)$, since $P-\sum r_i$ is at least the shortest triangle edge. Its corresponding arc has length at most $1+2(2-3t)<2$, hence is one edge. Label its endpoints $X,Y$. They cannot lie on the same ray from zero; thus $|r_X-r_Y|<1$ and $q_X=q_Y=v$. Put $q_Z=w$. The segment from $Z$ to the opposite side through the origin gives some $Q\in XY$ with
+\[
+ w+t+\sqrt{(v+t)^2-1/4}\le |Z-Q|
+       \le\max(k_{XZ},k_{YZ})\le v+w+1.
+\]
+If $v\ge1$, the expression $t+\sqrt{(v+t)^2-1/4}-v$ is increasing in both variables and already exceeds one at $v=1,t=1/\sqrt3$. Hence $v=0$. With $v=0$, use the projection on the $Z$ direction: if one chord has length at most $w$, then its dot product with the unit vector $Z/|Z|$ is at least $t+w-w=t$, forcing that endpoint's radius-$t$ vector to coincide in direction with $Z$. This is impossible for the same nondegenerate triangle reason as above. Thus both arcs are at least $w+1$. They sum to $w+2$, so $w=0$. The block is the equilateral unit triangle, all three radii equal $t=1/\sqrt3$, and its three arms have length $\ell$. Conversely that configuration has a positive stress: arm and wall force magnitudes can be taken as 1 and triangle-edge magnitudes as $1/\sqrt3$. There are no other contacts.
+
+Thus no non-diameter stress occurs for $R>R_*$ and the only one at $R_*$ is the described configuration up to rotation and labelling (reflection gives no new unlabelled configuration). The same chain-crossing proof extends to this radius: the last chain has $m=2\ell+3$ and $p=\ell<\ell+1=(m-1)/2$; endpoint closure is handled by triangulation.
+
+At radius $c=r_*$ the critical locus $S$ consists of $n!/3$ circles: the threefold rotational symmetry acts freely on the labellings, and the orientation of a specified labelled triangle vertex fixes a slice. Scale to unit contacts with center-ball radius $R_*$. The active functions for $\tau/(2c)$ are contact half-lengths and wall differences $R_*+1/2-|x|$, all with value $1/2$. There are $N=3\ell+6$ functions. The linear relation of their differentials is one-dimensional and positive: along each arm the forces are all equal, and taking tangential components at each triangle vertex forces all triangle-edge forces equal and hence all three arm forces equal. Rescale the coefficients to sum to one and denote them $\lambda_\alpha$. If $f_\alpha$ are the active functions, put
+\[
+ h=\sum_\alpha\lambda_\alpha f_\alpha,\qquad
+ u_\alpha=f_\alpha-h,\qquad \sum_\alpha\lambda_\alpha u_\alpha=0 .
+\]
+At the critical point $dh=0$ and $du$ is onto the displayed hyperplane. After removing rotation choose coordinates $(z,u)$, with $\dim z=3\ell$. The minimum of the active functions is exactly $h(z,u)+\min_\alpha u_\alpha$. On the hyperplane, $\min u_\alpha\le-\eta|u|$ for some $\eta>0$, by compactness of its unit sphere and strict positivity of the $\lambda_\alpha$. On a small product neighborhood $|\partial_u h|\le\eta/2$, so contraction of $u$ towards zero increases the minimum.
+
+Tangent vectors to $u=0$ at the critical point fix every contact to first order. The triangle is infinitesimally rigid. Radial velocities along each arm are constant and zero at the wall, and the radial equations in two independent directions eliminate translation of the triangle. Rotation is removed by the slice. The remaining coordinates are arm tangential velocities $v_{ij}$, $1\le i\le3$, $1\le j\le\ell$, with $v_{i0}=0$. The Hessian of $h|_{u=0}$ is a positive scalar multiple of
+\[
+ \sum_{i=1}^3\left(
+ \sum_{j=1}^{\ell}(v_{ij}-v_{i,j-1})^2
+ -\frac{v_{i\ell}^2}{R_*}\right).
+\]
+Indeed the second variation of an active edge length on transverse velocities is the squared transverse difference divided by the contact length, and the negative wall norm has second variation $-v_{i\ell}^2/R_*$; force magnitudes are equal along the arms. Since $\ell<R_*$, Cauchy--Schwarz makes this form positive definite. Thus in a suitable product neighborhood $u=0$ has $h\ge1/2$ with equality only at $z=0$, while $z=0$ meets the superlevel only at $u=0$. Contraction in the $u$ variable identifies the local pair $(K_c,K_c\setminus S)$, up to homotopy, with the circle times a $3\ell$-ball relative to its punctured ball.
+
+There are no other nearby critical points: if $u\ne0$ the contraction direction increases the minimum, and at $u=0$, $z\ne0$ use the nondegenerate minimum on that slice. On a compact positive band the stressed locus is closed (normalize nonnegative relation coefficients to lie in the unit simplex). Hence there is a critical-value-free band immediately above $c$. First arrival retracts $K_c\setminus S$ onto $K_r$ for $r$ in that band: from a regular point at level $c$ first enter $\{\tau>c\}$, then use compactness above its positive level. Relative homology and excision in disjoint product neighborhoods of the circles now give a copy of $\Z$ in each of degrees $3\ell,3\ell+1$ per circle. Since $K_c\hookrightarrow X_{2\ell+3}$ is an equivalence and the collinearity index does not change across $c$, the relative groups are those of Theorem~\ref{thm:sharp}. Finally $nr_*\to3/2$.
+
+\section{Universal covers in the plane}
+We may enlarge the disk to $\mathbb C$ by the common scaling equivalence. Forgetting labels gives locally trivial configuration bundles: move the retained points by local translations cut off in disjoint disks. Forgetting one label at a time gives punctured-plane fibers, so induction and the homotopy exact sequence show that $F$ and the corresponding punctured-plane configuration spaces are aspherical. Thus the universal cover $M$ of $F$ is contractible.
+
+Let $D_T$ be the set where all points labelled by $T$ are collinear, allowing other points on that line. It is a closed smooth submanifold. The forgetting bundle over the $T$ labels restricts to this locus. For a given order up to reversal, the base is a circle times a contractible space; the circle maps to the full rotation in $P_T$, which has infinite order by the winding number of any pair. The comparison of the exact sequences for the restricted and unrestricted bundles shows that each component of $D_T$ is aspherical and has fundamental group embedding in $P_n$ with image $H_T$. Therefore its inverse image in $M$ consists of contractible orientable manifolds of dimension $2n-|T|+2$ indexed by $P_n/H_T$. There are $|T|!/2$ choices of order. The order orientation on the base (using a fixed representative of the reversal class) and the fiber orientation give an orientation pulled back under the covering, so the deck action preserves it. The compactly supported cohomology of the inverse image is concentrated in its top degree and is the indicated sum of permutation modules in that degree.
+
+Let $A\subset M$ be the union of lifted $D_I$ for the $k$-element label sets. Since any two such sets share at least two labels, every finite nonempty intersection is the lift of $D_T$ for their union $T$. Use a locally finite triangulation compatible with this finite family of semialgebraic subspaces and lift it to $M$. For instance, make a compact semialgebraic triangulation after a semialgebraic embedding into a bounded region, compatible with the boundary and all closures, and take a locally finite subdivision of the open complement of the boundary. The finite-family augmented Cech double complex of compactly supported cellular cochains computes $H_c^*(A)$: for each simplex, the augmented horizontal complex on the indices containing it is that of a simplex and is exact. All cochains have finite support since the triangulation is locally finite and compact subsets meet only finitely many simplices.
+
+Taking vertical cohomology first, for fixed $t=|T|$ only $q=2n-t+2$ occurs. On this row restrictions that enlarge $T$ vanish, and those retaining $T$ are identities on the indicated coefficient module. With $T$ fixed the horizontal complex is the cochain complex of the simplex on its $k$-subsets relative to the subcomplex of families whose union is not $T$. For $t=k$ this contributes once at degree zero. For $t>k$, the subcomplex is covered by the simplices of families missing one specified label. Their nerve is the $(t-k-1)$-skeleton of a simplex on $t$ vertices, because an intersection indexed by $j$ missed labels is nonempty exactly when $t-j\ge k$. Its reduced cohomology is free of rank $\binom{t-1}{k-1}$ in degree $t-k-1$, by the exact augmented simplicial chain complex of the full simplex. The relative horizontal term is therefore in degree $p=t-k$. Every surviving term has total degree $2n-k+2$, so no higher differential remains. The graded compactly supported cohomology is the displayed collection of permutation modules.
+
+Poincare duality and the compact-support sequence for $A\subset M$ give
+\[
+ \widetilde H_j(M\setminus A;\Z)\cong H_c^{2n-j-1}(A;\Z).
+\]
+In degree zero this is the reduced version (the map on top compactly supported cohomology accounts for the component of $M$); the top-dimensional homology vanishes by noncompactness. Thus homology is concentrated in degree $k-3$ and is free and countably generated; the $T=[n]$ summand already has infinite rank since the difference of two pair winding numbers kills the full rotation and surjects to $\Z$. Relative general position for each of finitely many smooth submanifolds of codimension at least $k-2$ shows that $M\setminus A$ is simply connected and $(k-4)$-connected. This is the universal cover of $X_k$. Represent a basis of its first nonzero homology by spheres using Hurewicz, and apply the simply connected homology version of Whitehead's theorem to the map from their wedge. The module filtration comes from the double complex (with left cohomology action $(g^{-1})^*$). This proves Theorem~\ref{thm:cover}.
+
+\begin{thebibliography}{9}
+\bibitem{alpert} H. Alpert, \emph{Restricting cohomology classes to disk and segment configuration spaces}, arXiv:1608.06612v1 (2016), \url{https://arxiv.org/abs/1608.06612}.
+\bibitem{bbk} Y. Baryshnikov, P. Bubenik, and M. Kahle, Min-type Morse theory for configuration spaces of hard spheres, \emph{International Mathematics Research Notices} 2014 (2014), 2577--2592, \href{https://doi.org/10.1093/imrn/rnt012}{doi:10.1093/imrn/rnt012}.
+\bibitem{coste} M. Coste, \emph{Real Algebraic Sets}, ICTP lecture notes (2005), \url{https://indico.ictp.it/event/a04204/session/10/contribution/7/material/0/0.pdf}.
+\bibitem{hatcher} A. Hatcher, \emph{Algebraic Topology}, Cambridge University Press (2002), \url{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}.
+\bibitem{ramsey} P. Ramsey, \emph{Thick braids and other non-trivial homotopy in configuration spaces of hard discs}, arXiv:2311.16776v3, \url{https://arxiv.org/abs/2311.16776}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT.
+\end{document}
+

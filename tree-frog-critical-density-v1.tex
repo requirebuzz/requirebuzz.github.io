@@ -1,0 +1,473 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{lmodern,amsmath,amsthm,amsfonts,amssymb}
+\usepackage{xcolor,fancyhdr,hyperref}
+\definecolor{ink}{RGB}{22,60,78}
+\definecolor{pine}{RGB}{0,103,96}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=pine,urlcolor=pine,
+pdftitle={The critical density of the frog model on high-degree trees},pdfauthor={requirebuzz}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Probability \quad / \quad Interacting particle systems}
+\fancyhead[R]{\small\sffamily\color{ink}Tree frogs}
+\fancyfoot[L]{\small\sffamily\color{ink}The critical density of tree frogs}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.15em}\setlength{\parskip}{2pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\law}{\mathcal L}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\renewcommand{\theequation}{\arabic{equation}}
+\allowdisplaybreaks[2]\emergencystretch=2em
+\begin{document}
+\thispagestyle{fancy}
+\begin{flushleft}
+
+{\color{ink}\Large\bfseries The critical density of the frog model\\[3pt] on high-degree trees}\\[7pt]
+{\large Second-order asymptotics and the transition in finite height}\\[7pt]
+{\normalsize requirebuzz}
+\end{flushleft}
+\begin{abstract}
+For independent Poisson sleeping populations on the rooted $d$-ary tree, we obtain
+$\mu_c(d)=d/e-1/[2e(e-1)]+o(1)$.
+For more general concentrated populations we find a correction depending on their variance. A sequential exploration of a branch separates first calls to the children from subsequent calls. The latter contribute at exactly the order of the finite-size correction to the number of distinct children reached. The resulting scalar recursion gives an explicit height profile on the scale $\sqrt d$. In the transient regime at fixed additive distance from the transition, the return count at the root has the same rescaled tail and mean as the size of a specified vertex's component in the critical Erd\H{o}s--R\'enyi graph.
+\end{abstract}
+
+\section{Model and results}
+The root has $d$ children and starts with one active frog and no sleepers. Each other vertex has $d$ children and an independent copy of a nonnegative integer $N_d$ of sleeping frogs. First visit wakes all sleepers. All active frogs perform independent simple random walks, independent of the initial counts. Throughout, returns to the root count visits with multiplicity, excluding time zero. Recurrence means infinitely many returns almost surely, transience finitely many almost surely.
+
+Put
+\[
+ a=e^{-1},\qquad q=1-a,\qquad
+ C(v)=-\frac{a^2}{2q}+\frac{a(v-a)}{2q^2}.
+\]
+Suppose that as $d\to\infty$ (possibly along a subsequence), for fixed $c\in\mathbb R$, $v\ge0$ and some $\rho>0$,
+\begin{equation}\label{hyp}
+ \mu=\E N_d=ad+c+o(1),\quad
+ \frac{\Var N_d}{d}\longrightarrow v,\quad
+ \sup_d\E\exp\left(\rho\frac{|N_d-\mu|}{\sqrt d}\right)<\infty.
+\end{equation}
+
+\begin{thm}\label{main}
+For all sufficiently large $d$, the model is transient if $c<C(v)$ and recurrent if $c>C(v)$. In particular for Poisson counts,
+\begin{equation}\label{poisson}
+ \boxed{\displaystyle \mu_c(d)=\frac d e-\frac1{2e(e-1)}+o(1).}
+\end{equation}
+Here either the infimum of means giving positive recurrence-event probability or the infimum giving probability one has this expansion.
+\end{thm}
+
+Indeed Poisson counts satisfy \eqref{hyp} with $v=a$ by their exponential formula. Monotone coupling and the theorem at $C(a)\pm\eps$ imply \eqref{poisson}. No assertion about the law at the exact threshold is needed. For deterministic counts the corresponding offset is $C(0)$, subject to integer rounding and a strict gap from the offset.
+
+Consider a branch rooted at $x$ with a parent sink. On entry place one ordinary walker at $x$, wake its sleepers, and count exits to the sink, removing each exiting walker. Kill steps below generation $h$ measured from $x$. Write $M_h$ for the expected exit count in this unmodified model and $M_\infty=\lim_h M_h$. The monotonicity follows by preassigning paths.
+
+\begin{thm}\label{profile}
+Let $B=c-C(v)$, $b=a/2$, and put $L=\pi q/\sqrt{bB}$ if $B>0$, $L=\infty$ otherwise. For $0<t<L$,
+\begin{equation}\label{profileeq}
+ \sqrt d\,(M_{\lfloor t\sqrt d\rfloor}-1)\ \longrightarrow\ 
+ \begin{cases}
+ -\sqrt{B/b}\cot(t\sqrt{bB}/q),& B>0,\\
+ -q/(bt),& B=0,\\
+ -\sqrt{-B/b}\coth(t\sqrt{-bB}/q),& B<0.
+ \end{cases}
+\end{equation}
+For $B>0$ and any fixed $0<\delta\le 1/20$, the first height with $M_h\ge1+\delta$, divided by $\sqrt d$, tends to $L$. For $B<0$ we have
+$\sqrt d\,(M_\infty-1)\to-\sqrt{-B/b}$.
+\end{thm}
+
+\begin{thm}\label{root}
+For $B<0$, let $R_o$ be the number of returns to the actual root. Then
+$\E R_o=\Theta(d^{1/3})$ and $1+R_o$ converges in law to the total progeny of a critical Poisson Galton--Watson process started from one individual.
+\end{thm}
+
+\paragraph{Context.}
+Hoffman, Johnson and Junge \cite{phase} obtained a transition for Poisson populations. Johnson and Junge \cite[Theorem 1]{degree} proved $0.24d\le\mu_c(d)\le2.28d$ for all sufficiently large $d$. Their star recursion, the non-backtracking comparison of \cite[Proposition 7]{tree}, and the generating function order in \cite[Theorem 3 and Remark 22]{order} inform the last part of the argument. See also \cite[Lemma 12]{combustion} for activation sets on a Poisson star. We include the comparisons we need. The finite-degree calculations for one sleeper in \cite{mt} concern a different limit. The general idea of exposing fresh boundary contacts in sequence also occurs in \cite{diskin,monch}. We use no percolation estimate or computer certificate.
+
+\paragraph{Outline.}
+At a fixed point with mean response $m$, the leading balance is $\mu/d=me^{-m}$, whose maximum at one gives the first term. An accuracy of one walker per vertex requires both the fluctuation of the number of discovered children and the response of previously explored children. Sections 2--4 compute these terms. Section 5 studies iteration near the maximum, and Section 6 links a finite crossing to infinite recurrence. At the actual root each new child is a random source of further visits. Depletion of these sources accounts for the critical random graph limit in Theorem~\ref{universality}.
+
+\section{A branch queried one entry at a time}
+
+At a vertex, queue its available walkers. Send one walker one step and, if this is to a child, finish that entire child call before taking another local step. The walkers that exit the child are placed at the back of the local queue. Each has fresh future increments, which we do not inspect before use. A call ends when the queue empties. The states of all previously visited descendants are retained. On a finite tree all ordinary calls terminate almost surely, since only finitely many walks can be started and each is absorbed. Equivalently one can preassign independent paths and take the closure of the starting set under path visits. This explains why postponing walkers has no effect on the exit count.
+
+Set $k_0=\lceil d/5\rceil$. Use two explorations.
+\begin{itemize}
+\item In the upper exploration, after the first $1+N_d$ local departures on the first call, insert and send one extra independent walker at a time until at least $k_0$ distinct children have been tried. Process the queue of returned walkers after these insertions.
+\item In the lower exploration, kill a walker entering a previously called vertex if that vertex has tried fewer than $k_0$ distinct children. There is no such killing during the first call to the vertex itself.
+\end{itemize}
+At height zero use ordinary absorption without insertions or extra killing. The number of insertions is almost surely finite at each vertex. The upper paths include the ordinary closure and the lower paths form a subset, by using the same original walks and only adding new walkers or deleting tails. This comparison is valid even when the lower exploration is order dependent.
+
+For either exploration let $Y_h$ denote the number of parent exits on a fresh call and $m_h=\E Y_h$. At a step from $h-1$ to $h$ write $m=m_{h-1}$, $m'=m_h$. In formulas for $h=0$ we can use dummy children returning zero. Write $T$ for the number of local departures on the fresh call, $A$ for the distinct children tried, $F$ for insertions and $R$ for the total number of returns to this vertex from calls to already tried children. Then
+\begin{equation}\label{key}
+ T=1+N_d+F+\sum_{i=1}^{A}Y_i+R,\qquad
+ \E T=(d+1)m',\qquad
+ \E\sum_{i=1}^A Y_i=m\E A .
+\end{equation}
+Here $Y_i$ are fresh child outputs in discovery order, with law $\law(Y_{h-1})$. They can be prepared as an iid list of entire first-call histories, independent of $N_d$ and of the local direction sequence. Whether child $i$ is discovered is decided before revealing its history. The two expectation identities use predictable trials, not independence of $T$ from the directions or of $A$ from the list.
+
+All uniform estimates below apply up to and including the first index with $m_h>1.1$, so all previous means are at most $1.1$. Constants may depend on \eqref{hyp}. We call a quantity negligible if it is $O(d^{-j})$ for each fixed $j>0$.
+
+
+\section{Bounds uniform in the height}
+
+\begin{lem}\label{tail}
+For large $d$, $\E e^{Y_h}\le e^{20}$. On any repeat call let $Z$ be its exit count and $\tau$ its number of local departures. Given the past just before this call,
+\begin{equation}\label{Z}
+ \E[e^Z\mid\F]\le 1+20/d,\qquad \E[e^{\gamma\tau}\mid\F]\le K
+\end{equation}
+for fixed $\gamma>0,K<\infty$. On fresh calls $F$ is negligible in every fixed $L^p$, $R$ is bounded in every fixed $L^p$ and
+\begin{equation}\label{tailt}
+ \E\big[e^{uT/d}\ind_{\{T>3d\}}\big]\ \mbox{is negligible for each fixed }u>0 .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Proceed by height induction. At height zero $Y_0$ is $\Bin(1+N_d,1/(d+1))$ conditionally on $N_d$, and $\tau=1$ on a repeat. The bounds follow from \eqref{hyp}. At positive height, for a repeat that is not killed on arrival, at least $d/5$ children are old. On a local departure let $J$ be the number of walkers returned by its child call, or zero on a parent step, and let $I$ indicate a parent step. Conditional on any past before the departure,
+\[
+ \E J\le .8(1.1)+20/d,\qquad \E e^J\le e^{20}+1.
+\]
+In particular $\E\exp(t(J-1)+\gamma)\le1$ for sufficiently small fixed $t,\gamma>0$ by Taylor expansion. Stopping the resulting product at extinction of a queue started from one gives the second bound in \eqref{Z}. For $D=1+20/d$,
+\[
+ \E[e^I D^J]\le 1+\frac{e-1}{d+1}+\frac{20}{d}(.88+20/d)+O(d^{-2})\le D.
+\]
+The uniform remainder follows from the exponential bound on $J$. Weighting the remaining queue by $D$ per walker and each exit by $e$ proves the first bound by stopping and Fatou's lemma. A killed call satisfies both bounds directly.
+
+On a fresh call, the first $\lfloor .32d\rfloor$ departures are available except with negligible probability by \eqref{hyp}. Among this many iid directions the expected number of distinct children is $(1-e^{-.32}+o(1))d$, and bounded differences give exponentially small failure to reach $k_0$. When needed, insertions are dominated by a sum of $k_0$ independent geometric variables of success parameter $.75$, since each next trial before the target succeeds with probability at least $.75$. This proves the assertion about $F$ and, by Cauchy--Schwarz, boundedness of $\E e^{uF/d}$ for each fixed $u$ (for large $d$).
+
+Let $R_j$ be the repeat contribution during the first $j$ local departures, padded with zeros after stopping. By \eqref{Z}, $\E e^{R_j}\le e^{20j/d}$. Set $S=1+N_d+F+\sum_{i=1}^d Y_i$. If $T>j$, then $S+R_j\ge j$. For $j\ge 3d$,
+\[
+ \PP(T>j)\le\PP(S>3j/4)+\exp(-j/4+20j/d).
+\]
+Since $a+1.1<1.5$, the first term is at most $K_1\exp(-\gamma_1 j/\sqrt d)$: allocate respectively $.20j,.05j,.49j$ to $N_d,F,\sum Y_i$ and use \eqref{hyp}, the insertion bounds and the exponential moment induction. For $3d\le j\le10d$ use $\PP(F>0)\le K_2e^{-\gamma_2\sqrt d}$ from the initial trials. For $j>10d$ the geometric sum has exponential tail at $.05j$. This yields \eqref{tailt}. As $R\le T$ and $R=R_{3d}$ on $T\le3d$, the asserted moments of $R$ follow. Finally $e^{2Y_h}/(1+(e^2-1)/(d+1))^T$ has expectation at most one by the direction martingale and Fatou. Thus
+\[
+ \E e^{Y_h}\le \big(\E e^{(e^2-1)T/(d+1)}\big)^{1/2}
+ \le(e^{3(e^2-1)}+o(1))^{1/2}<e^{20}.
+\]
+This closes the induction. All bounds on stopped products follow first with a deterministic bound on the number of steps.
+\end{proof}
+
+\begin{lem}\label{rep}
+If a repeat at positive height starts with $k\ge k_0$ previously tried children, and its fresh children have mean output $r$, then
+\[
+ d\,\E[Z\mid\F]=\frac{1}{1-(1-k/d)r}+O(d^{-1}).
+\]
+\end{lem}
+\begin{proof}
+At the $j$th departure the number of old children is between $k$ and $k+j-1$. The expected new queue contribution given the past is
+$(1-k/d)r+O((1+j)/d)$ by \eqref{Z}. Sum up to $\tau$. Exactly $\tau-1$ walkers were added, and the uniform second moment of $\tau$ gives
+$1=(1-(1-k/d)r)\E[\tau\mid\F]+O(d^{-1})$.
+The factor is at least $.12$. Parent steps have conditional probability $1/(d+1)$.
+\end{proof}
+
+\section{The finite-size correction to discovery}
+
+Write $H_j=\sum_{i=1}^j i^{-1}$, $H_0=0$, and
+\[
+ f_d(k)=(d+1)(H_d-H_{d-k}),\qquad 0\le k\le d.
+\]
+After $k$ distinct children have been tried, the chance of a new child is $p_k=(d-k)/(d+1)$. Thus the next increment of $f_d$ has conditional mean one before saturation.
+
+\begin{lem}\label{bulk}
+Let $s=s(m)$ be the positive solution of $s=a+m(1-e^{-s})$. Uniformly in the range of Lemma~\ref{tail},
+\begin{align}
+ \norm{A-d(1-e^{-s})}_4+\norm{T-ds}_4&=O(\sqrt d),\label{conc}\\
+ \E A&=d(1-e^{-m'})+O(1),\qquad m'=s(m)+O(d^{-1}). \label{basic}
+\end{align}
+If $m'\to s_0$, then $Y_h$ tends in law and moments to $\Poi(s_0)$.
+\end{lem}
+
+\begin{proof}
+Let $A_j$ count discoveries in the first $j$ directions, extending the direction sequence after stopping. Localize at the earlier of $3d$ and the first time $A_j\ge\lceil .98d\rceil$, denoted by $\sigma$. By \eqref{tailt} and bounded differences for $A_{3d}$ (mean asymptotic to $(1-e^{-3})d$), localization changes the terminal variables only on an event of negligible probability. The martingale
+\[
+ D_*=f_d(A_{T\wedge\sigma})-(T\wedge\sigma)
+\]
+has bounded increments up to $3d$ and hence fourth norm $O(\sqrt d)$ by the bounded-increment inequality. Since $f_d\le O(d\log d)$, the difference from $f_d(A)-T$ is negligible in every fixed $L^p$. Also $P_*=\sum_{i=1}^A(Y_i-m)$ has fourth norm $O(\sqrt d)$ by the maximal inequality for partial sums, using the fourth moment bound.
+
+Put $z=1-e^{-s}$. The equation $-\log(1-z)-mz=a$ has one solution in $(0,1)$ by strict convexity and the negative initial gap. For $0\le m\le1.1$ we have $a\le s\le a+1.1$ and $z<.78$. All secant slopes from $z$ of $-\log(1-u)-mu$ on $[0,1)$ are at least $a/z$ by convexity. By \eqref{key},
+\[
+ f_d(A)-mA-da =D_*+P_*+(N_d-\mu)+1+F+R+\mu-da
+     +o_{L^4}(1).
+\]
+On $A\le\lceil .98d\rceil$ we have $f_d(A)=-d\log(1-A/d)+O(1)$. The secant bound and the negligible exceptional event give \eqref{conc}, the estimate on $T$ following from \eqref{key}.
+
+Write $\bar z=\E A/d$. Uniformly away from saturation,
+\[
+ H_d-H_{d-k}=-\log(1-u)-\frac{u}{2d(1-u)}+O(d^{-2}),\qquad u=k/d .
+\]
+Taking expectations, using $\E D_*=0$, Taylor expansion with \eqref{conc}, and neglecting the localized tail as above, gives
+\begin{equation}\label{Taylor}
+ m'=-\log(1-\bar z)-\frac{\bar z}{2d(1-\bar z)}
+       +\frac{\Var A}{2d^2(1-\bar z)^2}+O(d^{-3/2}).
+\end{equation}
+The first assertion of \eqref{basic} follows. Substitution in \eqref{key} gives $m'=a+m(1-e^{-m'})+O(d^{-1})$. The derivative of $u-m(1-e^{-u})$ near $s$ is uniformly positive since $1-1.1e^{-a}>0$, giving the second assertion. Finally $T/d\to s_0$ in probability. The parent count at the deterministic time $\lfloor ds_0\rfloor$ converges to $\Poi(s_0)$. Replacing that time by $T$ changes the count with probability at most $\PP(|T-ds_0|>\eps d)+2\eps+o(1)$ by a union bound, and Lemma~\ref{tail} gives convergence of moments.
+\end{proof}
+
+
+\begin{prop}\label{correction}
+Along every sequence of eligible steps with $m\to1$, one has $m'\to1$ and
+\begin{align}
+ \Var(A)/d&\longrightarrow V=\frac{v+q+e-2}{(e-1)^2}, \label{var}\\
+ \E A&=d(1-e^{-m'})+\tfrac12(q-V/a)+o(1), \label{corr}\\
+ \E R&=a/q+o(1). \label{repcorr}
+\end{align}
+\end{prop}
+
+\begin{proof}
+Lemma~\ref{bulk} gives $m'\to1$, $A/d\to q$ and $T/d\to1$. The height must tend to infinity since at each fixed height the limiting mean is obtained by a finite number of iterations of $s$ from zero, and $s$ is strictly increasing with $s(1)=1$. The mean one level below $m$ tends to one as well, by \eqref{basic}. The child outputs $Y_i$ have variance tending to one.
+
+The stopped martingale $D_*$ of the preceding proof has variance given by the expected sum of $(1-p_k)/p_k$ over the trials before stopping, where $k$ is the discovery count just before a trial. Charging $(1-p_k)/p_k^2$ at each successful discovery gives the same expectation. Consequently
+\[
+ \frac{\E D_*^2}{d}=
+ \frac1d \E\sum_{k<A_{T\wedge\sigma}}\frac{1-p_k}{p_k^2}
+ \ \longrightarrow\int_0^q\frac{u}{(1-u)^2}\,\dd u=e-2.
+\]
+The cutoff makes the integrands uniformly bounded. The variables $D_*,P_*,N_d-\mu$ are pairwise orthogonal. Reveal the initial count first, then each direction, then its child response. On a discovery the centered response has conditional mean zero even after revealing the direction. This gives orthogonality by distinct martingale increments and $\E P_*^2=\E A\,\Var(Y_{h-1})$. Center the relation for $f_d(A)-mA$ in Lemma~\ref{bulk}. Its left side after centering is
+\[
+ \big((1-\bar z)^{-1}-m\big)(A-\E A)+O_{L^2}(1)
+\]
+by \eqref{conc} and the same localization. On the right $F,R$ have bounded second moments. This proves \eqref{var}. Inverting \eqref{Taylor} now proves \eqref{corr}.
+
+For \eqref{repcorr} let $k_i$ be the number of children tried by child $i$ upon completion of its first call. Its lower-level mean $r$ tends to one. Thus $\E|k_i/d-q|=o(1)$ by Lemma~\ref{bulk}. At a subsequent entry with current count $k$, Lemma~\ref{rep} shows that the absolute error in replacing $d\,\E[Z\mid\F]$ by $1/q$ is bounded by a constant times
+\[
+ |r-1|+d^{-1}+|k_i/d-q|+(k-k_i)/d .
+\]
+This also covers the lower model's immediate killing when $k<k_0$, because then $|k_i/d-q|$ is bounded below.
+
+To sum without bias from the chosen child, restrict to the first $3d$ departures. Before each direction is chosen, every old child has chance $1/(d+1)$ of selection if the departure occurs. Hence the expected sum of $|k_i/d-q|$ over repeats is at most $3d\cdot d\,\E|k_1/d-q|/(d+1)=o(d)$, using the full list of potential first calls to bound the sum over the revealed prefix. At any such step the sum of all increases $k-k_i$ over old children is at most the total number of local departures in earlier repeat calls, of expectation $O(d)$ by \eqref{Z}. Averaging over directions again shows that the expected sum of $(k-k_i)/d$ over repeats is $O(1)$. The portion after $3d$ is negligible by \eqref{tailt}. The number of repeat calls has expectation
+$d\,m'-\E A=ad+o(d)$ since the expected number of child directions is $dm'$. This proves \eqref{repcorr}.
+\end{proof}
+
+\section{Passage through the critical region}
+
+Use the same notation for either auxiliary exploration. Outside any fixed neighborhood of one in $0\le m\le 1.1$, the increment $m'-m$ is bounded below by a positive constant for large $d$. Indeed $s(m)>m$ there since $a-me^{-m}>0$. At $m\to1$, substituting Proposition~\ref{correction} into \eqref{key} gives
+\begin{equation}\label{recur}
+ d(m'-m)=d(a-me^{-m'})+1-m'+c+\tfrac12(q-V/a)+a/q+o(1).
+\end{equation}
+The last three constant contributions have sum $c-C(v)$. Using the mean value theorem on $e^{-m'}-e^{-m}$ and $a-me^{-m}=b(m-1)^2+O(|m-1|^3)$ yields
+\begin{equation}\label{drift}
+ m'-m=\frac{b(m-1)^2+B/d}{q}+o\big((m-1)^2+d^{-1}\big).
+\end{equation}
+The little-oh holds along every eligible sequence with $d\to\infty$, $m\to1$. In particular the ratio of the error to the indicated scale is uniformly small for sufficiently small neighborhoods and sufficiently large $d$, by a diagonal argument. This distinction matters when iterating for unboundedly many levels.
+
+\begin{proof}[Proof of Theorem~\ref{profile}]
+Set $u_h=\sqrt d(m_h-1)$ and $g(u)=(bu^2+B)/q$. Let $u_*$ be the first zero of $g$ from the left or $+\infty$ if none exists. For any fixed $w<u_*$ we claim that the first index with $u_h\ge w$, divided by $\sqrt d$, tends to
+\begin{equation}\label{clock}
+ t(w)=\int_{-\infty}^w\frac{\dd u}{g(u)} .
+\end{equation}
+Indeed $m_0=a+o(1)$. The time to enter $[1-\eta,1+\eta]$ is bounded for each small fixed $\eta>0$ by \eqref{basic}. The entry from below cannot skip to within $o(1)$ of one from outside that interval, since $s(1-\eta)<1$. Fix $K>|w|+1$ large. Where $K/\sqrt d\le1-m\le\eta$, the increment lies between two positive multiples of $(1-m)^2$ by \eqref{drift}. Taking $\eta$ small makes it at most half the distance to one. Summing the times on dyadic distance intervals $[r,2r]$ costs $O(1/r+1)$ per interval, thus $O(\sqrt d/K+\log d)$ steps in total. The overshoot in $u$ at $-K$ is $O(K^2/\sqrt d)$ for fixed $K$. On the compact interval from $-K$ to $w$, increments are $(g(u)+o(1))/\sqrt d$ uniformly, with $g$ strictly positive. Summing their ratios to $g$ is a Riemann sum. Letting $K$ tend to infinity proves \eqref{clock}.
+
+Inversion gives \eqref{profileeq} for both comparisons: until any fixed level $w<u_*$ the sequence increases, including the portion just beyond a given smaller level. For $B>0$ the same dyadic estimate on the positive side from $K$ to $\eta\sqrt d$ and the positive increments away from one give the passage time $\int_{\mathbb R}1/g=L$ to $1+\delta$. The ordinary first passage lies between the first passages of the upper and lower explorations, so neither comparison needs estimates after its own first crossing. The same sandwich at times before $L$ proves the asserted profile.
+
+If $B<0$, set $w_0=-\sqrt{-B/b}$. For every small fixed $\eps>0$, $u\le w_0+\eps$ is a forward invariant bound for large $d$, starting below it. In fact, on $[w_0+\eps/2,w_0+\eps]$ the increment is negative. A step from further below cannot jump over this interval: bounded $u$ gives $o(1)$ jumps in $u$, diverging negative $u$ with $m\to1$ gives jumps $o(|u|)$, and $m$ bounded away below one is handled by \eqref{basic}. Thus both explorations remain eligible indefinitely. Apply the upper bound at all heights and \eqref{clock} to the lower bound at $w_0-\eps$, then let $\eps$ decrease to zero. This proves the result for $M_\infty$.
+\end{proof}
+
+\section{From a finite branch to recurrence}
+
+\paragraph{Transience.}
+If $B<0$, every finite truncation of the actual tree is bounded above by its upper exploration. At the root, expected replenishment of the queue on each departure is at most $\max(m_h,20/d)<1$ uniformly in $h$ for each sufficiently large $d$, by the invariant bound and \eqref{Z}. Starting with one walker therefore gives a uniform finite expectation for the number of departures (sum the drift up to extinction or a deterministic time). Monotone convergence for the ordinary paths proves transience.
+
+\paragraph{The interface.}
+Suppose $B>0$. At the first lower height with $m_h\ge1.04$, the limit points of $m_h$ are in $[1.04,s(1.04)]$ by \eqref{basic}, and $s(1.04)<1.1$ since $1.1>a+1.04(1-e^{-1.1})$. At this height freeze the incoming particle immediately on arrival, waking the resident sleepers. Denote the resulting lower output by $Y^0_h$. In the fresh-call estimates this merely removes the initial one in \eqref{key} at the top of this branch. All child laws are unchanged. The same proof of Lemmas~\ref{tail} and \ref{bulk} gives along each subsequence with $m_h\to r$ that $Y_h^0$ converges in law and moments to $\Poi(r)$.
+
+We describe how the upper levels can use these responses. On the regular tree of degree $d+1$ the simple walk escapes to infinity along an end: its distance from the start is the biased nearest-neighbor walk with outward probability $d/(d+1)$ away from zero, reflected at zero. Each fixed initial segment of the geodesic to its position stabilizes. By symmetry the limiting ray is uniform non-backtracking and lies in the walk's range. For a nonroot start, add one extra branch at the root to obtain this regular tree. Erase excursions into the extra branch, joining consecutive occurrences of the root. If the walk escapes into that branch, complete the retained path from the root by an independent rooted-tree walk. Each departure from the root in the resulting path is uniform among its $d$ children by symmetry and the Markov property, so the marginal walk is correct. More explicitly, the first successful ordinary departure in a sequence of root excursions has each of the $d$ ordinary neighbors with equal probability, and conditional on that first step its subsequent increments have the usual walk law until the next root hit. On escape into the discarded branch the independent completion has the same departure law. The regular-tree ray stopped upon hitting the root lies in its range, since the erased portions contain no other original vertices. For the initial root walk choose its limiting ray in the rooted tree, uniform by rooted symmetry. This gives the needed range comparison directly.
+
+Use these rays above a bottom layer of disjoint height-$h$ branches. Permit just the first downward entry to each child and freeze additional entrants. At a bottom branch stop the entering ray and use $Y_h^0$. A walker exiting that branch has an independent continuation from its parent. Take its limiting ray as before, discarding it if the ray points first back to the branch just exited. This independently retains each output with probability $d/(d+1)$ and gives it a uniform next direction among the other $d$ possibilities. The new response $W$ is the corresponding thinning of $Y_h^0$. No information about these continuations entered the branch exploration. Every activated sleeper in this comparison belongs to the ordinary activation closure: each ray segment is contained in its walk's range, and deleting paths or ignoring earlier visits cannot add new reachable sites. Each counted root hit uses a distinct walk. There is no need for chronological agreement between the two explorations.
+
+Write $X\succeq_g Y$ if $\E t^X\le\E t^Y$ for $0\le t\le1$, with $0^0=1$. For $x_0=1.02$ we have $W\succeq_g\Poi(x_0)$ for all large $d$. Indeed along every convergent subsequence of means the pgfs and their first derivatives converge uniformly to those of $\Poi(r)$ by the exponential bound, and $r\ge1.04$. The pgf inequality follows away from one by strictness and near one by the derivative gap.
+
+
+\paragraph{The star update.}
+At an upper site the incoming ray activates one uniformly chosen child. Each of $N_d$ resident rays points uniformly to a child or the parent. Each activated child supplies an independent response, each unit choosing uniformly among the parent and the other $d-1$ children. Count units pointing to the parent and ignore repeated activations. Denote this update of a response law by $\mathcal B$.
+
+The output is increasing in the child response laws and the resident count in the order $\succeq_g$. To see this, mark each potential upward unit with probability $1-t$, independently. The output pgf is the probability that no marked unit is reached. Fix all stacks of arrows and marks except those of one child. With that stack removed, either a mark is already reached, the child is not reached, or it is reached but no mark is reached. In the last case avoidance given $j$ units there has probability $r_0^j$ for some $r_0\in[0,1]$: each arrow must avoid both a marked exit and vertices leading to a mark without using that stack. A path to a mark can be chosen without repeating vertices. The resident stack works the same way as an always reached source. This proves the assertion by replacing stacks one by one.
+
+\begin{lem}\label{boost}
+For some $\eps>0$ and all sufficiently large $d$,
+$\mathcal B(\Poi(x))\succeq_g\Poi(x+\eps)$ simultaneously for $x\ge x_0$.
+\end{lem}
+\begin{proof}
+First use $\Poi((d+1)\lambda)$ residents, with $\lambda$ fixed slightly below $a$. Poisson splitting gives a forced child, independent seed counts of mean $\lambda$ per child and independent directed counts of mean $x/d$ from each child to each other child. The upward counts are independent of these. If $U$ children remain inactive the output is conditionally Poisson with mean $\lambda+x(1-U/d)$. We claim, for a suitable $\lambda<a$ and $\eps_0>0$,
+\begin{equation}\label{mgf}
+ \sup_{x\ge x_0}\log\E e^{xU/d}\le\lambda-\eps_0 .
+\end{equation}
+
+Explore reached children one at a time. Given the unexplored targets, each remains unhit at the next step independently with probability $e^{-x/d}$. Extend this thinning with fresh coins after the algorithm stops. Thus the unhit count $U_j$ after processing $j$ children has law $\Bin(d-1,e^{-\lambda-xj/d})$ at deterministic times, with $U=U_{d-U}$ at the stopping time. On a compact range $x_0\le x\le K$, bounded-difference concentration and a union bound over $j$ imply that $U/d$ tends uniformly in probability to the unique solution
+\[
+ y=e^{-\lambda-x(1-y)},\qquad 0<y<1.
+\]
+Indeed the right side minus the left is strictly convex, positive at zero and negative at one, with uniform separation away from its root by compactness. At $\lambda=a$ we have $xy<a$ for $x>1$, as substitution of $a/x$ gives $e^{-x}<a/x$. There is therefore a uniform gap on this compact set, still positive for $\lambda$ sufficiently close to $a$ from below.
+
+Choose $K$ first, large enough for the following bounds, valid for $a/2\le\lambda\le a$. Write $A_0=d-U$. If $A_0=j\le d/2$, a reached set of that size containing the forced child must have no seeds outside and no arrows from inside to outside. Thus
+\begin{align*}
+ \E[e^{xU/d}\ind_{\{A_0\le d/2\}}]
+ &\le\sum_{1\le j\le d/2}\binom{d-1}{j-1}
+  e^{-(d-j)(\lambda+x(j-1)/d)}
+ \le \exp\{d(e^{-x/2}-\lambda/2)\}.
+\end{align*}
+On $A_0>d/2$ we have $U\le U_{\lfloor d/2\rfloor}$, so the other contribution is at most
+\[
+ \exp\{d e^{-\lambda-x\lfloor d/2\rfloor/d}(e^{x/d}-1)\}
+ \le \exp\{x e^{-x/3}\}
+\]
+for large $d$. This proves \eqref{mgf} by taking $K$ large and then choosing $\lambda$ on the compact range. Consequently at $t=1-s$, $0\le s\le1$, the pgf is at most $e^{-s(x+\eps_0)}$ by concavity of the $s$th power.
+
+For the actual population the probability $p$ of $N_d<(d+1)\lambda$ is negligible by \eqref{hyp}. Conditionally on the complementary event it dominates the preceding Poisson population in pgf order by $(1-s)^n\le e^{-sn}$. On the bad event compare to zero residents. For zero residents the same forced-child bounds with $\lambda=0$ give $\E e^{xU/d}\le 4$ for $x\ge 4\log d$ and large $d$, while for smaller $x$ it is at most $d^4$. Hence the bad-event pgf is at most $e^{-sx}(1+sd^4)$ by convexity in $s$. Combining the two bounds gives
+\[
+ e^{-sx}\big((1-p)e^{-s\eps_0}+p(1+sd^4)\big)\le e^{-s(x+\eps)}
+\]
+for a fixed $\eps>0$, using $e^{-s\eps_0}\le1-s(1-e^{-\eps_0})$.
+\end{proof}
+
+For each $j\ge1$ apply the update $j$ times above the bottom branches, choosing their depth below the actual root to be $j+1$. The initial root ray chooses the top vertex of this construction. For every $0<t<1$, the pgf of actual root returns, with $t^\infty=0$, is at most $\exp(-(1-t)(x_0+j\eps))$. Each finite comparison uses ordinary walks with the same law. Taking $j\to\infty$ proves almost sure recurrence, completing Theorem~\ref{main}.
+
+\section{Returns at the root}
+
+\begin{proof}[Proof of Theorem~\ref{root}]
+At the root let $T_o$ be the number of departures including the initial one, so $T_o=1+R_o$ in the infinite transient model. In finite trees use the same convention and stop at the outer boundary. The root itself never gets insertions or extra killing. We first work with upper explorations in its child branches of arbitrary finite height, whose means for fresh child responses are bounded by $1$ for large $d$ by the negative barrier in the proof of Theorem~\ref{profile}. At height zero the conclusions needed for the upper estimate are immediate.
+
+We use two bounds. First, on fresh calls the root queue receives iid outputs with law $Y_h$, and on repeats the conditional output is stochastically at most an independent variable $G$ with
+$\PP(G\ge k)=\min(1,20/[d(e^k-1)])$ for integer $k\ge1$, by \eqref{Z}. Dominate every replenishment by an iid copy of $Y_h+G$ using a fresh pair per trial and conditional quantile coupling. Their mean is at most $1+O(1/d)$, exponential moments of order $1/2$ are uniformly bounded, and the probabilities of $0,1,2$ are bounded below, uniformly in $h$, by Lemma~\ref{bulk} and compactness of the limiting means in $[a,1]$. Thus
+\begin{equation}\label{rootb}
+ \PP(T_o\ge j)\le C j^{-1/2}+C/d.
+\end{equation}
+Here are details. For iid nonnegative integer offspring $X_i$, total progeny from one has probability $k^{-1}\PP(\sum_{i\le k}X_i=k-1)$ at $k$: among the $k$ cyclic starts of a sequence of increments $X_i-1$ totaling $-1$, exactly one first hits $-1$ at the end, obtained by starting just after the first minimum of the partial sums (cyclically). The characteristic function has modulus at most $e^{-c_1 t^2}$ for $|t|\le\pi$ by the atoms at zero and one, so Fourier inversion bounds this probability by $Ck^{-3/2}$. The survival probability $s$ satisfies $1-s=\E(1-s)^{X_1}\ge1-s\E X_1+s^2\PP(X_1=2)$, proving \eqref{rootb}.
+
+Second, write $D_j$ for the number of distinct root children tried by departure $j$, extending the iid directions if the queue ends. The expected decrement of the queue on step $j+1$ given the past, while alive, is at least $(1-20/d)D_j/d$. The accumulated expected decrement up to any bounded time is at most one. For $n=\lceil d^{2/3}\rceil$, $\PP(D_n<n/2)$ is exponentially small in $n$ by bounded differences. To avoid multiplying a fixed exceptional probability by an infinite sum, use $\PP(D_j<\min(j,d)/2)\le e^{-c_2 j}$ for $n\le j\le 4d$ by the same bound (the mean is $d(1-(1-1/d)^j)$). For $j>4d$ a union bound over half-size sets gives at most $2^d 2^{-j}$. Thus
+\[
+ \sum_{j\ge n}\PP(T_o>j)\le O(d/n)+o(1).
+\]
+Summing \eqref{rootb} up to $n$ gives $\E T_o=O(d^{1/3})$ uniformly. This passes to the ordinary infinite tree by monotone convergence.
+
+For the lower bound, work with a lower exploration at child height $\lfloor\sqrt d\rfloor$. Its fresh response has mean $1+O(d^{-1/2})$ by the height profile and converges to $\Poi(1)$ with bounded exponential moment. Up to the $n$th departure, each next direction hits a fresh child with conditional probability at least $1-n/d$. Using a uniform random variable to select fresh versus old and a fresh independent response on each trial, we can retain iid offspring
+$X_i=\ind_{\{U_i\le 1-n/d\}}Y_h^{(i)}$
+where $U_i$ are independent uniform variables. This couples the lower queue above the iid queue until $n$ or extinction. Here $\E X_i=1+O(d^{-1/3})$, $\Var X_i\to1$, and the atoms at zero and one stay positive. For $n/2\le k\le n$,
+$\PP(\sum_{i\le k} X_i=k-1)\ge c_3/\sqrt k$.
+Indeed along any subsequence take a further one on which $(k-1-k\E X_i)/\sqrt k$ converges to a finite value. Fourier inversion with $t=u/\sqrt k$ and centering gives the positive normal density there by the uniform third moment and the same Gaussian modulus bound. The cyclic formula then gives expected progeny truncated at $n$ at least a constant times $\sqrt n$.
+
+Finally, for any fixed number of departures the chance of a repeated root direction tends to zero, and the fresh upper and lower responses at heights at least $\lfloor\sqrt d\rfloor$ converge to $\Poi(1)$ uniformly by the barrier and passage estimates. For the lower comparison it suffices to take exactly this height. Squeezing the finite-step survival probabilities proves the law assertion since critical Poisson progeny is finite almost surely.
+\end{proof}
+
+
+
+\section{The return tail and the critical random graph}
+
+The next result identifies the constant in Theorem~\ref{root} and the range where it changes. Let $W$ be standard Brownian motion started at zero. For $\theta\ge0$ put
+\begin{equation}\label{psi}
+ \Psi_\theta(t)=\lim_{x\downarrow0}\frac1x
+ \PP\left(\min_{0\le u\le t}\{x+W_u-\theta u-u^2/2\}>0\right),\qquad t>0.
+\end{equation}
+This is a small-initial-mass version of a parabolic first-passage law. For background, Martin-L\"of \cite{martin} studied a nearly critical epidemic with an initial population on the cube-root scale, and Janson and Spencer \cite{js} studied component sizes in the critical random graph. We prove the comparison here directly, including the single starting particle and the expectation.
+
+\begin{thm}\label{universality}
+Take either \eqref{hyp} with $B<0$ and $\theta=0$, or replace the mean in \eqref{hyp} by
+\begin{equation}\label{wider}
+ \mu=ad-\kappa d^{1/3}+o(d^{1/3}),\qquad
+ \kappa>0,\qquad \theta=\sqrt{\kappa/b}.
+\end{equation}
+The latter model is also transient for all sufficiently large $d$. Let $C_1$ denote the component of a specified vertex in the independent random graph on $d$ vertices with edge probability $1-\exp(-(1-\theta d^{-1/3})/d)$. For either $X_d=1+R_o$ or $X_d=|C_1|$,
+\begin{equation}\label{tailanswer}
+ d^{1/3}\PP(X_d>td^{2/3})\ \longrightarrow\ \Psi_\theta(t),
+ \qquad
+ \frac{\E X_d}{d^{1/3}}\ \longrightarrow\
+ \int_0^\infty\Psi_\theta(t)\,\dd t\in(0,\infty).
+\end{equation}
+\end{thm}
+
+\paragraph{Reduction to a queue.}
+Put $l=d^{1/3}$. Under \eqref{wider}, Lemmas~\ref{tail} and \ref{rep} hold unchanged. In Lemma~\ref{bulk} the mean error is now $O(d^{1/3})$ in the unscaled balance, within the $L^4$ bound. Hence \eqref{conc} and the first estimate on $\E A$ persist, and $m'=s(m)+O(d^{-2/3})$. The same mean value argument as for \eqref{drift}, using just $\E R=O(1)$, gives
+\[
+ q(m'-m)=b(m-1)^2-\kappa/l^2+o((m-1)^2+l^{-2})
+ \qquad (m\to1).
+\]
+Thus for either comparison the means stay below $1$ and eventually, uniformly at all sufficiently large heights for each $d$, they satisfy $m_h=1-\theta/l+o(l^{-1})$. To see this, for each small $\eps>0$ the band with $l(m-1)$ between $-\theta-\eps$ and $-\theta+\eps$ has strictly inward increments near its two edges, of order $1/l$ in the scaled variable. From below the increment is positive and at least a constant times $l^{-2}$ in $m$ until the band is reached. Skipping the band from below is excluded exactly as in the proof of Theorem~\ref{profile}. One can let $\eps$ decrease along a diagonal sequence of height bounds. This proves transience by the same drift argument at the root. For \eqref{hyp} with $B<0$ the corresponding conclusion with $\theta=0$ follows from the negative barrier and passage to any fixed level below it on the $\sqrt d$ scale.
+
+Consider a root queue started at one. Each step uses one unit and selects a uniform label from $d$ labels independently of the past. On a fresh label it gains an independent $Y$ with
+\[
+ \E Y=m=1-\theta/l+o(l^{-1})\le1,\qquad Y\ \Longrightarrow\ \Poi(1),
+ \qquad \sup_d\E e^{Y/2}<\infty .
+\]
+On a repeat it gains a nonnegative integer with conditional exponential moment at exponent one at most $1+20/d$, even given the label. The responses may otherwise depend on the history. Denote by $T$ the number of steps until extinction. The two root explorations at sufficiently large finite height satisfy these hypotheses. The estimates from the proof of Theorem~\ref{root} apply here as well: the cyclic bound uses only the first three atoms, and the decrement bound uses $m\le1$. In particular, for fixed $K\ge1$,
+\begin{equation}\label{uint}
+ \PP(T>j)\le C(j+1)^{-1/2}+C/d,\qquad
+ \limsup_{d\to\infty} l^{-1}\E(T-Kl^2)_+\le C/K.
+\end{equation}
+For the second inequality start the decrement sum at $\lfloor Kl^2\rfloor$.
+
+\paragraph{Macroscopic starts.}
+Consider a history leaving $xl+o(l)$ units and $sl^2+o(l^2)$ distinct labels, where $x>0$ and $s\ge0$. The probability to survive a further $\lfloor tl^2\rfloor$ steps converges to
+\[
+ H(x,\theta+s,t)=
+ \PP\left(\min_{0\le u\le t}(x+W_u-(\theta+s)u-u^2/2)>0\right).
+\]
+Here and below this statement holds along arbitrary sequences of the indicated histories of positive probability. For a proof, extend the trials after extinction with the same fresh law and zero repeat gains. Supply a fresh independent candidate at every step, discarding it on repeats. Through $Kl^2$ further steps the expected number of repeats is $O_K((1+s)l)$ by the union bound at each step. The cumulative repeat indicators differ from their predictable sum by $O_{\PP}(\sqrt l)$ uniformly, by the martingale maximal inequality. Replacing the number of discovered labels at step $i$ by the initial count plus $i$ changes the sum of repeat probabilities by $O_{\PP}(1)$, since the expected accumulated number of repeats is $O(l)$ and $l^2/d=1/l$. Thus the repeat count divided by $l$ tends uniformly on compact time intervals to $su+u^2/2$. The discarded candidates have centered sum $O_{\PP}(\sqrt l)$ by the same martingale estimate. The total actual repeat gains have expectation $O(l/d)$. The linearly interpolated centered candidate sums divided by $l$ converge to standard Brownian motion: the independent increments give the Gaussian limits by the uniform third moment and $\Var Y\to1$, and the fourth moment bound $Ck^2$ for $k$ centered steps gives tightness by interpolation. This proves the asserted survival limit since the continuous minimum has no atom at zero by absolute continuity with respect to Brownian motion. The argument also permits converging time horizons in $(0,\infty)$.
+
+\paragraph{The entrance law.}
+For $x>0$ let $R^x$ be the Euclidean norm of three-dimensional Brownian motion started at $(x,0,0)$. For $r\ge0$,
+\begin{equation}\label{bessel}
+ \frac{H(x,r,t)}x=
+ \E\left[\frac{1}{R_t^x}
+ \exp\left\{rx-(r+t)R_t^x+\int_0^t R_u^x\,\dd u
+                   -\frac12\int_0^t(r+u)^2\,\dd u\right\}\right].
+\end{equation}
+Indeed the deterministic Brownian change of drift by $-(r+u)$ gives the exponential factor after integration by parts. For Brownian motion killed at zero the transition density from $x$ to $y>0$ at time $u$ is $p_u(y-x)-p_u(y+x)$ by reflection, where $p_u$ is the centered normal density of variance $u$. Integrating the three-dimensional Gaussian in spherical coordinates gives this density times $y/x$ for the radial process. Telescoping the ratios on finite partitions gives \eqref{bessel} by equality of the resulting path measures. The right side extends continuously to $x=0$ with $t>0$, also jointly in $r,t$: on compact parameter sets the terminal inverse radius has bounded second moment by the bounded three-dimensional density, and Brownian suprema have all linear exponential moments. Coupling by translation and uniform integrability suffice. In particular \eqref{psi} exists and is strictly positive and continuous in $(\theta,t)$.
+
+\paragraph{One initial unit.}
+Fix small $\delta>0$, let $H_d'=\lceil\delta l\rceil$, and stop the queue $Q$ at $\sigma$, the first of extinction, reaching $H_d'$ or exceeding it, and time $n=\lfloor\delta l^2\rfloor$. Before stopping, the conditional mean increment lies in $[-C/l,0]$ since at most $n$ labels have been discovered. The conditional second moment of each increment is bounded below by a positive constant by the fresh law. Hence for small enough $\delta$ the mean increment of $Q^2$ is at least a constant $c_0>0$. We have $\E Q_\sigma\le1$ and
+\[
+ 1+c_0\E\sigma\le \E Q_\sigma^2
+ \le (H_d'+C_1\log d)\E Q_\sigma+o(1).
+\]
+For the second inequality, we exclude only jumps above $C_1\log d$ at or before $\sigma$. Their probability and contribution to $\E Q_\sigma^2$ are $O(d^{-3})$ for $C_1$ large by the exponential bound and a union bound over at most $n$ trials, since $Q$ is below $H_d'$ just before any such trial. It follows that $\E\sigma=O(\delta l)$ for fixed $\delta$ as $d\to\infty$, with uniform leading constant. Thus $\E Q_\sigma\ge1-O(\delta)$, and the probability of a timeout without exit is $O(1/l)$ with a bound independent of $\delta$. Its contribution to the stopped mean is $O(\delta)$. On hitting the upper boundary, the relative overshoot is $o(1)$ outside the same exceptional set. If $p_d$ is the probability of such a hit by time $n$, this proves
+\[
+ \delta l p_d=1+O(\delta)+o(1).
+\]
+
+A surviving path that times out cannot be counted at full weight in the scaled limit. For fixed $t>2\delta$, conditional survival from such a timeout is at most $H(\delta,\theta,t-\delta)+o(1)$: along any sequence of states take convergent subsequences of the scaled height and discovery count, and use the macroscopic limit. For a limiting zero initial height, one may add $\lceil\eps l\rceil$ units to the extended increment path and then let $\eps\downarrow0$. This bound is $O_t(\delta)+o(1)$ by \eqref{bessel}. Conditional survival from an upper hit outside the negligible overshoot event lies between
+$H(\delta,\theta+\delta,t)-o(1)$ and $H(\delta,\theta,t-\delta)+o(1)$ by the same compactness argument. First let $d$ tend to infinity and then $\delta$ to zero. Equation \eqref{bessel} proves $l\PP(T>tl^2)\to\Psi_\theta(t)$. Integrating these tails is justified at zero by the first bound of \eqref{uint}, and at infinity by the second. This proves \eqref{tailanswer} for the queue.
+
+\paragraph{The two applications.}
+For each $d$ choose the finite tree height so large that the ordinary expectation differs from the infinite one by at most $d^{-2}$, possible by transience with finite expectation and monotone convergence. Choose it also above the preceding comparison height bounds. The probability of any discrepancy under the ordinary coupling is at most $d^{-2}$ by integrality. Squeezing between the two queues proves the frog-model assertion.
+
+For the graph take $Y\sim\Poi(1-\theta/l)$ and zero repeat gains. Give each new vertex its $Y$ independent uniform targets. By Poisson splitting its outgoing indicators to other vertices are independent with the claimed edge probability. Only edges from newly processed vertices to undiscovered vertices matter, so the out-component has the ordinary undirected component law by sequential exposure. Equivalently the queue stores pending targets, starting with one uniform vertex. Its distinct labels $D_T$ count the vertices reached. Since $\E T=1+(1-\theta/l)\E D_T$ and $D_T\le T$, we have $\E(T-D_T)\le1$. Markov's inequality at $\eps l^2$ and continuity in $t$ transfer the tail limit, and the mean limit follows as well. This proves Theorem~\ref{universality}.
+
+\section*{Scope}
+The argument does not locate the transition inside the residual $o(1)$ interval, classify the critical infinite system, or treat arbitrary initial laws with only a finite mean. The singular time $L$ is a height scale for a stopped branch. Physical time is a separate question. The single-vertex comparison does not give a joint law of all large components.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{phase} C.~Hoffman, T.~Johnson and M.~Junge.
+From transience to recurrence with Poisson tree frogs.
+\emph{Ann. Appl. Probab.} 26 (2016). \arx{1501.05874v3}.
+\bibitem{tree} C.~Hoffman, T.~Johnson and M.~Junge.
+Recurrence and transience for the frog model on trees.
+\emph{Ann. Probab.} 45 (2017). \arx{1404.6238v6}.
+\bibitem{degree} T.~Johnson and M.~Junge.
+The critical density for the frog model is the degree of the tree.
+\emph{Electron. Commun. Probab.} 21 (2016), paper 82, 1--12.
+\arx{1607.07914v2}. \href{https://doi.org/10.1214/16-ECP29}{doi:10.1214/16-ECP29}.
+\bibitem{order} T.~Johnson and M.~Junge.
+Stochastic orders and the frog model. \arx{1602.04411v5}.
+\bibitem{combustion} M.~Junge, Z.~McDonald, J.~Pulla and L.~Reeves.
+A stochastic combustion model with thresholds on trees. \arx{2209.08107v2}.
+\bibitem{mt} mt0-svg. The frog model is recurrent on the 3-ary tree and transient on the 4-ary tree. Version 2.0.0 (2026).
+\href{https://zenodo.org/records/23136298}{Zenodo record 23136298} and
+\href{https://github.com/mt0-svg/frog-model-tree}{repository}.
+\bibitem{diskin} S.~Diskin, P.~Easo, R.~Ramanan Radhakrishnan, B.~Sudakov and V.~Tassion. Supercritical sharpness of percolation. \arx{2603.03257v1}.
+\bibitem{monch} C.~M\"onch. Exterior contact exploration for long-range percolation clusters. \arx{2612.17574v1}.
+\bibitem{martin} A.~Martin-L\"of. The final size of a nearly critical epidemic, and the first passage time of a Wiener process to a parabolic barrier. \emph{J. Appl. Probab.} 35 (1998), 671--682. \href{https://doi.org/10.1239/jap/1032265215}{doi:10.1239/jap/1032265215}.
+\bibitem{js} S.~Janson and J.~Spencer. A point process describing the component sizes in the critical window of the random graph evolution. \href{https://math.nyu.edu/~spencer/papers/pointprocess.pdf}{Authors' manuscript}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
