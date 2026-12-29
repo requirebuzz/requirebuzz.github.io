@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1.05in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Exceptional Times of Full Coverage in Dynamical Circle Covering}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In the fixed-time noncoverage regime of the Jonasson--Steif dynamical circle model, we give necessary and sufficient conditions for exceptional times at which every point is covered infinitely often. These conditions apply to Brownian centres, power-rate Poisson refreshing, and fixed-rate refreshing, with the last governed by a different scale. A single clock criterion also treats a class of intermediate refreshing speeds. On the existence side the exceptional times contain a dense residual set and have local Hausdorff dimension one. We give intersection theorems for deterministic positive-dimensional and some zero-dimensional time sets.
+\end{abstract}
+\section{Statements}
+On the unit circle \(\T\), take open arcs of nonincreasing lengths \(0<\ell_i<1\) decreasing to zero. Independently for each index the centre evolves either as stationary standard Brownian motion or by refreshing to a uniform point at independent rate \(\lambda_i\). Write \(S_n=\sum_{i\le n}\ell_i\) and assume
+\begin{equation}\label{static}
+ \sum_{n\ge1} e^{S_n}/n^2<\infty .
+\end{equation}
+A time is fully covered if every point belongs to infinitely many arcs, equivalently if the union of the arcs past every index is the entire circle. By Shepp's test (as stated in \cite[Theorem 1.1]{JS}), at each deterministic time the probability of full coverage is zero. Thus we are in the Type IV setting of \cite[\S1]{JS}.
+
+For a nondecreasing cutoff sequence \(m_k\) indexed by \(k=1,2,4,\ldots\), put
+\[
+ R_k=\sum_{m_k\le n<m_{2k}}e^{S_n}/n^2,\qquad D=\sum_k\sqrt{kR_k}.
+\]
+\begin{theorem}\label{main}
+For Brownian centres and for \(\lambda_i=\ell_i^{-\alpha}\), \(\alpha>0\), take \(m_k=\lceil e^k\rceil\). For unit-rate refreshing take \(m_k=\lceil\exp(e^k)\rceil\). In both cases \(D<\infty\) implies almost surely that there are no fully covered times. If \(D=\infty\), almost surely the fully covered times contain a dense \(G_\delta\), have Lebesgue measure zero, and have Hausdorff dimension one in every open time interval. Any positive common refresh rate is equivalent to unit rate by rescaling time.
+\end{theorem}
+\begin{theorem}\label{clock}
+Suppose the rates \(\lambda_i\ge1\) are nondecreasing and eventually bounded by a power of \(i\). Put \(g(i)=\log((1+\log i)\lambda_i)\), and suppose for some \(0<c_*<1\) that \(g(\lfloor\sqrt i\rfloor)\ge c_*g(i)\) for all sufficiently large \(i\). Take \(m_k=\min\{i:g(i)\ge k\}\). Then the conclusions of Theorem \ref{main} hold with this \(D\).
+\end{theorem}
+For Theorem \ref{clock}, the equivalent criterion is convergence of
+\begin{equation}\label{tail}
+ \sum_{i\ge2}(\sqrt{g(i)}-\sqrt{g(i-1)})
+       \sqrt{\sum_{n\ge i}e^{S_n}/n^2}.
+\end{equation}
+In Theorem \ref{main}, the weights \(\sqrt{g(i)}-\sqrt{g(i-1)}\) may be taken, up to bounded factors and finitely many indices, to be \(1/(i\sqrt{\log i})\) and \(1/(i\log i\sqrt{\log\log i})\), respectively. Indeed, the integral of the square root of the tail over \(d\sqrt u\), with tail restricted to \(g(n)\ge u\), equals \eqref{tail} up to an initial finite term. On a dyadic interval \([k,2k]\) bound the integrand by \(\sum_{l\ge k}\sqrt{R_l}\), where \(l\) is dyadic; on the preceding interval bound it below by \(\sqrt{R_k}\). Summing the resulting geometric weights proves equivalence. The same argument with \(g(i)=\log i\) or \(g(i)=\log\log i\) gives the two weights. Constant-factor comparisons of clocks do not change convergence, by changing the variable of integration.
+
+\section{Static estimates and absence on the convergent side}
+In the following bounds constants may change between occurrences. Assumption \eqref{static}, applied to \([n,2n)\), gives \(e^{S_n}/n=o(1)\), hence eventually \(S_n\le\log n\) and \(\ell_n\le(\log n)/n\).
+For \(N<M\) and \(N\ell_{N+1}\le C_0\), set
+\[
+ H(t)=\sum_{N<i\le M}(\ell_i-t)_+
+     =\max_{N\le n\le M}(S_n-S_N-(n-N)t).
+\]
+For each fixed \(C_1\),
+\begin{equation}\label{integral}
+ e^{S_N}\int_0^{C_1/N}e^{H(t)}\,dt
+ \le C\left(\frac{e^{S_N}}N+\sum_{N\le n\le M}\frac{e^{S_n}}{n^2}
+                      +\frac{e^{S_M}}M\right)=C B(N,M).
+\end{equation}
+For the indices below \(2N\), their total extra length is bounded. On a dyadic index interval above \(2N\), with rightmost index \(b\) (truncated at \(M\)), the integrand contributed by its maximum has integral at most \(Ce^{S_b}/b\) after multiplication by \(e^{S_N}\). Indeed \(n-N\) is bounded below by a fixed multiple of \(b\). This term is bounded by the sum over \([b,2b)\) when contained in \([N,M]\); only the last two intervals need the final term. Conversely for each \(n\in[N,M]\), integrating over \([1/(n+1),1/n]\) gives at least \(c e^{-S_N}e^{S_n}/n^2\). Thus
+\begin{equation}\label{lowerint}
+ \int_0^{1/N}e^{H(t)}\,dt\ge c e^{-S_N}\sum_{N\le n\le M}e^{S_n}/n^2 .
+\end{equation}
+
+Given a fixed old residual set \(F\), let \(x=e^{S_N}|F|\) and let \(Y\) be the new residual length times \(e^{S_M}\), for independent uniform arcs with indices \(N<i\le M\). The first moment \(\mu=\EE Y\) is at least \(x(1-C(\log N)^2/N)\), by summing \(\ell_i^2\). Partition the circle into cells with lengths comparable to \(1/N\) and colour them with a bounded number of colours whose same-colour influence domains are disjoint. This is possible since the longest new arc is \(O(1/N)\). If \(Y_Q\) denotes a cell contribution, two-point survival at distance \(t\) is at most \(\exp(-2(S_M-S_N)+H(t))\). Integrating one point over \(F\) and the other within \(O(1/N)\) proves \(\sum_Q\EE Y_Q^2\le C x B(N,M)\).
+
+For a fixed colour, the Laplace transform of the sum of the \(Y_Q\) is bounded by the product of the individual transforms. To see this, label each centre by the influence domain in which it lies, if any. Given the labels, the positions inside these domains are independent. The conditional mean of \(e^{-\lambda Y_Q}\) is nondecreasing in the set of labels assigned to \(Q\). For one observation, holding all others fixed, the product of such functions has the form \(\prod_Q(a_Q+b_Q I_Q)\), with nonnegative coefficients and at most one indicator \(I_Q=1\). Its mean is at most the product of the individual means. Replace the common assignment for one observation by independent assignments with its one-cell marginals and iterate. Independent additional Poisson centres in the colour's disjoint domains do not affect the argument. Applying H\"older across colours and \(e^{-u}\le1-u+u^2/2\) proves
+\[
+ \EE e^{-\lambda(Y-\mu)}\le \exp(C\lambda^2 x B(N,M)).
+\]
+In particular the probability of a deficit of \(A\sqrt{kxB(N,M)}\) from the mean is at most \(e^{-c A^2 k}\). The same proof permits independent Poisson copies of each arc, in addition to the one uniform arc per index. The second-moment bound can only improve and the mean is multiplied by \(\exp(-\sum_i b_i\ell_i)\) when the extra counts have means \(b_i\).
+
+For the Brownian and power-rate models choose \(m_k\le N_k<m_{3k/2}\) with \(N_k\ell_{N_k+1}\le10\). Otherwise summing the lower bound \(10/n\) on this interval contradicts \(S_n\le\log n\). For \(N=N_k,M=N_{2k}\), \(B(N,M)\le C(R_k+R_{2k})\); each endpoint term is paid by its forward interval \([n,2n)\). On a time mesh of size comparable to \(e^{-Bk}\), the reflection principle ensures that all Brownian displacements for indices up to \(M\) within each mesh interval are \(O(e^{-12k})\), except on events summable over \(k\) if \(B\) is large. The normalized length error is \(O(e^{-5k})\). For power-rate refreshing ignore arcs shorter than \(e^{-12k}\), at the same length cost. The total retained rate is at most \(M e^{12\alpha k}\), so the probability that any mesh interval has two or more retained refreshes is summable if \(B\) is large. At intermediate times the retained configuration is one of its two endpoint configurations; the same endpoint serves both \(N,M\). With \(X_n(t)\) the normalized residual length after a fixed starting index, the mesh union bound and the deficit estimate thus give throughout the time interval
+\begin{equation}\label{rec}
+ \sqrt{X_M(t)}\ge (1-C k^2e^{-k})\sqrt{X_N(t)}
+               -C\sqrt{k(R_k+R_{2k})}-O(e^{-2k})
+\end{equation}
+except on summable failure events. For this conversion, use the trivial bound zero when \(\sqrt{X_N}\) is less than a constant times the additive error, and otherwise divide the loss by \(\sqrt{X_N}\). The mesh errors are absorbed using \(|\sqrt a-\sqrt b|\le\sqrt{|a-b|}\).
+
+For the unit-rate clock take \(N_k\in[m_k,\lceil m_k^{3/2}\rceil]\) with the same degree-of-length bound, by the same harmonic sum. Here there are too many indices to control every motion. Instead use nested dyadic time cells of width comparable to \(e^{-Bk}\). In each current time cell remove all positions attained by the new arcs in that cell, retaining the old processing from its parent cell. This leaves a subset of the actual residual at each time; the sets along each time branch are nested. New observations are one uniform centre per index plus an independent Poisson batch of mean the cell width \(h\). The exponent \(\sum h\ell_i\) in the first moment is \(O(e^{-(B-2)k})\), as \(\log M\le2e^{2k}\). The same concentration and union bound over \(O(e^{Bk})\) cells gives \eqref{rec} for these lower residuals with an additional summable multiplicative error.
+
+In either construction, start at a sufficiently late \(k_0\) with no arcs used initially, so that \(X_{N_{k_0}}=e^{S_{N_{k_0}}}\ge1\). Under \(D<\infty\) the additive error sum tends to zero as \(k_0\to\infty\) and the product of multiplicative factors tends to one. The probability of any failure after \(k_0\) tends to zero. On success the closed residuals are nonempty at every stage and have a nonempty intersection for each time by compactness. This excludes full coverage, first on one compact time interval and then on the full time axis by countable union.
+
+
+\section{A preparation step on the divergent side}
+Write \(d_k=\sqrt{kR_k}\). When \(D=\infty\), we can restrict to \(R_k\ge k^{-3}\) and \(R_{k/2}\le\sqrt k R_k\), still with divergent sum. The first excluded contributions are summable. Each contribution excluded by the second restriction is at most \(\sqrt2\, k^{-1/4}d_{k/2}\); on any sufficiently late finite partial sum these terms can be absorbed into the left side. Partitioning by the residue of \(\log_2 k\) gives a divergent subsequence with successive ratios at least any prescribed dyadic \(Q\). Also \(\sum_k\min(1,d_k)=\infty\) on that subsequence.
+
+In the exponential clock take \(M=m_{2k}\) and select \(m_{k/2}\le N<m_{3k/4}\) with
+\begin{equation}\label{goodN}
+ N\ell_{N+1}\le20,\quad W=N e^{-S_N},\quad
+ W^{-1}\le C R_{k/2}/k,\quad WR_k\ge c\sqrt k .
+\end{equation}
+The harmonic weight of the index interval is \(k/4+o(1)\). The indices violating the length bound have harmonic weight at most \(S_{m_{3k/4}}/20\). Average \(e^{S_n}/n\) with harmonic weights on the remaining indices. The previous selected endpoint \(L\) satisfies \(\log(L+1)\le 3k/Q\) for sufficiently large \(k\); the initial \(L\) is arbitrary and fixed. Use \(L<i\le N\) for preparation and \(N<i\le M\) for trials.
+
+\subsection{Independent minorants in the exponential clock}
+Given \(T=\lfloor e^{\tau k}\rfloor\) candidate times at pairwise consecutive gaps at least \(e^{-ak}\), independent of all the trial trajectories, shrink each new arc by \(e^{-6k}\) at each end, discarding nonpositive lengths. Take \(0<a<1/4\), also \(a<\alpha/4\) for power-rate refreshing. Set \(\eta=e^{-\delta k}\) with \(3\delta<1/2-a/2\). Starting at index \(i\), group consecutive arcs in batches of size \(\lceil\eta i\rceil\) (merge a short last batch with the preceding one). In each batch use the shortest shrunken length \(b_g\) and a Poisson minorant of uniform centres of mean \((1-\eta)m_g\), where \(m_g\) is the number of indices. The minorants can be taken independent across trial times, independently of the preparation and of the old arcs, with total coupling failure \(\exp(-e^{ck})\). Their overlap exponent \(H_*(u)=\sum_g(1-\eta)m_g(b_g-u)_+\) satisfies
+\begin{equation}\label{overlaploss}
+ 0\le H(u)-H_*(u)\le Ck\eta+2M e^{-6k} =:\epsilon_k .
+\end{equation}
+The length loss within batches is bounded by \(C\eta\sum_{i=N+1}^{M-1}i(\ell_i-\ell_{i+1})\); summation by parts controls it using \eqref{goodN}. Shrinking contributes \(2M e^{-6k}\).
+
+For the coupling, use the following soft-local-times construction, cf. \cite[Proposition 4.1]{PT}. For each batch and time take an independent intensity-\(dy\,du\) Poisson process on the circle times the positive half-line. Starting at height zero, grow the height at the rate of the next label's transition density \(g_i(y)\) until it meets a previously unused point, and choose that position for the label. After a contact, the region above the height is again Poisson conditionally on the past contacts. Indeed vertical rescaling by \(g_i(y)\) gives a Poisson process of intensity \(g_i(y)\,dy\,dt\), with total time rate one. The contact increments are independent mean-one exponentials \(E_i\), independent of the generated locations at that step. After all labels, if \(\sum_i E_i g_i(y)\ge(1-\eta)m_g\) everywhere, every point below the deterministic level \((1-\eta)m_g\) has been selected. For Brownian centres \(g_i(y)=p_{\Delta}(y-x_i)\), with previous position \(x_i\), or \(g_i=1\) at the first time. At one time the \(x_i\) are unconditionally independent uniform, are independent of the new \(E_i\), and \(p_\Delta\) and its derivative have bounds \(C e^{ak/2}\), \(C e^{ak}\) from the periodized Gaussian. At a fixed \(y\) the height summands have mean one and second moment \(O(e^{ak/2})\); the lower Laplace bound is \(\exp(-c\eta^2m_g e^{-ak/2})\). The failure of \(\sum_i E_i\le 2m_g\) is exponentially small in \(m_g\). On that event the derivative bound extends the height estimate from a mesh of step \(c'\eta e^{-ak}\) to the whole circle. Since \(m_g\ge c\eta e^{k/2}\), summing over the mesh, batches and times gives the stated total error. For refreshing the chance any label fails to update between two times is at most \(M\exp(-e^{-ak}\ell_{N+1}^{-\alpha})\) per gap, and their sum has the same kind of bound. In its complement the new locations are independent uniform; apply the same construction with \(g_i=1\). Conditional laws of trajectories given these finite observations extend the coupling to the full paths.
+
+\subsection{Local coverage and a quadratic tilt}
+For a Poisson minorant of the trial arcs, assume that \eqref{overlaploss} is exponentially small in \(k\) and \eqref{goodN}'s bound on \(WR_k\) holds. A closed cell of length comparable to \(1/N\) fails to be fully covered with probability
+\begin{equation}\label{cellprob}
+ q\le C/(WR_k).
+\end{equation}
+For length \(1/N\), lift the cell and its next neighbour to \([0,2/N]\) in the line. Use the left endpoints of arcs as the Poisson input, including the short interval of possible left endpoints before zero. The first uncovered point \(\sigma\) in the cell is a stopping location; on its occurrence no previously seen arc can cover points strictly to its right. Coincidences of endpoints have probability zero, and future left endpoints form an independent Poisson process by independent increments (or by approximation from above by mesh stopping locations). Thus the conditional probability that \(\sigma+t\) is uncovered is \(\exp(-H_*(0)+H_*(t))\) for \(t\le1/N\). Comparison with the expected uncovered length of \([0,2/N]\), which equals \(2e^{-H_*(0)}/N\), gives \(q\int_0^{1/N}e^{H_*(t)}dt\le2/N\). Equations \eqref{overlaploss} and \eqref{lowerint}, with the band \(R_k\) included in the sum, give \eqref{cellprob}. Shorter cells inherit the bound; a change of cells by bounded factors is absorbed by partitioning into shorter cells. The argument only needs arc lengths short enough that no endpoint domain wraps around the lift.
+For a fixed prepared residual \(G\), set \(z=e^{S_N}|G|\), let \(h_G\) be the number of cells it meets, and denote its post-trial normalized residual length by \(Y\); let \(U\) indicate that it is nonempty. The unweighted mean satisfies \(\EE Y\le e^{\epsilon_k}z\). Poisson association for increasing events follows by binning the marked centres and applying product-measure positive association, then taking the mesh to zero. For coverage this limit holds whenever no two endpoints or fixed cell endpoints coincide, almost surely. Thus the event of covering all \(h_G\) cells has probability at least \((1-q)^{h_G}\). Conditioning on it yields a density \(L'\) with
+\[
+ \EE L'=1,\quad \EE (L')^2\le\exp(C h_G/(WR_k)),\quad L'Y=L'U=0.
+\]
+Alternatively use one of \(r\) colours with disjoint influence domains within each colour, whose cells contain at least \(1/r\) of \(|G|\). On its cells multiply the independent densities \(1-\theta+\theta\ind_B/\PP(B)\) with \(B\) the event of full cell coverage. Positive association ensures that the mean residual at any other location cannot increase under the other, increasing density factors; this also applies after the indicated cell's own tilt by expanding the products into mixtures of increasing conditioning events. On a tilted cell its own factor is \(1-\theta\) on residual points. Consequently
+\begin{equation}\label{tilt}
+ \EE(L')^2\le\exp(C\theta^2 h_G/(WR_k)),\qquad
+ \EE(L'Y)\le e^{\epsilon_k}(1-\theta/r)z .
+\end{equation}
+The second moment is the product of \(1+\theta^2\PP(B^c)/\PP(B)\), using the uniform bound \eqref{cellprob}.
+
+\subsection{Drift and choosing a trial}
+An old closed residual \(F\) is the complement of at most \(L\) open arcs, each guaranteed throughout its whole current time window. Set \(x=e^{S_L}|F|\). Prepare at the candidate time using the shrunken arcs \(L<i\le N\); call the resulting residual \(G\). At each deterministic trial time given the old arcs and the trial list,
+\begin{equation}\label{preparation}
+ \EE z\le (1+Ce^{-3k})x,\qquad
+ \EE(h_G/W)\le C(x+e^{-k/4}).
+\end{equation}
+The first bound is the one-point survival estimate, since the total length loss is \(O(N e^{-6k})\). To obtain the second, the union of the cells meeting \(G\) lies in the \(O(1/N)\)-neighbourhood of \(F\) and avoids the prepared arcs shrunk by a further \(O(1/N)\). That neighbourhood has length at most \(|F|+C(L+1)/N\), and the extra length loss in the arcs is bounded. One-point survival integrated over this neighbourhood bounds the cell count, using \(\log(L+1)\le 3k/Q\), \(e^{S_L}\le C(L+1)\), and \(N\ge e^{k/2}\). The same estimates apply, with some positive exponential error rates, whenever preparation consists of the actual arcs stable on the candidate window, if its total expected loss of arc length is exponentially small and \(L^2/N\) is exponentially small.
+
+Write \(d=d_k\). Select a conditional density of mean one for each realized \(G\). Fix a large constant \(C_3\) and a small \(c_0>0\). If \(x\le c_0d^2\), use full conditioning when \(h_G/W\le C_3c_0 d^2\) and the trivial density otherwise. This event has probability at least \(3/4\) by \eqref{preparation} and \(d\ge k^{-1}\), for large enough \(k\). It saves a constant in \(\EE(L'U)\); Jensen bounds \(\EE(L'\sqrt Y)\) by \((1+Ce^{-ck})\sqrt x\). If \(x>c_0d^2\), use \eqref{tilt} with \(\theta=bd/\sqrt x\le1\) when \(h_G/W\le C_3x,\ z\ge x/4\), and use the trivial density otherwise. Here \(b\) is sufficiently small. If the event \(z\ge x/4\) has probability at least one half, the tilt is used with probability at least one quarter and saves \(cd\) in the mean of \(\sqrt Y\), by conditional Jensen. Otherwise the identity
+\[
+ \sqrt z=\sqrt x+(z-x)/(2\sqrt x)-(\sqrt z-\sqrt x)^2/(2\sqrt x)
+\]
+and \eqref{preparation} save at least a fixed multiple of \(\sqrt x\) from the baseline, hence a multiple of \(d\). In both regimes the density satisfies \(\EE((L')^2\mid G)\le e^{\tau k/4}\) by taking \(c_0,b\) small enough, and
+\begin{equation}\label{drift}
+ \EE[L'(\sqrt Y+U)]\le1+(1+Ce^{-ck})\sqrt x-c'\min(1,d).
+\end{equation}
+
+Condition on all preparation. With independent minorants the mean of \(B_T=T^{-1}\sum_i L'_i\) is one and its variance is \(\le2e^{-3\tau k/4}\). On \(B_T\ge1-e^{-\tau k/8}\),
+\[
+ \min_i(\sqrt{Y_i}+U_i)\le(1-e^{-\tau k/8})^{-1}T^{-1}\sum_i L'_i(\sqrt{Y_i}+U_i).
+\]
+On the complement use the first trial and Cauchy--Schwarz, since \(\EE(\sqrt{Y_1}+U_1)^2\le C(1+x)\) by its unweighted first moment. Chebyshev bounds the failure probability by \(2e^{-\tau k/2}\). On coupling success each actual residual from the shorter arcs is contained in its minorant residual. On coupling failure use \(1+e^{S_M/2}\le1+\sqrt M\) and the superexponential bound. Thus selecting the actual trial of smallest \(\sqrt{Y_i}+U_i\) satisfies the right side of \eqref{drift} plus \(Ce^{-c''k}(1+\sqrt x)\). All constants in these exponential error rates can be fixed before increasing \(Q\).
+
+\subsection{Maintaining a time window}
+Let \(K\) be a deterministic compact time set supporting a probability measure of full support with \(\mu(I)\le C|I|^s\), \(s>0\). Start in any time interval meeting \(K\) with a smaller closed interval of positive mass. In an old window partition into windows of width comparable to \(h=e^{-Bk}\); the union of cells of mass \(<h^2\) carries \(O(h)\) mass. All but at most half the old mass is retained for sufficiently large \(Q\) and starting \(k\), as the old window has mass at least its squared width and its stage index is at most \(k/Q\). Choose points of \(K\) in the retained windows. Greedily keeping a maximal \(e^{-ak}\)-separated subset of these points covers their union of cells by balls of radius \(O(e^{-ak})\). Hence at least \(c\mu(\text{old window})e^{ask}\) separated candidates are available. With \(\tau=as/3\), take \(B\) large and then \(Q\) large. Use the chosen cell as the next window. All choices of candidates are made without observing the new arcs.
+
+For Brownian centres the reflection principle, including both sides of a deterministic trial time, bounds the probability of a displacement at least \(e^{-6k}\) during any of the new windows by a summable bound \(O(e^{-k})\) after summing over candidate windows and new indices. For refreshing, shrunken arcs of positive length have rate \(O(e^{6\alpha k})\), and the union bound for any such window update has the same property with \(B\) large. Treat a window-maintenance failure as termination without success. On success the invariant is that all already-used shorter arcs cover their claimed part throughout the current window, so they need not shrink again. Conditional on the old trajectories all new blocks are independent of the history.
+
+With state value \(1+\sqrt x\) before termination and zero at success or failure, \eqref{drift} bounds the next conditional mean by a factor \(1+Ce^{-ck}\) times the state minus \(c'\min(1,d_k)\) while still running. Divide by the bounded product of the positive factors and telescope. Since the sum of the decrements diverges, the probability of running forever is zero. Starting arbitrarily late sends the total probability of window-maintenance failure to zero. This yields, for every fixed initial \(L\) and every interval meeting \(K\), almost surely a smaller interval meeting \(K\) with uniform full coverage by finitely many arcs of index \(>L\). Windows have positive mass and the Frostman bound makes their endpoints null. A countable base and the Baire theorem give a dense relative \(G_\delta\) of fully covered times on \(K\). Fixed-time noncoverage and Fubini give Lebesgue measure zero on the real line.
+
+To see the local dimension, place a two-branch self-similar Cantor set of dimension \(s\in(0,1)\) in a smaller time interval and vary it over a small interval of translations. Its natural measure meets the hypothesis above and its upper box dimension is \(s\), with covering number \(O(u^{-s})\) at scale \(u\). Almost surely the difference set of the fully covered times in the larger interval and the Cantor set has positive Lebesgue measure, by Fubini over translations. Measurability follows using open intervals of uniformly positive finite-cover margin, then their countable intersections and the universal measurability of analytic projections. One may form the open sets from rational closed subintervals: for continuous paths or finite refresh counts a positive finite-cover margin on such an interval is determined by a countable dense set and its right endpoint. If the time set had Hausdorff dimension below \(1-s\), a Hausdorff cover by intervals with diameters \(u_j\) would cover the difference set using \(O(u_j^{-s})\) intervals of length \(O(u_j)\) per interval, giving zero Lebesgue measure. Let \(s\downarrow0\) along a countable sequence. This proves Theorem \ref{main} for the exponential clock.
+
+
+\section{Unit-rate refreshing on the divergent side}
+Use the double-exponential clock. The same band selection works. Set \(U_0=e^{k/2}\), \(P=e^{k/4}\). There is an \(N\) with \(e^{U_0}\le N\le e^{2U_0}\), \(N\ell_{N+1}\le20\), and
+\begin{equation}\label{locband}
+ \sum_{N\le n\le N e^{2P}+2} e^{S_n}/n^2
+ \le C(P/U_0)R_{k/2} \le e^{-k/6}R_k.
+\end{equation}
+Indeed, average over \(N\) with harmonic weights. Admissible \(N\)'s have total harmonic weight at least \(cU_0\) by the length-sum argument. Each \(n\) enters a window of harmonic weight \(O(P)\), all such \(n\) being in the preceding band. The initial term \(e^{S_N}/N\) is itself bounded by a constant times the left side of \eqref{locband} by summing over \([N,2N)\).
+Let \(J\) be the first \(j>N\) with \(S_j-S_N\ge P\), and set \(M=m_{2k}-1\). If \(J>M\), the band mass would be at most \(Ce^{3U_0-e^k}\), contradicting \(R_k\ge k^{-3}\). Also \(S_J\le3U_0\), so the \(R_k\)-mass before \(J\) is negligible by the same estimate. For \(J>Ne^{2P}\), the remaining sum from \(Ne^{2P}\) to \(J\) costs at most \(Ce^{S_N+P}/(Ne^{2P})\). If \(J\le Ne^{2P}/2\) pay the final term \(e^{S_J}/J\) by \([J,2J)\) in \eqref{locband}; otherwise that term has the last exponential bound up to a constant. These estimates prove
+\begin{equation}\label{early}
+ B(N,J)\le C e^{-k/6}R_k,\qquad J\ell_{J+1}\le3U_0 .
+\end{equation}
+Also \(WR_k\ge c e^{k/6}\), which suffices for the local tilt.
+
+\subsection{Dependent Poisson minorants}
+Take \(T=\lfloor e^{\tau k}\rfloor\) candidate windows of equal width \(h\asymp e^{-Bk}\), at gaps at least \(e^{-ak}\) in a time interval of length at most one, with \(\tau<a<1/4\). Use only the arcs whose positions are stable throughout a window. In preparation each arc is retained with probability \(e^{-h}\), independently; the small exponent error is \(O(hS_M)\). In \eqref{preparation} one may use \(\log(L+1)\le3e^{2k/Q}\) and \(N\ge e^{U_0}\).
+
+In the trial part group indices as before with \(\eta=e^{-5k}\) and use the shortest length per batch. The window indices over which one position is stable form a contiguous interval of indices \(I\), or the empty set. A label has at most one position with a given nonempty interval \(I\). The probability \(p_I\) of its occurrence is at least \(ce^{-2ak}\): require the appropriate stable lifespan and at least one refresh between it and each of its adjacent excluded windows. The intervals used for these left and right requirements have lengths at least a constant times \(e^{-ak}\), and the observation span is at most one. For each batch \(g\) and class \(I\), introduce independent Poisson counts of mean \((1-\eta)m_gp_I\). The true marginal count for each class is binomial. Separate the true and minorant counts at \((1-\eta/2)m_gp_I\), using exponential moment bounds. Since \(m_g\ge c\eta e^{U_0}\), a union bound over \(O(T^2)\) classes and \(O(\eta^{-1}\log M)\) batches gives failure at most \(\exp(-e^{U_0/2})\). Conditional on all update times and counts, all the distinct lifetime centres are independent uniform; use shared location lists for each class. The true dependency between counts is unrestricted by this construction.
+
+A window's marginal batch intensity is \((1-\eta)e^{-h}m_g\). Two windows at start separation \(\Delta\) share the fraction \(\rho=e^{-\Delta}\) of every batch intensity; their two other parts and the shared part are independent. Indeed the probability of a life covering those windows jointly is \(e^{-(h+\Delta)}\). If a batch crosses an index cut, split its intensity proportionally and retain its common minimum length. On any consecutive part of the indices, the overlap-exponent error is \(O((\eta+h)S_M+\eta N\ell_{N+1}+\eta S_M)\), by the same summation by parts. It is exponentially small because \(S_M\le\log M\le e^{2k}+1\).
+
+\subsection{A two-window bound}
+For nearby \(1/N\)-cells \(Q,Q'\) and different windows \(i,j\), let \(F_i(Q),F_j(Q')\) be the events of failed coverage by their Poisson minorants. We claim
+\begin{equation}\label{twowindow}
+ \PP(F_i(Q)\cap F_j(Q'))\le C e^{-c k}/(WR_k).
+\end{equation}
+Split each cell into or cover it by \(O(J/N)\) fine cells of length comparable to \(1/J\). For each fine cell the late indices \(J<n\le M\) alone fail with probability at most \(C e^{S_J}/(JR_k)\), by the stopping-location proof of \eqref{cellprob} with the part of \(R_k\) after \(J\), which is \(R_k(1-o(1))\). This proof does not require the longest late arc to have length \(O(1/J)\): it uses only no wrapping, which holds because all new arcs have length \(O(1/N)\).
+If two fine cells with centres at distance \(u\) both contain an early residual point, their centres must avoid the early arcs after those are shortened by \(O(1/J)\). The joint probability is at most \(C\exp(-2A+\rho H_{N,J}(u))\), where \(A=S_J-S_N\) and \(H_{N,J}(u)=\sum_{N<n\le J}(\ell_n-u)_+\). The constant absorbs the \(O(1)\) total shortening and the exponentially small grouping error. The early and late minorants are independent. If \(u>\ell_{J+1}+C_0/J\), for a large fixed \(C_0\), the late influence domains are disjoint, including for the shared component. The late failure bound can then be squared. Summing over such pairs, by monotonicity or comparison with the integral using the preceding mesh interval, gives
+\[
+ \frac{Ce^{2S_N}}{N R_k^2}\int_0^{C_1/N}e^{H_{N,J}(u)}\,du
+ \le \frac{Ce^{-k/6}}{WR_k}
+\]
+using \eqref{integral} and \eqref{early}. For the near pairs there are at most \(C(J/N)(1+J\ell_{J+1})\) possibilities; use only one late requirement and \(H_{N,J}\le A\). Their contribution is at most
+\[
+ \frac{C(1+3U_0)}{WR_k}\exp(-(1-\rho)A).
+\]
+Since \(1-\rho\ge ce^{-ak}\) and \(A\ge P\), this proves \eqref{twowindow}.
+
+\subsection{Covariance of the tilting densities}
+Every density used in \eqref{drift} is a convex combination of densities for conditioning on coverage of a specified cell subfamily, including the empty family. For the product tilt this follows by expansion and disjoint influence domains. Given the preparation, fix two such events \(A_i,A_j\). Interpolate the shared fraction \(u\) from zero to \(\rho\) while keeping the two marginal intensity measures fixed, denoted by \(\nu\) here. Differentiating the finite Poisson series,
+\begin{equation}\label{interp}
+ \frac{d}{du}\PP_u(A_i,A_j)=
+ \int \EE_u[D_z\ind_{A_i}(\xi_i) D_z\ind_{A_j}(\xi_j)]\,d\nu(z),\qquad
+ D_zF(\xi)=F(\xi+\delta_z)-F(\xi).
+\end{equation}
+The separate marginal derivatives cancel the single differences created by the shared part. Each pair of nonzero increments requires a newly covered cell in both windows. These two cells must have overlapping influence domains at \(z\), so they are nearby. Remove from the two families every cell whose influence domain meets either of the two affected domains. This deletes only a bounded number of cells. The remaining simultaneous coverage event \(E\) is independent of the two individual increments, including for the common process. On a nonzero product increment it occurs. By association \(\PP_u(A_i,A_j)\ge\PP_u(E)(1-q)^C\), where \(q\) is a uniform upper bound at each cell. Divide \eqref{interp} by \(\PP_u(A_i,A_j)\), sum over nearby affected pairs and integrate. The resulting upper bound on the log ratio to independent probabilities is at most a constant times the sum of the individual cell-event covariances, by \eqref{interp} for each pair of individual events. Each is at most the probability of joint failure, bounded in \eqref{twowindow}. After mixing the conditioning densities we obtain
+\[
+ \EE(L'_i L'_j\mid\text{preparation})
+ \le \exp\{C e^{-ck}\min(h_i,h_j)/(WR_k)\},
+\]
+where \(h_i,h_j\) bound the number of cells in any condition used in each window. The same argument permits unequal marginal intensities: interpolate linearly from no shared part to its actual intensity and remove that intensity from both unique parts, so the factor \(d\nu\) in \eqref{interp} is replaced by the actual shared intensity measure.
+
+For the unit-rate construction, stop without success if the entering \(x>e^{\zeta k}\), with \(\zeta<c/2\). Else use a nontrivial tilt only when \(h_i/W\le C_3(x+c_0d_k^2)\) (the individual eligibility restrictions above may still be enforced). Since \(R_k\ge k^{-3}\), the last covariance bound is \(1+O(e^{-c'k})\), also true when a density is one. This replaces independence in the \(B_T\) estimate by exponentially vanishing conditional variance. The unweighted second moment and \eqref{drift} apply as before, and the failure probability of the minorants can safely be multiplied by \(1+\sqrt M\). Window persistence needs no additional success event, since only stable arcs are used. Dropping the negative drift, the expected stopped state at each stage just before applying the size cap is bounded by \(C(1+e^{S_{L_{\rm init}}/2})\), by the summable product estimate. Therefore the total probability of size-cap failure is bounded by this constant times \(\sum_k e^{-\zeta k/2}\), arbitrarily small by delaying the fixed-\(L_{\rm init}\) start. Setting the state to zero at size-cap failure only improves the drift there. The window and dimension arguments complete Theorem \ref{main} in the unit-rate case.
+
+
+\section{Intermediate refreshing rates}
+Write \(u=\log m_k\). The assumptions in Theorem \ref{clock} imply, for large \(k,n\),
+\[
+ c k\le u\le 2e^k,\qquad g(m_k)\le k/c_*,\qquad g(2n)\le g(n)/c_* .
+\]
+The first bounds use \(\log(1+\log n)\le g(n)\le C\log n\); for the other bounds use the square-root comparison and monotonicity. Iterating it finitely many times shows that the index interval from \(m_k^{1/4}\) to \(2m_{2k}\), with rounding, has mass at most a sum \(R_k^*\) of finitely many neighbouring dyadic bands \(R_{2^j k}\), with a bounded range of \(j\). Increasing by a fixed dyadic factor \(Q\) instead of two changes only the number of neighbouring bands. For convergence choose the good \(N_k\in[m_k,\lceil m_k^{3/2}\rceil]\) as before and take \(M=N_{Qk}\), choosing \(Q\) large enough that \(m_{Qk}^{1/2}>m_k^{3/2}\) for large \(k\). To see this, apply the square-root comparison twice and take \(c_*^2 Q k>k\). The time-tree argument now uses total additional length exponent at most \(h\lambda_M S_M\le h e^{g(M)}\). The square-root comparison implies \(g(M)\le Qk/c_*^2\) for large \(k\), so choose \(h\) comparable to \(e^{-Bk}\) with \(B>Q/c_*^2+3\). The endpoint terms of \(B(N,M)\) lie within the same bounded number of neighbouring bands after increasing that number if necessary. Since \(\sum_k\sqrt{kR_k^*}<\infty\) when \(D<\infty\), the previous recurrence gives absence.
+
+For divergence the good-band condition is \(R_k^-=\sum_{j=-b}^{-1}R_{2^jk}\le\sqrt k R_k\) for a fixed sufficiently large \(b\), together with \(R_k\ge k^{-3}\). Indeed on excluded bands \(\sqrt{kR_k}\le C_b k^{-1/4}\sum_{j=-b}^{-1}\sqrt{2^jk R_{2^jk}}\), so the same absorption applies. Set \(M=m_{2k}-1\), so \(g(M)<2k\). Using a sufficiently large dyadic separation \(Q\), iteration of the square-root comparison gives \(\log(L+1)\le u/32\) for previous endpoints \(L\); for example first compare at \(m_k^{1/64}\), then choose \(Q\) so that the previous upper clock level is below that lower bound. Take windows of width comparable to \(e^{-12k}\) and require stability in each; preparation loses at most \(h\lambda_M S_M\le e^{-10k}\), and its neighbourhood estimate has exponentially small error whenever \(N\ge m_k^{1/4}\). Use \(a>0\) sufficiently small below, \(\tau=as/3\) for a Frostman time support, then fix \(Q\). In every case the sum in \eqref{lowerint} can include the term at \(M\) using its own interval \([1/(M+1),1/M]\).
+
+\emph{Fast bands: \(\log u<c_*k/2\).} Choose \(m_k^{1/2}\le N\le m_k^{3/4}\) with \(N\ell_{N+1}\le20\) and \(W^{-1}\le C R_k^-/u\le C R_k/\sqrt k\) by harmonic averaging. The condition on \(g(\sqrt{m_k})\) gives \(\log\lambda_{N+1}\ge c_*k/3\) for large \(k\). Take \(a<c_*/6\). A given label is successful when there is no refresh in any of the candidate windows and there is a refresh in every gap. Its failure probability is at most \(Th\lambda_M+T\exp(-\lambda_{N+1}e^{-ak}/2)\le e^{-8k}\); labels are independent, and their conditional successful positions are independent uniform across windows. Group at index \(i\) in batches of size \(\lceil i^{2/3}\rceil\) (merge a short last batch), use the shortest length and \(\eta_i=e^{-4k}+i^{-1/6}\). With high probability the successful count in each batch exceeds the Poisson count of rate \((1-2\eta_i)m_g\) in every window. Indeed separating at \((1-\eta_i)m_g\) gives failure at most \(C T\sum_{i\ge N}\exp(-c i^{1/3})\). Matching lists as above gives independent minorants across trial windows. The length-exponent loss is bounded by
+\[
+ C\left(e^{-4k}S_M+\sum_{i\ge N}i^{-1/6}\ell_i+
+ \sum_{i=N}^{M-1}i^{2/3}(\ell_i-\ell_{i+1})\right)=O(e^{-c k}).
+\]
+For the last two terms use \(\ell_i\le(\log i)/i\) and summation by parts; for the first use \(S_M\le e^{2k}\). The local tilt and independent-trial selection apply. To bound coupling failures, instead of multiplying by \(\sqrt M\), use Cauchy--Schwarz and the unweighted second-moment bound \(C(1+x)\) for the actual first trial. This bound follows just from one-point survival, as the loss exponent for requiring window stability is at most \(h\lambda_M S_M\).
+
+\emph{Slow bands: \(\log u\ge c_*k/2\).} Choose \(U_0=u/4,\ P=\sqrt{U_0}\), \(a<c_*/8\), and \(N\in[e^{U_0},e^{2U_0}]\) by the same averaging as in \eqref{locband}, which now costs \(C(P/U_0)R_k^-\). All indices used in that averaging lie between \(m_k^{1/4}\) and \(m_k\) and are controlled by \(R_k^-\). Thus \eqref{early} holds with \(e^{-ck}\) and \(S_J\le3U_0\); the lost \(R_k\)-mass before \(J\) is \(O(e^{-u/4})\). The near-pair estimate uses \((1+3U_0)\exp(-c e^{-ak}P)\), still negligible. In the lifetime construction the class probabilities for label \(i\) may now be \(p_{i,I}\). In a batch of width \(\lceil e^{-12k}i\rceil\), let \(\bar p_I\) be their mean, discard classes of mean less than \(e^{-12k}\), and take Poisson counts of means \((1-e^{-8k})m_g\bar p_I\) for the others. The original marginal counts are independent Bernoulli sums per class across labels; the exponential moment proof now uses the product of their respective transforms. It gives the same total failure \(\exp(-e^{U_0/2})\). The loss in either window's marginal intensity, as a fraction of original batch size, is \(O(h\lambda_M+e^{-8k}+T^2e^{-12k})\); grouping costs the same kind of summation-by-parts error. Multiplication by \(S_M\le e^{2k}\) still gives an exponentially small loss. The original shared fraction is at most \(e^{-\Delta}\) since the rates are at least one. From the marginal loss just obtained, the actual shared intensity relative to either marginal is at most \(1-ce^{-ak}\). The two-window argument applies with this bound and both marginal exponent losses. The version of \eqref{interp} for unequal marginals gives the same density covariance estimate. Apply the size cap and drift in the slow bands, and, with decreased constants if necessary, use their estimates also in the fast bands. This completes Theorem \ref{clock}.
+
+\section{Deterministic time targets}
+\begin{theorem}\label{intersect}
+Let countably many of the processes on the divergent side be given on the same time axis, with arbitrary dependence between processes. If \(K\) is a fixed compact time set of positive Hausdorff dimension, their common set of fully covered times \(T\) satisfies \(\dim_H(T\cap K)=\dim_H K\) almost surely.
+\end{theorem}
+For any fixed full-support Frostman measure the window arguments give a dense relatively open union of finite success windows for each process and each starting index. Intersecting these unions and applying Baire needs no independence. To get the dimension conclusion take \(0<t<t+2\varepsilon<\dim_H K\) and a probability measure \(\nu\) on \(K\) with \(\nu(I)\le C|I|^{t+2\varepsilon}\). Independently retain each dyadic child of a retained interval with probability \(2^{-t}\), and at level \(n\) restrict \(\nu\) to the retained cells with weight \(2^{nt}\). For two points whose common-ancestor depth is \(j\), the second moment repetition factor is at most \(2^{jt}\le |x-y|^{-t}\). Hence the expected \(\varepsilon\)-energy is bounded uniformly by the \((t+\varepsilon)\)-energy of \(\nu\). Countably many test functions and the \(L^2\) martingale theorem give a weak limit, of mean total mass one and almost surely finite \(\varepsilon\)-energy by lower semicontinuity and Fatou. With positive probability it is nonzero. On that event restrict it to a positive-mass closed part where its \(\varepsilon\)-potential is bounded (the potential is lower semicontinuous), obtaining a Frostman measure supported on both \(K\) and the retained limit. Apply the first argument conditionally on that independent support and use Fubini. Almost every realization of \(T\cap K\) meets the retained limit with positive probability in the auxiliary experiment. A fixed set of dimension \(<t\) has meeting probability zero, by dyadic covers with total \(\sum |I|^t\) arbitrarily small and the probability \(2^{-nt}\) for a given depth-\(n\) cell. Dyadic endpoints are countably many and each survives with probability zero. These events are measurable by the window description and analytic projections; the bounded-potential restriction can use the first integer level of positive mass. Let \(t\uparrow\dim_H K\) countably. The other inequality is inclusion.
+
+\begin{theorem}\label{zero}
+Suppose \(K\subset[0,1]\) is a nonempty fixed compact set carrying a probability measure of full support with a uniform two-sided estimate
+\[
+ \mu([t-r,t+r])\asymp \exp[-s\psi(\log(1/r))]\quad(t\in K,\ r\text{ sufficiently small}),
+\]
+where \(s>0\) and either \(\psi(u)=u^\theta,\ 0<\theta\le1\), or \(\psi(u)=\log u\). Write \(f=\psi^{-1}\). For the exponential models in Theorem \ref{main} use \(m_k=\lceil \exp(f(k))\rceil\); for the unit-rate model use \(m_k=\lceil\exp(\exp(f(k)))\rceil\). If \(D<\infty\) almost surely there is no fully covered time in \(K\); if \(D=\infty\) these times contain a dense relative \(G_\delta\) in \(K\) of \(\mu\)-measure zero. The divergence conclusion holds simultaneously for countably many such processes, without independence between them.
+\end{theorem}
+Put \(u=f(k)\), \(v=f(2k)\); \(u\ge k,\ v\ge2u\) and \(v=O(u^2)\). The number of dyadic windows of width comparable to \(e^{-Bv}\) meeting \(K\) is at most \(Ce^{C_B k}\): use a separated cover and the uniform lower mass estimate. For convergence use these windows only. In the exponential models the good \(N_k\) are as before and \(\log M\le2v\); discard arcs shorter than \(e^{-10v}\) in the refresh mesh or bound Brownian displacements by that quantity. The union bounds in the convergent proof are summable even if all time mesh intervals are included in the displacement check. Apply concentration only to the selected mesh endpoints. In the unit-rate model \(\log M\le2e^v\), so the additional Poisson length exponent is \(O(e^{-(B-1)v})\). The cell count for the concentration bound stays exponential in \(k\), not in \(v\); hence the drift error remains \(C\sqrt{k(R_k+R_{2k})}\). The convergent residual argument applies.
+
+For divergence choose candidate windows of radius \(e^{-Bv}\) centred in \(K\), with gaps at least \(e^{-au}\). In the central half of an old window, centred in \(K\), the mass is at least \(ce^{-C_B k'}\) for the old stage \(k'\). A ball at the new separation has mass at most \(Ce^{-c_a k}\), with \(c_a=s\) in the logarithmic case up to the constant \(C\). Thus for a sufficiently large band separation \(Q\) one can find \(T=\lfloor e^{\tau k}\rfloor\) candidates inside the parent window. Make \(a<1/4\) and in the power-rate case \(a<\alpha/8\). The good-band selection and \(d_k\) are unchanged.
+In the exponential models choose \(N\in[e^{u/2},e^{3u/4}]\); the harmonic averaging gives \(W^{-1}\le C R_{k/2}/u\le CR_k/\sqrt k\). Shorten by \(e^{-6v}\); the heat-kernel bound is \(Ce^{au/2}\). With \(\eta=e^{-\delta u}\), \(3\delta<1/2-a/2\), the length error is \(O(v\eta+M e^{-6v})\) and the minorant coupling exponent is at least \(ce^{(1/2-3\delta-a/2)u}\); for power-rate refreshing it follows from the gap estimate \(M\exp(-ce^{(\alpha/2-a)u})\). Since \(v=O(u^2)\), all sums still converge. The window persistence bound holds with \(B\) sufficiently large. Also \(\log(L+1)\le 3f(2k')\le6u/Q\), so the preparation holds.
+In the unit-rate model use \(U_0=e^{u/2}\), \(P=e^{u/4}\). The early sum has cost \(C e^{-u/4}\sqrt k R_k\le e^{-k/6}R_k\) for all sufficiently large \(k\). The count construction uses \(\eta=e^{-5v}\), \(p_I\ge c e^{-2au}\) and batch size at least \(c\eta e^{U_0}\). Its failure is at most \(\exp(-e^{U_0/2})\) and its marginal loss in the length exponent at most \(C e^v(\eta+h)\); here \(v=O(u^2)\). The near-pair term is controlled by \((1-\rho)P\ge c e^{(1/4-a)u}\). Preparation uses \(\log(L+1)\le3e^{f(2k')}\). Thus the same dependent-trial density and size-cap argument applies. Every success window has its centre in \(K\), giving the relative openness and density by the Baire proof; taking a countable intersection gives the simultaneous version. Measure zero follows from fixed-time noncoverage and Fubini. For \(\theta<1\) or the logarithmic gauge, the separated window count gives upper box dimension zero of the target.
+
+\section{Examples and scope}
+Take eventually
+\[
+ \ell_n=\frac1n\left(1-\frac{\beta}{\log n}
+       -\frac{\gamma}{\log n\,\log\log n}\right).
+\]
+The first finitely many lengths can be adjusted monotonically. Then \(e^{S_n}\asymp n/((\log n)^\beta(\log\log n)^\gamma)\), so \eqref{static} holds precisely when \(\beta>1\), or \(\beta=1,\gamma>1\). In this regime, for the exponential models exceptional times exist when \(\beta<2\), or \(\beta=2,\gamma\le2\). The unit-rate model has none when \(\beta>1\); when \(\beta=1\) it has them precisely for \(1<\gamma\le2\). For \(\lambda_n=\exp((\log n)^\sigma)\), \(0<\sigma\le1\), the clock bands have \(R_k\asymp k^{(1-\beta)/\sigma}(\log k)^{-\gamma}\) when \(\beta>1\), giving the threshold \(1+\sigma\) with the same \(\gamma\le2\) endpoint.
+
+When \(\beta=1,\gamma>1\) all these positive-\(\sigma\) clocks give divergence directly. For \(\psi(u)=u^\theta\) the exponential models on \(K\) have the corresponding threshold \(1+\theta\); the unit-rate threshold at \(\beta=1\) is \(1<\gamma\le1+\theta\). For \(\psi(u)=\log u\), the exponential model on \(K\) has the same criterion as the unit-rate model on the full time axis. For instance \(\beta=3/2,\gamma=0\) produces exceptional times of local dimension one in the Brownian model, but none on such a fixed logarithmic-gauge target. The case \(\ell_n=c/n\), \(0<c<1\), gives no exceptional times in the models of Theorem \ref{main}, consistent with the unit-rate result of \cite{J}. If the total length is finite, a tail shorter than the circumference directly excludes full coverage at all times.
+
+This paper treats Type IV, not the unresolved regimes of Types I or II in the original work. The regularity assumption on the intermediate clock and the fixed-target hypotheses are part of the statements. We do not use a tree-percolation comparison to conclude the results for the circle.
+
+\begin{thebibliography}{9}
+\bibitem{JS} J. Jonasson and J. E. Steif, \emph{Dynamical models for circle covering: Brownian motion and Poisson updating}, Ann. Probab. \textbf{36} (2008), 739--764, \href{https://doi.org/10.1214/07-AOP340}{doi:10.1214/07-AOP340}.
+\bibitem{J} J. Jonasson, \emph{Dynamical circle covering with homogeneous Poisson updating}, Statist. Probab. Lett. \textbf{78} (2008), 2400--2403.
+\bibitem{PT} S. Popov and A. Teixeira, \emph{Soft local times and decoupling of random interlacements}, J. Eur. Math. Soc. \textbf{17} (2015), 2545--2593, \href{https://arxiv.org/abs/1212.1605}{arXiv:1212.1605}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

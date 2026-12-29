@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\hd}{\dim_{\rm H}}
+\newcommand{\fd}{\dim_{\rm F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\DeclareMathOperator{\Var}{Var}
+\title{Fourier Dimension of Markov Visit Times\\and Sharp L\'evy Ratios}
+\author{requirebuzz}
+\date{}
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\begin{abstract}
+For a reversible c\`adl\`ag Markov process with an invariant locally finite measure and an absolutely continuous initial law, the times spent in any fixed analytic target form a Salem set in every interval, simultaneously under smooth changes of time. If the $L^2$ semigroup is not reversible but its derivative is $O(t^{-\kappa})$, the Fourier dimension is at least the Hausdorff dimension divided by $\kappa$. For L\'evy processes we identify the best universal ratio from the characteristic exponent and give sharp examples at every prescribed Hausdorff dimension for one-dimensional finite-variation processes with nonzero drift. Applications include exceptional times of dynamical percolation. A symmetric process started from a fixed point shows the necessity of an initial-law qualification.
+\end{abstract}
+
+\section{Visit times and a smoothing criterion}
+We use $\widehat\nu(u)=\int e^{-iut}\,d\nu(t)$. Fourier dimension is capped at one. The lower bounds below use probabilities with compact support contained in the set, not just probabilities giving it full mass. Upper bounds hold even under the latter convention. We assign dimension zero to the empty set. The target is fixed before sampling the process.
+
+\begin{theorem}\label{main}
+Let $E$ be Polish, $X$ a time-homogeneous c\`adl\`ag Markov process with invariant nonzero locally finite Borel measure $m$, and $P_t=e^{-tL}$ its strongly continuous contraction semigroup on $L^2(m)$. Suppose, for some $\kappa\ge1$,
+\[
+ P_tL^2(m)\subset D(L),\qquad \|LP_t\|_{2\to2}\le Ct^{-\kappa}\quad(0<t\le1).
+\]
+For every fixed analytic $F\subset E$ and every initial probability absolutely continuous with respect to $m$, almost surely for all intervals $I\subset[0,\infty)$, the set $T_I(F)=\{t\in I:X_t\in F\}$ satisfies
+$\fd T_I(F)\ge\hd T_I(F)/\kappa$.
+For each $0<d<\hd T_I(F)/\kappa$ there is one probability $\nu$ with compact support in $T_I(F)$ such that
+\[
+ \left|\int e^{iR\phi(t)}\,d\nu(t)\right|\le C_{\nu,\phi,d}(1+|R|)^{-d/2}
+\]
+for every smooth real phase on a neighborhood of the support with nowhere-vanishing derivative there. The estimate is uniform on each such bounded class on a fixed neighborhood of the support, with a uniform derivative lower bound and sufficiently many derivatives bounded. In particular, for a reversible process the dimension equality holds, including simultaneously after any smooth diffeomorphism of time.
+\end{theorem}
+
+If $P_t$ is self-adjoint, the spectral theorem gives the derivative estimate with $\kappa=1$, while the Fourier-energy identity gives $\fd\le\hd$. This proves the reversible assertion once the general criterion is established.
+
+\subsection{Detecting visits by an independent clock}
+Fix $0<s<1$ and put $a=1-s$. Let $S$ be an independent stable subordinator of index $a$ and let $D$ be an independent unit exponential variable. Put $V_u=D+S_u$. Its undelayed potential density is $x^{-s}/\Gamma(a)$ on $(0,\infty)$ by Laplace transformation. If a bounded analytic set $B\subset(c,b)\subset(0,\infty)$ has $\hd B>s$, the clock hits $B$ with positive probability. For proof, take a compact $K\subset B$ supporting a probability of finite $s$-energy by Frostman's lemma. If $K$ has positive Lebesgue measure, use $D$. Otherwise convolve that probability with a smooth positive approximate identity to obtain $f_\eps$. The potential density of $D+S$ is bounded above and below by positive constants on $[c/2,2b]$. The random variable $Z_\eps=\int_0^\infty f_\eps(V_u)\,du$ has uniformly positive first moment and second moment bounded by a constant times the original $s$-energy. In fact, ordering the two times and using independent increments gives an upper bound by the integral of $|x-y|^{-s}$ against the two smoothed measures. Smoothing the kernel at scale $\eps$ costs at most a constant multiple of the original kernel, both at distances at most $4\eps$ and at greater distances. Cauchy--Schwarz and shrinking neighborhoods give a positive probability that the closed range intersects $K$. The range tends to infinity, and its only missing closure points are countably many pre-jump values. Conditional on $S$, the independent density of $D$ ensures that none of these lands in the null set $K$.
+
+Choose an initial probability density $h$ bounded and strictly positive $m$-almost everywhere; a countable cover by finite-measure sets exists by local finiteness and second countability. Fix rational $0<c<b$ and an integer $M\ge1$. The event that the clock hits $F$ at a time $V_u$ in $[c,b]$, with $u\le M$, is analytic on the canonical path space. On this event, universally measurably select a witnessing clock time; the selected positions give a finite universally measurable distribution carried by $F$. Inner regularity and capacitability give a countable collection of fixed compact subsets of $F$ covering it up to a null set. It therefore suffices to handle one fixed compact target $K$ and then take their countable union.
+
+Let $\tau$ be the first $u\le M$ with $V_u\in[c,b]$ and $X_{V_u}\in K$, and let $H$ be the event of such a hit. Closedness and right continuity give a hit at $\tau$. On $H$ put $\tau_n=2^{-n}(\lfloor 2^n\tau\rfloor+1)$ and $T_n=V_{\tau_n}$, so $T_n\downarrow T=V_\tau$. For each grid point $r$, the event $\tau_n=r$ is $\{\tau<r\}\setminus\{\tau<r-2^{-n}\}$, measurable after completion from the clocks up to $r$ and the path up to $V_r$. This follows by projecting the jointly Borel evaluation restricted to the stopped histories. Conditional integration at that grid point only uses the ordinary deterministic-time Markov property after fixing the clock up to $r$. This avoids any use of strong Markov properties for a limit stopping position with possibly singular law.
+
+\subsection{Weighted future laws and the semigroup estimates}
+Let $g_n$ be the density of $X_{T_n}$ on $H$ weighted by $e^{-S_{\tau_n}}$. It is bounded for each $n$ by summing finitely many marginal densities, each bounded by $\|h\|_\infty$. Its mass is at most one. Define
+\[
+ U=\frac1{\Gamma(a)}\int_0^\infty t^{a-1}e^{-t}P_t\,dt .
+\]
+For $f\ge0$, integrate the independent future clock from $\tau_n$ onward. Then
+\[
+ \langle g_n,Uf\rangle=\E_h\!\left[1_H\int_{\tau_n}^\infty e^{-S_v} f(X_{V_v})\,dv\right]
+ \le \|h\|_\infty\int f\,dm
+\]
+because $\int_0^\infty\E e^{-S_v}\,dv=1$. For $N\ge1$ truncate $g_n$ to $g=g_n1_{\{Ug_n\le N\}}$. Since $U^*g_n\le\|h\|_\infty$, the discarded mass is at most $\|h\|_\infty/N$. If $G$ denotes multiplication by $\sqrt g$, the positive kernel Schur bound gives $\|GUG\|\le\sqrt{N\|h\|_\infty}$, applying Cauchy--Schwarz to the two-variable measure $m(dx)U(x,dy)$ restricted to $\{g>0\}$ in both coordinates.
+
+Write $R_r=(r+L)^{-1}$. The Laplace and Gamma integrals give
+\[U=(\Gamma(a)\Gamma(1-a))^{-1}\int_0^\infty v^{-a}R_{1+v}\,dv.\]
+Accretivity of $L,L^*$ implies
+\[
+ \Re\langle R_r w,w\rangle\ge r\max(\|R_rw\|^2,\|R_r^*w\|^2).
+\]
+For $r\ge1$ the resolvent identity gives $\|R_rw\|\le3\|R_{1+v}w\|$ on $r\le v\le2r$, and likewise for the adjoints. Taking $w=Gf$ and integrating over that interval yields
+$\|R_rG\|+\|GR_r\|\lesssim_N r^{-1+a/2}$.
+By splitting $P_t$ into equal factors, $\|L^jP_t\|\lesssim_j t^{-j\kappa}$ for each integer $j\ge1$; higher derivatives of the semigroup at positive times follow from these bounds (for example by the Taylor remainder). With $B(t)=GP_tG$ and $r=t^{-\kappa}$, insert the factorization
+$G L^jP_tG=(GR_r)[(r+L)^2L^jP_t](R_rG)$ to obtain
+\begin{equation}\label{Bder}
+ \|B^{(j)}(t)\|\lesssim_{j,N} t^{-\kappa(a+j)},\qquad 0<t\le1.
+\end{equation}
+These estimates alone might not be locally integrable. Crucially, $B(t)$ is positivity preserving and the time integral in the pointwise order satisfies
+\begin{equation}\label{posint}
+ 0\le \int_0^b B(v)\,dv\le C_a b^sGUG\qquad(0<b\le1).
+\end{equation}
+For $0\le\chi\le1$ supported in $[0,b]$, the operator
+$K_\chi f(t)=\int_t^1\chi(u-t)B(u-t)f(u)\,du$ on $L^2([0,1];L^2(m))$ hence has norm $O_N(b^s)$. Indeed on zero-extended functions, the time Fourier multiplier is $\int e^{iuv}\chi(v)B(v)\,dv$, whose pointwise absolute value is dominated by the positive operator in \eqref{posint} acting on the modulus of the input; apply Plancherel.
+
+\subsection{High moments}
+Let $\mu_g(dt)=g(X_t)dt$ on $[0,1]$, under the stationary path measure $\Pp_m$ (possibly infinite), and choose $w\in C^\infty([0,1])$ flat at both endpoints and positive on $(0,1)$. For $0<\gamma<1/\kappa$, $R\ge2$ and $q\ge1$,
+\begin{equation}\label{moment}
+ \E_m\left|\int e^{iR\phi(t)}w(t)\,d\mu_g(t)\right|^{2q}
+ \le (2q)!C^{2q}\|g\|_1R^{-q\gamma s}.
+\end{equation}
+The constant is uniform on classes with $\inf|\phi'|\ge l>0$ and bounded $C^{p+1}$ norm, for a fixed $p$ depending on $s,\kappa,\gamma$ but not $q$.
+
+Order the $2q$ times. The expectation density on each simplex is
+$\langle\sqrt g,B(t_2-t_1)\cdots B(t_{2q}-t_{2q-1})\sqrt g\rangle$.
+On the time-state space each ordered term is a product of the time multipliers $we^{\pm iR\phi}$ and the integral operators for successive gaps. Split each gap by a smooth partition into short ($\le\Delta=R^{-\gamma}$) and long ($\ge\Delta/2$). A short gap has operator norm $O(\Delta^s)$ by \eqref{posint}; a long gap has norm $O(1)$. The long part $B_L$ has derivative of order $j$ bounded by $C_j\Delta^{-\kappa(a+j)}$, using \eqref{Bder} and $\kappa\ge1$. An interior odd time with both adjoining gaps long can be integrated first, with neighboring even times $x<y$ fixed. Its kernel is
+\[
+ \int_x^y w(t)e^{\pm iR\phi(t)}B_L(t-x)B_L(y-t)\,dt .
+\]
+After $p$ integrations by parts this kernel is bounded by
+$C_p R^{-p}\Delta^{-\kappa(2a+p)}$, also as a time-state integral operator on a unit interval. There are no boundary terms because the long cutoff is identically zero near gap zero. Choose $p$ to make the bound $O(\Delta^s)$. For the first odd time with one adjoining long gap, the same argument applies to the end vector $\sqrt g$, with $w$ flat at time zero. These odd integrations use disjoint gaps. Each remaining odd time is incident to a short gap, distinct for different odd times. Thus each ordered term gains $\Delta^{qs}$, while time endpoint vectors contribute $\|g\|_1$. The number of gap choices is $\le2^{2q-1}$, yielding \eqref{moment}. Without oscillation, the same operator representation for all gaps gives uniformly bounded mass moments; for an open interval $J$ of length $b$, the endpoint vectors restricted to $J$ and \eqref{posint} give $\E_m\mu_g(J)^2\lesssim b^{1+s}$.
+
+\subsection{Limit and localization on the same sampled path}
+For each fixed $N$, take a subsequence whose truncated finite future laws converge weakly to a finite law $Q_N$ on the Skorokhod space, as detailed below. For the corresponding $\mu_{g_n1_{\{Ug_n\le N\}}}$, apply weak compactness to the integrals against a countable dense subset of the unit ball of $C([0,1])$, including $1$, packaged with summable squared weights in $L^2(\Pp_m;\ell^2)$. Mazur convex combinations of tails, then a subsequence, give strong and almost-everywhere coordinate convergence. Positivity and the bounded mass on each convergent path give weak convergence to a finite random measure $\mu$. Jensen and Fatou transfer \eqref{moment} and the open-interval second moment bounds. The latter imply atomlessness by covering with $O(2^j)$ intervals of size $O(2^{-j})$ and taking expectations of the sum of squared masses.
+
+For any fixed $\eta>0$, \eqref{moment} with $q=\lfloor R^{\eta/2}\rfloor$ and $(2q)!\le(2q)^{2q}$ makes the exceptional $\Pp_m$-measure at threshold $R^{-\gamma s/2+\eta}$ at most $e^{-c R^{\eta/2}}$ for large $R$. The $C^k$ class with bounded norm has a uniform $R^{-3}$-net with logarithmic cardinality $O(R^{3/k}\log R)$: use meshes of size comparable to $R^{-3/k}$, quantize Taylor coefficients through order $k-1$, and choose representatives from the class itself. Take $k>\max(p,6/\eta)$. A union bound over the net, followed by Borel--Cantelli at dyadic $R$, gives phase decay for $w\mu$, simultaneously for the whole class. Between dyadic frequencies use bounded rescaling of the phase. Countably many bounds and exponents give all nonstationary smooth phases and any exponent $d<\gamma s$.
+
+Here is the future-law identification. For $\Theta_tX=(X_{t+u})_{u\ge0}$, stationarity and the rounded deterministic-time Markov identity yield
+\begin{equation}\label{future}
+ \E_m\int_0^1 W(t,\Theta_tX)\,d\mu_n(t)
+   =\int_0^1\int W(t,y)\,dQ_n(y)\,dt ,
+\end{equation}
+where $\mu_n$ uses truncated $g_n$ and $Q_n$ is the corresponding truncated and weighted law of $\Theta_{T_n}X$. Before truncation these laws converge to $\widetilde Q$, the law of $\Theta_TX$ on $H$ weighted by $e^{-S_\tau}$. Indeed right shifts of a c\`adl\`ag path are right-continuous in $J_1$, as seen by aligning times in the interior and interpolating near a continuous terminal point, using right-continuity near the start. Domination by the untruncated laws gives subsequential convergence $Q_n\Rightarrow Q_N\le \widetilde Q$, with mass loss at most $\|h\|_\infty/N$.
+
+For bounded continuous $W$, the left integrand as a function of $t$ is continuous away from the countably many jump times, so atomlessness lets us pass to the pathwise weak limit of convex combinations. If $m$ is infinite, first restrict integration to $X_2$ in a compact set. Indeed, under the finite weighted measures in \eqref{future}, the law of $X_2$ on the left equals the law of $y(2-t)$ on the right. This family of finite laws is tight because the latter laws converge weakly; independent uniform $t$ avoids the countably many jumps in each limiting path. The restriction has finite $\Pp_m$-measure by local finiteness, and the $L^2$ mass bound gives uniform integrability there. The omitted mass can be made arbitrarily small, uniformly in $n$ and in the limit by Fatou. Thus \eqref{future} holds for $\mu,Q_N$, first for continuous and then for bounded Borel test functions.
+
+Since $Q_N$ is dominated by the law weighted at the actual hit, $y(0)\in K$ almost everywhere. Hence $\mu$ is carried by the visit times of $K$. Its support is contained in those times except possibly at jump times, by the closedness of $K$ and continuity off the jumps. We record why deleting countably many points from this support is legitimate, despite the general failure of countable stability of Fourier dimension. Work with $w\mu$, which has exactly the same null sets as $\mu$ in $(0,1)$, and first localize it with a smooth nonnegative bump inside a positive-mass open subinterval of $(0,1)$. A smooth weight preserves any phase estimate by taking the phase as coordinate on intervals where it is monotone, then convolving with the Fourier transform of the resulting smooth weight. A local phase can be handled by a finite partition near the compact support and smooth extensions having nonvanishing derivative on each piece. For each point $z$ to delete, subtract a fraction $\chi((t-z)/\delta)$ of the current measure, where $\chi$ is smooth, between zero and one, and one near zero. After a phase-coordinate change, the Fourier transform of this weight is bounded by $C\delta(1+\delta|u|)^{-2}$ uniformly on each phase class. Convolution against $(1+|u|)^{-p'}$ preserves this latter bound, uniformly in $0<\delta\le1$ if $0<p'<1$; split according to $|R-u|\ge |R|/2$ and use the decay of the other factor on its complement. The subtracted mass tends to zero since the measure is atomless. Interpolating the uniform stronger decay with the mass bound makes the subtraction arbitrarily small in every specified weaker weighted Fourier norm. Enumerate bounded phase classes and choose $\delta$ at step $j$ to make the norm losses at most $2^{-j}$ in the first $j$ classes, and the total removed mass less than half the initial mass. The limiting positive measure has support avoiding a neighborhood of every deleted point, and has the desired weaker decay. Take a stronger exponent strictly between $d$ and $\gamma s$ to apply this argument.
+
+Almost every point for $\mu$ has positive mass in every right-hand neighborhood in $(0,1)$: gaps to the right at support points have countably many left endpoints. Applying the deletion lemma to these neighborhoods, every such point sees its future path visit $K$ on a true compact support with the desired Fourier estimates in every $(0,\delta)$. This property of a future path is universally measurable: quantify over compact supports and probabilities on them, test the continuity-point condition by rational open intervals with arbitrarily small oscillations, and test values in $K$ on a measurably selected countable dense subset of a compact support. Decay is a countable test using rational frequencies and uniformly dense phase representatives within each class. Existence is analytic; only rational $\delta$ and rational exponents are required. The equality of finite measures \eqref{future} therefore transfers the future property to $Q_N$. The property does not depend on $N$. Its failure has $\widetilde Q$-mass at most $\|h\|_\infty/N$ for every $N$; the positive weighting then gives it for the unweighted law of the stopped future.
+
+For a rational open interval $J$ and rational $s$, take the countable $[c,b]\subset J$, integers $M$, and compact targets constructed above. Fubini shows that on almost every sampled path, a hitting clock within $J$ yields an admissible compactly supported measure in $T_J(F)$, by taking a sufficiently short positive-time interval after the hit. If $\hd T_J(F)>s$ a hitting clock has positive conditional probability by the detection argument, so this yields the measure on the original path. All intervals follow by countable rational subintervals and disregarding two endpoints; take $\gamma\uparrow1/\kappa$ and $s\uparrow\hd T_I(F)$. The chosen equivalent initial law transfers this to any absolutely continuous law, completing the proof of Theorem~\ref{main}. For a different initial law, the conclusions also transfer if the distributions at some deterministic sequence of positive times decreasing to zero are absolutely continuous: apply the result to the shifted paths and use rational local subintervals.
+
+\section{Optimal L\'evy ratios}
+Let $X_t=X_0+Z_t$ on $\R^p$, with $X_0$ independent of the L\'evy increments. Write $\E e^{i\langle\xi,Z_t\rangle}=e^{-t\psi(\xi)}$, $\psi=A-iB$, and set
+\[
+ \rho=\liminf_{|\psi(\xi)|\to\infty}
+ \frac{\log(1+A(\xi))}{\log(1+|\psi(\xi)|)},
+\]
+with $\rho=1$ for bounded $\psi$. Only divergence of the symbol, not of $\xi$, enters this definition.
+
+\begin{theorem}\label{levy}
+For an absolutely continuous initial law and each fixed analytic $F$, almost surely for all intervals $I$,
+$\fd T_I(F)\ge\rho\,\hd T_I(F)$, with the simultaneous phase assertion at every strictly smaller positive exponent. There exists a deterministic $F_\sigma$ target $F_*$ attaining $\hd T_I(F_*)=1$ and $\fd T_I(F_*)=\rho$ in all nondegenerate intervals. For this particular target the conclusions hold for all starting points simultaneously on one increment sample. Thus $\rho$ is the best uniform ratio, and $1-\rho$ is the maximal gap.
+\end{theorem}
+
+For $0<\theta<\rho$, the symbol satisfies $|\psi|\lesssim_\theta(1+A)^{1/\theta}$. On the invariant Lebesgue space the generator multiplier is $\psi$, up to conjugation depending on Fourier sign. Hence $\|LP_t\|\lesssim_\theta t^{-1/\theta}$ and the domain inclusion holds. Theorem~\ref{main} gives the lower bound by increasing $\theta$. For bounded symbols it also gives the bound with $\kappa=1$. The cases $\rho=0$ for the lower bound, and $\rho=1$ for sharpness (take $F_*=\R^p$), are immediate.
+
+\paragraph{An obstruction valid for all time measures.}
+For $\rho<1$ choose $\xi_j$ with $b_j=B(\xi_j)\ge2^j$, $1+a_j=1+A(\xi_j)=b_j^{\rho+o(1)}$. One may flip signs because the real part is even and $|B|\sim|\psi|$ on a sequence realizing the lower limit. Fix a smooth compactly supported time cutoff $\chi$ in $(0,\infty)$ and put $H_j(t)=\chi(t)e^{i\langle\xi_j,X_t\rangle}$. By independent increments its covariance away from cutoffs is $e^{-a_j|t-v|+ib_j(t-v)}$. Its Fourier second moment is the convolution of $|\widehat\chi|^2$ against the Cauchy law of scale $a_j$, centered at $b_j$ (the mass at zero for zero scale). The Cauchy density away from the center and the rapid decay of $\widehat\chi$ give
+\[
+ \E|\widehat H_j(u)|^2\lesssim_\chi (1+a_j)(1+|u-b_j|)^{-2}.
+\]
+For $\rho<d<1$, integrating the square root with weight $(1+|u|)^{-d/2}$ gives at most
+\[C_{\chi,d}\sqrt{1+a_j}\,b_j^{-d/2}\log(2+b_j).\]
+Use the regions $|u|\le b_j/2$, $b_j/2<|u|\le2b_j$, and the remainder. This is summable in $j$. On a single event for rational $d$ and a countable covering family of cutoffs with plateaux, every time measure $\nu$ with exponent $d$ and compact support in positive time satisfies
+\begin{equation}\label{obstruction}
+ \int e^{i\langle\xi_j,X_t\rangle}\,d\nu(t)\longrightarrow0.
+\end{equation}
+Indeed smooth $H_j$ by convolution before Fourier inversion and then let the smoothing tend to zero. The time function has countably many discontinuities, while $\nu$ is atomless, and the weighted Fourier integral gives the bound. The exceptional event is independent of the starting point because it does not change the absolute values.
+
+For any subsequence $\zeta_j$ set
+$F_*=\bigcup_k\bigcap_{j\ge k}\{x:\cos\langle\zeta_j,x\rangle\ge1/2\}$.
+Positive mass on its visit set contradicts \eqref{obstruction} if the measure is carried by the visit set, by Fatou. A measure giving full mass to the visit set but with noncompact support can first be localized to positive mass on a compact positive time window by a smooth cutoff. Thus the Fourier upper bound holds for either dimension convention without using countable stability.
+
+\paragraph{Selecting the subsequence and obtaining the lower bounds on one sample.}
+Choose a nonnegative smooth mean-one periodic $f$ supported in $\{\cos v\ge1/2\}$. For each nonzero integer $l$,
+$|\psi(l\xi_j)-l\psi(\xi_j)|\le C_l a_j$.
+For $l>0$ apply $|z^l-1-l(z-1)|\le C_l(1-\Re z)$ on the unit circle to the expectation of the increment phase, divide by elapsed time and take its zero limit; negative $l$ follow by conjugation. Thus $|\psi(l\xi_j)|\gtrsim_l b_j$. On any bounded rational interval $J$ the expected squared integral of $e^{il\langle\xi_j,Z_t\rangle}$ is $2\Re\int_0^{|J|}(|J|-v)e^{-v\psi(l\xi_j)}\,dv=O_{l,J}(1/b_j)$ by a single integration by parts. Consequently almost surely on each bounded window $f(\langle\xi_j,Z_t\rangle+\alpha)\to1$ weak-* in $L^\infty(dt)$, uniformly for all phase shifts $\alpha$. Use Borel--Cantelli on the rational-interval integrals, followed by trigonometric polynomial and step-function approximation.
+
+For each positive-length rational interval $J$ fix a nonnegative smooth weight $w_J$ of mass one supported inside $J$. For fixed $k$ consider stages of the products
+\[
+ w_J(t)\prod_{i=k}^{n}f(\langle\zeta_i,Z_t\rangle+\alpha_i)\,dt .
+\]
+For fixed previous stages, adding a new factor at $\xi_j$ changes the mass and the $r$-energy by quantities tending to zero almost surely for every fixed $0<r<1$, uniformly over the finitely many shift coordinates. The old shifted products form a compact family in uniform norm; the new factor has uniform weak-* convergence. For energy, first truncate the diagonal at distance $\eps$ and then use the integrable bound $C_n\eps^{1-r}$ for the omitted contribution.
+
+We also control every exponent $0<d<\rho$ uniformly in the shifts. For $d<\theta<\rho$, write
+$D_\eta(u)=\int_0^\infty e^{-t+i\langle\eta,Z_t\rangle-iut}\,dt$.
+Ordering $2q$ times, integrating the gaps gives a product of reciprocals
+$[m+\psi(l\eta)+ilu]^{-1}$, where $m$ counts the remaining factors and $l$ is their signed count. If $m$ is odd then $l\ne0$. When $|B(l\eta)|\le |lu|/2$ use the imaginary part, otherwise use $|\psi|\lesssim(1+A)^{1/\theta}$. This bounds each odd reciprocal by $C(1+|u|)^{-\theta}$; even reciprocals have absolute value at most one. Hence $\E|D_\eta(u)|^{2q}\le C_{q,\theta}(1+|u|)^{-q\theta}$. The same estimate holds for $D^J_\eta(u)=\int w_J(t)e^{i\langle\eta,Z_t\rangle-iut}\,dt$ by convolution with the Schwartz Fourier transform of $w_Je^t$ and Minkowski. Deterministic Lipschitz continuity in $u$ and a spacing-$R^{-1}$ grid on each dyadic shell give an $L^{2q}$ bound for the weighted supremum on that shell of order
+$R^{d/2-1}+R^{1/q+(d-\theta)/2}$.
+Use $q>2/(\theta-d)$. On bounded $u$ ranges a single integration by parts in the covariance integral shows $\E|D^J_\eta(u)|^2\to0$ as $|\psi(\eta)|\to\infty$. The finite-grid argument and summable shell tails prove that the expected full weighted supremum is uniformly bounded, and tends to zero in that symbol limit.
+
+Expand the new factor minus one, together with the finite old product, in absolutely summable Fourier series. Each term uses $l\xi_j+\eta_0$ with $l\ne0$ and fixed $\eta_0$. The symbol inequality
+\[
+ |\psi(\zeta+\eta_0)-\psi(\zeta)-\psi(\eta_0)|
+ \le2\sqrt{A(\zeta)A(\eta_0)}
+\]
+follows by applying Cauchy--Schwarz to the product of the two increment phases minus one before scaling time to zero. Thus $|\psi(l\xi_j+\eta_0)|\to\infty$. The expected norm of the increment in exponent $d$, uniformly over all shifts, tends to zero by summing the absolutely convergent coefficient bounds. The norm is a measurable supremum since frequency and finite phase parameters can be restricted to dense sets.
+
+Enumerate rational tests $J,r,d$ (no $d$ tests for $\rho=0$). Pick $\zeta_n$ fast enough that the probability of any mass, energy, or weighted Fourier norm change larger than $2^{-n}$ is at most $2^{-n}$ for the first $n$ tests and all $k\le n$, uniformly over phases. The estimates just proved allow deterministic choices. Almost surely for each test all stages from a sufficiently large $k$ succeed. The tail products then have mass at least $1/2$ and bounded energy; a subsequential weak limit on the compact support of $w_J$ has finite $r$-energy and the required Fourier bounds. At a continuity point failing a constraint of index $i\ge k$, a neighborhood has no mass for all $n\ge i$, so the limit is carried by visit times of $F_*$, as jump times are countable and it is atomless. For a true support avoiding all jumps use the deletion argument above with a slightly stronger decay exponent. In the zero-ratio case, energy alone suffices for the Hausdorff lower bound. Shift $\alpha_i=\langle\zeta_i,x\rangle$ to handle each starting point $x$ on the same event. All windows and exponents follow from countable tests. This proves Theorem~\ref{levy}.
+
+\section{Sharpness at intermediate dimensions}
+\begin{theorem}\label{variation}
+Suppose $p=1$ and $Z_t=ct+J_t$ has $c\ne0$ and a driftless finite-variation pure-jump L\'evy part $J$. For each $0<h\le1$ there is a deterministic $F_\sigma$ target attaining $\hd T_I=h$ and $\fd T_I=\rho h$ in every nondegenerate interval almost surely, under an absolutely continuous initial law. If $\rho>0$ the same target works for any one fixed starting point. If $\rho=0$, a translate of the target can be chosen for each fixed starting point.
+\end{theorem}
+This includes a positive drift plus a stable subordinator of index $\beta\in(0,1)$, for which $\rho=\beta$ and $\kappa=1/\beta$ in Theorem~\ref{main}. It thus establishes sharpness also for every $\kappa>1$ and every $h$ in that criterion.
+
+\paragraph{Local occupancy.}
+The variation of the jump part on bounded windows is purely atomic, so $Z'(t)=c$ for almost every $t$ almost surely. By Fubini and stationary increments, $Z_t/t\to c$ almost surely as $t\downarrow0$. Hence for some $\delta>0$ the event $|Z_t|\ge|c|t/2$ for all $0<t\le2\delta$ has probability $p_0>0$. In one time window of length $\delta$, record the first entry into an open spatial interval of length $3b$, and recursively the first entry at least $Lb$ after the last record, where $L>8/|c|$. Entry infima are stopping times, with position in the closed interval on entry. At each record the strong Markov property gives conditional probability at least $p_0$ of no subsequent record: on the escape event any time beyond $Lb$ in the window is more than $3b$ away. Thus the number of records has a geometric tail bounded by $(1-p_0)^{k-1}$. Every visit is within $Lb$ of a record. Cover a bounded spatial region with $O(1/b)$ dyadic closed cells, each contained in an open interval of length $3b$, and take a union bound and Borel--Cantelli. On each bounded time window, uniformly over all such cells, the number of touched time intervals of size $b$ is $O(\log(1/b))$ almost surely. The same holds for all intermediate mesh sizes and spatial intervals by comparison with a comparable dyadic grid, and for translated paths by exhaustion of bounded space windows.
+
+\paragraph{The target.}
+Finite variation gives $A(u)=o(|u|)$ and $B(u)=cu+o(|u|)$, by dominated convergence on small jumps and finite intensity of large jumps. For $\rho<1$, choose positive frequencies $n_j$ from $2\pi 2^j\mathbb N$ with $1+A(n_j)=n_j^{\rho+o(1)}$ and $m_j=\lfloor\log_2 n_j\rfloor\ge j^2+10$, $m_{j+1}>m_j+12$. To make these choices, take a sufficiently sparse sequence realizing the liminf and round to the closest allowed frequency: $\sqrt{A(u+v)}\le\sqrt{A(u)}+\sqrt{A(v)}$ by the increment phase triangle inequality in $L^2$, and $A(O(2^j))=O(1+2^j)$, so rounding does not increase the limiting exponent. It cannot decrease it by the defining liminf.
+
+Use binary intervals with free digits at the positions where $\lfloor hj\rfloor$ increases, and zero in other positions. Override this rule in each block of digits $m_j-3,\ldots,m_j+5$: from every retained interval at level $m_j-4$, keep just one child interval at level $m_j+5$ on all of which $\cos(n_j z)\ge1/2$. Such a child exists since a parent has phase length at least $16$ and a child at most $1/16$. The digit blocks have density zero and a uniform number of choices at each level. The compact set $K_h$ so obtained has Hausdorff and upper box dimensions $h$; equal weighting at each branching gives a probability $\sigma_h$ with $\sigma_h(B(z,r))\le C_\eps r^{h-\eps}$ for every $\eps>0$, by counting levels and using dyadic intervals. Take $F_h=\bigcup_{q\in\mathbb Z[1/2]}(K_h+q)$. Every point of $F_h$ satisfies $\cos(n_j z)\ge1/2$ for all sufficiently large $j$, because the dyadic shifts are eventually integral periods. When $\rho=1$ no overriding is needed and the Fourier conclusion follows already from Theorem~\ref{levy}.
+
+The occupancy estimate shows that the visit times of each compact component have upper box dimension at most $h$ in every bounded window, hence the union has Hausdorff dimension at most $h$. For the lower bound, in every rational open window there is a positive-measure compact subset $C$ on which $t\mapsto Z_t$ is bi-Lipschitz. Indeed the nonzero derivative gives both bounds for sufficiently small differences from each of almost all starting times; select a common radius and restrict to a short interval, then apply inner regularity. Measurability of the bounds follows by testing comparison times in a countable dense set and using right continuity. The compact image $B_0=Z(C)$ has positive Lebesgue measure. Fubini gives $\int\sigma_h(B_0+y)\,dy=|B_0|>0$. The shifts $y$ with positive mass thus form a positive-measure set whose saturated union by the dyadic rationals is conull (convolving its invariant indicator by approximate identities shows it is constant almost everywhere). For almost every starting point there is a dyadic translate with intersection of positive Frostman mass, hence dimension $h$. Fubini and countably many windows give the almost sure lower bound for absolutely continuous initial laws. If $\rho>0$, then $A(u)\gtrsim|u|^{\rho/2}$ for large $|u|$ since $B(u)\sim cu$, so all positive-time distributions have densities by Fourier integrability. Apply the initial-law transfer proved above. For $\rho=0$ select one good starting point by Fubini and translate the target to fit the desired starting point.
+
+\paragraph{Fourier upper bound.}
+Fix $\rho h<d<1$, and choose $\rho<\lambda<1$ and $\eps>0$ such that $\lambda(h+\eps)<d$. Put $n=n_j$, $b=n^{-\lambda}$, $a=A(n)$, and $U(t)=e^{in Z_t-iB(n)t}$. Then $\E|U(t+v)-U(t)|^2\le2av$ and $ab\le1$ eventually. For any grid interval $J$ of length $b$ and any dyadic $v=2^{-l}\le b$, the variable
+\[
+ v^{-1}\int_J|U(t+v)-U(t)|^2\,dt
+\]
+has uniformly bounded exponential moment. Write $t=t_0+r+kv$, $0\le r<v$, use independent increments for each fixed $r$, and then average by Jensen. Each squared difference lies in $[0,4]$, and its sum of expectations over $k$ is at most $2av(b/v+1)\le4$. On every bounded window, summing the resulting exponential tail over $O(1/b)$ grid intervals, $l$, and $j$ gives an almost sure simultaneous bound $C(1+\log n+l)$ for all sufficiently large $j$.
+
+For one compact translation component of $F_h$, let $M_n$ indicate the union of grid intervals intersecting its visit times in a fixed bounded window. The occupancy bound gives $N\le C_\eps n^{\lambda(h+\eps)}$ such intervals, absorbing the logarithm by slightly decreasing the internal error exponent. Set $g=M_nU$ extended by zero. By the preceding simultaneous bounds, and because the symmetric difference under translation has length at most $2Nv$, 
+\[
+ \|g(\cdot+v)-g\|_2^2\lesssim Nv(1+\log n+l)\quad(v\le b).
+\]
+On overlapping cells one uses either $M_n(t)$ or $M_n(t+v)$; the complement is covered by the symmetric difference. For $v>b$ the left side is at most $4Nb$. Plancherel with $v=1/R$ on the dyadic shell $R\le|u|\le2R$ bounds the Fourier squared mass by $CN(1+\log n+\log R)/R$. Since $|B(n)|\asymp n$, Cauchy--Schwarz shell by shell gives
+\[
+ \int |\widehat g(u)|(1+|u+B(n)|)^{-d/2}\,du
+ \lesssim_d \sqrt{1+N}\,(1+\log n)^{3/2}n^{-d/2}=o(1).
+\]
+For $|u|\le1$ use the bounded window norm; from $1$ to $|B(n)|/2$ sum the $O(\log n)$ shells with weight $O(n^{-d/2})$; on the comparable-frequency region integrate the squared shifted weight, of order $n^{1-d}$; above it use geometric summation. A hypothetical positive measure of Fourier exponent $d$ carried by the visit set can be smoothly localized to a bounded positive time interval and gives positive mass to one translation component. Fourier inversion after mollification as in \eqref{obstruction} shows its integral against $M_n(t)e^{inX_t}$ tends to zero (there are only countably many discontinuities for each $n$). But the real part is eventually nonnegative pointwise on the full-measure visit set and at least $1/2$ eventually on the chosen component. Fatou after adding one gives a strictly positive lower limit. This contradiction proves the upper bound; the lower bound is Theorem~\ref{levy} with the applicable initial law or its translate. Theorem~\ref{variation} follows.
+
+\section{A singular-initial-law counterexample}
+Let $Y_j=N_j^+-N_j^-$ for mutually independent rate-$1/2$ Poisson processes, and put $X_t=\sum_{j\ge1}2^{-j^2}Y_j(t)$, started at zero. The series converges absolutely and uniformly on bounded time windows almost surely, since the summed total variation has finite expectation on each window. It gives a symmetric c\`adl\`ag L\'evy process, reversible with respect to Lebesgue measure. For each bounded window, eventually $\sup_t|Y_j(t)|\le j$ by Poisson tails and Borel--Cantelli. Thus the parity of the nearest integer to $2^{j^2}X_t$ equals that of $Y_j(t)$ uniformly in the window for large $j$: earlier coordinates contribute even integers and the remaining tail tends to zero. At rational times the strong law gives the mean parity limit $e^{-2t}$. Uniform convergence on bounded windows follows by using rational grids: between consecutive grid points, the variation of the empirical parity averages is bounded by twice the mean number of jumps there, whose limit is twice the mesh size. Hence a Borel map taking minus one half the logarithm of the limiting empirical parity (with a harmless default outside its positive domain) recovers $t$ from $X_t$ simultaneously for all times. Every fixed Borel time set can therefore be exactly realized by a fixed Borel target at this starting point.
+
+The target can even be compact for the maximal gap. Let $K\subset[0,1]$ have binary digits freely chosen except for zeros at positions $j^2$ and $j^2+1$. It has local Hausdorff dimension one in every right neighborhood of zero, by the product measure on the density-one free positions. Its Fourier dimension is zero: the fractional parts of $2^{j^2-1}t$ on $K$ all lie in $[0,1/4]$, whereas any measure on $K$ with positive Fourier exponent would have these pushes converge weakly to Haar measure, by their nonzero Fourier coefficients. Define $h_n(x)=n^{-1}\sum_{j=1}^n\cos(\pi 2^{j^2}x)$. By the uniform tail bound the cosine averages along $X_t$ have the same local uniform limit $e^{-2t}$. Choose deterministic $n_l$ with probability of $\sup_{t\le l}|h_{n_l}(X_t)-e^{-2t}|>2^{-l}$ at most $2^{-l}$, and put
+\[
+ C=\{e^{-2t}:t\in K\},\qquad
+ F=[-1,1]\cap\bigcap_{l\ge1}\{x:\operatorname{dist}(h_{n_l}(x),C)\le2^{-l}\}.
+\]
+Every visit to $F$ occurs at a time in $K$, by taking the limit. Almost surely all but finitely many constraints hold simultaneously at every $t\in K$, by Borel--Cantelli. The finitely many earlier constraints hold sufficiently near zero along the path by continuity of $h_{n_l}$, right-continuity of $X$, and $h_{n_l}(0)=1\in C$. Thus the visit set agrees with $K$ on a random right neighborhood of zero. In particular on every $(0,\eps)$ it has Hausdorff dimension one and Fourier dimension zero.
+
+\section{Dynamical percolation}
+Consider critical site percolation on the triangular lattice, with each site independently resampled at unit rate and with the fair stationary initial law. Denote by $E_1,\ldots,E_4$ the times when, respectively, there is an infinite black component, an infinite black component in the upper half-plane, coexistence of an infinite black and an infinite white component, and coexistence of two disjoint infinite black paths and an infinite white component. The two black paths need not lie in different components. Their Hausdorff dimensions are
+\[
+ h_1=31/36,\qquad h_2=5/9,\qquad h_3=2/3,\qquad h_4=1/9
+\]
+by Tassion--Vanneuville \cite[Theorem~1.5]{TV}.
+\begin{corollary}\label{perc}
+Almost surely all these dimensions equal the Fourier dimensions in every nondegenerate interval, even after any smooth time-coordinate change. If $\sum_{j=1}^k h_{i_j}>2$, almost surely for every open $I\subset(0,\infty)$, every $t\in I$ and every positive coefficient vector $a$, there are pairwise distinct $t_j\in E_{i_j}\cap I$ with $t=\sum_j a_jt_j/\sum_j a_j$. In particular three distinct times from $E_1$ suffice.
+\end{corollary}
+\begin{proof}
+The product configuration space is compact and metrizable. Coordinatewise c\`adl\`ag regularity gives the same regularity in the product metric; independence and cylinder approximation give reversibility and strong continuity. Each spatial target is a countable union of closed targets, obtained by bounding the starting vertices of all required paths in a finite box. Closedness follows by combining arbitrarily long finite disjoint paths through compactness of the locally finite path tree. The event defining an interval-local Hausdorff dimension is measurable in the completed law, by analytic quantification over compact sets and finite-energy measures. It is a tail event in the independent site histories: finite modification only requires discarding a finite initial segment of each infinite path. The almost sure dimension is therefore a constant on each rational interval, and stationarity gives the same constant in equal-length windows. Cover the whole positive axis by countably many translates of such windows to identify the constant with $h_i$. Theorem~\ref{main} gives the asserted Fourier dimensions.
+
+Write $W_a(x)=\sum_j a_jx_j/\sum_j a_j$. For rational $\delta>0$, fix rational open intervals $J_j\subset(0,\delta)$ whose closures are disjoint. Choose $d_j<h_{i_j}$ with $\sum_j d_j>2$. By countable stability of Hausdorff dimension and the closed-target refinement of Theorem~\ref{main}, there are probabilities $\nu_j$ of Fourier exponent $d_j$ supported on compact subsets $K_j\subset E_{i_j}\cap J_j$ consisting of actual continuity points, with the corresponding path starting vertices all in a finite box. The Fourier transform of $(W_a)_*(\bigotimes_j\nu_j)$ is $\prod_j\widehat\nu_j(a_ju/\sum_la_l)$ and is integrable, uniformly for $a$ in compact subsets of the positive orthant. Its inverse is a continuous density jointly in $a,t$. At every $a$ there is a point of positive density, and thus some rectangle $U\times V$ with positive side lengths and rational endpoints containing $a$ in the interior of $U$ for which $V\subset W_{a'}(\prod K_j)$ for every $a'\in U$.
+
+For each fixed rational closed rectangle with this property expressed existentially over compact sets at continuity points and a finite box, the event is measurable in the completed law. As in the previous localization argument, the conditions on the compact sets are Borel, and one tests the image containment on countably dense pairs $(a',v)$ by compactness and continuity. Resampling finitely many independent site histories does not alter this event almost surely. Trim the witnessing paths after the last visit to changed sites and enlarge their finite starting box. The original $E_i$ have Lebesgue measure zero by their dimensions, so new independent update clocks at the finitely many changed sites almost surely do not hit any of the witnessing times. Thus the continuity-point condition is preserved. The reverse resampling implication is the same; conditional independence of the resampled histories shows invariance under resampling each finite set is tail measurability up to completion. Hence each rational rectangle event has probability zero or one. By stationarity and countability, every such event that occurs also occurs after all nonnegative rational translations of the time windows and $V$. Given $t\in I$ and $a$, choose $\delta$ smaller than the distances from $t$ to the endpoints of $I$ and to zero. Take a witnessing $U\times V$ and choose a nonnegative rational $r$ with $t\in r+\operatorname{int}V$. Since all shifted $J_j$ lie within $\delta$ of $t$, they lie in $I$. The rectangle gives the desired representation, and the disjoint windows force distinct times.
+\end{proof}
+
+\paragraph{Relation to earlier results and scope.}
+The use of a stable independent clock to detect time sets has precedents in inverse-image dimension work, including \cite{SW}; the clock argument here is supplied explicitly. Brownian level sets already have Salem results \cite{FM}. The theorem concerns Fourier decay in the time variable for fixed spatial targets and does not assert a formula that computes the Hausdorff dimension in a general Markov model. It is unrelated to interpreting the Boolean Fourier spectrum of a percolation configuration \cite{GPS} as time decay. Natural exceptional-set local time has been constructed in \cite{HPS}; the present estimates are for measures constructed here, not for that prescribed local time. Endpoints of decay exponents and arbitrary sample-selected targets are not claimed. Apart from the explicit percolation input in \cite[Theorem~1.5]{TV}, the proofs use standard facts about analytic sets and Frostman energy, semigroups, Fourier inversion, and L\'evy processes in the forms stated above.
+
+\begin{thebibliography}{9}
+\bibitem{FM} W.\ L.\ Fouch\'e and S.\ Mukeru, \emph{On the Fourier structure of the zero set of fractional Brownian motion}, Statist.\ Probab.\ Lett.\ 83 (2013), 459--466.
+\bibitem{GPS} C.\ Garban, G.\ Pete and O.\ Schramm, \emph{The Fourier spectrum of critical percolation}, Acta Math.\ 205 (2010), 19--104, \href{https://arxiv.org/abs/0803.3750}{arXiv:0803.3750}.
+\bibitem{HPS} A.\ Hammond, G.\ Pete and O.\ Schramm, \emph{Local time on the exceptional set of dynamical percolation, and the incipient infinite cluster}, Ann.\ Probab.\ 43 (2015), 2949--3005, \href{https://arxiv.org/abs/1208.3826}{arXiv:1208.3826}.
+\bibitem{SW} Y.\ Shiozawa and J.\ Wang, \emph{Hausdorff dimensions of inverse images and collision time sets for symmetric Markov processes}, \href{https://arxiv.org/abs/2304.09417}{arXiv:2304.09417}.
+\bibitem{TV} V.\ Tassion and H.\ Vanneuville, \emph{Noise sensitivity of percolation via differential inequalities}, Proc.\ Lond.\ Math.\ Soc., \href{https://doi.org/10.1112/plms.12507}{DOI:10.1112/plms.12507}, \href{https://arxiv.org/abs/2011.04572}{arXiv:2011.04572}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

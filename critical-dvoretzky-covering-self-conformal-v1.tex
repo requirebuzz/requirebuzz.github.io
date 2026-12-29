@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\Hd}{\mathcal H}
+\newcommand{\CoverCap}{\operatorname{Cap}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\title{Dvoretzky Covering at the Critical Constant on Self-Conformal Sets}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(X\) be the nontrivial attractor of a finite strongly separated conformal iterated function system, of dimension \(s\), and choose the ball centers independently from its normalized Hausdorff measure. For radii \(c n^{-1/s}\), we prove that \(X\) is covered infinitely often at the critical constant, resolving the equality case left by Anttila and Myllyoja on the line. At equality, starting from any sufficiently late fixed index, the probability of an uncovered point at index \(N\) has order \(1/\log N\). We also give a pressure formula for the subcritical dimension, including the local dimension on nonempty Poisson remnants, and extend the critical conclusion to real systems allowing endpoint contacts.
+\end{abstract}
+
+\section{Setting and theorem}
+Let \(X\subset\mathbb R^d\) be nontrivial and compact, with diameter at most \(1/2\). Let \(g_1,\ldots,g_k\), \(k\ge2\), be injective conformal \(C^{1+\eta}\) contractions defined on a neighborhood of \(X\), with nonvanishing conformal dilation. The strong separation condition means that the \(g_i X\) are disjoint. We also consider real systems for which the maps are defined on a neighborhood of \(I=\operatorname{conv} X\) and the intervals \(g_i(I)\) have pairwise disjoint interiors. A Euclidean rescaling by a factor $\lambda$ pushes the centre law forward and multiplies all radii, including the critical constant, by $\lambda$; numerical comparisons use the same coordinates.
+
+Write \(X_w=g_wX\), \(d_w=\diam X_w\), \(T_w=\log(1/d_w)\), \(x_w\in X_w\), and \(\mu=\Hd^s|_X/\Hd^s(X)\). We use
+\[
+ F(t,x)=\int_t^1\mu(B(x,r))\,\frac{dr}{r^{s+1}},\qquad F_w=F(d_w,x_w),\qquad
+ P(\gamma,q)=\lim_n\frac1n\log\sum_{|w|=n}e^{-\gamma F_w-qT_w}.
+\]
+Balls are open. The Poisson remnant \(E_\gamma\) is the set not covered by any point of the marked Poisson process with intensity \(\gamma\mu(dz)r^{-s-1}dr\) on \(0<r<1\). Independent centers \(Z_i\) have law \(\mu\).
+
+\begin{theorem}\label{main}
+Let \(X\) satisfy either of the separation hypotheses above. There is a unique positive \(\gamma_*\) with \(P(\gamma_*,0)=0\). Put \(c_*=(\gamma_*/s)^{1/s}\). Then \(X\subset\limsup_i B(Z_i,c i^{-1/s})\) almost surely if and only if \(c\ge c_*\). For \(\gamma=sc^s<\gamma_*\), the complement of this limsup set has almost-sure Hausdorff dimension \(D>0\), the root of \(P(\gamma,D)=0\). At \(\gamma\ge\gamma_*\) the Poisson remnant is almost surely empty; below this point it is nonempty with positive probability, and almost surely has dimension \(D\) in each relatively open set that it meets. At \(c=c_*\), for each sufficiently large fixed \(j\),
+\[
+ \Pp\left(X\not\subseteq\bigcup_{i=j}^N B(Z_i,c_*i^{-1/s})\right)\asymp (\log N)^{-1}.
+\]
+With \(A(x)=\lim_{t\downarrow0}F(t,x)/\log(1/t)\) wherever it exists and \(f_0(\alpha)=\dim_H\{A=\alpha\}\) for nonempty levels, the formulas are
+\[
+ \gamma_*=\max_\alpha f_0(\alpha)/\alpha,\qquad
+ D=\max_\alpha(f_0(\alpha)-\gamma\alpha)
+ \quad(0<\gamma<\gamma_*).
+\]
+\end{theorem}
+
+The equality statement answers the question following Theorem~2.7 in \cite{AM}; their strict inequalities use the same \(c_*\). The local conclusion for Poisson remnants realizes the conditional-on-survival phenomenon discussed in \cite[Remark 3.4]{OSW}, in the geometries specified here. The proof below does not use either theorem as a premise.
+
+\section{Hitting compact sets}
+For a Poisson family of open balls of intensity \(\Lambda\), let
+\[
+ H(x,y)=\Lambda\{U:x,y\in U\},\qquad
+ h_x(v)=\Lambda\{B(z,r): |x-z|+v<r\}.
+\]
+Given a compact \(K\), set \(\Cap_H(K)=(\inf_{\nu\in\mathcal P(K)}\int e^{H}\,d\nu^2)^{-1}\) and \(\Cap_H(\varnothing)=0\).
+
+\begin{lemma}\label{cap}
+In a compact doubling space, assume \(h_x(v)\) is finite for \(v>0\), zero for sufficiently large \(v\), and that for distinct points
+\(H(x,y)\le h_x(a|x-y|)+B\) for fixed \(a>0, B<\infty\).
+Then \(\Pp(E\cap K\ne\varnothing)\asymp\Cap_H(K)\), uniformly in \(K\) and in the intensity subject to these constants.
+\end{lemma}
+\begin{proof}
+For a finite intensity truncation, the normalized survival indicator integrated against \(\nu\) has mean one and second moment \(\int e^H d\nu^2\) with \(H\) truncated. Its positivity implies a survivor; Cauchy--Schwarz and compactness of the decreasing remnants prove the lower bound.
+
+For the upper bound take finite maximal \(2^{-j}\)-separated nets in \(K\), attach each point to a nearest point at the preceding level, and use limits of infinite branches as the closed cells \(Q\) of this tree. A single root at a sufficiently coarse scale suffices. Each cell lies within \(C2^{-j}\) of its center, is contained in its parent, and the branches cover \(K\) by compactness and diagonal extraction. Empty cells can be dropped. Write \(A_Q=\{U:Q\subset U\}\), \(m_Q=\Lambda(A_Q)\). A survivor implies a branch on which none of \(A_Q\) occurs. In finite depth and finite intensity, conditional on no mark of \(A_Q\), the failure events for the children are increasing in the independent Poisson counts of the membership patterns in the remaining mark space. Harris's product inequality, or elementary successive conditioning on these counts, bounds the probability of simultaneous failures below by their product. Induction from the leaves bounds the probability of a surviving branch above by that in an independent-edge tree with edge probabilities \(\exp(m_{\mathrm{parent}}-m_Q)\), including the root edge with parent intensity zero.
+
+Let \(p\) be that independent-tree probability and \(\sigma\) the conditional law of the first surviving leaf in a fixed left-to-right order. Given the first leaf \(x\le y\), the probability that \(y\) survives is \(\exp(m_{x\wedge y}-m_y)\): the edges in the branch to \(y\) after the common ancestor are independent of the first-leaf event. Comparing with \(\exp(-m_y)\), then integrating in \(y\) against \(\sigma\), gives \(\int e^{m_{x\wedge y}}d\sigma^2\le 2/p\). Since \(p\) dominates the original hitting probability, extend each finite leaf to a branch and pass to a weak limit along depths and intensity truncations tending to infinity. Each fixed finite common-ancestor kernel is continuous on the branch space, so the limiting energy is at most twice the inverse original hitting probability.
+
+Let \(\nu\) be the projection of this limiting law. To compare energies, fix \(u\ge0\), and put \(\rho(x)=\sup\{v:h_x(v)>u\}\), with empty supremum zero. The triangle inequality makes \(\rho\) 1-Lipschitz. If \(H(x,y)>u+B\) then \(\rho(x),\rho(y)\ge a|x-y|\), with the ratio between them bounded in terms of \(a\). This also applies on the diagonal when \(H(x,x)>u+B\) since \(h_x(0+)=H(x,x)\). On each branch stop at the first cell \(Q\) at depth \(j\) with \(C2^{-j}<\tfrac12\inf_Q\rho\), enlarging \(C\) to bound diameters. Such a cell has \(m_Q>u\); except at the root its scale is comparable to \(\rho(x)\) on \(Q\), by failure at its parent and the Lipschitz bound. A pair of the displayed kind lies in two stopped cells of comparable scales and separation at most a constant times their scale. Each cell has a bounded number of such partners by doubling and net separation, including itself. The root-stop case needs only the one cell. Applying \(2ab\le a^2+b^2\) to cylinder masses yields
+\[
+ \nu^2\{H>u+B\}\le C\sum_{\text{stopped }Q}\sigma([Q])^2
+ \le C\sigma^2\{m_{\xi\wedge\zeta}>u\}.
+\]
+Integration against \(e^u\,du\) gives the upper bound.
+\end{proof}
+
+The hypotheses of Lemma~\ref{cap} hold uniformly when the center law obeys \(\mu(B(x,r))\lesssim r^s\) and the number or intensity of radii above \(v\) is
+\[
+ N(v)=\int_v^1 a(\log(1/r))r^{-s-1}dr+O(1),\qquad 0\le a\le C,
+ \tag{1}
+\]
+also after imposing lower and upper radius cutoffs. For independent radii the expression denotes the counting function and one first takes independent Poisson(1) copies of each prescribed trial. Indeed the overlap kernel is the integral of \(N(\max(|x-z|,|y-z|))\). With \(t=|x-y|\) it differs by \(O(1)\) from the integral of \(N(\max(t,|x-z|))\), as well as from the integral with argument \(|x-z|+t\). On \(|x-z|\le2t\) all arguments are bounded below by \(t/2\) (for the first use the triangle inequality); the contribution is \(O(t^{-s}\mu(B(x,2t)))\). On succeeding dyadic annuli of radius \(v\ge2t\) the difference of the continuous integrals is \(O(tv^{-s-1})\) and the bounded remainder in (1) integrates to \(O(1)\). Summing gives the result and proves
+\[
+ H(x,y)=\int_{\max(t,r_{\min})}^{r_{\max}}
+             a(\log(1/r))\mu(B(x,r))\,r^{-s-1}dr+O(1),
+ \tag{2}
+\]
+with empty integration interval interpreted as zero and, if \(t=0\), with the same conclusion whenever the cutoff is positive. Moving a point by \(O(t)\), or changing \(t\) by a bounded multiplicative factor, costs \(O(1)\) in this integral, by the same estimate.
+
+For sufficiently late independent trials, Poissonization changes the hitting probability of any compact set by bounded multiplicative factors, uniformly in the last trial. To see this put \(b_i=\sup_x\Pp(x\in U_i)\lesssim1/i\) by (1). Freeze the other trials; their nonempty compact survivor set is \(S\). A single \(i\)-th mark clears \(S\) with probability \(p\le b_i\). The probability that a Poisson batch has at least one such mark is \(1-e^{-p}\); multiple marks clearing \(S\) without a single clearing mark require two ordered marks, the first covering a chosen \(x\in S\) and the other covering a point missed by the first. Their expected count is at most \(b_i^2\), by conditioning on the first mark and choosing a missed point measurably (the compact missed set permits such a choice). Thus the survival probabilities differ by \(O(b_i^2)\) and are bounded away from zero. Successive replacements yield bounded ratios since \(\sum b_i^2<\infty\). If \(S\) is empty both survival probabilities vanish. Compactness takes care of infinite horizons. Tail events concerning the limsup set have probability zero or one.
+
+\section{Cylinder weights at zero pressure}
+Standard bounded distortion in this setting follows by summing the logarithmic errors of the single-step distance ratios: the intermediate distance decreases geometrically, so the accumulated error is \(O(|x-y|^\eta)\), uniformly in the word. More precisely \(d_w\) is comparable to the dilation of \(g_w\) on \(X\), \(d_{uv}\asymp d_ud_v\), and
+\[
+ \mu(g_wA)=\int_A|g_w'(y)|^s\,d\mu(y),\qquad
+ \frac{|g_w'(y)|\,|x-y|}{|g_w(x)-g_w(y)|}=1+O(|x-y|^\eta).
+ \tag{3}
+\]
+One obtains the first identity by partitioning into small pieces on which distance dilation is uniformly as close as desired to the differential dilation, and applying the definition of Hausdorff measure before refining. For existence and regularity of \(\mu\), \(\sum_{|w|=n}d_w^t\) is multiplicative up to constant factors. At its zero pressure the sum is bounded above and below, and weak limits of the level probabilities give a symbolic probability with cylinder weights \(\asymp d_w^t\). First cylinders of diameter at most \(r\) have diameter \(\asymp r\). The number meeting any ball of radius \(r\) is bounded: by separation their pairwise distances are \(\gtrsim r\) in the strongly separated case, and in the real case their interval interiors are disjoint and their lengths are comparable to \(r\). Hausdorff covering and the mass distribution principle give positive finite \(t\)-dimensional Hausdorff measure, so \(t=s\). Formula (3) then gives Ahlfors regularity for \(\mu\). In the real case overlaps have \(\mu\)-measure zero, being contained in cylinder endpoints. These arguments use lower and upper exponential bounds on \(d_w\), from the positive minimum dilation and uniform contraction. In particular \(T_w\asymp |w|+1\) and \(F_w\asymp |w|+1\) up to bounded additive errors. Successive \(T_w\) along a branch are nondecreasing with uniformly bounded increments, and the diameter decreases at a uniformly geometric rate over a sufficiently long fixed number of generations.
+
+Here is a unified condition for both cases, useful also as a conditional extension. For each parent \(u\), let \(\mathcal B_\ell(u)\) be a prefix-closed family of bad continuations (prefix-closed as \(\ell\) varies). For each \(v\notin\mathcal B_\ell(u)\), \(|v|=\ell\), suppose that \(X_{uv}\) is separated from every other level \(|u|\) cylinder by \(c e^{-C\ell}d_u\) with uniform constants. Let \(I_u(v)\) be the length of the first good prefix of \(v\), or \(|v|\) if there is none. Under strong separation one simply uses no bad words. In the real case take the at most two interval cylinders containing the endpoints of \(I\) as the bad words. A good interval then lies a distance at least the minimum interval length of that generation from either endpoint, since an endpoint interval separates it from that endpoint. Applying \(g_u\) gives the required bound even when another parent touches \(X_u\). The following arguments are valid under (3), Ahlfors regularity, uniformly exponential contraction on extensions, and pairwise measure-disjoint incomparable cylinders, if instead of these two geometries the above separation is known and, at the particular zero-pressure pair in use,
+\[
+ \sup_u\sum_{v\in\mathcal B_\ell(u)} e^{-\gamma F_v-qT_v}\le C e^{-c\ell}.
+ \tag{4}
+\]
+For the real geometry this follows at every positive \(\gamma\), \(q\ge0\) from the bound of two and the growth of \(F_v\). We do not deduce (4) from an unrestricted open set condition.
+
+In fact
+\[
+ -C\le F_{uv}-F_u-F_v\le C(1+I_u(v)),\qquad
+ |T_{uv}-T_u-T_v|\le C .
+ \tag{5}
+\]
+To verify the first estimate put \(x=g_u z\) in \(X_{uv}\). In the increment of \(F\) from \(d_u\) down to \(d_{uv}\), split \(\mu\) into its restriction to \(X_u\) and the exterior. The first contribution is \(F(d_v,z)+O(1)\). Indeed \(sF(t,x)=\int(\max(t,|x-y|)^{-s}-1)d\mu(y)\). The interior contribution below distance \(O(d_v)\) after pullback is \(O(1)\). Outside that ball the distortion from (3) is \(O(|z-y|^{\eta-s})\), uniformly integrable by upper regularity. Truncation at \(d_u\) contributes \(O(1)\). Replacing reference points in each cylinder costs \(O(1)\) by (2). The exterior contribution is nonnegative and is at most \(C(1+I_u(v))\): it vanishes below \(ce^{-CI_u(v)}d_u\) when a good prefix exists; otherwise integrate down to \(d_{uv}\). This proves (5), also for every intermediate cutoff in the suffix rather than just its endpoint.
+
+Put \(W_w=e^{-\gamma F_w-qT_w}\), \(Z_n=\sum_{|w|=n}W_w\). From (5), \(W_{uv}\le C W_uW_v\), so \(P\) exists by subadditivity; bounded linear growth of both exponents makes it continuous and strictly decreasing in each parameter. In particular its roots in the theorem exist (at \(\gamma=q=0\) it is \(\log k>0\)). At \(P=0\), submultiplicativity gives \(Z_n\ge 1/C\). To see \(Z_n\lesssim1\) even for touching systems, choose a record time \(m\) with \(Z_m\ge Z_i\) for \(i\le m\). The total weight of \(m\)-words with a bad first \(\ell\) after any given parent is at most \(C e^{-c\ell}Z_{m-\ell}\le C e^{-c\ell}Z_m\). Fix \(\ell\) sufficiently large and discard these words. When \(m\ge\ell\), each parent admits continuations of total weight at least \(Z_m/2\) with distortion bounded by a constant depending on \(\ell\). Thus \(Z_{n+m}\ge c_1 Z_n Z_m\) for all \(n\). Iterating and using \(P=0\) gives \(Z_m\le1/c_1\). Short record times present no issue. At arbitrary lengths the same argument now yields uniform control on the total weight after any prefix:
+\(\sum_{|v|=j} W_{uv}\asymp W_u\). Small \(j<\ell\) use (5) directly. Taking a weak limit of normalized symbolic weights gives
+\[
+ \tau([w])\asymp W_w. \tag{6}
+\]
+The conditional probability of a bad prefix of length \(\ell\) after each history \(u\) is \(O(e^{-c\ell})\), by (4), (5), and (6). A point with multiple addresses must have continuations bad at every depth after some fixed prefix, hence the projected probability gives these points zero mass. On the more general geometry the bounded stopping overlap follows from \(\mu(X_w)\asymp d_w^s\), upper regularity and measure-disjointness. Stopping at scale \(r\), using (2) on intersecting cylinders and (6), gives, uniformly in \(x\),
+\[
+ \tau(B(x,r))\asymp r^q e^{-\gamma F(r,x)}. \tag{7}
+\]
+For the lower bound use a cylinder of diameter at most \(r/2\) containing \(x\).
+
+\section{Coverage, finite-time rate, and the subcritical dimension}
+For any law \(\nu\) on \(X\) choose a Borel address for each point, for example the lexicographically first one, and write \(\nu_w\) for the lifted cylinder masses. If two addresses share a prefix \(w\), their distance is at most \(d_w\). With \(a\equiv\gamma\), (2) thus gives the lower bound
+\[
+ \int e^{H}d\nu^2\gtrsim\sum_{n\ge0}\sum_{|w|=n}e^{\gamma F_w}\nu_w^2
+ \ge\sum_{n\ge0} Z_n(\gamma,0)^{-1}.
+ \tag{8}
+\]
+The sum over all common prefixes is bounded by a constant times the last term because lower Ahlfors regularity forces geometric growth of \(\exp(\gamma F_w)\) over a fixed sufficiently long number of generations. Constants absorb arbitrary choices of \(x_w\); the statement follows on the diagonal by monotone truncation. Cauchy--Schwarz gives the second inequality. At \(P(\gamma,0)\le0\) the series diverges; for \(P<0\) use exponential decay and at \(P=0\) use \(Z_n\asymp1\). Lemma~\ref{cap} gives emptiness, also for cutoff at any fixed positive upper radius. For independent radii, \(\#\{i:c i^{-1/s}>v\}=(c/v)^s+O(1)\), which has (1) with \(a=sc^s\). Lemma~\ref{cap}, the transfer argument, and a countable union over starting indices give full limsup covering.
+
+At equality filter off radii below \(e^{-t}\). In (8) one may still count all depths \(n\le c_2t\) by the upper bound on \(T_w\), which gives energy at least \(c(1+t)\). To see this order attained, use the \(q=0\) measure (6): (7) and (2) give an \(O(1)\) contribution from each annulus at radii \(e^{-i}\ge e^{-t}\) and another \(O(1)\) from the innermost ball. Lemma~\ref{cap} gives hitting probability \(\asymp (1+t)^{-1}\). Truncating the independent radii at index \(N\) is equivalent in (1) to truncating the continuous radius intensity where the latter reaches \(N\), at \(t=(\log N)/s+O(1)\). Removing a fixed prefix of trials changes (2) by a constant, and Poissonizing has bounded distortion uniform in \(N\). This proves the finite-time critical rate.
+
+For \(\gamma<\gamma_*\) apply (7) with \(q=D\). For every \(q'<D\), the integral of \(|x-y|^{-q'}e^{H(x,y)}\) against \(\tau(dy)\) is bounded uniformly in \(x\), by (7) and a sum of geometric-annulus contributions \(O(r^{D-q'})\). The normalized survival measure of a fixed tail, starting at \(\tau\), is a measure-valued martingale. Its total mass is bounded in \(L^2\) and retains expectation one. By testing continuous functions in a countable dense family it has a weak limit \(M\), supported on the surviving compact set; its \(q'\)-energy is finite almost surely by lower semicontinuity and the stated bound. This works also for independent trials: with one-step probabilities \(p_x,p_y,p_{xy}\) of covering the two points and both together, the logarithm of the joint normalized survival probability is \(p_{xy}+O(b_i^2)\) by Taylor expansion. The sum of these errors is bounded uniformly. A nonzero limit occurs with positive probability, and for independent centers the limsup complement dimension is a tail event. For its upper bound, or for the upper bound on Poisson dimension, a cylinder can contain a survivor only if no single ball deletes it entirely. The integral counting those balls differs from \(\gamma F_w\) by a bounded error by (2) and the margin \(|x_w-z|+2d_w<r\). Thus the expected \(q'\)-content of the level-\(n\) survivor cover is \(O(Z_n(\gamma,q'))\), tending to zero for \(q'>D\).
+
+To get the local Poisson assertion on \emph{every} survivor, write \(E_b,M_b,H_b\) for the future using only radii below \(b\). Uniformly in \(b>0\) and relatively open \(V\),
+\[
+ \Pp(M_b(V)>0)\ge c\,\Pp(E_b\cap V\ne\varnothing). \tag{9}
+\]
+Indeed fix a compact subset of \(V\), and smooth a probability \(\nu\) there by replacing each atom or infinitesimal mass at \(x\) with the \(\tau\)-law conditioned on \(B(x,\delta)\), where \(\delta<b/20\) and the closed \(2\delta\) neighborhood stays in \(V\). The smoothed law has bounded density with respect to \(\tau\). Its future energy is at most \(C\) times the original energy: for original distance \(>4\delta\) apply (2); for closer pairs, fix the first displaced point \(x'\) and integrate the second in annuli of radius \(r\le8\delta\). By (7) their contributions are bounded by
+\(C(r/\delta)^D\exp(\gamma\int_\delta^b\mu(B(y,v))v^{-s-1}dv)\).
+Here the large-radius term at \(b\) can be evaluated at either center by (2). Sum the geometric series. The resulting future martingale mass is bounded by a constant times \(M_b(V)\), by its density bound and a continuous cutoff supported in \(V\). The second moment inequality, Lemma~\ref{cap}, and compact exhaustion give (9).
+
+Reveal the finitely many balls of radius at least \(b\). Let \(V\) be the subset of a given relatively open \(O\) avoiding their closed balls. Almost surely \(E_\gamma\cap O\ne\varnothing\) iff \(E_b\cap V\ne\varnothing\). Conditional on future, number and centers of past balls, their radii have a joint density. On a line in radius space varying all radii by the same increment, existence allowing equality versus requiring strict avoidance can differ only at the endpoint of a lower interval. Fubini proves the assertion (and with no past marks it is immediate). On \(V\) the old normalization is at least one, so \(M(O)\ge M_b(V)\). Conditional probability of \(M(O)>0\) given the past is therefore at least \(c\) times the corresponding conditional probability of \(E_\gamma\cap O\ne\varnothing\), by (9). Letting \(b\downarrow0\) along a countable sequence and using martingale convergence proves \(\operatorname{supp} M=E_\gamma\) simultaneously in a countable base. Restrict \(M\) to any relatively open subset it charges and use finite \(q'\)-energy for all rational \(q'<D\).
+
+\section{Average density and logarithmic perturbations}
+We prove the variational identities and give the detailed logarithmic refinement. Let \(\gamma,q\) be a zero-pressure pair as above and take \(\tau\) from (6) on the symbolic space. Let \(\sigma\) be an invariant Ces\`aro limit of its shift iterates. For \(A_n=F_{x|n}\) or \(T_{x|n}\), there is a constant \(a_A\) with
+\[
+ \Ee_\sigma A_n=n a_A+O(1),
+ \qquad
+ \Pp_\sigma(|A_n-na_A|>n^{1-\varepsilon})\le C e^{-c n^{2\varepsilon}},
+ \quad
+ \Pp_\tau(|A_n-na_A|>n^{1-\varepsilon})\le C e^{-c n^{2\varepsilon}}. \tag{10}
+\]
+We supply the uniformity argument because touching cylinders can have unbounded pointwise concatenation error. Conditional on a full prior prefix \(u\), (5)--(6) give for the next block word \(v\) a law \(Q_u\) bounded above by \(C W_v\) and below by \(c W_v e^{-C I_u(v)}\). The concatenation error in (5) has uniform \(L^2\) bound, by (4) and submultiplicativity. If only part of the history is fixed, the conditional law is a mixture. For every \(\ell\) there is an exceptional subset of words of total \(W\)-weight \(O(e^{-c\ell})\) outside which this law is bounded below by \(c e^{-C\ell}W_v\): discard the words bad for at least half the mixture. This estimate persists for finite histories in \(\sigma\), since the possible exceptional subsets at each block length are finite. For adjacent blocks under \(\sigma\), the actual concatenation error likewise has a uniform \(L^2\) bound. For this last point one needs badness relative to the first block as parent, rather than the earlier full history; for each first block \(u\), (4) bounds the weight of continuations bad relative to that \(u\), and the uniform upper bound on \(Q\) applies also to such mixtures.
+
+Stationarity and (5) in expectation give additivity of the means up to bounded errors, proving the first claim in (10). Fix a sufficiently large \(\ell\). Conditional laws of the second of two length-\(n\) blocks after any two first blocks have overlap at least a common \(\epsilon_0>0\): outside the union of their exceptional sets both dominate \(c e^{-C\ell}W_v\). Small \(n<\ell\) follow directly from (5). Take two independent first-block values \(a,a'\) and couple the second words to agree with probability at least \(\epsilon_0\) given the first words. On agreement, \((a-b)^2+(a'-b')^2\ge(a-a')^2/2\). Thus for the adjacent-block values \(A',A''\),
+\(\Ee(A'-A'')^2\ge(\epsilon_0/2)\Var(A_n)\).
+Writing \(V_n=\sqrt{\Var(A_n)}\), the uniform \(L^2\) error and the common marginal yield \(V_{2n}\le\sqrt{4-\epsilon_0/2}\,V_n+C\). Dyadic decomposition then gives \(V_n\lesssim n^{1-\delta}\) for some \(\delta>0\).
+
+For any word event \(B\), the conditional upper bound and the lower bound on the invariant marginal outside its exceptional set imply
+\(Q(B)\le C e^{C\ell}\sigma(B)+C e^{-c\ell}\).
+Taking \(\ell=\lfloor c_0\log n\rfloor\) for sufficiently small \(c_0>0\), Chebyshev gives a uniform \(O(n^{-\delta_1})\) bound for a block's deviation exceeding \(n^{1-\delta/2}\), for some \(\delta_1>0\). Now divide a length-\(n\) word into \(k\asymp n^{4\varepsilon}\) consecutive blocks of length \(L=\lfloor n^{1-4\varepsilon}\rfloor\) and a short remainder. Choose \(\varepsilon>0\) so small that \(7\varepsilon<1\) and \(\min(\delta/2,\delta_1)(1-4\varepsilon)>3\varepsilon\). Each block violates a deviation bound \(Ln^{-\varepsilon}/4\) with conditional probability \(o(n^{-2\varepsilon})\). With probability at least \(1-Ck e^{-c n^{2\varepsilon}}\), each concatenation has bad-prefix length at most \(n^{2\varepsilon}\) by (4) and the conditional upper bound; this gives total concatenation error \(O(n^{6\varepsilon})\). The remainder is \(O(L)\). Since individual block deviations are \(O(L)\), if total deviation exceeds \(n^{1-\varepsilon}\), at least \(j=\lceil c_1k n^{-\varepsilon}\rceil\) blocks violate the bound. The union bound \(\binom{k}{j}o(n^{-2\varepsilon})^j\) is at most \(C e^{-c n^{2\varepsilon}}\). This proves (10).
+
+At \(\tau\)-almost every point, \(F_{x|n}/T_{x|n}\to\alpha_\gamma=a_F/a_T\) by (10). The step size of \(T\) is bounded, so the continuum density is \(\alpha_\gamma\). By (7), \(\tau\) has local dimension \(\gamma\alpha_\gamma+q\), and the density level has Hausdorff dimension at least that. Conversely points of density \(\alpha\) are eventually contained in cylinders satisfying \(F_w\le(\alpha+\epsilon)T_w\). At each depth the sum of \(d_w^{\gamma(\alpha+\epsilon)+q}\) over these cylinders is bounded by \(Z_n\asymp1\); adding an arbitrary positive exponent makes the sum tend to zero. Passing through the countably many eventual starting depths proves \(f_0(\alpha)\le\gamma\alpha+q\), hence the claimed variational identities.
+
+\begin{theorem}\label{logtheorem}
+At the critical pair \((\gamma_*,0)\), let \(\alpha_*=\alpha_{\gamma_*}\) as above. Suppose in (1), for all large \(u\),
+\[
+ a(u)=\gamma_*+\frac{\beta}{1+u}+\frac{\zeta}{(e+u)\log(e+u)} .
+\]
+Poisson remnants are almost surely empty and independent limsup sets cover almost surely precisely on divergence of
+\(\sum_{n\ge3}n^{\beta\alpha_*}(\log n)^{\zeta\alpha_*}\).
+In the convergent case the Poisson remnant is nonempty with positive probability and has dimension zero when nonempty; the independent limsup complement has dimension zero and is nonempty almost surely. With \(A_n=n^{\beta\alpha_*}(\log n)^{\zeta\alpha_*}\), the finite-time survival probabilities, up to forced finite early deletions in the independent setting, are of orders
+\[
+ (1+\sum_{3\le n\le t} A_n)^{-1}
+ \quad\text{and}\quad
+ (1+\sum_{3\le n\le\log N} A_n)^{-1},
+\]
+for Poisson radius cutoff \(e^{-t}\) and independent last index \(N\), respectively.
+\end{theorem}
+\begin{proof}
+Put \(L_x(u)=F(e^{-u},x)\), \(J_w=\int_0^{T_w}a(u)dL_{x_w}(u)\), \(Z_n^a=\sum_{|w|=n}e^{-J_w}\). We may fix a bounded smooth nonnegative initial segment. If \(N_0(x)\) is the last violation of either bound in (10), it has every finite power moment. For \(u\ge C(1+N_0)\), the bounded increments of \(T_{x|n}\) and (10) give \(L_x(u)=\alpha_*u+O((1+u)^{1-\varepsilon})\); for smaller \(u\) the trivial error is \(O(1+u)\). For a time offset \(h\ge0\) use the same integration by parts, with \(a(h+u)-\gamma_*\), whose derivative is \(O((1+u)^{-2})\) uniformly in \(h\). It yields
+\[
+ \left|\int_0^{T_w}\!\!a(h+u)dL_x(u)-\gamma_*F_w
+     -\alpha_*\int_0^n(a(h+u)-\gamma_*)\,du\right|
+ \le C(1+\log(1+N_0(x))),\qquad w=x|n .
+ \tag{11}
+\]
+The replacement of \(T_w\) by \(n\) in the last integral costs \(O(1)\) since \(T_w\asymp n\). Choice of \(x_w\) costs \(O(1)\): the Stieltjes primitives differ by \(O(1)\) at every earlier scale by (2), and the weight has bounded variation. Integrate (11) using (6) for the critical pair. Its exponential error has finite upper expectation and is bounded below on a set of uniformly positive measure. With \(h=0\), this gives \(Z_n^a\asymp A_n^{-1}\). For arbitrary offset \(h\) the partition sum is comparable to the corresponding exponential involving the last integral. In this normalized offset distribution, bad prefixes after any fixed parent still have uniform exponentially small probability: apply Cauchy--Schwarz to the exponential error in (11) under the critical \(\tau\) and use its exponential bad-prefix bound following (6), or (4)--(6) for an exceptional family specified by that parent.
+
+For a prefix \(u\) of length \(n\) and continuation \(v\), the difference between \(J_{uv}\) and \(J_u+\int_0^{T_v}a(n+t)dL_{x_v}(t)\) lies between \(-C\) and \(C(1+I_u(v))\). Apply (5) at every intermediate cutoff and integrate by parts to the interior difference; the exterior integral is nonnegative and at most \(C(1+I_u(v))\). Changing offset \(T_u\) to \(n\) costs \(O(1)\), using \(|a'(t)|\lesssim(1+t)^{-2}\), \(T_u\asymp n\) and the uniform Lipschitz bound on \(L_x\). Summing the suffix weights, the offset-law exceptional bound gives both comparisons, using good prefixes of a fixed sufficient length for the lower one. Consequently all finite normalized weights at deeper levels give each prefix \(w\) a mass comparable to \(e^{-J_w}/Z_{|w|}^a\), uniformly in both depths. A symbolic weak limit gives a probability \(\tau_a\) with these cylinder estimates. Bad infinite chains after any history have mass zero, by the same estimates with a fixed history and the exponential offset-law bound. Its physical ball mass at scale \(e^{-n}\) is
+\[
+ \tau_a(B(x,e^{-n}))\asymp e^{-J(n,x)}/Z_n^a,\qquad
+ J(n,x)=\int_0^n a(u)dL_x(u). \tag{12}
+\]
+This follows by stopping cylinders of comparable diameter; their lengths are comparable to \(n\) and \(Z_m^a\asymp Z_n^a\) for \(m\asymp n\). The Cauchy--Schwarz argument in (8) gives the lower energy bound \(\gtrsim \sum_n (Z_n^a)^{-1}\). In the other direction use \(\tau_a\) and (12) on each annulus; each contributes \(O((Z_n^a)^{-1})\). The truncated comparison uses the same reasoning up to a constant multiple of the time cutoff and an innermost ball. Such a constant scaling of the upper summation index preserves the order of \(1+\sum A_n\). Invoke Lemma~\ref{cap} and the independent-trial comparison, with \(t=(\log N)/s+O(1)\) from (1). The dimension upper bound is zero by multiplying the cylinder cover estimate by any positive power of diameter, which decays exponentially against the polynomial or logarithmic weight. Nonemptiness in the convergent case is by the lower probability bound and, for the limsup complement, the tail law.
+\end{proof}
+
+\section{Exact gauges on the convergent side}
+Keep Theorem~\ref{logtheorem}'s convergent case, abbreviate \(\tau_a\) to \(\tau\), \(Z_n^a\) to \(Z_n\), put \(b_n=1/Z_n\), \(R_n=\sum_{j\ge n} b_j\), and set
+\[
+ h(r)=R_{\max(3,\lfloor\log(1/r)\rfloor)},\qquad
+ g(r)=h(r)\log\log(1/h(r))
+\]
+for small \(r\), with harmless monotone interpolation and extension. The power--log estimates for \(b_n\) give \(R_{\lfloor cn\rfloor}\asymp R_n\) for fixed \(c>0\), \(b_n/R_n\lesssim1/n\), and \(R_{n+1}/R_n\to1\).
+
+\begin{theorem}\label{gauge}
+Almost surely the Poisson remnant \(E\) has finite \(\Hd^g\) measure, positive in each relatively open subset meeting \(E\). For independent radii the limsup complement has \(\sigma\)-finite \(\Hd^g\) measure and infinite \(\Hd^g\) measure in each nonempty relatively open subset of \(X\). Both sets have zero \(\Hd^h\) measure. These statements hold under the same separation conditions as Theorem~\ref{main}, or the conditional criterion (4) at \((\gamma_*,0)\) with the stated geometry.
+\end{theorem}
+
+\paragraph{Hitting at the cylinder scale and support.}
+For a symbolic cylinder \(w\) of length \(n\) and mass \(\tau_w\), the capacity for its image \(X_w\) has order \(\tau_w/R_n\). Indeed, any probability on \(X_w\) can be lifted with prefix \(w\). At depth \(j\ge n\), the weights \(e^{-J_v}\) of its descendants have sum \(\asymp Z_j\tau_w\), so (8) gives the lower energy bound \(R_n/\tau_w\). The conditional law of \(\tau\) proves the reverse bound: for \(A=X_w\), or \(A=X\cap B(z,e^{-n})\), formula (12) on annuli gives
+\[
+ \sup_{x\in A}\int_A e^{H(x,y)}d\tau(y)\lesssim R_n. \tag{13}
+\]
+Lemma~\ref{cap} now gives the hitting probability. The support proof of (9) remains valid in this case, with the following modification to smoothing. Fix any finite-energy probability \(\nu\) on a compact subset of \(V\); here finite future energy implies finite full energy since the excluded past has finite intensity. With \(r_n=e^{-n}\), set \(B_n=\int e^{J(n,x)}\nu(B(x,4r_n))d\nu(x)\). Then \(\sum_n B_n\lesssim\int e^H d\nu^2<\infty\) by (2) and the geometric growth in \(J\). Smoothing at \(r_n\), pairs initially apart by \(>4r_n\) have future energy at most a constant times their original future energy. Close pairs, using (13) in the numerator and (12) in the smoothing denominator, contribute at most \(C B_n Z_n R_n\) to the full energy. This tends to zero along a subsequence: otherwise \(\sum_nB_n\) would diverge because \(\sum_n b_n/R_n=\infty\), as follows from the telescoping product of \(R_{n+1}/R_n\). Constants for far pairs are uniform in the future cutoff. This proves the needed smoothing comparison with a choice of arbitrarily small smoothing scales; (9) and the boundary argument prove \(\operatorname{supp}M=E\) for the normalized \(\tau\)-martingale \(M\).
+
+\paragraph{Moments.}
+Let \(M_t=W_t\tau\), with \(W_t\) the pointwise normalized indicator of survival through all radii at least \(e^{-t}\). Its \(p\)-point kernel \(K_{p,t}\) equals the exponential of the integral, over revealed marks, of
+\(\sum_i\one_{\{x_i\in U\}}-\one_{\{\exists i:x_i\in U\}}\).
+When one appends a point \(y\), the additional exponent counts marks containing \(y\) and at least one prior point. If \(x_i\) is a nearest prior point, all such marks have radii at least \(|y-x_i|/2\). By (2),
+\[
+ K_{p+1,t}/K_{p,t}\le C\sum_{i=1}^p e^{H(x_i,y)} .
+\]
+The same estimate holds with future-only \(H\) if the reveal starts with smaller radii. On a region \(A\) from (13), integrating one point at a time bounds the \(p\)-th moment by \((p-1)!(CR_n)^{p-1}\tau(A)\); with one fixed point and \(p\) integrated points the bound is \(p!(CR_n)^p\). The fixed-point law \(\Pp_x\) is obtained by deleting all Poisson marks covering \(x\); for a finite reveal the density change is \(W_t(x)\). These estimates are also valid for the weak limits, using Fatou for open sets.
+
+We need a matching lower bound up to a finite depth. For \(w\) of length \(i\) between \(n\) and \(m\), put \(S_i=\sum_{j=i}^{m-1}b_j\), \(\Delta=\sup_{j\ge n} b_j\), and take \(t\) large enough to reach all cylinder diameters at depths through \(m\). Then
+\[
+ \Ee M_t([w])^p\ge p!c_0^{p-1}\tau_w
+             [S_i-(p-1)\Delta]_+^{p-1},\tag{14}
+\]
+where the power zero is one. This statement is on the symbolic space; overlaps in the image do not affect the partition. At the first symbolic separation choose two prescribed distinct children, and distribute \(1\le a\le p-1\) labeled points in one, \(p-a\) in the other. Marks deleting the entire parent contribute a multiplier at least \(c e^{J_u}\) relative to the product of the two child kernels: they add one to the integrand and their intensity is \(J_u+O(1)\) by (2). All other marks have nonnegative contribution to the multiplier. Also \(\tau_{ui}\gtrsim\tau_u\) for every child and \(\tau_u e^{J_u}\asymp b_j\) at depth \(j\). By induction in the moment order the factorials cancel the multinomial labeling, leaving \(p!\tau_w\) times at least
+\[
+ c\,c_0^{p-2}(p-1)
+ \sum_{j=i}^{m-1} b_j [S_{j+1}-(p-2)\Delta]_+^{p-2}.
+\]
+On the interval \([S_{j+1},S_j]\) the power's base dominates \([v-(p-1)\Delta]_+\), and integrating gives (14) for a sufficiently small fixed \(c_0\). The case \(p=2\) uses the sum directly.
+
+For a fixed address \(x\) with prefix \(w=x|n\), put all variable points in a child other than that containing \(x\) at depth of first separation \(j\). Applying (14) under the same kernel multiplier and summing over \(n\le j<m\) gives
+\[
+ \Ee_x M_t([w])^p
+ \gtrsim p!c_1^p\sum_{j=n}^{m-1}b_j
+                 [S_{j+1}-(p-1)\Delta]_+^{p-1}
+ \ge c_2^p p!R_n^p\tag{15}
+\]
+when \(R_m\le R_n/4\) and \(p\Delta\le R_n/8\). For the last bound integrate as above, losing a factor \(1/p\) absorbed into \(c_2^p\). Combining the upper bound of order \((2p)!(CR_n)^{2p}\) with (15) and applying Cauchy--Schwarz to the upper half of the \(p\)-th moment yields
+\[
+ \Pp_x(M_t([w])\ge c_3 pR_n)\ge e^{-C_3p}. \tag{16}
+\]
+The bounds \(p!\ge(p/e)^p\) and \(\binom{2p}{p}\le4^p\) justify the constants.
+
+\paragraph{Upper Hausdorff bound.}
+Take \(n_i,m_i\) to be the first indices with \(R_{n_i}\le e^{-(2i)^2}\), \(R_{m_i}\le e^{-(2i+1)^2}\), and set \(t_i=C_4m_i\) to cover the scale requirement in (14). The power--log form of \(b_n\) gives \(m_i/n_i\to\infty\), \(n_{i+1}/m_i\to\infty\). Put \(p_i=\lfloor \epsilon\log i\rfloor\) for \(C_3\epsilon<1/2\); the assumptions of (15) hold for all sufficiently large \(i\). A cylinder \(w\) at depth \(n_i\) is a candidate stop when \(M_{t_i}([w])\ge c_3p_iR_{n_i}\).
+
+For a fixed address \(x\), under \(\Pp_x\), compare each candidate test with the same normalized integral where the \emph{removals} before \(t_{i-1}\) are omitted but its deterministic normalizer is unchanged. The new tests are independent over \(i\) and succeed with probability at least \(e^{-C_3p_i}\) by (16). The old test differs only if a past ball misses \(x\) but meets \(X_{x|n_i}\). Its intensity is \(O(d_{x|n_i}e^{t_{i-1}})\): writing \(v\) for center distance to \(x\), such radii lie in an interval of length at most \(d_{x|n_i}\) adjoining \(v\), above \(e^{-t_{i-1}}\); integrate the density times this width by dyadic shells using upper regularity. This is \(O(e^{-c n_i})\) since \(t_{i-1}=o(n_i)\). Thus the probability that no test succeeds in \(J\le i\le2J\) under \(\Pp_x\) is at most \(e^{-c\sqrt J}+\sum_{i=J}^{2J}Ce^{-c n_i}\).
+
+In the original law stop at the first candidate along each branch in this range. Its \(g\)-cost is \(O(M_{t_i}([w]))\) because \(g(d_w)\asymp R_{n_i}\log i\asymp p_iR_{n_i}\). The chosen cylinders are disjoint on the symbolic space, and by the martingale property their expected cost is bounded by \(C\Ee M(X)=C\). At final depth \(n=n_{2J+1}\), cover surviving unstopped branches by their final cylinder. Put \(t=t_{2J}\), take \(x\in X_w\), and denote by \(A_t(x)\) the past intensity covering \(x\). No past ball can delete \(X_w\) entirely. The intensity of such balls is \(A_t(x)+O(d_w e^t)\), by the same shell estimate for a ball covering \(x\) but not the entire cylinder. The resulting conditioning on no deleting ball differs from \(\Pp_x\) by total variation \(O(d_we^t)\), coupling the processes outside the symmetric difference of the two forbidden mark sets. Future marks are independent of this past event, and by Lemma~\ref{cap} their hitting probability is at most \(C e^{A_t(x)}\tau_w/R_n\): removing the past divides the exponential kernel by at most \(C e^{A_t(x)}\) on \(X_w^2\). Hence the probability of an unstopped survivor cylinder is at most
+\[
+ C\frac{\tau_w}{R_n}
+       \left(e^{-c\sqrt J}+\sum_{i=J}^{2J}Ce^{-c n_i}+Ce^{-c n}\right).
+\]
+The expected \(g\)-cost of all final cylinders is \(o(1)\) because \(g(d_w)\asymp R_n\log J\). Projecting this branch cover to \(X\) and using Fatou at diameters tending to zero yields \(\Hd^g(E)<\infty\) almost surely. The same proof works when the starting time is any fixed \(t_0\): one simply starts with its fixed upper radius cutoff, affecting pressure weights by bounded multipliers.
+
+\paragraph{Lower bound and independent radii.}
+For the future-only process starting at \(t_0\), let \(L_0=\inf_x A_{t_0}(x)\) and \(M^{>t_0}\) denote its martingale limit. We have \(L_0\to\infty\). On sufficiently small balls centered at the fixed integration point \(x\), the insertion estimate used in (13) gains the factor \(e^{-L_0}\) at each integration since removed marks covering the entire ball through time \(t_0\) have intensity at least \(L_0-C\). Thus for \(R_n\) as above,
+\[
+ \Ee\int M^{>t_0}(B(x,e^{-n}))^{p-1}\,dM^{>t_0}(x)
+       \le (p-1)!(Ce^{-L_0}R_n)^{p-1}.
+\]
+One may pass from finite reveals by lower semicontinuity on the open ball relation. At the first \(n=n(j)\) with \(R_n\le e^{-j}\), take \(p=\lfloor\log j\rfloor\). Since the crossing ratio tends to one, Markov and Borel--Cantelli applied to the expected mass of exceptional centers imply that for \(M^{>t_0}\)-almost every center \(x\) one ultimately has
+\(M^{>t_0}(B(x,e^{-n(j)}))\le C e^{-L_0}R_{n(j)}\log j\).
+Adjacent values of \(j\) give comparable gauges, so this extends to every sufficiently small radius. Restricting to subsets where the inequality holds uniformly from a fixed radius and then taking a monotone limit gives
+\(\Hd^g(E_{>t_0}\cap O)\ge c e^{L_0}M^{>t_0}(O)\) in all relatively open \(O\). At \(t_0=0\) positivity follows from the full support already proved. For fixed regions tested by a countable base of continuous cutoff functions, \(M^{>t_0}\) tends weakly to \(\tau\) in probability: the future two-point kernel tends to \(1\) off the diagonal and is dominated by the integrable full kernel. A deterministic subsequence gives almost-sure convergence on the countable tests. Since \(L_0\to\infty\), the union of future-only remnants has infinite \(g\)-measure in every nonempty open subset and is \(\sigma\)-finite by the upper bound. Comparison of gauges gives zero \(h\)-measure.
+
+Finally couple independent centers to two Poisson radius sequences sorted in decreasing order, with intensities \(a(u)(1\pm e^{-su/4})\). These change all \(J_w\) by bounded amounts and preserve the preceding estimates, because they preserve bounded nonnegative intensity and have integrable difference in \(u\) against the bounded density \(dL_x/du\). At each prescribed radius \(r_j\) the mean count above it differs from the target count by \(\asymp j^{3/4}\) in the required direction; multiplicities of a prescribed radius are \(O(1)\) by (1). Poisson Chernoff bounds give an exceptional probability \(O(e^{-c\sqrt j})\) and the two sorted random radii bracket \(r_j\) for all sufficiently large \(j\) almost surely. Assign each radius sequence the same independent center list, which gives the required marginal Poisson processes by independent marking. The corresponding limsup complements are ordered by inclusion, giving the independent claim. This proves Theorem~\ref{gauge}.
+
+\begin{thebibliography}{9}
+\bibitem{AM} R. Anttila and M. Myllyoja, \emph{Dvoretzky covering problem for general measures}, arXiv:2601.11470v1, in particular Theorems 2.1 and 2.7.
+\bibitem{OSW} T. Ojala, V. Suomala and M. Wu, \emph{Random cutout sets with spatially inhomogeneous intensities}, arXiv:1504.03447v2, in particular Theorem 3.2 and Remark 3.4.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

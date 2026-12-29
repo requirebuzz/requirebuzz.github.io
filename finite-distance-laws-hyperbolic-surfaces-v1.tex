@@ -1,0 +1,282 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\HH}{\mathbb H^2}
+\newcommand{\GG}{\operatorname{Isom}^{+}(\mathbb H^2)}
+\newcommand{\vol}{\operatorname{area}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}{\mathcal D}
+\DeclareMathOperator{\arcosh}{arcosh}
+\DeclareMathOperator{\arctanh}{arctanh}
+\setlength{\emergencystretch}{2em}
+\title{Finite Distance Laws Determine Closed Hyperbolic Surfaces}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The law of the distance matrix of $(1+o(1))\log_2 G$ independent uniform points determines a closed orientable hyperbolic surface of genus at most $G$. In fact a fixed graph of treewidth at most five with $(1+o(1))\log_2 G$ measured edges suffices. These asymptotic bounds match the lower bound of the Diderot construction of isospectral surfaces with identical finite distance laws. We also obtain a logarithmic bound when only distances from one shared random center are observed. Independently, for each pair of surfaces, a center outside a subset of Hausdorff dimension at most one is determined up to pointed isometry by its ball areas, even when tested against an arbitrary center on the other surface.
+\end{abstract}
+
+\section{Results}
+All hyperbolic surfaces below are closed, connected, orientable and have curvature $-1$. Uniform measure means normalized area. An isometry need not preserve orientation. Laws are exact joint probability distributions, not finite data sets. Write $k(G)$ for the minimum number of independent uniform points whose full labelled distance law distinguishes all such surfaces of genus at most $G$. Write $e(G)$ for the minimum edge number of a single graph with this property, with an independent uniform point at each vertex and the joint law of the edge distances observed. Write $s(G)$ for the special case of the star, with its number of leaves counted as the cost.
+\begin{theorem}\label{main}
+As $G\to\infty$,
+\[
+ k(G),\ e(G)\ \le\ \log_2 G+O\left(\frac{\log G}{\sqrt{\log\log G}}\right),
+ \qquad s(G)\le5\log_2 G+O(1).
+\]
+The graph for $e(G)$ may be chosen of treewidth at most five. Together with the lower bound of \cite{diderot}, these give $k(G)\sim e(G)\sim\log_2 G$ and $s(G)=\Theta(\log G)$.
+\end{theorem}
+\begin{theorem}\label{point}
+For any two surfaces $X,Y$ there is a set $Z\subset X$ of Hausdorff dimension at most one such that, for every $p\notin Z$ and every $q\in Y$, equality of their normalized ball-area functions implies a pointed isometry $(X,p)\cong(Y,q)$. If the surfaces are not isometric, their ball-area functions at independent uniform centers have mutually singular laws.
+\end{theorem}
+The upper bounds and Theorem \ref{point} do not rely on \cite{diderot}. The pair of isospectral, nonisometric examples reported there has genus $O(k^3 2^k)$, injectivity radius at least $1/8$, and identical $k$-point laws. For a sufficiently large constant $C$, set $j=\lfloor\log_2 G-3\log_2\log_2 G-C\rfloor$. Those pairs lie in the required genus range. Any measurement graph with fewer than $j$ edges has components with at most $j$ vertices, so their component laws coincide independently on the pair. This gives the stated lower bounds, even with Laplace spectrum supplied or with the uniform lower bound on injectivity radius. It does not claim a lower bound for every individual fixed-genus class. Theorem \ref{point} concerns centerwise functions, not the distribution of the distance between two uniform points; compare \cite[Section 2.3 and Theorem 8]{MN}.
+
+\section{Observing and anchoring frames}
+Write $X=\Gamma\backslash\HH$, fix $o\in\HH$, and view a framed point $F$ as an element of $\operatorname{Isom}(\HH)$ modulo left multiplication by $\Gamma$. Use both orientations, with uniform frame measure. Let $\Gamma_F=F^{-1}\Gamma F$, and let $R_F(\theta)$ be the radial boundary distance of the Dirichlet polygon of this group at $o$. The polygon is contained in the ball of radius $\operatorname{diam} X$, and only finitely many bisectors meet a slightly larger ball. In Klein coordinates it is convex, compact and contains a neighborhood of $o$. In particular $R_F$ is continuous in direction and locally Lipschitz in the frame: near a frame one needs only finitely many smoothly varying inequalities $v_i\cdot x\le1$, with Euclidean radial function $1/\max_i v_i\cdot\theta$.
+
+\begin{lemma}[Frame observations]\label{obs}
+Three frame points and $j$ independent probes suffice to read the joint law of $j$ specified values of $R_F$; each probe needs only its three distances to the frame points. More generally, consider a finite rooted tree of frames. Along each directed edge prescribe a relative isometry $h$ of $\HH$, require the child frame to be $Fh$ when its parent is $F$, and impose
+\[
+ d_X(Fo,Fho)=d(o,ho).
+\]
+Prescribe also finitely many radial values at the tree vertices. The realizability of these data is determined by the joint law of three-point frame triangles, all nine cross-distances of adjacent triangles, and three frame distances per radial probe. Distances to additional independent probes from the root center alone can be retained jointly with the recovered data.
+\end{lemma}
+\begin{proof}
+The two-point law determines area, since at a sufficiently small radius $r$ its cumulative probability is $2\pi(\cosh r-1)/\vol(X)$. Condition the frame triangle $(p,q_1,q_2)$ on $d(p,q_i)\in(\varepsilon/2,\varepsilon)$ and the included angle in $(\pi/3,2\pi/3)$, with $\varepsilon$ well below the injectivity radius. Its frame has first axis toward $q_1$ and positive second coordinate for $q_2$; it is exactly uniform, by the polar area element and invariance under rotations and reflection. For a probe $z$ off the cut locus and distinct from $p$, first variation gives
+\[
+ \frac{d(p,z)-d(q_i,z)}{d(p,q_i)}
+ =\langle u_i,v_z\rangle+o(1)
+\]
+with $u_i$ the direction toward $q_i$ and $v_z$ the geodesic direction toward $z$. Differentiability makes the error uniform in directions for a fixed $(p,z)$; the inverse of the two-direction system is bounded by the angle condition. In the shrinking limit the observed law therefore gives the probe coordinates in the true uniform frame. Given $F$, these coordinates have density $1/\vol(X)$ in the Dirichlet polygon relative to hyperbolic area. For a tuple of probes the mixed density is the joint survival probability of the radial lengths at the sampled directions, divided by $\vol(X)^j$. Right limits in the thresholds, then continuity in directions, recover all specified joint radial laws from almost-everywhere density information.
+
+Independently condition a triangle at every tree vertex. A parent and child center almost surely have a unique closest choice of relative lifts, which remains closest for each of the nine cross-pairs when the triangles shrink enough. In the hyperboloid model let $U,V$ have the three lifted coordinates of the respective triangles, in their own frames, as columns. Both matrices are invertible, and if $D$ is the matrix of cross-distances, then
+\[
+ (-\cosh D_{ij})_{ij}=U^{\mathsf T}J h V,\qquad J=\operatorname{diag}(-1,1,1).
+\]
+Thus the relative isometry, including its orientation, is recovered with probability tending to one. This uses exact observations and requires no numerical conditioning bound. The density argument including arbitrary continuous tests of the relative isometries and of extra root-center distances gives the asserted joint laws. For clarity, the recovered law including the extra distances is the law of the limiting radial values and relative isometries multiplied by independent root-center laws conditional on the frames; the density recovery works with these distances as additional variables left untransformed.
+
+The support of the edge and radial data is precisely the set of realizable values. One containment follows by compactness of the product of frame bundles and the closed edge constraints; bounded relative distances put the relative isometries in a compact subset. For the other, if the chosen relative lift on every edge is uniquely minimizing, the frame measure has full support near the realization. When minimizing lifts tie, shorten the chosen geodesic slightly from the child end. A proper initial subsegment of a minimizing geodesic from the parent is uniquely minimizing (an alternative would concatenate to a minimizing geodesic with a corner, or be the same geodesic). The relative isometry can be approximated with its rotation and orientation converging as well. Starting at the root, perform these approximations down the tree: for fixed small shortening at a child the minimizing lift is stable under small perturbations, and a diagonal sequence lets all shortenings and inherited errors tend to zero. A zero-length edge already has unique minimizing lift. The tree condition ensures no child is constrained by two parents.
+\end{proof}
+
+A frame is called regular if two nonidentity deck transformations at its center have equal displacement only when they coincide or are inverses. Almost every frame is regular: displacement functions are analytic, and two identical functions have the same minimum and the same axis, hence correspond to the same unoriented translation. For a regular frame the Dirichlet polygon determines the group. Each side reflection takes $o$ to its neighbor center, and the equal displacement rule identifies the inverse pairs of neighboring centers. The unique orientation-preserving isometry taking $o$ to $\gamma o$ and $\gamma^{-1}o$ to $o$ is $\gamma$. Neighboring centers generate the deck group by following the tiling.
+
+\begin{lemma}[Finite anchors]\label{anchor}
+Given surfaces $X,Y$ of genus at most $G$, there are fifteen fixed directions and prescribed radial lengths, realizable on $X$, such that the total number of realizing frames on both surfaces is $O(G^5)$. Every realization is regular, has injectivity radius at least an absolute constant $c>0$, and its framed group contains the same two noncommuting elements of displacement at most
+\[
+ L=2\arcosh(2G-1)+1.
+\]
+Moreover the anchors can be selected so that equal displacements of nonidentity elements in the union of all realizing framed groups imply equality up to inversion.
+\end{lemma}
+\begin{proof}
+The least nontrivial displacement $s(p)$ is at most $2\arcosh(2G-1)$ by area of the embedded ball of radius $s(p)/2$. At some point, two distinct inverse pairs minimize. Otherwise local finiteness makes the unique minimizing pair locally constant on $\HH$, hence constant, which contradicts bounded displacement away from its axis. More explicitly, the fixed translation would have unbounded displacement as the distance to its axis tends to infinity. Distinct minimizing pairs do not commute, since commuting elements of a torsion-free cocompact surface group lie in the same cyclic axis group and the displacement grows strictly with the absolute power.
+
+The minimum at a tie is bounded below by an absolute $\eta>0$. For instance, in $\operatorname{SL}_2(\mathbb R)$ take positive-trace lifts $M,N$ and $o=i$. If the displacement of $M$ is $a$, then
+\[
+ \|M-I\|_F^2=2\cosh a+2-2\operatorname{tr}M
+ \le2(\cosh a-1).
+\]
+For $a,b\le0.01$, use $[M,N]-I=(MN-NM)M^{-1}N^{-1}$ to bound its displacement by $C ab$, with $C=17$ sufficient: $\|M-I\|_F\le2a$, $\|N-I\|_F\le2b$, and the displacement of $I+E$ is at most $2\log(1+\|E\|_F)$. With $a=b<0.01$, the nontrivial commutator would have smaller displacement. Take $\eta=0.01$.
+
+The midpoint to each minimizing neighbor is strictly nearer to these two centers than to any third; otherwise the triangle inequality and its equality case contradict minimal displacement. Thus each of the four neighbors gives a side, stable under movement in a neighborhood, with displacements at most $L$. Choose three distinct directions through the interior of each of the four sides. Three collinear boundary points in increasing order force that line to be supporting for any convex comparison polygon: a supporting line at the middle point contains both others. These twelve values determine the four side reflections and thus the two inverse-paired deck elements. Three equally spaced extra directions with radial lengths at least $\eta/4$ guarantee a ball of radius $c=\arctanh(\tanh(\eta/4)/2)$ by the Klein model. Choose the twelve directions from a fixed countable dense set; some choice works for a set of frames of positive measure, since the choices cover an open neighborhood of the tie point. All the tests of successful observation are Borel and carried by the values themselves.
+
+For a fixed successful vector, a $c/2$-separated net on the $c$-thick part has $O(G)$ centers by the disjoint embedded $c/4$-balls. A candidate frame lifted within $c/2$ of a net-center lift conjugates each anchored element to a deck element moving the net center by at most $L+c$. The net-center orbit is $2c$-separated, so there are $O(e^L)$ choices for each. A given ordered pair determines at most one candidate frame because the simultaneous centralizer in the full isometry group is trivial: the two translations have different, non-asymptotic axes and their common centralizer fixes at least three boundary points. Thus there are $O(G e^{2L})=O(G^5)$ candidates.
+
+To avoid irregular candidates everywhere in the fiber, the locally Lipschitz value map sends irregular frames to a set of zero three-dimensional Hausdorff measure. Its image on the positive-measure success set has positive three-dimensional Hausdorff measure: work with local lifts and fix the ordered pair of deck elements on a countable partition; the two elements as recovered from the measurements are locally Lipschitz functions of the values, and the conjugacy map from a frame to this pair is a smooth immersion with a local smooth left inverse. The immersion follows from the trivial common centralizer. Avoid the two irregular images. For the cross-group regularity also exclude a countable union of analytic null sets in the first frame. Indeed, all relative conjugators $H=F'F^{-1}$ between candidates come from conjugating one ordered noncommuting pair of deck elements to another and hence range over a fixed countable set before $F$ is picked. Apply the analytic displacement argument to the union of all $H^{-1}\Gamma_ZH$ for $Z=X,Y$ and compare at $Fo$. Its bad image in the values remains null. This establishes the stronger choice.
+\end{proof}
+
+\section{Concentration of the anchored candidates}
+Let $S_0$ be the disjoint union of the realizing frames in Lemma \ref{anchor}, so $1\le |S_0|\ll G^5$. A rooted measurement tree determines a subset $S$ of possible roots in $S_0$. Initially the cost is $q=18$ points. Add either one or two paths of at most four edges from the root, and at each new endpoint put a copy of the current tree, thereby requiring the endpoint to belong to $S$. These are still trees, even if several vertices happen to have the same realized frame. The new cost is at most $3q+18$. For $K\ge4$, make any such replacement that leaves a positive number of roots less than $|S|/K$, as long as possible. The number of replacements is at most $1+\log(C G^5)/\log K$, so at termination
+\begin{equation}\label{qbound}
+ q\ll3^{1+\log(CG^5)/\log K}.
+\end{equation}
+Every permitted additional condition that occurs at all then occurs at at least $n/K$ roots, where $n=|S|$.
+
+Take the lifts of $S$, separating the two surfaces and the two orientations, and $r_0=c/10$. Let $D$ be the largest number of lifted frames in a closed ball of radius $r_0$ among the four collections. Frames of distinct angle over the same basepoint count separately. A ball of any fixed radius contains $O(D)$ lifts. There are no two lifts of the same quotient frame in a ball of radius $2r_0$, by the anchor's injectivity bound. Each relative isometry $h$ with $|h|=d(o,ho)\le2r_0$ that takes some root to a root in $S$ occurs at at least $n/K$ roots by the one-edge test and injectivity. Therefore there are $O(KD)$ such orientation-preserving $h$. Dividing the frames in a maximal ball by one reference on the left gives a $D$-element subset $P\subset\GG$ with
+\begin{equation}\label{diff}
+ |P^{-1}P|\ll KD.
+\end{equation}
+
+\begin{lemma}\label{concentration}
+Some left coset of a one-parameter subgroup $T$ of $\GG$ contains at least $D K^{-C_*}$ members of $P$, for an absolute $C_*$.
+\end{lemma}
+\begin{proof}
+Lift $P$ to a subset $A\subset\operatorname{SL}_2(\mathbb R)$ with one representative per element, and write $M D$ for a bound on $|A^{-1}A|$ with $M\ll K$. Set $r(h)=|\{(x,y)\in A^2:xy^{-1}=h\}|$. Counting $xy^{-1}=zw^{-1}$ equivalently as $z^{-1}x=w^{-1}y$ and applying Cauchy--Schwarz gives energy $\sum_h r(h)^2\ge D^3/M$. If $U=\{h:r(h)\ge D/(2M)\}$, the energy outside $U$ is at most $D^3/(2M)$; since $r\le D$, it follows that $\sum_U r\ge D^2/(2M)$ and $|U|\ge D/(2M)$. The set $U$ is symmetric and contains the identity.
+
+For $w\in U^j$ fix a representation $w=\prod_{i=1}^j h_i$, and for each $h_i$ choose $x_i,y_i\in A$ with $h_i=x_i y_i^{-1}$. For fixed $a_0\in A$, the tuple
+\[
+ (a_0^{-1}x_1,\ y_1^{-1}x_2,\ldots,y_{j-1}^{-1}x_j,\ y_j^{-1}a_0)
+\]
+lies in $(A^{-1}A)^{j+1}$ and encodes all choices: its product gives $w$ up to conjugacy by $a_0$, and knowing the fixed $h_i$ then recovers the pairs sequentially. Thus $|U^j|(D/(2M))^j\le(MD)^{j+1}$. A maximal disjoint collection of translates $uU$ for $u\in U^4$ has size at most $|U^5|/|U|\le M^{O(1)}$ and the translates $uU^2$ cover $U^4$. Consequently $U^2$ is an $M^{O(1)}$-approximate subgroup. By \cite[Theorem 2.5]{BGT}, in dimension two and characteristic zero it lies in $M^{O(1)}$ left cosets of an abelian subgroup. Some $y\in A$ has $|Uy\cap A|\ge D/(2M)$; the right shift changes an abelian subgroup to a conjugate and again gives left cosets. A single coset contains $\gg D/M^{O(1)}$ elements there. After projection, the nontrivial differences commute and lie in the centralizer of one of them. In $\GG$ that centralizer is a one-parameter group of elliptic, hyperbolic or parabolic type. If the projected differences are trivial, use any one-parameter subgroup. This proves the claim.
+\end{proof}
+
+For a lift $u$ of a root put
+\[
+ E_u=\{t\in T: |t|\le2r_0,\ ut\text{ is a lift of a root in }S\}.
+\]
+This set is unchanged by changing the lift and has size $O(D)$. Set $S_j=\{u\in S: |E_u|\ge D K^{-j}\}$. By Lemma \ref{concentration} some root has at least $DK^{-C_*}$ such neighbors. Each of those relative isometries appears at at least $n/K$ roots. Averaging and the upper bound $O(D)$ give
+\begin{equation}\label{fraction}
+ |S_j|\gg n K^{-C_*-1}\qquad(j\ge j_0=C_*+2).
+\end{equation}
+Let $N=N_{\GG}(T)$. For $j\ge j_0$, define $R_j$ as the minimum basepoint distance of two lifts $u,v$ from $S_j$ in the same surface and orientation with $u^{-1}v\notin N$. This is a minimum by local finiteness, and
+\begin{equation}\label{rmon}
+ 0\le R_j\le L,\qquad R_{j+1}\le R_j.
+\end{equation}
+Indeed the two anchored, noncommuting elements cannot both lie in $N$: the conjugate of a surface group meets the normalizer in at most a cyclic group. In the elliptic case the normalizer fixes a point and its intersection is trivial. In the hyperbolic case it preserves the pair of endpoints of an axis; an orientation-preserving swap has order two and does not occur. In the parabolic case the normalizer fixes a boundary point, and noncommuting affine maps of the upper half-plane fixing infinity have nontrivial parabolic commutator, excluded by compactness. To bound $R_j$ by $L$, one can thus use two lifts of any single root.
+
+If $u,v$ realize $R_j$, each half of the segment from $uo$ to $vo$ is minimizing in the surface, as needed by the observation lemma. For if the first half had a shorter path lifting from $uo$ to $\gamma m$ with $m$ the midpoint, then both $\gamma uo,\gamma vo$ would be at distance strictly below $R_j$ from $uo$. Thus $u^{-1}\gamma u$ and $u^{-1}\gamma v$ would both lie in $N$, a contradiction. Apply the same argument from the other end. This also covers coincident centers by zero-length edges.
+
+Fix $j\ge j_0$, $b=j+2$, $R=R_j$, $r=R_b$. We claim
+\begin{align}
+ D&\ll K^{2j+1}e^{R-r/2} &&(r\ge1),\label{Dlarge}\\
+ D&\ll K^{2j+5} &&(r<1).\label{Dsmall}
+\end{align}
+For \eqref{Dlarge}, take minimizing $u,v$ at level $j$ and set $h=u^{-1}v$. For all $t\in E_u,z\in E_v$, the two paths from $ut$ to $v$ and $vz$, using the midpoint of $u,v$, have respectively three and four edges; all are minimizing, as short pieces use injectivity and the others use the preceding paragraph. Use separate branches with copies of the current test at both endpoints, so that both endpoint conditions hold at at least $n/K$ starting roots. Thus for each fixed $t$, the sum over $z$ of the number of starting roots $s$ satisfying both $s t^{-1}h,\ s t^{-1}h z\in S$ is at least $n D K^{-j-1}$. Those with first endpoint outside $S_b$ contribute at most $nD K^{-b}$. The others contribute at most $O(D)$ per root, leaving $\gg nK^{-j-1}$ roots with first endpoint in $S_b$. Averaging over $t$ gives one $s$ with $\gg D K^{-2j-1}$ distinct $t$ such that $s t^{-1}h$ is a lift of a root in $S_b$. They represent distinct left cosets of $N$, because $T\cap hNh^{-1}=\{1\}$ for $h\notin N$. To see this, in the three cases a nonidentity element of $T$ cannot respectively fix a distinct center, preserve a distinct unordered pair of boundary points, or fix a second boundary point. The relevant lifts are pairwise $r$-separated, at distances at most $R+2r_0$ from $so$. In a radial band of width $1/2$ with outer radius $\rho$, the hyperbolic cosine law yields separation of angles by $\gg e^{r/2-\rho}$ for $r\ge1$, since
+\[
+ \cosh d=\cosh(\rho_1-\rho_2)+
+   2\sinh\rho_1\sinh\rho_2\sin^2(\theta/2).
+\]
+The open ball of radius $r/2$ contains at most one lift; outside it, summing the geometric band bounds gives $O(e^{R-r/2})$. This proves \eqref{Dlarge}. For \eqref{Dsmall}, choose the transverse minimizing pair instead at level $b$; all products $t^{-1}hz$ are distinct by the same intersection property and have uniformly bounded displacement. Each occurs in at least $n/K$ roots via a single four-edge path, while one root allows $O(D)$ such products. Thus $D^2K^{-2b}\ll KD$.
+
+We also have
+\begin{equation}\label{areaineq}
+ |S_b|e^{r/2}\ll G D.
+\end{equation}
+For bounded $r$ this follows from a fixed-radius net on the thick part. Otherwise place around the basepoint of each lift $u$ an equivariantly chosen region of radius at most $r/2$ and area $\gg e^{r/2}$, constructed below. All regions in a single surface and orientation containing a common point come from one left coset of $N$, by the definition of $r$. Their overlap multiplicity is $O(D)$, as follows.
+
+In the hyperbolic and parabolic cases choose a fixed endpoint of $T$, and let $k$ be the rotation about $i$ taking infinity to it. Use the region
+\[
+ uk\{x+iy: |x|<1/10,\quad 4e^{-r/2}<y<5e^{-r/2}\}.
+\]
+Its inclusion and area follow from the upper half-plane distance and area formulas. The endpoints $uk\infty$ have at most two possible values within the coset. For each value, put it at infinity in a common chart. The maps $uk$ act in that chart by $(x,y)\mapsto(\alpha\pm\lambda x,\lambda y)$. A fixed covered point restricts $\lambda$ to an interval of bounded multiplicative ratio and $\alpha$ to a horizontal interval of length $O(\lambda)$ around it. Thus the basepoints $uk i=u i$ lie in a ball of bounded radius and give $O(D)$ overlap. In the elliptic case let $p$ be the fixed point of $T$. Within a coset, $up$ is fixed and the basepoints lie on its circle of radius $\rho=d(o,p)$. If $\rho<1$, balls of radius $r/2-1$ suffice. Otherwise take a circle arc of length $1/5$ centered at $uo$ and extend it radially outward by $r/2-1$. The area bound uses $\sinh(\rho+t)/\sinh\rho\ge e^t$; containment follows by the triangle inequality. A covered point determines the radial direction up to arc length $1/10$ on the original circle, again giving overlap $O(D)$. Integrating over fundamental domains, equivariance gives one region area per quotient frame (no injectivity of the projected regions is needed), proving \eqref{areaineq}.
+
+Among $j=j_0,j_0+2,\ldots,j_0+2(m-1)$ some $j$ has $R_j-R_{j+2}\le L/m$. Combine \eqref{fraction}, \eqref{Dlarge} or \eqref{Dsmall}, and \eqref{areaineq} to get
+\[
+ n\ll G K^{2j+C_*+6}e^{L/m}.
+\]
+For large $G$ take $\log K=30\log G/\log\log G$ and $m=\lceil\sqrt{\log\log G}\rceil$. Since $L=O(\log G)$ and \eqref{qbound} holds, we get
+\begin{equation}\label{cost}
+ q=O((\log G)^{1/3}),\qquad
+ \log n\le \log G+O\!\left(\frac{\log G}{\sqrt{\log\log G}}\right).
+\end{equation}
+
+\section{One-edge discrimination and a fixed sparse graph}
+\begin{lemma}\label{split}
+Suppose a finite collection of framed groups, all of equal quotient area, has the cross-group regularity of Lemma \ref{anchor}. If it contains at least two distinct groups, there is a radius $r$ such that the distance law $\nu$ from the frame center to a uniform point satisfies $\nu([0,r])=a_0$ on one nonempty part and $=a_1$ on the complementary nonempty part, with $a_0\ne a_1$.
+\end{lemma}
+\begin{proof}
+Take a shortest-displacement deck element $\gamma$ present in some but not all of the groups, with displacement $\ell$. Every shorter element is common, and only the inverse pair can differ at length $\ell$. The midpoint $m$ of $o,\gamma o$ satisfies all bisectors from shorter elements strictly. Otherwise some shorter nontrivial $\delta$ has $d(m,\delta o)\le\ell/2$. Then $\delta^{-1}\gamma$ has displacement below $\ell$ by the triangle inequality (equality would force $\delta o=o$ because $\delta o$ and $\gamma o$ would be opposite at $m$). It belongs to a group containing $\gamma$, hence is common; multiplying by $\delta$ is a contradiction. Now choose $r>\ell/2$ close enough that no longer bisector intersects the ball. The common shorter half-planes are the same for all groups and the extra pair of half-planes removes a set of positive area near $m$. The normalized area of that clipped ball is exactly $\nu([0,r])$.
+\end{proof}
+
+Observe the root distances of $t$ new uniform leaves jointly with the terminal tree data of Section 3. If the two observation laws agree and the prescribed tree values occur only on one surface, Lemma \ref{obs} is already a contradiction. Otherwise condition on a shrinking sequence of open neighborhoods of those values. Both neighborhoods have positive probability and the conditional leaf laws agree. Take a common subsequence with weak limits of the conditioned root-frame distributions. These limits are supported on the finite root sets $S_X,S_Y$: any converging realization from shrinking neighborhoods satisfies the closed data constraints, by the proof of Lemma \ref{obs}. The map from the root to its leaf law is weakly continuous (couple with the same probe under convergence of the center). Thus equality of the leaf laws gives
+\[
+ \sum_{i\in S_X}w_i\nu_i^{\otimes t}
+  =\sum_{i\in S_Y}w'_i\nu_i^{\otimes t}.
+\]
+If the surfaces are not isometric, no framed group is shared by the two lists. Combine identical groups on each side and remove zero weights. With at least two surviving groups, Lemma \ref{split} supplies a bounded affine function of $\mathbf1_{[0,r]}$ whose expectation selects the smaller nonempty class and vanishes on the other. Integrating one factor against it reduces the number of surviving groups by at least a half and consumes one leaf. After at most $\lfloor\log_2 n\rfloor$ iterations a sole nonzero coefficient would equal zero, which is impossible.
+
+A single graph can be used regardless of the two surfaces. Start with the initial frame and fifteen radial probes. At every step include two four-edge branches with copies of the preceding tree, using identity relative isometries to pad short paths and marginalizing unused branches and levels. Fix the number of available levels to the uniform bound preceding \eqref{qbound}. The triangles and cross-distances, with three frame edges per radial probe, use $O((\log G)^{1/3})$ points and edges by \eqref{cost}. Include at the root $\log_2 G+O(\log G/\sqrt{\log\log G})$ distance-only leaves with the constant chosen uniformly. The graph's bags consist of the union of adjacent frame triangles, the individual triangles, probe-plus-triangle bags, and two-vertex bags for the final leaves. Attach each adjacent-pair bag to the two constituent triangle bags along the tree. This is a tree decomposition of bag size at most six. Both the total vertices and the total edges give the claimed upper bounds for $k(G)$ and $e(G)$.
+
+\section{Components of ball-area laws}
+Write $\nu_p$ for the distance law from $p$, so its cumulative distribution is the normalized ball-area function $H_p$. For the Dirichlet polygon at $p$ in Klein coordinates, let $W(t)$ be the angular measure of the directions included at radius $t$, $0<t<1$. Polar area gives
+\[
+ W(\tanh r)=\frac{\vol(X)}{\sinh r}H_p'(r)
+\]
+almost everywhere. A side whose supporting line is at Euclidean distance $a>0$ from the origin corresponds to a deck displacement $2\arctanh a$. At a transverse intersection of that side with the radius-$t$ circle the included angular interval decreases with derivative given by differentiating $\arccos(a/t)$. Away from the finitely many vertex and support-line radii,
+\begin{equation}\label{ang}
+ -W'(t)=\sum_{a<t} m_a(t)\frac{a}{t\sqrt{t^2-a^2}},
+\end{equation}
+where $m_a(t)$ is the number of transverse intersections with sides of distance $a$, locally constant off those exceptional radii. On any common open domain these functions for distinct $a$ are linearly independent: analytically continue the relation down to the largest $a$ and its inverse square-root singularity forces its coefficient to vanish, then iterate. Each genuine side contributes on an open interval, even if the perpendicular foot is not on the side. Thus equality of radial laws gives equality of the sets of genuine side displacement lengths (not necessarily their multiplicities).
+
+Call an element \emph{visible at the foot} when the midpoint between $p$ and its image is strictly closer to these two orbit points than any third. These elements generate the group: otherwise, a nonvisible element $\gamma\ne1$ has a third point $\delta p$ in the closed midpoint ball, and the triangle inequality with its equality case gives both $\delta$ and $\delta^{-1}\gamma$ strictly shorter displacements than $\gamma$ at $p$. Induct using local finiteness. Visible-at-the-foot elements give genuine sides and are paired under inversion. In fact no genuine side element can be a proper power: in signed Fermi coordinates about the translation axis, the hyperbolic cosine of the distance from any test point to orbit points with axis coordinate $j\ell$ takes the form $C\cosh(j\ell-t_0)+D$ with $C>0$. A coordinate strictly between two distinct coordinates cannot be farther than both endpoints; at equal endpoint distances it is strictly nearer. The centralizer in a discrete torsion-free cocompact group is cyclic, so different genuine side inverse pairs have distinct axes. Since the visible elements generate and abelianization has rank twice the genus, at least four such inverse pairs exist.
+
+\begin{lemma}[Generic matching of three axes]\label{axes}
+Fix two deck groups in $\GG$. Choose a countable algebraically closed subfield $k\subset\mathbb C$ containing all their matrix coefficients in the hyperboloid model, the axis normals, and the displacement constants below. Let $x$ be a $k$-generic point of the first hyperboloid, i.e.\ satisfy no polynomial relation over $k$ besides those implied by its quadratic equation. If three translations with distinct axes at $x$ have the same respective displacements as three translations with distinct axes at a point $y$ on the second hyperboloid, then some hyperbolic isometry with coefficients in $k$ sends $x$ to $y$.
+\end{lemma}
+\begin{proof}
+Write the Lorentz form as $\langle\cdot,\cdot\rangle$. A translation $\alpha$ of length $\ell_\alpha$ with unit spacelike axis normal $n_\alpha$ has
+\[
+ \sinh^2(d(x,\alpha x)/2)=c_\alpha(1+\langle x,n_\alpha\rangle^2),
+ \qquad c_\alpha=\sinh^2(\ell_\alpha/2).
+\]
+This follows by taking the component in the boost plane normal to $n_\alpha$, whose squared Lorentz length is $-1-\langle x,n_\alpha\rangle^2$. Thus the displacements give
+\begin{equation}\label{squares}
+ Y_i^2=\lambda_i X_i^2+\lambda_i-1,\qquad \lambda_i=c_i/c_i'>0,
+\end{equation}
+where $X_i=\langle x,n_i\rangle$, $Y_i=\langle y,m_i\rangle$. For the indices with $\lambda_i\ne1$, the right sides are square-class independent in the function field of the first hyperboloid: the plane $X_i=\alpha$, with $\alpha^2=1/\lambda_i-1$ and $\alpha\ne0$, meets the quadric in an irreducible smooth complex affine conic (the nondegenerate perpendicular form equals $-1/\lambda_i$). This conic is a zero divisor of order one for the $i$th function and is contained in none of the other cutting planes, since distinct normals are not proportional. A nonempty product therefore is not a square. Consequently independent sign-flip automorphisms act on all those square roots over the first function field. This standard elementary multiquadratic fact follows by induction: an element in a multiquadratic extension whose square lies in the base is an eigenvector of every sign flip, hence is a base scalar times one of the distinct products of roots. Genericity of $x$ makes the same field reasoning valid for the actual numbers.
+
+First suppose the $n_i$ are linearly independent. A linear relation among the $Y_i$ would, by the sign flips, involve only $Y_j=\pm X_j$ at unchanged indices, which are also independent, so the $m_i$ are independent. Let $A,B$ be the inverse Gram matrices of $n_i$ and $m_i$, respectively. Then $X^{\mathsf T}AX=Y^{\mathsf T}BY=-1$. Sign-flipping each changed index $i$ forces $\sum_{j\ne i}B_{ij}Y_j=0$, so all off-diagonal entries in its row vanish; its diagonal entry is $1$ because the corresponding entry of $B^{-1}$ is $1$. The unchanged index set $J$ is nonempty by the Lorentz signature. Substituting \eqref{squares}, the quadratic parts satisfy
+\[
+ \operatorname{diag}(\lambda_i:i\notin J)\oplus E B_{JJ} E=\tau A,
+\]
+where $E$ records the unchanged signs; this follows because the first quadric is the only relation and the polynomial has degree at most two. Taking inverse diagonals at $J$ gives $\tau=1$, and those outside $J$ give $\lambda_i=1$. The resulting linear coordinate identification is Lorentz and maps $x$ to $y$, hence preserves the upper hyperboloid and gives an isometry over $k$.
+
+If the $n_i$ are dependent, write $X_3=aX_1+bX_2$ with $ab\ne0$. Each pair spans a nondegenerate plane: otherwise the two axes have a common boundary point, impossible for distinct axes of a discrete cocompact group (as before, their commutator would be parabolic or trivial). The two coordinates $X_1,X_2$ are algebraically independent: the projection of the complex quadric to this plane is dominant, the remaining coordinate solving the one nondegenerate quadratic equation. If the $m_i$ are dependent, their relation has all coefficients nonzero. Sign flips force all $\lambda_i=1$. Adjust signs of $m_i$ so that $Y_i=X_i$; their relation has coefficients $a,b$, and the inner product of the first pair is determined by $1=a^2+b^2+2ab\langle n_1,n_2\rangle$, the same for the other pair. The plane isometry thus defined extends by the two possible signs on the perpendicular line, one of which maps $x$ to $y$ since the coordinates and remaining squared lengths agree. These extensions have coefficients in $k$.
+
+Finally, if the $m_i$ are independent in this dependent case, whenever there are changed indices the $Y_i$ are linearly independent by the sign flips and independence of each pair of unchanged forms. The changed rows of $B$ are again isolated with diagonal $1$, so at most two can occur by signature. With zero or one changed index, the resulting two-variable quadratic polynomial relation has constant term $1$ or $\lambda_i>0$, respectively. With two changed indices, its homogeneous quadratic term is a nonzero-coefficient combination of $X_1^2,X_2^2,(aX_1+bX_2)^2$. These three are independent, by the cross-term coefficient. Each case contradicts algebraic independence.
+\end{proof}
+
+To deduce Theorem \ref{point}, the non-generic centers form a set of Hausdorff dimension at most one, being included in a countable union of proper algebraic subsets of the two-dimensional quadric; this projects under the covering map to the same dimension bound. If the radial laws at a generic $x$ and some $y$ coincide, their genuine side displacement sets coincide by \eqref{ang}. Take three distinct axes from the visible-at-the-foot generators at $x$. Their lengths are distinct, since genericity excludes accidental equal displacements. The matching genuine sides at $y$ also have distinct axes. Apply Lemma \ref{axes}. Conjugate the second group by the inverse of the resulting isometry over $k$. Now a displacement at $x$ agrees across the groups only if the analytic displacement expressions agree everywhere (they are quadratic polynomials over $k$ after applying $\sinh^2(d/2)$). Their minimum and axis determine the same element up to inversion. Therefore the two groups have identical genuine side generators and coincide. This proves the pointed assertion. The map from centers to $H_p$ is continuous in the compact-open topology: distances can be coupled with the same uniform probe, giving uniform convergence of the CDFs on bounded radius intervals because each ball boundary has area zero and its CDF is continuous. The image for $Y$ is compact. When $X,Y$ are nonisometric its preimage in $X$ has zero area, whereas it has full measure in $Y$, proving mutual singularity.
+
+\section{Only distances from a shared center}
+First observe the two-point law to obtain the common area, as a marginal of the star. Let $s=\tanh^2 r$ and let $W$ be as above. Define a signed measure $\sigma_p$ on $(0,1)$ by
+\[
+ U_p(s)=-2s\frac{d}{ds}W(\sqrt{s}),
+ \qquad
+ \sigma_p=\frac{1}{\pi}\frac{d}{ds}\int_0^s\frac{U_p(t)}{\sqrt{s-t}}\;dt.
+\]
+These are linear transformations of $\nu_p$ for fixed area. To justify the measure assertion, split each polygon side into at most two subsegments on which distance to the origin is strictly monotone. By \eqref{ang}, each subsegment contributes
+$a\mathbf1_{\{v<t<w\}}/\sqrt{t-a^2}$ to $U_p(t)$, with $a^2\le v<w$. In the Abel integral the lower step at $v$ contributes zero for $s<v$ and
+\[
+ \int_v^s\frac{dt}{\sqrt{t-a^2}\sqrt{s-t}}
+ = 2\arccos\sqrt{\frac{v-a^2}{s-a^2}}
+\]
+for $s>v$, before multiplication by $a$. The formula has a jump of size $\pi$ only if $v=a^2$ and otherwise is continuous and increasing. Subtract the analogous upper-step contribution. The angular formula is valid distributionally because $W$ is continuous and piecewise absolutely continuous with at most integrable inverse square-root singularities. Thus $\sigma_p$ has uniformly bounded total variation on a fixed surface: a polygon has at most $12g-6$ sides by Euler characteristic and the minimum valence three of the quotient cut-locus graph. All its atoms come from genuine side distances squared in Klein coordinates. Every visible-at-the-foot inverse pair contributes positive total atomic mass, since each of its two genuine sides has a perpendicular foot strictly inside. This suffices even at degenerate foot positions.
+
+The law of the star with $6+t$ leaves is the mixture of $\nu_p^{\otimes(6+t)}$ over the root. Apply the transformation in each of the first six coordinates to recover the mixed signed measure
+\[
+ \int \sigma_p^{\otimes6}\otimes\nu_p^{\otimes t}\,d\mu(p).
+\]
+For precision about interchange, fix the two surfaces. Their $W$ functions are $2\pi$ near zero and zero near one, with a common neighborhood of each endpoint, so the $U_p$ are supported in a common interior compact interval. Recover $W$ from the distance density by multiplication and variable change on interior tests, and form the distributional derivative. The Abel operator's adjoint on a smooth compactly supported test has the form $\int_0^\infty \phi(t+z)z^{-1/2}\,dz$, smooth in $t$ and cut off outside the common support if desired. The final derivative is also distributional. Tensor products of tests and Fubini, using the uniform total variation bound, determine the resulting finite signed measure. Restrict it to the actual Borel diagonals $s_1=s_2,s_3=s_4,s_5=s_6$. For any finite signed measure $\sigma$, the diagonal restriction of $\sigma^{\otimes2}$ consists exactly of the squares of its atom masses. Pushing forward to one coordinate per pair now determines
+\begin{equation}\label{starmixture}
+ \int M_p^{\otimes3}\otimes\nu_p^{\otimes t}\,d\mu(p),
+ \qquad M_p=\sum_s \sigma_p(\{s\})^2\delta_s.
+\end{equation}
+In particular this is restriction of a known finite measure, not evaluation of a density on a null set.
+
+Select three distinct atom positions, with the first two corresponding to displacements at most $L$. This selection has positive mass: the tie point in Lemma \ref{anchor} has a neighborhood with two short visible-at-the-foot inverse pairs; at any generic point there is at least one more distinct visible pair. Restrict further on the first surface to roots with minimum displacement at least $\eta/2$, which still has positive mass in that neighborhood. Disintegrate the common triple marginal of \eqref{starmixture}. At almost every triple the conditional root distributions on both surfaces are supported on generic centers attaining that triple: the finite weights define a measure absolutely continuous in its root marginal with respect to area. One can choose a common triple whose first-surface conditional distribution gives positive mass to the indicated thick roots, by the positive mass of that additional restriction.
+
+The possible root centers for the triple are finite on either surface. Indeed, the first two lengths come from noncommuting elements $\alpha,\beta$ as their axes are distinct. If $\delta$ is the least nontrivial displacement at the root, pick a minimizing $h$ and one of $\alpha,\beta$ that does not commute with $h$, say $\alpha$. Then $h,\alpha h\alpha^{-1}$ do not commute: otherwise their axes coincide, which would force $\alpha$ to preserve the $h$-axis and commute, because axis-swapping isometries in the group have been excluded. The hyperbolic sine of the half-displacement of $h$ at two points differs by a factor at most the exponential of their distance, by the displacement formula and the Lipschitz property of distance to the axis. Thus if $\delta<c_0 e^{-L}$ for a sufficiently small absolute $c_0$, both $h$ and its conjugate are short enough for the commutator estimate in Lemma \ref{anchor}, which produces a nonidentity element of displacement less than $\delta$. Hence $\delta\ge c_0e^{-L}$. The resulting thick-part net at scale $c_0e^{-L}/4$ requires $O(Ge^{2L})$ centers, and the orbit packing count gives $O(e^{3L})$ possibilities for each short element at a net-center lift. A pair of deck elements and their lengths determine at most eight centers: two independent linear coordinates are each fixed up to two signs by the displacement formula, and each resulting line meets the hyperboloid in at most two points. A line cannot be contained in the real timelike unit hyperboloid, since a null tangent direction orthogonal to a timelike vector is zero. The choices are thus finite, with a coarse $O(G e^{8L})$ bound.
+
+For the conditional finite family, fix one generic center on the first surface and align every other candidate with it by Lemma \ref{axes}; all conjugated groups are over $k$. Consequently this finite family has cross-group regularity. We can improve the counting bound by spending just one leaf on filtering \emph{thin} centers out of the tensor mixture. Let $\tau=\eta/4$. At a root with minimum displacement $\delta<\tau$, every element of displacement below $\tau$ commutes with a minimizing element, by the commutator bound $17\delta\tau<\delta$. The only genuine side inverse pair among those short elements is consequently the shortest pair, since powers do not give sides. Let $d_1<\cdots<d_l$ enumerate the distinct minima below $\tau$ among all candidates and put $d_{l+1}=\tau$. Choose $r_i\in(d_i/2,d_{i+1}/2)$. The linear-affine statistic on a candidate leaf law
+\[
+ f_i(\nu)=\frac{2\pi(\cosh r_i-1)}{\vol(X)}-\nu([0,r_i])
+\]
+is zero for minima above $d_i$ and is a fixed positive value on the class of minimum $d_i$. At minimum $d_i$ the only relevant nonidentity bisectors are those of the shortest inverse pair (all other potential constraints with displacement below $2r_i$ commute and their nonshortest ones are redundant). By cross-group regularity the pair is the same across that class. More generally $f_i$ is constant on every minimum class, because for any smaller minimum the local ball is again clipped only by its own pair, identical within its class. Thus this triangular system supplies a linear combination of the $f_i$ and $1$ whose value is the indicator of minima at least $\tau$. Each affine statistic is the expectation of a bounded function of a single leaf length. Integrating one factor in \eqref{starmixture} against that linear combination removes all thin candidates and preserves the equality of the conditional residual leaf tensor laws. A positive mass remains on the first surface and hence on the second by total mass.
+
+The surviving thick candidates now have $O(G)$ net centers and $O(e^L)$ choices per short element, with at most eight centers per pair as before. Their number is at most $O(G e^{2L})=O(G^5)$. The iteration of Lemma \ref{split} uses at most $5\log_2 G+O(1)$ additional leaves to separate nonisometric surfaces; the initial six and the filtering leaf change only the absolute constant. This proves the star bound and completes Theorem \ref{main}.
+
+\section{Scope and comparison surfaces}
+The ball-area statement is pairwise uniform in the second center but its exceptional subset depends on the two surfaces. If the law of whole ball-area functions agrees with that of an arbitrary closed connected orientable smooth Riemannian comparison surface, the latter is also determined. Indeed the small-ball expansion
+\[
+ \vol B(p,r)=\pi r^2(1-K(p)r^2/12+o(r^2))
+\]
+recovers total area from the normalized function and then recovers pointwise curvature $K(p)$. The comparison surface has curvature $-1$ almost surely, hence everywhere by continuity. Apply Theorem \ref{point}. The same comparison extension holds for the finite upper bounds after retaining a two-edge star in the observation graph: the two moments of $H_p(r)$ determine that its variance is zero at each sufficiently small fixed radius when one surface is hyperbolic. Use a countable sequence tending to zero and the small-ball expansion to force area equality and curvature $-1$ on the comparison surface. Gauss--Bonnet then gives its matching genus. This argument does not assert reconstruction of arbitrary variable-curvature pairs. The genus bound is a worst-case class bound, and no stability with respect to empirical or noisy laws is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BGT} E. Breuillard, B. Green and T. Tao, \emph{Approximate subgroups of linear groups}, Geom. Funct. Anal. \textbf{21} (2011), 774--819; \href{https://arxiv.org/abs/1005.1881}{arXiv:1005.1881}.
+\bibitem{diderot} OpenAI Codex (submitted by sakusakushiitake), \emph{Isospectral hyperbolic surfaces with identical finite distance matrix laws}, Diderot, OA:72b0f854, v1, 13 December 2026, \href{https://projectdiderot.com/papers/72b0f854-3143-4352-8421-b02dc6a28af5}{preprint record}; \href{https://open-author-production.up.railway.app/files/92b9a1b0-259c-447f-8cee-732b9d4e9c38.pdf}{full v1 PDF}.
+\bibitem{MN} F. M\'emoli and T. Needham, \emph{Distance distributions and inverse problems for metric measure spaces}, \href{https://arxiv.org/abs/1810.09646v5}{arXiv:1810.09646v5}.
+\bibitem{Gromov} M. Gromov, \emph{Metric Structures for Riemannian and Non-Riemannian Spaces}, Birkh\"auser, 1999, \S3\(\tfrac12\).5.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+
