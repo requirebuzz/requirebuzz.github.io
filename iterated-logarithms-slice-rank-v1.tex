@@ -1,0 +1,316 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+cm.map}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sr}{\operatorname{sr}}
+\title{Iterated Logarithms in Tensor-Power\\ Vertex Covers and Slice Rank}
+\author{Requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the minimum vertex-cover size of the $n$-fold product of any fixed nonempty finite $k$-partite relation up to constant factors. Beyond the marginal-entropy exponential rate, its order consists of a power of $n$ times nonnegative powers of iterated logarithms. The deepest possible logarithm has depth $\max(0,k-3)$, and tight supports attain this bound. The same results hold for slice rank of tensors with antichain support over any field. A separate explicit family has a nonconstant periodic leading factor. The proof combines type counting, projection volumes, and a descending sequence of faces of a fixed dual polytope.
+\end{abstract}
+
+\section{Introduction and statement}
+Let $S\subseteq X_1\times\cdots\times X_k$ be a nonempty finite relation, with $k\ge2$ and only occurring letters retained. A vertex in part $i$ of $S^n$ is a word in $X_i^n$. An edge is a coordinatewise word in $S$. Write $\tau_n(S)$ and $\nu_n(S)$ for the covering and matching numbers. Let $P_i$ be the $i$th marginal map, and set
+\[
+ h=\max_{p\in\Delta_S}\min_i H(P_ip),\qquad
+ L_1=\log n,\quad L_{j+1}=\log L_j,
+\]
+where $H$ is Shannon entropy with natural logarithms. All asymptotics concern fixed $S$ and $n\to\infty$.
+\begin{theorem}\label{main}
+There are constants $0\le\beta\le (k-1)/2$ and $\gamma_j\ge0$ such that
+\[
+ \tau_n(S)\asymp e^{nh} n^{-\beta}
+            \prod_{j=1}^{\max(0,k-3)}L_j^{\gamma_j}.
+\]
+The same order holds for $\nu_n(S)$. For every $k\ge4$ the last exponent can be positive, even for tight supports; for every $k\ge3$ the upper bound on $\beta$ is attained. These are distinct constructions. The assertion also applies to slice rank of a tensor with antichain support over an arbitrary field, with $S$ its support. For an arbitrary tensor, the formula for its chosen support gives only an upper bound on slice rank.
+\end{theorem}
+A support is antichain if its parts admit total orders in whose product order distinct edges are incomparable. It is tight if each part has injective integer labels with constant sum on edges. Tight supports are antichains. The cover identity and exponential rate for antichains are due to Tao and Sawin \cite{TaoSawin}. The weighted exponential rate for multipartite covers is proved by Sakabe, Do\u{g}an and Walter \cite[Prop.~V.17]{SDW}; see also \cite{CLZ} for weighted slice rank. All the factors beyond the exponential rate in Theorem~\ref{main} disappear upon taking $n$th roots.
+
+\section{A geometric formula for finite powers}
+Put $d_i=|X_i|-1$ and identify each affine marginal hyperplane with $\mathbb R^{d_i}$ by dropping its last coordinate. For $x\in n\Delta_S$ and nonempty compact convex $K\subseteq n\Delta_S$, put
+\[
+ f_i(x)=\log\Gamma(n+1)-\sum_a\log\Gamma(1+(P_ix)_a),
+ \qquad V_i(K)=\vol_{d_i}(P_iK+[-1,1]^{d_i}).
+\]
+A zero-dimensional volume equals one. By convexity of $\log\Gamma$ each $f_i$ is concave. For integer $x$, $\exp(f_i(x))$ is the number of words of the prescribed marginal type.
+\begin{lemma}\label{finite}
+Uniformly in $n$,
+\[
+ \nu_n\asymp\tau_n\asymp
+  \sup_{K}\min_i V_i(K)\exp(\min_K f_i).
+\]
+More precisely, each $K$ gives a distribution on edges assigning every specified vertex in part $i$ probability at most a constant times $\exp(-\min_Kf_i)/V_i(K)$.
+\end{lemma}
+\begin{proof}
+Sample $X$ uniformly in $K$ with relative Lebesgue measure. Round all its edge coordinates up and subtract the excess from a largest original coordinate. The correction is bounded by $|S|$ and the decreased coordinate remains $\gg_S n$ for large $n$. In each marginal at most one letter decreases, and its original count is $\gg_S n$. The derivative of $\log\Gamma(1+t)$ lies between $\log t$ and $\log(t+1)$; the decreases and increases sum to the same amount. Thus the rounded vector $Y$ satisfies $f_i(Y)\ge f_i(X)-O_S(1)$ for every $i$.
+
+The density of $P_iX+U$, with $U$ independent and uniform on the unit box, is bounded by $2^D/V_i(K)$, where $D$ is the relative dimension of the product of $K$ and the box. Indeed, for any fiber of a linear projection of a convex body, averaging its points with one point from each other fiber yields scaled copies in fibers over a homothetic copy of half the image. Integrating the resulting lower bound on fiber volume gives the density estimate. A specified rounded marginal lies within bounded distance of $P_iX$, so its probability is $O_S(1)/V_i(K)$. Conditional on $Y$, sample a uniform edge word of that type. Coordinate permutations act transitively on every marginal type, so the marginal word is uniform on it. This proves the stronger assertion. A cover then gives the lower bound; $\nu_n\le\tau_n\le k\nu_n$ follows from maximal matchings.
+
+For the upper bound define on the box $0\le w_i\le d_i\log(n+2)$
+\[
+ b(w)=\max_x\min_i(f_i(x)+w_i),\qquad
+ K(w)=\{x:f_i(x)+w_i\ge b(w)-1\ \text{for all }i\}.
+\]
+The function $b$ is Lipschitz. The sets $K(w)$ vary continuously in Hausdorff distance: upper semicontinuity follows from compactness, and mixing any point of $K(w)$ slightly with an optimizer gives strict inequalities and hence lower semicontinuity. Their thickened projection volumes are continuous and in $[1,(n+2)^{d_i}]$. By Brouwer's theorem there is a fixed point $w_i=\log V_i(K(w))$. Then $K(w)$ yields an objective at least $e^{b(w)-1}$.
+
+For an integer edge type $y$, choose a minimizing part $i$ and let $j=\lfloor b(w)-f_i(y)-w_i\rfloor\ge0$. If $x_*$ maximizes $b(w)$, concavity puts $x_*+(y-x_*)/(j+1)$ in $K(w)$. The possible marginal types of this group number at most $O_S((j+1)^{d_i}V_i(K(w)))$, by disjoint unit boxes in the lattice. Each type costs at most $e^{b(w)-w_i-j}$ vertices. Choosing these words covers all edges, at total cost $O_S(e^{b(w)})$.
+\end{proof}
+For an antichain support the cover number equals slice rank, including on powers (use lexicographic orders). Indeed, for each part take the annihilator of its slice vectors in a given decomposition and put a basis of the annihilator in echelon form. The complements of the pivot coordinates cover the support: a support edge consisting entirely of pivots would yield a nonzero contraction by the pivot functionals. Any other contributing edge would be coordinatewise above the pivot edge, contrary to the antichain property. Conversely a cover expresses the tensor as a sum of slices, by assigning each edge to a covering vertex. This is the identity of \cite{TaoSawin}; the argument preserves counts part by part.
+
+\section{Entropy, tangent directions, and the polynomial exponent}
+We now allow fixed positive weights $\xi_i$ and let $R_n$ be the minimum of $\max_i N_i^{1/\xi_i}$ over covers with part counts $N_i$. It agrees up to constants with $\tau_n$ when all weights are one. For this section and the next use $h=\max_p\min_i H(P_ip)/\xi_i$. Choose an optimizer $q$, put $q_i=P_iq$, and let $I$ be the active parts with $H(q_i)=\xi_i h$. Write $F\subseteq I$ for those with full marginal support. On the tangent cone
+\[
+ C=\{z:\textstyle\sum_e z_e=0,\ z_e\ge0\text{ if }q_e=0\}
+\]
+write $a_i(z)=-\sum_{q_i(u)>0}(1+\log q_i(u))(P_i z)_u$ and $b_i(z)=\sum_{q_i(u)=0}(P_iz)_u$. Set $D_0=C$ and iterate
+\[
+ D_{s+1}=D_s\cap\{z:a_i(z)\ge0\text{ for all }i\in I\text{ with }b_i|_{D_s}=0\}.
+\]
+Only finitely many inequalities can be added; write $D$ for the terminal cone. For $i\in F$ let $r_i=d_i-\dim\operatorname{span}P_iD$. Define
+\[
+ \Lambda=\{\lambda\in\mathbb R^F_{\ge0}:
+    \xi\cdot\lambda=1,\ \lambda\cdot a_F(z)\le0\ (z\in C)\},
+ \qquad
+ \beta=\tfrac12\max_{\lambda\in\Lambda}\sum_i\lambda_i r_i .
+\]
+The set $\Lambda$ is a nonempty compact polytope. Otherwise separation supplies a direction strictly increasing all the forms in $F$ (if $F$ is empty this condition is vacuous). Mix it slightly with a direction toward a distribution positive on all edges. Then the active parts not in $F$ gain a positive $t\log(1/t)$ term, dominating their linear loss, and the active full-support parts still strictly gain. This contradicts optimality. Likewise the closed polyhedral cone $a_F(C)-\mathbb R^F_{\ge0}$ contains the vector $(r_i/2-\xi_i\beta)_i$, by a separating functional otherwise. Here and below polyhedral images are closed because boundedly many linear inequalities suffice after elimination of variables.
+
+To see the polynomial exponent directly choose $w\in C$ with $a_i(w)\ge r_i/2-\xi_i\beta$ for $i\in F$. Write $L=\log n$, choose a closed relative ball $E$ inside $D$, and let $v$ point from $q$ toward a full-support edge distribution. In Lemma~\ref{finite} take $K=nq+\sqrt nE+Lw+Mv$ for a sufficiently large fixed $M$. For full-support active parts,
+\[
+ f_i(nq+z)=n\xi_i h+a_i(z)-\tfrac12d_iL+O(1)
+ \quad(\|z\|=O(\sqrt n)).
+\]
+Also $V_i(K)\gg n^{(d_i-r_i)/2}$. If $b_i$ does not vanish on $D$, its value is bounded below on $E$ and the new letters gain $\gg\sqrt n L$. Otherwise $a_i(E)\ge0$, and $Mv$ supplies enough new letters to cover all $O(L)$ losses. Nonactive parts retain linear slack. Lemma~\ref{finite} gives $R_n\gg e^{nh}n^{-\beta}$.
+
+For the reverse bound discard by covering all marginal types with $f_i(y)<n\xi_i h-B_0L$, at cost $O(e^{nh}n^{-\beta})$ in the weighted metric when the constant $B_0$ is sufficiently large. For a remaining edge type put $z=y-nq$. The entropy tangent bound on the positive letters and $t\log(n/t)\le tL$ on new letters yield $a_i(z)+Lb_i(z)\ge-B_0L$. Inductively $z$ lies within $O((1+L)^s)$ of $D_s$. The induction uses that the next $b_i$ vanishes on $D_s$ and that distance to a fixed polyhedral cone is bounded by a constant times maximum violation of its defining inequalities. For the latter fact, subtract the nearest point; the difference is a nonnegative combination of active outer normals by separation. Retain an independent subset; coefficients are bounded by a constant times the difference norm. Taking its inner product with the difference proves the bound.
+
+Take a maximizing $\lambda$. Its support parts have $a_i(z)=O(L)$, by the lower bound on $a_i$ and $\lambda\cdot a_F(z)\le0$. Strong concavity gives $\|P_iz\|=O(\sqrt{nL})$ there. For each edge some such part has $a_i(z)\le(r_i/2-\xi_i\beta)L$. This part has at most $n^{(d_i-r_i)/2}L^{O(1)}$ possible marginal types: their distance from $P_i\operatorname{span}D$ is polynomial in $L$ and they lie in the stated ball. Stirling contributes $n^{-d_i/2}$ to the size of each such type. Thus
+\[
+ \log R_n=nh-\beta\log n+O(\log\log n).
+\]
+In particular $\beta$ does not depend on the choice of optimizer.
+
+\section{The iterated-logarithm expansion}\label{expansion}
+Set $E_0=\operatorname{span}D$. Let $M_i$ be $P_i$ followed by projection onto the orthogonal complement of $P_iE_0$ in the marginal zero-sum space, of dimension $r_i$. Write $\mathbb B$ for a unit ball in the relevant space. Fix $A>\max_i|r_i/2-\xi_i\beta|+2$. For $u\in a_F(C)-\mathbb R^F_{\ge0}$, $\|u\|_\infty\le AL$, $T=L$ or $L/3$, and sufficiently large fixed $B$, let
+\[
+ \begin{aligned}
+ Q_T(u)&=\{z\in C:a_i(z)\ge u_i-1\ (i\in F),\
+ a_j(z)+Tb_j(z)\ge-BL\ (j\in I\setminus F)\},\\
+ G_i(T,u)&=\log\vol_{r_i}(M_iQ_T(u)+\mathbb B).
+ \end{aligned}
+\]
+\begin{lemma}\label{vol}
+The $G_i$ are $O(\log L)$ and changing $T$ between the two choices costs $O(1)$. For two admissible inputs,
+\[
+ |G_i(T,u)-G_i(T,u')|\le r_i\log(1+\|u-u'\|_\infty).
+\]
+If $u$ is a real linear combination of $L_1,\dots,L_s$, then, modulo $O(1)$, each $G_i$ is an integer linear combination of $L_2,\dots,L_{s+1}$ with at most $1+2(|S|-1)$ nonzero terms.
+\end{lemma}
+\begin{proof}
+There is a point $z_0\in C$ with $a_F(z_0)\ge u$ and $\|z_0\|=O_A(L)$. Indeed, the minimum-norm feasible point is the minimum-norm solution of a subsystem of independent active equalities. The $F$ rows have slack at least one there, and the other non-coordinate rows have slack at least $BL/2$ for large $B$, since $Tb_j\ge0$. Contracting towards such a point for $u'$ by the factor $(1+\|u-u'\|_\infty)^{-1}$ maps $Q_T(u)$ into $Q_T(u')$. Comparison in both directions gives the continuity estimate.
+
+The recession cone consists of directions in $C$ with $a_F\ge0$ and $a_j+Tb_j\ge0$ on the remaining active parts. The defining iteration places it in $D$. Conversely a fixed relative interior point of $D$ satisfies these inequalities for sufficiently large $T$, because each $b_j$ is either positive there or vanishes on $D$, in which case $a_j\ge0$. Choosing finitely many such points spanning $E_0$ shows that the recession cone spans exactly $E_0$. The quotient image is therefore bounded. Every quotient point has a representative of norm $L^{O(1)}$: remove the common kernel of the row matrix by retaining a coordinate subspace given by the columns of a maximal nonzero polynomial minor. The rank and nonvanishing stabilize for large $T$. The restricted polyhedron is pointed, its vertices are polynomially bounded by Cramer's rule, and its recession directions disappear in the quotient. Thus the convex hull of these vertices represents the full image. The polyhedral vertex and recession decomposition follows, for example, by moving along a line preserving active equations until an additional equation is met and iterating. This proves the size estimate.
+
+Write $g_jz\ge h_j$ for all rows, including the coordinate rows of $C$. The rows with finite supremal slack $s_j=\sup_{Q_T(u)}(g_jz-h_j)$ are exactly those annihilating $E_0$; the set of such rows stabilizes as their entries are affine in $T$. They span the dual of the quotient: a vector annihilated by all of them can be added to a large recession direction positive on all infinite-slack rows, hence belongs to $E_0$. Such a recession direction is obtained by summing one increasing direction for each infinite row. Linear programming duality gives
+\[
+ s_j=\min_{\mu\ge0,\ \sum_l\mu_lg_l=-g_j}
+                 -\sum_l(\mu_l+\mathbf1_{l=j})h_l .
+\]
+Indeed the weighted sum certifies the bound and active outer normals at a maximizing point give equality. Each candidate may be taken to have independent supporting rows, so its coefficients are rational functions of $T$, with feasibility stable eventually. Put $\alpha_l=\mu_l+\mathbf1_{l=j}$. Evaluating the relation at $z_0$ shows each candidate is at least
+\[
+ \sum_{l\in F}\alpha_l+(BL/2)\sum_{l\in I\setminus F}\alpha_l .
+\]
+A nonzero nonnegative relation of coordinate rows alone cannot occur, as there is a direction strictly increasing all their coordinates.
+
+Let $p,b$ denote the highest degrees (numerator degree minus denominator degree) of $\alpha$ on $F$ and $I\setminus F$ respectively, with $-\infty$ for an absent group. When $b\ge p$, each candidate is $\asymp L^{b+1}$. When $b<p$ its value at $T=cL$ is
+\[
+ c^p L^p\sum_{l\in F}d_l(1-u_l)+O(L^p),
+\]
+where $d_l$ is the leading coefficient at degree $p$. Both candidate values are $\gg L^p$, so the displayed expansion compares them within constants even when the sum stays bounded. Taking minima compares the $s_j$.
+
+On the quotient use the matrix $R$ of finite rows divided by $s_j$. Up to translation and fixed dilations the quotient image equals $\{x:\|Rx\|_\infty\le1\}$. For the outer comparison subtract two points. For the inner comparison take the average of the finite-row maximizing points; its slacks are bounded below by the individual maxima divided by the number of rows. Representatives of a small symmetric neighborhood can then be translated along a recession direction to satisfy the remaining rows. For a matrix with the quotient dimension as its column count let $\Delta$ denote its largest absolute full-size minor. Then
+\begin{equation}\label{ratio}
+ e^{G_i(T,u)}\asymp \frac{\Delta([R;M_i])}{\Delta(R)} .
+\end{equation}
+Indeed a maximal-volume row basis $U$ of $R$ transforms the body to a fixed dilation of a box, because $RU^{-1}$ has entries of magnitude at most one and contains the identity rows. The projected box plus a ball has volume comparable to the largest minor of $M_iU^{-1}$ over all sizes (including the empty minor). This follows by applying the same maximal-volume basis argument to generating columns of the box and unit vectors. Completion with identity rows and Laplace expansion identify this with the determinant ratio. Dimension zero presents no exception. The unnormalized row determinants are polynomials in $T$, so the slack comparison also compares this ratio at $L,L/3$.
+
+For $T=L$ and logarithmically expanded $u$, each slack candidate is a rational-function linear combination of $1,L_1,\dots,L_s$. Its first nonzero degree and, at that degree, largest nonzero iterated-log term give order $L^p$ or $L^pL_j$ for $2\le j\le s$. Positivity ensures the leading term is positive. Finite minima preserve these forms. Each ratio in \eqref{ratio} uses a polynomial numerator and at most $|S|-1$ slack denominators per determinant. On taking logarithms and choosing maximal determinants this gives the claimed support bound.
+\end{proof}
+
+For $g\in\mathbb R^F$ put
+\[
+ t(g)=\min_{\lambda\in\Lambda}\sum_i\lambda_i(g_i-r_iL/2),
+ \qquad U_i(g)=\xi_i t(g)+r_i L/2-g_i.
+\]
+As above, $U(g)$ is feasible by cone separation; some $\lambda$ satisfies $\lambda\cdot U(g)=0$. Both maps are uniformly Lipschitz. Start $g^0=0$ and let $u^s=U(g^s)$, $g^{s+1}=[G(L,u^s)]$, where brackets keep only diverging logarithmic terms. The minima in $t$ are taken at finitely many vertices, hence eventually determined by lexicographic comparison of coefficients. Each $u^s=u^0+O(L_2)$ for fixed $s$.
+
+The first difference $g^1-g^0$ is a vector multiple of $L_2$. If $g^s-g^{s-1}$ is a vector multiple of $L_{s+1}$, the Lipschitz bound for $U$ and the logarithmic bound in Lemma~\ref{vol} make the next difference $O(L_{s+2})$. Since its expansion can have no terms beyond $L_{s+2}$, it is a multiple of $L_{s+2}$. Thus each nonzero step adds a nonzero coefficient while leaving previous ones unchanged, and the uniform support bound forces termination. At its endpoint $g$, put $u=U(g)$ and $t=t(g)$, so
+\begin{equation}\label{fixed}
+ G_i(L,u)=G_i(L/3,u)+O(1)=g_i+O(1),\qquad
+ u_i+g_i-r_iL/2=\xi_i t .
+\end{equation}
+This is a finite coefficient procedure, not a complexity bound on exact comparisons of real coefficients.
+
+We show $R_n\asymp e^{nh+t}$. Cover first the types in singular active parts with $f_j(y)<n\xi_jh-BL$, at negligible cost by enlarging $B$. For a remaining edge type $y$ put $z=y-nq$ and $\delta=\max_i(u_i-a_i(z))\ge0$, by the tight dual functional. Choose a maximizing part $i$ and classify by $\ell=\lfloor\delta\rfloor$. Interpolating with the point $z_0$ of the lemma shows $z_0+(z-z_0)/(\ell+1)\in Q_L(u)$, so the range of $M_i z$ thickened by a ball has volume $\ll (\ell+1)^{r_i}e^{g_i}$. For every integer type the strong entropy bound and Stirling give
+\begin{equation}\label{gauss}
+ e^{f_i(y)}\ll n^{-d_i/2}
+  \exp(n\xi_i h+a_i(z)-c\|P_i z\|^2/n)
+\end{equation}
+for fixed $c>0$. Near $q_i$ all coordinates are positive and bounded away from zero after normalization; far from $q_i$ part of the quadratic loss absorbs the missing polynomial factor. Summing the Gaussian over marginal types costs at most $(\ell+1)^{r_i}e^{g_i}n^{(d_i-r_i)/2}$ up to constants. For this, use disjoint fixed small balls around the marginal lattice points, integrate freely along $P_iE_0$, and use the transverse volume bound. The lattice need not align with $P_iE_0$. With $a_i(z)\le u_i-\ell$, the number of selected words in a group is at most a constant times
+\[
+ e^{\xi_i(nh+t)}(\ell+1)^{r_i}e^{-\ell}.
+\]
+This summably bounds the total in each part.
+
+For the lower bound choose a compact convex representative $H$ for the full quotient image of $Q_{L/3}(u)$, with norm $L^{O(1)}$ as in the lemma. Use $K=nq+\sqrt n E+H+Mv\subseteq n\Delta_S$ with $E,v,M$ as above. For $i\in F$, $\min_Kf_i\ge n\xi_i h+u_i-(d_i/2)L-O(1)$, while
+\[
+ V_i(K)\gg n^{(d_i-r_i)/2}e^{g_i}.
+\]
+Indeed the image of $E$ contains a relative ball in $P_iE_0$; each transverse point of the thickened image of $H$ therefore has a fiber containing a ball of radius $\asymp\sqrt n$ in that space. For singular active $j$ each new letter has increment $O(\sqrt n)$ and contributes at least $(L/3)$ per unit to $nH$. The term $\sqrt n E$ is nonnegative in $a_j+(L/3)b_j$ for large $n$: either $b_j>0$ uniformly on $E$ or $a_j(E)\ge0$. The loss from $H$ is at most $BL$. Taking $M$ large covers this loss and the uniform $O(L)$ difference between $\log$ type size and entropy; the positive-coordinate Taylor error is $O(1)$. Nonactive parts again have linear slack. Lemma~\ref{finite} and \eqref{fixed} now give the matching lower bound. In particular $\log R_n=nh+\sum_j c_j L_j+O(1)$ with finitely many $j$ and $c_1=-\beta$.
+
+\section{Sharp depth and sign of the corrections}
+We henceforth take all weights equal to one. Let $V=\{z:\sum z_e=0,\ z_e=0\text{ if }q_e=0\}$ and $r=\operatorname{rank}(a_F|_V)$. Put $f=|F|$. Each $\lambda\in\Lambda$ gives a relation on $V$, so $\dim\Lambda\le f-r-1$. In the iteration set $\Lambda_s=\{\lambda\in\Lambda:\lambda\cdot u^s=0\}$. These are eventual faces of $\Lambda$, nested as $s$ increases, since coefficient comparisons at earlier scales are preserved.
+
+We first prove that $\Lambda_s=\Lambda_{s-1}$ for $s\ge1$ forces $g^{s+1}=g^s$. Consider the candidates for each slack in Lemma~\ref{vol} and set $T=L$. If $b\ge p$ their order is independent of $u$. Otherwise let $d$ denote the vector of leading coefficients on $F$. No coordinate row can have degree above $p$: at that highest degree it would give a nontrivial nonnegative zero relation of coordinate rows. At degree $p$, the singular rows contribute at most a nonnegative combination of the $b_j$, and coordinate rows are likewise nonnegative on $C$. Thus $d\cdot a_F\le0$ on $C$. Put $\lambda=d/(\xi\cdot d)\in\Lambda$. The candidate is comparable to
+\begin{equation}\label{candidate}
+ L^p(1-\lambda\cdot u).
+\end{equation}
+In fact its expansion is $L^p(-d\cdot u+O(1))$ and the slack lower bound is $\gg L^p$. If $\lambda\notin\Lambda_{s-1}$, the first nonzero coefficient of $-\lambda\cdot u^s$ is the same as before; if $\lambda\in\Lambda_s=\Lambda_{s-1}$, the dot product vanishes in both. Hence all candidate orders are the same at both stages, so are the minima, and \eqref{ratio} gives the desired equality modulo bounded terms. This implies that a last nonzero depth $m>0$ requires at least $m-1$ strict face drops after $\Lambda_0$, since $t(g^s)$ includes terms only through $L_{s+1}$. Thus $m\le1+\dim\Lambda_0\le f-r$.
+
+If there are no singular active parts, all normals are constant and $\Lambda_0=\Lambda$ would make all widths bounded by \eqref{candidate} at $p=0$, stopping immediately. Hence in this case positive depth forces $\Lambda_0$ to be a proper face and $m\le f-r-1$. Also, the same comparison of candidates shows that every update has nonnegative coefficients: when $\lambda$ was already outside the optimal face its order is unchanged, and otherwise its previous factor in \eqref{candidate} was one and cannot decrease. Consequently every finite slack is at least a fixed multiple of its previous size. The comparison band in the proof of Lemma~\ref{vol} gives the same lower comparison for each thickened projection volume. Thus the single new coefficient in each component of $g$ is nonnegative, including the first step since $G_i$ are bounded below. Since $t(g)$ is increasing in each component, the logarithmic coefficients of $t(g)$ after $-\beta L$ are nonnegative.
+
+It remains to justify the claimed bound in low-rank degeneracies. Write $U$ for the active full-support parts with nonuniform marginals. If there is no dual vector supported on $U$, there is a direction in $C$ strictly increasing all those forms. Mix it slightly towards a direction positive on every absent edge. The uniform full-support forms vanish identically, and the singular active parts have positive $b_i$; a neighborhood of the resulting point lies in $D$. Thus all $r_i=0$, $\beta=0$, and there is no correction, by the lower bound and the upper bound selecting all words in a uniform active part (all assumptions imply such a part exists). Otherwise a dual vector supported on $U$ exists. The marginal of $V$ in every full-support part is the full zero-sum space, so each form in $U$ is nonzero on $V$ and $r\ge1$.
+
+If $r\ge2$, the face bound gives $m\le k-3$ both with a singular active part ($f\le k-1$) and without one. If $r=1$ and there are at least two singular active parts it gives the same bound. In the remaining case the common kernel on $V$ of the full-support forms has codimension one. Intersecting it with the nonnegative halfspace of the at most one singular active form does not change its span. This intersection lies in $D$ (all $b_i$ vanish on $V$), so all $r_i\le1$. For every nonuniform part in the support of the chosen dual vector, $a_i(D)=0$, since all contributing forms are nonnegative on $D$ and their weighted sum is nonpositive. Thus these $r_i=1$ and $\beta=1/2$. Every edge has $a_i(z)\le0$ in at least one such part. In that part use \eqref{gauss} and sum over bands $-\ell-1\le a_i(z)\le-\ell$. The nonzero marginal normal gives a width-one band, so the Gaussian count is $O(n^{(d_i-1)/2})$, by the same thickened-lattice integral. The geometric sum costs $O(e^{nh}/\sqrt n)$, matching the lower bound. This proves the depth bound; in particular no iterates occur for $k\le3$.
+
+For the upper bound on $\beta$, the common kernel on $V$ of all active forms lies in $D$. There is at least one nonzero dual relation on these forms, and $P_i V$ is surjective onto the marginal zero-sum space for $i\in F$. Hence $r_i\le k-1$ and $\beta\le(k-1)/2$. For sharpness with $k\ge3$, take the disjoint union of $k$ blocks: in block $j$, part $j$ reads all $k-1$ binary coordinates and every other part reads its corresponding bit. This is tight: each bit has a separate label coordinate, canceled by the central part, and block labels have a separate zero-sum injective encoding, e.g.\ send the block index to weights $(1,\dots,1,-(k-1))$ on a fresh coordinate. All finitely many vector labels can be encoded in one integer by a sufficiently large base. A block word with counts $n_i$ has $2^{n+(k-2)n_i}$ vertices in part $i$, and its cover number is the smallest part by uniform marginals. Distinct block words are disjoint in every part. The total is
+\[
+ \sum_{\sum_i n_i=n}\binom{n}{n_1,\dots,n_k}2^{n+(k-2)\min_i n_i}
+ \asymp (k\,2^{1+(k-2)/k})^n n^{-(k-1)/2}.
+\]
+Indeed each multinomial probability is bounded by its balanced value of order $n^{-(k-1)/2}$; a deficit $t$ of the minimum below $n/k$ bounds every deviation by $(k-1)t$ and costs $2^{-(k-2)t}$. Sum the polynomially many possibilities at each deficit, and use one balanced type for the lower bound.
+
+\section{Tight realization with the same number of parts}\label{lift}
+Given a finite $k$-partite relation with $k\ge3$, pad the letter lists to length $N$ with unused seats. Assign to each seat two helpers, the following two parts cyclically. Each part helps $2N$ seats. A copy of a letter has a sign for its own seat and one for each helped seat, giving $B=2^{2N+1}$ copies. A vector label has coordinate twice the own sign at the own seat and the helped signs at all helped seats, and zero elsewhere. These labels are injective in each part. Over each edge keep precisely the copies with vector labels summing to zero. A sufficiently large base (for instance 11) converts vector labels to distinct integer labels preserving the zero-sum relation. For each original edge, at each occupied seat choose a fair own sign and its two helper signs opposite to it. At each unoccupied seat choose opposite fair helper signs. Choices across seats are independent. Every part then has exactly the uniform marginal on its copies.
+
+The construction works coordinatewise in powers. If $\widehat S$ is the lift and $\tau_n^*$ is the fractional cover number of the original power, then
+\[
+ B^n\tau_n^*(S)\le\tau_n(\widehat S)\le B^n\tau_n(S).
+\]
+The lower bound averages the indicator of a covering set over copies and uses the uniform coupling on every edge. The upper bound selects all copies of covered vertices. Rounding fractional weights at $1/k$ gives $\tau_n\le k\tau_n^*$. This preserves all the asymptotic correction factors at the same part count and multiplies the exponential base by $B$.
+
+\section{Attaining depth $k-3$}
+Fix $m\ge1$ and use $k=m+3$ parts $X_0,\dots,X_m,Y,Z$. At one edge use binary variables $U,V,e_1,\dots,e_m$, with the $e_j$ freely chosen when $U=V=1$ and all zero otherwise; set $e_0=0$. A slot records a bit and a local label, or is empty of bits. The numbers of labels for bits $0,1$ are respectively $(4,16)$ in a positive slot, $(16,1)$ in a negative slot, and $(8,4)$ in a flat slot. A bitless slot has 12 labels. In $X_i$ the first slot reads $U-e_i$ positively; the second reads $V-e_{i+1}$ flat if $i<m$, and is bitless otherwise. Part $Y$ reads $V$ positively and has a bitless slot; $Z$ reads $U,V$ negatively. All local labels are independently free.
+
+As reference distribution $q$ take independent Bernoulli$(1/3)$ bits $U,V$, all $e_j=0$, and conditionally uniform independent labels. Every part has full support and each slot has entropy $\log 12$. Write $x,y,z_j$ for the changes of $U,V,e_j$ counts scaled by $a=3\log 2$. The image of $C$ is exactly $x,y$ free and $z_j\ge0$ (move mass from a reference-support edge with $U=V=1$ to one where only $e_j$ changes, and use reference-support changes for $x,y$). The active forms are
+\[
+ a_{X_i}=x-z_i,\qquad a_Y=y,\qquad a_Z=-x-y.
+\]
+Indeed the bit slope for a slot with $m_0,m_1$ labels is $\log(2m_1/m_0)$, and the two reference slots are independent in every part. The sum of the forms for $X_0,Y,Z$ is zero, proving optimality of $q$ by concavity, hence $h=\log144$. The cone $D$ imposes $x=y=z_j=0$. Its marginal span is exactly the space preserving each visible bit average: reference-support directions vary labels at fixed bits and realize every $2$ by $2$ bit table perturbation with fixed individual marginals. Thus $r_{X_i}=2$ for $i<m$, $r_Z=2$, $r_{X_m}=r_Y=1$. The dual polytope is the convex hull of weights $1/3$ on each triple $X_i,Y,Z$, and $\beta=5/6$.
+
+A direct solution of \eqref{fixed}, modulo bounded terms, is
+\[
+ g_Y=g_Z=0,\quad g_{X_0}=L_{m+1},\quad g_{X_m}=L_2,\qquad
+ g_{X_i}=L_{m-i+1}+L_{m-i+2}\ (1\le i<m).
+\]
+In fact the minimizing triple is $X_0,Y,Z$, so $t=-5L_1/6+L_{m+1}/3$. Use $u_i=t+r_iL_1/2-g_i$. Then the three rows $X_0,Y,Z$ trap $x,y$ in a fixed-width region containing a fixed-size square. At fixed $x,y$ the remaining rows give independent intervals $0\le z_i\le x-u_{X_i}+1$, of sizes comparable to $L_{m-i+1}$ for $1\le i<m$, and $L_1$ for $i=m$. The quotient projection for $X_0$ has coordinates $(x,y-z_1)$; for middle $X_i$ they are $(x-z_i,y-z_{i+1})$; the last has coordinate $x-z_m$. Their volumes after thickening are respectively of orders $L_m$, $L_{m-i+1}L_{m-i}$ and $L_1$, since the two $z$-intervals are independent at fixed $x,y$. Those for $Y,Z$ are bounded above and below. This verifies \eqref{fixed}. The generic upper and lower arguments there apply to any such solution and give
+\[
+ \tau_n(S)\asymp 144^n n^{-5/6} L_m^{1/3}.
+\]
+The lift in Section~\ref{lift} gives tight realization with $m+3$ parts, proving sharpness. One may even fix the base at $144\cdot2^{26}$ and every part size at most $289\cdot2^{26}$ independently of $m$. Indeed each part has at most 289 letters. Assign to each letter a distinct four-subset of 11 seats and use four own signs and 22 helper signs. The same label and coupling proof applies with four occupied seats and $\binom{11}4=330$ possible letters.
+
+\section{An oscillating leading factor}
+Fix $m,d\ge1$, put $M=4\cdot3^d$, $\rho=3M/2^{2/3}$ and $a=\log 2$. There is one root at level zero and $d$ nodes at each of levels $1,\dots,m$. Each node has a bit and all nodes at the next level are its children. Give every node a negative part, recording its bit with $2M$ labels for zero and $M/4$ for one. Give a nonterminal node a positive part recording its own bit with four labels, and each child bit with two labels for zero and one for one. A terminal positive part records its bit with $M$ labels. Local labels are freely combined for each assignment of bits. A final part may record the edge itself. This leaves the cover number unchanged in every power, since each of its vertices covers just one edge. It makes the relation tight: give each old vertex a distinct power of two and the edge letter the negative sum of its incident labels.
+
+Write $x=k-n/3$ for the deviation of a node word with $k$ ones, and $y_j=k_j-n/3$ for child deviations. Uniformly for deviations $O(\log n)$, the exact type sizes and their orders by Stirling are
+\begin{align*}
+ N_-(x)&=\binom nk(2M)^{n-k}(M/4)^k\asymp\rho^n n^{-1/2}2^{-2x},\\
+ N_{\rm end}(x)&=\binom nk M^n\asymp\rho^n n^{-1/2}2^x,\\
+ N_+(x,\mathbf y)&=4^n\binom nk\prod_{j=1}^d\binom n{k_j}2^{n-k_j}
+                       \asymp\rho^n n^{-(d+1)/2}2^x.
+\end{align*}
+The upper bounds hold globally by factoring out the Bernoulli$(1/3)$ binomial mass, bounded by $O(n^{-1/2})$. Define
+\[
+ R=\rho^n n^{-1/2-d/3}L_m^{2d/3},\qquad
+ H_*=\frac{d}{6a}L_1-\frac d{3a}L_{m+1}.
+\]
+At $x=H_*$ the three benchmark costs are $R$, $Rn^{d/2}/L_m^d$, and $R/L_m^d$ respectively. Rounding to the lattice costs bounded factors.
+
+For an upper bound select negative vertices with $x\ge H_*$ and terminal positive vertices with $x\le H_*-CL_1$. Each selection costs $O(R)$ for sufficiently large constant $C$, by geometric sums. At levels $v=m-1,\ldots,1$ restrict children to the remaining intervals of width $O(L_{m-v})$, and select positive vertices with $x\le H_*-CL_{m-v+1}$. Each selection costs
+\[
+ O\big((R/L_m^d)L_{m-v}^d e^{-aCL_{m-v+1}}\big)=O(R).
+\]
+At the root, selecting the remaining positive vertices costs $O(R)$ since child intervals have width $O(L_m)$. For the lower bound fix the root deviation at the greatest lattice point at most $H_*$ and choose deviations for the other nodes independently uniformly in $[H_*-cL_{m-v+1},H_*]$ at level $v$, where $0<c<d/(2a)$. Conditional on these counts choose independent uniform bit words and then independent uniform local labels. Negative types all have size $\gg R$, and terminal positive ones have size $\gg Rn^{d/2-ac}/L_m^d\gg R$. The root positive type has size $\gg R/L_m^d$ and its child-type probability is $O(L_m^{-d})$. For middle positive parts, type size times the number of possible child types is at least a constant times $(R/L_m^d)L_{m-v}^{d-ac}\gg R$. The extra edge part has no higher probability than any endpoint. Thus every vertex probability is $O(R^{-1})$ and the cover number is $\asymp R$.
+
+To compute the phase discard the extra part. When all bit words are fixed the labels form a full product. If no incident fiber lies entirely in the cover, one missing vertex from each yields an uncovered edge. Consequently incomplete fibers can be dropped. Put product Bernoulli$(1/3)$ measure $\mu$ on words, and set $x(\omega)=|\omega|_1-n/3$. Dividing costs by $\rho^n$, the exact fiber costs are $\mu(\omega)2^{-2x(\omega)}$ and $\mu(\omega)2^{x(\omega)}\mu^d(\boldsymbol\eta)$ respectively for negative and positive fibers with child tuple $\boldsymbol\eta$; a terminal part has no last factor. A fixed deviation in $O(L_1)$ has probability $(\kappa+o(1))/\sqrt n$ uniformly, where $\kappa=3/(2\sqrt\pi)$; globally probabilities are $O(n^{-1/2})$.
+
+Let $F_v$ be tuples at level $v\ge1$ that can extend through level $m$ without meeting a chosen fiber at or below $v$, and let $p_v=\mu^d(F_v)$, with $p_{m+1}=1$. Every parent sees the same child tuple. Conditional on nonroot selections the optimal root cost is
+\[
+ J(p_1)=\mathbb E_\mu\min\{2^{-2x},p_1 2^x\},
+\]
+since for every root word either its negative fiber is chosen or its positives cover every feasible child tuple. Define
+\[
+ w_m=\frac{d}{2a}L_1,\quad w_v=\frac da L_{m-v+1}\ (v<m),
+ \qquad p_*=(\kappa w_1/\sqrt n)^d,\quad \epsilon=R/\rho^n .
+\]
+For every optimal cover $p_1\ge(1-o(1))p_*$, and nonroot cost $o(\epsilon)$ suffices for $p_1\le(1+o(1))p_*$, as we now show.
+
+For the lower estimate the total cost is $O(\epsilon)$. Fix $0<\delta<1$ and work backwards. At level $v$ consider words with $H_*-(1-\delta)w_v\le x\le H_*$. Among these, negative removal has $\mu$-mass $O(\epsilon2^{2H_*})=O(n^{-1/2})$. Words whose positive selections exclude at least $p_{v+1}/d$ of the feasible child mass have total mass
+\[
+ O\big(\epsilon 2^{-H_*+(1-\delta)w_v}/p_{v+1}\big)=o(n^{-1/2}).
+\]
+Indeed $\epsilon2^{-H_*}=n^{-(d+1)/2}L_m^d$. At the terminal level the remaining factor is $n^{-\delta d/2}L_m^d=o(1)$, and at the other levels it is $O(L_{m-v}^{-\delta d}L_m^d)=o(1)$ by the inductive lower estimate for $p_{v+1}$. Every tuple of surviving words has a common feasible child because its $d$ parents jointly exclude less than $p_{v+1}$. Hence $p_v\ge((1-\delta+o(1))\kappa w_v/\sqrt n)^d$; let $\delta$ decrease to zero after taking limits.
+
+For the upper estimate choose $s_v=\sqrt{w_v}$ and select at level $v$ negative fibers with $x\ge H_*+s_v$ and positive fibers with $x\le H_*-w_v-s_v$ and child tuple in $F_{v+1}$. In reverse order this gives $p_v\le((1+o(1))\kappa w_v/\sqrt n)^d$. The negative tails cost $O(\epsilon2^{-2s_v})$ and the positive tails cost
+\[
+ O(n^{-1/2}2^{H_*-w_v-s_v}p_{v+1})
+ =O(\epsilon\,2^{-s_v}/L_m^d).
+\]
+Use $2^{-w_m}=n^{-d/2}$ and $2^{-w_v}=L_{m-v}^{-d}$ elsewhere. This is total nonroot cost $o(\epsilon)$.
+
+Put $A_m=d/(2a)$ for $m=1$ and $A_m=d/a$ for $m\ge2$. The switching point for $J(p_*)$ is $h_*=-\log p_* /(3a)$. Let $\theta_n=\{n/3+h_*\}$ be its fractional lattice phase. The lower and upper lattice deviations are $h_*-\theta_n-j$ and $h_*+1-\theta_n+j$, $j\ge0$. Summing the two geometric tails gives
+\[
+ J(p_*)=\frac{\kappa p_*^{2/3}}{\sqrt n}
+       \left(2^{1-\theta_n}+\frac{2^{2\theta_n}}3+o(1)\right).
+\]
+Here the global binomial bound controls tails uniformly. Monotonicity and multiplicative continuity of $J$ transfer the $p_1$ bounds to optimal costs. Thus
+\begin{equation}\label{phase}
+ \frac{\tau_n(S)}R=\kappa(\kappa A_m)^{2d/3}
+       \left(2^{1-\theta_n}+\frac{2^{2\theta_n}}3\right)+o(1).
+\end{equation}
+The continuous periodic expression in parentheses has range $[3^{2/3},7/3]$ by differentiation. On each residue class modulo three, $h_*$ increases eventually without bound with increments tending to zero. Therefore the phases have the entire circle as their limit set and the normalized cover number does not converge.
+
+The tight lift of the relation \emph{without} the extra part preserves \eqref{phase} with $R$ replaced by $B^nR$, and uses only $2(1+md)$ parts. To see this, establish the same leading term for fractional cover. All weights in a fiber can be replaced by their minimum: for any fixed bit assignment the minima in all incident fibers can be simultaneously realized. Repeat the lower argument after declaring weights at least $\eta_n=L_m^{-1/2}$ selected. The bad-mass bounds acquire $\eta_n^{-1}$ but remain negligible against $w_v/\sqrt n$ for negative removal and against $n^{-1/2}$ for large positive removal. Thus $p_1\ge(1-o(1))p_*$. Every tuple in $F_1$ admits an extension of total nonroot weight at most $2md\eta_n$. With root negative weight $z$, every corresponding positive weight is at least $(1-2md\eta_n-z)_+$. Minimizing this linear cost gives at least $(1-2md\eta_n)J(p_1)$, hence the same leading term. The integral upper bound and lift inequalities finish. This includes a four-part tight example with exponent $2/3$ on $\log n$ and no limiting leading constant.
+
+As a finite check, for $m=d=1$ without the extra part, write $b(\omega)=24^{n-|\omega|_1}3^{|\omega|_1}$. If $A$ is the set of covered terminal words, then the exact cost minimized over $A$ is
+\[
+ \sum_{\omega\in A}\min\{b(\omega),12^n\}
+  +\sum_\omega\min\left\{b(\omega),
+       4^n\sum_{\eta\notin A}2^{n-|\eta|_1}\right\}.
+\]
+Enumerating $A$ for $n=1,2,3,4$ gives $14,290,6150,128610$. Equivalently one may minimize over unions of whole type classes, as the cost as a function of counts chosen in each type is concave and has a minimum at a box vertex.
+
+\begin{thebibliography}{9}
+\bibitem{TaoSawin}
+T. Tao and W. Sawin, \href{https://terrytao.wordpress.com/2016/08/24/notes-on-the-slice-rank-of-tensors/}{Notes on the slice rank of tensors}, 2016, Props.~4 and~6.
+\bibitem{SDW}
+K. Sakabe, M. L. Do\u{g}an, and M. Walter, \emph{Strassen's support functionals coincide with the quantum functionals}, \href{https://arxiv.org/abs/2601.21553v2}{arXiv:2601.21553v2}, Prop.~V.17.
+\bibitem{CLZ}
+M. Christandl, V. Lysikov, and J. Zuiddam, \emph{Weighted slice rank and a minimax correspondence to Strassen's spectra}, J. Math. Pures Appl. \textbf{172} (2023), 299--329.
+\bibitem{AhlswedeCai}
+R. Ahlswede and N. Cai, \emph{Information and control: matching channels}, IEEE Trans. Inform. Theory \textbf{44} (1998), 542--552.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

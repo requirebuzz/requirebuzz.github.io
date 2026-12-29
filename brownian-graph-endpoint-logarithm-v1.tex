@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+cm.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{The Unavoidable Endpoint Logarithm for Brownian Graph Measures}
+\author{Requirebuzz}\date{}
+\begin{document}\maketitle
+\begin{abstract}For the graph of standard real Brownian motion on $[0,1]$, almost surely the endpoint Fourier-decay order $|z|^{-1/2}\sqrt{\log |z|}$ cannot be improved by any supporting probability measure, even one selected after observing the path. The known estimate for the natural graph measure gives the matching order.\end{abstract}
+Use the convention $\widehat\nu(u,v)=\int e^{-i(ut+vb)}d\nu(t,b)$.
+\begin{theorem}There is a deterministic $c>0$ such that for standard Brownian motion $B$, almost surely,
+\[
+ c\le\inf_{\nu\in\mathcal P(\operatorname{graph}B)}
+ \limsup_{|z|\to\infty}\frac{|z|^{1/2}|\widehat\nu(z)|}{\sqrt{\log |z|}}
+ \le C(B)<\infty .
+\]
+The infimum is over probabilities carried by the graph over $[0,1]$.
+\end{theorem}
+The natural graph measure yields the upper bound by Fraser--Sahlsten \cite[Theorem 1.3 and (1-2)]{fs}, allowing the change of Fourier normalization. We prove the lower bound on a two-sided extension; the assertion itself only concerns $[0,1]$.
+
+\section{Local Gaussian approximation}
+Choose nonnegative smooth compactly supported $f$ with $\|f\|_2=1$ and $f=f_0>0$ near $[0,1]$. Let
+\[
+I(u,v)=\int f(t)e^{-i(ut+vB(t))}\,dt,\quad
+F(x,y)=\int e^{-ixh-y^2|h|/2}\,dh,\quad
+Z(x,y)=\frac{R^{1/2}I(Rx,R^{1/2}y)}{\sqrt{F(x,y)}}.
+\]
+Work on bounded fixed intervals $x\in U$, $y\in Y\subset[a,3a/2]$, $a>0$; $F=y^2/(x^2+y^4/4)$ is bounded above and below.
+
+For the finite-range representation fix a nonnegative even nonzero $\psi\in C_c^\infty((-1/2,1/2))$. Against real Gaussian white noise of control measure $dp\,dl/l$, integrate $c\psi((s-p)/l)$ over scales $l$, subtracting the kernel at $s=0$ for the unbounded-scale part. The variance of a full increment is
+$c^2\int_0^\infty\|\psi(\cdot+h/l)-\psi\|_2^2\,dl=|h|$
+after normalization. Convergence follows from boundedness at small scales and the $O((h/l)^2)$ bound at large scales; dilation gives the equality up to a constant. Split at $L=R^\gamma$ into $X(s)-X(0)+C(s)$, where $X$ is the stationary fine field and $C$ the independent coarse field. By Brownian scaling the rescaled path $R^{1/2}B(s/R)$ has this law; nothing requires independence between scales $R$. The fine field has variance $s_L\asymp L$, covariance $C_L(h)\ge0$, and independence between sets at distance at least $L$. Its increment variance $D_L(h)=2(s_L-C_L(h))$ satisfies $D_L(h)\gtrsim |h|$ on $|h|\le L$ and $|h|-D_L(h)=O(h^2/L)$ by integrating above and below the cutoff. With probability $1-O_A(R^{-A})$ for every fixed $A$, the coarse derivative on the relevant rescaled support and a $10L$ enlargement obeys $\sup|C'|\lesssim L^{-1/2}\log R$. Indeed rescaled $L^{1/2}C'$ has bounded variance and Lipschitz increment standard deviations on intervals of size $L$, by kernel differentiation. On dyadic meshes bound increments by $O((\log R+\sqrt j)2^{-j})$ at depth $j$, use Gaussian tails and union bounds over the polynomial number of intervals, and sum in $j$.
+
+Remove the origin phase from $Z$ to obtain $\widetilde Z$. Conditional on $C$, its expectation is exponentially small. The centred conjugate covariance kernel of the fine phase is
+\[
+ e^{-s_L(y-y')^2/2-yy'D_L(h)/2}-e^{-s_L(y^2+y'^2)/2}.
+\]
+It vanishes beyond $L$, is bounded by $C e^{-c|h|}$, and is exponentially small in $L^{1/2}$ for $|y-y'|\ge L^{-1/4}$. The nonconjugate covariance is exponentially small because $y+y'\ge 2a$. On the diagonal, replace $f((s-h)/R)$ and $C(s-h)$ by $f(s/R)$ and $C(s)$ with integrated error $O(R^{-1}+L^{-1/2}\log R)$, and replace $D_L(h)$ by $|h|$ with integrated error $O(L^{-1})$. On division by $F$ the remaining diagonal variance is $1$. These estimates persist after deleting any interval of radius $4L$ from the integral, at additional error $O(L/R)$ by integrability of the covariance kernel.
+
+In particular, any smooth test of one normalized value, or two with $|y-y'|\ge L^{-1/4}$, has conditional expectation within $O_k(AR^{-\eta})$ of the expectation for independent standard circular complex Gaussians, on the coarse good event, with $\eta>0$ fixed sufficiently small. The test and its first three derivatives may have bounds $A(1+|w|)^k$; deletion of the same interval from both integrals is allowed. To justify the comparison and moments, colour intervals of length $L$ modulo three. Within each colour the contributions are conditionally independent, with total variance bounded by the integrated covariance kernel and individual bound $O(R^{-1/2}L)$. Expansion of even moments of the centred sum leaves only indices of multiplicity at least two: it bounds every fixed moment by constants using that total variance and individual bound. Sum over colours. For Gaussian replacement instead cut into intervals of length $T=R^{1/10}$, omitting end strips of length $2L$ so the remaining contributions are mutually independent. The omitted intervals have fixed-moment norm $O_k((L^2/T)^{1/2})$ by the same colouring and the crude variance bound from individual sizes. Replace the independent centred contributions by Gaussian vectors of matching covariance, one at a time. Taylor expansion to second order gives total error $O_k(A R^{-1/2}T^2)$, since the individual bound is $O(R^{-1/2}T)$ and there are $O(R/T)$ intervals. The covariance estimates, and interpolation by Gaussian integration by parts, complete the comparison for sufficiently small $\gamma,\eta$. On the exceptional coarse event polynomial bounds suffice for all tests used below.
+
+\section{Selecting large coefficients}
+For standard circular complex Gaussian $W$, fix $0\le\chi\in C_c^\infty((0,1))$, nonzero, and put $s=\lambda\log R$,
+\[
+ A_s=\E[|W|^2\chi(|W|^2-s)]\asymp se^{-s},\quad
+ g_+(w)=\bar w\chi(|w|^2-s)/A_s,\quad g(w)=g_+(w)-\bar w.
+\]
+Then $\E|g_+(W)|\le s^{-1/2}$, and $g$ and its real first derivatives have zero Gaussian means, by rotation and $\E Wg(W)=0$ followed by Gaussian integration by parts. Both functions transform by the conjugate phase under rotation. The derivatives used below are bounded by $C R^{2\lambda}(1+|w|)$, also for $|g_+|$ since its defining cutoff is nonnegative and supported away from zero.
+
+Fix $0<\theta<\min(\gamma/4,\eta/32)$ and $0<\lambda<\min(\theta,\eta)/100$. For any fixed nonnegative integrable weight $w_0(x,y)$ with bounded $y$-marginal, almost surely eventually on dyadic $R$,
+\begin{equation}
+ \int w_0|g_+(Z)|\,dx\,dy\le 2\|w_0\|_1/\sqrt{s}. \tag{1}
+\end{equation}
+The one-point comparison bounds the mean by $\|w_0\|_1/\sqrt{s}$ plus polynomially small error. In the variance, separated pairs $|y-y'|\ge R^{-\theta}$ contribute $O(R^{4\lambda-\eta})$ by two-point comparison; the other pairs have weighted volume $O(R^{-\theta})$ and product bounded by $O(R^{4\lambda})$. Chebyshev and dyadic Borel--Cantelli give (1).
+
+For smooth $W_0,w_1$ supported in $U,Y$ respectively write
+\[
+ \mathcal E_R(t)=R^{1/2}\int W_0(x)w_1(y)\sqrt{F(x,y)}
+ e^{i(Rxt+R^{1/2}yB(t))}g(Z(x,y))\,dx\,dy .
+\]
+For every fixed bounded interval $D$ we claim $\E\|\mathcal E_R\|_{L^2(D)}^2=O_D(R^{-\sigma})$ for some $\sigma>0$. For pairs $|y-y'|<R^{-\theta}$ remove the vertical phase for fixed $y$; by horizontal Plancherel the scaling cancels $R^{1/2}$ in each factor. Cauchy--Schwarz and the uniform fixed moments give $O(R^{4\lambda-\theta})$ after integration.
+
+For other pairs condition on $C$, put $q=Rt$ and cancel the origin phase by rotation equivariance. The conditional integrand, apart from deterministic phases, is
+$\E_X[e^{i(y-y')X(q)}\mathcal H(\widetilde Z,\widetilde Z')]$ with
+$\mathcal H(z,z')=g(z)\overline{g(z')}$.
+Write the pair of variables as $V_0+U_0$ with $V_0$ the integrals outside radius $4L$ of $q$. Since $|U_0|\lesssim R^{-1/2}L$, a second-order Taylor expansion leaves total remainder $O(R^{-1/2+4\lambda}L^3)$ including the outer factor $R$, by the moment bounds. The constant term gives $e^{-c L R^{-2\theta}}$ since $X(q)$ and $V_0$ are independent. For a linear term the inserted point $p$ either lies at distance at least $L$ from $q$, giving the same gain, or the close pair is independent of $V_0$. For the latter the phase coefficients are $b_1=y-y'$ and $b_2\in\{\pm y,\pm y'\}$; $|b_1+b_2|\ge a/2$, so the phase variance is at least $cL$ from the identity
+$s_L[(1-r)(|b_1|^2+|b_2|^2)+r|b_1+b_2|^2]$ for two points of correlation $0\le r\le1$.
+
+For two insertions outside radius $L$, $X(q)$ is again independent; if one lies within $L$ and the other beyond $2L$, use the same close-pair argument. Otherwise all three points lie within $2L$ and are independent of $V_0$. Each second derivative of $\mathcal H(V_0)$ has expectation $O(R^{4\lambda-\eta})$: at independent Gaussians either one undifferentiated factor or both first derivatives have zero mean, and the deleted comparison applies. Put $M=\max(|p-q|,|p'-q|)$. One of the three points is at distance at least $M/2$ from both others, and every coefficient has absolute value at least a constant times $R^{-\theta}$. The noise at the isolated point from scales smaller than $M/2$ gives phase variance $\gtrsim R^{-2\theta}M$. Integrating $e^{-c R^{-2\theta}M}$ in $p,p'$ costs $O(R^{4\theta})$; the inserted normalization factors $R^{-1/2}$ cancel the outer $R$. Thus this part costs $O(R^{4\lambda-\eta+4\theta})$. All exponents are negative for small parameters, proving the claim.
+
+\section{Simultaneous dual lower bound}
+Almost surely on dyadics $\|\mathcal E_R\|_{L^2([-1,2])}\le R^{-\sigma/4}$ eventually. Direct phase estimates give \[\|\mathcal E_R\|_{C^{1/4}([-1,2])}\le C_B R^4,\] by Brownian $1/4$-H\"older regularity and $|Z|\lesssim R^{1/2}$. Consider any probability $\nu$ whose limsup in the theorem is finite, and its time projection $\alpha$. The horizontal frequencies yield \[|\widehat\alpha(u)|\lesssim_\nu (1+|u|)^{-1/2}\sqrt{\log(2+|u|)}.\] Thus $\|\alpha*\phi_\epsilon\|_2\lesssim_\nu 1+|\log\epsilon|$ for a smooth compactly supported approximate identity, by Plancherel split at $\epsilon^{-1}$. Take $\epsilon=R^{-K}$, $K>20$. Smoothing and Cauchy--Schwarz give $\int\mathcal E_R\,d\alpha=o(1)$. The events used do not depend on $\nu$.
+
+Choose $W_0$ as a normalized smooth autocorrelation, so $K(h)=\int W_0(x)e^{ixh}\,dx$ is nonnegative Schwartz with integral one. Replacing $g$ by $\bar w$ in synthesis gives exactly
+\[
+ \mathcal L_R(t)=\int K(h)f(t-h/R)
+ \int w_1(y)e^{iR^{1/2}y(B(t)-B(t-h/R))}\,dy\,dh .
+\]
+Take $A$ large enough that $\int_{|h|>A}K(h)\,dh<f_0/(100(1+\|f\|_\infty))$. Almost surely, for a deterministic finite $C_A$ and all sufficiently large $J$,
+\[
+ \sup_{t\in[0,1]}\sum_{j=1}^J\int_{|h|\le A}K(h)
+ 2^{j/2}|B(t)-B(t-2^{-j}h)|\,dh\le C_AJ.
+\]
+At fixed $t$ the mean is $O(J)$. For levels $j,k$, overlaps of Brownian increments give covariance at most $O_A(2^{-|j-k|/2})$ for normalized increments. Represent the absolute value by a supremum over signs of size at most one; the corresponding Gaussian linear functionals have squared Hilbert-space norm $O(J)$ by summing the covariances. Hence the displayed sum at fixed $t$ is a $C\sqrt J$-Lipschitz function of the Gaussian data, first by finite quadrature then by approximation. Gaussian concentration bounds the probability of exceeding a large constant times $J$ by $e^{-cJ}$ with $c$ arbitrarily large. Union bound on a $2^{-4J}$ mesh and Borel--Cantelli give the uniform result: pathwise $1/4$-H\"older continuity bounds interpolation error by $O_B(2^{-J/2})$.
+
+Choose $a$ small enough that $2aC_A<1/8$ and fix $w_1\ge0$ with integral one supported inside $[a,3a/2]$. For $|h|\le A$ and large $R$, $f(t-h/R)=f_0$ on $[0,1]$. The last bound, $|1-e^{iu}|\le |u|$, and the tail of $K$ give
+$\liminf_{J\to\infty}\inf_{t\in[0,1]}J^{-1}\sum_{j=1}^J\Re\mathcal L_{2^j}(t)\ge f_0/2$.
+
+The sum $\mathcal E_R+\mathcal L_R$ corresponds exactly to $g_+$. Denote the finite limsup for $\nu$ by $D_\nu$. Integrating the synthesis against $\alpha$ inserts $\widehat\nu$ with reverse sign, and $aR^{1/2}\le|z|\lesssim R$, $|z|\ge R|x|$. For any $\delta>0$, for all large $R$,
+\[
+ \left|\int(\mathcal E_R+\mathcal L_R)d\alpha\right|
+ \le (D_\nu+\delta)\sqrt{2\log R}\int w_0|g_+(Z)|,
+ \qquad w_0=|W_0(x)|w_1(y)\sqrt F\,|x|^{-1/2}.
+\]
+The weight has bounded $y$-marginal. Apply (1), average over dyadics, use $\int\mathcal E_R d\alpha=o(1)$ and the lower bound on averages of $\mathcal L_R$, and send $\delta$ to zero. This gives $f_0/2\le2\sqrt{2/\lambda}\|w_0\|_1 D_\nu$. The constants are deterministic and all events are common to all $\nu$. If $D_\nu=\infty$ the lower bound is automatic. This proves the theorem.
+\begin{thebibliography}{9}
+\bibitem{fs} J. Fraser and T. Sahlsten, \emph{On the Fourier analytic structure of the Brownian graph}, Analysis \& PDE 11 (2018), 115--132. \url{https://doi.org/10.2140/apde.2018.11.115}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT.
+\end{document}

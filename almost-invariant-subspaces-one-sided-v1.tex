@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+cm.map}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Aff}{\operatorname{Aff}_1}
+\newcommand{\SI}{\mathrm{SI}}
+\title{Sharp one-sided error for almost invariant subspaces\\ with finite sum--intersection representations}
+\author{Requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a group permute a family of subspaces whose pairwise directed distances are at most $r$. An invariant approximant is required to be a finite sum of finite intersections of family members, with forward error at most $r+a-1$. We determine the worst-case reverse error up to absolute constants: it is $r\max\{1,\log r/\log(1+a/r)\}$. At $a=1$ this closes the gap between the known quadratic lower bound and the $O(r^2\log r)$ upper bound. Our lower bound holds for one finite orbit of a metabelian group over any division ring. The upper bound holds in arbitrary modular lattices. We also obtain the leading constant for total error and construct difference bases whose left and right translate covering numbers differ by a logarithmic factor.
+\end{abstract}
+\section{Statements}
+For subspaces let $d(A,B)=\dim(A/(A\cap B))$; for a modular lattice use the length of $[A\wedge B,A]$. A group acts by automorphisms preserving a nonempty family $\mathcal A$ with $d(A,B)\le r$ for every ordered pair. An $\SI$ element is a nonempty finite join of nonempty finite meets of members of $\mathcal A$. Let $F_{\SI}(r,a)$ be the worst-case minimum reverse error $\sup_A d(A,D)$ over invariant $\SI$ elements satisfying $d(D,A)\le r+a-1$ for all $A$.
+\begin{thm}
+For integers $r\ge2$, $a\ge1$, put $T=\log r/\log(1+a/r)$ and $J=\max\{1,T\}$. Then $F_{\SI}(r,a)\asymp rJ$ with absolute constants. The upper bound holds for arbitrary modular lattices, and over any division ring the lower bound holds for finite-dimensional single orbits of finite metabelian groups. The worst-case minimum possible maximum number of factors in a meet in an admissible expression has order $J$.
+\end{thm}
+\begin{thm}
+If $a/r\to\infty$ and $\log(a/r)=o(\log r)$, then $F_{\SI}(r,a)=(1+o(1))rT$ and the corresponding worst-case meet length is $(1+o(1))T$. Cyclic groups suffice for the lower bounds. Without a directed budget, the worst-case optimal total error is $(1+o(1))r\log r/\log\log r$.
+\end{thm}
+Kazhdan--Polishchuk introduced the finite sum--intersection formulation \cite{KP}. Polishchuk--Ryan established the $O(r^2\log r)$ upper bound and a quadratic lower bound, and obtained the order of the total error for finite orbits and the upper leading constant \cite[Theorems 5.3, 6.1--6.3]{PR}. Our strict-budget contribution is the logarithmic factor in the lower bound. The large-budget refinement uses a cyclic Vandermonde mechanism related to their Theorem 6.2; we do not claim novelty for the mechanism or for the order of total error. The strict-budget logarithmic lower bound is not asserted for unrestricted invariant approximants.
+\section{A covering lemma}
+\begin{lem}\label{cover}
+For a sufficiently large prime power $q$, put $n=q(q-1)$, $G=\Aff(\F_q)^2$, and $k=\lfloor(\log q)/32\rfloor$. There are three subsets $T_j$ of $G$ with total size $4n-2$ and $\bigcup_jT_jT_j^{-1}=G$, such that any left translate cover by a single $T_j$ needs more than $nk/2$ sets.
+\end{lem}
+\begin{proof}
+Write $((b,a),(d,c))$ with affine multiplication $(b,a)(v,u)=(b+av,au)$. Rows are $(a,d)$ and columns $(b,c)$. Let $H$ be the row $(1,0)$ and $K$ the column $(0,1)$. They are subgroups, intersect trivially, and $HK=G$: the two factors of a given element can be taken as $((b,1),(0,c))$ and $((0,a),(d/c,1))$. Color $H\cup K$ independently with three uniform colors and let $T_j$ omit color $j$. Each point occurs twice, and for $h\in H$, $k'\in K$ some $T_j$ contains both $h$ and $k'$, so it has $hk'^{-1}$ in its difference product.
+
+A left translate contributes to one row and one column. At cell $((a,d),(b,c))$ the horizontal reference in $H$ from multiplier $((h,a),(d,s))$ is $((b-h)/a,c/s)$, and the vertical reference in $K$ from $((b,t),(u,c))$ is $(a/t,(d-u)/c)$. Drop the requirement that row and column lists arise from the same multipliers. If a cover uses at most $nk/2$ translates, at least $n/2$ rows and columns each have at most $k$ tests. Sample $m=\lfloor q^{1/6}\rfloor$ such rows and columns with replacement. Probability of repeated row $a$ or column $c$ is $O(m^2/q)$. For horizontal tests in different sampled columns, condition on the rows and one column: a collision uniquely determines the other column, of probability at most $2/n$. In one column and different rows with distinct $a$ it determines $b$ uniquely, of probability at most $2/q$. The vertical estimates are symmetric. The horizontal and vertical references can meet only at the identity, which each test reaches with probability at most $2/n$. Hence the probability of failing to obtain $m^2$ cells with mutually disjoint reference sets is
+\[
+ O(m^2/q+k^2m^4/n+k^2m^3/q+km^2/n)=o(1).
+\]
+This is a deterministic existence assertion after fixing any lists. For the coloring argument count all choices of rows, columns and lists first, at most $n^{2m}(n+1)^{2mk}$ with empty slots. In any such disjoint-reference choice a cell is missed independently with probability at least $3^{-2k}$. The probability all cells are covered is at most $\exp(-m^2 3^{-2k})$. Since $m3^{-2k}/(k\log n)\to\infty$, the union bound over choices and colors tends to zero.
+\end{proof}
+
+\section{Matrix representation and duality}
+\begin{lem}\label{matrix}
+Let $P$ have order $M$ and an $e$-dimensional representation $W$ over a field with full matrix algebra image and $e^2\ge M/8$. On $V=W^{\oplus e}$, if $\log M=o(b)$ and $b=o(M)$ as $M\to\infty$, there is a $b$-dimensional $C$ with the following properties:
+(i) $\sum_{g\in S}gC=V$ whenever $b|S|>8M$;
+(ii) each nonzero vector of $C$ has orbit span of dimension at least $e^2/2$.
+\end{lem}
+\begin{proof}
+Identify both $V$ and its dual with matrix spaces. Rank $t$ gives an orbit span of dimension $et$, by the full matrix algebra action. A basis indexed by $d$ group elements can be translated to meet $S^{-1}$ in at least $d|S|/M$ indices, by averaging. Thus a dual rank-$t$ vector has restricted orbit span of dimension $f>8et/b$ when $b|S|>8M$.
+
+Over a field of size $Q$, take $b$ independently sampled uniform generators. A counterexample to (i) gives a nonzero dual vector annihilating all their $S$-translates. The vector and $f$ basis indices have at most $Q^{2et}M^f$ choices: use a two-matrix factorization for rank $t$. The probability all generators are annihilated is $Q^{-bf}$. Thus the bad probability is at most
+\[
+ \sum_{t=1}^e Q^{2et}\sum_{f>8et/b}(M Q^{-b})^f=o(1).
+\]
+Eventually $MQ^{-b}\le Q^{-b/2}$, so the inner sum is at most $2Q^{-4et}$, uniformly in $Q$. The probability of dependence or a nonzero linear combination of low rank is at most
+$Q^b(e+1)2^{2e}Q^{-e^2/4}=o(1)$. Indeed a specified nontrivial combination is uniform, and rank $t<e/2$ is encoded by the location of a nonzero minor and its rows and columns, with at most $2^{2e}Q^{2et-t^2}$ choices. Rank zero is included.
+
+Over an infinite field the bad tuples lie in a finite union of rational images of smaller dimension. For (i), use $2et$ parameters for the matrix, fix the indices and choose a nonzero minor to solve the $f$ independent constraints on each generator, leaving at most $2et+b(e^2-f)<be^2$ parameters. For (ii) and independence normalize one coefficient of the combination to $1$, parametrize the low-rank result by its rows and columns, and solve for that generator. At most $(b-1)e^2+b-1+3e^2/4<be^2$ parameters suffice. Each image satisfies a nonzero polynomial by algebraic dependence, and finitely many such zero loci do not cover affine space over an infinite field.
+\end{proof}
+Choose $p\in\{2,3\}$ different from the field characteristic. For a $p$-power $q$, the sum-zero part of the permutation representation of $\Aff(\F_q)$ has dimension $q-1$ and full matrix algebra image. Over an algebraic closure the nontrivial additive characters form a basis by orthogonality (translate the sum of a nontrivial character to see it vanishes). Weighted translation averages project to these character lines, and multiplication permutes the lines regularly, yielding all matrix units. Image dimension is unchanged by scalar extension. Exterior tensor products for at most three factors have full image and $e^2/M=\prod_q(1-1/q)\ge1/8$.
+
+\begin{lem}\label{dual}
+Assume the properties of Lemma~\ref{matrix}. Suppose $P$ acts on a finite set $\Omega$ and $B\subseteq\Omega$ has at least $a$ points in every pairwise intersection of translates. Assume covering any point orbit needs more than $8M/b$ translates and $b=r+a-|B|$. Then there is a single $P$-orbit of subspaces with all directed distances at most $r$, for which the admissible reverse error is at least $e^2/2-b$.
+\end{lem}
+\begin{proof}
+In $E=\F^\Omega\oplus V$ (with $\F$ the coefficient field), take $U_g=\F^{gB}\oplus gC$ and $A_g=U_g^\perp$ in the contragredient space. All $U_g$ have dimension $r+a$; duality reverses directed distance and the coordinate intersections give $d(A_g,A_h)\le r$. For an invariant approximant $D=\sum_i\bigcap_{g\in S_i}A_g$, let $L=D^\perp=\bigcap_i\sum_{g\in S_i} U_g$. The operations split between coordinate and $V$ parts and the former remains coordinate. If $L$ contains a coordinate vector, invariance puts its entire orbit in $L$. Every $S_i$ then covers that orbit, so every constituent sum contains $V$ by (i). Otherwise $d(U_1,L)=d(D,A_1)\le r+a-1$ gives $L\cap C\ne0$, and (ii) and invariance yield $\dim L\ge e^2/2$. In either case $d(A_1,D)=d(L,U_1)\ge e^2/2-b$, counting just the $V$ part. The full intersection of the $A_g$ is itself admissible.
+\end{proof}
+
+\section{Lower bounds for all budgets}
+The elementary lower bound $r$ uses a cyclic regular action on more than $r+(r+a-1)$ coordinates and the orbit of any $r$-coordinate subspace. An invariant $\SI$ expression is coordinate and hence zero or full; full violates the budget. A sequence contradicting a uniform lower bound proportional to $rJ$ must therefore satisfy $r\to\infty$, $T\to\infty$, and $a\le r^{1+o(1)}$.
+
+For $a\le r^{17/20}$ use the largest $p$-power $q$ with $5an\le r$ in Lemma~\ref{cover}. Thus $n\asymp r/a$ and $k\asymp\log r$. Use $a$ copies of each of the three regular point orbits, with $B$ given by the copies of the corresponding $T_j$. The union of difference products gives the pairwise intersections of size at least $a$; each point orbit needs more than $nk/2$ translates. Here $b=r+a-a(4n-2)\asymp r$ and $b\ge an$. Add a third affine factor acting trivially on points, with the greatest $p$-power $z$ with $z^2\le ak/32$. Then $M=n^2z(z-1)\asymp n^2ak\asymp rT$ and $8M/b\le nk/4$. The size conditions of Lemma~\ref{matrix} follow from $T\to\infty$ and $\log M=O(\log r)$, so Lemma~\ref{dual} yields the result.
+
+For $a>r^{17/20}$ take an affine group $G_0$ of order $N\asymp r^{9/10}$ with a $p$-power parameter and put
+\[
+ L_0=a+r/2,\quad h=\min(a,r/8),\quad
+ w=\left\lfloor\frac{L_0^2}{(a+h)N}\right\rfloor,\quad U=wN,\quad \rho=L_0/U.
+\]
+Here $U\asymp L_0^2/(a+h)$, $U=O(r^{23/20})$ and $\rho\gg r^{-3/20}$. Before rounding, the difference $U-L_0$ is $L_0(r/2-h)/(a+h)\ge3r/8$, while $N=o(r)$, so $0<\rho<1$. Choose a Bernoulli-$\rho$ subset $Z$ of $G_0$ and replicate it on $w$ regular orbits to give $B$.
+With probability $1-o(1)$, $||B|-L_0|\le r/16$ and $|B\cap gB|\ge a$ for all $g$. A nonidentity intersection has expectation $U\rho^2\ge a+h$. For unreplicated size or intersection, changing a bit costs at most two; the centered conditional increments have exponential moment bounded by $\cosh(2t)\le\exp(2t^2)$ by convexity. Iteration and Markov optimization give deviation bound $2\exp(-v^2/(8N))$ at deviation $v$. Take $v=h/w$ or $r/(16w)$. The exponent is $\gg r^{3/10}$: $h/U\gg a^2/r^2$ for $a\le r/8$ and $h/U\gg r/(a+r)$ otherwise. The identity is covered by the size bound. In particular $b=r+a-|B|\asymp r$.
+
+Put $D_0=-\log(1-\rho)\asymp\log(1+a/r)$. For $a\le r/8$, $\rho\asymp a/r$ bounded away from one; otherwise $\rho$ is bounded below and $1-\rho\asymp r/(a+r)$. Take $u=\lfloor(\log r)/(20D_0)\rfloor\asymp T$. For fixed $u$ multipliers $I$, testing a point $x$ uses bits $I^{-1}x$. Greedily choose at least $N/u^2$ disjoint tests since a choice excludes at most $|II^{-1}x|\le u^2$ points. Each misses with probability $(1-\rho)^u\ge r^{-1/20}$. Padding shorter lists if needed, the probability of a cover using at most $u$ translates is at most
+\[
+ N^u\exp(-Nr^{-1/20}/u^2)=o(1),
+\]
+since $u=O(r^{3/20}\log r)$. Fix a realization satisfying both properties. Add an affine factor acting trivially on points with the greatest $p$-power $z$ such that $z^2\le bu/(16N)$. Now $M\asymp bu\asymp rT$, $8M/b\le u/2$, and the size conditions again hold. Lemma~\ref{dual} rules out the contradictory sequence.
+
+\section{The upper bound in modular lattices}
+We adapt \cite[Lemma 5.1, Theorems 5.2--5.3]{PR}. If $x\le z\le y$, project a chain in $[x,y]$ by meet and join with $z$: both images of $v\le w$ can coincide only if $w=(v\vee z)\wedge w=v\vee(z\wedge w)=v$. Concatenation gives the reverse inequality, hence interval lengths add. Join with $y$ and meet with $x$ identify $[x\wedge y,x]$ with $[y,x\vee y]$. Directed distance is thus monotone in its first and antitone in its second argument and satisfies the triangle inequality by inserting $x\wedge y\wedge z$. Finite families commensurable with $A_0\in\mathcal A$ lie in finite-length intervals (use their common meet and join and apply transposition). Height $\ell$ on such an interval is modular. The relative index $h(X)=d(X,A_0)-d(A_0,X)$ therefore satisfies $h(X)-h(Y)=d(X,Y)-d(Y,X)$.
+
+For a finitely supported probability $\mu$ on $\mathcal A$ and $0<t<1$, use
+\[
+ f_{\mu,t}(X)=\E_B[(1-t)d(B,X)+t d(X,B)],\qquad
+ \alpha_{\mu,t}=\inf_X f_{\mu,t}(X)
+\]
+on the commensurability class. In common finite intervals the variable part is $t\ell(X)-\E_B\ell(X\wedge B)$, hence submodular using $(X\wedge B)\vee(Y\wedge B)\le (X\vee Y)\wedge B$. Raising the level from $t$ to $u$ changes any difference by $(u-t)(h(X)-h(Y))$.
+
+For any closed nondegenerate $I\subset(0,1)$ and $\tau>0$ there exist $\mu,t\in I$ and fixed $W$ with $f_{\mu,t}(W)\le\alpha_{\mu,t}+\tau$. Indeed $\alpha_{\mu,t}\le r$, and if $f\le r+1$, the sum of distances to some support member is at most $(r+1)/\eta$, where $\eta=\min_I\min(t,1-t)$. Thus $|h|\le B_0=2r+(r+1)/\eta$. Take more than $2B_0+1$ levels with spacing at least $\gamma>0$. Choose $\epsilon$ with $16\epsilon<\gamma$, $8\epsilon<1$, $4\epsilon<\tau$ and choose $\mu$ maximizing the sum of infima at these levels to within $\epsilon$. Replacing it by $(\mu+g\mu)/2$ weakly increases every infimum by concavity and symmetry, by at most $\epsilon$. An $\epsilon$-near-minimizer of the averaged measure is a $4\epsilon$-near-minimizer for both components, so the $4\epsilon$-near-minimizer set $N_t$ meets $gN_t$. For $t<u$ and $8\epsilon$-near-minimizers $X,Y$ at these respective levels, submodularity and the slope identity give
+\[
+ (u-t)d(Y,X)
+ \le f_{\mu,t}(X)-f_{\mu,t}(X\vee Y)
+ +f_{\mu,u}(Y)-f_{\mu,u}(X\wedge Y)\le16\epsilon .
+\]
+Thus $Y\le X$. If $N_t$ has two distinct members, their join and meet are $8\epsilon$-near-minimizers and span at least one height unit. By nesting, the interiors of such intervals at distinct levels are disjoint and all lie in $[-B_0,B_0]$. Some $N_t$ is therefore a singleton; it meets all its translates, so its element $W$ is invariant.
+
+Compare $W$ with $W\wedge A$ and $W\vee A$. In the first comparison, the intersection term loses at most $d(B,A)\le r$; in the second it gains at least $d(A\wedge B,W)\ge d(A,W)-r$. More generally, replacing $A$ in the join by $U'$ makes the gain at least $d(U'\wedge B,W)$ by transposition and $(B\wedge W)\vee(B\wedge U')\le B\wedge(W\vee U')$. Thus
+\[
+ td(W,A)\le r+\tau,\quad (1-t)d(A,W)\le r+\tau,\quad
+ \E_B d(U'\wedge B,W)\le t d(U',W)+\tau.
+\]
+Put $t_0=r/(r+a)$ and $B_1=\lfloor r/(1-t_0)\rfloor$. Choose $I$ just to the right of $t_0$ and then $\tau$ sufficiently small that
+\[
+ (r+\tau)/t<r+a,\quad (r+\tau)/(1-t)<B_1+1,\quad
+ \lfloor tj+\tau\rfloor=\lfloor t_0j\rfloor\ (1\le j\le B_1)
+\]
+for all $t\in I$. There are finitely many conditions, each valid just to the right for small enough $\tau$. Start at $U'=A$ and repeatedly meet with a $B$ whose new deficiency $d(U'\wedge B,W)$ does not exceed the mean. Each step costs at most $r$ and moves integer deficiency $\nu$ to at most $\lfloor t_0\nu\rfloor$. After $\lceil T\rceil$ steps the deficiency is at most $1+r/a$; after that each positive step drops by at least one. Each $A$ yields a meet $U_A\le W$ with
+\[
+ d(A,U_A)\le r(\lceil T\rceil+\lfloor1+r/a\rfloor).
+\]
+Take all finite meets under $W$ with at most $1+\lceil T\rceil+\lfloor1+r/a\rfloor$ factors. A finite join of maximum height above $U_{A_0}$ among joins containing $U_{A_0}$ exists since $[U_{A_0},W]$ has finite length. It contains all candidate meets (adding any cannot increase its height), and hence is invariant. It has the desired two distances. The bound is $O(rJ)$ since $r/a\le T/\log r$, and gives coefficient $1$ on the $r^2\log r$ scale when $a=1$, without claiming that coefficient is sharp. Every meet of $l$ factors in an admissible expression has $d(A,D)\le lr$ by iteration of $d(A,X\wedge Y)\le d(A,X)+d(A,Y)$, giving the necessary factor counts from the lower bounds.
+
+\section{Leading constants}
+If $x=a/r\to\infty$ and $\log x=o(\log r)$, the preceding upper bound is $(1+o(1))rT$. For the lower bound put $\delta=1/\log(2+x)$, take a $p$-power $N\asymp r/(\log r)^2$, and use a cyclic group of order $N$.
+Use $w=\lceil(a+2\delta r)/N\rceil$ regular point orbits with the same set $Z$ in each. Delete points independently from $Z$ with probability $p_0=\delta r/(4wN)$, and set
+\[
+ h_0=\log(1/p_0),\qquad
+ u=\left\lfloor\frac{\log r-10\log\log r}{h_0}\right\rfloor.
+\]
+Then $h_0\sim\log(1+x)$ and $u\sim T$. Markov gives $w(N-|Z|)\le\delta r/2$ with probability at least $1/2$. The disjoint-test argument gives probability $N^u\exp(-Np_0^u/u^2)=o(1)$ of a cover with at most $u$ translates, since $p_0^u\ge(\log r)^{10}/r$ and $u\le\log r$ eventually. Fix a set with both properties and let $B$ be its replication.
+
+Adjoin a primitive $N$th root $\zeta$ to the field, with extension degree $d\le N$ (the polynomial is separable and $N$ is a prime power). Take $b$ the largest multiple of $d$ at most $(1-\delta)r$; since $d=o(\delta r)$, $b\sim r$. With $Y=K^{b/d}$ over this extension $K$, let $V=Y^{u+1}$ with the generator acting on component $i$ by $\zeta^i$, and $C$ the diagonal copy of $Y$. Any $u+1$ distinct translates of $C$ are independent and span $V$ by the Vandermonde determinant, including over the base field. Define $U_g$ and $A_g$ as in Lemma~\ref{dual}. Then $d(U_g,U_{g'})\le w(N-|Z|)+b\le r$ and $\dim U_g\ge a+2\delta r-\delta r/2+(1-\delta)r-d\ge r+a$. Thus the dual $L$ of any admissible approximant meets $U_1$ nontrivially. If $L$ contains a coordinate, every constituent sum needs more than $u$ labels to cover that orbit. Otherwise it meets each translate $gC$ nontrivially by invariance, and a constituent sum of at most $u$ labels cannot meet an omitted translate by Vandermonde independence. Thus $V\subseteq L$ and the reverse error is at least $bu=(1-o(1))rT$.
+
+For total error take $a=\lceil r\log r/\log\log r\rceil$ in the lower bound: either the directed budget fails or the reverse bound applies. For the upper bound use $a=\lceil r\log r/(\log\log r)^2\rceil$, making the budget lower order than the reverse bound. All field examples extend to division rings by first taking the example over the central prime field: elimination shows that extending the coefficients preserves and reflects dimensions, sums, intersections and equalities of the spaces in each expression. Every allowed expression over the division ring has the same indices over the prime field and invariance is thus preserved and reflected. The affine group products and cyclic groups used above are metabelian.
+
+\section{Asymmetric translate covers of difference bases}
+\begin{thm}
+There exist finite metabelian groups $P$ of unbounded order $M$ and subsets $T$ with $TT^{-1}=P$, $|T|\asymp\sqrt M$, left translate covering number $\asymp\sqrt M\log M$, and right translate covering number $\asymp\sqrt M$. This ratio is optimal in order.
+\end{thm}
+\begin{proof}
+Use the coloring scheme from Lemma~\ref{cover} with $q=4^i$. Choose $\lambda\in\F_q^\times$ of order three and let $\alpha$ multiply both translation coordinates by $\lambda$. In $P=G\rtimes_\alpha C_3$ take $T=\bigcup_j T_j\times\{j\}$. Then $M=3n^2$ and $|T|=4n-2$. The translation subgroup and its quotient are both abelian. For $(g,z)$ write $g=hk_0^{-1}$ with $h\in H,k_0\in K$. At most two choices of $j$ violate one of $h\in T_j$ or $\alpha^{-z}k_0\in T_{j-z}$. For a permitted $j$ the product $(h,j)(\alpha^{-z}k_0,j-z)^{-1}$ equals $(g,z)$.
+
+To bound left covers restrict to the zero layer, where $(y,z)T$ places $y\alpha^zT_{-z}$. The row and column references are
+\[
+ ((b-h)/(a\lambda^z),c/s),\qquad (a/t,(d-u)/(c\lambda^z)).
+\]
+In the sample from Lemma~\ref{cover} require distinct $a$'s and $c$'s modulo $\langle\lambda\rangle$, changing the failure bound by a constant. Also avoid same-cell, same-orientation collisions with different $z$: these determine $b$ or $d$ uniquely and add failure probability $O(k^2m^2/q)=o(1)$. This prevents incompatible color requirements; horizontal and vertical references still can only collide at the identity. Disjoint cells miss independently with probability at least $3^{-2k}$. The extra layer choices change the count to $n^{2m}(3n+1)^{2mk}$, leaving the union bound valid. The difference-basis property is deterministic and the left covering bound holds with probability $1-o(1)$, so a joint realization exists.
+
+Right translations by the $|T|$ inverses cover. For any $s$-element set both covering numbers are at least $M/s$. The mean translate covers a fraction $s/M$ of any uncovered set, so greedy selection leaves at most $M/s$ points after $\lceil(M/s)\log s\rceil$ selections; finish by covering the remaining points individually. Thus the ratio is at most $O(1+\log s)$, also compare \cite{BJR}.
+\end{proof}
+The left translates give an intersecting uniform hypergraph transitive on points and edges. This concerns covering the points by edges, not meeting every edge by a selected point.
+\begin{thebibliography}{9}
+\bibitem{KP} D.~Kazhdan and A.~Polishchuk, \emph{Almost invariant subspaces and operators}, \href{https://arxiv.org/abs/2107.08085}{arXiv:2107.08085}.
+\bibitem{PR} A.~Polishchuk and J.~Ryan, \emph{Almost invariant elements in modular lattices and subspaces}, \href{https://arxiv.org/abs/2612.00906v1}{arXiv:2612.00906v1}.
+\bibitem{BJR} B.~Bollob\'as, S.~Janson and O.~Riordan, \emph{On covering by translates of a set}, \href{https://arxiv.org/abs/0910.3815v2}{arXiv:0910.3815v2}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

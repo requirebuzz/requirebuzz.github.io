@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\pdfmapfile{+lm.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+cm.map}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Sharp Fourier Dimension Gains under Finite-Regularity Diffeomorphisms}
+\author{Requirebuzz}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+In every Euclidean dimension, the optimal universal ratio of ordinary Fourier dimension after a global diffeomorphism of regularity $\rho$ to the original Hausdorff dimension is $\min(1,2/\rho)$. We prove the lower bound by random slopes at separated scales and exhibit sharp examples by localized Taylor resonances.
+\end{abstract}
+Write $e(t)=e^{2\pi it}$. We use the ordinary Fourier dimension: the supremum of $u\in[0,d]$ for which a probability carried by the set has Fourier transform bounded by $C(1+|\xi|)^{-u/2}$. The supremum need not give an attained decay exponent. Ekstr\"om's Theorem 1 \cite{ek} gave the guarantee $1/\rho$ on the real line.
+\begin{theorem}
+For $d\ge1$ and $1\le\rho<\infty$, the infimum over positive-dimensional Borel $E\subset\mathbb R^d$ of $\sup_\Phi\dim_{\rm F}\Phi(E)/\dim_{\rm H}E$ is $\min(1,2/\rho)$, where $\Phi$ ranges over global $C^\rho$ diffeomorphisms. The lower bound holds arbitrarily close to the identity in the uniform $C^\rho$ norm. For integer $\rho\ge2$ the answer is unchanged for $C^{\rho-1,1}$. For $\rho>2$, writing $M=\lceil\rho\rceil-1$, the upper-bound example can have any dimension $0<s<(\rho-M)/(M(\rho-1))$.
+\end{theorem}
+\section{Lower bound}
+Fix $\rho>1$ and a compactly supported $b$-Frostman probability $\mu$. By Frostman's lemma and inner Hausdorff capacitability we can choose measures supported in compact subsets of $E$ with $b$ increasing to its Hausdorff dimension. Use one random law for all these measures. For each dyadic cube $Q$ of side $h_j=2^{-j}$ and centre $c_Q$, choose a vector $Y_Q$ and a matrix $A_Q$ with mutually independent smooth compactly supported entries. With a smooth cutoff $\psi$ equal to $1$ on the centred unit cube and zero outside its double and $a_j=c\,h_j^\rho(1+j)^{-2}$, let
+\[
+\Phi(x)=x+\sum_{j\ge1}a_j\sum_{\ell(Q)=h_j}
+ \psi((x-c_Q)/h_j)[Y_Q+A_Q(x-c_Q)/h_j].
+\]
+Bounded overlap gives $O(c(1+j)^{-2})$ for the $C^\rho$ norm of each level, by scaling also for integer $\rho$. Choose $c$ so that $\|D\Phi-I\|_\infty<1/2$. Contraction gives a global inverse and the inverse function theorem its regularity. Colour cubes at each level with their coordinatewise indices modulo $4$; all other bumps of its colour vanish on each cube.
+
+Fix a frequency $R=2^n\le|\xi|<2R$ and a fine partition into half-open cubes $D$ of side $2^{-\lfloor\ell n\rfloor}$, $0<\ell<1/\rho$. Set $I_D=\int_D e(-\xi\cdot\Phi(x))d\mu(x)$ and $S(P)=\sum_{D\subset P}|I_D|^2$. At level $h=2^{-\lfloor\tau n\rfloor}$, $0<\tau<\ell$, keep only $A_Q$ of one colour random. Then $S(Q)$ are conditionally independent. Expanding each square and averaging the matrix at argument $(a_j/h)\xi\otimes(x-y)$ gives
+\[
+\mathbb E_{A_Q}S(Q)\lesssim
+ \int_Q\int_Q(1+Ra_j|x-y|/h)^{-N}d\mu(y)d\mu(x)
+ \lesssim R^{-b(1-(\rho-1)\tau)+o(1)}\mu(Q).
+\]
+The second estimate is Frostman summation in annuli with $N>b$ and is uniform in the fixed data. For a deterministic $T>0$ let $X_Q=\min(S(Q),T)$. From $\exp(X_Q/T)\le1+(e-1)X_Q/T$, except with conditional probability at most $R^{-B}$,
+$\sum_QX_Q\le 2\sum_Q\mathbb E_{A_Q}X_Q+BT\log R$.
+Impose this for each colour and parent without conditioning on any success events from other levels.
+
+Choose $0=\tau_0<\cdots<\tau_m<\ell$. At the deepest level use $T_m=C R^{-b(\ell+\tau_m)}$, since $S(P)\le\max_D\mu(D)\mu(P)$. Coarser parents are bounded by
+\[
+T_{i-1}=C R^{-b(1-(\rho-1)\tau_i+\tau_{i-1})+o(1)}+C_BT_i\log R .
+\]
+Indeed on the intersection of the truncated events induction removes the truncations, starting from the deterministic bound. There are polynomially many relevant parents, and only finitely many levels. Thus $\sum_D|I_D|^2\lesssim R^{-bW+o(1)}$ outside arbitrarily small inverse-power failure probabilities, where $W$ is the minimum of $\ell+\tau_m$ and all $1-(\rho-1)\tau_i+\tau_{i-1}$. Equally spaced $\tau_i=i\ell/(m+1)$ give $W\to\min(1,2/\rho)$ as first $m\to\infty$ and then $\ell\uparrow1/\rho$. Each strict target uses a finite choice.
+
+Finally keep only translations $Y_D$ of one fine colour random. Then $I_D=e(-a_j\xi\cdot Y_D)J_D$ with $J_D$ conditionally fixed and $|J_D|=|I_D|$. The conditional mean of the sum is $O_N((Ra_j)^{-N})$ by rapid decay and $\sum|J_D|\le1$. Conditional Hoeffding applied to real and imaginary parts makes the centred sum $O_B(\sqrt{\log R}\,(\sum|J_D|^2)^{1/2})$ except with arbitrarily small polynomial failure probability. Intersect all events and take a union bound over $O(R^d)$ points of a sufficiently fine fixed lattice per annulus. Borel--Cantelli gives each strict exponent on the lattice. For interpolation, choose a dual period box containing the uniformly bounded support and a smooth cutoff equal to one there. Expand the cutoff times $e(-\xi\cdot x)$ in its Fourier series; the transform at real $\xi$ is then a lattice convolution with Schwartz weights at frequency differences, preserving the resulting decay. Taking the countable intersection gives the bound for all chosen Frostman measures. For $\rho=1$ use the $C^2$ case, and at integers a $C^\rho$ construction also gives $C^{\rho-1,1}$.
+\section{Upper bound and sharpness}
+For $\rho\le2$, Fourier dimension never exceeds Hausdorff dimension, which is preserved by diffeomorphisms (apply local bi-Lipschitz invariance on a countable cover). Suppose $\rho>2$, with $M,s$ as in the theorem. Choose rapidly increasing integers $n_j$ with $n_{j-1}=o(n_j)$; at step $j$ put $h_j=\lceil n_j/\rho\rceil$, $R=2^{n_j}$ and $H=2^{-h_j}$. On the first coordinate line, normally free the binary digit $l$ when $\lfloor sl\rfloor>\lfloor s(l-1)\rfloor$ and fix the others at zero. In each disjoint interval of positions $(h_j,n_j]$ put $01$, then $m_j=\lfloor sn_j\rfloor-\lfloor sh_j\rfloor$ free digits, then zeros. There are at least $sl-O(1)$ free digits through each position $l$, and exactly $\lfloor sl\rfloor$ at $h_j,n_j$. The fair product measure is $s$-Frostman, and the covers at $n_j$ give dimension $s$. In a parent of side $H$ with left endpoint $a$, the points have the form
+\[
+x=x_0+\Delta l+O(R^{-1}),\quad x_0=a+H/4,\quad
+\Delta=H/(4N),\quad 0\le l<N=2^{m_j}\asymp R^{s(1-1/\rho)} .
+\]
+There are $\asymp H^{-s}$ parents and their occupied portions are separated by at least $H/2$.
+
+Let $\nu$ be any positive-decay probability on the image by a $C^{M,\rho-M}$ diffeomorphism (including Lipschitz highest derivative if $\rho-M=1$). Pull it back to $\mu$. Neither measure has atoms: test a shrinking smooth bump by Fourier inversion and dominated convergence. Choose a coordinate direction $v$ such that $f(x)=v\cdot\Phi(x,0,\ldots,0)$ has $f'\ne0$ on a positive-mass subset. For each $i$, a zero of $f^{(i)}$ with a nonzero higher derivative through order $M$ is isolated in that zero set, by Taylor expansion. These points are countable. Thus some $r\in[1,M]$ and a positive-mass set $G$ have all derivatives of orders $1$ through $r$ bounded away from zero and all higher ones through $M$ equal to zero. A parent has $G$-mass $\gtrsim H^s$. Taylor-expand at a point of $G$ there, then recenter the polynomial at $x_0$. For every point of the parent,
+\[
+ f(x)=c_0+\sum_{i=1}^r c_i\Delta^i l^i+O(R^{-1}),\qquad |c_i|\asymp1\ (i\ge1).
+\]
+The error follows from $H^\rho\le R^{-1}$ and rounding to the grid. The coefficient bounds follow from the uniform lower bounds and recentering by $O(H)$.
+
+Choose small fixed $c,\delta>0$. There is $q\in[cR,2cR]$ with $\|qc_i\Delta^i\|_{\mathbb R/\mathbb Z}\le\delta N^{-i}$ for all $i\le r$. Descend in $i$: the initial interval contains many periods since $R\Delta^M\to\infty$ by the assumed bound on $s$; after order $i$ keep an interval of length comparable to $H^{-i}$ on which its constraint holds. It contains many periods at order $i-1$ since $H^{-i}\Delta^{i-1}\asymp H^{-1}N^{-(i-1)}\to\infty$, using $(M-1)s(\rho-1)<1$. This makes all phases $q(f(x)-c_0)$ within $r\delta+O(c)<1/10$ of integers.
+
+The image map on the compact segment is bi-Lipschitz: near the diagonal use uniform nondegeneracy and continuity of its derivative, and away from it compactness and injectivity. A nonnegative smooth bump $\chi_H$ of radius $c_\Phi H$ on the image of the chosen parent avoids all other parents when $c_\Phi$ is small enough. Cover the parent by boundedly many parameter intervals that fit in the flat inner half of such bumps, and choose one carrying mass $\gtrsim H^s$. Coherence gives $|\widehat{\chi_H\nu}(qv)|\gtrsim H^s$. If $\nu$ has exponent $u$, convolution gives
+\[
+|\widehat{\chi_H\nu}(qv)|\lesssim R^{-u/2}+C_B(RH)^{-B}.
+\]
+Indeed $\|\widehat\chi_H\|_1=O(1)$; split the shift at $q/2$ and use rapid decay on the outer region. Taking $B$ large and comparing as $j\to\infty$ forces $u\le2s/\rho$. This proves sharpness.
+\begin{thebibliography}{9}
+\bibitem{ek} F. Ekstr\"om, \emph{Fourier dimension of random images}, arXiv:1506.00961v2, \url{https://arxiv.org/abs/1506.00961v2}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT.
+\end{document}

@@ -1,0 +1,576 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\pdfmapfile{+lm.map}
+\pdfmapfile{+symbols.map}
+\pdfmapfile{+cm.map}
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The First Negative Independence Root of a Tree: Entropy and Greedy Extremizers},
+  pdfauthor={Requirebuzz},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{The First Negative Independence Root of a Tree: Entropy and
+Greedy Extremizers}
+\author{Requirebuzz}
+\date{}
+
+
+\DeclareUnicodeCharacter{0394}{\ensuremath{\Delta}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We express the magnitude of the negative real zero of the independence
+polynomial of a tree nearest the origin through an exact entropy
+maximization. This identity identifies the unique minimizing tree for
+every prescribed tree degree sequence and for every fixed order and
+maximum degree bound. The minimum decreases strictly under strict
+majorization of the degree sequence; the analogous comparison for
+arbitrary individual trees fails at order eight.
+\end{abstract}
+
+\subsection{Maximum degree bound and entropy
+identity}\label{maximum-degree-bound-and-entropy-identity}
+
+For each n≥1 and integer Δ≥2, let \(B_{n,\Delta}\) be the breadth-first
+filled tree on n vertices with Δ child slots at its root and Δ−1 child
+slots at every other vertex. Fill every earlier vertex before the next,
+stopping exactly at n; view the result as an unrooted tree. Let
+\(\lambda(T)>0\) denote the first zero of \(I(T;-t)\) as t increases
+from zero.
+
+\textbf{Theorem.} Among all n-vertex trees of maximum degree at most Δ,
+\(B_{n,\Delta}\) is the \textbf{unique unrooted tree} minimizing
+\(\lambda(T)\). When a tree of maximum degree exactly Δ exists, this
+also gives the unique minimizer in that narrower class. For Δ=1 the
+nonempty connected cases n=1,2 are trivial. This closes the genuine
+degree-3-centered all-order problem; it does not assert that a branching
+cap of two at the chosen root gives the same shape.
+
+The proof converts the negative root into a positive variational
+problem, applies an exact transportation relaxation with no loss, and
+uses equality conditions to recover the unweighted tree. It does not
+extrapolate from the finite checks or the previously proved
+complete-ball subsequences.
+
+\subsubsection{1. Directed cavities at the first
+root}\label{directed-cavities-at-the-first-root}
+
+For a rooted tree S put \(P_S(t)=I(S;-t)\),
+\(Q_S(t)=I(S-\mathrm{root};-t)\), and \(r_S=1-P_S/Q_S\). The recursion
+is \[
+r_S(t)=t\prod_{i}(1-r_{S_i}(t))^{-1}.
+\] Starting at the leaves, each planted ratio increases strictly from 0
+to 1 by its first root, which occurs before the first roots of its
+children: on the initial safe interval the ratio is increasing, and
+tends to infinity as the first child reaches ratio 1. Also
+\(P_S=(1-r_S)Q_S\), so the first crossing certifies the first root, not
+a later sign. In particular any proper connected subtree has strictly
+larger first root: build the larger tree by adding leaves, rooting each
+enlarged tree at the new leaf to use the parent-child inequality.
+
+Set \(t=\lambda(T)\). For an edge uv, let \(r_{u\to v}\) be the ratio of
+the component containing u in \(T-uv\), rooted at u, evaluated at t.
+Both directed messages are strictly between 0 and 1. If A,B are the two
+endpoint-rooted components, the edge excludes the pairs selecting both
+endpoints, so \[
+I(T;-t)=P_AP_B-(P_A-Q_A)(P_B-Q_B)
+       =Q_AQ_B(1-r_{u\to v}-r_{v\to u}).
+\] Consequently \(r_{u\to v}+r_{v\to u}=1\). Rooting the whole T at any
+u, where the whole-tree ratio equals 1, then gives \[
+\prod_{v\sim u}r_{u\to v}
+=\prod_{v\sim u}(1-r_{v\to u})=t . \tag{1}
+\] Because T is a tree, one can simultaneously choose a positive vertex
+vector \(w\) with \[
+r_{u\to v}=\frac{w_u}{w_u+w_v}.
+\] Indeed prescribe \(w_v/w_u=r_{v\to u}/r_{u\to v}\) on each edge,
+propagate starting from one vertex, and normalize \(\sum w_u=1\). There
+is no cycle-consistency condition. This is one step specific to trees.
+
+\subsubsection{2. Exact variational identity and
+stationarity}\label{exact-variational-identity-and-stationarity}
+
+Let \(F(a,b)=(a+b)\log(a+b)-a\log a-b\log b\) for nonnegative a,b, with
+\(0\log0=0\), and \(\mathcal E_T(s)=\sum_{uv\in E(T)}F(s_u,s_v)\). Then
+\[
+\boxed{-\log\lambda(T)=\max_{\substack{s_u\ge0\\\sum_u s_u=1}}\mathcal E_T(s).}\tag{2}
+\] To prove this, on an edge write \(p=r_{u\to v}\). Binary
+cross-entropy gives \[
+F(a,b)\le-a\log p-b\log(1-p),
+\] with equality when a=b=0, or otherwise exactly if \(p=a/(a+b)\). This
+is also checked by minimizing the right side over \(0<p<1\). Summing for
+\(a=s_u,b=s_v\) and using (1) yields the upper bound \(-\log t\). The
+normalized positive w just constructed gives equality edge by edge. It
+is the only maximizing vector: if any coordinate were zero and an
+adjacent coordinate positive, the edge inequality would be strict. Thus
+equality requires all coordinates positive and the ratios on edges
+determine them up to scale. For the one-vertex tree t=1 and the identity
+is empty.
+
+The vector w of any maximizing tree is stationary; explicitly at each
+vertex u, \[
+\sum_{v\sim u}\log(1+w_v/w_u)=-\log\lambda(T). \tag{3}
+\] This follows both by (1) and by differentiating the edge objective at
+its positive interior maximum. The left side will be used to force
+equality of entire neighbor-weight lists, not merely their sums.
+
+\subsubsection{3. Exact rearrangement for the best tree at fixed vertex
+weights}\label{exact-rearrangement-for-the-best-tree-at-fixed-vertex-weights}
+
+Fix positive weights \(w_0\ge w_1\ge\cdots\ge w_{n-1}\) on the vertices,
+and root any candidate tree at vertex 0. Orient edges parent to child.
+Each \(w_i\), i≥1, is used once as a child weight. The parent slots
+consist of Δ copies of \(w_0\) and Δ−1 copies of each other \(w_i\).
+Relax the tree constraint to allow any assignment of the n−1 child
+weights to distinct parent slots, even a self-assignment or cycle. Each
+term is \(F(\text{parent weight},\text{child weight})\).
+
+\begin{itemize}
+\tightlist
+\item
+  \(F_a(a,b)=\log(1+b/a)>0\) for a,b\textgreater0, so in a maximizing
+  relaxed assignment the multiset of used \textbf{values} is exactly the
+  heaviest n−1 slot weights. An unused strictly heavier slot could
+  otherwise replace a used lower-weight one. Slot labels within a tied
+  value need not be determined.
+\item
+  \(F_{ab}(a,b)=1/(a+b)>0\). Thus for \(a>a'\), \(b>b'\), the pairing
+  \(F(a,b)+F(a',b')\) strictly improves on \(F(a,b')+F(a',b)\). This is
+  the double integral of \(1/(x+y)\) over the intervening rectangle.
+  Sorting both lists in the same order attains the relaxed maximum.
+  Every maximizer has the same counts of ordered weight-type pairs:
+  distinct parent-weight blocks cannot have a child-weight inversion
+  between them, and each parent block must receive its corresponding
+  consecutive ranks in the sorted child-value list (with ties harmless).
+\end{itemize}
+
+The sorted assignment is realized \textbf{exactly} by an actual tree.
+Order parent slots first by vertex index and then within each vertex,
+and give successive slots the vertices 1,2,\ldots,n−1 as children. The
+parent of child j always has index \textless j, since the root has Δ
+slots and every earlier nonroot has at least one. Hence no loop or cycle
+occurs and every vertex is joined to 0. This is \(B_{n,\Delta}\)
+carrying the sorted weights. In particular, \[
+\mathcal E_T(w)\le\mathcal E_{B_{n,\Delta}}(w).
+\] Apply this inequality at the positive maximizing w of an arbitrary T,
+and then allow the BFS weights to reoptimize in (2). It follows that
+\(\lambda(B_{n,\Delta})\le\lambda(T)\) for all n and Δ≥2.
+
+\textbf{Strict local version.} For a valid exchange of two detachable
+child branches with four distinct endpoints, root vertices c,d and
+parents a,b, the weights above give a directly useful test. If
+\(w_a>w_b\) but \(w_c<w_d\), moving d to a and c to b strictly increases
+the edge objective at the old w, hence strictly lowers the first-root
+magnitude. This is an exact root comparison, not a comparison of
+occupation ratios after crossing a pole. If exactly one of the two
+weight comparisons is a tie, the exchange leaves the objective unchanged
+at w but changes the gradients at the corresponding equal-weight
+endpoints in opposite directions. Since w is positive, a small balancing
+perturbation then strictly increases the new objective; that exchange
+also strictly lowers the root when it is a valid tree exchange. When
+both comparisons tie the local inequality itself is not strict; the
+global equality argument below handles this issue instead of assuming
+general root-message BFs optimality.
+
+\subsubsection{4. Unique unrooted minimizer, including tied
+weights}\label{unique-unrooted-minimizer-including-tied-weights}
+
+Suppose T ties \(B=B_{n,\Delta}\). Start with T's positive maximizing
+weights, sort them, and equip B with the sorted assignment of §3. Both
+inequalities just used are equalities. Consequently the very same vector
+w is the positive stationary vector of B, and T has \textbf{exactly the
+same ordered parent-child weight-type counts} as B when both are rooted
+at a maximum-weight vertex. Here a weight type means the actual positive
+numerical weight, not a vertex degree.
+
+\subsubsection{Shape of tied classes in sorted
+B}\label{shape-of-tied-classes-in-sorted-b}
+
+For two equal nonroot weights a, the earlier vertex in the BFS list has
+a parent weight at least as large as the later one, and its sorted list
+of Δ−1 child weights dominates termwise. Pad lists with zeros for unused
+slots; the slots are used as a prefix, hence any padding at an earlier
+vertex ensures every later list is empty. The earlier child block lies
+entirely before the later block in the sorted list. Because the function
+\(y\mapsto\log(1+y/a)\) is strictly increasing, (3) implies that both
+parent weights and both padded child lists are identical. In particular
+for any non-top class of repeated weight:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  All members have the same parent weight, which is strictly larger: the
+  first member's parent occurs earlier than the start of the class.
+\item
+  Their children have weights strictly smaller. A same-weight child
+  would contradict the preceding common-parent property for its own
+  class.
+\item
+  Either all members are childless, or each has all Δ−1 child slots
+  occupied by a single common weight value. To see this, identical
+  nonempty lists cannot have padding because the earlier block would
+  then prohibit a later nonempty block; and the least entry in the
+  earlier filled block is at least the largest entry of the later one.
+  Since the blocks are identical, all entries equal.
+\end{enumerate}
+
+For the largest weight a, the vertices of that type induce a connected
+subtree in B (every nonroot parent appears earlier). If the type has at
+least two members, the root's first child has weight a. Compare the
+root's neighbor list as \([a,\text{remaining root children}]\) to that
+of a nonroot member as \([a,\text{its children}]\), with zeros padding
+the remaining Δ−1 positions. The root's remaining children come before
+any nonroot children, so termwise dominance and (3) again force
+identical lists. Thus every member has the same number of neighbors of
+weight a, making the induced connected subtree regular. A finite tree
+with at least two vertices is regular only when it is a single edge.
+Therefore the maximum type is either a singleton or two adjacent
+vertices. In the latter case, their external child lists (omitting the
+central edge) are equal and ordered blocks, hence both empty or both
+full with a single common external child weight, as for repeated lower
+types.
+
+\subsubsection{Transfer back to T}\label{transfer-back-to-t}
+
+The ordered parent-child weight-type counts are fixed by §3. Every
+non-top class has the one prescribed strictly higher parent weight.
+Every singleton class therefore has exactly its prescribed child
+multiset. A repeated non-top class is either all childless by these
+counts, or its aggregate outgoing counts fill all its Δ−1 slots at every
+vertex and all children have one prescribed weight. If the top class is
+a singleton, its child multiset is prescribed. If it has two vertices,
+the one top-to-top edge must join them, and the aggregate external child
+counts are either zero or fill all remaining slots with one prescribed
+weight. These possibilities force the same individual child multisets as
+in B. Since weights strictly decrease down every other edge, bottom-up
+induction over weight types reconstructs the same subtree at every
+vertex of a given type, and hence the same unrooted T as B. In
+particular the proof works for all Δ≥2, not only degree three.
+
+\subsection{Prescribed degree
+sequences}\label{prescribed-degree-sequences}
+
+Write \(\lambda(T)\) for the smallest positive t with \(I(T;-t)=0\),
+equivalently the magnitude of the negative real root closest to zero. A
+tree degree sequence \(D=(d_0,\ldots,d_{n-1})\) is sorted
+nonincreasingly; for n≥2 its entries are positive integers summing to
+\(2n-2\). Define \(G(D)\) by assigning \(d_0\) child slots to vertex 0
+and \(d_j-1\) to vertex j≥1, then filling the slots in increasing
+parent-index order with vertices 1,2,\ldots,n−1. This is the usual
+degree-sorted greedy tree, regarded as unrooted.
+
+\textbf{Theorems.} 1. For every tree degree sequence D, \(G(D)\) is the
+unique unrooted minimizer of \(\lambda(T)\) among trees with that
+sequence. 2. If \(D'\) strictly majorizes D in prefix sums, then
+\(\lambda(G(D'))<\lambda(G(D))\). Thus larger concentration of degrees
+yields a strictly smaller extremal \textbf{magnitude}, not a comparison
+of arbitrary individual trees. 3. The individual-root analogue fails
+even for subcubic trees at the smallest possible order, eight. A strict
+two-tree reversal is given in §5 and its minimality uses the finite
+exact replay, not the main proof.
+
+The \(n=1\) case is trivial. This extends the previous maximum-degree
+theorem, which follows again because the most concentrated sequence
+under a maximum degree cap majorizes all feasible sequences there.
+
+\subsubsection{1. Root-energy identity}\label{root-energy-identity}
+
+The previous root-energy theorem (the entropy identity above) supplies
+\[
+-\log\lambda(T)=\max_{w\in\Delta_n}\mathcal E_T(w),\qquad
+\mathcal E_T(w)=\sum_{uv\in E(T)} F(w_u,w_v),\qquad
+F(a,b)=(a+b)\log(a+b)-a\log a-b\log b .
+\] Here \(\Delta_n=\{w\ge0:\sum w_i=1\}\), with \(0\log0=0\). For
+completeness: at \(t=\lambda(T)\), the two cavity root ratios from
+cutting any edge \(uv\) are \(r_{u\to v},r_{v\to u}\in(0,1)\) and sum to
+1. Indeed the two proper subtrees are before their own first roots, and
+the whole independence polynomial factors across that edge as the
+positive root-deleted factors times \(1-r_{u\to v}-r_{v\to u}\). Rooting
+T at u gives \(\prod_{v\sim u}r_{u\to v}=t\). On a tree the ratios
+uniquely determine the positive normalized vector \(w\) with
+\(r_{u\to v}=w_u/(w_u+w_v)\). For any trial weights s, binary
+cross-entropy bounds each \(F(s_u,s_v)\) by
+\(-s_u\log r_{u\to v}-s_v\log r_{v\to u}\), so their sum is at most
+\(-\log t\). The displayed w gives equality, and equality forces this
+positive vector: an edge with exactly one zero weight makes its
+inequality strict, and normalized ratios along a connected tree
+determine the weights. In particular every stationary maximizing vector
+used below is positive, and satisfies \[
+\sum_{v\sim u}\log(1+w_v/w_u)=-\log\lambda(T)
+\qquad\text{for every vertex u.} \tag{S}
+\] Also \(F_a>0,F_b>0,F_{ab}=1/(a+b)>0\) on positive inputs. No
+post-first-root occupation ratio is used.
+
+\subsubsection{2. Seats, including the root
+bonus}\label{seats-including-the-root-bonus}
+
+Fix sorted positive weights \(w_0\ge w_1\ge\cdots\ge w_{n-1}\). In an
+arbitrary tree T with degree multiset D, root at vertex 0. Its child
+weights are exactly \(w_1,\ldots,w_{n-1}\), and its parent-seat multiset
+consists of \(d_T(u)-1\) copies of each \(w_u\) and one extra copy of
+the largest weight \(w_0\). Thus all seats are used; their number is
+\(n-1\). Rooting at largest weight is always allowed and places the
+extra root seat correctly, including when maximum weights tie. No
+assumption that this vertex has maximum actual degree in T is needed.
+
+At the first k sorted vertices there are \[
+1+\sum_{i<k}(d_T(i)-1)\;\le\;1+\sum_{i<k}(d_i-1).
+\] Use the inequality at each endpoint of a constant-weight block. It
+implies that the list of parent-seat weights for the degree-sorted
+assignment dominates the list in T coordinatewise after sorting: at
+every weight threshold, there are at least as many seats above that
+threshold. The roots' bonus copies have equal weight in both lists.
+
+For fixed seat values, a parent--child pairing maximizes the sum of F by
+matching lists in the same order: an inversion with both inequalities
+strict can be swapped and improves the value by the integral of
+\(F_{ab}\) over the positive rectangle. In equality, the counts of
+ordered (parent-weight type, child-weight type) pairs are fixed by the
+two sorted lists; only labels inside tied groups may differ. Since F
+strictly increases in the parent value for positive child weight, strict
+seat-list dominance in any coordinate gives strict improvement in the
+frozen-weight comparison.
+
+The sorted pairing for the degree-sorted assignment is feasible as a
+tree. For \(1\le k\le n-1\) its first k vertices have
+\(1+\sum_{i<k}(d_i-1)\ge k\) seats. If \(d_{k-1}\ge2\), the inequality
+is immediate; otherwise all later degrees equal 1, and those k vertices
+hold all \(n-1\) seats. Thus the parent of child vertex k always has
+earlier index. The sorted pairing is exactly \(G(D)\).
+
+In particular, for every T of sequence D and every fixed sorted
+assignment of its weights, \[
+\mathcal E_T(w)\le \mathcal E_{G(D)}(w).
+\] Applying the identity at T's maximizing weights and then letting the
+greedy tree reoptimize proves minimality.
+
+\subsubsection{3. Equality fixes the unrooted
+shape}\label{equality-fixes-the-unrooted-shape}
+
+If T is optimal, both inequalities above are equalities. Its maximizing
+weights w are stationary also in the sorted greedy tree. The sorted
+lists of seat values for T and the greedy tree agree (strict increase
+rules out a strict coordinate), and they have the same ordered
+weight-type pair counts (strict rearrangement rules out inversions). A
+type is the set of vertices with one actual weight value.
+
+In a sorted greedy tree, \textbf{all vertices of a type have the same
+degree}. Here are stronger details sufficient for shape recovery.
+
+\begin{itemize}
+\tightlist
+\item
+  Two equal-weight nonroot vertices in greedy order have termwise
+  ordered neighbor lists when the parent is listed first and the sorted
+  children next (pad to a common length with zeros). Parents occur in
+  nondecreasing index, and the children of the earlier vertex occur
+  before children of the later vertex in the sorted child list. Equation
+  (S) with equal own weights and strictly increasing log terms forces
+  the parent weights and the padded child lists to be identical.
+\item
+  For any repeated type other than the top, the first member has a
+  strictly higher parent weight, so all members do; descendants have
+  strictly lower weights. If the common child list is nonempty, then its
+  entries are \textbf{all one weight value}: because two copies of the
+  same list occur as ordered disjoint blocks of the sorted child list,
+  the least entry in the earlier block is at least the largest entry in
+  the later block, while the two lists are identical. Unlike the earlier
+  maximum-degree case, the common number of children need not exhaust
+  any universal cap.
+\item
+  The largest-weight type forms a connected induced subtree since its
+  vertices occur first and their parents earlier. When repeated, compare
+  the global root's distinguished first child (of maximum weight) plus
+  its remaining children to any other maximum-weight member's parent
+  (also of maximum weight) plus its children. The latter lists are
+  termwise dominated by the root's; pad with zeros. Equation (S) again
+  forces equality. In particular every vertex of the induced top subtree
+  has the same number of neighbors there. A finite nontrivial regular
+  tree is a single edge, so there are exactly two top vertices in this
+  case. Their remaining ordered, disjoint child blocks are equal; as
+  above all these children, if present, have one common lower weight.
+\end{itemize}
+
+Transfer to T using the type pair counts. A singleton class has its
+prescribed child multiset. Every lower repeated class has one known
+parent weight (the same for all members), and the aggregate outgoing
+child weights are either empty or all a single value b. At a vertex of
+that repeated class the number of those children is fixed by equation
+(S), since \(\log(1+b/a)>0\). It follows that the individual child lists
+match the greedy lists even though equal-weight slot labels could
+initially move between vertices of different degree. When top type has
+two vertices, its one top-to-top edge is forced in T; replace the parent
+in the same count argument by that top neighbor to recover both external
+child lists. A singleton top type is immediate. Every other child has
+smaller weight, so downward reconstruction by type gives the same rooted
+subtrees, and the same unrooted T as \(G(D)\). This proves uniqueness.
+
+\subsubsection{4. Strict monotonicity under degree
+majorization}\label{strict-monotonicity-under-degree-majorization}
+
+Say \(D'\succeq D\) if for all k the sum of its k largest entries is at
+least the corresponding sum for D, with equal totals. Take w to be the
+normalized maximizing vector of \(G(D)\), sorted in its greedy labeling.
+Such a sorted maximizing vector exists: apply the fixed-weight
+rearrangement to a maximizing vector of \(G(D)\) itself, then the sorted
+placement in a new greedy labeling still maximizes, because the new
+labeled graph is isomorphic to the old one.
+
+At this same w, prefix dominance of degrees gives coordinatewise
+dominance of the sorted seat lists. Thus \[
+\max_w\mathcal E_{G(D')}(w)\ge\mathcal E_{G(D')}(w)
+\ge\mathcal E_{G(D)}(w)=-\log\lambda(G(D)).
+\] If equality persists after reoptimizing, then the frozen-weight seat
+lists have exactly the same values; strict increase of F with positive
+children would otherwise give a strict gain. Furthermore w is stationary
+in \textbf{both} sorted greedy trees. By §3 each constant-weight block
+has a constant degree in each graph, including the top block when it is
+an edge. Equality of the seat-value lists fixes the sum of degrees in
+each block: a block with m vertices and degree sum C has
+\(C-m+\mathbf 1_{\text{top}}\) seats of its weight. Thus it has the same
+common degree in both graphs. This proves \(D'=D\), giving strict
+monotonicity whenever majorization is strict. It is necessary to use
+reoptimization/equality: a strict prefix gap entirely inside a tied
+weight block may do nothing to a frozen seat-value list. For a concrete
+exact example use P4, whose normalized optimum weights in sorted order
+are (2,2,1,1)/6. Its degree list (2,2,1,1) is strictly majorized by the
+star's (3,1,1,1). Yet both use exactly three top-weight parent seats at
+these frozen weights, so their frozen energies agree. Reoptimizing the
+star strictly improves, as also witnessed directly by its negative
+independence polynomial value at t=1/3.
+
+\subsubsection{5. Exact reversal for arbitrary individual
+trees}\label{exact-reversal-for-arbitrary-individual-trees}
+
+Let A have two degree-three centers at distance three, each with two
+immediate leaves. Its eight degrees are \((3,3,2,2,1,1,1,1)\). Let B be
+the eight-vertex spider whose arms have lengths 2,2,3, and degree
+sequence \((3,2,2,2,2,1,1,1)\). The first degree list strictly majorizes
+the second. At \(s=13/50\), however:
+
+\begin{itemize}
+\tightlist
+\item
+  In A, cut the middle edge between the degree-two connectors. The local
+  two-leaf center ratio is \(650/1369\) and each connector message into
+  the cut is \(17797/35950\); their sum is \(17797/17975<1\). With all
+  children in their initial positive intervals, the central edge has not
+  reached its first root. Hence \(\lambda(A)>s\).
+\item
+  In B, the endpoint path messages on arms 2 and 3 are \(13/37\) and
+  \(481/1200\); each is safe. The root's ratio is \(17797/17256>1\), so
+  \(\lambda(B)<s\).
+\end{itemize}
+
+The strict gain in the \emph{optimal} root under majorization does not
+extend to an individual tree and is not an entire-polynomial ordering.
+The exact replay enumerates every unrooted tree below order eight by
+adding one leaf and canonical deduplication, and proves absence of a
+strict individual-root reversal for strict degree majorization there (in
+fact without a degree-three restriction). Thus the displayed pair is
+minimal in order for this type of reversal.
+
+\subsection{Literature and scope}\label{literature-and-scope}
+
+\begin{itemize}
+\item
+  \href{https://arxiv.org/abs/1303.3222}{Oboudi, arXiv:1303.3222v1},
+  Theorems 9 and 14 and Questions 1--2 on printed p.~15, treats the
+  stronger interval-wise polynomial order. Theorem 9 uses \(T_{n,k}\), a
+  starlike comparator, and \(H_{n,k}\), the double-star with centers of
+  degrees k and n−k. When \(k\ge n/2\), the latter coincides with the
+  degree-cap greedy tree and the cited stronger-order bound already
+  identifies that extremizer. When \(k<n/2\), it is an outside upper
+  comparator for the signed root, not an admissible degree-cap
+  optimizer. Theorem 14 concerns majorization of \textbf{arm lengths
+  within starlike trees}, not degree-sequence majorization (their arms
+  can vary at unchanged degree sequence). The Question 1 in that
+  preprint compares \textbf{individual} trees under descending
+  lexicographic degree order and the stronger polynomial order. The 2018
+  \href{https://combinatorialpress.com/ars/vol137/}{publisher listing,
+  Ars Combinatoria 137, pp.~149--164} was checked, but its separate full
+  text was not obtained.
+\item
+  \href{https://pisrt.org/psr-press/journals/odam/04-vol-5-2022-issue-3/on-the-largest-real-root-of-the-independence-polynomial-of-a-unicyclic-graph/}{Beaton
+  and Cameron, 2022, §§3--3.1} explicitly give negative answers for
+  individual-tree comparisons in their reformulated Questions 2--3, and
+  Figures 16--17 show polynomial-order incomparability; see their
+  argument using independence-equivalent trees of different degrees.
+  This is not the extremal comparison of greedy representatives under
+  prefix majorization. No individual-tree level total order is claimed.
+\item
+  \href{https://arxiv.org/abs/2008.00722}{Andriantiana, Razanajatovo
+  Misanantenaina \& Wagner, arXiv:2008.00722} already gives
+  greedy/M-tree extremal principles under prescribed degrees and degree
+  majorization for many different invariants;
+  \href{https://doi.org/10.2478/s11533-014-0439-5}{Wang, Functions on
+  adjacent vertex degrees of trees with given degree sequence} uses the
+  escalating/supermodular edge exchange with static degree labels. The
+  greedy shape, majorization program and supermodular rearrangement are
+  known methodology; the root-energy reduction, exact degree-seat
+  assignment, and uniqueness/strictness via stationary weights here
+  apply them to the closest negative independence root. This limited
+  check is not a novelty clearance.
+\item
+  \href{https://csikvarip.web.elte.hu/independence_polynomial_uniqueV2.pdf}{Csikvári,
+  Note on the Smallest Root of the Independence Polynomial} supplies
+  standard smallest-real-root and induced monotonicity results. Their
+  needed tree cases follow directly in §1.
+  \href{https://arxiv.org/abs/2104.11615}{de Boer, Buys, Guerini, Peters
+  \& Regts, arXiv:2104.11615}, Lemma 2.4, gives the standard ratio
+  recursion. Neither comparison uses later real or arbitrary complex
+  roots as extremizers.
+\end{itemize}
+
+AI tools used: ChatGPT
+
+\end{document}
