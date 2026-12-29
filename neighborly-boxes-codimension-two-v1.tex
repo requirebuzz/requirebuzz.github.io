@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amsthm,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\{0,1\}}
+\title{The Exact Number of Codimension-Two Neighborly Boxes in Even Dimensions}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $n(k,d)$ be the maximum size of a family of axis-parallel boxes in $\mathbb R^d$ whose pairwise intersections have dimensions between $d-k$ and $d-1$. For every even $d=2m\ge4$ we prove that $n(d-2,d)=2^{d-1}+\sum_{i=0}^{m-2}\binom{d-2}{i}$, matching a known construction, and classify the optimizing families in their ternary-word encoding. A related parity argument improves the upper bound in odd dimensions.
+\end{abstract}
+
+\section{Reduction and weighted counting}
+Assume the boxes themselves are full dimensional. In each coordinate all their intervals have a common point by the interval Helly property. Encode an interval with that point as its right endpoint, left endpoint, or an interior point by $0,1,*$, respectively. Two boxes lose exactly one dimension for each coordinate at which they encode opposite bits. Conversely the intervals $[0,1/2]$, $[1/2,1]$, and $[0,1]$ realize all such words. Each word specifies a subcube of $Q_d=\Q^d$. The number of conflicting fixed bits between two words is precisely the minimum Hamming distance between their subcubes. We therefore count families of disjoint subcubes at pairwise minimum distance at most $d-2$.
+
+Let $A$ be the set of singleton words, $R$ the vertices covered by subcubes of dimension at least two, and $h$ the number of uncovered vertices. A bar denotes the antipodal map. No vertex of $\bar A$ is covered by a singleton or an edge: such a subcube would be at distance at least $d-1$ from the corresponding singleton. Thus $|R|+h\ge|A|$. Counting the other subcubes by their sizes gives
+\begin{equation}
+N\le 2^{d-1}+\frac{|A|}{2}-\frac{|R|}{4}-\frac h2
+ \le 2^{d-1}+\frac{|A|-h}{4}.\label{eq:count}
+\end{equation}
+If $A_0,A_1$ denote even and odd vertices of $A$, every nonsingleton subcube contains equally many even and odd vertices, so $h\ge\big||A_0|-|A_1|\big|$.
+
+\section{Even dimensions and extremizers}
+\begin{theorem}
+For $d=2m\ge4$,
+\[
+n(d-2,d)=2^{d-1}+\sum_{i=0}^{m-2}\binom{d-2}{i}.
+\]
+In every maximizing word family, up to a cube isometry the singleton region consists of two free coordinates and residual weight at most $m-2$. The residual-weight-$m-1$ layers are tiled by the two parallel edges in each fiber of the free coordinates, with opposite directions at antipodal base points. The remaining vertices are tiled by two-dimensional subcubes wholly contained there. Conversely, all these tilings give maximizing families.
+\end{theorem}
+\begin{proof}
+Put $r=m-2$ and $a=2\sum_{i=0}^r\binom{d-2}{i}$. In even dimension $A_0$ and $\bar A_1$ lie in distinct parity classes. Their distance is at least two by the diameter bound on $A$, and hence at least three by parity. Deleting the last coordinate is injective on each class, and the two projected sets still have mutual distance at least two. In $Q_{d-1}$ the initial segment in simplicial order of size $a$ is a cylinder with one unrestricted coordinate and remaining weight at most $r$. Its closed one-neighborhood is the corresponding cylinder of weight at most $r+1$. The complement of that neighborhood has size $a$, since the remaining $d-2=2r+2$ coordinates can be complemented. Harper's theorem \cite{raty} shows that at least one of $|A_0|,|A_1|$ is at most $a$. Apply \eqref{eq:count} and the parity bound on $h$.
+
+For the reverse inequality use the construction of Grytczuk, Kisielewicz and Przes\l awski \cite[Theorem 1, $s=2$]{gkp}, which can be described as follows. On each base of weight at most $r$ place the four singleton vertices in the two free coordinates; on each base of weight $r+1$ place two parallel edges, using different directions at antipodal bases; on larger bases place one square. Two singleton words conflict in at most $2r+2=d-2$ positions. A singleton and an edge conflict in at most $r+(r+1)+1=d-2$ positions. Two middle-layer bases either have distance at most $d-3$, allowing one further conflict, or are antipodal and have no conflict in their two free coordinates by the choice of directions. A square has at most $d-2$ fixed entries. The count is $2^{d-1}+a/2$.
+
+For equality, the closed neighborhood of the initial segment grows strictly when one new vertex is added: the next residual-weight layer contains a point of weight $r+1$, with a residual-weight-$r+2$ neighbor outside the old neighborhood. Harper's theorem then shows that if either projected parity class has more than $a$ vertices the other has fewer. Therefore both have size $a$ and equality in \eqref{eq:count} requires $h=0$, $R=\bar A$, and all the subcubes counted in $R$ to be squares.
+
+The projection of $A_0$ now minimizes the closed one-neighborhood at size $a$. By R\"aty \cite[Theorem 21]{raty}, it is a union of two radius-$r$ balls with centers at distance one or two (for $r=0$ this follows directly by intersecting two one-neighborhoods). In the distance-one case the projection is already a cylinder. In the distance-two case place the centers at $0$ and $e_1+e_2$, and let $w$ be the weight on coordinates $3,\dots,d-1$. Membership means $w<r$, or $w=r$ and $x_1=x_2$. On the even lift the last condition is $x_d\equiv r\pmod2$. Thus, after complementing the last coordinate if needed, the lifted set is precisely one parity half of the cylinder with free coordinates $1,2$. All the isometries of a projected cube lift to parity-preserving isometries by complementing the deleted coordinate when necessary; once the even cylinder is in place, use a projection deleting a free coordinate. In this latter projection the other (antipodal, odd) class must be exactly the complement of the closed neighborhood by equality of sizes. Taking its antipode gives the other parity half of the same cylinder. Finally, an edge between vertices with fixed base weight $r+1$ cannot vary a base coordinate, since changing a single such coordinate changes the weight. At antipodal bases directions must differ to prevent a conflict in $d-1$ coordinates. With the square restriction already obtained, the earlier conflict check proves the converse.
+\end{proof}
+
+\section{Odd dimensions}
+For $d=2m+1\ge5$, set $B=2\sum_{i=0}^{m-1}\binom{2m}{i}$. We have
+\[
+ 2n(d-3,d-1)\le n(d-2,d)
+ \le 2^{d-1}+\left\lfloor\frac{B-m+1}{4}\right\rfloor.
+\]
+For the lower bound append both a $0$ and a $1$ to every old word, increasing the allowable conflict count by one. For the upper bound, if $A$ is not contained in an isometric copy of a cylinder with one free coordinate and all other weights at most $m-1$, Frankl's stability inequality in the form quoted in \cite[Theorem 1.8(ii)]{wu} gives $|A|\le B-m+1$, so use \eqref{eq:count}. Otherwise normalize such a cylinder $C$ containing $A$. Take the parity character of the $2m$ nonfree coordinates. It has sum zero on every subcube of dimension at least two, since at least one nonfree coordinate varies. Its sum on $\bar C$ has absolute value $2\binom{2m-1}{m-1}$ by the alternating binomial identity. Therefore
+\[
+|R\mathbin{\triangle}\bar A|\ge
+ 2\binom{2m-1}{m-1}-(B-|A|).
+\]
+As $\bar A\setminus R$ consists of uncovered points, $|R|+2h-|A|\ge|R\mathbin{\triangle}\bar A|$. The first inequality in \eqref{eq:count} yields $N\le 2^{d-1}+(B-2\binom{2m-1}{m-1})/4$, at most the stated upper bound. The bounds recover the known $n(3,5)=18$ and $n(5,7)=74$, and give $300\le n(7,9)\le301$. Cheng, Wang, Xu and Yip \cite{cheng} already obtained the exact even-dimensional cases $d=4,6,8$; their appendix lists $300\le n(7,9)\le302$.
+
+\begin{thebibliography}{9}
+\bibitem{cheng} X. Cheng, M. Wang, Z. Xu and C. H. Yip, \emph{Exact values and improved bounds on $k$-neighborly families of boxes}, \href{https://arxiv.org/abs/2301.06485v3}{arXiv:2301.06485v3}.
+\bibitem{gkp} J. Grytczuk, A. P. Kisielewicz and K. Przes\l awski, \emph{Neighborly boxes and strings with jokers; constructions and asymptotics}, \href{https://arxiv.org/abs/2508.20648v1}{arXiv:2508.20648v1}.
+\bibitem{raty} E. R\"aty, \emph{Uniqueness in Harper's vertex-isoperimetric theorem}, \href{https://arxiv.org/abs/1806.11061v2}{arXiv:1806.11061v2}.
+\bibitem{wu} Y. Wu et al., \emph{Stabilities of the Kleitman diameter theorem}, \href{https://arxiv.org/abs/2411.08325v3}{arXiv:2411.08325v3}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT.
+\end{document}

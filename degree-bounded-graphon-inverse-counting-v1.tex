@@ -1,0 +1,188 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title{A Sharp Degree-Bounded Inverse Counting Lemma for Graphons}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The largest cut distance between graphons with identical homomorphism densities on all simple graphs of maximum degree at most \(k\) is of order \(k^{-1/2}\). The upper bound already follows from tests supported on the subgraphs of a single universal, deterministic host on \(k^3\) vertices of maximum degree at most \(k\). An overlap bound for the two laws of the observed edge bits gives a robust version. For fixed pairs we also identify the linear overlap exponent, characterize the sparse observation budgets that preserve it, and construct graphons with a full interval of quadratic-scale overlap exponents. For unrestricted tests with at most \(n\) vertices, the upper bound is \(O(n^{-1/6})\) and the lower bound is \(\Omega(n^{-1/2})\).
+\end{abstract}
+
+For a graphon \(W:[0,1]^2\to[0,1]\) let \(A\) denote the zero-diagonal adjacency matrix sampled on \(n\) labeled independent uniform points, with conditionally independent Bernoulli edges. Write \(P_n^W\) for its law, and \(Q_H^W\) for the law of the bits on the edges of a fixed host \(H\). We use total variation normalized to lie in \([0,1]\), and define cut distance by taking the infimum of the cut norm of the difference of the pullbacks over all couplings of the two uniform measures. This agrees with the measure-preserving relabeling definition: approximate each graphon in \(L^1\) by finite interval step functions, then subdivide every interval according to the coupling masses to obtain the required relabeling. The cut norm tests indicators of two measurable sets, and therefore also bounds tests by two \([0,1]\)-valued functions by layer cake.
+\begin{theorem}
+There is an absolute \(C\) with the following properties.
+\begin{enumerate}
+\item If \(p=1-\TV(P_n^W,P_n^U)>0\), then
+\[
+ \delta_\square(W,U)\le C\left(n^{-1/6}+\sqrt{\log(1/p)/n}\right).
+\]
+\item For every \(k\ge2\) there is a deterministic simple \(H_k\) on \(n=k^3\) vertices, of maximum degree at most \(k\), such that for every pair \(W,U\), with \(p_H=1-\TV(Q_{H_k}^W,Q_{H_k}^U)>0\),
+\[
+ \delta_\square(W,U)\le C\left(k^{-1/2}+\sqrt{\log(1/p_H)/n}\right).
+\]
+For each fixed \(l\ge3\), one may also impose girth greater than \(l\), using \(n=k^{2l+3}\).
+\item For every \(k\ge1\), there are two \(\{0,1\}\)-valued step graphons with identical homomorphism densities on all simple graphs of maximum degree at most \(k\) and cut distance at least \(c k^{-1/2}\) for an absolute \(c>0\).
+\end{enumerate}
+\end{theorem}
+
+\section{Spectral sampling and couplings}
+Let \(0<t\le1\) and \(n\ge t^{-4}\). For each \(W\), write \(W=K_W+R_W\), taking eigenvalues of modulus \(>t\) for \(K_W=\phi_W^T\Lambda_W\phi_W\) and the rest for \(R_W\). Interpret this notation as \(K_W(x,y)=\phi_W(x)^T\Lambda_W\phi_W(y)\). The rank \(r_W\) is at most \(t^{-2}\). Set \(z_W=\Lambda_W\phi_W\). Bessel's inequality and orthogonality give \(\|z_W(x)\|_2\le1\), \(\|\phi_W(x)\|_2\le 1/t\), \(\int R_W(x,y)^2dy\le1\), and \(|R_W(x,y)|\le1+1/t\) almost everywhere. The associated residual integral operator has norm at most \(t\).
+
+Let \(F\) have rows \(\phi_W(X_i)^T/\sqrt n\). With probability at least \(0.97\), for an absolute \(C_0\),
+\begin{equation}
+ \|F\|_\op\le C_0,\qquad
+ \|A/n-F\Lambda_WF^T\|_\op\le C_0t. \tag{1}
+\end{equation}
+Indeed the expected squared Hilbert--Schmidt deviation of \(F^TF\) from \(I\) is at most \(r_W/(nt^2)\le1\). Put \(B_{ij}=R_W(X_i,X_j)/n\) off diagonal and \(B_{ii}=0\). Let \(D\) be the Gram matrix of the sampled residual rows divided by \(n\). Its nonzero eigenvalues agree with those of the empirical second-moment operator of these rows; the latter has mean \(T_{R_W}^2\) and expected squared Hilbert--Schmidt deviation at most \(1/n\), because the rows have norm at most 1. Thus \(\|D\|_\op\le t^2+O(n^{-1/2})\) with high constant probability. Conditional on the two endpoints of an off-diagonal entry, \((B^2)_{ij}\) has mean \((1-2/n)D_{ij}\), and its expected conditional variance is at most \(n^{-3}\): condition first on the middle point in the second moment and use the two squared row bounds. On diagonal the mean is \((1-1/n)D_{ii}\) and the expected conditional variance is at most \(n^{-3}(1+1/t)^2\), by the row and supremum bounds. Therefore \(\E\|B^2-D\|_\HS^2\le C(n^{-1}+n^{-2}t^{-2})\), including the squared biases using \(|D_{ij}|\le1/n\). Since \(n\ge t^{-4}\), \(\|B\|_\op=O(t)\) with high constant probability. The finite-rank diagonal correction is bounded by \(1/(nt)\). The centered conditional Bernoulli matrix divided by \(n\) has norm \(O(n^{-1/2})\) with high constant probability, by Hoeffding on each quadratic form (sum of squared ranges at most \(2/n^2\)) and a \(1/4\)-net of size at most \(9^n\). Taking constants so the combined failure probability is below \(0.03\) proves (1).
+
+Suppose that under some coupling the observations have an event of probability \(p>0\) on which the two matrices being compared agree, or differ by at most \(b\) in normalized operator norm. Observations may be coupled first, then lifted by their conditional laws to all latent variables and edge uniforms. For each side the independent blocks of the original experiment are \(L_i=(X_i,(\xi_{ji})_{j<i})\). Its conditional law given the event has relative entropy at most \(\log(1/p)\) against the original product law, by projection. Sequentially couple each conditional block to its original marginal by a maximal coupling given the past of both lists. The rebuilt list has its original product law. The entropy chain rule, Pinsker, and Cauchy--Schwarz bound the expected number of changed blocks by \(\sqrt{n\log(1/p)/2}\). Glue the two repairs along the conditional pair. Markov's inequality gives, jointly with (1) on both repaired sides, a good event of probability at least \(1/2\) on which the common unchanged index set \(I\) omits at most \(\alpha n=Cn\sqrt{\log(1/p)/n}\) indices. When \(p=1\) no repair is needed. Any observed edge within \(I\) is unchanged. The original comparison survives on its principal submatrix, since compression cannot increase the operator norm.
+
+Put \(d=r_W+r_U\), \(z=(z_W,z_U)\), \(J=\operatorname{diag}(\Lambda_W^{-1},-\Lambda_U^{-1})\), \(Z_{i,\cdot}=1_{i\in I}z(X_i,Y_i)^T/\sqrt n\), and \(S=(Z^TZ)^{1/2}\). For full observations, polar decomposition and (1) give on the good event
+\begin{equation}
+ \|S\|_\HS\le\sqrt2,\qquad \|JS\|_\op\le 2C_0,\qquad
+ \|SJS\|_\op\le2C_0t+b. \tag{2}
+\end{equation}
+For the middle inequality use \(\|JS\|_\op=\|JZ^T\|_\op\); for the last use equality of the norms of \(SJS\) and \(ZJZ^T\).
+ 
+The positive semidefinite matrices of Hilbert--Schmidt norm at most \(\sqrt2\) admit a measurable partition into \(N\) cells of operator norm diameter \(t\), with \(\log N\le C d/t^2\). To see this, discard eigenvalues at most \(t/8\) and split the rest in dyadic bands \([a_j,2a_j]\), \(a_j=2^j t/8\), using half-open endpoints to avoid overlap. A band is \(2a_jBB^T\) for a \(d\)-by-\(m_j\) operator contraction, where \(m_j\le\min(d,\lfloor 2/a_j^2\rfloor)\). The volume bound for the operator-norm ball yields a net of radius \(c t2^{-j}/a_j\) with log cardinality \(O(dm_j(j+1))\) for that band. Approximating and summing yields total approximation error at most \(t/2\) for small enough absolute \(c\), and summing the log sizes gives \(C d/t^2\). Assigning to the first available center gives a measurable partition. The case \(d=0\) has no finite-rank contribution.
+
+Choose a cell whose intersection \(E\) with the good event has probability at least \(1/(2N)\), and fix a realized \(S_0\) there. Let \(\nu\) be the expected empirical subprobability of the pairs in \(I\) conditioned on \(E\), with each sample pair weighted by \(1/n\). For each \(|f|\le1\), the vector \(a_f=\int fz\,d\nu\) lies in \(S_0B_2^d+tB_2^d\): the empirical integral lies in \(SB_2^d\) by polar decomposition, and the first set is closed convex. On expanding the two vectors and using (2) and \(\|J\|_\op\le1/t\), we get
+\[
+  |a_f^TJa_g|\le C t+b.
+\]
+The marginal of the expected full empirical measure on either side has total variation at most \(\beta=\sqrt{\log(2N)/(2n)}\) from uniform. Indeed each repaired side is unconditionally a product, so the relative entropy of its law conditioned on \(E\) is at most \(\log(2N)\), and relative entropy against a product dominates the sum of marginal entropies. Apply convexity and Pinsker to the average marginal. Trim \(\nu\) first on one marginal and then the other, retaining the respective greatest common submeasure with the uniform measure at each step by a Radon--Nikodym weight. Each trim loses at most \(\beta\). This gives \(\rho\le\nu\) with both marginals dominated by uniform and mass at least \(1-\alpha-2\beta\). The bilinear bound applies with \(f,g\) multiplied by \(d\rho/d\nu\). Each residual contributes at most \(t\), since the projected signed measures \(f\,d\rho,g\,d\rho\) have densities of \(L^2\) norm at most 1. Complete \(\rho\) to a coupling using the normalized product of its missing marginals. Terms involving the completion cost at most \(2(\alpha+2\beta)\) for the original bounded difference kernel. This proves
+\[
+ \delta_\square(W,U)\le C\left(t+b+\sqrt{\log(1/p)/n}
+             +\sqrt{(1+d/t^2)/n}\right).
+\]
+Choose \(t=n^{-1/6}\) and use maximal coupling for the full laws. This proves the first assertion.
+
+\section{A deterministic sparse observation mask}
+Let \(n=k^a\) for any fixed \(a\ge3\), \(D=k/4\), and \(q=D/n\). There exists a simple \(H\) with maximum degree at most \(k\) such that, for \emph{every} exchangeable symmetric random matrix \(A\) with entries in \([-1,1]\),
+\begin{equation}
+ \Prb_A(\|(H-q)_{\rm off}\circ A\|_\op>C\sqrt D)<0.01. \tag{3}
+\end{equation}
+Here the subscript sets the diagonal to zero and \(\circ\) is entrywise product. Establish this for all sufficiently large \(k\); in the theorem the finitely many smaller \(k\) use the trivial cut bound, increasing the constant where needed.
+
+Take \(H\sim G(n,q)\), write \(M=(H-q)_{\rm off}\), and put \(L=2\ell,\;\ell=\lceil\log n\rceil\). A closed walk type \(P\) of length \(L\) labels distinct vertices in order of first occurrence. Write \(v,e\) for the numbers of vertices and distinct edges, \(m_b\) for edge multiplicities, \(g=e-v+1\), \(s=\#\{b:m_b=1\}\), and \(h=\sum_b(m_b-2)_+=L-2e+s\). Its mask coefficient is \(C_P=\sum_{\iota}\prod_b M_{\iota b}^{m_b}\), summed over injective labelings. By exchangeability, \(\E_A\operatorname{tr}(M\circ A)^L\le\sum_P|C_P|\): the joint expectation of the \(A\)-product is independent of the injection and has modulus at most 1.
+
+For fixed \(g,h\), there are at most \(C^L L^{C(g+h+1)}\) types. On a tree encode each step as parent, new child, or old child; old-child steps number \(h/2\), since the edge traversal counts are equal in both directions. Only old-child steps need an extra label. If \(g>0\), the connected 2-core is a cycle or compresses its degree-two chains to a multigraph with total high-vertex degree at most \(6(g-1)\), by the degree sum formula, and the lengths and endpoints require \(L^{O(g+1)}\) possibilities. Start on the core by cyclically shifting the walk, keeping the shift and starting vertex. Core degree-two transitions have at most two choices; departures along core edges at higher degree number at most \(12(g-1)+2h\) by counting traversals incident there. The attached trees are encoded as above, using at most \(h/2\) old-child labels in total. Core versus attached-tree steps cost a fixed number of options per step. This reconstructs the walk up to naming the vertices, proving the bound.
+
+When expanding \(\E_H C_P^2\), a singleton edge must occur in the other copy, or independence and centering give zero. Thus the shared-edge count is \(j=s+z\), \(z\ge0\). If there are \(u\) incident vertices, fix the shared-edge subgraphs in both copies and their relative isomorphism; there are at most \(n^{2v-u}\) injections of this class, overcounting further vertex coincidences being harmless. Each product has absolute expectation at most \(q^{2e-j}\), because \(\E|M_b|^r\le q\) for \(r\ge2\). The two subgraph choices cost at most \(4^e\); the relative isomorphisms cost \(C^L L^{C(g+h+z+1)}\). For this last estimate, the singleton-edge subgraph has at most \(2h\) odd-degree vertices by parity of the degree of the whole traversal multigraph. Adding \(z\) other shared edges leaves at most \(2h+2z\) leaves. Its cycle rank is at most \(g\), hence its nonisolated component count and sum of degrees at vertices of degree at least three are \(O(g+h+z)\) by the degree formula; tree components have leaves and other components contain a cycle. Traverse from a root in each component, choosing its image and then neighbor permutations; degrees at most two cost at most \(2^u\) and the remaining choices at most \(L^{O(g+h+z)}\). The empty graph has just one isomorphism.
+
+Because \(j-u\le g\), the square-root contribution per class is at most
+\[
+ n^{v-u/2}q^{e-j/2}
+ \le n^{1-g/2}D^{\ell-(h+z)/2}.
+\]
+Using the square root of the sum bounded by the sum of square roots, the walk and isomorphism estimates give
+\[
+ \E_H\sum_P|C_P|\le
+ nD^\ell C^L L^C
+ \sum_{g,h,z\ge0}(L^C/\sqrt n)^g (L^C/\sqrt D)^{h+z}
+ \le n(C_1D)^\ell.
+\]
+Here \(a\) is fixed and \(k\) sufficiently large. Markov gives a probability at least \(0.9\) that the coefficient sum is at most ten times this bound. The maximum degree is at most \(k\) with probability \(1-o(1)\) by the binomial tail and union bound. Choose a mask meeting both requirements. Since \(\ell\ge\log n\), even trace dominates \(\|M\circ A\|_\op^{2\ell}\) and an absolute large \(C\) gives (3), simultaneously for every exchangeable law in the asserted sense.
+
+In the previous coupling argument, on repaired product-law samples enforce (3) on both sides in addition to (1), reducing the success probability by at most \(0.02\); enlarge the constant controlling \(\alpha\) to keep the good event of probability at least \(1/2\). Then \(A/n\) differs from \((H\circ A)/D\) in norm by \(O(k^{-1/2})\). Couple the observed laws maximally; the masked matrices agree on \(I\) on the coupled event. Consequently (2) holds with \(b=O(k^{-1/2})\). With \(t=k^{-1/2}\) and \(n=k^3\), the cell error is \(O(k^{-1/2})\), proving the second assertion.
+
+For the girth variant set \(a=2l+3\). The expected number of intersecting distinct cycles of lengths at most \(l\) is \(O_l(D^{2l}/n)=o(1)\), summing over their finitely many union shapes, each with at least two independent cycles. Choose the random mask additionally with all short cycles disjoint, and delete one edge in each. The deleted edges form a matching and change the unnormalized matrix norm by at most 1 for every \(|A_{ij}|\le1\); this preserves the estimate.
+
+\section{Lower bound under arbitrary coupling}
+Set \(d=64k\). Let \(P\) be uniform on the sign cube of dimension \(d\), and \(Q\) a measure agreeing on all squarefree moments of degree at most \(k\) supported on at most \(M=\sum_{j=0}^k{d\choose j}\le(64e)^k\) points, by Carath\'eodory applied to the nonconstant moments. Each graphon has half row mass, signs distributed as \(P\) or \(Q\), and half column mass with uniform index \(i\in[d]\). Row--row edges are zero, column--column edges are one, and cross edges at sign \(x\) and index \(i\) equal \((1+x_i)/2\). Conditional on types and column indices, each row sign contributes a polynomial of degree at most \(k\) to any test of maximum degree \(k\). Reducing by \(x_i^2=1\) and using independence proves exact density equality.
+
+For any coupling with cut error \(b\), the integrated absolute degree difference is at most \(2b\), by testing each sign against the full second set. Row degrees are at most \(1/2\), and column degrees equal \(3/4\) by moment agreement. Thus mismatched type mass is at most \(8b\). Remove it and fill the missing same-type marginal masses using the normalized product separately on each type. The remaining cut test is bounded by \(b\) from the original coupling (restrict indicators to its matched submeasure), and the bounded kernel gives added error at most twice the removed mass. The new cut error \(b'\) is at most \(17b\).
+
+Under this matched coupling let \((x,y)\) be the conditional pair of rows and \(B\) the doubly stochastic transition matrix of conditional column labels. Use test \(\epsilon_i\) on first-side columns for signs \(\epsilon_i\in\{\pm1\}\), and \(\operatorname{sign}\langle\epsilon,x-By\rangle\) on rows, setting each test zero on the other type. The cut norm bounds signed tests by \(4b'\); the integral is
+\[
+ \frac1{8d}\E|\langle\epsilon,x-By\rangle|.
+\]
+Averaging independent fair \(\epsilon_i\) and applying the second and fourth moment inequalities and H\"older gives at least \(\E\|x-By\|_2/(8\sqrt3\,d)\). There are at most \(M\) possible sign patterns of \(By\) (fix a tie convention). The union of their Hamming balls of radius \(d/4\) contains a \(P\)-mass at most \(M2^{-d(1-H_2(1/4))}<1/2\), since \(\log_2(64e)/64+H_2(1/4)<0.93\). Outside the balls each mismatched coordinate contributes at least 1 to the squared Euclidean distance. Hence \(\E\|x-By\|_2\ge \sqrt d/4\), proving the absolute lower bound after taking the infimum over couplings.
+
+\section{Counting consequences}
+For a host with \(m\) edges, the probability that the sampled edge set equals \(S\) is given by inclusion--exclusion from subgraph densities indexed by supersets of \(S\). If each of the \(2^m\) corresponding densities differs by at most \(\eta\), total variation of the two laws is at most \(3^m\eta/2\). Therefore the deterministic host theorem gives its cut bound for \(\eta\le3^{-m}\), in particular for exact degree-bounded agreement. With the complete host on \(n\) vertices, \(\eta\le 3^{-\binom n2}\) gives the vertex-count bound \(O(n^{-1/6})\). Using the sparse host with \(k=\lfloor n^{1/3}\rfloor\) gives the same bound under \(\eta\le3^{-k^4}\) for all tests on at most \(n\) vertices. Isolated vertices do not affect densities. The lower bound for vertex count follows from the construction with \(k=n\), since every simple \(n\)-vertex graph has maximum degree less than \(n\). The vertex-count exponent is not shown to be optimal.
+
+For comparison, the classical inverse counting theorem of Borgs, Chayes, Lov\'asz, S\'os and Vesztergombi controls cut distance at a logarithmic rate using approximate agreement on all small graphs. The comparison here is with the exact or sufficiently high-precision regime; it does not assert polynomial dependence on the density error. The two-point test also does not estimate an unknown graphon uniformly from one sample.
+
+
+\paragraph{Further quantitative consequences.}
+The degree-constrained estimate also holds for a sequence of hosts with girth tending to infinity. Take \(l=\lceil\log k\rceil\) and \(n=k^{4l+3}\). The mask moment proof only requires \(D\gg(\log n)^C\) for fixed \(C\), which still holds. The expected count of intersecting short cycles is bounded by \(l^2(2l)^{2l}D^{2l}/n=o(1)\), counting the identifications of the vertices of the two cycles and using the two independent cycles in each union. Matching deletion then works as before. For bounded real symmetric kernels \(|U|,|W|\le C\), \(C\ge1\), the density bounds transfer by replacing the kernels by \((W+C)/(2C)\) and \((U+C)/(2C)\): expanding the products uses only subgraphs, and their coefficients are nonnegative with sum at most 1. Restore a factor \(2C\) in cut distance. Finally, if \(\xi\) bounds the difference of \emph{all} simple-graph densities, the upper bound is \(O((\log(1/\xi))^{-1/8})\) by choosing \(k^4\le\log_3(1/\xi)\). The lower construction scaled by \(1/2\) gives pairs with uniform density error at most \(2^{-k}\), but distance at least \(c/(2\sqrt k)\).
+
+The lower construction also defeats adaptive observations of maximum degree \(k\). Fix the random seed and an admissible terminal transcript. Its probability is the probability of the prescribed labeled pattern on the particular queried edges; inclusion--exclusion uses only graphs of maximum degree at most \(k\), so the probability is the same under both hypotheses. Repeated queries supply no new bit. This conclusion does not require the two hypotheses to be unknown to the tester.
+
+\section{Exact linear overlap exponent}
+Let \(p_n\) be the overlap of the full laws, and \(\lambda\) Lebesgue measure. For any probability \(\pi\) on the paired vertex space write \(\pi_i\) for its two marginals. Put
+\[
+ I(W,U)=\inf_{\pi}\max_i D(\pi_i\Vert\lambda),
+ \qquad
+ W(x,x')=U(y,y')\quad \pi^{\otimes2}\text{-a.e.},
+\]
+where the infimum is over measures satisfying the displayed identity and with absolutely continuous marginals; empty infima are \(+\infty\). Then \(\lim_n -\log p_n/n=I(W,U)\), with \(-\log0=+\infty\).
+
+For the upper limit, take a candidate of finite cost \(r\). Sample \(n\) independent pairs from \(\pi\) and use common edge uniforms. Almost surely the graphs agree. Restrict to the event that both log marginal likelihood ratios are at most \(n(r+\varepsilon)\). It has probability tending to one by the law of large numbers, since finite entropy makes each log density integrable under its own marginal (the negative part is bounded using \(-x\log x\le 1/e\) on \(0<x\le1\)). The resulting common sublaw multiplied by \(\exp(-n(r+\varepsilon))\) is dominated by both original graph laws, proving the upper limit.
+
+For the lower limit take a subsequence with \(-\log p_n/n\to r<\infty\). Condition a maximal coupling on equality and lift by the two posterior laws. Each original marginal experiment is dominated by \(1/p_n\) times its original law. The empirical pair law \(\pi_n\) has a distributionally converging further subsequence by compactness; write \(\Pi\) for its random limit. For fixed continuous \(f\), exponential Markov under the original independent vertex law and the domination imply
+\[
+ \Prb\!\left\{\int f\,d(\pi_n)_i-\log\int e^f\,d\lambda>r+\varepsilon\right\}\longrightarrow0.
+\]
+Using a countable uniformly dense family and the variational formula for entropy gives \(D(\Pi_i\Vert\lambda)\le r\) almost surely. Under either original experiment, for any fixed \(\varepsilon>0\), the normalized cut norm of the adjacency matrix minus its conditional expectation exceeds \(\varepsilon\) with probability at most \(2\cdot4^n \exp(-c\varepsilon^2n^2)\), by Hoeffding on all rectangles. This survives multiplication by \(1/p_n\). As the adjacency matrices agree, the difference kernel integrates against \(f(z)g(z')\,d\pi_n(z)d\pi_n(z')\) to a quantity converging to zero in probability for any bounded continuous \(f,g\), where \(z=(x,y)\). Here the bounded-test form of the cut estimate and the \(O(1/n)\) diagonal are harmless.
+
+To take the limit for a merely measurable kernel, the law of a uniform ordered distinct pair of indices on either side has entropy at most \(\log(1/p_n)/\lfloor n/2\rfloor\) against \(\lambda^2\): average the disjoint pairs of a uniform matching, using entropy superadditivity for disjoint marginals and convexity. On the limit side the entropy of \(\Pi_i^{\otimes2}\) is at most \(2r\). For any \(0\le h\le1\) and \(s>0\), the entropy variational inequality gives
+\[
+ \int h\,d\mu\le
+ \big[D(\mu\Vert\lambda^2)+\log(1+(e^s-1)\int h\,d\lambda^2)\big]/s.
+\]
+Therefore replacing either kernel by a continuous \([0,1]\)-valued \(L^1\) approximation costs uniformly vanishing expected error (choose \(s\) first). Weak convergence applies to continuous approximations; then a countable dense family of \(f,g\) enforces equality of the kernels under \(\Pi^{\otimes2}\) almost surely, because finite linear combinations of product functions are dense in the continuous functions of the paired-endpoint space. This proves \(I(W,U)\le r\). The formula concerns overlap of two laws; a one-kernel large-deviation principle describes a different observable.
+
+\section{Sparse preservation of the fixed-pair exponent}
+Suppose deterministic hosts \(H_n\) satisfy \(d_n\to\infty,\;\Delta(H_n)=O(d_n)\), and
+\[
+ \sup_{S,T}\left|\frac{\sum_{i\in S,j\in T}H_{ij}}{nd_n}
+                  -\frac{|S||T|}{n^2}\right|\longrightarrow0.
+\]
+Then for all fixed graphon pairs simultaneously, in the sense of a single deterministic host sequence, the observed overlap exponent \(\lim-\log p_{H_n}/n\) equals \(I(W,U)\). The same conclusion holds if the absolute-value condition is replaced by a uniform lower bound by a fixed positive multiple of the product term minus \(o(1)\).
+
+The upper limit follows from projection of full observations. For the lower limit repeat conditioning along a subsequence of finite exponent \(r\). Along with \(\pi_n\), pass to a distributional limit \((\Pi,\Theta)\) for the empirical finite edge measure
+\[
+ \Theta_n=(nd_n)^{-1}\sum_{i,j}H_{ij}
+       \delta_{((X_i,Y_i),(X_j,Y_j))}.
+\]
+The host condition gives \(\Theta=\Pi^{\otimes2}\), or \(\Theta\ge c\Pi^{\otimes2}\) under the lower-bound version. Test first nonnegative products using layer cake, then approximate general nonnegative continuous functions by nonnegative linear combinations of continuous products using finite partitions of unity on the two factors. The masked Bernoulli cut error is now normalized by \(nd_n\); its failure probability under either experiment is at most \(2\cdot4^n\exp(-c\varepsilon^2nd_n)\). This still vanishes after division by \(p_{H_n}\), and the two observed matrices agree after conditioning.
+
+For measurable kernel approximation, greedily color the host edges using at most \(2\Delta\) matchings. For each matching, on either side the sum of the entropies of its edge endpoint marginals against \(\lambda^2\) is bounded by \(\log(1/p_{H_n})\), by disjointness and entropy superadditivity. Thus the normalized sum over all directed edges is at most \(4\Delta\log(1/p_{H_n})/(nd_n)=O(1)\). The projection of the expected edge measure normalized by its deterministic total mass has bounded entropy by convexity; the mass is bounded below and above by the host assumptions. Entropy lower semicontinuity preserves the bound for the expected limiting measure, so continuous \(L^1\) approximations remove the measurable-kernel obstacle as before. The difference is therefore zero \(\Theta\)-almost everywhere, hence \(\Pi^{\otimes2}\)-almost everywhere. The same vertex entropy argument gives the desired lower limit.
+
+Such universal hosts of maximum degree at most \(k_n\) exist precisely when \(k_n\to\infty\); for an edge budget \(m_n\) instead, the criterion is \(m_n/n\to\infty\). Under either divergent budget choose \(d_n\to\infty\) with \(d_n\le\log n\) and \(d_n\le k_n/4\) or \(m_n/(2n)\), respectively. In \(G(n,d_n/n)\), Bernstein on the \(4^n\) rectangles gives cut discrepancy \(O(d_n^{-1/2})\) with probability tending to one (the omitted diagonal adds \(O(1/n)\)). Drop all edges incident to vertices of degree \(>2d_n\); expected deletion is \(O(nd_ne^{-c d_n})\) by the binomial size-bias identity and its tail. Also delete a selected edge from each cycle of length at most \(\lfloor \log n/(3\log(d_n+1))\rfloor\); the expected number of these cycles is at most \(n^{1/3}\). Choose an outcome where both deletions total \(o(nd_n)\) by Markov and where the cut estimate holds; it meets the budget, has girth tending to infinity and satisfies the host condition. Conversely, a linear query budget on a subsequence cannot preserve the infinite linear overlap exponent of two distinct interior constant graphons. Even for an adaptive tester querying distinct edges, its law is a projection of the corresponding independent Bernoulli sequence up to the budget (use a common independent seed for randomization). The all-zero string yields overlap \(\exp(-O(n))\). A bounded maximal degree likewise implies a linear budget.
+
+\section{Quadratic-scale oscillation}
+There exists a countable step \(\{0,1\}\)-valued graphon \(B\) such that, against the fair constant graphon, every \(W_a=a+(1-2a)B\), \(0\le a<1/2\), has normalized log-overlap with accumulation set
+\[
+ \operatorname{Clust}\left(\frac{-\log p_n(a)}{\binom n2}\right)=[0,c(a)],
+ \qquad \frac{-\log p_n(a)}{n}\longrightarrow\infty,
+\]
+where \(c(a)=\min_{u\in[0,1]}\max\{D(u\Vert a),D(u\Vert1/2)\}\) uses Bernoulli relative entropy. The property also holds on a residual set in the \(L^1\) space of symmetric binary graphons.
+
+Indeed, write \(r_m(a)\) for the overlap of \(m\) independent bits with parameters \(a\) and \(1/2\). Counting by the number of successes gives \(-\log r_m(a)/m\to c(a)\), via the usual binomial entropy bounds with multiplicative factor at most \(m+1\), and approximation of the minimizing frequency by multiples of \(1/m\). The endpoint \(a=0\) is direct and gives \(\log 2\). This convergence is uniform in \(a\in[0,1/2]\): the functions are each monotone in \(a\) by adding independent symmetric bit noise, and the limit is continuous (at 0 use boundedness of \(D(u\Vert a)\) to force minimizing \(u\to0\); at \(1/2\) test \(u=1/2\)). A finite mesh then proves uniform convergence.
+
+For any fixed latent sample, flipping the bits according to \(B\) changes its conditional law to the Bernoulli-\(a\) product without changing the fair law, hence \(p\ge r_m(a)\) by concavity of overlap in one law. For a \(T\)-step kernel the mixture has at most \(T^n\) terms, hence \(p\le T^nr_m(a)\) by subadditivity of \(x\mapsto\min(x,y)\). Both comparisons hold even for adaptive choice of \(m\) distinct edges on the \(n\) vertices: conditional on the latent types and the seed, the flip of each successive bit can be computed from the earlier bits, defining a bijection of answer strings that preserves the uniform law.
+
+For the construction choose integers \(b_{j+1}=b_j^{20}\) with large \(b_1\), disjoint blocks of masses \(e^{-b_j}\), and zero off the within-block squares. Within block \(j\), types are pairs of a uniform tag \(i\in[N_j]\), \(N_j=b_j^6\), and independent uniform \(N_j\)-bit string \(\sigma\). For tags \(i<i'\) use bit \(\sigma_{i'}\) from the lower-tag vertex, and for equal tags use zero. At \(n=b_j^2\) the probability all sampled vertices are in block \(j\) with distinct tags is \(e^{-nb_j}(1-o(1))\); conditional on this event all the edge bits are independent fair, because each bit used belongs to a distinct vertex-coordinate pair. Thus the normalized exponent is arbitrarily small along this subsequence. At \(n=b_j^8\), ignoring the later blocks changes the observed law by at most \(2n e^{-b_j^{20}}\) in total variation, and the truncated kernel has \(\log T=O(b_j^6)\). The upper bound on overlap therefore gives quadratic exponent tending to \(c(a)\). In fact both subsequences are uniform in \(a\) and in adaptive distinct queries with \(n^{19/10}\le m\le\binom n2\), using normalization by \(m\). For complete observation, \(p_n\ge p_{n+1}\ge2^{-n}p_n\): for the lower inequality each conditional new string has overlap at least \(2^{-n}\) against uniform even after the old graph's weights are replaced by their minimum. Thus adjacent normalized exponents differ by \(o(1)\), giving the full interval of accumulation points. The already proved linear exponent formula gives divergence since \(W_a\) never takes the value \(1/2\).
+
+For residuality, at any fixed \(n\) the overlap is \(L^1\)-continuous uniformly in \(a\), by common uniforms and the union bound on all possible edges. It is positive uniformly in \(a\) since it is at least \(2^{-m}\). Strict bounds within any prescribed error of the two endpoints for a fixed \(n\), simultaneously in \(a\), are open by compactness (and for adaptive observations there are just finitely many deterministic trees on fixed \(n\)). Arbitrarily late upper-end approximation is dense by finite binary step approximation and the bound \(T^nr_m(a)\). Arbitrarily late lower-end approximation is dense by modifying an arbitrarily small fixed-mass block with the tagged construction, taking sufficiently large \(n\) and sufficiently many tags; the cost of all points hitting that block is only exponential in \(n\). Both density assertions remain uniform for the indicated range of query counts. Baire's theorem on the complete binary \(L^1\) space gives the two endpoint subsequences; the adjacent-term argument for full observations gives the interval.
+
+\begin{thebibliography}{1}
+\bibitem{bclsv} C. Borgs, J. T. Chayes, L. Lov\'asz, V. T. S\'os and K. Vesztergombi, Convergent sequences of dense graphs I: Subgraph frequencies, metric properties and testing, \href{https://arxiv.org/abs/math/0702004}{arXiv:math/0702004}, Theorem 3.7(b).
+\end{thebibliography}
+\noindent AI tools used: ChatGPT.
+\end{document}
+

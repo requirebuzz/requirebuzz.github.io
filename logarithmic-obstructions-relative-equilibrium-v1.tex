@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}\newcommand{\EE}{\mathbb E}
+\title{Relative equilibrium states at the logarithmic variation threshold}
+\author{requirebuzz}
+\begin{document}\maketitle
+\begin{abstract}
+For a finite-alphabet subshift with fixed-length specification over an arbitrary ergodic subshift base, a continuous potential with fiberwise partial-sum oscillation at most \(\log n+c\log\log\log n+O(1)\), with \(c<1\), has a unique relative equilibrium state. Its conditional measures have full fiber support and it has the relative \(K\) property. Already on the two-symbol full shift no coefficient greater than \(1\) multiplying \(\log n\) gives a general uniqueness theorem.
+\end{abstract}
+
+\section{Statement}
+Let \(X\) be a nonempty two-sided subshift on a finite alphabet \(\mathcal A\). Assume each finite sequence of allowed words can be concatenated in \(X\) with bridges of a common fixed length \(b\). Let \(Y\) be a two-sided finite-alphabet subshift, \(\nu\) an ergodic invariant probability on \(Y\), and \(T\) the diagonal shift. For \(\varphi\in C(X\times Y,\mathbb R)\), put
+\[
+\begin{aligned}V_n&=\sup_{y,\ x_{[0,n)}=x'_{[0,n)}}|S_n\varphi(x,y)-S_n\varphi(x',y)|,\\
+P&=\max_{\mu:\,(\pi_Y)_*\mu=\nu}\bigl(h_\mu(T)-h_\nu(T)+\int\varphi\,d\mu\bigr),\end{aligned}
+\]
+where \(\mu\) is invariant and all logarithms are natural.
+\begin{theorem}
+If \(V_n\le\log n+c\log\log\log n+C\) for all sufficiently large \(n\), with \(0\le c<1\), then the maximizing measure is unique. Its disintegration over \(Y\) has support \(X\) for almost every environment, and its relative Pinsker factor is the base. For every \(\epsilon>0\) there is a potential on the two-symbol full shift with \(V_n\le(1+\epsilon)\log n+O(1)\) and at least two equilibrium states.
+\end{theorem}
+
+\section{Common cuts for two putative phases}
+Existence follows from compactness and upper semicontinuity of entropy. If uniqueness fails, ergodic decomposition and ergodicity of \(\nu\) give distinct ergodic maximizers \(\mu_+,\mu_-\). Write \(e_i=\int\varphi\,d\mu_i\), \(h_i=h_{\mu_i}-h_\nu\). An allowed joint cylinder with differing probabilities, followed by the ergodic theorem for its empirical frequency, gives a classifier \(f=\pm1\) depending on \(r\) forward symbols, with error at most \(1/100\) in each phase. In phase \(i\), a good cut is a time from which every forward sum of \(if\), and at which every backward sum ending just before the cut, is at least half its length. The maximal ergodic inequality applied in both directions to the error indicators gives the good-cut event \(A_i\) probability at least \(1-8/100\).
+
+Write \(a_i(y)=\mu_i(A_i\mid y)\), \(q(y)=\min(a_+(y),a_-(y))\), and \(\rho=\int q\,d\nu>0\). Independently thin the good cuts using mark probability \(t_i(y)=q(y)/a_i(y)\), set to zero at a zero denominator. This is a factor of the product of the ergodic original system and an independent Bernoulli shift, hence ergodic. Its law conditioned on a mark at zero is \(\pi_i\), with common environment law \(\eta=q\nu/\rho\). For the \(k\)-th subsequent marked cut let \(L\) be the elapsed time and \(W=x_{[0,L)}\). The induced map preserves \(\pi_i\), and the tower formula gives
+\[
+\EE_{\pi_i} L=k/\rho,\qquad \EE_{\pi_i}S_L\varphi=k e_i/\rho .
+\tag{1}
+\]
+It also gives the environment occupation measure \((k/\rho)\nu\) per word. Given these good cuts at \(0,L\), goodness of an intermediate cut is determined by the tests ending within \([0,L]\); tests extending outside follow by adding the good-cut inequalities at the endpoints. Thus \(W,y\) and \(r\) further fiber letters determine all eligible internal positions.
+
+\section{Conditional entropy of the words}
+For \(k\) independently randomized over finitely many choices, we claim
+\[
+H(W\mid y)\ge H(k)+(\EE k)h_i/\rho-r\log|\mathcal A|.
+\tag{2}
+\]
+Conditioned on the full original series, the independent thinning contributes relative entropy \(d_i\) per unit time, where \(d_i=\EE_{\mu_i}[1_{A_i}H_2(t_i(y))]\). For fixed \(k\), let \(U\) consist of \(W\) and marks in \((0,L]\). The \(U\) partition together with the corresponding environment word generates the \(k\)-th return map of the marked system. It has finite entropy, since the words have finite expected length. Abramov's formula gives entropy rate \(k(h_{\mu_i}+d_i)/\rho\).
+
+To subtract the base rate, concatenate \(j\) consecutive return words of total length \(D_j\), and first reveal \(y_{[-m,D_j+m)}\) for fixed \(m\). Revealing the \(U\) words successively identifies each start from previous lengths and gives an entropy upper bound
+\[
+H(y_{[-m,D_j+m)})+jH(U\mid y_{[-m,m)}).
+\]
+The first term divided by \(j\) has limsup at most \(kh_\nu/\rho\). Indeed, \(D_j/j\to k/\rho\) with uniform integrability by the induced ergodic theorem and domination of the averages by the uniformly integrable family of averages of identically distributed integrable return lengths. Also \(H(D_j)=O(\log(j+1))\), using the maximum entropy of a nonnegative integer of given mean. For length-conditioned names, use as reference the half-and-half mixture of the stationary base cylinder law and the uniform law on all words of that length. Its negative log-probability is bounded by a constant times length plus a constant, and by Shannon--McMillan--Breiman under \(\eta\ll\nu\) its asymptotic upper rate is at most \(h_\nu\), including along the random lengths. Divide by \(j\) and use uniform integrability. Taking \(j\to\infty\) then \(m\to\infty\) proves \(H(U\mid y,k)\ge k(h_i+d_i)/\rho\). Since the marks in \(U\) encode \(k\), randomizing \(k\) adds \(H(k)\).
+
+To remove the marks, give the auxiliary \(r\) letters and use the reference product of Bernoulli mark probabilities on the now known eligible positions. Its average negative log-probability is \((\EE k)d_i/\rho\) by the tower formula applied at positions \(1,\ldots,L\), including the marked endpoint. The reference space may assign mass to other mark sequences, but it is a probability, so cross entropy still bounds the actual conditional entropy. Degenerate mark probabilities cause no cost on realized outcomes. Paying at most \(r\log|\mathcal A|\) for the additional letters proves (2).
+
+\section{Random lengths and recovery of boundaries}
+Under \(\pi_i\), the first return length \(T_i\) is integrable, hence \(\sum_s 2^s \sum_i\pi_i(T_i\ge2^s)<\infty\). Along infinitely many \(s\), the summand is at most \(1/s\). Fix such \(s\), set \(N=4\cdot2^s\), \(R=\sqrt{s}\), \(m=\lfloor N/3\rfloor\), and choose \(k\in[N,\lfloor RN\rfloor]\) with probability \(1/(kJ)\), \(J=\sum_{N\le k\le RN}1/k\). Call a word bad if any length-\(m\) interval of test positions inside it has negative \(if\)-sum. Use its original continuation for the tests reading beyond the end. Any marked position inside the interval (including an endpoint) would split it into a backward and forward portion and force its sum positive. Thus a bad interval requires a return gap of length at least \(2^s\). Using invariance of the return map, the union bound gives \(p_i=\Pr(\text{bad})\le RN\pi_i(T_i\ge2^s)\le4/\sqrt{s}\).
+
+Generate alternating phase words. From the current full environment use the corresponding \(\pi_i\)-conditional law and a fresh draw of \(k\), and advance the environment by \(L\). Each starting environment still has law \(\eta\), by invariance under each induced power. Replace the final \(b\) letters of each word by a legal bridge; the fixed-length hypothesis supplies all bridges at once. Select the bridges deterministically among the finitely many possibilities.
+
+Given current true start, output and full environment, send the bad flag and, for a bad word only, the integer \(\lfloor L/N\rfloor\). Among locally compatible current and next words, choose the minimum candidate current length \(L'\), restricting to the supplied integer interval when necessary. Compatibility requires agreement with all unchanged output coordinates and the two-sided cut sign inequalities for each candidate on its local original words and auxiliary continuation. The true pair is compatible, so \(d=L-L'\ge0\). If \(d\le N\), the last \(d\) test positions of the true word and first \(d\) positions of the candidate's opposite-phase word use the same constant-sign convention with opposite mandated sums of magnitude at least \(d/2\); the two calculations agree except at no more than \(2(b+r)\) positions near the two final seams. Thus \(d\le4(b+r)\). If \(d>N\) and the word is good, the first \(m\) positions of the candidate opposite-phase word are strictly inside the unchanged true word, with at least \(b+r\) positions to spare at each relevant end for large \(s\). They force a negative sum in the true phase, a contradiction. For a bad word \(d\ge N\) is forbidden by the supplied interval. Therefore \(d\) is specified with bounded entropy. For a finite concatenation, total length gives the length of the last word. Send its lost original letters, as for the other words, at bounded cost. The flag and interval have entropy at most
+\[
+H_2(p_i)+p_i\log\bigl(e(1+R/(\rho p_i))\bigr)=o(1),
+\]
+by (1) and the maximum entropy bound for a nonnegative integer applied conditional on a bad word. Zero-probability flags are omitted. The recovery cost is at most \(C_1+o(1)\) per word, independently of \(s\). Local compatibility is sufficient: the proof uses only cut inequalities, not candidate likelihood or measurability of the true induced law as a function of the output; the minimum is over integer lengths with a finite admissibility test using the displayed inequalities on the relevant finite portions.
+
+\section{Entropy and pressure comparison}
+For \(j\) generated words denote the concatenated output by \(Q\), length \(D\), and extend it to a point \(x'\) of \(X\), choosing an extension for each finite word. Put \(\lambda_j=(\EE D)^{-1}\EE\sum_{t<D}\delta_{T^t(x',y)}\). Its environment marginal is exactly \(\nu\) by the per-word occupation formula. Weak cluster points are invariant, since the one-step endpoint error is at most \(2/(\EE D)\) on tests bounded by one. Conditional on length and initial \(y\), use the entropy chain rule for the output. At time \(t\ge m_0\) retain only the last \(m_0\) output letters and the environment window \([t-m_0,t+m_0]\) as conditions, and retain \(D>t\) when defining each law. Conditional entropy is concave under the ensuing occupation average; the times \(t<m_0\) cost at most \(m_0\log|\mathcal A|\). Therefore
+\[
+H(Q\mid y)\le H(D)+m_0\log|\mathcal A|
++(\EE D)H_{\lambda_j}(x_0\mid x_{[-m_0,0)},y_{[-m_0,m_0]}).
+\]
+The first term is \(O(\log(1+\EE D))\). Take a subsequence for the upper limit and for a weak limit of \(\lambda_j\), use continuity for the finite cylinder partitions, then let \(m_0\to\infty\). The limiting conditional entropy is the relative entropy rate, by the generator formula for the full environment. Since potential averages are integrals against \(\lambda_j\), we obtain
+\[
+\limsup_{j\to\infty}
+\frac{H(Q\mid y)+\EE S_D\varphi(x',y)}{\EE D}\le P.
+\tag{3}
+\]
+No stopping-time assumption on \(D\) has been made.
+
+Since the starting environment of each word is determined by the original preceding words and the initial environment, the chain rule sums (2). Subtract boundary decoding costs for output entropy. Each word loses at most \(V_{L-b}+2b\|\varphi\|_\infty\) in potential, since its original and output realizations share the unchanged prefix and use the identical environment. By (1) and \(e_i+h_i=P\), the expected excess above \(P\EE L\) is at least
+\[
+H(k)-\EE V_{L-b}-C_2-o(1).
+\]
+We have \(H(k)=\EE\log k+\log J\) and \(\EE[\log L\mid k]\le\log(k/\rho)\). Jensen's inequality applies also to the triple logarithm at these sufficiently large word lengths, on which it is increasing and concave. Thus
+\[
+H(k)-\EE V_{L-b}\ge \log J-c\log\log\log(RN/\rho)-O(1)
+=(1-c)\log\log s-O(1).
+\]
+Fix large \(s\) making the excess positive, and then send \(j\to\infty\). The mean length per word is finite and fixed, so this contradicts (3).
+
+\section{Full support and the relative Pinsker factor}
+Suppose an allowed word \(u\) has conditional probability zero for environments in a positive-measure set \(E\). Begin at the base law \(\nu(\cdot\mid E)\), and use the \(k\)-th return of the environment to \(E\), with \(k\) independent in a finite interval \([N,M]\) and \(N>|u|+2b\). Now \(L\) is determined by \(y,k\) and \(k\) by \(y,L\). The return entropy bound (2) with deterministic marks \(1_E(y)\), no auxiliary letters and no marking entropy, gives \(H(W\mid y)\ge H(k)+h_\mu(T\mid Y)\EE L\). At every output word start insert \(u\) followed by a bridge of length \(b\), retain the original central segment, and replace the final \(b\) symbols by the next bridge. For all discrete shifts at once, the original sequence has no occurrence of \(u\) starting in \(E\), almost surely. Starting the search from \(|u|+b\) after the true start, the first occurrence of \(u\) beginning at an environment in \(E\) is therefore at the next true start or within \(b+|u|\) preceding symbols; within the unchanged segment an occurrence wholly contained there is impossible. This gives bounded decoding cost per word. Potential loss is bounded by the oscillation of the retained segment plus a constant. Let \(D_0\) be an increasing concave extension of the oscillation upper bound, enlarged on bounded arguments. Then \(\EE[V_{L-|u|-2b}\mid k]\le D_0(k/\nu(E))\). Choose probabilities proportional to \(\exp(-D_0(k/\nu(E)))\) on \([N,M]\). The entropy minus this averaged loss is the log of the normalizing sum, which tends to infinity: for the asserted bound the summands are of order \(1/[k(\log\log k)^c]\). For large fixed \(M\), (3) is contradicted by positive excess per word. The countable cylinders thus all have positive conditional mass almost surely.
+
+If a strictly larger intermediate factor has zero relative entropy, code the orbit of a base-nonmeasurable factor event by a binary series \(z\). The law of \((y,z)\) is an ergodic finite-alphabet shift law of entropy \(h_\nu\); take its closed topological support as the enlarged base. The original coupling of \(x\) with \(z\), and the coupling in which they are conditionally independent given \(y\), are distinct, as the original \(z\) is measurable from \((x,y)\) and is not measurable from \(y\). Both attain the enlarged relative pressure for the potential ignoring \(z\): any competitor's entropy equals that of its \((x,y)\) projection by the entropy addition formula and vanishing entropy rate of \(z\) relative to \(y\). The fiberwise oscillation bound is unchanged. Relative uniqueness for the enlarged base, already proved, excludes such a factor.
+
+\section{Sharp leading coefficient}
+Let \(D_0(0)=0\), and take \(D_0\) increasing and concave on the nonnegative integers, with increments tending to zero and \(\sum_{n\ge1}e^{-D_0(n)}\le1\). On the two-symbol full shift, if the current forward constant run has length \(t<\infty\), set \(\varphi(x)=-[D_0(t)-D_0(t-1)]\); if the run never ends, set \(\varphi(x)=0\). This is continuous. In an \(n\)-word, the complete runs contribute fixed amounts \(-D_0(\ell)\). For its final observed run of length \(\ell\le n\), the possible sum ranges from \(-D_0(\ell)\) to \(0\), by concavity and the two possibilities of immediate termination and infinite continuation. The constant word shows \(V_n=D_0(n)\). The sum over cylinders weighted by their maximal exponential Birkhoff sum is at most \(2n\): the initial letter gives a factor two and the sum over lengths of \(k\) complete runs, ignoring the constraint that they fit, is at most \((\sum_{\ell\ge1}e^{-D_0(\ell)})^k\le1\), for \(0\le k<n\); the nonempty terminal run is determined by the remaining length. Therefore the pressure is zero (the two fixed points give the opposite bound) and both fixed-point measures maximize it. Taking \(D_0(n)=(1+\epsilon)\log(n+1)+C\) for \(n\ge1\), with \(C\) sufficiently large, proves the leading coefficient sharp. The same construction also gives examples at \(\log n+(1+\epsilon)\log\log n+O(1)\), by taking \(D_0(n)=\log(n+e)+(1+\epsilon)\log\log(n+e)+C\) for \(n\ge1\). No claim is made to close the gap between the iterated-logarithm correction scales. The counterexample is a double-Hofbauer-type mechanism.
+
+\paragraph{Related work.} R. Pavlov, \emph{On controlled specification and uniqueness of the equilibrium state in expansive systems}, \href{https://arxiv.org/abs/1702.02870}{arXiv:1702.02870}, treats sublogarithmic bounds under weakened specification assumptions (Theorems 1.2--1.3). Its Remark 1.13 discusses improvement to coefficient below \(1/6\) by inspecting the arguments and asks for the sharp transition coefficient between \(1/6\) and \(1\); its Theorem 1.9 already gives the failure above \(1\) through a double-Hofbauer construction. The construction given here is included for completeness rather than claimed as new. Our stronger fixed-length bridge hypothesis is used to retain the logarithmic coefficient and to coordinate the two families of cuts over one environment. Induced entropy and pointwise information are used in the standard forms of the Abramov formula, Kac's tower formula and the Shannon--McMillan--Breiman theorem.
+
+\paragraph{}AI tools used: ChatGPT.
+\end{document}

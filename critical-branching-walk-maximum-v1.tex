@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\usepackage[margin=1.04in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}
+\title{A weighted-tail characterization for the maximum of a critical branching random walk}
+\author{requirebuzz}
+\begin{document}\maketitle
+\begin{abstract}
+We characterize regular variation of the rightmost position in a critical branching random walk with general dependence between offspring number and sibling displacements. The criterion is expressed through a tilted family tail and requires only a centered finite-variance displacement intensity. In the finite offspring-variance case it yields an explicit equivalence for a positive inverse-square limit. For heavy-tailed offspring we construct two models having identical offspring, displacement-intensity and family-maximum marginals but different extremal constants.
+\end{abstract}
+
+\section{Model and main theorem}
+At every vertex independently sample \((N,X_1,\ldots,X_N,B)\), with \(N\) critical and nondegenerate, and with finite \(B\ge\max(0,X_1,\ldots,X_N)\). Labels are sums of edge displacements from the root; \(\mathcal M\) is the maximum over vertices of their label plus \(B\). Taking \(B=\max(0,X_1,\ldots,X_N)\) recovers the ordinary maximum. Set \(\mu=\EE\sum_i\delta_{X_i}\), a centered probability measure of variance \(0<\eta^2<\infty\), and \(G(t)=\EE[(1-t)^N-1+Nt]\). Assume \(G\) is regularly varying at zero with index \(1<\alpha\le2\). No lattice or higher offspring moments are assumed.
+
+\begin{theorem}
+For a positive measurable \(v\) regularly varying at infinity with index \(-\beta<0\), let \(b=\eta^2\beta(\beta+1)/2\). Then \(u(x):=\PP(\mathcal M\ge x)\sim v(x)\) if and only if
+\[
+\EE[(1-v(x))^N;B\ge x]=G(v(x))-b\,v(x)/x^2+o(G(v(x))).\tag{1}
+\]
+In particular, if \(N\) has finite variance \(\sigma^2>0\), for each \(K>0\),
+\[
+x^2u(x)\longrightarrow K
+\quad\Longleftrightarrow\quad
+x^4\PP(B\ge x)\longrightarrow \tfrac12\sigma^2K^2-3\eta^2K\ge0.
+\]
+\end{theorem}
+
+\section{Local recursion}
+Critical extinction implies \(u(x)\to0\). Extend trial functions by \(1\) on \(x\le0\). For \(x>0\) the independent subtrees give \(u=Tu\), where
+\[
+Tf(x)=1-\EE[1_{\{B<x\}}\prod_i(1-f(x-X_i))].
+\]
+Write \(a=v(r)\), \(q=G(a)\), \(d=a/r^2\), \(H=q+d\), and let \(x=ry\) with \(y\) in any fixed positive compact interval. We use \(f=u\) under \(u\sim v\), or a smooth \(f\sim c v\) for fixed \(c>0\), with \(0<f\le1\). For \(N\ge2\), the term \((1-a)^N-1+Na\) is comparable to \(\min((Na)^2,Na)\), by the second-order integral formula for \(Na\le1\) and the linear term for \(Na\ge2\); on the remaining compact range use monotonicity, or the same integral formula with a shorter interval. The \(N=1\) contribution \(a^2\) to the bound is \(O(q)\), since \(\PP(N\ge2)>0\). In particular
+\[
+\EE[N\min(Na,1)]\le Cq/a,\qquad
+\PP(N>A/a)\le Cq/A\quad(A\ge1).
+\tag{2}
+\]
+
+For small fixed \(\delta>0\), put \(t=f(x)\) and \(w_i=f(x-X_i)\) if \(|X_i|\le\delta r\), and \(w_i=t\) otherwise. Uniform convergence for regular variation gives \(|w_i-t|\le C(\delta+o(1))a\). Telescoping the product and replacing each remaining product by \(1\), with error at most \(\min(CNa,1)\), yields
+\[
+\begin{aligned}1-\EE\prod_i(1-w_i)-f(x)&
+=-G(f(x))+ I_f(x)+O((\delta+o(1))q),
+\\
+I_f(x)&=\int_{|z|\le\delta r}(f(x-z)-f(x))\,\mu(dz).\end{aligned}
+\tag{3}
+\]
+For comparisons choose smooth \(f\sim cv\) with
+\(xf'(x)/f(x)\to-\beta\), \(x^2f''(x)/f(x)\to\beta(\beta+1)\). Such approximations follow by convolving \(v(e^s)\) against a smooth compactly supported kernel in \(s\), normalized to preserve \(e^{-\beta s}\); move derivatives onto the kernel and use uniform convergence for regular variation. Extend \(f\) positively on bounded positive intervals. Taylor expansion gives \(I_f(x)=bf(x)/x^2+O(\delta d)+o(d)\): the missing linear term is negligible by \(\int_{|z|>\delta r}|z|\mu(dz)=o(1/r)\), and the asymptotic for \(f''\) is uniform on the required compact scaled interval. For nonsmooth \(u\sim v\), test (3) against \(\psi\in C_c^\infty(0,\infty)\), move translations onto \(\psi\), and expand \(\psi(y+z/r)-\psi(y)\). This gives \((d\eta^2/2)\int y^{-\beta}\psi''(y)dy+O(\delta d)+o(d)\), which by integration by parts is the same diffusion term weakly.
+
+\section{Large displacements and the weighting}
+Restoring the killing event \(B\ge x\) adds \(\EE[\prod_i(1-w_i);B\ge x]\). On \(B<x\), restoring the untruncated factors may cause a negative error of at most \(Ca\mu(|z|>\delta r)=o(d)\), since replacing a large-step factor argument \(t\) by a smaller value can reduce \(1-\prod_i(1-w_i)\) by at most \(t\) per factor. The positive error on \(B<x-\epsilon r\) is at most \(C_\epsilon a\mu(|z|>\delta r)=o(d)\), because \(x-X_i\ge\epsilon r\) and regular variation implies \(f(x-X_i)\le C_\epsilon a\) uniformly there (Potter's bound at infinity). The remaining positive error is bounded by \(\PP(x-\epsilon r\le B<x)\).
+
+Under \(u\sim v\), the added killing contribution is at least \(c_0[\PP(B\ge x)-\PP(N>1/a)]\), uniformly on any compact \(y\)-interval, by bounding the truncated product below on \(N\le1/a\). Integrating the recursion over a nonnegative unit-mass test function supported in \((0,1)\), dropping the nonnegative restoration error, and using (2)--(3) gives \(\PP(B\ge r)=O(H)\). Under the alternative assumption (1), nonnegativity gives \(d=O(q)\), and restricting its left side to \(N\le1/a\) gives \(\PP(B\ge r)=O(q)\). By regular variation these respective bounds hold uniformly on compact scaled intervals. In either case
+\[
+a\EE[N;B\ge x]\le \PP(B\ge x)+a\EE[N;Na>1]=O(H)
+\]
+by (2). Thus the killing contribution can be replaced by \(S_{f(x)}(x):=\EE[(1-f(x))^N;B\ge x]\), up to \(O((\delta+o(1))H)\).
+
+For necessity, integration of the remaining strip against a fixed test function costs \(O(\epsilon H)\) by Fubini and the uniform tail bound on its support enlarged by \(\epsilon\). For sufficiency, use (1) at \(x-\epsilon r\) and \(x\) and compare weights by the last expectation bound; the weighted strip cost is \(O((\epsilon+o(1))q)\). On \(Na\le A\) those weights are bounded below by \(e^{-C A}\), so the unweighted strip costs at most \(e^{CA}O((\epsilon+o(1))q)+O(q/A)\). In both cases take \(r\to\infty\) with \(\delta,\epsilon,A\) fixed, then \(\epsilon\downarrow0\), \(\delta\downarrow0\), and finally \(A\uparrow\infty\). Thus the total errors are \(o(H)\) against tests in the necessity argument and \(o(q)\) pointwise with \(r=x\) for sufficiency.
+
+\section{Proof of the criterion and the finite-variance formula}
+For necessity, the same weight bound lets us replace \(u(ry)\) by \(v(ry)\) in the weighted tail, and regular variation justifies the analogous replacement in \(G\). The equation now gives
+\[
+\int\psi(y)\{S_{v(ry)}(ry)-G(v(ry))+b v(ry)/(ry)^2\}\,dy=o(H).
+\]
+For \(1\le y\le1+\epsilon\), event containment gives \(S_{v(ry)}(ry)\le S_a(r)+O((\epsilon+o(1))H)\), after matching the weights using \(a\EE[N;B\ge x]=O(H)\). For \(1-\epsilon\le y\le1\) the reverse inequality holds to the same precision. Unit-mass tests supported immediately to either side of \(1\), followed by \(\epsilon\downarrow0\), give \(S_a(r)=q-bd+o(H)\). Nonnegativity forces \(d=O(q)\), proving (1).
+
+For sufficiency, the pointwise expansion is \(Tf-f=-G(f)+bf/x^2+S_f(x)+o(q)\), with \(r=x\). If \(f\sim cv,\ c>1\), eventually \(S_f\le S_v\); by (1),
+\[
+Tf-f\le(1-c^\alpha)q+(c-1)bd+o(q)\le(c-c^\alpha)q+o(q)<0.
+\]
+The inequalities reverse for \(0<c<1\). For an upper comparison translate \(f\) to \(f(x-A)\), extended by \(1\) where \(x\le A\). The expansion is valid for \(x>A+R\) with fixed \(R\), and replacing \(B<x-A\) by \(B<x\) only decreases the output of \(T\). For \(x\le A+R\) choose \(A\) sufficiently large that \(u\le f(\cdot-A)\), using extinction and the positive infimum of the comparison on \([0,R]\) (choose its bounded extension with that property). For a lower comparison use \(f(x+A)\) on \(x>0\), extended by \(1\) on \(x\le0\), with \(A>R\). Replacing \(B<x+A\) by \(B<x\), and raising the shifted function at nonpositive arguments to \(1\), can only increase \(T\). These inequalities can be iterated until a boundary or \(m\) generations, with residual at most \(\PP(Z_m>0)\to0\), by coupling with the same finite branching tree. Fixed translations preserve the asymptotic comparison. Taking \(c\to1\) proves \(u\sim v\).
+
+For finite offspring variance \(G(a)\sim \sigma^2a^2/2\). In the necessary direction the weighted bound proved above gives \(\PP(B\ge x)=O(x^{-4})\) for \(v(x)=Kx^{-2}\); in the sufficient direction that bound is part of the assumption. In either case the difference between bare and weighted tails is at most \(v(x)\EE[N;B\ge x]=o(x^{-4})\), by Cauchy--Schwarz, \(\EE[N^2;B\ge x]\to0\), and finiteness of \(B\). Substitution in (1) gives the stated equivalence.
+
+\section{Equal marginals, unequal asymptotic constants}
+Fix \(1<\alpha<2\), \(\beta=2/(\alpha-1)\), and let \(\PP(N=k)=c k^{-1-\alpha}\) for \(k\ge1\), with \(c=1/\zeta(\alpha)\), and remaining mass at zero. Given \(N>0\), one uniformly selected child takes a jump \(\pm W^{1/\beta}\) with an independent fair sign. Others take zero jumps. In Model I set \(W=N\); in Model II draw \(W\) independently of \(N\) under \(N>0\), with the law of \(N\mid N>0\). In both take the ordinary family maximum for \(B\). The offspring, displacement-intensity and \(B\) marginals agree, and \(\eta^2=\EE N^{\alpha-1}\). The Riemann sum for \(G(t)/t^\alpha\) converges to \(\kappa=c\Gamma(-\alpha)\), using the kernel \(e^{-z}-1+z\). At \(v(x)=Kx^{-\beta}\) we have \(x^{\alpha\beta} G(v(x))\to\kappa K^\alpha\) and \(x^{\alpha\beta}b v(x)/x^2=bK\). By a Riemann sum or independence, respectively, the weighted tail rescaled by \(x^{\alpha\beta}\) tends to
+\[
+\begin{cases}
+\frac c2\int_1^\infty e^{-Kz} z^{-1-\alpha}\,dz &\text{Model I},\\
+c/(2\alpha)&\text{Model II}.
+\end{cases}
+\]
+For each model the equation equating this quantity with \(\kappa K^\alpha-bK\) has exactly one positive solution: the latter function increases strictly beyond its positive zero and tends to infinity, whereas the former is positive, bounded and nonincreasing. The Model I right hand side is strictly smaller for positive \(K\), so \(K_{\mathrm I}<K_{\mathrm {II}}\). Equation (1) then gives the two different limits.
+
+\paragraph{Related work.} S. P. Lalley and Y. Shao, \emph{On the maximal displacement of a critical branching random walk}, \href{https://arxiv.org/abs/1212.2933}{arXiv:1212.2933}, prove the inverse-square asymptotic with its diffusive constant for independent jumps and offspring under stronger moment assumptions. The present characterization includes an explicit contribution from extreme families and allows its dependence on the offspring count.
+
+\paragraph{}AI tools used: ChatGPT.
+\end{document}

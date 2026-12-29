@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Logarithmic costs of edge coverage and a characterization of expected traversal networks}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the edge-multiplicity lower bounds that a transient birth-and-death chain can attain simultaneously with positive probability. For a ray whose edges are replaced by parallel paths of length two, we give the exact additional logarithmic cost of covering all edges. The obstruction also yields a recurrent, one-ended graph of bounded degree on which no transient time-homogeneous walk can cover all edges with positive probability. In a different direction, we characterize the weighted networks that can arise as the undirected expected traversal counts of a transient irreducible chain, and show that every realizable network has a reversible realization.
+\end{abstract}
+
+Throughout, a chain takes nearest-neighbor steps on its graph. Edge coverage means that the walk crosses every edge with positive probability. Write $G(x)$ for the expected number of visits from the root $o$, and count undirected edges once in electrical energies.
+
+\begin{lemma}
+For a time-homogeneous chain with finite $G$ at every reachable vertex, the network $c_{xy}=G(x)P(x,y)+G(y)P(y,x)$ is recurrent on its reachable vertex set.
+\end{lemma}
+\begin{proof}
+Put $p_j=\delta_oP^j$, $h_N=\sum_{j\le N}p_j/G$, and restrict to reachable vertices. Then $0\le h_N\uparrow1$, $h_N\in\ell^2(G)$, $GP=G-\delta_o$, and $(Gh_N)P=Gh_N-\delta_o+p_{N+1}$. Expanding the energy gives
+\[
+ \mathcal E_c(h_N)=2h_N(o)-h_N(o)^2-2\sum_xp_{N+1}(x)h_N(x)\le1.
+\]
+Thus the gradients tend weakly to zero in the edge energy space, since they tend pointwise to zero and are uniformly bounded. Finite convex combinations of tails have energy tending to zero by weak-to-strong convexification. Approximate each combination by finitely supported functions in $\ell^2(G)$; the estimate $\mathcal E_c(f)\le4\sum_xG(x)f(x)^2$ preserves the approximations in energy. The root values tend to one, proving zero capacity.
+\end{proof}
+
+\section{The ray and connected layers}
+\begin{theorem}
+For prescribed integers $g_i\ge1$ on the edges of a ray, a transient birth-and-death chain crosses each edge at least $g_i$ times with positive probability if and only if $\sum_i g_i^{-1}=\infty$. In the sufficient direction the number of crossings in each direction divided by $g_i$ can be made to tend to infinity almost surely.
+\end{theorem}
+\begin{proof}
+If the simultaneous event has probability $p>0$, the expected network has conductances at least $pg_i$; recurrence and the series formula for resistance give necessity. For the converse choose a permutation numbering $j(i)$ such that $g_i'=\max(g_i,\log(2+j(i)))$ still has divergent reciprocal sum. If there are infinitely many bounded $g_i$, assign those indices a positive density of numbering positions. Otherwise use ascending order of $g_i$; whenever $g_i<\log(2+j(i))$ at infinitely many indices in that order, the first $j(i)$ adjusted terms are all bounded above by $\log(2+j(i))$. The other case changes only a finite initial part.
+
+In ray order form successive blocks with reciprocal sum first exceeding $A_k=e^{k^3}$ and set the symmetric jump rate on edge $i$ in block $k$ to $b_i=2^kA_kg_i'$. The total resistance is finite, with each block resistance comparable to $2^{-k}$. Fix block $k$ and stop at the end of block $k+1$. If $L_i$ is continuous-time occupation and $t_i$ the sum of edge resistances from $i$ to the stopping vertex, the joint occupation law is $(|W_{t_i}|^2/2)_i$, where $W$ is planar Brownian motion. For completeness, with $D$ the Dirichlet conductance matrix and $\Lambda$ the diagonal Laplace variables, first-step decomposition gives the leftmost entry of $(D+\Lambda)^{-1}b_{\mathrm{last}}e_{\mathrm{last}}$. The tridiagonal cofactor equals the product of all edge rates, also $\det D$. Moreover $D^{-1}_{ij}=\min(t_i,t_j)$ by multiplication, so the transform is $\det(I+D^{-1}\Lambda)^{-1}$, the Gaussian transform just stated. All vertices of block $k$, including its endpoints, have $t_i\asymp 2^{-k}$. Brownian scaling and the logarithmic hitting probability in an annulus give probability $O((1+\log k)/k^2)$ that any occupation there is below $s_k=2^{-k}e^{-k^2}$: after scaling, stop at radius $k$, whose crossing probability before the fixed final time is $O(k^{-2})$, and bound the chance of hitting radius $\sqrt{2}e^{-k^2/2}$ by the logarithmic potential. The Gaussian starting point at the fixed first positive time has finite expected negative logarithm.
+
+Per directed edge emanating from $i$, the departures driven by its exponential clock form a Poisson process of rate $b_i$ in the local time at $i$ (resume the same local clock after each return). Thus the chance of an anomalously small count together with occupation at least $s_k$ is bounded by a Poisson lower-tail bound at the deterministic clock time $s_k/2$. Its mean is $A_ke^{-k^2}g_i'/2$, so failure to attain a diverging multiple of $g_i'$ costs at most $e^{-c A_k e^{-k^2}g_i'}$. These errors sum over the ray by the numbering lower bound. Both families of failure events are summable, so only finitely many edges can fall short almost surely. There is a deterministic finite initial segment such that all requirements outside it hold on a positive-probability event. Prefix a finite excursion starting and ending at $o$ that satisfies the remaining requirements, and use the Markov property.
+\end{proof}
+
+\begin{theorem}
+Suppose a graph consists of finite connected layers, with edges only within a layer or between consecutive layers. Let $w_i\ge1$ denote the number of edges in consecutive cut $i$. A sufficient condition for reversible transient coverage is a permutation numbering $j(i)$ with
+\[
+ \sum_i \frac1{w_i\log(2+j(i))}=\infty. \tag{1}
+\]
+\end{theorem}
+\begin{proof}
+The sum still diverges if the logarithm is replaced by $\log((2+j(i))(2+w_i))$: the terms with $w_i>(2+j(i))^2$ have finite sum, and the new denominator on the others is at most a constant multiple of the old one. Apply the ray theorem with prescribed counts the ceiling of $w_i\log((2+j(i))(2+w_i))$, producing rates $b_i$. Give each interlayer edge weight $b_i/w_i$. In the ideal layer chain, the layer paths have the ray law and, given the layer path, the connecting edges are independent uniforms within their respective cuts. Eventually each direction of each cut gets at least $4w_i\log((2+j(i))(2+w_i))$ trials almost surely. The probability that this threshold is met and an edge is missed is at most $2w_i((2+j(i))(2+w_i))^{-4}$, summable.
+
+Give every intralayer edge in layer $i$ the same large conductance $T_i$. The distribution of the exit edge approaches the ideal distribution uniformly in the entrance vertex: the probability vector for exiting by edge $e$ satisfies $(T_iD_i+\operatorname{diag}q)f=c_e1_z$, with internal unit Laplacian $D_i$, exit weights $q$, and $z$ the inner end of $e$. Every subsequential bounded limit is constant by connectedness, and summing the equation gives its ideal value. Moreover the probability of covering all intralayer edges during the visit tends uniformly to one, by finite-time convergence to the finite connected internal walk and then taking a long fixed time. In a single-vertex layer this claim is vacuous. Choose the $T_i$ so the sum of both errors weighted by the transient ideal chain's finite expected number of visits to each layer is less than $1/2$. A maximal exit-edge coupling up to the first failure, with a union bound also for the internal coverage events, gives positive probability of permanent agreement and full internal coverage. Consequently the irreducible conductance chain is transient, since on this event each vertex is visited only finitely often. On a positive-probability event the remaining uncovered edges belong to a deterministic finite set, by the ideal coverage result. A finite excursion prefixed at the root supplies those edges.
+\end{proof}
+
+\section{Parallel paths and a bounded-degree obstruction}
+\begin{theorem}
+On a ray whose edge $i$ is replaced by $w_i$ internally disjoint paths of length two, condition \emph{(1)} is necessary and sufficient. There is also a one-ended recurrent graph of bounded degree on which no transient chain achieves edge coverage.
+\end{theorem}
+\begin{proof}
+For sufficiency give both edges of every path in bundle $i$ conductance $2b_i/w_i$, with the rates from the preceding theorem. The trace on the original vertices has the corresponding ray jump chain: the effective conductance in each direction is $b_i$, and the successful crossing path is uniform within the bundle conditional on the successive original vertices (self-returns can be ignored). The same summable occupancy estimate proves eventual coverage, and a finite prefix gives full coverage with positive probability.
+
+For necessity prove an estimate on any locally finite graph with specified edges replaced by such bundles, $w_i\ge5$. Let $q_i$ be the effective conductance of the bundle in the expected network, and let $p>0$ be the full-coverage probability. We claim
+\[
+       \#\{i:q_i/w_i\le T\}\le C_p e^{C_pT}. \tag{2}
+\]
+If the starting point is internal, discard its bundle from this estimate. Expose the sequence of original vertices and, for each step, the chosen bundle but not the path; retain self-returns. Given this information, the path choices are independent: sample the destination and bundle first and then sample the path with its conditional distribution, using a fresh independent random variable. Each bundle has four possible ordered pairs of original endpoints, allowing returns. For each pair exclude the at most one path chosen with conditional probability exceeding $1/2$. Among the remaining at least $w_i/5$ paths, the smaller expected count of one of the two edges is at most twice the path's series conductance. Thus some edge has expected count at most $10q_i/w_i$ and per-trial hit probability at most $1/2$. Its conditional missed probability is at least $e^{-2Z_i}$, where $Z_i$ is the sum of its conditional hit probabilities; $\mathbb EZ_i\le10q_i/w_i$. Across bundles the missed events are conditionally independent. In a finite subfamily of $m$ qualifying bundles, Markov's inequality ensures with probability at least $1-p/2$ that at least half have $Z_i\le 40T/p$. Thus
+$p\le p/2+\exp(-m e^{-80T/p}/2)$, giving (2), also for countable families.
+
+If infinitely many bundles on the ray have bounded widths, (1) follows by giving them a positive density of indices. Otherwise ignore the finitely many with $w_i<5$ and number the ratios $q_i/w_i$ in ascending order, which is possible by (2). Then $q_i\gtrsim_p w_i\log(2+j(i))$ except for finitely many indices. All traversals in the original chain have mean count bounded below by $p$ on the full-coverage event, and the expected network reduces to the series of bundle resistances. Its recurrence proves (1). When widths have no bounded infinite subsequence, one may equivalently number widths in ascending order: the rearrangement bound follows by applying the finite decreasing-product rearrangement to each finite subfamily. In particular $w_i=\lceil(i+2)\log(i+2)\rceil$ gives a recurrent one-ended graph quasi-isometric to the ray but without coverage, whereas the ray itself has coverage. This comparison permits unbounded degrees.
+
+For the bounded-degree example use consecutive cycles of lengths
+$m_n=2^{\lfloor\log_2((n+4)\log(n+4))\rfloor}$, giving each vertex one child when the next cycle has equal size and two children when it has double size, with each next-cycle vertex assigned one parent. Replace each parent--child edge by a five-path bundle. Degree is bounded and connectedness of successive cycles gives one end. Unit conductance recurrence follows from the disjoint intercycle cutsets and $\sum_n1/m_n=\infty$. If coverage had probability $p>0$, by (2) at most $O_p(\sqrt n)$ bundles in cut $n$ could have expected-network conductance below $c_p\log(n+2)$, with $c_p$ chosen small enough. Every bundle has conductance at least $5p/2$. A flow splitting equally among children is uniform on each layer and has expected-network energy at most
+\[
+ O_p\left(\sum_n\frac1{m_n\log(n+2)}
+             +\sum_n\frac{\sqrt n}{m_n^2}\right)<\infty
+\]
+using energy-minimizing splits inside each bundle. Connect the root to the first layer by a finite flow. This contradicts the recurrence lemma. The argument does not decide quasi-isometry invariance among bounded-degree graphs.
+\end{proof}
+
+\section{Prescribing the expected network}
+\begin{theorem}
+Let $c$ be a positive symmetric conductance network on a connected countably infinite loopless graph, with finite total conductance incident to each vertex, and fix a root $o$. It is the network of undirected expected traversal counts from $o$ of a transient irreducible nearest-neighbor chain if and only if it is recurrent and
+\[
+ \inf_{\substack{o\in K,\ K\ \mathrm{finite}\\ e\in\partial K}}
+                 (c(\partial K)-1)>0                       \tag{3}
+\]
+for each edge $e$. When these conditions hold there is a reversible realization. An empty infimum is interpreted as infinity.
+\end{theorem}
+\begin{proof}
+Necessity of recurrence was proved above. Every finite root cut has net expected outward flow one, by conservation and transience. For each edge choose finite directed paths between its endpoints in both directions, possible by irreducibility. The least expected directed traversal count on these paths is positive. Any cut separating the endpoints has an inward directed crossing along one of the paths, so twice that positive minimum is a lower bound on the slack in (3).
+
+Conversely choose finite $\epsilon_e>0$ bounded above by the slack in (3), and choose weights $a_e>0$ summing to one. Set $c_e'=c_e-a_e\min(c_e,\epsilon_e)/2$. Every finite root cut has $c'$-capacity at least one, since all the corresponding $\epsilon_e$ are bounded by the slack of that cut. Exhaust the graph by finite connected induced sets $K_n$ containing $o$ and identify the complement with one sink. Aggregate parallel capacities, which are finite by the incident-sum assumption. Max-flow min-cut gives a unit flow to the sink with edge bounds $c'$, and removing circulations makes the flow into the sink nonnegative on all incoming edges. Its restriction $\theta_n$ to $K_n$ has divergence $\delta_o-d_n$, where $0\le d_n(x)\le\sum_{y\notin K_n}c'_{xy}\to0$ and $\sum_xd_n(x)=1$.
+
+Minimize over potentials with $u_n(o)=0$ the strictly coercive functional
+\[
+ \sum_{\{x,y\}\subset K_n}2c_{xy}\log\cosh((u_n(y)-u_n(x))/2)
+          +\sum_{x\in K_n}(\delta_o(x)-d_n(x))u_n(x).
+\]
+Indeed the linear term is $\sum_{\{x,y\}}\theta_n(x,y)(u_n(x)-u_n(y))$ and $|\theta_n|<c$ on every edge, so finite connectedness and the linear growth of $\log\cosh$ give coercivity. The Euler equation yields $i_n(x,y)=c_{xy}\tanh((u_n(y)-u_n(x))/2)$ with $\operatorname{div}i_n=\delta_o-d_n$ (outward flow is positive). A negative minimum set would have strictly positive outward current but nonpositive divergence, so $u_n\ge0$. For any strict sublevel set the outward flow is nonnegative and at most one, by the divergence formula.
+
+Take a diagonal limit $u\in[0,\infty]^V$. Let $A=\{u<\infty\}$ and $B=V\setminus A$. If $B$ is nonempty, any finite collection of edges oriented from $A$ to $B$ eventually crosses one sublevel cut, and its currents converge to their positive capacities. Hence $c(A,B)\le1$. Dominated convergence now applies on the entire boundary: the current from $K_n\cap A$ to $K_n\cap B$ tends to $c(A,B)$. The same current equals the net flow of $\theta_n$, by the divergence identities inside $K_n$, and is at most $c'(A,B)<c(A,B)$ by connectedness. Contradiction. Thus $u$ is finite, and incident-sum domination gives $\operatorname{div}i=\delta_o$ for $i(x,y)=c_{xy}\tanh((u(y)-u(x))/2)$.
+
+Define $D_{xy}=(c_{xy}+i(x,y))/2$, $\mu_x=\sum_yD_{xy}$ and $P(x,y)=D_{xy}/\mu_x$. The positive ratios $D_{xy}/D_{yx}=e^{u(y)-u(x)}$ provide a reversible measure $\mu_x e^{u(x)}$. The divergence equation is $\mu-\mu P=\delta_o$, hence the true visit vector $G$ is bounded above by $\mu$, by iteration. This proves transience. For equality define $Q(x,y)=D_{yx}/\mu_x$, a substochastic kernel killed only at $o$ with probability $1/\mu_o$. Restore the missing probability as a self-loop at $o$. The resulting chain is reversible with measure $\mu_x e^{-u(x)}$, and the non-loop conductances are $e^{-u(x)}D_{yx}\le c_{xy}$. By electrical monotonicity it is recurrent; consequently the killed chain's probability of surviving $n$ steps tends to zero. Dividing $(\mu-G)P=\mu-G$ by $\mu$ shows that $1-G/\mu$ is a bounded $Q$-harmonic function. Iteration and vanishing survival force it to vanish. Thus the directed counts are precisely $D$, and the undirected counts are $c$.
+\end{proof}
+
+For example, on every recurrent connected locally finite infinite graph, taking all conductances equal to two satisfies (3), since every finite root cut has at least one edge. The resulting chain has expected traversal count two on every edge. Each current has absolute value at most one, as is seen for each finite minimizer by using a sublevel cut between the two endpoint values. Thus on a bounded-degree graph the realization is uniformly elliptic. In conjunction with the counterexample above, having all expected counts equal to two is not sufficient for the existence of any transient full-coverage chain.
+
+\section*{Relation to previous work}
+Benjamini and Hermon raised the general coverage and quasi-isometry questions in Problems 1.2--1.3, interpreting the walks as transient in the surrounding context. Their Theorem 4 gives examples on the ray with iterated-logarithmic crossing lower bounds; the ray criterion here treats arbitrary lower-bound sequences. The expected-network recurrence lemma does not require the original chain to have a stationary measure, and the inverse characterization concerns a different direction of implication.
+
+AI tools used: ChatGPT.
+
+\begin{thebibliography}{9}
+\bibitem{BH} I. Benjamini and J. Hermon, \emph{Recurrence of Markov chain traces}, Ann. Inst. Henri Poincar\'e Probab. Stat. 56 (2020), \href{https://arxiv.org/abs/1711.03479v4}{arXiv:1711.03479v4}.
+\bibitem{LP} R. Lyons and Y. Peres, \emph{Probability on Trees and Networks}, Cambridge University Press, 2016.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Transient Edge-Covering Walks on the Square Lattice}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a reversible uniformly elliptic nearest-neighbor transient walk on the square lattice that crosses every directed edge with positive probability, answering Problem 1.4 of Benjamini--Hermon in the negative. We determine when this remains possible with radial error at most \(\eta(r)\) from simple random walk, for nonincreasing \(r^{-1/4}\le\eta(r)\le1/8\). In particular, for \(\eta(r)=\exp[-(\log\log r)^\gamma]\) the threshold is \(\gamma=1\), with the endpoint attained. The obstruction applies even to nonreversible walks and even to vertex coverage. Under a further logarithmic upper bound on \(\eta\), we characterize the achievable nondecreasing radial edge multiplicities with \(f(r)\le r\).
+We also characterize all nonincreasing radial bounds, allowing arbitrary drops, when a multiplicative constant in the error bound is permitted.
+\end{abstract}
+
+Let \( |x|=\|x\|_\infty\). Neighbor transitions are the only allowed steps. Uniform ellipticity refers to transition probabilities, not comparability of conductances to those of simple random walk. Benjamini--Hermon~\cite[Problem 1.4]{BH} ask to prove nonexistence under reversibility and uniform ellipticity; the example attributed to Kozma in their Theorem~3 is nonreversible. All logarithms below are natural, except where the base is shown.
+
+\begin{theorem}\label{thm}
+Suppose that \(\eta\) on sufficiently large positive integers is nonincreasing and \(r^{-1/4}\le\eta(r)\le 1/8\). The following are equivalent:
+\begin{enumerate}
+\item \(\sum_{n\gg1}[n(1+\log(1/\eta(2^n)))]^{-1}=\infty\).
+\item There is a transient nearest-neighbor walk with \(|P(x,y)-1/4|\le\eta(|x|)\) for all sufficiently distant \(x\) and every neighbor \(y\), which started at the origin visits every vertex with positive probability.
+\item A reversible uniformly elliptic walk meeting the same error bound is transient, crosses every directed edge with positive probability, and almost surely its number of crossings of each directed edge tends to infinity uniformly as its tail vertex goes to infinity.
+\end{enumerate}
+\end{theorem}
+The case \(\eta(r)=1/\log r\) disproves the proposed nonexistence. The stated threshold follows because \(\log(1/\eta(2^n))=(\log(n\log 2))^\gamma\), and applies for \(\gamma>0\).
+
+\section{Obstruction without reversibility}
+
+For a transient chain started at \(o\), write \(p_n=\delta_oP^n\), \(G=\sum_n p_n\), and retain the reachable states. The undirected expected-crossing network has conductances \(c_{xy}=G(x)P(x,y)+G(y)P(y,x)\). It is recurrent. Indeed, set \(h_N=(\sum_{j=0}^N p_j)/G\) and observe \(h_N\uparrow1\), \(h_N\in\ell^2(G)\), and \(GP=G-\delta_o\). With \(\mu_N=Gh_N\) one has \(\mu_NP=\mu_N-\delta_o+p_{N+1}\). The energy, counting each undirected edge once, is
+\[
+ \mathcal E_c(h_N)=2h_N(o)-h_N(o)^2-2\langle p_{N+1},h_N\rangle\le1.
+\]
+The edge gradients converge coordinatewise to zero, hence weakly in the weighted \(\ell^2\) edge space by boundedness. Tail convex combinations have arbitrarily small gradient norm. Since \(\mathcal E_c(f)\le4\|f\|_{\ell^2(G)}^2\), approximate each combination by a finite-support function, and normalize its value at \(o\) to one. Thus the capacity at \(o\) vanishes.
+
+Assume the series in item 1 converges; then \(\eta(r)\to0\). Put \(R=2^n\), \(L=\lfloor\eta(R/2)^{-1/8}\rfloor\), so \(L\to\infty\) and \(L\le R^{1/32}\). For \(v\) in the shell \(R\le |v|<2R\), put \(D=\{|x-v|<L\}\) and let \(\tau\) be its exit time. Uniformly for \(z\) with \(|z-v|=\lfloor L/4\rfloor\) and possible exits \(y\),
+\[
+ \mathbb P_z(T_v<\tau\mid X_\tau=y)\le C/\log L,\qquad
+ G_D(v,v)\ge c\log L.
+\]
+To verify this first for simple random walk, translate \(D\) to \(\{1,\ldots,2L-1\}^2\), and write \(y=(j,2L)\), \(\theta=\pi/(2L)\). For central starts \(z=(a,b)\) as above, or \(z=v\), the exit probability is comparable to \(L^{-1}\sin(j\theta)\). The upper bound follows from the sine series with summands
+\[
+ L^{-1}\sin(\ell j\theta)\sin(\ell a\theta)
+ \frac{\sinh(bu_\ell)}{\sinh(2Lu_\ell)},\qquad \cosh u_\ell=2-\cos(\ell\theta),
+\]
+by \(u_\ell\asymp\ell/L\) and \(|\sin(\ell j\theta)|\le\ell\sin(j\theta)\). This series solves the discrete Dirichlet problem by sine orthogonality. For the lower bound, in continuous time with rate one per edge the exit flux is the time integral of the killed heat kernel at the sole interior neighbor of \(y\). The kernel is the product of the one-dimensional sine expansions with eigenvalues \(2(1-\cos(\ell\theta))\); on \([AL^2,(A+1)L^2]\), large fixed \(A\), the first term in each dominates the rest within a factor two. Indeed the normalized absolute remainder is bounded by \(\sum_{\ell\ge2}\ell^2 e^{-cA(\ell^2-1)}\). This yields the stated lower bound on integrating and using \(\sin((2L-1)\theta)\asymp L^{-1}\). Other sides follow by symmetry. A logarithmic barrier \(\log r+1/r\) for the Euclidean distance from \(v\) is discretely subharmonic outside a fixed ball, by the Laplacian and fourth-order Taylor estimate. Stopping at this ball or the square boundary, the start and outer values are \(\log L+O(1)\) while the inner value is bounded. This bounds the probability of hitting the ball by \(C/\log L\). For the return Green lower bound sum the exact return probabilities \(\binom{2j}{j}^2/16^j\) over \(1\le j<L/4\).
+
+On paths of length at most \(L^3\), the likelihood ratio of the perturbed chain to simple walk is \(1+O(L^{-5})\). Both exit tails beyond \(L^3\) are exponentially small in \(L\): simple walk has uniformly bounded mean exit time \(O(L^2)\) by the squared-distance martingale, and the perturbed walk inherits a positive exit probability in the same fixed multiple of \(L^2\) steps by path comparison. Since the exit probabilities from the designated starts are at least \(cL^{-2}\), their ratios remain bounded, and the unconditional hit bound and killed Green lower bound survive. The Markov property at the first hit of \(v\) now gives the conditional hit bound. The conditional mean visit count is the conditional hit probability multiplied by \(G_D(v,v)\): both numerator sums have the same factor \(\mathbb P_v(X_\tau=y)\), by applying the Markov property at each counted visit.
+
+Suppose full vertex coverage has probability \(p>0\). For any finite family of centers in the shell separated by more than \(3L\), cut out each path segment between first hitting its inner square boundary and next exiting its outer square, and repeat in chronological order. Condition on the remaining path pieces and the number, labels, entry and exit points of removed pieces, but not their durations. There are almost surely finitely many pieces by transience. The conditional law is the product of the respective exit-conditioned paths: for each finite prefix specifying the retained pieces, multiplication of step probabilities factors over the removed pieces; the additional no-reentry constraint on the infinite terminal path depends only on its starting point and retained path. Nearest-neighbor steps ensure no center is visited outside its removed pieces. If \(Z_v\) is its conditional mean local time, then \(\mathbb E Z_v=G(v)\); the conditional miss probability is at least \(\exp(-CZ_v/\log L)\) since each individual hit probability is at most \(1/2\). Miss indicators for distinct centers are conditionally independent.
+
+If \(M\ge R\) separated centers all had \(G(v)<a\log R\log L\), with probability at least \(1-p/2\) their total \(Z_v\) would be at most \(2Ma\log R\log L/p\). At least half would then have \(Z_v\le4a\log R\log L/p\); choose \(a=a(p)\) so each has conditional miss probability at least \(R^{-1/2}\). The unconditional probability of visiting all those centers is at most \(p/2+\exp(-MR^{-1/2}/2)<p\) for large \(R\), a contradiction. A maximal separated family thus shows that all but \(O(RL^2)\) shell points have \(G(v)\ge a\log R\log L\).
+
+For completeness a unit flow to infinity is obtained by averaging the staircase paths through \((m,\lfloor mU\rfloor)\) for uniform \(U\in[0,1]\), joining successive points by the horizontal step first. Each shell edge carries \(O(1/R)\) flow. For edges with tails having the local-time lower bound, the energy per shell is \(O(1/(\log R\log L))\); all remaining edges cost \(O_p(L^2/R)\) because \(G(v)\ge p\) and neighbor transitions in far shells are at least \(1/8\). Use either incident vertex to lower-bound each undirected conductance, and charge edges across shell borders to the corresponding adjacent shell. Connect finitely many initial edges through reachable paths when necessary. The flow has finite energy since the assumed series converges and \(\log L\asymp\log(1/\eta(R/2))\) tends to infinity. This contradicts recurrence of the expected-crossing network and proves necessity.
+
+\section{Reversible construction}
+
+Set \(\alpha_n=\eta(2^{n+2})/10\), \(H_n=\log n+\log(1/\alpha_n)\). Then \(\sum_n1/(nH_n)=\infty\): if \(a_n=\log(1/\alpha_n)\ge\log n\) eventually this follows from item 1 by a fixed index shift. Otherwise disjoint ranges \([\sqrt N,N]\) with \(a_N<\log N\) each contribute a positive constant by monotonicity. Starting at sufficiently large \(n_0\), split the indices into consecutive blocks, the \(k\)-th stopped at the first partial sum of \(1/(nH_n)\) reaching \(A_k=e^{k^3}\). Put \(B_n=2^kA_knH_n\) in that block and \(D_n=\lceil1000 n/\alpha_n\rceil\). For \(R=2^n\), \(D_n=o(R)\) by the lower bound on \(\eta\), and \(B_n\le R\) by taking \(n_0\) large: \(H_n=O(n)\) and in block \(k\) for large \(k\) we have \(n\ge A_{k-1}\), since earlier summands are bounded by one.
+
+Divide each \([R,2R]\) into integer subintervals of length between \(D_n\) and \(3D_n\). List their endpoints as \(r_i\), their square boundaries as \(S_i\), and representatives \(x_i=(r_i,0)\). On one subinterval \([a,b]\) define
+\[
+ g(t)=\max\{B_n,\ a^{40}e^{-\alpha_n(t-a)},\ b^{40}e^{-\alpha_n(b-t)}\}.
+\]
+At endpoints its value is exactly the radius to the power 40, and on the middle half it is \(B_n\); these follow from \(b\le2^{n+1}\), \((b-a)\alpha_n\ge1000 n\), and \(1\le B_n\le R\). Inside the first circle let \(g\) be constant at its first endpoint value. Give edge \(xy\) conductance \(g(\max\{|x|,|y|\})\); the walk takes the usual conductance-proportional transitions. It is reversible, and its neighbor probabilities differ from \(1/4\) by at most \((e^{\alpha_n}-1)/4\le\eta(|x|)\) when the sole relevant increment \(g(|x|)\) to \(g(|x|+1)\) lies in the \(n\)-th shell. This follows from the logarithmic Lipschitz bound \(\alpha_n\) on that increment; values agree at shared endpoints. In particular it is uniformly elliptic.
+
+Write \(d_i=r_{i+1}-r_i\). The effective resistance between \(x_i,x_{i+1}\) is comparable to \(d_i/(r_iB_n)\) when the interval is in shell \(n\). The upper bound uses the boundary circles to distribute equal flow onto \(r_i\) parallel horizontal paths from the inner right face to the outer one, and collect it again; each boundary contribution is \(O(r_i^{-39})\). The lower bound comes from disjoint middle-half radial cuts, each with total conductance \(O(r_i B_n)\), which every unit flow between the endpoints crosses. These bounds also hold in any finite initial square wired at a radius past the endpoints, or at the final endpoint's radius with that boundary as the endpoint. Combining the upper flows uses each boundary edge at most twice; shell \(n\) costs \(O(B_n^{-1})\), and block \(k\) costs \(O(2^{-k})\). The resulting unit flow to infinity has finite energy, proving transience.
+
+\paragraph{Trace rates.}
+For a block \(k\) take its first boundary \(S_I\) and the final boundary \(S_N\) of the next block. Wire \(S_N\) to a single vertex \(x_N\), keep all edges in the finite square (discard loops), and run the continuous-time chain with symmetric edge rates given by these conductances. Before first hitting \(x_N\) this is the original jump walk with added exponential holding times. The trace on \(x_I,\dots,x_N\), obtained by deleting all other holding time, has symmetric rates
+\[
+ b_{ij}=c(x_i)\mathbb P_{x_i}(X_{\tau_T^+}=x_j),\qquad T=\{x_I,\dots,x_N\},
+\]
+by excursion decomposition; symmetry follows by reversing each excursion with the weighted path formula. Harmonic extension of a boundary function on \(T\) yields exactly this network's boundary current, so resistances between retained vertices equal the original finite resistances.
+
+The total rate leaving each \(x_i\) to \(x_j\), \(j\ge i+2\), is \(O(r_i^{-16})\). The rate of excursions reaching \(S_{i+1}\) before returning to \(x_i\) is the effective conductance to that wired circle, bounded by \(Cr_i^2\) from a low-conductance middle cut (using \(B_n\le R\)). Starting at \(y\in S_{i+1}\), the probability of reaching \(S_{i+2}\) before \(x_{i+1}\) is the value of their equilibrium potential. Its energy is at most \(Cr_{i+1}^2\), by the next low cut. A path on \(S_{i+1}\) of total resistance \(O(r_{i+1}^{-39})\) connects \(y\) to \(x_{i+1}\). Cauchy--Schwarz bounds the squared potential by the product of these two bounds. Multiplying with the excursion rate yields \(O(r_i^{-16})\). Similarly, after first reaching \(S_I\) from the origin, the probability of hitting \(S_{I+1}\) before \(x_I\) is \(O(r_I^{-18})\). The original walk exits every finite square almost surely. Summing the long-rate bound over distinct integer radii gives \(\delta_I=O(r_I^{-15})\) for the total undirected non-nearest trace rate. For \(b_i=b_{i,i+1}\), the effective conductance between \(x_i,x_{i+1}\) is between \(b_i\) and \(b_i+\delta_I\), by the direct edge and then the cut between the two index sets. The conductor estimate above implies \(b_i\asymp r_iB_n/d_i\), because the effective conductance is uniformly bounded below and \(\delta_I\to0\).
+
+\paragraph{Occupation times.}
+Remove the long trace edges, start at \(x_I\) and stop upon hitting \(x_N\). Write \(t_i=\sum_{j=i}^{N-1}1/b_j\). The joint law of the occupation times is that of \((|W_{t_i}|_2^2/2)_{I\le i<N}\) for standard planar Brownian motion \(W\). To see this, write \(D\) for the Dirichlet matrix of the birth--death chain and \(\Lambda\) for a nonnegative diagonal Laplace parameter. The Laplace transform is the first coordinate of \((D+\Lambda)^{-1}b_{N-1}e_{N-1}\) by the first-step equations. Its numerator in Cramer's rule equals \(\prod_{i=I}^{N-1}b_i=\det D\) by triangular minors. Direct multiplication shows \(D^{-1}_{ij}=t_{\max(i,j)}\). The determinant ratio agrees with the Gaussian Laplace transform (two independent coordinates). In particular each mean occupation time is \(t_i\). Add back long-edge clocks by coupling until the first such clock; the probability of its occurrence before the reduced chain hits \(x_N\) is at most \(2t_I\delta_I\), by the mean integrated rate.
+
+The block resistance estimate is two-sided, of order \(2^{-k}\), by summing the individual resistance estimates over the shell and then the block. Thus for all boundary points in block \(k\), including the shared endpoint with block \(k+1\), \(c2^{-k}\le t_i\le C2^{-k}\); the lower bound is furnished by block \(k+1\). For \(s_k=2^{-k}e^{-k^2}\), the probability that some such occupation time is below \(s_k\) is \(O((1+\log k)/k^2)+O(r_I^{-18}+2t_I\delta_I)\), including the entrance and coupling errors. Indeed by Brownian scaling it suffices to bound the event of a radius \(\sqrt2e^{-k^2/2}\) hit during a fixed time window \([c,C]\). The probability to exceed radius \(k\) by time \(C\) is \(O(k^{-2})\) by the maximal inequality. Before exiting radius \(k\), the logarithmic harmonic function bounds the small-radius hitting probability by the expectation of \((\log k-\log |W_c|)_+\) divided by \(\log(k/(\sqrt2e^{-k^2/2}))\), also valid as an upper bound if the motion already starts inside. The numerator is \(O(1+\log k)\).
+
+\paragraph{From representatives to directed edges.}
+For \(r_i\le |v|<r_{i+1}\), rotate or reflect coordinates so \(v=(a,b)\), \(a=|v|\), \(|b|\le a\). Construct a unit flow from \(v\) to \(S_{i+1}\) by averaging paths through \((a+t,b-\operatorname{sgn}(b)\lfloor tU\rfloor)\), with \(\operatorname{sgn}(0)=1\), \(U\) uniform, and each step horizontal first. Up to the outer circle the total flux at each step is at most two and the maximal flux is \(O(1/(t+1))\). Each edge costs resistance at most \(1/B_n\), and collection at \(x_{i+1}\) on its circle costs \(O(r_i^{-39})\), regardless of the coordinate symmetry. Hence the resistance \(R_v\) in the finite network from \(x_{i+1}\) to \(v\) is at most \(C\log(d_i+1)/B_n+Cr_i^{-39}\le C/(2^k A_k n)\).
+
+For this argument continue the walk after first reaching \(x_N\) as the same \emph{unkilled} finite wired chain. This continuation leaves the stopped path unchanged. Deleting all occupation time except at \(x_{i+1}\) and \(v\) gives a two-state chain with rate \(1/R_v\) in each direction, by the trace formula. Before the cumulative occupation of \(x_{i+1}\) reaches \(s_k\), its completed sojourns are a Poisson count of mean \(s_k/R_v\); each is followed, before the next representative sojourn, by an independent exponential \(v\)-occupation of mean \(R_v\). Ignore possible initial contributions. The \(v\)-occupation by this inverse-clock time is thus at least the corresponding compound-Poisson sum. On the event that the stopped representative occupation is at least \(s_k\), these completed sojourns occurred before the original stop. Markov's inequality for the Laplace transform at parameter \(1/R_v\) gives failure probability at most \(e^{-s_k/(4R_v)}\) for the stopped \(v\)-occupation to be less than \(s_k/4\).
+
+At each \(v\), the departure along \(v\to w\) uses a Poisson clock of rate \(c_{vw}\) in \(v\)-occupation time; all relevant \(v\) and their neighbors lie strictly inside the finite square. If the stopped occupation exceeds \(s_k/4\), the departures by this occupation time are the first \(s_k/4\) of the clock. The probability to get fewer than half its mean is exponentially small in \(B_n s_k\); no independence from the stopping time is used. Here \(s_k/R_v\ge cA_ke^{-k^2}n\) and \(B_n s_k\ge A_ke^{-k^2}nH_n\). For large \(k\) these exponents suffice to sum the errors over \(O(2^{2n})\) vertices per shell and over all shells. The representative errors are likewise summable over blocks. Realize all finite stopped walks by stopping the same infinite jump path at the designated deterministic radii and giving it exponential holding times for the calculation; each probability bound applies to its marginal and no independence across blocks is required. Borel--Cantelli gives the asserted uniform divergence of the crossing counts. Consequently, for some deterministic finite square, coverage of every directed edge with tail outside it has positive probability. First prescribe a finite walk from the origin which covers all directed edges with tail in that square and returns to the origin, then use the Markov property and strict positivity of the prescribed steps. Every directed edge is covered with positive probability. This completes the proof.
+
+\section{Prescribed crossing counts}
+\begin{theorem}\label{thm:counts}
+Assume the hypotheses of Theorem~\ref{thm}, and suppose additionally \(\eta(r)\le(\log r)^{-\beta}\) eventually for some \(\beta>0\). Let \(f\) be a nondecreasing positive integer function with \(f(r)\le r\) eventually. For an edge let its radius be the larger of the radii of its endpoints. The following are equivalent:
+\begin{enumerate}
+\item \(\sum_{n\gg1}[f(2^n)+n\log(1/\eta(2^n))]^{-1}=\infty\).
+\item A transient nearest-neighbor walk meeting the same error bound crosses every undirected edge of radius \(r\) at least \(f(r)\) times with positive probability.
+\item A reversible uniformly elliptic transient walk meeting the same error bound crosses every directed edge of radius \(r\) at least \(f(r)\) times with positive probability. Almost surely the ratio of its crossing counts to the prescribed counts tends to infinity uniformly as the edge radius tends to infinity.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For necessity suppose that the event in item 2 has probability \(p>0\). For each \(v\) pick an edge to a neighbor farther out. Every crossing of this fixed edge entails a visit to \(v\), each visit accounting for at most two crossings. Thus \(G(v)\ge pf(|v|)/2\). Independently, the conditional noncoverage estimate in the previous proof gives \(G(v)\ge a\log R\log L\) for all but \(O(RL^2)\) points of a dyadic shell, with the same \(L\); here \(L\to\infty\) by the upper bound on \(\eta\). In the expected-crossing network use the same unit flow. The nonexceptional shell energy is bounded by a constant times \([f(R/2)+\log R\log L]^{-1}\), and the exceptional contribution is still \(O_p(L^2/R)\). As before \(\log L\asymp\log(1/\eta(R/2))\); index shift preserves convergence of the proposed series. If the series converges, the flow has finite energy, contradicting zero capacity.
+
+For sufficiency keep \(\alpha_n,H_n,D_n\), but form the blocks using the divergent series with summands \([f(2^{n+1})+nH_n]^{-1}\), and replace \(B_n\) by
+\[
+ B_n=2^k A_k [f(2^{n+1})+nH_n].
+\]
+This series diverges because \(H_n=O_\beta(\log(1/\eta(2^{n+2})))\), and its denominator is bounded by a constant times the original denominator at \(n+2\). Now \(B_n\le R^2\) eventually: \(f(2^{n+1})\le2R\), \(nH_n=O(n^2)\), and \(2^k A_k=e^{O(k^3)}\) with \(n\ge A_{k-1}\) for large \(k\). All positive radial peaks and transition error bounds are unchanged. The parallel-path resistor estimates still hold, since the peak errors \(O(r_i^{-39})\) are negligible, and the sum of inverse \(B_n\) over block \(k\) is of order \(2^{-k}\). In the long-edge rate argument the two low-cut conductances are now at most \(Cr_i^3\) and \(Cr_{i+1}^3\); the next-circle potential is bounded by \(Cr_{i+1}^{-18}\) and the long-edge rate by \(Cr_i^{-15}\). The excursion decomposition, local occupation comparison, Brownian estimates and summability are otherwise unchanged. In particular at every vertex in shell \(n\) in block \(k\), with a summable total failure probability over all shells, the occupied time gives each departure clock mean at least \(A_k e^{-k^2}[f(2^{n+1})+nH_n]/4\), and its actual crossings are at least half this mean. The radius of an edge with tail in this shell is at most \(2^{n+1}\). The asserted divergence of ratios follows because \(A_k e^{-k^2}\to\infty\). On a deterministic finite set choose a finite closed walk with the required directed multiplicities, for example by concatenating round trips from the origin traversing both directions of each prescribed edge sufficiently many times. Concatenate this with the event of positive probability on which all remaining constraints are satisfied, as before.
+\end{proof}
+For \(\eta(r)=(\log r)^{-b}\) with \(b>0\), the permissible functions include
+\[
+ f(r)=\left\lceil\log r\,\log\log r\,(\log\log\log r)^\gamma\right\rceil
+\]
+exactly when \(\gamma\le1\), ignoring the initial range where this expression is not defined or not monotone. Indeed the denominator of the test is comparable to \(n\log n[1+(\log\log n)^\gamma]\), and the integral test gives the threshold.
+
+
+\section{Envelopes with arbitrarily abrupt drops}
+Let $\eta(r)\in(0,1/8]$ be any nonincreasing sequence, and write
+\[
+ \begin{aligned}n(r)&=\lfloor\log_2r\rfloor,\\
+ M(r)&=n(r)\min\{n(r),1+\log(1/\eta(r))\},\\
+ E_\lambda(r)&=\sup_{s\in\mathbb Z,\ s\ge r}
+ M(s)e^{-\lambda\sum_{r\le j<s}\eta(j)}.\end{aligned}
+\]
+There is a transient nearest-neighbor chain on the square lattice with $|P(x,y)-1/4|=O(\eta(|x|))$ that visits every vertex with positive probability if and only if $\sum_n E_\lambda(2^n)^{-1}=\infty$ for some $\lambda>0$. If this holds, the chain can be chosen reversible and uniformly elliptic, and can cross every directed edge with positive probability; almost surely the directed crossing counts tend uniformly to infinity with distance from the origin. The constant implicit in the deviation bound is not prescribed. We take $1/\infty=0$. Directly from the definition,
+\[
+ M(r)\le E_\lambda(r)\le E_\lambda(r+1)\le e^{\lambda\eta(r)}E_\lambda(r).
+\]
+
+\paragraph{A local estimate for the adjoint.}
+In a square of radius $L$, suppose the four transition probabilities differ from $1/4$ by at most $\delta$, and $h\ge0$ is adjoint-harmonic there, with the equation using the values at adjacent vertices outside the square. If $\delta L$ is small enough, the maximum and minimum of $h$ on its central eighth are comparable by an absolute constant. Here are details, including the control of the adjoint, for which an outgoing row-stochastic bound alone would not suffice.
+
+Write $K_t^0,K_t$ for the continuous-time kernels killed on leaving the square. Extending the first variable by zero, the simple-walk kernel has column gradient norms
+\[
+ \|K_t^0\|_\infty\lesssim(1+t)^{-1},\quad
+ \|\nabla K_t^0(\cdot,y)\|_1\lesssim(1+t)^{-1/2},\quad
+ \|\nabla K_t^0(\cdot,y)\|_\infty\lesssim(1+t)^{-3/2}.
+\]
+Indeed it factors into one-dimensional kernels. Fourier integration bounds the free kernel, and odd reflection and periodization bound the interval column gradient by a constant times the total variation of the free one-dimensional kernel. This variation is twice its central value: the successive differences on the nonnegative half-line solve a positive heat system, with the boundary difference at index $-1$ the negative of the one at $0$. The maximum gradient estimate follows by splitting the semigroup in half. For $t\ge L^2$ the gradient column-sum bound has an extra factor $O(e^{-ct/L^2})$, by symmetry and the uniform $O(L^2)$ expected exit time, iterated over intervals of fixed multiple of $L^2$.
+
+Duhamel's formula has integrand $K_u(P-P^0)K_{t-u}^0$, with the two killed generators understood. For the difference operator use the gradient of the zero extension, by summing the four probability differences to zero before restriction. In the first half use the row-sum bound of $K_u$ and the maximum gradient; in the second use the maximum of $K_u$ and the column gradient sum. For $F(t)=\sup_{u\le t}(1+u)\|K_u\|_\infty$ this gives
+\[
+ \|K_t-K_t^0\|_\infty\lesssim\delta(1+F(t))(1+t)^{-1/2}.
+\]
+For any fixed $A$ and $t\le AL^2$, absorption gives $F(t)\lesssim1$ when $\delta L$ is sufficiently small. At $t=AL^2$, for $A$ sufficiently large and fixed, the first sine mode dominates the Dirichlet expansion, giving $K_t^0(x,y)\ge c_A/L^2$ on the central half squared. A further reduction of $\delta L$ gives this bound for $K_t$. Since $h\ge K_t^*h$ on the square, this proves a lower bound at every central point by a fixed constant times $L^{-2}$ times the sum on the central half.
+
+For the upper bound restrict to a subsquare $Q$ of radius $\ell$ and write
+\[
+ h_Q=(I-(P_Q^0)^*)^{-1}b+
+       (I-(P_Q^0)^*)^{-1}(P_Q-P_Q^0)^*h_Q,
+\]
+where $b\ge0$ is exterior influx. The second term is bounded in maximum norm by $C\delta\ell\sup_Qh$, using the integral of the column gradient sum. The first is nonnegative and simple-walk harmonic except in the boundary layer. Its center value is at most $C\ell^{-2}$ times its sum, by the interior comparison of exit probabilities from the square of radius $\ell-1$ (compare the central-quarter starting points in the sine expansion). Bounding that sum by the sum of $h$ plus the error proves
+$h(\text{center})\le C\ell^{-2}\sum_Qh+C\delta\ell\sup_Qh$.
+Apply this with centers in nested squares increasing from radius $L/4$ to $L/2$, and $\ell\asymp L2^{-j-3}$ at step $j$. The resulting maximum satisfies $S_j\le C4^j L^{-2}\sum_{D/2}h+S_{j+1}/8$. Stop when $\ell$ is constant and use the sum as the terminal bound; summing the geometric series proves the desired comparison.
+
+\paragraph{Necessity with a future envelope.}
+If $\inf\eta>0$, the envelope is $O(n(r))$ and necessity is immediate. Otherwise, in the original separated-square argument use
+$L=\lfloor\min(R^{1/32},\eta(R/2)^{-1/8})\rfloor$.
+At all but $O(R^{1+1/16})$ sites of the dyadic annulus, the expected visit count $G$ is at least $c M(R/2)$. Also for each integer $s$ large enough a fixed positive proportion of the sites in the Euclidean annulus $[4s,5s]$ satisfy $G\ge cM(s)$: apply the same packing with perturbation bounded by $O(\eta(s))$ and local square radius at most $s^{1/32}$.
+
+For $s\ge4R$, take a radial test function $f$ in the Euclidean radius $t$, with $f=0$ up to $4R$ and $w=tf'$ rising linearly from zero to one on $[4R,5R]$. Between $5R$ and $7s$, put
+\[
+ w(t)=\exp\left[-A\int_{5R}^t
+       (\eta(\lfloor u/2\rfloor)+u^{-2}+s^{-1})\,du\right],
+\]
+and make $f$ constant beyond $7s$. Choose $A$ large depending only on the transition bound. In logarithmic radius, the first derivative is $w$, the second is $-Atw(\eta(\lfloor t/2\rfloor)+t^{-2}+s^{-1})$ almost everywhere in the indicated interval. For $t>5R+1$, the unit neighborhood has $w$ bounded below by half its value at $t$ (first choose $A$, then take $R$ large), and $\lfloor u/2\rfloor\le |x|$. The four logarithmic increments have second moment $\gtrsim t^{-2}$ by ellipticity and mean $O(t^{-4}+\eta(|x|)/t)$ by the harmonicity of the continuous logarithm and the fourth-order centered finite-difference error. Integral Taylor expansion therefore gives $\Delta_P f\le 0$ outside the inner transition layer, and, on $[4s,5s]$,
+\[
+ \Delta_P f\le -cs^{-2}e^{-C\sum_{R/4\le j<s}\eta(j)}.
+\]
+Indeed the $s^{-1}$ term supplies the remaining negative second derivative there; the integral of $\eta$ past argument $s$ is bounded by a constant times the sum before $s$, by monotonicity over the last half of $[R/4,s)$. Near the outer cut, continuing the formula temporarily and then truncating only lowers the neighboring values on the inside; on the outside the constant is the global maximum. The inner transition layer $[4R-1,5R+1]$ has $\Delta_P f\le C(R^{-2}+\eta(2R)/R)$, by the derivative bounds and the same finite-difference estimate.
+
+Since the constant at infinity minus $f$ has finite support, $G-GP=\delta_0$ gives $\sum_xG(x)\Delta_P f(x)=f(\infty)-f(0)$. The many sites with large $G$ in the outer annulus give an inner site with
+\[
+ G\ge c M(s)e^{-C'\sum_{R/4\le j<s}\eta(j)}.
+\]
+Here the factor $1+R\eta(2R)$ has been absorbed into the exponential. A path of length $O(R)$ in the square-radius band $[R,6R]$ carries this bound to every site of $[R,2R)$: apply the adjoint estimate successively in boxes of radius comparable to $\min(R,\eta(R/2)^{-1})$ times a small constant. The loss $\exp O(1+R\eta(R/2))$ is again absorbed.
+
+Terms with $s\le R/2$ are bounded by $M(R/2)$; for $R/2<s<4R$, if the sum of $\eta$ from $R/4$ to $R/2-1$ is at least $\log n$, the exponential with $\lambda\ge2$ compensates $M(s)=O(n^2)$. Otherwise monotonicity gives $\eta(R/2)\lesssim \log n/R$ and $M(R/2)\asymp n^2$. Hence for one fixed sufficiently large $\lambda$ the nonexceptional sites have $G\ge cE_\lambda(R/4)$. Infinite envelope values contradict transience; otherwise the original bounded-density outward flow has annular energy $O_p(R^{-15/16}+E_\lambda(R/4)^{-1})$. Convergence of the reciprocal series contradicts recurrence of the expected crossing network.
+
+\paragraph{Sufficiency with a future envelope.}
+Fix $\lambda$ giving divergence and put $E=E_\lambda$, $R_n=2^n$. Select $n$ when $E(R_{n+1})\le(n+1)^2$ and $\eta(R_{n+1})\ge2^{-n/4}$; each omitted index has $E(R_{n+1})\gtrsim n^2$. The sum of reciprocals of $F_n=\max\{E(R_{n+1}),n\log n\}$ on selected indices still diverges. In fact if $E(R_{N+1})<N\log N$ infinitely often, then $\eta(R_{N+1})\ge1/N$. For $\sqrt N\le n\le N-1$ the terms defining $E(R_{n+1})$ with $s\le R_{n+2}$ are $O(n\log N)$ when $n\le N-2$, by monotonicity of $\eta$. The remaining terms up to $R_{N+1}$ are bounded by $O(N^2e^{-c\lambda 2^n/N})$, and for $s>R_{N+1}$ use $E(R_{N+1})e^{-c\lambda 2^n/N}$ when $n\le N-2$. The single index $N-1$ can be discarded. Each such interval contributes at least a fixed positive constant to the reciprocal sum, even after removing unselected indices whose reciprocal tail is summable. Choose disjoint intervals. If the inequality occurs only finitely often, the assertion is immediate.
+
+Form blocks by accumulating $1/F_n$ over selected indices to $A_k=e^{k^3}$. Write $L_k=2^kA_k$. Put the original small intervals and boundary peaks on each selected annulus with $\alpha_n=\eta(R_{n+1})/10$ and base $B_n=L_k F_n$. We have $B_n\le R_n$ after discarding an initial finite part: the first index in block $k$ is at least $A_{k-1}$, and $F_n=O(n^2)$. The selection and $F_n\ge M(R_{n+1})$ give $F_n\gtrsim n(\log n+\log(1/\alpha_n))$. Keep as representatives only the internal division points of selected annuli.
+
+For each finite gap of unselected annuli $[a,b]=[2^n,2^m]$ between two selected annuli, use the block number $k$ on the left. At integer radii in the gap set
+\[
+ g(t)=\max\left\{L_k\max(n^2,E(t)),\
+ a^{40}e^{-\lambda\sum_{a\le j<t}\eta(j)},\
+ b^{40}e^{-\lambda\sum_{t\le j<b}\eta(j)}\right\}.
+\]
+The neighboring selections bound $E(a)\le n^2,E(b)\le(m+1)^2$ and imply $\sum_{a\le j<b}\eta(j)\ge 2^{3m/4-1}$. The three terms therefore take exactly the required peak maxima at the endpoints. The one-step logarithmic change is at most $\lambda\eta(t)$, also across the joins by the corresponding selected-annulus bound. In every unselected annulus of index $j$ the profile is $\gtrsim L_k j^2$, from $n^2$ at the first index and the preceding unselected index's lower bound on $E$ thereafter.
+
+Use the trace between the first representative of block $k$ and the wired first representative of block $k+2$. Each representative has a low cross-section before and after it in its own selected annulus. Consequently the proof bounding the long jumps gives the outward rate from $r_i$ by $C r_i^2 r_{i+1}^{-37/2}\le C r_i^{-16}$, independent of any missing intermediate radii. The initial chance to bypass the first representative has the same bound as before. Neighboring representatives within an annulus contribute a resistance sum comparable to $1/B_n$, even without the end intervals. For representatives separated by a gap, cross its two end intervals by the parallel flows within their selected annuli. In the gap use the radial spread along $(t,\lfloor t U\rfloor)$ with $U$ uniform, joining each pair by one horizontal and at most one vertical step. These flows have squared mass $O(1/t)$ per layer and cost at most $Ca^{-39}+CL_k^{-1}\sum_{j=n}^{m-1} j^{-2}$ including spreading and recollection on the two boundary circles. Charge the gap to the block on its left and each short end interval to the selected annulus containing it. Across an outgoing block boundary the first interval of the next block also has resistance $O(2^{-k-1})$. The gap indices are disjoint, and the sum of $a^{-39}$ after the beginning of block $k$ is $O(2^{-k})$. The resulting block resistance totals between first representatives are comparable to $2^{-k}$, the lower bound already coming from the selected-annulus internal intervals. This argument also gives a summable resistance for an explicit infinite unit flow. All individual resistances are bounded, so deletion of total long rate $O(r_I^{-15})$ keeps the reciprocal adjacent rates comparable, by the same cut bound on the trace. The finite birth-and-death comparison thus gives the common occupation bound $s_k=2^{-k}e^{-k^2}$ on all representatives between the first of blocks $k$ and $k+1$, inclusive, with the original summable failure probability.
+
+For a vertex in a selected annulus use the nearest outer representative as before, except in the last short interval: go to its outer circle by the fan and return along the parallel flow to its inner representative. This has resistance $O(1/(L_k n))$. The first short interval is covered by the first representative even though the vertex precedes it. From radius $[2^j,2^{j+1})$ in a gap, carry the fan to the outer radius $b$ and then across the first short interval of the next selected annulus. For the first $2^j$ steps the fan costs $O(j/(L_kj^2))$, and the rest costs at most $O(L_k^{-1}\sum_{\ell\ge j}\ell^{-2})$. Boundary recollection costs $O(b^{-39})$, and that short interval is also $O(1/(L_kj))$ since its base is at least $L_k F_m$, even if the next selection starts a new block. Its first representative lies in the indicated inclusive occupation window. The two-point trace and departure-clock argument now yields a per-vertex failure bounded by $C\exp(-c A_ke^{-k^2}j)$ on the representative occupation event. The annulus has $O(4^j)$ vertices and the resulting sum over blocks and assigned annuli converges. This proves the claims on coverage and the growth of directed crossing counts, as in the original construction.
+
+
+\begin{thebibliography}{9}
+\bibitem{BH} I. Benjamini and J. Hermon, \emph{Recurrence of Markov chain traces}, Ann. Inst. Henri Poincaré Probab. Statist. 56 (2020), 734--759. \href{https://arxiv.org/abs/1711.03479v4}{arXiv:1711.03479v4}.
+\bibitem{LP} R. Lyons and Y. Peres, \emph{Probability on Trees and Networks}, Cambridge University Press, 2016, Chapter 2.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT.
+\end{document}
+

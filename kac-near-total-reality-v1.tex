@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=.95in]{geometry}
+\newtheorem{theorem}{Theorem}
+\title{Near-total reality for Gaussian Kac polynomials: probabilities and the nonreal roots}
+\author{requirebuzz}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute an asymptotic equivalent for the probability that a real Gaussian Kac polynomial has any fixed number of nonreal conjugate pairs, including zero. The exceptional roots, viewed in a microscopic coordinate, concentrate near Hermite zeros with an explicit joint Gaussian fluctuation law. When the number of nonreal pairs tends to infinity but is sublinear, we give the logarithmic probability up to $o(nk)$ and a joint large-deviation principle for their rescaled empirical measure and the first circular trace.
+\end{abstract}
+
+Let $F_n(X)=\sum_{j=0}^n g_j X^j$ with independent standard real Gaussians and let $P_{n,k}$ be the probability of exactly $k$ conjugate nonreal root pairs. Set $m=n-2k$, $\alpha=(n+1)/2$, $N_2=\binom n2$, and
+\[
+B_{m,k}=\frac{2k!}{\sqrt{\pi m}(2m)^k},\qquad
+D_k=\prod_{j=0}^{k-1}\frac{k!}{j!}.
+\]
+\begin{theorem}
+For fixed $k\ge0$,
+\[
+P_{n,k}\sim 2^{-N_2-k}(2m)^{-k(k+1)/2}D_k B_{m,k}^{-\alpha}
+\frac{\exp((7k^2+7k+1)/8)}{\sqrt2}.
+\]
+In particular $P_{n,0}\sim (e^{1/8}/\sqrt2)2^{-N_2}
+(\sqrt{\pi n}/2)^\alpha$.
+\end{theorem}
+
+\section{Exact circular integral}
+Transform real roots to $t_j=(x_j-i)/(x_j+i)=e^{i\theta_j}$ and upper-half-plane roots to $w_a=(z_a-i)/(z_a+i)\in\mathbb D$. Put
+\[
+\begin{aligned}L_t(X)&=\frac{(X-i)-t(X+i)}2,\\
+Q_w(X)&=\frac{((X-i)-w(X+i))((X+i)-\bar w(X-i))}4,\end{aligned}
+\]
+and $D=\|\prod L_{t_j}\prod Q_{w_a}\|_2^2$, the squared coefficient norm. Write
+\[
+H(w)=\prod_a(1-|w_a|^2)\prod_{a<b}|1-w_a\bar w_b|^2,\qquad
+C_m(w)=\prod_{a,j}|t_j-w_a|^2.
+\]
+The root density, obtained by integrating the leading coefficient from the Jacobian $2^k|c|^n|\Delta|$, is
+$2^k\Gamma(\alpha)|\Delta|/
+(\pi^\alpha m!k!\|\prod(X-z_j)\|_2^{n+1})$.
+The Cayley substitution gives
+\begin{equation}
+P_{n,k}=
+\frac{2^{-N_2-k}\Gamma(\alpha)}{\pi^k k!\Gamma(\alpha-k)}
+\int_{\mathbb D^k} H(w)|\Delta(w)|^2
+\mathbb E_{\rm COE_m}[C_m(w)D^{-\alpha}]\,d^{2k}w .
+\label{eq:exact}
+\end{equation}
+Indeed each root difference contributes a factor $2$ and the transformed reference-coordinate Jacobians contribute $2$ per real dimension. The norm contributes $2^{-(n+1)n}$ after raising the product of unscaled linear factors to the power $-(n+1)$, and the Cayley denominators cancel. In these statements one also includes the initial $2^k$ from the root density. The remaining circle density is proportional to $|\Delta(t)|$. Its normalization is
+\[
+m!^{-1}\int_{[0,2\pi]^m}|\Delta(t)|\,d^m\theta
+=\frac{2^m\pi^{(m+1)/2}}{\Gamma((m+1)/2)}.
+\]
+For a direct derivation, on an ordered simplex express the integrand as the determinant of exponentials with frequencies $j-(m-1)/2$ times a constant phase. Expanding the determinant and the Pfaffian of the sign matrix reduces its integral to the Pfaffian of the pair integrals
+$\iint e^{i(ux+vy)}\operatorname{sgn}(y-x)\,dx\,dy$.
+The even case has only opposing frequencies, with absolute values $4\pi/|u|$; in odd dimension augment by the single integrals, pairing frequency zero with the added coordinate and then using the same opposing pairs. Their product gives the displayed value.
+
+Write $p_j=\sum t_l^j$, $p_0=m$. Integration by parts in the circular density gives, for $l>0$,
+\begin{equation}
+\mathbb E[((m+l)p_l+\sum_{a=1}^{l-1}p_a p_{l-a})G]
+=-2\sum_{q\ne0}q\,\mathbb E[p_{q+l}\partial_{p_q}G].
+\label{eq:loop}
+\end{equation}
+To see this, integrate $\sum_j\partial_{\theta_j}(e^{il\theta_j}G|\Delta|)$; the cotangent terms pair into the difference quotient of $t^l$, and the weight vanishes on collision faces. There is a conjugate identity for negative $l$. With $G=p_l^{d-1}p_{-l}^d$, divide the resulting bound by $m$ and use Hölder and $|p_j|\le m$ in the paired and derivative terms. It gives
+$\|p_l\|_{2d}\le\sum_{0<a<l}\|p_a\|_{2d}+2\sqrt{ld}$.
+Therefore any fixed finite vector of traces is uniformly sub-Gaussian. Dividing \eqref{eq:loop} by $m$ in the limit gives the Gaussian moment identity
+$\mathbb E[p_lG]=2l\mathbb E[\partial_{p_{-l}}G]$.
+The real and imaginary parts of positive fixed-order traces converge jointly to independent centered normals with variance $l$ for order $l$, by moment determinacy.
+
+\section{Fixed number of nonreal pairs}
+Put $b_a=i\sqrt{2m}w_a$, $P(x)=\prod_a(x-b_a)$, $S=\Im p_1$, $C=\Re p_2$, and $T=\sum_{j=1}^4|p_j|$. Parseval with $X=e^{i\phi}$ and $x=\sqrt{2m}\cos\phi/(1+\sin\phi)$ on the upper semicircle gives
+\begin{equation}
+\begin{aligned}\frac D{B_{m,k}}&=
+\frac1{k!\sqrt{2\pi}}\int_{|x|\le\sqrt{2m}}|P(x)|^2
+\frac{\prod_a|1-x\bar b_a/(2m)|^2}{(1+x^2/(2m))^{2k+1}}
+\prod_j(1+u\sin\theta_j)\,dx,\\
+u&=\frac{\sqrt{2/m}\,x}{1+x^2/(2m)} .\end{aligned}
+\label{eq:parseval}
+\end{equation}
+The lower semicircle has the same integral by real coefficients. Let $H_j$ be the monic probabilists' Hermite polynomials, orthogonal for the standard Gaussian density $\varphi$ with squared norms $j!$. Write $P=H_k+m^{-1/2}\sum_{j<k}c_jH_j$. Passing from ordered roots to labeled coefficients transforms $|\Delta(b)|^2d^{2k}b$ to $k! m^{-k}d^{2k}c$.
+For bounded $T,c$ the weight in \eqref{eq:parseval} relative to the Gaussian weight is
+\[
+1+\sqrt{2/m}\,Sx+
+\frac{(S^2+C/2-(2k+1)/2)x^2+x^4/8-x\sum_a\Re b_a}{m}
++o(m^{-1})
+\]
+in the integral. Taylor-expand on $|x|\le m^{1/20}$ through degree four; the integrated error is $O(m^{-3/2})$ times a finite Gaussian polynomial moment, while the remainder of the integral is smaller than any inverse power using $\log(1+y)\le y-cy^2$ for $-1<y\le1$. The quartic term combines $1/2$ from the denominator of $u$ and $-3/8$ from the fourth-order logarithm. Using $xH_j=H_{j+1}+jH_{j-1}$ gives the second and fourth moments $2k+1$ and $6k^2+6k+3$ for $H_k^2\varphi/k!$. Completion of the single cross square gives
+\begin{align*}
+m(D/B_{m,k}-1)
+={}&\sum_{j<k}\frac{j!}{k!}|c_j+\mathbf1_{j=k-1}\sqrt2\,k S|^2\\
+&+S^2+\frac{2k+1}{2}C-\frac{10k^2+10k+1}{8}+o(1).
+\end{align*}
+
+For domination, restrict \eqref{eq:parseval} to $1\le|x|\le2$ on the side of the sign of $S$, bounding the product below by $\exp(c|S|/\sqrt m-C')$ and using equivalence of polynomial norms on the fixed interval. Thus
+$D/B_{m,k}\ge c_k e^{c|S|/\sqrt m}(1+\|P-H_k\|^2)$.
+Since $C_m\le4^{km}$, $H(w)\le C_k$, and the full coefficient-domain volume grows at most polynomially, this discards $|S|>A_k\sqrt m$ or $\|P-H_k\|>A_k$ with exponentially small contribution for large fixed $A_k$. The remaining $b_a$ are bounded and $C_m(w)\le\exp(C_k(1+|p_1|/\sqrt m))$. Discard $T>\delta_k m$ by the preceding sub-Gaussian estimates and the coarse lower bound. With bounded $\lambda=\sqrt{2/m}S$, the logarithm of the weight on $|x|\le m^{1/20}$ differs from $-x^2/2+\lambda x$ by at most $C_k(1+T)(1+|x|^6)/m$. Applying $e^v\ge1+v$ and integrating yields
+\[
+D/B_{m,k}\ge e^{\lambda^2/2}
+\bigl(1+\|P(\cdot+\lambda)-H_k\|_{L^2(\varphi)}^2/k!\bigr)
+-C_k(1+T)/m .
+\]
+The increment of the principal term above one is bounded below by $c_k(S^2+\|c\|^2)/m$: translation and its inverse are uniformly bounded on this finite-dimensional coefficient domain, and the exponential contributes a separate $\lambda^2$. Taking $\delta_k$ small gives a dominating integrand $\exp(C_k(1+T)-c_k(S^2+\|c\|^2))$ for the inverse power times the cross factor; uniform integrability follows from the trace bounds.
+
+On bounded sets $H,C_m\to1$, expanding the latter through $p_1,p_2$. Integrating the complex Gaussian squares gives $(2\pi)^k D_k$. The independent pre-tilt laws of $S,C$ tend to $N(0,1)$ and $N(0,2)$; integrating the remaining factors gives $\exp((7k^2+7k+1)/8)/\sqrt2$. The scaling to $b$ contributes $(2m)^{-k(k+1)/2}$ including the Vandermonde, and $\Gamma(\alpha)/\Gamma(\alpha-k)\sim(m/2)^k$. This proves the equivalent.
+
+The same domination proves the conditional fluctuation law. The tilted $S,C$ are independently $N(0,1/2)$ and $N(-(2k+1)/2,2)$. The centered shifted coefficients $c_j+\mathbf1_{j=k-1}\sqrt2\,kS$ have independent real and imaginary parts of variance $k!/j!$, independent of $S,C$. Other fixed trace coordinates retain their original independent Gaussian limits. The unordered $b_a$ approach the simple zeros $h$ of $H_k$, and the corresponding scaled shifts $\sqrt m(b_a-h)$ have the joint limit $-\sum_{j<k}c_jH_j(h)/H_k'(h)$.
+
+\section{A growing sublinear number of pairs}
+\begin{theorem}
+If $k\to\infty$ and $k=o(n)$, then
+$\log P_{n,k}=-N_2\log 2-\alpha\log B_{m,k}+o(nk)$.
+Condition on this event and form $y_a=b_a/\sqrt k$, $\tau=k^{-1}\sum_a\delta_{y_a}$, and $s=\sqrt2 S/\sqrt{mk}$. The pair $(\tau,s)$ satisfies a good large-deviation principle at speed $nk$ with rate
+\[
+J(\tau,s)=s^2/4+1/2+\sup_{v\in\mathbb R}
+\left(\int\log|v-y|\,d\tau(y)-v^2/4+sv/2\right).
+\]
+When the positive logarithmic moment is infinite the rate is infinite. Its unique minimum is at $s=0$ and the standard semicircle law on the real axis.
+\end{theorem}
+
+In \eqref{eq:exact}, the Vandermonde-weighted change to $y$ contributes $(k/(2m))^{k(k+1)/2}$, whose logarithm is $o(nk)$; the same holds for the gamma and factorial prefactors. For an upper bound in the original whole disk use $H|\Delta(w)|^2\le e^{O(k^2)}$ and disk volume $\pi^k$. In \eqref{eq:parseval} put $x=\sqrt k\,v$. Jensen on $1\le|v|\le2$ on the side of the sign of $s$ gives
+\[
+k^{-1}\log(D/B_{m,k})\ge c|s|+2\int\log(1+|y|)\,d\tau-C'.
+\]
+Here the linear circular-trace term of the logarithm is $ksv/(1+kv^2/(2m))$, the remaining real-factor cost is $O(k)$, the correction factors are bounded below since $|b_a|\le\sqrt{2m}$, and the interval-averaged logarithmic kernel exceeds $\log(1+|y|)-O(1)$. Together with $C_m\le4^{mk}$ this gives exponential tightness for the unnormalized measure divided by $2^{-N_2-k}B_{m,k}^{-\alpha}$.
+
+By the uniform sub-Gaussian fixed-mode bounds and a finite Fourier test for any fixed weak neighborhood, the empirical circle measure is within that neighborhood of uniform measure except with probability $e^{-c m^2}$. This exception is negligible at speed $nk$ by the coarse bound. In shrinking neighborhoods,
+$\sup_{|w|\le1}m^{-1}\sum_j\log|t_j-w|\le o(1)$, because the logarithm truncated below is continuous uniformly in both variables and the exact circle average is zero. Thus $C_m$ does not increase the exponent. For the lower bound with bounded $y$ it is also bounded below by $e^{-o(mk)}$.
+
+Under COE, $s$ alone has rate $s^2/4$ at speed $mk$. Indeed integrating $\sum_j\partial_{\theta_j}(\cos\theta_j e^{tS}|\Delta|)$ gives
+$(m+1)\mathbb E_t S=t(m+\mathbb E_t C)$.
+For $|t|\le A\sqrt{mk}=o(m)$, the same circle concentration estimate under this tilt gives $\mathbb E_t C=o(m)$ uniformly, since the tilt is pointwise bounded by $e^{o(m^2)}$ above and below. Integrate in $t$ to obtain limiting scaled log moment-generating function $\lambda^2$ for $s$; exponential tilting then gives the local lower and upper rates.
+
+For bounded $s,v$ and empirical circle laws converging to uniform measure, the real-factor logarithm divided by $k$ is $sv-v^2/2+o(1)$, by Taylor's formula with cubic error $O(\sqrt{k/m})$ and the limiting second circular mode. The correction products in \eqref{eq:parseval} have logarithm $o(k)$ uniformly there. Stirling gives $\log(k^k/k!)/k\to1$. Jensen on any fixed interval in $v$, followed by weak convergence of $\tau$, shows that the lower limit of the logarithmic norm divided by $k$ is at least
+\[
+1+2\sup_v\left(U_\tau(v)-v^2/4+sv/2\right).
+\]
+In detail the averaged logarithm is continuous and bounded below in $y$, giving a lower-semicontinuous integral under weak convergence. Shrinking the interval to a point of finite potential recovers the point value: the averaged logarithm is bounded below by the centered logarithm minus a constant and converges pointwise off that point. If the positive logarithmic moment is infinite every interval average is infinite. For uniformly bounded support of the $y_a$, the matching upper bound follows by upper truncation in the sense of replacing $\log$ below at $-H$, taking the maximum along a convergent subsequence of maximizing $v$, and then letting $H$ increase. Uniform tail control follows from the bound $e^{k(C|v|-cv^2)}$ on the real product (use $\sum\sin^2\theta_j\ge m/4$), correction at most $4^k$, and monic-product bound $k^k(|v|+R)^{2k}$. One integrates this tail rather than multiplying the maximum by $\sqrt m$.
+
+Combining the local upper estimates by a finite cover on compact sets and then using exponential tightness gives the closed-set upper bound with $J$. For a lower bound at a bounded, bounded-density target $\tau$, sample $k$ independent points from it. Their empirical distribution tends to $\tau$ and $\log|\Delta(y)|\ge -C' k^2$ with high probability, by integrability of the two-point logarithm and the law of large numbers for pair averages (apply truncation and then a tail expectation bound). Here $H\ge e^{-O(k^2)}$, and comparison with Lebesgue measure changes logarithm by $O(k)$. Combine with the COE local lower bound for $s$, which is unaffected by the superexponentially rare circle exception. General finite-cost targets follow by disk restriction and then smoothing: uniform integrability of the original positive logarithmic tail and upper semicontinuity of the truncated kernel give the cost upper limit at most the original cost, first on compact $v$ sets; a uniform positive-log-moment bound gives the quadratic tail control outside. This proves the open-set lower bound for the unnormalized measure.
+
+Finally average the expression inside the supremum against the arcsine law on $[s-2,s+2]$. Its logarithmic potential is zero on the interval and positive off it, including at nonreal points, so $J\ge s^2/2$. Equality requires support in this interval and a potential equal to $(v-s)^2/4-1/2$ there almost everywhere for the arcsine law. The translated standard semicircle has this potential, by integrating its Stieltjes transform $(z-\sqrt{z^2-4})/2$; outside, subtracting the quadratic never increases the value. Uniqueness follows on writing $v-s=2\cos\theta$, $y-s=2\cos\phi$: the $l$th positive cosine coefficient of the logarithmic kernel in $\theta$ is $-2\cos(l\phi)/l$. Fubini is justified by a uniform bound on the absolute log integral in $\theta$. All Chebyshev moments determine the probability on the interval. The minimum of $J$ is consequently zero and the normalizing factor has logarithm $o(nk)$; normalizing gives the claimed probability and conditional LDP.
+
+AI tools used: ChatGPT
+\end{document}

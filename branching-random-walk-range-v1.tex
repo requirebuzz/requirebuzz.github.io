@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{Range limits of conditioned critical branching random walks: classification and inversion}
+\author{requirebuzz}
+\begin{document}
+\maketitle
+\begin{abstract}
+Fix a stable index \(1<\alpha\le2\). We study the set of spatial labels of a critical Galton--Watson tree conditioned to have \(n\) vertices. Displacements of children of the same parent may be dependent and may depend on the offspring number. The intensity of the child displacement law is centred and has finite covariance. The rescaled ranges converge in law exactly when the rescaled joint measure of offspring number and child displacement set converges vaguely away from the null family. The limit is a Gaussian tree-indexed range decorated at stable branch points and at independent Poisson times. Conversely, the law of the range determines both the displacement covariance and the joint limiting mark measure. Every admissible covariance and mark measure is realizable.
+\end{abstract}
+\section{Model and statement}
+Let \(\xi\) be nondegenerate, aperiodic and critical. Write \(B_n\) for the norming of the centred offspring walk to the spectrally positive stable law with Laplace transform \(\exp(\lambda^\alpha)\), \(a_n=n/B_n\), \(r_n=\sqrt{a_n}\), and \(\gamma=(\alpha-1)/(2\alpha)\). Independently at every parent sample a copy of \((\xi,Y_1,\ldots,Y_\xi)\). The probability measure \(\nu=\EE\sum_j\delta_{Y_j}\) is centred with finite covariance \(\Sigma\). Let \(M=\max_j|Y_j|\), taking value zero in an empty family. Let \(R_n\) denote the range of the root-based spatial labels divided by \(r_n\), on the tree conditioned to have \(n\) vertices. Put \(K_n=\{0,Y_1/r_n,\ldots,Y_\xi/r_n\}\) and \(\Lambda_n=n\,\mathcal L(\xi/B_n,K_n)\). The state space of \(\Lambda_n\) is \([0,\infty)\times\mathcal K_0\) with \((0,\{0\})\) removed, where \(\mathcal K_0\) denotes nonempty compact sets containing zero, with Hausdorff metric.
+\begin{theorem}
+The laws of \(R_n\) are tight if and only if \(\sup_n n\PP(M>r_n)<\infty\). Under this bound, \(\Lambda_n\) is vaguely relatively compact. Along a subsequence on which \(\Lambda_n\to\Lambda\), the range converges to
+\[
+Z([0,1])\;\cup\!\bigcup_{(t,K)\in\mathcal P}(Z_t+K).
+\]
+Here \(Z\) is conditionally Gaussian given the stable height excursion \(H\) and the marks, with covariance \(\Sigma\inf_{[s\wedge t,s\vee t]}H\). At each jump \(t\) of the coding excursion the mark law is the disintegration of \(\Lambda(dz,dK)\) at \(z=\Delta X_t>0\); marks at first coordinate zero instead form an independent Poisson process of intensity \(dt\,\Lambda(\{0\},dK)\). The laws of \(R_n\) converge along the entire sequence precisely when \(\Lambda_n\) does. For fixed \(\alpha\) the entire-sequence limit law determines both \(\Lambda\) and \(\Sigma\).
+\end{theorem}
+
+\section{The inverse equation}
+Write \(T(z)=\EE z^{|\mathcal T|}\) for total progeny of the unconditioned tree, \(\phi\) for the offspring generating function, and \(G(t)=\phi(1-t)-1+t\). In this section take a bounded finite union \(O\) of open balls of positive radius and \(\Omega=\R^d\setminus\overline O\). Denote the unnormalized range of the unconditioned tree by \(R(\mathcal T)\). For \(\lambda>0\) let
+\[
+f_n(x)=1-\EE[e^{-\lambda|\mathcal T|/n};\ (x+R(\mathcal T)/r_n)\cap O=\varnothing].
+\]
+Assuming whole-sequence range convergence to \(R\), define
+\[
+u_\lambda(x)=\lambda^{1/\alpha}
++g(0)\int_0^\infty e^{-\lambda t}t^{-1-1/\alpha}
+  \PP((x+t^\gamma R)\cap O\ne\varnothing)\,dt ,
+\]
+where \(g\) is the limiting stable density. We use the unconditioned tail bounds
+\[\begin{gathered}
+ \limsup_n B_n\PP(\|R(\mathcal T)\|>\rho r_n)<\infty,\\
+ \lim_{\eta\downarrow0}\limsup_n B_n\PP(\|R(\mathcal T)\|>\rho r_n,\ |\mathcal T|\le\eta n)=0
+\end{gathered}\]
+for each \(\rho>0\). The progeny equation and \(nG(1/B_n)\to1\) imply \(B_n(1-T(e^{-\lambda/n}))\to\lambda^{1/\alpha}\). On a total-size interval \([\eta n,An]\), the remaining term converges by the local limit theorem \(\PP(|\mathcal T|=m)\sim g(0)/(mB_m)\), regular variation and whole-sequence convergence of the ranges. Outside the interval use the displayed bounds and the total-size tail. More precisely, on compact subsets of \(\Omega\), \(B_nf_n\) is bounded, and \(B_nf_n(x_n)\to u_\lambda(x)\) for every \(x_n\to x\) at almost every \(x\). For any compact \(C\), positive distance levels of \(\operatorname{dist}(\cdot,C)\) have Lebesgue measure zero: from a point of the level, a short step toward a nearest point gives a ball of fixed relative radius missing the level. The density theorem proves the assertion. Apply this to each ball and then use Fubini in \(R\) and \(t\), so that probabilities of touching without entering do not obstruct the Riemann-sum limit. In particular the local oscillation of \(B_nf_n\) tends to zero in the successive limits \(n\to\infty\), \(\delta\downarrow0\), at almost every \(x\).
+
+Along any subsequence with \(\Lambda_n\to\Lambda\), we claim in distributions on \(\Omega\) that
+\[
+u_\lambda^\alpha-\lambda-\tfrac12\Sigma:D^2u_\lambda
+=\int 1_{\{(x+K)\cap O\ne\varnothing\}}e^{-zu_\lambda(x)}\,\Lambda(dz,dK). \tag{1}
+\]
+Indeed, independence of descendants gives \(f_n=1-e^{-\lambda/n}\EE\prod_j(1-f_n(x+Y_j/r_n))\). Fix a test support compactly in \(\Omega\), \(a=1/B_n\), and replace the factors' arguments with \(t=f_n(x)\) whenever \(|Y_j|>\delta r_n\). Denote the resulting values by \(w_j\) and the local oscillation by \(\omega=\sup_{|h|\le\delta}B_n|f_n(x+h)-f_n(x)|\). For the truncated product,
+\[
+1-\EE\prod_j(1-w_j)-t
+=-G(t)+\int_{|y|\le\delta r_n}(f_n(x+y/r_n)-t)\,\nu(dy)
++O(\omega G(a)).
+\]
+To see this, telescope around \((1-t)^\xi\) and subtract the sum of the \(w_j-t\). Each telescoping coefficient differs from \(1\) by at most \(\min(1,Ca(\xi-1))\), so the error is at most \(a\omega\EE[\xi\min(1,Ca(\xi-1))]=O(\omega G(a))\), using \(1-\phi'(1-a)\asymp G(a)/a\). After multiplying by \(n\), regular variation gives \(u_\lambda^\alpha\) from \(G\); move translations onto the test function and expand to second order. Centering and the second-moment tail eliminate the linear term and yield \(\Sigma:D^2u_\lambda/2\), since \(n/(B_nr_n^2)=1\). The killing factor contributes \(\lambda\).
+
+On the event that \(x+K_n\) hits \(O\), the original product is zero. In recovering it, one adds the truncated product on that event; up to \(\xi\le AB_n\) it differs from \((1-t)^\xi\) by at most \(A\omega\), and its \(n\)-scaled expectation on the complement of this offspring bound is at most \(n\PP(\xi>AB_n)\). With bounded \(\xi/B_n\), replace \((1-t)^\xi\) by \(\exp[-(\xi/B_n)u_\lambda(x)]\) and use vague convergence, mass tightness at infinity, and the distance-level argument with \(\Lambda\) instead of the law of \(R\). The mark event stays away from zero on the test support. On the no-hit event, endpoints at least \(\epsilon\) outside \(O\) have \(f_n=O_\epsilon(a)\), uniformly even at infinity by the unconditioned radius bound. Their contribution is \(O_\epsilon(na\nu(|y|>\delta r_n))=o(1)\) for fixed \(\delta>0\). The remaining endpoints give a closed boundary strip, excluding marks entering \(O\). Vague convergence on compact cuts bounds the integrated error by its limiting strip mass, which vanishes by the same distance-level argument. In this proof the order is \(n\to\infty\) with \(A,\delta,\epsilon\) fixed, then \(\epsilon\downarrow0\), \(\delta\downarrow0\), and \(A\uparrow\infty\). This proves (1).
+
+For fixed covariance, take a common full-measure set for (1) across finite unions of rational balls and rational \(\lambda>0\), and fix \(x\) there, using only unions whose closures miss \(x\). The dependence on \(\lambda\) is continuous. In fact,
+\[
+u_{\lambda_2}(x)-u_{\lambda_1}(x)=g(0)\int_0^\infty
+(e^{-\lambda_1t}-e^{-\lambda_2t})t^{-1-1/\alpha}
+\PP((x+t^\gamma R)\cap O=\varnothing)\,dt .
+\]
+The avoidance probability tends to one at zero, so \(u_\lambda(x)\) is strictly increasing and has range containing a half-line, since \(u_\lambda(x)\ge\lambda^{1/\alpha}\). Thus (1) identifies by Laplace uniqueness the finite \(z\)-measure attached to each event \(K\cap(O-x)\ne\varnothing\). Inclusion--exclusion recovers finite intersections of hit events; those events generate the Borel structure and cover \(K\ne\{0\}\) by countably many sets of finite measure. The \(K=\{0\}\) part with \(z>0\) is recovered by subtracting from the known stable L\'evy marginal on \(z\ge1/j\), then taking the union over \(j\). Relative compactness and uniqueness now show full convergence of \(\Lambda_n\). Conversely, full convergence of \(\Lambda_n\) yields range convergence by the first part of the theorem. For this converse, the tightness bound follows from vague convergence and regular variation by considering any annulus on which \(\|K\|\) is bounded above and below and \(z\) is bounded; if \(n\PP(M>r_n)\) were unbounded, the same scale-change argument applied to the difference of two tails forces unbounded mass on such an annulus, or directly summing dyadic annuli with norming shifted to \(r_m\) bounds the tail. 
+
+For the dyadic-tail argument, choose \(m_j\) with \(r_{m_j}\sim 2^j r_n\), uniformly up to fixed factors by taking the first crossing with a monotone equivalent norming. Then \(m_j/n\ge c2^{j/(\gamma+\eta)}\) for any fixed \(\eta>0\), by Potter's bound, and \(m_j\PP(M\in(2^jr_n,2^{j+1}r_n])\le C\), as follows by splitting at \(\xi=CB_{m_j}\), bounding the large-offspring part by the stable marginal tail and using vague boundedness on the remaining compact annulus. Summing over \(j\ge0\) gives the stated tightness condition.
+
+\section{Determining the covariance}
+Project onto a unit direction \(e\), and let \(V=\sup_{y\in R} e\cdot y\) and \(v=e^{\mathsf T}\Sigma e\). Set \(\beta=2/(\alpha-1)\) and \(p=\alpha\beta=1/\gamma\). Whole-sequence convergence of \(\Lambda_n\) and regular variation imply that its limit is homogeneous under \((z,K)\mapsto(c^{1/\alpha}z,c^\gamma K)\), with scaling degree \(-1\). Equation (1) applies to the half-space target at distance \(x>0\): the same argument works using the countably many atoms of \(h_e(K)=\max_{y\in K}e\cdot y\) on every compact mark cut, and for the limiting range using the countably many atoms of \(V\) and integration in \(t\). All estimates are local in \(x>0\); the unbounded half-space causes no change to the radius bounds. Write \(w(\lambda)=u_\lambda(1)\),
+\[
+K_0=w(0)=\alpha g(0)\EE V^\beta,\qquad
+F(s)=\int_{\{h_e(K)>1\}}e^{-sz}\Lambda(dz,dK).
+\]
+Then \(u_\lambda(x)=x^{-\beta} w(\lambda x^p)\), and
+\[
+\tfrac v2u_\lambda''(x)=u_\lambda(x)^\alpha-\lambda
+-x^{-p}F(x^\beta u_\lambda(x)).
+\tag{2}
+\]
+In particular, at \(\lambda=0\),
+\(K_0^\alpha-\tfrac v2\beta(\beta+1)K_0=F(K_0)\ge0\).
+The moment is finite by the unconditioned radius bound and whole-sequence progeny integral. If \(v>0\), then \(K_0>0\): conditionally on a height excursion with positive interior height the Gaussian label has a positive probability of taking a positive value.
+
+We need the following estimate, valid whenever \(v>0\):
+\[
+\int_T^{3T}s^{-1-1/\alpha}\PP(s^\gamma V\le1)\,ds
+\ \ge\ cT^{-1/\alpha}e^{-CT^\gamma}\quad(T\text{ sufficiently large}).\tag{3}
+\]
+Use the unconditioned tree and a spine of \(\lfloor a_n\rfloor\) generations per block, counting good downward paths in expectation. The ordinary many-to-one identity weights a family with \(\xi\) and chooses the continuing child uniformly, leaving the other children's trees independent with the original law. At each step require \(\xi\le B_n\), \(M\le r_n/8\), and each side tree to have progeny at most \(n\) and radius at most \(r_n/4\) relative to its root. The step fails with probability \(O(1/a_n)\) under the spinal law: respectively, use \(1-\phi'(e^{-1/B_n})=O(1/a_n)\), \(B_n\PP(M>r_n/8)=O(1/a_n)\), and \(1-\phi'(1-C/B_n)=O(1/a_n)\), since each side tree fails with probability \(O(1/B_n)\). The whole block satisfies these local restrictions with probability bounded below. Conditional on satisfying them, steps remain independent and identically distributed within a row. If \(D_n\) is the one-step excluded event and \(Y\) is the selected displacement in direction \(e\), the conditional drift is \(o(1/r_n)\) by
+\[
+|\EE_*[Y;D_n]|\le \EE_*[Y^2;D_n]^{1/2}\PP_*(D_n)^{1/2}=o(1/r_n).
+\]
+The variance tends to \(v\) and Lindeberg follows from the finite second moment of \(Y\) under the spinal law. The functional central limit theorem gives a uniform positive probability that the block's maximum relative coordinate is below \(r_n/4\) and its endpoint is between \(-2r_n\) and \(-r_n\). For the side-tree progeny, a conditional one-step expectation is at most
+\[
+C\EE_*[(\xi-1)1_{\{\xi\le B_n\}}]\,
+ \EE[|\mathcal T|;|\mathcal T|\le n]\le CB_n .
+\]
+The two factors are \(O(B_n/a_n)\) and \(O(a_n)\), respectively, using the generating function and local limit theorem. Markov's inequality lets us also require total side progeny at most \(C_0n\) per block, while the success probability stays at least a fixed \(p_0>0\).
+
+Concatenate \(k=\lceil C_1T^\gamma\rceil\) such blocks. Every off-spine position then stays below the wall at \(r_n\); the endpoint is at most \(-kr_n\). At that endpoint require a fresh tree of size in \([Tn,2Tn]\) and radius at most \(kr_n\). For sufficiently large \(C_1\), tightness and regular variation imply its probability is at least \(cT^{-1/\alpha}/B_n\) for large \(n\), with \(T\) fixed. The expected number of such paths is at least \(p_0^k cT^{-1/\alpha}/B_n\). There cannot be two qualifying paths: at the first divergence, one terminal tree of size \(>n\) would lie within the other path's side tree of size at most \(n\). The whole tree has size in \([Tn,3Tn]\) for large \(T,n\), since \(k=O(T^\gamma)\) and \(\gamma<1\). Multiplying by \(B_n\) and applying the fixed-size-interval local-limit sum proves (3). The closed-wall event causes no boundary problem after integration in \(s\).
+
+Suppose now two distinct variances \(v_1,v_2\) give the same \(V\). At least one is positive, so (3) applies and \(K_0>0\). Eliminate \(u_\lambda''(1)\) from (2) to find
+\[
+\lambda=\Psi(w(\lambda)),\qquad
+\Psi(s)=s^\alpha-\frac{v_2F_1(s)-v_1F_2(s)}{v_2-v_1}.
+\]
+Each \(F_i\) is a Laplace transform of a finite measure and is analytic and nonincreasing for positive arguments. As \(\Psi\) has a zero of finite order \(m\) at \(K_0\), inversion gives a convergent expansion \(w(\lambda)=K_0+A\lambda^{1/m}+O(\lambda^{2/m})\), \(A>0\). For \(m\ge2\), compare the coefficient of \(\lambda^{1/m}\) in (2) with \(v_i>0\), differentiating the convergent expansion near \(x=1\). With \(q=p/m-\beta\), it gives
+\[
+\tfrac{v_i}{2}q(q-1)=\alpha K_0^{\alpha-1}-F_i'(K_0).
+\]
+But \(-\beta<q\le0\); thus the left hand side is strictly smaller than \(v_i\beta(\beta+1)/2\), whereas the right hand side is strictly larger by the identity at zero. If \(m=1\), analyticity of \(w\) at zero forces some positive exponential moment for the measure with density \(g(0)s^{-1/\alpha}\PP(s^\gamma V\le1)\). Indeed the derivative of \(w\) is its Laplace transform for \(\lambda>0\); repeatedly differentiate, take \(\lambda\downarrow0\) by monotone convergence, and apply the analytic factorial bound to the moments. This contradicts (3), because \(\gamma<1\). Hence the variance in every direction is uniquely determined, and polarization determines \(\Sigma\). The same argument identifies the covariance from the convex hull alone.
+
+\section{Conditioned path bounds and the Gaussian label limit}
+We supply the forward estimates used above. Write \(p_N(j)=\PP(S_N=j)\) for the offspring walk. The local limit theorem gives \(\sup_jp_N(j)\le C/B_N\), \(p_n(-1)\sim g(0)/B_n\); Dwass's formula gives \(\PP(|\mathcal T|=n)=p_n(-1)/n\). For \(b_h=\PP(\operatorname{ht}\mathcal T\ge h)\), the recursion \(b_{h+1}=b_h-G(b_h)\) and regular variation give \(h\sim b_h/((\alpha-1)G(b_h))\). Indeed integrate \(1/G\) across successive intervals, whose adjacent endpoints have ratio tending to one, and apply Karamata's theorem. Thus \(b_{\lfloor a_n\rfloor}\asymp1/B_n\) and \(b_h\) is regularly varying with exponent \(-1/(\alpha-1)\).
+
+The identity
+\[
+[z^N]\frac{T(z)^m}{1-z\phi'(T(z))}=p_N(-m)
+\tag{4}
+\]
+follows by substituting \(z=u/\phi(u)\) in the coefficient integral. Define the spinal law by \(\EE_* f=\EE\sum_{i=1}^{\xi} f(\xi,\mathbf Y,i)\). For a downward path of length \(j\le3a_n\) let \(F\) depend on those \(j\) spinal families and let \(m=\sum_{i=1}^j(\xi_i-1)\) count unused children. If the endpoint subtree has height at least \(h\), the conditional expected number of these paths equals
+\[
+\frac{n}{p_n(-1)}\EE_*\!\left[1_F\!
+ \sum_{t\le n-j}\PP(|\mathcal T|=t,\operatorname{ht}\ge h)p_{n-j-t}(-m)\right]
+ \le Cn(b_h+B_n^{-1})\PP_*(F).
+\tag{5}
+\]
+Use the uniform local limit bound for \(t\le n/2\); for larger \(t\) use \(\PP(|\mathcal T|=t)\le C/(nB_n)\) and \(\sum_{i\le n}\sup_jp_i(j)\le Cn/B_n\). The inverse denominator in (4) inserts an arbitrary chain of ancestors above the path's initial vertex. If the only endpoint restriction is a family event \(D\), its generating function is \(z\EE[1_DT^\xi]\) and (4) instead gives \(Cn\PP_*(F)\PP(D)\), including for \(j=0\). These estimates use no extra offspring moments.
+
+Under the conditioned law the multiset of families is that of \(n\) independent families given \(S_n=-1\), by the cyclic lemma. For \(D=\{M>\epsilon r_n,\ \xi\le KB_n\}\), the count \(J\) has first moment bounded below by \(c_K n\PP(D)\) and second factorial moment bounded by \(Cn^2\PP(D)^2\), by the local limit theorem. Together with the vanishing \(n\PP(\xi>KB_n)\) tail as \(K\uparrow\infty\), this proves that \(\max_e|Y_e|=o_{\PP}(r_n)\) is equivalent to \(n\PP(M>\epsilon r_n)\to0\) for each \(\epsilon>0\). The same moment bounds prove necessity of the theorem's tightness condition: if \(n_j\PP(M>r_{n_j})\to\infty\), choose \(m_j=\lfloor c_A n_j\rfloor\) with \(2Ar_{m_j}<r_{n_j}\). Then \(m_j\PP(M>2Ar_{m_j},\xi\le B_{m_j})\to\infty\); with probability bounded below independently of \(A\), the range has diameter greater than \(2A\).
+
+Here are the details of the spatial modulus. Let \(h_l=2^{\lfloor\log_2 a_n\rfloor-l}\) down to \(h_l=1\), and \(y_l=r_n/(l+1)^2\). Under the theorem's tightness condition, regular variation and its asymptotic inverse give \(n\PP(M>y_l)\le C(l+1)^c\) for a fixed \(c\). The endpoint family bound with a union over path lengths \(1\le j\le8h_l\) shows that the probability of two large edges on a single such path, the first with its actual traversed displacement exceeding \(y_l\) and the second with family maximum exceeding \(y_l\), is at most \(C2^{-l}(l+1)^{c+4}\). Here the first-edge cost is \(\nu(|y|>y_l)\le C/y_l^2\). Choose a common random offset modulo \(h_0\), defining nested depth grids modulo \(h_l\). At each grid vertex with a descendant of depth at least \(h_l\) below it, examine the last at most \(2h_l\) edges and all their suffix sums after deleting displacements larger than \(y_l\). The probability on a spinal path that a suffix sum exceeds \(C_0y_l\) is at most \(C_D(h_l/y_l^2)^D\) for any fixed \(D\) with \(C_0\) sufficiently large. The truncation drift is bounded by \(2h_l\EE_\nu|Y|^2/y_l\); apply the exponential maximal inequality to the centred reversed path with increment bound \(2y_l\), variance sum \(O(h_l)\), and exponent \(x/(2y_l)[1-\log(1+2xy_l/O(h_l))]\). Use both signs and all coordinates.
+
+The expected number of failing grid endpoints is bounded by \(Cnb_{h_l}/h_l\) times that spinal probability by (5). For depth \(j<2h_l\), count from the root using the forest probability \(mp_s(-m)/s\) instead of \(p_s(-m)\). When \(s\asymp n\) this is \(O(1/n)\), because \(p_s(-m)\le C B_s^{-1}e^{-cm/B_s}\): split the walk into two halves, applying the local bound to the half not required to be at or below \(-m/2\), and the negative Laplace bound to the other. For \(t>n/2\) the sum over forest sizes is at most one. The resulting expectation per root depth is \(C(B_n b_{h_l}+1)\) times the spinal probability, and summing the depths with grid probability \(1/h_l\) stays within the stated bound. Potter's bound bounds \(nb_{h_l}/h_l\) by \(C2^{l(2+1/(\alpha-1))}\). Hence all exceptional probabilities are summable and vanish as the lowest inspected level \(L\) tends to infinity.
+
+For a vertex \(v\) let \(p_h(v)\) be the latest depth-grid ancestor at depth at most \(|v|-h\), or the root if none exists. Intervals between \(p_{2h}(v)\) and \(p_h(v)\) have length at most \(2h\) and the endpoint has height remaining at least \(h\) when the interval is nonempty. The final grid-to-vertex interval has at most one edge. At scale \(l\), at most one deleted large edge occurs in each interval. The first such edge on the chain is bounded by the global maximum; after an exceedance at scale \(l\), the next exceedance is within \(4h_l\) and cannot exceed \(y_l\). Thus both small-edge and large-edge sums are bounded by \(C\sum_{l\ge L}y_l\) plus a constant times the maximal edge. For ancestor and descendant at distance at most \(h_L\), their projections at that scale are either equal or successive grid points, possibly meeting the root; the same suffix bound and at most one large edge apply. Split a general pair at its common ancestor. When the maximal edge is \(o_{\PP}(r_n)\), the labels therefore have the required uniform probabilistic modulus in tree distance. Height-process convergence translates the modulus to lexicographic times, since the minimum height between two vertices differs by at most one from the common-ancestor height.
+
+For the joint label limit, sample finitely many vertices uniformly without replacement and condition on the reduced plane-tree shape, chain lengths \(\ell_j\), and all families and selected children at its distinguished vertices, but not the sampled lexicographic times. Distinguished vertices include root, sampled vertices and branch points. Along each chain \((D,Y)=(\xi-1,Y_i)\) has the independent spinal law before reweighting. Indeed if \(s\) is skeleton size and \(K=K_*+\sum D\) is the number of unused positions, the only weight is the probability that \(K\) ordered trees fill the remaining size, \(w_n(K)=Kp_{n-s}(-K)/(n-s)\). Heights and the offspring maximum let us restrict, at arbitrarily small loss, to \(\delta a_n\le\sum\ell_j\le Ca_n\), \(K_*\le CB_n\). On such sets \(nw_n\) is uniformly bounded and converges on compact scaled \(K\)-intervals to \((K/B_n)g(-K/B_n)\) in the local limit sense. Furthermore
+\[
+a_n\EE_*[1-e^{-\lambda D/B_n}]\to\alpha\lambda^{\alpha-1},\qquad
+a_n\EE_*[(e^{i\theta\cdot Y/r_n}-1)(1-e^{-\lambda D/B_n})]\to0.
+\]
+For the second formula restrict first to bounded \(Y\) and use the first; for the tail use Cauchy--Schwarz with \(\EE_*|Y|^2<\infty\) and \(\EE_*(1-e^{-\lambda D/B_n})^2=O(1/a_n)\). Therefore along \(\ell_j/a_n\to t_j,\ K_*/B_n\to z\), the scaled displacement sums converge to independent normals of covariances \(t_j\Sigma\), independently of the limit of \(K/B_n\), whose Laplace transform is \(\exp(-\lambda z-\alpha\lambda^{\alpha-1}\sum t_j)\). This limit is strictly positive and finite. The limiting expected rescaled weight is positive, so reweighting does not change the Gaussian limit. Compactness gives uniformity on the restricted data. Distinguished edges vanish under the maximal-edge assumption. Letting the sample size grow and approximating deterministic times by uniform order statistics proves the stated conditional Gaussian covariance, first against functions of finitely many heights, then against the full height process.
+
+\section{The marked range limit}
+Under the tightness bound, Potter's estimate gives bounded \(n\PP(M>\epsilon r_n)\) for every \(\epsilon>0\) and a uniformly vanishing limsup bound for \(n\PP(M>Ar_n)\) as \(A\to\infty\). The offspring coordinate satisfies the same bounds, by stable attraction. Compactness of the compact-set hyperspace on bounded balls gives vague relative compactness. The first marginal away from zero is the Lévy measure \(\Pi\) by the stable triangular-array theorem.
+
+Cut spatial steps larger than \(\delta_n r_n\) to zero, with \(\delta_n\downarrow0\) chosen slowly enough that \(r_n\EE_\nu[|Y|;|Y|>\delta_n r_n]\to0\) and \(a_n\nu(|Y|>\delta_n r_n)\to0\). For fixed \(\delta>0\) these statements follow from the second moment, allowing diagonalization. The preceding spatial modulus proof applies to truncated increments: the removed mean costs \(o(1)h_l/r_n\) per examined path, and the resulting maximum is deterministically \(o(r_n)\). On the independent spinal chains the probability of changing a displacement sum tends to zero. Accordingly the Gaussian limit holds for the truncated labels. At fixed threshold \(\epsilon r_n\), the two-large-edge path bound over distances at most \(Ca_n\) is
+\(O_C(na_n\nu(|Y|>\epsilon r_n)\PP(M>\epsilon r_n))=o(1)\).
+Apply (5) to paths of length one and endpoint height \(\rho a_n\) to bound the probability of a tall subtree below any large edge by \(O_\rho(a_n\nu(|Y|>\epsilon r_n))=o(1)\). For volume, count paths of length at most \(Ca_n\) from a large first edge to an arbitrary endpoint, using the endpoint family estimate; the expected affected proportion at depths at most \(Ca_n\) is \(O_C(a_n\nu(|Y|>\epsilon r_n))\). Discard the height-tail event by tightness. Another slow diagonal choice of \(\delta_n\) makes all three conclusions hold also at the moving threshold.
+
+At the unconditioned walk level the increments and marks converge jointly to the Lévy walk with independent conditionally prescribed jump marks and an independent Poisson component at first coordinate zero. For a nonnegative continuous compactly supported mark test \(f\), the contribution removed from the one-step characteristic function upon marking is, after scaling by \(n\),
+\[
+\int e^{i\theta(z-1/B_n)}(1-e^{-f(z,K)})\,d\Lambda_n
+\longrightarrow \int e^{i\theta z}(1-e^{-f(z,K)})\,d\Lambda.
+\]
+Take products on disjoint time intervals and use the walk invariance principle and compact mark count bounds for joint tightness. For the bridge condition, on the first \(\lfloor nt\rfloor=m\) steps, \(t<1\), the density is \(p_{n-m}(-1-S_m)/p_n(-1)\), uniformly bounded and converging to the stable bridge density ratio. The terminal part is controlled by reversing the exchangeable bridge. Rotate the bridge and marks together at the minimum using the cyclic lemma and the Vervaat transformation: the limiting minimum is unique and continuous, without a mark there, and the independent time-homogeneous Poisson component stays independent after such rotation. The joint convergence of the unmarked walk and height, with limiting height a measurable functional of the excursion, then determines the joint limit of walk, height and marks.
+
+To condition the truncated label limit on the marks, fix a continuity threshold \(\epsilon>0\) of \(\max(z,\|K\|)\) and let \(J_n\) be the number of parents exceeding it. The cyclic lemma and local limit theorem bound, for every \(p\) and \(n\ge2p\),
+\[
+\EE_n(J_n)_p\le C [n\PP(\max(\xi/B_n,M/r_n)>\epsilon)]^p\le C C_\epsilon^p.
+\]
+Sum over ordered choices of \(p\) distinct marked parents jointly with a fixed number of uniform samples. Collisions with samples contribute \(O(1/n)\). Add the marked parents to the distinguished reduced-tree vertices, fixing their full families as well. Do not impose any exclusions on families not selected as marks. Consequently the reduced-tree reweighting is exactly as before; high-probability restrictions transfer to the factorially weighted law by Cauchy--Schwarz and the higher-moment bounds. Each distinguished contribution in the truncated labels is at most \(\delta_n r_n\), hence negligible for fixed \(p\). Restore mark times using the empirical proportion of uniform sampled vertices preceding them, uniformly accurate as the sample size grows by the empirical distribution bound. This gives Gaussian conditional characteristic functions tested against every fixed factorial moment of the marks and bounded continuous functions of the heights. The bound \(CC_\epsilon^p\) passes to the limiting counts. The factorial series for \(\prod(1+f)\) is therefore absolutely integrable for bounded \(f\); taking it term by term identifies the joint mark Laplace functional and Gaussian characteristic function. Finally decrease the threshold to zero.
+
+A descendant below a large edge differs from the parent's cut label plus the edge displacement by \(o_{\PP}(r_n)\), uniformly: there is at most one large edge on its ancestral line, and the subtree below that edge has negligible scaled height, so use the cut-label modulus. Conversely, each translated child point has a representative (the child itself), and each point of the cut range either is unchanged or is \(o_{\PP}(r_n)\) from the real position of a large-edge parent. Thus the two-sided Hausdorff approximation holds. Dropping all marks of radius at most \(\epsilon\) changes it by at most \(\epsilon\), and only finitely many remaining marks occur. The full limiting union is closed since marks accumulating from distinct times have radii tending to zero. The empirical label measure converges jointly to the Gaussian occupation measure because the changed vertices have proportion \(o_{\PP}(1)\). This proves the marked limit and sufficiency of the tightness condition.
+
+\section{Unconditioned tail bounds used by the inverse argument}
+Let \(A(x)=1/B_{\lfloor m(x)\rfloor}\), where \(m\) is an asymptotic inverse of \(r_n\); \(A\) has regular variation exponent \(-\beta\). Put \(U(x)=\PP(\|R(\mathcal T)\|\ge x)\) and \(h=\lfloor\kappa x^2\rfloor\). The probability of any parent producing a step larger than \(x/4\) before height \(h\) is bounded by \(h\PP(M>x/4)\), using unit expected generation size. Otherwise, stop all lines when first reaching radius \(x/2\); their stopped positions are within radius \(3x/4\). The expected count of stops before height \(h\) is at most the maximal-event probability of the mean-zero \(\nu\)-walk, by many-to-one, which is at most \(C\kappa\) by its square-integrable martingale maximal inequality. Any descendant reaching \(x\) then needs a further range at least \(x/4\). Thus \(U(x)\le b_h+h\PP(M>x/4)+C\kappa U(x/4)\). The first two terms are \(O_\kappa(A(x))\); choose \(\kappa\) with \(C\kappa4^\beta<1\) and iterate at large \(x\) to get \(U(x)=O(A(x))\). For \(x=d r_n\), the two early-hit terms alone are \(O_d(\kappa/B_n)\). To control large heights on \(|\mathcal T|\le\eta n\), tilt by \(z=\exp(-1/(\eta n))\) with normalizer \(t=T(z)\). The offspring law after tilting is \(p_jt^j/\phi(t)\), stochastically dominated by the original law, and has mean \(m_z=z\phi'(t)\). From \(G(1-t)=t(z^{-1}-1)\) and regular variation, \(1-t\asymp B_{\lfloor\eta n\rfloor}^{-1}\) and \(1-m_z\asymp a_{\lfloor\eta n\rfloor}^{-1}\). Therefore the original probability of height at least \(h\) and size at most \(\eta n\) is at most \(e\,m_z^{\lfloor h/2\rfloor} b_{\lfloor h/2\rfloor}\). Multiply by \(B_n\) and successively let \(n\to\infty,\eta\downarrow0,\kappa\downarrow0\). These are the bounds used in Section 2.
+
+\section{Classification of the parameters and realization}
+Let \(V_\Sigma=\operatorname{im}\Sigma\). Every limiting mark lies in \(V_\Sigma\), since every displacement has zero projection onto the kernel, by the second moment and the definition of \(\nu\). Comparison of \(n\) and \(\lfloor tn\rfloor\) proves homogeneity:
+\(\Lambda(S_tA)=t^{-1}\Lambda(A)\), where
+\(S_t(z,C)=(t^{1/\alpha}z,t^\gamma C)\).
+For \(z>0\), the normalized shape \(z^{-1/\beta}C\) is invariant under \(S_t\), so the joint measure is \(\Pi(dz)\mathcal L(z^{1/\beta}F)(dC)\) for a single random compact shape \(F\subset V_\Sigma\) containing zero. Indeed each fixed shape event has a first-coordinate tail proportional to \(z^{-\alpha}\), and \(\Pi(dz)=z^{-1-\alpha}dz/\Gamma(-\alpha)\) when \(\alpha<2\). The mass of these marks with radius above \(1\) is \(\EE\|F\|^p/(\alpha\Gamma(-\alpha))\), so \(\EE\|F\|^p<\infty\). At \(\alpha=2\) there is no positive first-coordinate part. The \(z=0\) part is uniquely representable by
+\[
+\delta_0(dz)\int \tau(dG)\int_0^\infty p\,u^{-p-1}\delta_{uG}(dC)\,du ,
+\]
+where \(\tau\) is the finite measure of shapes at radii above one, and \(G\subset V_\Sigma\) is compact, contains zero and has radius one. These conclusions follow by the same tail scaling after polar decomposition.
+
+For realization, when \(\alpha<2\) allocate a first type of degree-\(k\) families with probabilities \(c k^{-1-\alpha}\), \(k\ge2\). In all cases allocate a second type with probabilities \(c'k^{-1-b}\), \(b>2\). Make the coefficients sufficiently small that criticality can be achieved by positive masses at zero and one. This sets aperiodicity and \(B_n\sim(c\Gamma(-\alpha)n)^{1/\alpha}\) in the first case and \(B_n\sim\sqrt{n\operatorname{Var}(\xi)/2}\) in the second. Write \(r_n\sim Dn^\gamma\). Take measurable approximants \(P_k(C)\subset C\) containing zero and having \(m_k=O(\log(k+1))\) points, with \(m_k\to\infty\), \(m_k\le k\), converging to \(C\) in Hausdorff distance. For instance, take nearest points to a dense fixed rational sequence by a compact-valued measurable selection, taking just the first \(m_k-1\) together with zero. The selected sequence is dense in \(C\).
+
+For \(k\) above a fixed cutoff \(k_0\), assign nonzero displacements only to points of the following sparse approximants, putting all unused displacements at zero. For the first type use \(k^{1/\beta}P_k(F)/\sqrt{c\Gamma(-\alpha)}\). For the second type put \(l=\tau(\text{all shapes})\), use all zero displacements when \(l=0\), and otherwise use \(D(bl/c')^{1/p}k^{b/p}P_k(G)\) with \(G\) drawn from \(\tau/l\). First-type Riemann sums at \(k/B_n\to z>0\) yield the desired kernel. The part \(k\le\delta B_n\) contributing radius at least \(\epsilon\) costs at most \(C_\epsilon \EE[\|F\|^p;\ \|F\|\ge c_\epsilon\delta^{-1/\beta}]\) after multiplying by \(n\), by summing \(k^{-1-\alpha}\) first at fixed \(\|F\|\). Thus it vanishes as \(\delta\downarrow0\). Second-type Riemann sums at scale \(n^{1/b}\) have zero limiting offspring coordinate and radial tail \(l u^{-p}\). The large-degree cutoff errors go to zero by the summable power tails.
+
+The spatial intensity's second moment from these types is bounded by
+\[
+C\sum_{k\ge k_0}m_k(k^{-1-\alpha+2/\beta}\EE\|F\|^2+
+ k^{-1-b+2b/p}),
+\]
+omitting absent terms. The first exponent is \(-2\), the second is strictly smaller than \(-1\), so the raw second-moment matrix \(A\) and the mean \(m\) of this part can be made arbitrarily small. If \(p_1\) is the degree-one mass, give its step mean \(-m/p_1\) and covariance \((\Sigma-A)/p_1-mm^{\mathsf T}/p_1^2\). This matrix is positive semidefinite for large \(k_0\) by positive definiteness of \(\Sigma\) restricted to \(V_\Sigma\). A bounded distribution realizing it is obtained by independent symmetric signs in the eigenbasis. If \(V_\Sigma=0\), use zero displacements throughout. This correction does not change the limiting family measure. Inversion and the marked limit complete the classification.
+
+\section{Reduced observations and a critical moment identity}
+The convex hull of the range obeys the same classification with every family mark replaced by its convex hull. Forward convergence follows because forming a convex hull is Hausdorff continuous and commutes with convexifying all terms of a union before taking the final hull. For inversion use finite unions of open half-spaces in (1): their hit events are invariant under convexification. Almost-everywhere limits have the same proof, since boundary-only contact for each given compact set imposes one affine hyperplane condition on \(x\). A countable family of rational directions and thresholds, at one common good \(x\), and inclusion--exclusion recover the simultaneous upper-tail events of finitely many support-function coordinates. A compact convex set is determined by its support function on a dense set of directions. Covariance is already recovered direction by direction. Convex shapes are all realizable by the previous construction with convex target shapes.
+
+For fixed \(e\), under the full radius tightness assumption, convergence in law of the direction maximum is equivalent to vague convergence of the measures \(n\mathcal L(\xi/B_n,h_e(K_n))\) off the origin. Necessity is the single-direction version of (1), giving all strict upper-tail \(z\)-measures by Laplace uniqueness after recovering \(v\) as above, and then the part at \(h_e=0,z>0\) by marginal subtraction. The fixed-direction covariance proof uses only whole-sequence convergence of the maximum, radius tightness, and homogeneity of the convergent directional measure. To avoid circularity, for each model in which the maximum converges, first apply (1) with its own \(v\) to show uniqueness of every directional cluster measure; this gives its homogeneity before comparing \(v\) across models. Sufficiency follows along each full mark cluster point, since the maximum in the decorated range depends only on \(e\cdot Z\) and the marks' directional supports. Large preimages of compact support tests under the directional projection are discarded using the uniform tails before applying vague convergence. Marginals in different directions observed separately do not encode their joint law.
+
+If \(v>0\), the critical moment in the covariance proof is the unique positive solution of
+\[
+K_0^\alpha-\frac{v\beta(\beta+1)}2K_0=F(K_0).
+\]
+The right side is nonnegative and nonincreasing, so a positive solution must be at or above the positive zero of the left side, where the latter is strictly increasing. This includes \(\alpha=2\), for which \(g(0)=1/(2\sqrt{\pi})\), \(\beta=2\), \(K_0=\EE V^2/\sqrt{\pi}\), and
+\(K_0^2-3vK_0=\int h_e(G)^4\tau(dG)\).
+The moment identity concerns the stated \(r_n\)-normalization.
+
+\paragraph{Principal external inputs.}
+The walk and height invariance principles used here are the stable conditioned Galton--Watson results of Duquesne (2003), Theorem 3.1, and the stable-lattice local limit theorem described by Kortchemski, arXiv:1109.4138, Theorem 1. For the normalization and simultaneous walk and height formulation see Kortchemski, arXiv:1504.04358, equation (1); for the bridge rotation and minimum see Kortchemski, arXiv:1110.2163v4, Proposition 6.9. No leaf-count conditioning variant is used.
+
+\par\medskip\noindent AI tools used: ChatGPT.
+\end{document}

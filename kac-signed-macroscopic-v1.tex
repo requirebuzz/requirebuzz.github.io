@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\title{Signed macroscopic real-root deviations for Gaussian Kac polynomials}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the real Gaussian Kac polynomial we give an explicit two-parameter equilibrium measure and rate for any feasible macroscopic proportions of positive and negative real zeros. The same rate governs exact counts and joint lower thresholds. The empirical measure of all zeros concentrates exponentially at the associated equilibrium. Symmetric and one-sided constraints reduce to elliptic integrals.
+\end{abstract}
+Write $F_n(z)=\sum_{j=0}^n g_jz^j$ with independent standard real Gaussians, and let $\nu_n$ denote the empirical probability measure of all its roots. Counts $N_+,N_-$ refer to the open positive and negative axes.
+\begin{theorem}
+Suppose $m_\pm\ge0$, $n-m_+-m_-$ is an even nonnegative integer, and $m_\pm/n\to r_\pm$. Then
+\[
+n^{-2}\log\Pr(N_+=m_+,\,N_-=m_-)\longrightarrow-I(r_+,r_-).
+\]
+Replacing both equalities by lower thresholds leaves this limit unchanged. In either case, conditionally on the event, the probability that $\nu_n$ lies outside any weak neighborhood of the equilibrium $\mu$ below is at most $\exp(-c n^2)$ for some $c>0$ and all sufficiently large $n$.
+\end{theorem}
+
+\section{Explicit equilibrium}
+Reflect if necessary so that $r_+\ge r_-$. Choose $-1\le A\le0$ and $A\le B\le-A$, and set $q=-A-B$, $d_0=1+AB$, and $D=d_0/q$ (infinite when $q=0$). Put
+\[
+T(z)=\sqrt{(z-A)(z-B)}\sim z,\qquad
+R(z)=\frac{\sqrt{d_0+qz}}{\sqrt{1-z^2}},
+\]
+with positive square roots in the interior of $(-1,1)$ whenever the radicands are positive. Define $\eta$ by the densities
+\[
+\begin{cases}
+(1-R(x))/(\pi\sqrt{(x-A)(B-x)}),&A<x<B,\\
+\sqrt{d_0+qx}/(\pi\sqrt{(x^2-1)(x-A)(x-B)}),
+&-D<x<-1\ \text{or}\ x>1,\\
+0,&\text{otherwise}.
+\end{cases}
+\]
+Formulas at degeneracy mean the simplified expressions or their continuous limits. Choose the parameters so that the masses of the right and left exterior pieces are $r_+,r_-$. The equilibrium $\mu$ is obtained by lifting $\eta$ equally to the two inverse images under $J(z)=(z+z^{-1})/2$.
+For $A<B$, set
+\[
+h=\tfrac12\int_B^1 R(x)/T(x)\,dx,\qquad
+h_-=h-\tfrac12\int_{-1}^A R(x)/|T(x)|\,dx.
+\]
+Then
+\[
+I=\tfrac14\log((B-A)/2)+\tfrac12[r_+h+r_-(h-h_-)].
+\]
+For $A=B$, let $L=(\log 2+U_\eta(A))/2$, where $U_\eta$ is the planar logarithmic potential. The corresponding formula is $(L-r_- h_-)/2$, with $r_-h_-=0$ if $r_-=0$ and otherwise $h_-$ as characterized below.
+
+\section{From the coefficient law to the variational problem}
+Write $m=m_++m_-$, $k=(n-m)/2$, and $\alpha=(n+1)/2$. With a labeled root vector $z$ containing the conjugate partners, the density to integrate against Lebesgue measure on the two real half axes and the upper half plane is
+\[
+\frac{2^k\Gamma(\alpha)}{\pi^\alpha m_+!m_-!k!}
+\frac{|\Delta(z)|}{\|\prod_j(X-z_j)\|_2^{n+1}}.
+\]
+Indeed, evaluation of polynomial variations at the distinct roots gives the Vandermonde determinant, and conversion from conjugate coordinates gives $2^k$ in the Jacobian $2^k|c|^n|\Delta(z)|$ for leading coefficient $c$. Integrating $c$ gives the gamma factor. Here the norm is the Euclidean coefficient norm.
+
+On the sphere write $d(z,w)=|z-w|/(\langle z\rangle\langle w\rangle)$ with $\langle z\rangle=\sqrt{1+|z|^2}$ and $V_\nu(z)=\int\log d(z,w)d\nu(w)$. Dividing every polynomial factor by $\langle z_j\rangle$ and the Vandermonde factors accordingly leaves the finite reference measures $dx/(1+x^2)$ and $d^2z/(1+|z|^2)^2$. Comparing the coefficient norm to the supremum on the unit circle changes log probability by $O(n\log n)$, since their ratio is in $[1,\sqrt{n+1}]$. The variational cost is consequently
+\[
+\mathcal I(\nu)=M(\nu)-\tfrac12\int V_\nu\,d\nu,\qquad
+M(\nu)=\log\sqrt2+\max_{|z|=1}V_\nu(z).
+\]
+At measures with finite logarithmic moment this equals $\max_{\mathbb T} U_\nu-\frac12\int U_\nu\,d\nu$ in the planar convention. The continuity of $M$ follows above by truncating $\log d$ from below and passing along maximizing points; below, average on a fixed arc centered at a maximizing point. This averaged kernel is continuous and bounded; at the center it approaches the original kernel and is bounded below by that kernel minus an absolute constant, by scaling the integral of $\log|\theta-a|$ near the center. Dominated convergence applies at a finite maximizing value; the full-circle average is finite.
+
+For the upper bound, truncating the interaction at $-H$ adds a diagonal error $O(Hn)$ before taking $n\to\infty$, then $H\to\infty$ by compactness. The prefactor and total reference volume cost at most $O(n\log n)$. A finite-cost limit has no atoms and hence no mass at either $0$ or $\infty$. It therefore has at least the prescribed limiting masses on the two half axes. Summing over count pairs costs only $O(\log n)$. For the lower bound at the claimed equilibrium, restrict the positive, negative and upper-half components away from endpoints and from $0,\infty$, and smooth the upper component by a small disk convolution while reflecting to obtain the lower component. On these restrictions the real components have bounded densities. The energies converge on removing the restrictions by integrability, and under disk smoothing by subharmonicity of the planar logarithmic kernel and upper semicontinuity of the untruncated integral. Draw independently from the three approximating component laws using the exact prescribed counts, and add the conjugate partners. The empirical measure and off-diagonal energy converge in probability: a bounded truncation has variance $O_H(1/n)$ by independence of the root groups, the negative tails are controlled in expectation by integrability, and within-pair terms are only $O(n)$ because the upper component stays away from the real axis. A type with limiting mass zero can use a separated bounded-density distribution. The change from these sampling laws to the reference measures costs $\exp(O(n))$ for fixed approximations. Applying the upper bound on any closed set away from the unique minimizer gives a strict rate gap by compactness, hence the conditional assertion.
+
+\section{Minimization and existence of the parameters}
+The Stieltjes transform of $\eta$ is $(1-R)/T$. Indeed, the signs of the upper boundary values of $R$ are positive imaginary to the right of $1$, negative imaginary on $(-D,-1)$ and real to the left of $-D$. On $(A,B)$ use $1-R(x)^2=-(x-A)(x-B)/(1-x^2)\ge0$. Cauchy's formula around the cuts gives the displayed densities: all singularities are integrable of inverse-square-root order or weaker, and $z(1-R(z))/T(z)\to1$ at infinity. At $A=B$, the apparent pole at $A$ is removable. At $A=-1$, the factor simplifies to $R(z)=\sqrt{(1-B)/(1-z)}$; the formula at $A=B=-1$ is removable at $-1$ as well. The density tails are $O(|x|^{-3/2})$ or better; after lifting, spherical balls of radius $\epsilon$ have mass $O(\sqrt\epsilon)$ uniformly in their center for fixed parameters. This follows locally by the displayed densities and the quadratic ramification of $J$ at $\pm1$ (a vanishing push-forward factor from the Jacobian cannot worsen the bound), and at $0,\infty$ by the exterior tail. Thus the lifted logarithmic potential is continuous on the sphere.
+
+When $A<B$, lift the arcsine law $\beta$ on $[A,B]$ to $\lambda$ in the same way. The factorization of $J(z)-x$ shows
+\[
+U_\mu(z)=\tfrac12(\log|2z|+U_\eta(J(z))),
+\]
+and likewise for $\lambda$. Since the transform of $\beta$ is $1/T$, $H=U_\mu-U_\lambda$ has derivative $-\Re(R/T)/2$ in the real $J$ coordinate. Boundary computations give $H=0$ on the positive axis, $H\le h_-$ on the negative axis with equality on the negative support, and $H=h$ on the inner arcs. To see the signs, on $(B,1)$ the derivative is negative, on $(-1,A)$ it is positive, and on $(-\infty,-D)$ it is nonnegative and starts from zero. On the outer supports the derivative vanishes; $0\le h_-\le h$. The maximum principle on the complement of the real axis and the arcs yields $H\le h$. On the circle, $U_\mu$ is constant on the arcs and decreases away from them into the gaps, by $(1-R)/T$, so $\lambda$ is supported at maxima.
+
+For a competitor $\nu$ use the $\lambda$-average to bound $\max U_\nu$ from below (or use the spherical version directly). Expanding the quadratic gives
+\[
+\mathcal I(\nu)-\mathcal I(\mu)
+\ge -\int H\,d(\nu-\mu)-\tfrac12\int V_{\nu-\mu}\,d(\nu-\mu).
+\]
+The first term is at least
+$h(\nu(\mathbb R_+)-r_+)+(h-h_-)(\nu(\mathbb R_-)-r_-)$.
+For positivity of the second, represent the points as unit vectors $p,q$ and use $-\log d=(\log2-\log(1-p\cdot q))/2$. Replacing $p\cdot q$ by $\rho p\cdot q$ before expansion gives a sum of squared tensor moments of $\nu-\mu$, with positive coefficients. Let $\rho\uparrow1$ using dominated convergence (the finite cost self-terms and the continuous-potential cross-term are integrable). Equality forces every tensor moment to vanish, hence the signed measure vanishes by polynomial approximation. The rate follows since $\int U_\lambda d\lambda=\frac12\log((B-A)/2)$ and $\mu$ is supported on the three equality sets for $H$.
+
+For $A=B$, take $\lambda$ to split a unit point mass at $A$ equally to its inverse images. All finite-cost competitors are on the real axis, since $r_++r_-=1$, and have the same two masses. Here $U_\mu$ is maximal at the inverse images of $A$ on the unit circle, by the sign of $(1-R)/T$. The comparison is valid on these competitors: $H=0$ on the positive axis, and on the negative axis it is at most its constant $h_-$ on the negative support. If $A=-1$, all mass is positive so the possible singularity at $-1$ is irrelevant. Using $\int U_\lambda\,d\mu=L$ gives the stated degenerate rate formula.
+
+The exterior masses vary continuously on the closed parameter triangle, by continuity of the Stieltjes transforms off the cuts, preservation of mass, and absence of atoms at $\pm1$. Its three sides map respectively into $r_-=0$, $r_-=r_+$, and $r_-+r_+=1$, taking the vertices to the respective vertices. This boundary map is homotopic, within each side, to the affine vertex matching. The resulting degree around each target interior point is nonzero, so the image covers the interior; the boundary is covered by the intermediate value theorem. The minimizer is unique by strict positivity of the quadratic term, and the interior parameters are determined by the endpoints of its arcs.
+
+\section{Symmetric and one-sided formulas}
+Using the modulus convention write
+\[
+K(a)=\int_0^{\pi/2}(1-a^2\sin^2\theta)^{-1/2}\,d\theta,
+\quad a^2+b^2=1,\qquad r=2bK(a)/\pi.
+\]
+The last expression is strictly increasing in $b$ from $0$ to $1$ by inspection of the integrand. For total count proportion $r$, the rate is
+\[
+I_{\rm tot}(r)=\tfrac14(\log a+rbK(b)),\quad
+I_{\rm tot}(0)=0,\quad I_{\rm tot}(1)=\tfrac12\log 2.
+\]
+For $A=-a,B=a$, substitute $x=1/t$ in the exterior mass and $x^2=1-b^2\sin^2\theta$ in the gap integral, yielding $h=bK(b)/2$, $h_-=0$. The real-line density is $b/(\pi\sqrt{(1+y^2)^2-4a^2y^2})$; the inner coordinate density is $(1-b/\sqrt{1-x^2})/(\pi\sqrt{a^2-x^2})$. The endpoints are uniform circular measure and the standard Cauchy law respectively. For positive-axis count alone the rate is $2I_{\rm tot}(r)$: choose $A=-1,B=2a^2-1$, substitute $x+1=2/t^2$ in the exterior integral, and obtain $r_+=2bK(a)/\pi$, $h=bK(b)$ and $h_-=h$. At the all-positive vertex the density is $\sqrt2/(\pi(x+1)\sqrt{x-1})$, giving $L=2\log2$ by $x=1+2t^2$. The first-variation coefficients above prove optimality for total-only and positive-only constraints; for exact counts use feasible parity when choosing the free signs. Finally $K(a)\sim\log(1/b)$ by comparison near its singular integration endpoint, giving $I_{\rm tot}(r)\sim\pi^2r^2/(16\log(1/r))$ as $r\downarrow0$.
+
+Butez (arXiv:1509.09136) and Butez and Zeitouni (arXiv:1607.02392) developed the empirical-measure framework. The exact signed-count argument and the explicit asymmetric minimizer above are distinct from the general weak empirical-measure principle.
+
+AI tools used: ChatGPT
+\end{document}

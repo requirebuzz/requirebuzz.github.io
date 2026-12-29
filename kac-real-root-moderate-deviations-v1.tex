@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\allowdisplaybreaks
+\title{Moderate Deviations of the Real Zeros of Gaussian Kac Polynomials}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the moderate-deviation rate for real zeros of Gaussian Kac polynomials in the regime $\log n=o(M)$ and $M=o(n)$. The logarithmic upper-tail probability is asymptotic to $-\pi^2M^2/(16\log(n/M))$. A spatial large-deviation principle gives the conditional distribution between the four real branches. The result also holds for centered Gaussian coefficient vectors with uniformly bounded and uniformly positive definite covariance matrices.
+The result extends to certain non-Gaussian coefficient laws satisfying uniform Gaussian bounds on their projected densities.
+\end{abstract}
+Poplavskyi and Schehr's logarithmic-scale rate for a limiting process contains the one-region high-density constant $\pi^2/4$~\cite{ps}. The result here concerns the finite polynomial and a growing deviation scale. It identifies the effective length $\log(n/M)$ and proves the joint rate through Kac--Rice densities at orders growing with $M$.
+\section{Moderate deviations for real zeros}
+
+Let \(F_n(x)=\sum_{j=0}^n \xi_{n,j}x^j\), where the coefficient vector is real centered Gaussian with covariance \(cI\leq\Sigma_n\leq CI\), for fixed \(0<c\leq C<\infty\). Assume \(M=M_n\) is a positive integer, \(\log n=o(M)\), and \(M=o(n)\), and set \(L=\log(n/M)\). Label the four real branches by the sign and by whether \(|x|<1\) or \(|x|>1\). On each define \(s=\min\{1,2\operatorname{arctanh}(\min(|x|,|x|^{-1}))/L\}\). Let \(\nu_j=M^{-1}\sum_x\delta_{s(x)}\), summed over the distinct roots on branch \(j\).
+
+\begin{theorem}
+The four measures satisfy a large-deviation principle in the product weak topology on finite positive measures on \([0,1]\), at speed \(M^2/L\), with good rate
+\[
+ \mathcal I(\nu)=\frac{\pi^2}{4}\sum_{j=1}^4\int_0^1 f_j(s)^2\,ds
+ \quad(\nu_j=f_j\,ds,\ f_j\in L^2),
+\]
+and \(+\infty\) otherwise. In particular, writing \(N_n\) for the total number of real roots,
+\[
+-\log\mathbb P(N_n\ge M)\sim \frac{\pi^2 M^2}{16\log(n/M)}.
+\]
+Under this conditioning the vector of measures converges in probability to \((ds/4,\ldots,ds/4)\). For the simultaneous constraints \(N_+\ge uM,\ N_-\ge vM\), \(u,v\ge0\), the rate is \(\pi^2(u^2+v^2)/8\).
+\end{theorem}
+
+\begin{proof}
+Absolute continuity of the coefficient law ensures that the polynomial has degree \(n\), simple roots, and no roots at \(0,\pm1\), almost surely. We first prove the endpoint estimate
+\[
+ \mathbb P\{\#\{x\in[1-AM/n,1]:F_n(x)=0\}\ge\epsilon M\}
+ \le e^{-c_{A,\epsilon}M^2}                                       \tag{1}
+\]
+for each fixed \(A,\epsilon>0\), along the specified sequence. Reflection of \(x\) and reversal of coefficients preserve the covariance bounds and give the other three estimates. Put \(g(u)=n^{-1/2}F_n(1-uM/n)\). Split \([0,A]\) into \([0,\eta]\), followed by finitely many intervals \(I\) with the following property: writing \(I=[a-r,a+r]\), the complex disk \(|u-a|\le12r\) lies in \(\Re u>0\) for the latter intervals. These intervals and their number \(J\) can be fixed once \(\eta\) is fixed, for instance by choosing intervals of radius at most \(\eta/24\) beyond the first. Some interval then has at least \(\gamma M\) roots, with \(\gamma=\epsilon/2\) for the first or \(\gamma=\epsilon/(2J)\) for another. On the larger disks for the latter intervals, \(\mathbb E|g(u)|^2=O(1)\) because \(|1-uM/n|\le1\) for all large \(n\). On the first larger disk \(\mathbb E|g(u)|^2\le C_1 e^{C_2\eta M}\). Choose \(\eta\) sufficiently small in terms of \(\epsilon\). Cauchy's formula bounds the supremum on the concentric disk of radius \(10r\) by a constant times the boundary \(L^M\) average on the disk of radius \(12r\). A real or complex centered Gaussian with second moment \(V\) has \(M\)-th absolute moment at most \((C_3\sqrt{MV})^M\). Markov's inequality now bounds the probability that the smaller disk supremum exceeds \(e^{\gamma M/2}\) by \(e^{-cM^2}\). Removing the interval zeros by the disk Blaschke factors changes neither the boundary modulus nor the maximum-modulus bound of the quotient. For both its argument and its zero in the interval, each factor has modulus at most \(20/99<e^{-3/2}\); thus \(\gamma M\) interval zeros on the good supremum event give \(\sup_I|g|\le e^{-\gamma M}\).
+
+Select \(\ell=\lfloor\delta M\rfloor\) equally spaced interior points \(u_j\) in \(I\), with \(\delta>0\) small, and evaluate at \(x_j=1-u_jM/n\). Put \(h=\lfloor n/M\rfloor\). The disjoint coefficient blocks indexed by \(\{a+bh:0\le b<\ell\}\), \(0\le a<h\), have indices at most \(n\) for small \(\delta\). Their evaluation matrices are \(n^{-1/2}\operatorname{diag}(x_j^a)V\), where \(V\) is the Vandermonde matrix for nodes \(x_j^h\). These nodes are bounded by \(1\), satisfy \(|x_j^h-x_k^h|\ge c_4|j-k|/\ell\), and \(x_j^a\ge c_5\), uniformly on the fixed interval for large \(n\). The inverse Vandermonde has norm at most \(e^{C_4\ell}\): each Lagrange polynomial numerator has coefficient sum at most \(2^{\ell-1}\), and each denominator has absolute value at least \((c_4/\ell)^{\ell-1}(j-1)!(\ell-j)!\), which is bounded below by \(e^{-C_5\ell}\) by the factorial bound. Summing over the \(h\) coefficient blocks and using \(\Sigma_n\ge cI\) shows the vector \((g(u_j))_j\) has covariance at least \(c_6M^{-1}e^{-C_6\ell}I\). Its probability of lying in \([-e^{-\gamma M},e^{-\gamma M}]^\ell\) is at most
+\(\exp(-\gamma M\ell+O(\ell\log M+\ell^2))\).
+A sufficiently small fixed \(\delta\) proves (1).
+
+We next compare multipoint factorial densities. Use \(x=\tanh t\) on the inner real line, including both signs, and the same coordinate for the reversed polynomial on the outer line. Fix \(B>0\) and restrict each evaluation to \(|x|\le1-\Delta\), where \(\Delta=A M/n\), for sufficiently large fixed \(A=A(B)\). Uniformly over \(p\le BM\) distinct nodes in these two lines, their order-\(p\) factorial density satisfies, for each \(0<\zeta<1\),
+\[
+ e^{-E-C_7p}\le \rho_p\le e^{-(1-\zeta)E+C_\zeta p},
+ \qquad E=\sum_{\substack{i<j\\\text{same line}}}W(|t_i-t_j|),
+ \qquad W(u)=-\log\tanh u.                                       \tag{2}
+\]
+Here distinctness is required only within each line. To prove the covariance comparison behind (2), first take one line, and identify the coefficient space of an infinite independent standard Gaussian real power series with the real Hardy coefficient space in \(\ell^2\). The representing vectors for values and first derivatives at distinct \(x_i\) span the orthogonal complement of the subspace of functions with a double zero at each \(x_i\). Indeed this subspace is the product of the associated finite Blaschke product and the full Hardy space, by removable division and the isometry of multiplication by each Blaschke factor. Repeating each \(x_i\) twice, the complementary space has the orthonormal basis
+\[
+ \frac{\sqrt{1-x_i^2}}{1-x_i z}\prod_{j<i}\frac{z-x_j}{1-x_jz}.
+\]
+This follows by successively splitting off, at each factor, the one-dimensional orthogonal complement spanned by the normalized value kernel. On \(|z|=R=1+\Delta/4\) all factors in the product have uniformly bounded modulus: the difference of the squared numerator and denominator is \((R^2-1)(1-x_j^2)\), whereas the denominator is at least \((1-R|x_j|)^2\). The leading normalized kernel has bounded squared circle average, equal to \((1-x_i^2)/(1-R^2x_i^2)\). Parseval on this circle and Cauchy--Schwarz in the basis bound the \(\ell^2\) tail past \(\lfloor n/2\rfloor\) of every unit vector in the representing space by \(O(\sqrt p)\exp(C_8p-c_8n\Delta)\). At \(t\)-derivatives the representation differs from the \(x\)-derivative only by a nonzero scalar, so the same space works. Under translation into finite polynomial coefficients, the two lines use the ordinary and reversed orders. Their truncations at disjoint halves of the coefficient indices have zero cross inner product, and the tails in both halves have the preceding small bound. Thus the squared norm of any combined representation is comparable to the sum of its norms on the two infinite independent lines. For instance project the ordinary line to indices \(0,\ldots,\lfloor(n-1)/2\rfloor\) and the reversed one to the reversed copy; the resulting pair is orthogonal, and the norm error is at most the sum of the two tail bounds. Choosing \(A\) large in terms of \(B\) makes the comparison uniform for large \(n\); \(cI\le\Sigma_n\le CI\) preserves it. The value covariance and the conditional derivative covariance separately retain the comparison, the latter by the minimum-over-value-coefficients characterization of a Schur complement.
+
+Apply Kac--Rice on compact separated configurations and exhaust the complement of the within-line diagonals. For the independent infinite reference lines the value covariance determinant, from the Cauchy determinant of \([1/(1-x_ix_j)]\), is \(\prod_i(1-x_i^2)^{-1}e^{-2E}\). Given zero values, the reference process is its original process multiplied by the Blaschke product of those nodes on the same line, since the conditional kernel is the orthogonal projection to this subspace. The standard deviation of its derivative in the \(t\)-variable at node \(i\) is consequently
+\[
+ D_i=(1-x_i^2)^{-1/2}\prod_{j\ne i,\text{ same line}}|\tanh(t_i-t_j)|.
+\]
+The value density at zero times \(\prod_iD_i\) therefore gives \(e^{-E}\), up to factors between \(e^{-C_9p}\) and \(e^{C_9p}\), also for the finite polynomial by covariance comparison. The conditional derivatives divided by \(D_i\) form a vector \(Z\) whose covariance is comparable to the reference correlation matrix with entries \(\pm\operatorname{sech}(t_i-t_j)\) on one line and zero across lines. Its marginal variances are bounded above and below, so Jensen applied to \(\sum_i\log|Z_i|\) gives \(\mathbb E\prod_i|Z_i|\ge e^{-C_{10}p}\). For the upper bound put \(r_i=\sum_{j\text{ same line}}\operatorname{sech}(t_i-t_j)\ge1\). The conditional covariance is bounded above by a constant times \(\operatorname{diag}(r_i)\), using \(2|u_i u_j|\le u_i^2+u_j^2\). Thus \(\mathbb E\exp(c_{10}\sum_i Z_i^2/r_i)\le e^{C_{11}p}\) by diagonalizing the rescaled covariance. Since \(|u|\le C_{12} e^{c_{10}u^2}\), the product expectation is at most \(e^{C_{13}p}\prod_i\sqrt{r_i}\). If \(p_b\) is the number of points in unit interval \(b\) on either line, then exponential decay of the kernel and the discrete convolution inequality give \(\sum_i r_i\le C_{14}\sum_b p_b^2\le C_{15}(p+E)\), the latter by counting the within-bin pairs and \(W(1)>0\). Use \(\log r\le\delta' r+C_{\delta'}\) with arbitrarily small \(\delta'\). This proves (2).
+
+The decreasing convex kernel \(W\) has integral \(\int_0^\infty W=\pi^2/8\), by integrating the following series:
+\[ W(u)=2\sum_{k\ge1,\ k\text{ odd}}e^{-2ku}/k. \]
+ For \(p\) points in an interval of length \(T\), the sum of distances between pairs of order difference \(h\) is at most \(hT\). Jensen gives
+\[
+ E\ge\sum_{h=1}^{p-1}(p-h)W(hT/(p-h)).
+\]
+When \(T\to\infty\), \(p/T\to\infty\), a Riemann sum first on each fixed compact subinterval of \(0<hT/p<\infty\) gives \(\liminf TE/p^2\ge\pi^2/8\). Conversely a grid of spacing \(T/p\) with each point allowed to vary by at most \(T/(4p)\) has energy bounded above by \(p\sum_{h\ge1}W((h-\tfrac12)T/p)\) with the opposite asymptotic bound. The Riemann approximation at zero follows from \(W(u)=O(1+|\log u|)\) there, and the tail from its exponential decay.
+
+Partition each branch into finitely many fixed \(s\)-intervals of lengths \(a_b>0\). Exclude the four endpoint layers in (1), and let \(X_b\) count the remaining roots in bin \(b\). Each bin is now a \(t\)-interval of length \(a_bL/2+O(1)\), since \(\operatorname{arctanh}(1-A M/n)=L/2+O(1)\). For fixed \(v_b\ge0\), let \(p_b/M\to v_b\) by integer rounding, with \(p_b=0\) if \(v_b=0\). Formula (2) and the energy bounds imply
+\[
+ \lim\frac{L}{M^2}\log\mathbb E\prod_b {X_b\choose p_b}
+ =-Q(v),\qquad Q(v)=\frac{\pi^2}{4}\sum_b \frac{v_b^2}{a_b}.       \tag{3}
+\]
+For the upper bound discard cross-bin energies and use the preceding interval bound in every nonzero bin. Integration volume divided by the factorials is at most \(\exp(O(L))\), from the exponential series. Then let \(\zeta\downarrow0\). For the lower bound leave an unused margin of length \(\sqrt L\) from each bin boundary and integrate over the ordered perturbed grids. Total cross-bin energy on a common line is \(O(M^2e^{-2\sqrt L})\). The logarithm of the product volume of the small grid subintervals is \(O(M(1+|\log(M/L)|))=o(M^2/L)\). Ordered integration cancels each factorial. These estimates and the grid upper bound establish (3).
+
+Equation (3) bounds the probability of any joint lower bin constraint through the same corresponding binomial moment. For the matching local lower bound, weight outcomes by \(\prod_b {X_b\choose p_b}\). The weighted contribution of \(X_b\ge p_b+\lceil\delta M\rceil\) for any bin has strictly greater exponential cost, because on those outcomes
+\[
+ {X_b\choose p_b}\le {p_b+\lceil\delta M\rceil\choose\lceil\delta M\rceil}
+ {X_b\choose p_b+\lceil\delta M\rceil}
+\]
+and increasing \(v_b\) by \(\delta>0\) strictly increases \(Q\). Pick \(B\) to include all used factorial orders. Outcomes with at least \(\delta M\) removed roots contribute at most \(n^{O(M)}e^{-cM^2}\), negligible because \(\log n=o(M)\) and \(L\to\infty\). On the remaining outcomes the weight is at most \(\exp(O(M))\) and all original bin counts divided by \(M\) are within \(O(\delta)\) of the prescribed counts. This proves the local probability lower bound. The same layer estimate, with the constraints relaxed by \(\delta M\) before \(\delta\downarrow0\), transfers the upper bound to the original counts.
+
+For completeness, probability of total mass at least \(K\) is bounded using a single branch containing at least \(K/4\), then (1) and (3); this yields exponential tightness with an exponent growing quadratically in fixed \(K\). Around any target measure choose all interior partition cuts to carry zero mass for it, so masses are weakly continuous there. The supremum of \(Q\) over fine such partitions is precisely the displayed \(L^2\) rate: boundedness of the bin-average \(L^2\) norms gives an \(L^2\) weak-convergent subsequence representing the target, and Jensen and approximation prove equality for densities. Hence the local upper bounds and finite covers on compact mass-bounded sets give the closed-set upper bound. For the open-set lower bound, choose a fine partition so sufficiently accurate bin masses force inclusion in the prescribed weak neighborhood, then apply the local lower bound and \(Q(v)\le\mathcal I(\nu)\). The rate is good by the same \(L^2\) compactness. Minimization at total mass at least one yields precisely the four equal constant densities by Cauchy--Schwarz; using mass strictly larger than one gives the same infimum by continuity. Exponential tightness and uniqueness give conditional convergence. Constraints by sign similarly use the two branches for each sign and constant densities of mass \(u/2\) or \(v/2\), using strict slack for the lower bound. This completes the proof.
+\end{proof}
+
+
+
+\section{Coefficient distributions comparable on projections}
+The preceding moderate-deviation theorem also holds when the coefficient vector
+has a continuous density and each of its orthogonal projections to dimension
+$k$ has a density $p_k$ satisfying, uniformly over the degree and the projection,
+\[
+ c^k e^{-C\|x\|^2}\le p_k(x)\le C^k e^{-c\|x\|^2}
+ \qquad (0<c<C<\infty).
+\]
+For distinct real nodes the value and derivative functionals form a full-rank
+Hermite interpolation matrix, provided $2p\le n+1$. This holds in all the
+growing-order comparisons above since $p=O(M)=o(n)$. Orthogonal projection onto
+its row space followed by an invertible map gives their joint density. Compare
+that density above and below to the corresponding Gaussian densities with
+fixed scalar variances: the normalization factors differ by at most
+$\exp(O(p))$. The Kac--Rice integral is positive and unchanged by multiplying
+all the coefficients by a scalar, so the same comparison holds for its zero
+densities. The endpoint argument uses the one-dimensional projection tail for
+the analytic function norm (by moment integration, for both real and imaginary
+parts) and the finite-dimensional projection density upper bound for the grid
+values. Its error orders are unchanged. This proves the claim. The same
+projection hypothesis in dimension $n+1$, after integrating the radial
+coordinate, compares the angular law to spherical surface measure within
+$\exp(O(n))$ and hence also transfers signed macroscopic root-count rates at
+speed $n^2$.
+
+One example is a centrally symmetric density proportional to $e^{-V}$ with
+$c_0 I\le \nabla^2 V\le C_0 I$, including dependent coefficients. Split
+coordinates into $x,y$ along the projection and its complement. By
+Pr\'ekopa's marginal theorem,
+$e^{c_0\|x\|^2/2}p_k(x)$ is log-concave; by symmetry it takes its maximum
+at zero. Taylor's upper bound on $V(x,y)$ at $(0,y)$ and Jensen's inequality
+in the conditional law at $x=0$ give the lower bound
+$p_k(x)\ge p_k(0)e^{-C_0\|x\|^2/2}$, since the linear term has zero
+conditional mean. Normalization bounds $p_k(0)$ between the two Gaussian
+normalizing constants. These continuous-density arguments do not transfer
+the fixed or almost-all-real-root refinements or cover discrete coefficient
+laws in the moderate-deviation regime.
+
+
+\begin{thebibliography}{9}
+\bibitem{ps} M. Poplavskyi and G. Schehr, \emph{Exact persistence exponent for the 2d-diffusion equation and related Kac polynomials}, Phys. Rev. Lett. 121 (2018), 150601; \href{https://arxiv.org/abs/1806.11275}{arXiv:1806.11275}, supplement \S4, equation (55).
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

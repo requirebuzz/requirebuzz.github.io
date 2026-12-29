@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathOperator{\Var}{Var}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{No finite family of expectation tests characterizes normality in the first and third Gaussian chaoses}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every prescribed finite family of real Borel functions of polynomial growth, we construct a non-Gaussian, centered, variance-one polynomial in the first and third Wiener chaoses whose expectations on the entire family equal the corresponding standard Gaussian expectations. The law can have a smooth everywhere positive density. A related explicit quadrature construction matches all Gaussian moments through order \(m\) with a polynomial of degree three in only \(\lceil(m-1)/2\rceil\) independent normal variables, if the second chaos is allowed.
+\end{abstract}
+
+\paragraph{Notation.}
+Let \(H_j\) be the probabilists' Hermite polynomial of degree \(j\), and use total Hermite degree for the finite-dimensional Gaussian chaos decomposition. Write \(\kappa_r(V)\) for the \(r\)-th cumulant; all uses of the moment generating function below are in the ring of formal power series, so existence of a moment generating function on a neighborhood is not required.
+
+\begin{theorem}
+Let \(G\) be standard normal and \(h_1,\dots,h_\ell:\mathbb R\to\mathbb R\) be Borel functions of polynomial growth. There is a random variable \(X\) in the first plus third Wiener chaos of a finite-dimensional standard Gaussian vector such that \(X\) has mean zero, variance one, and a smooth everywhere positive density, but is not Gaussian. Moreover \(\mathbb E h_i(X)=\mathbb E h_i(G)\) for every \(i\).
+\end{theorem}
+
+\begin{lemma}
+For every \(k\ge2\), the cumulant \(\kappa_{2k}\) takes both strictly positive and strictly negative values on variables in the first plus third chaos with nonzero third component.
+\end{lemma}
+\begin{proof}
+In the Wick expansion of a product of Hermite terms, pairings internal to a single factor are forbidden. In the cumulant the pairings retained are exactly the ones that connect all factors: each pairing factors over its components in the moment expansion, so the partition formula defining cumulants retains exactly the connected terms. For \(G+tH_3(G)\), a pairing with \(j\) cubic vertices among \(2k\) vertices has \(k+j\) edges. Connectivity gives \(j\ge k-1\), and equality is attained by a tree with \(k-1\) vertices of degree three and \(k+1\) leaves. Such a tree exists, for example by repeatedly replacing a leaf by a degree-three vertex with two new leaves. Consequently \(\kappa_{2k}=C_kt^{k-1}+O(t^k)\) with \(C_k>0\), giving both signs for even \(k\) and the positive sign for odd \(k\). For the negative sign when \(k\) is odd, take \(G(1-tH_2(Y))\) for independent standard normals \(G,Y\). Conditionally on \(Y\) this is centered normal of variance \(V=(1-tH_2(Y))^2\), so its \(2k\)-th cumulant is \((2k-1)!!\kappa_k(V)\). For \(k\ge2\), the latter has leading term \((-2t)^k\kappa_k(Y^2)=(-2t)^k 2^{k-1}(k-1)!\), which is negative for positive small \(t\) and odd \(k\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem 1]
+First fix any even \(M\ge4\). Let \(v(T)=(\kappa_r(T))_{r=4,6,\dots,M}\) for variables \(T\) as in the lemma. Every nonzero linear functional takes both signs on this set: choose the appropriate sign of the cumulant of its highest index and replace \(T\) by \(cT\) with \(c\) large. On the compact unit sphere a finite subset \(v_j=v(T_j)\), \(1\le j\le J\), suffices for both strict signs, so their convex hull contains zero in its interior. There are strictly positive weights \(\lambda_j\) with \(\sum_j\lambda_j=1\) and \(\sum_j\lambda_jv_j=0\): assign a small common weight first and represent the remaining correction using the interior ball.
+
+Consider \(\sum_jp_j\operatorname{diag}(a_j^r)_r v_j\) near \(p=\lambda,a=(1,\dots,1)\). Its differential in the amplitudes has columns \(\lambda_j\operatorname{diag}(r)_r v_j\) and is surjective. Choose a full-rank square minor and fix the other amplitudes. The implicit function theorem allows us to replace \(p\) by a nearby positive rational vector \(p_j=m_j/N\), adjusting amplitudes to a nearby positive point \(a_*\) at which the vector remains zero and the rank remains full. With independent copies \(T_{ji}\), set \(S(a)=\sum_j a_j\sum_{i=1}^{m_j}T_{ji}\) and \(F(a)=S(a)/\sqrt{\Var S(a)}\). The cumulants in question vanish at \(a_*\), and their Jacobian is still surjective, since the derivatives of the normalizing powers are multiplied by zero there. The same is true of the list \(\mathbb E H_r(F(a))\) for \(r=4,6,\dots,M\): formally their exponential generating series is
+\[
+ \mathbb E e^{zF(a)-z^2/2}
+  =\exp\left(\sum_{j\ge3}\kappa_j(F(a))z^j/j!\right),
+\]
+and all odd cumulants vanish by symmetry, while the relevant even ones vanish at \(a_*\).
+
+The laws in the construction are symmetric and standardized, so replace each \(h_i\) by its even part and project off the terms of Hermite degrees zero and two. The transformed tests have zero standard normal mean. Polynomial growth implies Gaussian \(L^2\) integrability. On their finite-dimensional span in that space, Hermite completeness and elimination produce a basis \(u_i\) with distinct first nonzero Hermite degrees \(r_i\ge4\), all even: take the least nonzero coefficient on the space, pass to its kernel, and iterate. Gaussian-null identities of Borel functions also hold Lebesgue almost everywhere and hence for any absolutely continuous law. If the span is zero, the standardized sum of an independent normal and a nonzero cubic Hermite term is sufficient. Otherwise take \(M=\max_i r_i\) in the preceding construction.
+
+For an independent standard normal \(Z\), put \(X_{s,a}=\sqrt{1-s^2}Z+sF(a)\). The functions
+\[
+ L_i(s,a)=s^{-r_i}\mathbb E u_i(X_{s,a})
+\]
+extend smoothly through \(s=0\) with
+\[
+ L_i(0,a)=\frac{\mathbb E[u_i(Z)H_{r_i}(Z)]}{r_i!}
+               \,\mathbb E H_{r_i}(F(a)).
+\]
+Indeed the \(j\)-th \(s\)-derivative at zero of the conditional density with \(F(a)=f\) is \(\phi(x)H_j(x)H_j(f)\), by differentiating the Gaussian density or the Mehler formula. All derivatives in \(s\) of order less than \(r_i\) therefore vanish for all nearby \(a\). For justification of differentiating the averaged density, on a compact parameter neighborhood within \(|s|<1/2\) the \(x\)-integral of each differentiated density against \(1+|x|^d\) is bounded by a fixed polynomial in the underlying Gaussian vector's norm. This follows by writing the derivatives as Gaussian densities times polynomials in the standardized residual, \(F\), and finitely many parameter derivatives of \(F\), which have polynomial bounds since the variance stays bounded away from zero. Taylor's formula with integral remainder gives the smooth extension.
+
+The Jacobian of \((L_i(0,a))_i\) in \(a\) is surjective at \(a_*\), being a nonzero scaling of a subset of the rows already shown to be independent. Another application of the implicit function theorem gives nearby amplitudes with \(L_i(s,a)=0\) for sufficiently small positive \(s\). The Gaussian convolution gives a positive, smooth density. The cubic leading polynomial of \(X_{s,a}\) is nonzero: the cubic term of each positively weighted basis variable lives on a separate non-overlapping block of coordinates and cannot cancel. On an open cone of directions with leading homogeneous term bounded away from zero, the squared value grows at least as a constant times the sixth power of the radius for large radii. Thus \(\mathbb E e^{b X_{s,a}^2}=\infty\) for every \(b>0\), unlike a standard normal for small \(b\). 
+\end{proof}
+
+\begin{theorem}
+For each integer \(m\ge3\), there is a non-Gaussian cubic polynomial in \(n=\lceil(m-1)/2\rceil\) independent standard normals with all its moments through degree \(m\) equal to the standard Gaussian moments.
+\end{theorem}
+\begin{proof}
+Take the \(n\) nodes \(x_i\in(-1,1)\) and positive weights \(c_i\) of Gaussian quadrature for the probability measure proportional to \((1-x^2)^2\,dx\) on \([-1,1]\). Allow the \(c_i,x_i\) to vary near these values independently, and set
+\[
+ F_t=\sum_{i=1}^n\left(
+ \sqrt{c_i}G_i-tx_iH_2(G_i)
+ -\frac{t^2(1-x_i^2)}{3\sqrt{c_i}}\,H_3(G_i)\right).
+\]
+For \(r\ge2\), the contribution from connected tree pairings to the cumulant of \(\sum_{d=1}^3 b_d H_d(G)\) is
+\[
+ (r-2)!\,[z^{r-2}](b_1+2b_2z+3b_3z^2)^r.
+\]
+Indeed, each labeled tree with vertex degrees \(d_j\) admits \(\prod_j d_j!\) assignments of the Wick half-edges, and there are \((r-2)!/\prod_j(d_j-1)!\) such trees by the Pr\"ufer degree count. The power of \(t\) for a connected pairing is the sum of the vertex degrees minus \(r\); each edge in excess of a tree raises it by two. Independence and the substitution \(z\mapsto \sqrt{c_i}z\) in the coefficient formula now give
+\[
+ t^{2-r}\kappa_r(F_t)=\sum_i c_i Q_{r-2}(x_i)+O(t^2),
+ \qquad
+ Q_{r-2}(x)=\frac{(d/dx)^{r-2}(1-x^2)^r}{(1-x^2)^2}.
+\]
+For the substitution, the coefficient expression after scaling is \(c_i(r-2)![z^{r-2}](1-2x_i z-(1-x_i^2)z^2)^r\). Use \(1-2xz-(1-x^2)z^2=(1-(x+(1-x^2)z)^2)/(1-x^2)\). Extracting the coefficient of \(z^{r-2}\) then yields exactly the derivative quotient above. The rescaled cumulants extend smoothly through \(t=0\). Each \(Q_d\) has degree \(d\), \(Q_0=1\), and for \(d>0\) it has zero integral against the quadrature measure by the vanishing boundary derivatives. Since \(m-2<2n\), quadrature makes the vector at \(t=0\) equal to \((1,0,\ldots,0)\). A left null vector for its differential in all the nodes and weights would give a polynomial \(Q\) of degree at most \(m-2\) with \(Q(x_i)=Q'(x_i)=0\) at every node, and hence would be zero. The implicit function theorem gives the desired cumulants for positive small \(t\), with positive weights and interior nodes; the cubic term is nonzero. The first cumulant is always zero. As above, nonvanishing cubic growth excludes a Gaussian law.
+\end{proof}
+
+\paragraph{Comparison.}
+Basse-O'Connor, Kramer-Bang, and Svendsen prove fourth-moment theorems for sums of chaoses of distinct parity and give a first-plus-third-chaos counterexample for the fourth moment alone; see \cite{BKS}, Theorem 1.1 and Proposition 1.4. Theorem 1 instead matches any prescribed finite set of polynomial-growth expectation tests simultaneously in the same two chaoses. It makes no assertion for every same-parity pair of chaos levels, nor for an infinite family of tests.
+
+\begin{thebibliography}{1}
+\bibitem{BKS}
+A.~Basse-O'Connor, D.~Kramer-Bang, and C.~Svendsen,
+\emph{Fourth-moment theorems for sums of multiple integrals},
+\href{https://arxiv.org/abs/2502.03596v2}{arXiv:2502.03596v2}, 2025.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT.
+\end{document}
