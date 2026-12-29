@@ -1,0 +1,484 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\esssup}{ess\,sup}
+\title{Endpoints, Sharp Normalizations, and Weight Order for Multiplicative Ergodic Averages}
+\author{requirebuzz}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove an integrated distribution estimate for the logarithmically
+normalized averages of any multiplicative family of positive Dunford--Schwartz
+operators. For the dilations \(x\mapsto nx\pmod 1\) on the circle, it implies
+both almost-everywhere convergence to zero at the \(N\log N\) normalization
+and a weak type \((1,1)\) estimate for the dyadic maximal operator with
+weights \(1/k\). These give negative answers to Questions 7.4 and 7.2,
+respectively, in the preprint of Quas and Wierdl. We prove sharp logarithmic normalizations for generalized divisor weights and determine how reordering the weights assigned to dyadic times changes convergence and weak maximal bounds.
+\end{abstract}
+
+\section{The endpoint estimate}
+Let \((X,\mu)\) be a probability space, and let \(T_n\) be positive linear
+operators on \(L^1(X,\mu)\) that are contractions both there and on \(L^\infty\).
+Assume \(T_1=I\) and \(T_{mn}=T_mT_n\).
+\begin{theorem}\label{thm:main}
+For \(f\in L^1(X,\mu)\) and \(a>0\),
+\begin{equation}\label{eq:tails}
+\int_1^\infty \mu\left\{x:
+  \sum_{n\le e^t}T_n|f|(x)> a t e^t\right\}\,dt
+\le \frac{C}{a}\|f\|_1
+\end{equation}
+with an absolute constant \(C\).
+\end{theorem}
+\begin{proof}
+It suffices to take \(f\ge0\). Put \(A(t)=e^{-t}\sum_{n\le e^t}T_nf\)
+for \(t\ge0\) and write \(\Lambda(d)\) for the von Mangoldt function. Set
+\[
+ b(dv)=e^{-v}\,dv+\sum_{d\ge2}\frac{\Lambda(d)}{d}\,\delta_{\log d}(dv).
+\]
+At an atom \(\log d\) put \(U_v=T_d\); use \(U_v=I\) for the continuous
+part. The identity
+\begin{equation}\label{eq:renew}
+ tA(t)=\int_{[0,t]} U_v A(t-v)\,b(dv)
+\end{equation}
+holds in \(L^1\). Indeed, after factoring out \(e^{-t}\), the continuous
+part contributes \(t-\log n\) to the coefficient of \(T_nf\) and the atomic
+part contributes \(\sum_{d\mid n}\Lambda(d)=\log n\).
+
+There is an absolute \(C_0\ge1\) with \(b([0,u])\le u+C_0\) for \(u\ge0\).
+For completeness, \(\sum_{m<d\le2m}\Lambda(d)\le \log\binom{2m}{m}\)
+by the prime-power valuation of the binomial coefficient. Summing over
+dyadic intervals gives \(\sum_{d\le x}\Lambda(d)=O(x)\). In
+\[
+ \log(\lfloor x\rfloor!)=\sum_{d\le x}\Lambda(d)\lfloor x/d\rfloor
+\]
+replace each floor by \(x/d\), incurring an \(O(x)\) error.
+Stirling's formula therefore gives \(\sum_{d\le x}\Lambda(d)/d=\log x+O(1)\),
+which proves the bound on \(b\).
+
+Set \(B(t)=(A(t)-at)_+\), \(F(t)=\|B(t)\|_1\) and
+\(E_t=\{x:A(t)(x)>at\}\). Notice \(F(t)\le\|f\|_1\). From positivity,
+\(U_v1\le1\), and \eqref{eq:renew},
+\[
+ t A(t)\le\int_{[0,t]} U_v B(t-v)\,b(dv)
+       + a\left(\frac{t^2}{2}+C_0t\right).
+\]
+The last term follows by integrating \(b([0,u])\) over \(0\le u\le t\).
+For \(t\ge t_0=4C_0\), integrate over \(E_t\) and use the \(L^1\) contraction:
+\[
+ t F(t)+\frac{at^2}{4}\mu(E_t)
+       \le \int_{[0,t]} F(t-v)\,b(dv).
+\]
+Multiply by \(t^{-2}\) and integrate from \(t_0\) to \(R\).
+In the right-hand integral let \(s=t-v\). For \(s\ge t_0\) its
+kernel is bounded above by
+\[
+ \int_{[0,\infty)}\frac{b(dv)}{(s+v)^2}
+  =2\int_0^\infty\frac{b([0,v])}{(s+v)^3}\,dv
+  \le\frac1s+\frac{C_0}{s^2}.
+\]
+For \(0\le s<t_0\), bound the kernel by
+\(t_0^{-2}b([0,2t_0])+\int_{(2t_0,\infty)}v^{-2}\,b(dv)\),
+which is finite and independent of \(R\).
+Cancel \(\int_{t_0}^R F(s)\,ds/s\) from both sides.
+The remaining contribution of \(F\) is \(O(\|f\|_1)\), uniformly in \(R\).
+This proves \eqref{eq:tails} on \([t_0,\infty)\) by monotone convergence.
+On \([1,t_0]\), use \(\|A(t)\|_1\le\|f\|_1\) and Markov's inequality.
+\end{proof}
+
+\section{The two questions}
+Let \(S(t)=\sum_{n\le e^t}T_n|f|\) and take common nonnegative measurable
+representatives of the countably many terms. The function \(S(t)(x)\) is
+nondecreasing in \(t\). When \(t\ge1\) and \(S(t)(x)>a t e^t\), for every
+\(u\in[t,t+1]\) we have \(S(u)(x)>[a/(2e)]u e^u\).
+Thus, by \eqref{eq:tails} and Tonelli's theorem, outside a null set the
+times at which \(S(t)(x)>a t e^t\) cannot be unbounded. Apply this for
+countably many positive rational \(a\), then set \(t=\log N\).
+
+For completeness the same argument gives a maximal bound, not just a
+pointwise limit. For each \(x\) at which
+\(\sup_{t\ge1}S(t)(x)/(t e^t)>a\), an interval of length one is
+contained in the set of times with \(S(u)(x)>[a/(2e)]u e^u\).
+Consequently \eqref{eq:tails} bounds the measure of the union of
+exceedance events by \(2eC\|f\|_1/a\). The union here is measurable:
+\(t\mapsto S(t)/(t e^t)\) is right-continuous for \(t\ge1\), so rational
+times suffice for a strict exceedance. The dyadic time \(t=\log 2<1\)
+can be added by Markov's inequality.
+\begin{corollary}
+For circle dilations and every \(f\in L^1(\mathbb T)\),
+\[
+ \frac{1}{N\log N}\sum_{n\le N}|f(nx)|\longrightarrow0
+ \quad \text{for almost every }x.
+\]
+Moreover,
+\[
+ \mu\left\{x:\sup_{k\ge1}
+ \frac{1}{k\,2^k}\sum_{n\le2^k}|f(nx)|>a\right\}
+ \le \frac{C'}a\|f\|_1.
+\]
+\end{corollary}
+The maps \(x\mapsto nx\bmod1\) preserve Haar probability and satisfy
+the assumed multiplicative law. The first assertion answers Question
+7.4 of \cite{QW}, including for signed or complex \(f\) by domination.
+The second answers Question 7.2: the admissible dyadic weight \(w_k=1/k\)
+has \(C_1(w)=\infty\) (as noted in Remark 7.1 of \cite{QW}), yet the
+associated maximal operator is weak type \((1,1)\). In the unweighted
+circle setting, the divergence below this logarithmic normalization is
+already in Remark 7.3 of \cite{QW}; the conclusion here is the convergence
+at the endpoint.
+
+\section{Multiplicative coefficients}
+
+Let \(a(1)=1\) and let \(a(n)\ge0\) be multiplicative. We assume that there
+is \(D>0\) such that for every prime \(p\) and \(k\ge1\),
+\begin{equation}\label{eq:coefficient}
+ k a(p^k)\le D\sum_{j<k}a(p^j).
+\end{equation}
+Write \(H(X)=\sum_{n\le X}a(n)/n\) and \(M(X)=\sum_{n\le X}a(n)\).
+For the operators of Theorem~\ref{thm:main}, with their consistent
+extensions to \(L^r\), we have for \(1\le r<\infty\) and \(b>0\)
+\begin{equation}\label{eq:weighted}
+ \int_1^\infty\mu\left\{
+     \sum_{n\le e^t}a(n)T_n|f|>
+      b\,e^t H(e^t)t^{1/r-1}\right\}\,dt
+ \le C_{D,r}\,b^{-r}\|f\|_r^r.
+\end{equation}
+It follows that the corresponding normalized averages converge to zero
+almost everywhere and their maximal operator is weak type \((r,r)\).
+
+\subsection*{Euler products and the distribution estimate}
+For a finite set \(E\) of primes, let \(Z_E=\sum_{m\in\langle E\rangle}a(m)/m\),
+where \(\langle E\rangle\) denotes the semigroup generated by \(E\).
+Let \(Z(y)\) be the product for primes at most \(y\).
+For the local series \(A_p(u)=\sum_{k\ge0}a(p^k)u^k\), condition
+\eqref{eq:coefficient} gives the coefficientwise inequality
+\(A_p'(u)\le D A_p(u)/(1-u)\), and comparison with the equality solution
+bounds its coefficients by those of \((1-u)^{-D}\).
+Thus the products are finite, and \(Z(y^2)\le C_DZ(y)\) for \(y\ge e\):
+take logarithms and bound the prime harmonic sum on \((y,y^2]\) using
+\(\sum_{d\le X}\Lambda(d)/d=\log X+O(1)\).
+Also
+\begin{equation}\label{eq:product}
+ H(y)\le Z(y)\le C_D H(y).
+\end{equation}
+Indeed, the probability weights \(a(m)/(mZ(y))\) on \(\langle p\le y\rangle\)
+have mean \(\log m\) bounded by
+\(\sum_{p\le y}D\log p/(p-1)\le C'_D\log y\).
+For a fixed \(A>2C'_D\), Markov gives \(H(y^A)\ge Z(y)/2\).
+Apply this at \(y^{1/A}\) and iterate the doubling comparison to get
+\eqref{eq:product}, adjusting constants on bounded \(y\).
+
+By multiplicativity, \eqref{eq:coefficient} implies
+\(a(m)\log m\le D\sum_{d\mid m}\Lambda(d)a(m/d)\).
+For an interval \(J\subset[v,\infty)\), \(v>0\), it follows that
+\begin{equation}\label{eq:logmass}
+ \frac{1}{Z_E}\sum_{\substack{m\in\langle E\rangle\\\log m\in J}}
+    \frac{a(m)}m\le C_D\,\frac{1+|J|}{v}.
+\end{equation}
+To see this, majorize \(1\) by \((\log m)/v\) and sum the resulting
+divisor bound with \(m=dk\). The sum of \(\Lambda(d)/d\) over
+\(\log d\in J-\log k\) is \(O(1+|J|)\), uniformly in \(k\).
+The remaining sum over \(k\) is \(Z_E\).
+Taking \(E=\{p\le e^t\}\), partitioning \([t/2,t]\) into unit intervals,
+and weighting by \(e^{\log m-t}\) gives
+\begin{equation}\label{eq:count}
+ e^{-t}M(e^t)\le C_D H(e^t)/t\quad (t\ge1);
+\end{equation}
+the range \(\log m<t/2\) costs at most \(e^{-t/2}Z(e^t)\).
+
+For \(E\) finite define the positive \(L^1(X\times\mathbb R)\) contraction
+\[
+ P_Eh(x,u)=\frac{1}{Z_E}\sum_{m\in\langle E\rangle}
+ \frac{a(m)}m\,T_m[h(\cdot,u-\log m)](x).
+\]
+The operator is first defined on simple functions in \(u\), then extended
+in \(L^1\). On bounded integrable input it is also an \(L^\infty\)
+contraction. For disjoint sets of primes, the operators compose to their
+union. Let \(I_j=[2^j,2^{j+1})\), \(E_j=\{p:\log p\le2^{j+1}\}\),
+\(h_*=|f|(x)e^{-u}\mathbf1_{\{u\ge0\}}\), and \(h_j=P_{E_j}h_*\).
+For \(u\in I_j\), \(h_j=e^{-u}\sum_{n\le e^u}a(n)T_n|f|/Z_{E_j}\).
+
+Put \(B_j=\{(x,u):u\in I_j,\ h_j>b\}\). We make simultaneous deductions
+of \(\eta b\mathbf1_{B_i}\), transporting each previous deduction
+by \(P_{E_j\setminus E_i}\). For \(u\in I_j\) the \(i=j-1\) term is
+at most 1. For \(i\le j-2\), apply \eqref{eq:logmass} to
+\(u-I_i\subset[2^{j-1},\infty)\). The result is at most
+\(C_D(1+2^i)/2^{j-1}\) because \(T_m1\le1\).
+The sum over all earlier \(i\) is therefore uniformly bounded.
+Choose \(\eta>0\) so small that this sum plus 1, multiplied by \(\eta\),
+is at most 1. Then the residual
+\[
+ g_j=h_j-\eta b\sum_{i\le j}P_{E_j\setminus E_i}\mathbf1_{B_i}
+\]
+is nonnegative on \(B_j\) by construction, and off \(B_j\) by induction,
+since there it is the positive image of the previous residual
+(with \(h_*\) preceding the first deduction). Thus
+\(\|g_j\|_1+\eta b|B_j|\le\|g_{j-1}\|_1\) with initial mass
+\(\|h_*\|_1=\|f\|_1\). Sum in \(j\).
+For \(u\in I_j\), \eqref{eq:product} and doubling give
+\(Z_{E_j}\le C_D H(e^u)\). This proves \eqref{eq:weighted} for \(r=1\).
+
+For \(r>1\), positivity and \(T_n1\le1\) give
+\((T_n|f|)^r\le T_n|f|^r\) by the supporting-line inequality for
+\(x\mapsto x^r\). Weighted H\"older then gives
+\[
+ \Bigl(\sum_{n\le e^t}a(n)T_n|f|\Bigr)^r
+ \le M(e^t)^{r-1}\sum_{n\le e^t}a(n)T_n|f|^r.
+\]
+Apply \eqref{eq:count} and the \(r=1\) case to \(|f|^r\).
+Finally the normalization \(e^tH(e^t)t^{1/r-1}\) is bounded above over
+\([t,t+1]\) by a constant times its value at \(t\) by
+\eqref{eq:product} and doubling. Nonnegativity of the sums allows the
+length-one interval argument used in Section 2. The finitely many
+integer scales below \(e\) are controlled separately.
+
+\section{Sharpness on the circle}
+
+Assume in addition that for fixed \(0<\rho<1\), \(c>0\) and arbitrarily
+large \(T\),
+\begin{equation}\label{eq:massspread}
+ H(e^T)-H(e^{\rho T})\ge c H(e^T).
+\end{equation}
+For circle dilations and any positive \(s(N)=o(H(N)(\log N)^{1/r-1})\),
+there exists \(f\ge0\) in \(L^r(\mathbb T)\) with
+\[
+ \limsup_{N\to\infty}\frac{1}{Ns(N)}
+               \sum_{n\le N}a(n)f(nx)=+\infty
+ \quad\text{almost everywhere}.
+\]
+In particular, for \(a=d_z\), \(z>0\), the sharp order of the denominator
+is \(N(\log N)^{z-1+1/r}\). Here \(d_z\) has local series
+\((1-u)^{-z}\), which gives \eqref{eq:coefficient} with equality.
+Its Euler product is the \(z\)-th power of the corresponding product for
+\(a=1\), so \eqref{eq:product} gives \(H(y)\asymp_z(\log y)^z\).
+Taking \(\rho\) sufficiently small gives \eqref{eq:massspread}.
+
+\subsection*{Phase approximation}
+For a finite list of completely multiplicative unit-circle-valued
+characters \(\chi_\ell\) and integers \(n\le N_0\), there are phases
+\(\theta_\ell(x)\) whose joint law is arbitrarily close to product Haar
+on any prescribed finite collection of arc boxes, such that
+\(\theta_\ell(nx)-\theta_\ell(x)\) is arbitrarily close to
+\(\arg\chi_\ell(n)\) in circle distance outside a set of arbitrarily
+small measure, simultaneously for all these \(n,\ell\).
+Here and below phases are in radians.
+
+For a proof, let \(F\) consist of the integers whose exponents at each prime
+at most \(N_0\) are in \(\{0,\ldots,L-1\}\), with all other exponents zero.
+The polynomial
+\[
+ P_\ell(x)=|F|^{-1/2}\sum_{m\in F}\overline{\chi_\ell(m)}e^{2\pi i mx}
+\]
+has mean zero, second complex moment zero and second absolute moment one.
+Orthogonality gives
+\(\|P_\ell(nx)-\chi_\ell(n)P_\ell(x)\|_2^2
+   =|nF\triangle F|/|F|\to0\).
+For each \(\ell\) sum \(J\) copies
+\(P_\ell(B^{j}x)/\sqrt J\), assigning disjoint sets of exponents \(j\)
+to different \(\ell\). For fixed \(J,L\) and \(B\to\infty\), the
+coordinates \(B^jx\bmod1\) converge jointly to independent Haar variables:
+a nontrivial Fourier coefficient is zero for all but finitely many \(B\).
+Choose \(J\) large for the complex central limit theorem and then \(B\)
+large for this approximation. For fixed parameters and large \(B\) the
+frequency sets of the error polynomials for distinct exponents are disjoint.
+Thus the \(L^2\) error remains the one displayed above. Choose \(L\) large
+enough initially to satisfy all the required error bounds. A finite union
+of Markov bounds, together with excluding near-zero values of the complex
+Gaussian approximations, passes to the arguments of the polynomials.
+Arc-box boundaries and the origin have probability zero in the limits.
+This proves the phase approximation.
+
+\subsection*{A block with large normalized averages}
+From \eqref{eq:logmass} and \eqref{eq:massspread}, at least \(c_1T\) of the
+unit intervals \([j,j+1)\) in \([\rho T,T]\) carry harmonic mass at least
+\(c_1H(e^T)/T\). The two partial end intervals have negligible mass by
+\eqref{eq:logmass}. Apply the phase approximation with
+\(\chi(n)=n^{i/T}\), with precision \(1/(10T)\), to all \(n\le e^{T+1}\).
+Take \(f_T=\mathbf1_{\{|\theta|\le2/T\}}\).
+On the arc \([-(j+1)/T,-j/T)\), outside the common exceptional set,
+every \(n\) in that interval of logarithms has \(f_T(nx)=1\).
+These arcs are disjoint and their union has measure bounded below.
+At \(N=\lfloor e^{j+1}\rfloor\) the average is at least
+\(c_2H(e^T)/T\), while \(\|f_T\|_r\le C T^{-1/r}\).
+Since \(j\) is comparable to \(T\), product doubling bounds
+\(H(e^{j+1})\asymp H(e^T)\). Thus \(T^{1/r}f_T\) has bounded norm
+and normalized block maxima arbitrarily large on a set of fixed
+positive measure, along blocks arbitrarily far out.
+
+For the amplification used here and below, for measurable \(A,E\subset
+\mathbb T\), \(\mu(A\cap\{mx\in E\})\to\mu(A)\mu(E)\) as the integer \(m\to\infty\),
+by trigonometric polynomial approximation. Since dilations commute,
+if the original block succeeds with height \(h\) on a set of measure \(p\),
+a sum of \(O(k/p)\) copies of its test function composed with well-chosen
+integer dilations succeeds at height \(h\) off a set of measure \(2^{-k}\).
+In the current application \(p\) is bounded below. Choose successive
+blocks with height so large that after scaling the sum of copies to
+height \(k\), its \(L^r\) norm is at most \(2^{-k}\).
+The sum of the resulting nonnegative functions is in \(L^r\).
+Borel--Cantelli on the failure sets gives the claimed almost-everywhere
+divergence. This argument also works for variable \(p\) whenever the
+ratio \(hp/\|f_T\|_r\) can be made arbitrarily large.
+
+\section{Order of the dyadic weights}
+
+Fix \(z>0\) and set
+\[
+ U_t f=\frac{1}{M_z(2^t)}\sum_{n\le2^t}d_z(n)f(nx),\qquad
+ M_z(X)=\sum_{n\le X}d_z(n),\qquad t\ge1.
+\]
+A sequence \(w_t\ge0\) is called good in this section if
+\(w_tU_t|f|\to0\) almost everywhere for all \(f\in L^r\).
+An order called bad here has a nonnegative \(f\in L^r\) with almost
+everywhere limsup equal to \(+\infty\).
+Use \(\|w\|_{r,\infty}=\sup_{b>0}b\,\#\{t:w_t\ge b\}^{1/r}\).
+\begin{theorem}\label{thm:order}
+For \(r>1\), every order is good for \(w\in\ell^{r,\infty}\), and every
+order is bad otherwise. For \(r=1\), every order is good for
+\(w\in\ell^1\); every order is bad if \(w\notin\ell^{1,\infty}\);
+and both kinds of order occur if \(w\in\ell^{1,\infty}\setminus\ell^1\).
+\end{theorem}
+
+\subsection*{Upper bounds}
+We use \(M_z(X)\asymp_z X(1+\log X)^{z-1}\). The upper bound follows
+from \eqref{eq:count}. For the lower bound, write
+\[
+ \sum_{n\le X}d_z(n)\log n
+   =z\sum_{m\le X}d_z(m)\sum_{d\le X/m}\Lambda(d)
+   \gg_z X H(X/2).
+\]
+The lower bound for the inner sum when \(X/m\ge2\) follows from
+\(\log\binom{2n}{n}\le\sum_{d\le2n}\Lambda(d)\).
+Divide by \(\log X\). Consequently, for some fixed \(C_z\ge1\), the
+terminal interval \([Xe^{-C_z},X]\) carries a fixed positive fraction of
+the total weight for all sufficiently large \(X\).
+
+For \(r=1\), summable weights give convergence by integration.
+For weak \(\ell^1\) one can order the positive terms by decreasing
+magnitude, inserting zeros at a controlled rate if necessary, so that
+\(w_t\le C/t\). The weighted endpoint and the estimate for \(M_z\)
+give a good order. For \(r>1\), first discard values
+\(|f|\le b/(2w_t)\) for \(w_t>0\), then apply Markov and sum:
+\[
+ \sum_t\mu\{w_tU_t|f|>b\}
+   \le\frac{2}{b}\int |f|\!
+         \sum_{w_t>b/(2|f|)}w_t\,d\mu
+   \le C_r b^{-r}\|w\|_{r,\infty}^r\|f\|_r^r .
+\]
+The last inequality follows by dyadic summation and uses \(r>1\).
+The tail events give almost-everywhere convergence, and the union
+bound gives the corresponding weak maximal estimate.
+
+\subsection*{Failure of the weak sequence bound}
+If the weak \(\ell^r\) bound fails, select \(J\) times in an arbitrarily
+late block where \(w_t\ge b\) with \(bJ^{1/r}\) arbitrarily large.
+Removing finitely many weights does not affect failure. If \(J\) is
+bounded and \(b\) unbounded, the constant function suffices.
+Otherwise thin by a fixed factor so that \(u_t=t\log2\) are separated
+by \(10(C_z+1)\). For uniformly random \(\xi\in[1/J,2/J]\), place arcs
+of length \(1/J\) centered at \(-\xi u_t\) modulo \(2\pi\).
+For a difference \(D'=|u_t-u_{t'}|\le J\) distinct arcs cannot intersect.
+For \(D'>J\) the interval \([D'/J,2D'/J]\) meets at most
+\(O(1+D'/J)\) relevant multiples of \(2\pi\); the proportion within
+\(1/J\) of a multiple is \(O(1/J)\).
+Thus the expected integral of the squared overlap count is \(O(1)\),
+while its first integral is bounded below. Some \(\xi\) gives a union of
+arcs of fixed positive measure. Apply phase approximation to
+\(\chi(n)=n^{i\xi}\).
+A test arc centered at zero of width \(O_z(1/J)\) catches all terms
+\(n\in[2^te^{-C_z},2^t]\) from points in the corresponding arc,
+up to a common negligible exceptional set. Its indicator gives height
+\(\gg_z b\) on a set of fixed positive measure at \(L^r\) cost
+\(O_z(J^{-1/r})\). Amplification proves the bad assertion in every order.
+
+\subsection*{A bad rearrangement at the weak \(\ell^1\) boundary}
+Take a finite multiset \(0<v_1\le\cdots\le v_J=W\) of weights with
+arbitrarily large total sum. Choose a power of two \(H\) with
+\(Hv_1/W\ge1\), and let \(m_s\) be the largest power of two not exceeding
+\(Hv_s/W\). In \(\mathbb Z/H\mathbb Z\) let \(G_s\) be the nested subgroups
+of orders \(m_s\). Fix an integer \(D\) with \(D\log2>100(C_z+1)\), and
+place \(v_s\) at times \(t_s=D(JL_s+s)\) chosen successively far apart.
+Put \(N_s=2^{t_s}\), with \(N_{s-1}<N_s^{3/5}\), and use the first phase
+\(\chi_1(n)=\exp(2\pi i\log n/(DJ\log2))\). At \(N_s\) its phase is
+\(2\pi s/J\), and across the terminal interval it varies by
+less than \(2\pi/(100J)\).
+
+For the second phase use an additive label
+\(\ell:\mathbb N\to\mathbb Z/H\mathbb Z\), defined on primes and extended
+by prime exponents. In the \(s\)-th prime band
+\((N_s^{3/5},N_s^{4/5}]\) use labels from \(G_s\); set other primes to
+zero. We can arrange, simultaneously for all \(a\in G_s\), that the
+weight of \(n\) with \(\ell(n)=a\) in the terminal interval of \(N_s\)
+is at least \(c_z M_z(N_s)/m_s\). Indeed, keep just integers \(n=pk\)
+with \(p\) in this band. Such \(p\) is unique, \(k<p\), and \(d_z(pk)=z d_z(k)\).
+All previously assigned labels of \(k\le N_s^{2/5}\) belong to \(G_s\).
+The total weight \(B_p\) from a fixed \(p\) is
+\(\asymp_z M_z(N_s)/p\) by the terminal-interval bound.
+The prime reciprocal sum over the band is bounded below, using
+\(\sum_{d\le X}\Lambda(d)/d=\log X+O(1)\) and the bounded contribution
+of higher prime powers. Assign the labels of these primes independently
+and uniformly in \(G_s\). The expectation for each target is
+\(\gg_z M_z(N_s)/m_s\), and its variance is at most
+\(\sum B_p^2\ll_z M_z(N_s)^2N_s^{-3/5}\).
+Chebyshev and a union bound give simultaneous success for sufficiently
+large \(N_s\). Later prime bands cannot change earlier weights.
+
+Apply phase approximation with \(\chi_1\) and
+\(\chi_2(n)=\exp(2\pi i\ell(n)/H)\).
+The test function \(g\) is the indicator of the product of arcs centered
+at zero of half-widths \(1/J\) and \(1/H\).
+On product arcs of half-widths \(1/(4J)\) and \(1/(4H)\) centered at
+\((-2\pi s/J,-2\pi a/H)\) for \(a\in G_s\), the corresponding terminal
+terms contribute to \(U_{t_s}g\), outside a common negligible set.
+The product arcs are disjoint, \(\|g\|_1\ll1/(JH)\), the success measure
+is \(\gg\sum_s m_s/(JH)\), and the height of \(v_s U_{t_s}g\) is
+\(\gg_z W/H\). Thus height times measure divided by \(\|g\|_1\) is
+\(\gg_z\sum_s v_s\). For \(\sum v_s=+\infty\) choose arbitrarily
+large-sum finite blocks, reserving infinitely many unused entries
+(e.g. reserve alternating finite blocks of sum at least 1).
+Place the selected weights arbitrarily far out, leaving infinitely
+many unused times; complete by any bijection of unused entries with
+unused times. The amplification above gives a single \(L^1\) function
+and a bad order. This completes the proof of Theorem~\ref{thm:order}.
+
+\subsection*{Maximal constants and arbitrary integer times}
+Put \(\mathcal C_r(w)=\sup_{\|f\|_r\le1}
+ \|\sup_t w_tU_t|f|\|_{r,\infty}\), where the norm on functions is
+weak \(L^r\).
+The preceding block constructions and upper estimates give, with
+infinite values allowed,
+\[
+ \inf_\pi\mathcal C_1(w\circ\pi)\asymp_z\|w\|_{1,\infty},\qquad
+ \sup_\pi\mathcal C_1(w\circ\pi)\asymp_z\|w\|_1,\qquad
+ \mathcal C_r(w)\asymp_{z,r}\|w\|_{r,\infty}\quad(r>1).
+\]
+In the last estimate the given order is arbitrary. The lower bound for
+each weak sequence norm uses the high-weight block construction at one
+level \(b\). The upper bound for the supremum at \(r=1\) uses integration;
+its lower bound uses the product-arc construction on finite partial sums
+and extends each finite assignment to a permutation.
+
+For normalization by a positive factor \(s(N)\) on top of \(M_z(N)\),
+let \(w_j=\max_{2^j\le N<2^{j+1}}1/s(N)\), \(j\ge1\).
+For nonnegative \(f\), the maximum on that block is bounded below by
+\(c_z w_j U_jf\) and above by \(C_z w_jU_{j+1}f\).
+This follows from monotonicity of the numerator and the bounded ratio
+\(M_z(2^{j+1})/M_z(2^j)\). Hence the criterion for \(r>1\) and the
+optimal and worst rearranged weak \(L^1\) constants and convergence
+trichotomy extend to reordering dyadic blocks of integer times.
+For the best upper bound, the \(O(1/j)\) order remains such after
+shifting by one time. No assertion of equivalence of the two maximal
+norms for every individual order at \(r=1\) is needed here.
+
+\begin{thebibliography}{1}
+\bibitem{QW} A. Quas and M. Wierdl,
+\emph{Rates of divergence of non-conventional ergodic averages},
+Ergodic Theory Dynam. Systems (2010), preprint
+\href{https://arxiv.org/abs/math/0409001}{arXiv:math/0409001},
+Section 7.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

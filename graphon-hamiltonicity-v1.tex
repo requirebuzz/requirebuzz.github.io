@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\G}{\mathbb G}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{Hamiltonicity Probabilities and Four Counterexamples for Graphon Random Graphs}
+\author{requirebuzz}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We refute Conjectures 7.2 and 7.3 of Garbe, Hladk\'y, and Piga,
+and Conjectures 14 and 16 of Hladk\'y and Viswanathan, in the cited
+preprint versions. The examples concern Hamilton cycles, fixed powers of
+Hamilton cycles, and the relation between minimum degree and connectivity in
+the graphon model and its weighted edge-incremental process. We also compare Hamiltonicity probabilities with path-cover probabilities and classify all possible subsequential limit sets under a light lower degree tail. Every nontrivial interval allowed by the classification is realized within a Lipschitz rank-two family with fixed support.
+\end{abstract}
+Given a graphon \(W:[0,1]^2\to[0,1]\), write \(\G(n,W)\) for the graph
+obtained by drawing independent uniform types and then inserting edges
+independently given the types with probabilities \(W(X_i,X_j)\).
+Write \(d_W(x)=\int W(x,y)\,dy\) and \(F_W(t)=\mu\{x:d_W(x)\le t\}\). All graphon statements are up to null sets.
+
+\section{Hamiltonicity}
+\begin{theorem}
+There exists a connected Lipschitz rank-two graphon of minimum degree at least
+\(15/32\) satisfying the four exclusion conditions in
+\cite[Conjecture 7.2]{GHP}, for which \(\G(n,W)\) has no Hamilton cycle
+with probability tending to one.
+\end{theorem}
+\begin{proof}
+Put \(A=[0,1/2]\) and
+\[
+ w(x)=\min\{1,(32\max\{x-1/2,0\})^3\},\qquad
+ W(x,y)=w(x)+w(y)-w(x)w(y).
+\]
+The functions \(1,w\) are independent and the coefficient matrix of \(W\)
+in these functions is \(\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)\);
+hence the rank is two. The set where \(w=1\) has measure \(15/32\)
+and is adjacent with probability one to the whole type space.
+This proves connectedness, the minimum-degree bound and nonbipartiteness.
+The lower degree tail is zero for small positive thresholds.
+
+The zero set of \(W\) is \(A\times A\).
+A narrow peninsula in the sense of \cite[Definition 1.1(ii)]{GHP}
+would have disjoint sets \(S,T\) with \(\mu(S)>a\) and
+\(\mu(T)=1-2a\) for \(0<a\le1/2\), with \(W=0\) on
+\(S\times(S\cup T)\). Since \(\mu(S)>0\), it would give \(S\cup T\subseteq A\)
+up to a null set but \(\mu(S\cup T)>1-a\ge1/2\). Thus there is no
+such peninsula; nonbipartiteness rules out the balanced bipartition as well.
+
+Call a vertex tiny if \(0<w(X_i)\le1/n\). Its type lies in an interval of
+length \(n^{-1/3}/32\), so the count of tiny vertices is of order
+\(n^{2/3}\) with probability tending to one. Given the types, their
+events of having no edge to any sampled vertex in \(A\) are independent
+and each has probability at least \((1-1/n)^n\). Concentration gives
+at least a fixed positive multiple of \(n^{2/3}\) such vertices with
+probability tending to one. On the event of at most \(Cn^{2/3}\) tiny
+vertices, their conditional expected internal edge count is \(O(n^{1/3})\)
+because each edge has probability at most \(2/n\).
+By Markov this edge count is \(o(n^{2/3})\) in probability.
+Delete at most one endpoint of each such edge among the tiny vertices
+with no edge to \(A\); the survivors, adjoined to the vertices in \(A\),
+are independent. The number sampled in \(A\) is \(n/2+o(n^{2/3})\)
+in probability. Thus with probability tending to one the union has
+size greater than \(n/2\), which forbids a Hamilton cycle.
+\end{proof}
+
+\section{Powers of Hamilton cycles}
+\begin{theorem}
+For every fixed \(k\ge2\), there exists a connected finite-step graphon of
+positive minimum degree satisfying the fractional-cover hypothesis of
+\cite[Conjecture 7.3]{GHP}, for which the probability of containing the
+\(k\)-th power of a Hamilton cycle tends to zero.
+\end{theorem}
+\begin{proof}
+Put \(r=k+1\), choose \(0<s<1/r\), and put \(a=(1-(k-1)s)/2>s\).
+Take two clique cells \(A,B\), each of measure \(a\), and \(k-1\)
+independent cells \(C_j\), each of measure \(s\). Different cells are
+fully adjacent except for \(A\) and \(B\). The graphon is connected with
+minimum degree \(1-a>0\).
+
+Let \(f\) be a nonnegative fractional \(K_r\)-cover: its sum on an admissible
+\(r\)-tuple is at least one, almost everywhere. Its cell means are denoted
+by \(m_A,m_B,m_j\). Tuples entirely in either clique give
+\(m_A,m_B\ge1/r\). Averaging the inequalities for tuples with one entry
+in each \(C_j\) and two entries in \(A\), or two in \(B\), gives
+\(m_A+m_B+\sum_jm_j\ge1\). Hence
+\[
+ \int f=(a-s)(m_A+m_B)
+    +s\Bigl(m_A+m_B+\sum_jm_j\Bigr)\ge (a-s)2/r+s=1/r.
+\]
+Equality requires \(m_A=m_B=1/r\). A positive-measure subset of either
+clique on which \(f<1/r\) would supply forbidden tuples, so equality
+requires \(f=1/r\) almost everywhere on both cliques. Tuples with \(r-1\)
+entries in \(A\) and one in a \(C_j\) then give \(f\ge1/r\) on each
+\(C_j\). Thus the constant \(1/r\) cover is the unique cover of norm at
+most \(1/r\).
+
+If both cliques are represented, any cyclic order contains an
+\(A\)-to-\(B\) transition after suppressing the \(C_j\) vertices.
+In an order supporting the \(k\)-th power, the transition must have at
+least \(k\) intervening vertices; otherwise it requires a missing
+edge. The first \(k\) of those intervening vertices would form a clique
+but lie in only \(k-1\) independent cells. This is impossible. The
+probability that one clique cell is not represented goes to zero.
+\end{proof}
+
+\section{Minimum degree and connectivity}
+\begin{theorem}
+There is an almost everywhere positive graphon \(V\) such that, for every
+fixed integer \(K\ge1\), each of the following events has probability with
+positive limit inferior:
+\begin{enumerate}
+\item \(\G(n,V)\) has minimum degree greater than \(K\) and is disconnected;
+\item in the \(V\)-edge-incremental process, the hitting time for minimum
+degree at least \(K\) is strictly before that for \(K\)-connectivity.
+\end{enumerate}
+This refutes \cite[Conjectures 14 and 16]{HV}.
+\end{theorem}
+\begin{proof}
+For \(q\in(0,1)\), put
+\[
+ U(x,y)=\mathbf 1_{\{qx\le y\le x/q\}},\qquad
+ V(x,y)=\max\{U(x,y),x^2y^2\}.
+\]
+The graphon is symmetric and almost everywhere positive. Let \(X_{(i)}\)
+be the ordered types, \(X_{(n+1)}=1\), and \(R_i=X_{(i)}/X_{(i+1)}\).
+The substitution \(X_{(i)}=\prod_{j=i}^n R_j\) has Jacobian
+\(\prod_{j=1}^nR_j^{j-1}\). The ordered types have density \(n!\) on their
+ordered simplex, so the \(R_i\) are independent and \(\Prob(R_i<u)=u^i\).
+
+Put \(r=K+2\), and take \(n\ge2r\). The event \(R_r<q\) and
+\(R_i\ge q^{1/(K+1)}\) for \(1\le i<n,\ i\ne r\), has probability bounded
+below by \(q^r\prod_{i\ge1,\ i\ne r}(1-q^{i/(K+1)})>0\).
+On this event no \(U\)-edge crosses the gap after rank \(r\). Each side has
+the \((K+1)\)-st power of its ordered path, giving minimum degree at
+least \(K+1\) because each side has at least \(K+2\) vertices.
+Conditional on the types, on the gap event the probability of any
+additional cross edge is at most \(rn X_{(r)}^2\). Its expectation is
+\[
+ rn\,\E X_{(r)}^2=\frac{rn\,r(r+1)}{(n+1)(n+2)}=O(n^{-1}).
+\]
+This proves the static assertion.
+
+For the process use independent exponential clocks of rates
+\(V(X_i,X_j)\) conditional on the types. By the exponential race and
+memorylessness, the order is exactly the weighted sampling without
+replacement in \cite[Section 4.3]{HV}. At time \(4\log n\),
+the probability of any missing rate-one edge is at most
+\(\binom n2 n^{-4}\). The probability of a cross edge by then on the
+gap event is at most \(4\log(n)\,rn\,\E X_{(r)}^2=o(1)\).
+Thus with probability bounded below the graph already has minimum
+degree at least \(K+1\) and is still disconnected. Monotonicity gives
+the claimed strict order of hitting times.
+\end{proof}
+\section{From path covers to Hamilton cycles}\label{sec:pathcover}
+For a finite graph $G$ let $L(G)$ be the least number of vertex-disjoint paths covering its vertices, allowing singleton paths. Write $L_n=L(\G(n,W))$, $\ell_n=\E L_n$, and $h_n=\Prob(\G(n,W)\text{ is Hamiltonian})$.
+\begin{theorem}\label{thm:pathcover} Let $W$ be connected and nonbipartite with $F_W(t)=o(t)$. For any integer sequence $1\le k_n=o(\sqrt n)$ one has $\Prob(L_n\le k_n)-h_n\to0$. Moreover, for constants $0<c\le C<\infty$ depending on $W$, for all sufficiently large $n$,
+\[ c(1+\ell_n^2/n)\le 1-\log h_n\le C(1+\ell_n^2/n).\]
+In particular, along any subsequence, $h_n\to0$ if and only if $\ell_n/\sqrt n\to\infty$. \end{theorem}
+
+\paragraph{A sample rectangle estimate.} For a kernel on two probability spaces let $N(S)$ be the set of column types with positive integral from the row set $S$. If $\mu(N(S))\ge\mu(S)$ for all $S$, then for each fixed $\epsilon>0$ a bipartite sample of size $r$ per side has, with probability tending to one, at least $c_\epsilon r^2$ edges in every rectangle with side sizes summing to at least $(1+\epsilon)r$. If the inequality is strict for all $0<\mu(S)<1$, then for each fixed $\gamma>0$ there are constants $\xi,c>0$ such that the same conclusion holds for rectangles with row size between $\gamma r$ and $(1-\gamma)r$ and total size at least $(1-\xi)r$. The assertions also hold for the two copies of a common sample from a symmetric kernel, with the diagonal excluded. To prove them, minimize $\int g(x)V(x,y)h(y)\,dx\,dy$ over $[0,1]$-valued functions with integrals matching the size constraints. The integral operator of $V$ is compact on $L^2$, so the minimum is attained by weak compactness. If it were zero, the positive supports would form a zero rectangle, contradicting the Hall inequalities (in the strict case first set $\xi=0$, and then increase it slightly by compactness). Approximate $V$ in $L^1$ by a finite-step kernel. Uniformly over sample rectangles, the normalized discrepancy due to this approximation is bounded by the mean absolute error over all sample pairs, which tends in probability to its integral by the second moment method. Cell frequencies for the step kernel obey the law of large numbers. Given the sample types, Hoeffding's inequality and a union bound over at most $4^r$ rectangles control edge-sampling errors, counting an undirected edge with coefficient at most two when the two samples coincide. This proves both statements.
+
+\paragraph{Deleting a small random sample.} Assume first the weak Hall condition for $W$. Let $m\to\infty$ and $m=o(n)$, and delete $m$ uniformly chosen vertices. On the event $L_n\le a_n$ for any $a_n=o(n)$, the remaining graph has a cover by $L_n+o_{\mathbb P}(m)$ paths, where failure is measured jointly with $L_n\le a_n$ and not conditionally on that event. To see this, orient a minimum path cover, completing its successor map to a permutation by a fictitious edge from the end to the start of each path. Define this permutation on every graph, even outside the event. Split deleted vertices uniformly into red and blue with $r=\lfloor m/2\rfloor$ of each, leaving any extra deletion uncolored. Red predecessors can be joined to blue successors, and conversely. On $L_n\le a_n$, the expected numbers spoiled by fictitious edges and by consecutive deleted vertices are at most $2ma_n/n$ and $O(m^2/n)$, so they spoil only $o_{\mathbb P}(m)$ endpoints (the odd deletion spoils at most two more).
+
+For each direction the two endpoint lists can be coupled, by modifying $o_{\mathbb P}(m)$ entries, to two disjoint uniform $r$-subsets whose conditional law given the graph and types is independent of both. Indeed, first couple the disjoint red and blue lists to independent uniform $r$-subsets by replacing only the expected $O(m^2/n)$ overlaps. The predecessor and successor permutations preserve the independent uniform laws conditional on the graph and types. Then repair their new overlaps to get disjoint uniform lists, again modifying only $O(m^2/n)$ entries in expectation. These repairs can use uniform draws from the unoccupied labels; their conditional law is constant. Consequently the rectangle estimate applies unconditionally to each direction; excluding spoiled endpoints and modifications costs $o_{\mathbb P}(r^2)$ edges per rectangle. This does not require any lower bound on $\Prob(L_n\le a_n)$.
+
+For each fixed $\epsilon>0$, with high probability the usable endpoints in each direction have a fractional matching of mass at least $(1-\epsilon)r$ and with individual weights $O(1/r)$. Indeed take capacity one on each side vertex and capacity $1/(cr)$ on each edge, where $c r^2$ is a rectangle edge lower bound after repairs. A cut indexed by row and column sets $S,T$ has capacity $2r-|S|-|T|+e(S,T)/(cr)$, at least $(1-\epsilon)r$ by separating whether their sizes sum to at most $(1+\epsilon)r$. The paths remaining after deletion have at most one relevant start and end each. The two matchings combine with total row and column weight at most one, and loops that rejoin a fragment to itself have total weight $O(1)$. To forbid cycles, color the fragments independently and uniformly with a fixed number $J$ of colors; retain links from color $j$ to $j+1$ for $j<J$. In each weighted row or column the weights going to one color are $1/J$ of the original sum up to $o(1)$, simultaneously for all relevant rows and columns, by Hoeffding and the $O(1/r)$ weight bound. The removed final-color rows have at most $1/J$ of the total weight up to $o(r)$ by the same concentration. Scaling retained weights by $J/(1+o(1))$ preserves the matching constraints. By bipartite matching integrality these links can be realized by an ordinary matching of size at least $2r(1-\epsilon)(1-1/J)-o(r)$. Its color order rules out directed cycles, so it joins distinct path fragments into longer paths. Deletion initially produced at most $L_n+m$ fragments. Letting $\epsilon$ decrease and $J$ increase after taking the large-$n$ limit proves the deletion estimate.
+
+\paragraph{High-degree endpoints.} With probability tending to one, for every fixed $D_0>3$ the increasing sample degree sequence satisfies $d_{(i)}\ge D_0i$ for $1\le i\le\alpha n$, with some $\alpha>0$. To see this, $F_W(t)=o(t)$ gives $\int e^{-cnd_W(x)}dx=o(1/n)$ by integration by parts. Binomial concentration conditional on each type and a union bound therefore give $d(v)\ge nd_W(X_v)/2$ simultaneously. Choose $\alpha$ so that $F_W(2D_0i/n)\le i/(10n)$ for $i\le\alpha n$. The probability that at least $i$ types have degree parameter below this threshold is at most $(e/10)^i$ and tends to zero for each fixed $i$; summing yields the assertion. Also, for a fixed $t>0$, with high probability every sample vertex with degree at least $tn$ has $d_W(X_v)\ge t/2$, by a binomial Chernoff bound and a union bound.
+
+Choose $t$ small so that the vertices of degree below $tn$ number at most $\alpha n$ and less than $n/2$. Take a minimum path cover minimizing the number of such vertices among its endpoints, counting singleton endpoints twice. If $x$ is a low-degree endpoint, join the paths arbitrarily by fictitious edges to a single spanning path from $x$ to a fixed other endpoint $y$. Perform P\'osa rotations keeping $y$ fixed, joining the free endpoint to an internal vertex by a genuine edge and deleting the next edge in the direction of the free endpoint. No rotation can delete a fictitious edge, for then deleting all remaining fictitious edges would give a smaller cover. No rotation can have a free high-degree endpoint: after removing the same fictitious edges, the endpoint multiset of the cover changes only at the free endpoint. Nor can the moving endpoint be adjacent to $y$: closing the path and removing the fictitious edges reduces the path count, or, if there were no fictitious edges, one may cut an edge with both ends of high degree (more than half the vertices have high degree). Let $R$ be the set of reachable free endpoints. Its neighborhood is contained in $R$ and its two sets of immediate neighbors on the original path. Indeed an original path edge incident to a vertex outside those three sets can never first be lost in a rotation, since one of its endpoints would become free. Any neighbor of a free endpoint outside those sets could then serve as pivot, making its original neighbor free, a contradiction. Hence $|N_G(R)|\le3|R|$, whereas $R$ consists of low-degree vertices, so $|R|\le\alpha n$ and some vertex of $R$ has degree at least $D_0|R|$. This contradiction proves that the minimum cover may be chosen with all endpoints high.
+
+\paragraph{Adding a biased sample.} For small fixed $s>0$, the core $D=\{d_W>s\}$ has restricted degree at least $s-F_W(s)>s/2$ and its restricted kernel is connected and nonbipartite. Here is the verification. If a zero cut persists for $s\downarrow0$ and its smaller side has measure $z\to0$, then $z\ge s/2$ and $F_W(z+F_W(s))\ge z$, a contradiction. If the cut sides have measures bounded away from zero along a subsequence, pass to weak limits in $L^2$: compactness of the kernel operator gives a pair $g,1-g$ of limiting membership functions with $\int gW(1-g)=0$. Symmetry and positivity of degrees force $g$ to be an indicator: a point with $0<g(x)<1$ could have no positive-weight neighbors. This produces a nontrivial zero cut in $W$. For bipartitions the two within-side integrals instead vanish, yielding the same indicator conclusion and a bipartition of $W$. Neither limiting side can vanish, since within-side vanishing for both then forces $\int W=0$.
+
+Write $d_D(x)=\int_D W(x,y)dy$ and take the probability density $\rho(x)=\mathbf1_D(x)d_D(x)/\int_D d_D$. The restriction of $W$, normalized by its integral on $D^2$, gives a symmetric coupling with both marginals $\rho\,dx$. Thus $W$ on this new measure satisfies weak Hall, and equality for a nontrivial row set would separate the bipartite support of the coupling. That support is connected: for a separation with row indicator $f$ and column indicator $g$, along positive edges $xy$ one has $f(x)=g(y)$ and $f(y)=g(x)$. Then $f+g$ is constant by connectedness, and a nontrivial separation would force it to be one, giving a bipartition. Hence strict Hall holds. The restricted kernel on the new measure also has a positive minimum degree, since $\rho$ is bounded below on $D$.
+
+Append $m$ independent vertices with density $\rho$ to a retained graph whose path cover has at most $\delta m$ paths and high-degree endpoints. Choose $s$ small enough that $F_W(s)<t/4$. Every such endpoint has degree parameter at least $t/2$, so its mean edge probability to a new vertex is bounded below by a fixed positive constant, using the lower bound on $\rho$ on $D$. The same holds for vertices sampled from $\rho$ among themselves. Chernoff bounds and a union bound give linear degrees into the new sample simultaneously, with failure tending to zero uniformly over retained samples with those endpoint parameters. Orient each retained path and contract it to a vertex, allowing arcs from new vertices to its initial endpoint and from its terminal endpoint to new vertices. Retain both arcs for each edge among new vertices. The resulting digraph has minimum semidegree at least $\eta m$ for some fixed $\eta>0$ with probability tending to one.
+
+Choose $\tau\ll\eta$. The strict rectangle estimate implies that the new-vertex subdigraph is a robust $(\nu_0,\tau/2)$ out-expander for some $\nu_0>0$: otherwise its rows of size in $[\tau m/2,(1-\tau/2)m]$ would have a large rectangle against columns each receiving fewer than $\nu_0m$ edges, contradicting the estimate for sufficiently small $\nu_0$. Choose $\delta\ll\min(\nu_0,\tau)$. A set of vertices of the expanded digraph whose size lies in $[\tau n', (1-\tau)n']$, where $m\le n'\le(1+\delta)m$, has its new-vertex portion in the stated interval for the old guarantee. Its robust out-neighborhood among the new vertices still exceeds the whole set by at least $(\nu_0-\delta)m$, with every counted vertex receiving at least $\nu_0m$ edges from the set. Thus the expanded digraph satisfies the robust expansion and semidegree hypotheses of K\"uhn--Osthus--Treglown \cite[Theorem~16]{KOT}. Its directed Hamilton cycle lifts to the required cycle.
+
+\paragraph{Cost of the change of measure and conclusion.} Let $P$ be the original experiment and $Q$ the law in which $m$ uniformly hidden labels are sampled independently from $\rho$ and the others from the original law, with the same conditional edge laws. The likelihood ratio $R=dQ/dP$ is the average, over $m$-sets of labels, of the product of their densities. For independent uniform $m$-sets $I,J$, if $b=\int\rho^2$, then
+\[\E_P R^2=\E b^{|I\cap J|}\le(1+(b-1)m/n)^m\le\exp((b-1)m^2/n),\]
+by binomial expansion and $\E\binom{|I\cap J|}{k}=\binom mk(m)_k/(n)_k$ (falling factorials). Thus total variation tends to zero if $m=o(\sqrt n)$, and generally $P(H)\ge Q(H)^2\exp(-(b-1)m^2/n)$ for any event $H$.
+
+Under weak Hall, couple $Q$ to an original sample by deleting uniform labels and appending the biased vertices. Choose $k_n\ll m\ll\sqrt n$. The deletion estimate and the endpoint and insertion results give $Q(H)\ge P(L_n\le k_n)-o(1)$ for Hamiltonicity $H$. Total variation and the trivial reverse inequality give the first conclusion. If $\ell_n=o(n)$ instead choose $m=\lceil M\max(\ell_n,\sqrt n)\rceil$ with $M>8/\delta$. Markov's inequality gives $L_n\le4\ell_n$ with probability at least $3/4$, making the retained path count at most $\delta m$ with probability at least $1/2$ for large $n$. The likelihood bound yields the asserted logarithmic upper bound on $1-\log h_n$. For $\ell_n$ of linear order, sample all vertices from $\rho$ instead; robust expansion gives Hamiltonicity with probability tending to one, and the likelihood is at most $\|\rho\|_\infty^n$, so $h_n\ge e^{-O(n)}$. These arguments give a uniform bound: any subsequence of unbounded ratios $(1-\log h_n)/(1+\ell_n^2/n)$ necessarily has $\ell_n=o(n)$ by the latter estimate, contradicting the former.
+
+If weak Hall fails for some $S$, then $I=S\setminus N(S)$ is independent, and $N(I)\subseteq N(S)\setminus S$ modulo null sets. Thus $\mu(I)>\mu(N(I))$ and the sample count excess is of linear order with high probability. Each path has at most one more $I$ vertex than $N(I)$ vertices, by following the path forward from its $I$ vertices, so $L_n$ is of linear order with high probability. This handles the first conclusion and reduces the logarithmic upper bound to the all-$\rho$ experiment.
+
+For the other bound, expose each $X_i$ together with its edge uniforms for pairs $ij$ with $j>i$, as $n$ independent groups. Changing one group alters only edges incident to one vertex. Deleting one vertex changes the path-cover number by at most one, hence a group change changes it by at most two. The bounded-difference inequality and $H\subseteq\{L_n\le1\}$ give $h_n\le\exp(- (\ell_n-1)^2/(2n))$. This proves the theorem.
+
+
+\section{The possible subsequential limits}
+\begin{theorem}\label{thm:limits}
+Suppose \(F_W(t)=o(t)\) as \(t\downarrow0\). The set of subsequential
+limits of \(h_n\) is either \(\{1\}\) or a closed interval
+\([p,q]\subseteq[0,1/2]\). Conversely every such set occurs, and the
+intervals are all realized by Lipschitz rank-two graphons with a common
+zero set and a common positive lower bound on minimum degree.
+\end{theorem}
+\begin{proof}[Necessity]
+A disconnected graphon has a nontrivial zero cut, with both sides
+represented with high probability. A bipartite graphon requires equal
+sample part sizes for a Hamilton cycle, an event of vanishing probability
+by the binomial bound. Either case gives \(h_n\to0\).
+Otherwise we apply Theorem~\ref{thm:pathcover}. Couple adjacent sample
+sizes by adding one vertex. Deleting a vertex from a Hamilton cycle gives
+a spanning path; adding a singleton to a spanning path gives a cover by
+two paths. These implications and the theorem give \(h_{n+1}\le h_n+o(1)\)
+and \(h_n\le h_{n+1}+o(1)\). A bounded real sequence whose successive
+differences tend to zero has the whole interval between its limit inferior
+and limit superior as its limit set, by considering passages across every
+intermediate level.
+
+For a positive-measure independent set \(I\), write
+\(N(I)=\{y:\int_I W(x,y)\,dx>0\}\). The sets \(I,N(I)\) are disjoint up
+to null sets, and a Hamilton cycle requires at least as many sampled
+vertices in \(N(I)\) as in \(I\). If \(\mu(N(I))<\mu(I)\), this gives
+\(h_n\to0\) by the law of large numbers. If equality holds, the central
+limit theorem for the signed count gives \(\limsup h_n\le1/2\)
+(the signed summand has positive variance).
+In the remaining case there is no peninsula in the sense of
+\cite[Definition 1.1(i)]{GHP}: a witness \(I,J\) with \(\mu(I)=a\),
+\(\mu(J)=1-2a\) and \(W=0\) on \(I\times(I\cup J)\)
+would force \(\mu(N(I))\le a\). By \cite[Theorem 1.2]{GHP}, connectedness,
+the light degree tail and the absence of a peninsula imply \(h_n\to1\).
+\end{proof}
+
+\begin{proof}[Realization]
+Use \(A=[0,1/2]\), \(B=(1/2,1]\), and \(W=w+w'-ww'\) as in the first
+example. Assume \(w=0\) on \(A\), \(w>0\) on \(B\), and
+\(\mu\{0<w<1\}=d<1/16\).
+Prescribe the distribution of small positive weights by
+\[
+ \mu\{0<w\le z\}=\sqrt z\,L(1/z)
+\]
+for small \(z\), where \(L\) is positive, continuously differentiable for
+large arguments and \(xL'(x)/L(x)\to0\).
+Write \(b_n=\sqrt n\,L(n)\) and
+\(c=\sqrt2\,\frac52\,\Gamma(3/2)\).
+We prove
+\begin{equation}\label{eq:ranktwo}
+ h_n=\Phi(-cL(n))+o(1)
+\end{equation}
+where \(\Phi\) is the standard normal distribution function.
+
+Let \(a,b\) be the sample counts in \(A,B\) and \(Z=b-a\).
+Given the counts, the weights on \(B\) are independent draws from the
+conditional law. The number \(D_v\) of neighbors in \(A\) of vertex
+\(v\in B\), given its weight \(w_v\), is \(\mathrm{Bin}(a,w_v)\).
+These counts are conditionally independent. Write \(H=\sum_{v\in B}
+(2-D_v)_+\) and \(H_T\) for the restriction to \(w_v\le T/n\).
+Uniformly on shrinking windows \(a/n=1/2+o(1)\), the conditional means
+of \(H,H_T\), divided by \(b_n\), tend to \(c,c_T\), where
+\[
+ c_T=\int_0^T(2+u/2)e^{-u/2}\,\frac{du}{2\sqrt u},
+ \qquad c=\lim_{T\to\infty}c_T .
+\]
+Indeed, the conditional mean uses the integrand
+\(2(1-w)^a+aw(1-w)^{a-1}\) against \(2b\) times the weight measure.
+After \(w=u/n\) the scaled cumulative distribution is
+\(\sqrt u\,L(n/u)/L(n)\). The logarithmic derivative condition implies
+convergence of the ratio to one on every compact interval in
+\((0,\infty)\). It also bounds the ratio by a constant times
+\(\max(u^\eta,u^{-\eta})\) for each fixed \(0<\eta<1/2\) on the
+small-weight portion (integrate the bound on the logarithmic derivative).
+The exponential binomial estimate and integration by parts justify
+the limiting integral, first away from zero and infinity, then over
+all positive \(u\). The weights bounded away from zero have exponentially
+small contribution. The conditional variances are \(O(b_n)\) since the
+terms are independent and bounded by two. As \(b_n\to\infty\) this gives
+\(H/b_n\to c\) and \(H_T/b_n\to c_T\) in probability.
+
+A Hamilton cycle has exactly \(Z\) edges inside \(B\).
+Put \(S_T=\{v\in B:w_v\le T/n\}\). At least \(H_T\) ends of those
+edges must be at vertices of \(S_T\), and only edges inside \(S_T\) are
+double counted. Thus \(Z\ge H_T-e(S_T)\) is necessary.
+Here \(|S_T|=O_{\mathbb P}(b_n)\), by the prescribed weight law.
+On \(|S_T|\le Cb_n\), the expected number of its internal edges,
+conditional on the types, is \(O_T(b_n^2/n)=o(b_n)\), since
+\(b_n=o(n)\). Hence \(e(S_T)=o_{\mathbb P}(b_n)\).
+
+For a sufficient condition call vertices of \(B\) regular if \(w=1\)
+and weak otherwise. The regular vertices are universal. In increasing
+order of \(D_v\) among the \(m\) weak vertices, greedily give each up to
+two previously unused neighbors in \(A\). Let \(J\) be the loss from
+\(\sum_{\rm weak}\min(2,D_v)\). Given the degrees, the neighbor sets
+are independent uniform sets of their given sizes. With high
+probability \(2m/a<\rho_0<1\) for some fixed \(\rho_0\).
+For fixed \(k\), the number \(N_k\) of weak vertices with \(D_v\le k\) has
+conditional first and second moments \(O_k(b_n)\) and
+\(O_k(b_n^2+b_n)\) (conditioning on the counts \(a,b\)), by the same
+weight integrals with the finite binomial lower tail.
+Each low-degree vertex incurs expected loss \(O(N_k/a)\), given all
+the degrees, by testing its first one or two randomly ordered
+neighbors. The total for these vertices is \(o(b_n)\) in expectation on
+the typical count window. For \(j>k\), a loss for a vertex of degree
+\(j\) implies that at least \(j-1\) neighbors were used.
+On \(2m/a<\rho_0\) its probability conditional on the prior greedy steps
+and degrees is at most \(j\rho_0^{j-1}\).
+Choose \(\rho_0<\rho_1<1\). The conditional expectation, given \(a,b\),
+of \(\sum_{v\in B}\rho_1^{D_v}\) is \(O(b_n)\), by using
+\((1-(1-\rho_1)w)^a\) in the weight integral. The coefficient bound
+\(\sup_{j>k}j\rho_0^{j-1}/\rho_1^j\to0\) implies \(J=o_{\mathbb P}(b_n)\)
+by taking \(k\to\infty\) after \(n\to\infty\).
+
+On the typical window \(a\ge2\), the greedy assignment uses
+\(2m-H-J\) edges; the assignments are disjoint stars of degree at most two.
+Including unmatched singletons gives \(a-m+H+J\) paths on \(A\) and the
+weak vertices. When \(Z\ge H+J\), these fit into separate gaps of
+a cycle through the \(b-m\) regular vertices, which number linearly
+many with high probability. This gives Hamiltonicity on that event.
+
+Finally \(Z/\sqrt n\) tends in law to a standard normal. Along a subsequence
+where \(L(n)\) has a finite limit, the necessary and sufficient thresholds
+give \eqref{eq:ranktwo} by taking \(T\to\infty\) and using the continuity
+of the normal law. If \(L(n)\to\infty\), the necessary threshold for
+any fixed \(T>0\) gives \(h_n\to0\). Every subsequence has an extended-limit
+subsequence for \(L(n)\), proving \eqref{eq:ranktwo} along the full sequence.
+
+To realize \([p,q]\), let \([l,u]\subseteq[0,\infty]\) be its inverse
+interval under \(z\mapsto\Phi(-cz)\). Construct \(\log L(e^v)\) by
+joining successive targets \(\log l,\log u\) monotonically and smoothly,
+replacing an infinite target on the \(j\)-th visit by \(\pm j\), and
+using transition lengths at least \(j^3\).
+Then the derivative tends to zero and the prescribed extended
+limit interval is exact, also on integer arguments because
+\(\log(n+1)-\log n\to0\). If the endpoints coincide, use a constant
+or a monotone drift to the common infinite target.
+The function \(M(z)=\sqrt z\,L(1/z)\) increases to the right near zero,
+tends to zero there, and has derivative tending to infinity as
+\(z\downarrow0\). Extend from a sufficiently small \(z_0\) linearly
+to \(M(1)=d=1/32\). Define \(w(x)=M^{-1}(x-1/2)\) in
+\((1/2,1/2+d)\), zero on \(A\) and one thereafter. The inverse is
+Lipschitz by the positive lower bound for the derivative on the pieces.
+Every such kernel has zero set \(A\times A\), has rank two by the
+coefficient matrix from the first section, and has minimum degree at
+least \(1/2-d\). The complete graphon realizes \(\{1\}\).
+\end{proof}
+
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{GHP} F. Garbe, J. Hladk\'y, and S. Piga,
+\emph{Hamiltonicity of inhomogeneous random graphs},
+\href{https://arxiv.org/abs/2604.00899v2}{arXiv:2604.00899v2}.
+\bibitem{HV} J. Hladk\'y and G. Viswanathan,
+\emph{Connectivity of inhomogeneous random graphs II},
+\href{https://arxiv.org/abs/2305.03607v3}{arXiv:2305.03607v3}.
+\bibitem{KOT}
+D. K\"uhn, D. Osthus, and A. Treglown,
+\emph{Hamiltonian degree sequences in digraphs},
+\href{https://arxiv.org/abs/0807.1827v2}{arXiv:0807.1827v2}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

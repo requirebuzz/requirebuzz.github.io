@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.84in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Finite-Mixture Identifiability in Random Tomography}
+\author{requirebuzz}
+\date{December 29, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct smooth centered probability densities in distinct orthogonal orbits
+whose Haar-random planar projection laws are not mutually singular.
+In the constructed family the laws are ordered by absolute continuity and have
+an explicit total variation distance. This contradicts the singular
+identifiability assertion in Theorem~3.1 of Panaretos (2009). Nevertheless, the planar projection laws of any finite family of compactly supported probability measures in distinct orthogonal orbits are linearly independent. Thus the full law of a single randomly oriented projection identifies arbitrary finite mixtures up to orthogonal transformations within each component and permutation of the labels.
+\end{abstract}
+For a density \(f\) on \(\mathbb R^3\), let \(P_f\) denote the law of the
+profile \(\mathcal Rf(R)(x)=\int_{\mathbb R}f(R^{-1}(x,z))\,dz\) for
+\(x\in\mathbb R^2\) and Haar-uniform \(R\in SO(3)\).
+Theorem~3.1 of \cite{P} asserts mutual singularity of \(P_f\) and \(P_g\)
+for distinct \(O(3)\)-orbits of centered, essentially bounded probability
+densities supported in the ball of radius \(\pi\). The following densities
+are supported in the unit ball.
+\begin{theorem}
+There are smooth centered probability densities \(f_a\), \(0<a<1/2\),
+with full unit-ball support, in distinct \(O(3)\)-orbits. If \(a<b\), then
+\(P_{f_a}\ll P_{f_b}\) but \(P_{f_b}\not\ll P_{f_a}\), and their total
+variation distance \(\sup_E|P_{f_a}(E)-P_{f_b}(E)|\) is
+\(\sqrt{1-a^2/b^2}\).
+\end{theorem}
+\begin{proof}
+Let \(h\) be a smooth radial probability density positive inside the unit
+ball and zero outside. Fix a smooth radial probability density \(\phi\)
+supported in a ball of radius \(\varepsilon<1/4\), a unit vector \(e\),
+and \(0<\tau<1\). Set
+\[
+ f_a(x)=(1-\tau)h(x)+\tfrac{\tau}{2}
+              \bigl(\phi(x-ae)+\phi(x+ae)\bigr).
+\]
+These densities are smooth, bounded and centered, with full unit-ball support.
+Their second-moment trace is a constant plus \(\tau a^2\), so distinct
+parameters give distinct orthogonal orbits.
+
+Let \(H,\Phi\) be the planar marginals of \(h,\phi\), and let
+\(Z_a=\operatorname{pr}(aRe)\) be the first two coordinates of \(aRe\).
+The profile is the image of \(Z_a\) under the same continuous map into
+\(L^2\) for every \(a\):
+\[
+ \Psi(z)(x)=(1-\tau)H(x)+\tfrac{\tau}{2}
+                  \bigl(\Phi(x-z)+\Phi(x+z)\bigr).
+\]
+The two hemisphere graphs each have area Jacobian
+\(a/\sqrt{a^2-|z|^2}\) over the disk of radius \(a\).
+Dividing their sum by \(4\pi a^2\) gives the density
+\[
+ p_a(z)=\frac{1}{2\pi a\sqrt{a^2-|z|^2}}\quad (|z|<a),
+\]
+and zero outside the disk. For \(a<b\), \(p_a>p_b\) on the smaller disk
+and \(p_b>0\) on the intervening annulus. Thus absolute continuity is
+preserved by \(\Psi\) and the variation distance of the profile laws
+is at most \(\int_{a<|z|<b}p_b(z)\,dz=\sqrt{1-a^2/b^2}\).
+
+On the \(L^2\) space of the disk of radius \(\pi\) the statistic
+\(Q(g)=\int |x|^2g(x)\,dx\) is a continuous linear functional.
+Centering of the marginals gives \(Q(\Psi(z))=C+\tau|z|^2\) for a
+constant \(C\) independent of \(z\). The event \(Q>C+\tau a^2\)
+has zero probability under \(P_{f_a}\), and probability
+\(\sqrt{1-a^2/b^2}\) under \(P_{f_b}\).
+This gives equality and proves failure of reverse absolute continuity.
+\end{proof}
+The distributions are distinct even though they are not mutually singular.
+The counterexample concerns mutual singularity, not identification from the
+full probability law or the validity of a particular estimator.
+\section{Circular profiles and finite mixtures}
+For analytic $f:S^2\to\mathbb R^m$ put $Y_f(R)(t)=f(R(\cos t,\sin t,0)^T)$ and denote its Haar law on continuous periodic profiles by $\nu_f$. Congruence means equality after an element of $O(3)$; it preserves $\nu_f$, since an orientation reversal can be corrected by negating the normal of each frame.
+\begin{theorem}\label{thm:circular-mixtures}
+The laws of any finite family of pairwise incongruent analytic maps $S^2\to\mathbb R^m$ are linearly independent.
+\end{theorem}
+
+\subsection{Local comparison}
+At a frame write $p$ for the circle point, $T=p'$ for its unit tangent, $n$ for its normal, and $A=df(T), B=df(n)$. The differential image is $V=\operatorname{span}\{A,B\cos t,B\sin t\}$. For a nonconstant map its maximal rank is two or three: $B$ is nonzero for at least one frame, and then the last two generators are independent. Fixed scalar evaluations detect maximal rank by a minor analytic in the frame, and its exceptional set is null.
+
+Two nonsingular laws (that is, laws not mutually singular) must have equal maximal rank: fixed evaluations detecting the larger rank produce an absolutely continuous pushforward from that law, while Sard's theorem gives a singular pushforward from the lower rank. The same reasoning gives common evaluations of full rank almost everywhere on both sides. In regular analytic product charts with these evaluations as base coordinates, every profile evaluation depends only on the base variables: its differential vanishes on fibers by maximality of rank, and the fibers in a product chart are connected. Cover both regular sets by countably many charts. On each connected component of common base coordinates the two profiles either agree identically or agreement lies in the null set of a nonzero analytic scalar evaluation difference. Consequently under any coupling over equal profiles whose frame marginals are absolutely continuous with respect to Haar, almost every pair comes from matching analytic charts and shares its differential space. In rank three the matching charts give a local analytic diffeomorphism. A constant profile from a nonconstant analytic map has zero probability, by the null level set of a nonconstant component evaluated at one angle.
+
+\subsection{Classification of the exceptional fields}
+For rank three let $W=\{C:C\cos t,C\sin t\in V\}$. If it has dimension one at one full-rank frame, it does so off an analytic null set: express each multiple in three generators of $V$ and detect the rank of the resulting linear system by a finite evaluation minor. Since $B\in W$, matched charts then have proportional normal derivatives. In moving-frame forms, write $dp=\omega T+(\alpha\cos t+\beta\sin t)n$. Equality of profile differentials gives $\omega_g=\omega_f$, $(\alpha_g,\beta_g)=s(\alpha_f,\beta_f)$ after pullback. The common structure equation $d\omega=\pm\alpha\wedge\beta$ forces $s^2=1$. On a connected box, $d(R_g\operatorname{diag}(1,1,s)R_f^{-1})=0$ by the frame equations. This fixed orthogonal map identifies the functions on an open spherical set and hence everywhere.
+
+In rank two $A=BL$ where $L$ is linear in $x=\cos t,y=\sin t$. In the remaining rank-three case take $C\in W$ independent of $B$ and write $xC=cA+BL_1$, $yC=dA+BL_2$. If $c=d=0$, the identity $yL_1=xL_2$ contradicts independence. Thus $(cy-dx)A=(xL_2-yL_1)B$; divisibility on the right by $cy-dx$ would force rank two. Hence $A=\kappa Q, B=\kappa L$ for relatively prime quadratic and linear forms and an analytic vector $\kappa$. Then $V=\kappa\operatorname{span}\{x^2,xy,y^2\}$. In either type the multiplier of the full linear or quadratic space is unique up to constant: the two ratios are scalar wherever the chosen vector component is nonzero; in degree two the ratio belongs to the quadratic space by $x^2+y^2=1$, and the condition that its products with $x^2,y^2$ belong to that space forces constancy (homogenize and use coprimality). In degree one the same conclusion follows by comparing $yL_1=xL_2$. Thus matching preserves the projective class of the form multiplying the common factor in $A$.
+
+For a nonconstant component $f_0$, the projective tangent direction $p\times\nabla_S f_0=A_0n-B_0T$ restricts on general projective lines to degree at most $l=1,2$ in these two cases. All component gradients are parallel, by the common factors and continuity. To globalize, work on a small affine rectangle where one component of this tangent vector is nonzero. Each component ratio on every line there is rational of numerator and denominator degrees at most $l$: extend the general-line statement by uniform limits, taking normalized coefficient pairs, whose limiting denominator cannot vanish identically without the numerator doing so too. At $2l+1$ fixed vertical lines the ratio is rational in the vertical variable. Solve the horizontal interpolation equations for a numerator and denominator of degree at most $l$ over the field of rational functions in the vertical coordinate. A nonzero solution has nonzero denominator since a polynomial of degree at most $l$ has at most $l$ zeros unless zero. Outside finitely many exceptional vertical values cross multiplication against the actual horizontal restriction gives a polynomial of degree at most $2l$ vanishing at all $2l+1$ nodes. Thus the component ratios are rational. Clear denominators, homogenize and divide the common factor, obtaining a primitive homogeneous vector $D$. Its complex projective base locus is finite: a curve component would give a common factor. Its restriction to a general line therefore stays primitive and has degree at most $l$, which implies $\deg D\le l$. Local parallelism extends analytically to the sphere, and $p\cdot D(p)=0$ is a polynomial identity.
+
+A linear tangent field is $D=p\times u$ with unit $u$, giving $f=F(u\cdot p)$, analytic in the interior argument range and continuous at the endpoints. It has rank two. A quadratic tangent polynomial field is $X=p\times Mp$: the tangency identity imposes ten independent equations on eighteen coefficients, and the map from matrices has kernel the scalar matrices. Write $M=S+[w]_\times$, with $S$ symmetric and $[w]_\times p=w\times p$. On any circle the crossing component $X\cdot n=T\cdot Sp+w\cdot n$ cannot be strictly of one sign. Otherwise $f_0$ is nonconstant there by transversality, and a regular level intersecting the circle, avoiding the finitely many zeros of the primitive field, is a closed curve oriented by $X$. Such a curve cannot cross exclusively into the same hemisphere. Thus $|w\cdot n|\le\frac12\operatorname{gap}(S|_{n^\perp})$. A scalar $S$ gives $w=0$, and for a repeated eigenvalue $S=cI+duu^T$ the right side vanishes quadratically near $n=u$, giving $w=0$ and a common linear factor in the field. Therefore $S$ has three distinct eigenvalues $s_1<s_2<s_3$. Set $a_0=s_2-s_1,b_0=s_3-s_2$ in positively oriented eigen-coordinates $(x,y,z)$. The compressions to the planes spanned by $e_2$ and $(\sqrt{b_0},0,\pm\sqrt{a_0})$ are scalar, forcing $w=w_2e_2$.
+
+Set $k=\sqrt{a_0b_0}$ and $u,v=(\sqrt{a_0}x\pm\sqrt{b_0}z)/\sqrt{a_0+b_0}$. Direct differentiation gives $Xu=y(k-w_2)u$, $Xv=-y(k+w_2)v$. Near $e_2$, use coordinates $u,v$; the $u^iv^j$ coefficient in any component vanishes unless $(k-w_2)i=(k+w_2)j$. For $|w_2|>k$ the result is constant, and equality gives the linear type. Otherwise analyticity and nonconstancy give coprime positive integers $a,b$ and the local representation $f=F(H)$, $H=u^av^b$. The series for $F$ converges by absolute convergence of the original two-variable series. The representation extends to the upper hemisphere: within its coordinate disk two points with the same $H$ can be scaled toward the origin; equality holds for small positive scales and extends analytically in the scale to the original points. The radial derivative is nonzero away from $H=0$, so $F$ is analytic at all nonzero interior values by taking a preimage in the open disk; it is analytic at zero by the Taylor series. Near an equatorial arc of interior values the representation extends analytically and is unchanged under reflecting $y$. This symmetry extends globally by analyticity. At extremal values $F$ is continuous by taking radial limits. If $a=b$ then $a=b=1$ and an affine renormalization gives $f=F(p^TS_\lambda p)$ for $S_\lambda=\operatorname{diag}(0,\lambda,1)$, $0<\lambda<1$. Here $F$ extends analytically to both endpoints by restricting to the $e_1,e_3$ circle and using its even analytic Taylor expansions where the argument is $\sin^2t$. Otherwise choose $a>b$.
+
+\subsection{Matching the exceptional types}
+In the linear type, on a general circle the inner argument is $r\cos(t-\theta)$, $0<r<1$; the invariant linear form is proportional to $\sin(t-\theta)$. Matching therefore identifies the zero crossings and implies an outer-function relation $F(t)=G(ct)$ near zero, $c\ne0$.
+
+In the quadratic types $A$ has invariant quadratic form $Q=a u'v+buv'$, since $H'=u^{a-1}v^{b-1}Q$ and the same analytic vector factor occurs in $B$, with a linear form in its place. The constant Fourier term of $Q$ is $(a-b)(u'v-uv')/2$. Its vanishing for general circles distinguishes symmetric and asymmetric types. In the latter case, pick a nonconstant scalar outer component, with first positive Taylor order $r$ at zero. At a general transverse zero of the larger-exponent form $u$, the first nonzero order of the profile relative to its value there is $d=ar\ge2$. If $c_j$ are its Taylor coefficients at this crossing, then
+\begin{equation}\label{eq:axis-test}
+ c_{d+1}/c_d=br\,v'/v=d\beta Q'/Q,\qquad \beta=b/(a+b)<1/2.
+\end{equation}
+Indeed $u=u'(0)\sin t$ in crossing coordinates, and $Q'/Q=(a+b)v'/(av)$ there. The next outer power has order at least $d+a$.
+
+A matched point with $uv\ne0$ and $Q\ne0$ on the other map has $H'\ne0$ and is at an interior critical level $z_0\ne0$ of its outer component. These levels are countable. On a regular arc of $H=z_0$, matching \eqref{eq:axis-test} requires agreement with the expansion
+\[
+ c_{d+1}/c_d=(d/2) H''/H'+C(z_0) H'.
+\]
+The point on the level arc, transverse direction, and angular origin form local coordinates on frames by the implicit function theorem. Multiplying the equality by $Q$ makes it analytic in these coordinates (use $H'=u^{a-1}v^{b-1}Q$). If it holds in positive measure it is an identity, and evaluation at the tangent direction $Q=0$ gives $d(1/2-\beta)Q'=0$. At that direction $H''=u^{a-1}v^{b-1}Q'$. Vanishing of the spherical Hessian in the level tangent direction and the nonzero gradient then force zero geodesic curvature. The regular arc would lie on a great circle of constant nonzero $H$, impossible because a linear form has a zero on every great circle. Countable charts and levels show that spurious matches are confined to a Haar-null set.
+
+At an actual matched axis, use $A,B$ for the exponent on that axis and the other exponent. The same expansion, with $u=0$ at the crossing, gives $c_{d+1}/c_d=dB/(A+B)\,Q'/Q+\mathbf1_{\{A=1\}}C_0u'v^B$. The last term is the next outer Taylor term. If equality holds on positive measure it extends analytically in the point and transverse direction. Approach a tangent direction to the axis: the last term goes to zero, while $Q'/Q=(A+B)v'/(Av)$ is finite and nonzero at general points by independence of the forms. Hence $B/(A+B)=\beta$, and by coprimality only the larger-exponent axis with the same exponents can match. Both matched linear restrictions are proportional: one pair has the same zero, and the other pair has the same logarithmic derivative there by \eqref{eq:axis-test}. Thus $F(t)=G(ct)$ near zero with $c\ne0$, simultaneously for all components.
+
+At a larger-exponent crossing, write $U,V$ for unit vectors of the forms and $C$ for the leading outer coefficient. The magnitude of the leading profile coefficient is $|C|\,|U\cdot T|^{ar}|V\cdot p|^{br}$. Its positive maximum occurs exactly when $T=\pm U$ and $p$ is a normalized projection of $V$ on $U^\perp$, up to sign. These are circles in $\operatorname{span}(U,V)$ and the maximum is approached by general frames. If matched profiles converge to a maximizing crossing on each side, their shifted limiting profiles still agree, and the common $Q'/Q$ survives by $Q(0)\ne0$. The ratio $v'/v$ on the extremal circle determines the unit restriction $V$ up to sign, and $U$ is the tangent vector up to sign. Thus corresponding forms agree up to signs and orthogonal transport of the frame. The extremal plane contains the full spherical range of $H$: the projection of the sphere is the unit disk, and radial homogeneity and a zero on the boundary imply that the boundary covers the entire range. Outer profile equality consequently yields congruence.
+
+\subsection{Symmetric compression densities}
+Let $l,h$ be the ordered compression eigenvalues of $S_\lambda=\operatorname{diag}(0,\lambda,1)$ to the plane with unit normal $n$. The profile is $F(l+(h-l)\cos^2(t-\theta))$. Conditional on the plane, $\theta$ is uniform modulo $\pi$. The compression characteristic polynomial is $\sum_i n_i^2\prod_{j\ne i}(s_j-X)$, by taking the normal cofactor of the diagonal matrix $S_\lambda-XI$, with $(s_1,s_2,s_3)=(0,\lambda,1)$. Thus $n_i^2=(s_i-l)(s_i-h)/\prod_{j\ne i}(s_i-s_j)$. Interlacing and nonzero $n_i$ give $0<l<\lambda<h<1$ almost surely; conversely these inequalities give positive squared coordinates of sum one by Lagrange interpolation. Normalizing three independent squared standard Gaussian variables gives the Dirichlet$(1/2,1/2,1/2)$ density of the squared coordinates. The Jacobian in $(n_1^2,n_3^2)$ is $(h-l)/(\lambda(1-\lambda))$. Hence the density for $(l,h,\theta)$ is
+\begin{equation}\label{eq:compdens}
+ \frac{h-l}{2\pi^2\sqrt{lh(1-l)(1-h)(\lambda-l)(h-\lambda)}}.
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:circular-mixtures}}
+Suppose a signed relation $\sum_i c_i\nu_{f_i}=0$ with nonzero listed coefficients. Join pairs whose measures are not mutually singular. Different components of this finite graph have mutually singular sums, so the relation holds separately on each component. There are no isolated indices. The classification shows that each component has a single exceptional type (the constant and nonexceptional full-rank types force congruence on edges). Disintegrate the equal positive and negative sums of weighted Haar frame measures over the common profile law and couple the conditional frames. Every index occurs with its full Haar marginal times its absolute coefficient; any particular paired labels have marginals absolutely continuous with respect to both Haar frame laws. Thus all null-set exclusions above apply to this coupling.
+
+In a linear component take one nonconstant scalar coordinate, common to all indices by the edgewise dilation identities. It has the same positive leading order $d$ at zero throughout the component. Choose an index with maximal absolute leading coefficient $M$. On a circle of argument radius $r$ this profile coefficient at a zero is $Mr^d$. Choose good coupled observations with $r\to1$ (there is positive Haar mass near a maximizing frame) and take a subsequence with fixed matching label. Maximality forces that label's radius to approach one as well and its leading coefficient to have the same maximum magnitude. In angular coordinates aligned by the common zero, take limits in the compact frame space. The limiting profiles identify the two outer functions on $[-1,1]$ up to sign of the argument, giving congruence. For an asymmetric component the same argument chooses one common outer component and matches the common coprime exponents along the edges. Select an index having maximal attainable absolute leading coefficient at its larger-exponent crossing, then take coupled observations approaching that maximum and a subsequence of fixed opposite label. Both limits must maximize, so the maximizing-circle argument above gives congruence again.
+
+For a symmetric component use the closed rectangles $0\le l\le\lambda_i\le h\le1$ with circular angle. The profile maps extend analytically to the endpoints and have rank three in the interior, since differentiation gives three independent quadratic forms times the common nonzero factor $F_i'$. Choose three evaluations detecting rank for at least one index. Images of boundaries and critical points of all closed rectangles form a compact null set (boundary maps have dimension at most two, and Sard applies to the smooth extensions). Choose a small ball inside a regular image, avoiding that set. The inverse branches above a smaller ball are finite and analytic: the regular preimages of its center are isolated in compact parameter spaces, and all preimages of sufficiently near points stay near that finite set.
+
+Group branches inducing identical full analytic profile functions on the ball. Distinct groups have coincidence only on null sets, by nonzero scalar analytic differences. For instance finitely many additional evaluations separate the graphs outside the union of these null sets, so each group has signed density zero separately. Within a group use one branch's $(l,h,\theta)$ as coordinates; a matching branch has angle $\theta$ or $\theta+\pi/2$ modulo $\pi$ by the common invariant quadratic form in the angular derivative. Its inner quadratic is therefore an affine map $A_j$ of the reference quadratic. This map is constant on a small connected neighborhood: at each of two fixed distinct inner values inside all the local compression intervals, its continuous image lies in a discrete scalar level set of the nonconstant matching analytic outer function. Put $T_j=A_j^{-1}\{0,\lambda_j,1\}$. Under the affine transformation of the endpoints the Jacobian contributes $|A_j'|^2$, the width $|A_j'|$, and the six square-root factors collectively $|A_j'|^3$. Cancelling the common factor in \eqref{eq:compdens} yields
+\[
+ \sum_j c_{\mathrm{index}(j)}\prod_{\alpha\in T_j}|l-\alpha|^{-1/2}|h-\alpha|^{-1/2}=0.
+\]
+Fix $h,\theta$ locally and take holomorphic germs in $l$. A loop around one root $\alpha$ changes signs exactly for triples containing $\alpha$. Taking sum and difference with analytic continuations, one root at a time, isolates any chosen triple. Equal triples mean that $A_kA_j^{-1}$ maps $[0,1]$ to itself and carries the middle eigenvalue of one quadratic to that of the other. It is then the identity or $t\mapsto1-t$; equality of outer functions on an interval extends analytically throughout the corresponding ranges. The respective maps are congruent, so equal triples can only belong to the same index. They multiply its nonzero coefficient by a positive integer, contradicting the isolated zero relation. This proves Theorem~\ref{thm:circular-mixtures}.
+
+\section{Finite mixtures in random tomography}
+\begin{theorem}\label{thm:tomography-mixture}
+The laws of planar projections of any finite family of compactly supported Borel probability measures on $\mathbb R^3$ in distinct $O(3)$-orbits are linearly independent, when the orientation is independent and Haar. Thus the projection law determines the finitely many distinct orbits and their mixing probabilities.
+\end{theorem}
+\begin{proof}
+Enumerate positive rational radii $q_1,q_2,\ldots$ and set
+\[
+ f_{i,N}(p)=(\Re\widehat\mu_i(q_jp),\Im\widehat\mu_i(q_jp))_{1\le j\le N}.
+\]
+Compact support ensures analytic spherical restrictions. The recorded planar measure's characteristic function at those radii gives the circular profile of $f_{i,N}$. Distinct orbits are separated by some finite $N$: otherwise compactness of $O(3)$ applied to the decreasing nonempty closed sets of matching transformations gives a common transformation. Continuity in radius and uniqueness of characteristic functions then identify the original orbits. Take the maximum necessary $N$ over the finitely many pairs. Any signed relation pushes forward to a relation among those pairwise incongruent analytic circular-profile laws, impossible by Theorem~\ref{thm:circular-mixtures}. For uniqueness of two mixtures, use the finite union of their orbit lists and combine identical orbits.
+\end{proof}
+The theorem uses full probability laws, not a single observed profile or an unknown orientation distribution. In this model linear independence survives where mutual singularity fails.
+
+
+\begin{thebibliography}{1}
+\bibitem{P} V. M. Panaretos,
+\emph{On random tomography with unobservable projection angles},
+Ann. Statist. \textbf{37} (2009), 3272--3306.
+\href{https://doi.org/10.1214/08-AOS673}{doi:10.1214/08-AOS673}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
