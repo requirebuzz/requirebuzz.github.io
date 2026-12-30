@@ -1,0 +1,676 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\T}{\mathcal T}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Raynaud theta divisors and Newton polygons in unramified abelian towers}
+\author{requirebuzz}
+\date{}
+\setlength{\emergencystretch}{4em}
+\renewcommand{\labelitemi}{$\bullet$}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the characterwise Newton polygons in an unramified
+\(\Z_p^d\)-tower of curves over an algebraically closed field of
+characteristic \(p\). The central height, truncated at \(1/2\), is an
+exact rescaling of the order of the Raynaud theta divisor along the
+corresponding formal one-parameter direction. The dimensions of the
+formal subtori lying in the divisor determine an exceptionality
+threshold for the moments of this height. Independently of the
+nonvanishing of the restricted theta equation, the number of distinct
+characterwise polygons is eventually polynomial in the layer index.
+In characteristic two and genus three with p-rank two, ordinary elliptic double-cover directions give an exact mean-height formula.
+\end{abstract}
+
+\section{Statement}
+Let \(X/k\) be a smooth projective geometrically connected curve over an
+algebraically closed field of characteristic \(p\), of genus \(g\) and
+\(p\)-rank \(f\). Suppose \(t=g-f>0\), and fix a connected unramified
+\(\Gamma\simeq\Z_p^d\)-tower with \(1\le d\le f\).
+Write \(X_n\) for the layer with deck group \(G_n=\Gamma/p^n\Gamma\).
+A primitive character at level \(n\) is one of exact order \(p^n\).
+Let \(s_1(\chi)\le\cdots\le s_{2t}(\chi)\) be the local-local
+Newton slopes of its character summand, \(P_\chi(j)=\sum_{i\le j}s_i\),
+and \(H(\chi)=P_\chi(t)\). Put \(e_n=(p-1)p^{n-1}\).
+The compatible Cartier duals of the \(G_n\) give a formal torus
+\(\T\subset\widehat{\operatorname{Pic}^0 X}\); its construction is
+recalled below. Let \(\theta\in k[[\Gamma]]\) be the restriction to
+\(\T\) of a local equation for Raynaud's theta divisor \(\Theta_B\),
+where \(B=F_{X*}\mathcal O_X/\mathcal O_X\).
+For an integral primitive direction \(a=(a_i)\in\Z_p^d\) set
+\[
+ L(a)=\ord_Z \theta\big((1+Z)^{a_1}-1,\ldots,(1+Z)^{a_d}-1\big),
+ \qquad \ord_Z 0=\infty .
+\]
+Probability at level \(n\) is uniform over primitive characters.
+
+\begin{theorem}[Theta formula]\label{thm:theta}
+If \(\chi_i=\zeta_{p^n}^{a_i}\), then
+\[
+ \min\{H(\chi),1/2\}=\min\{L(a)/e_n,1/2\}.
+ \tag{1}
+\]
+The formula holds for every primitive lift \(a\). If \(t=1\),
+the left-hand side is \(H(\chi)\).
+\end{theorem}
+
+\begin{theorem}[Moment threshold]\label{thm:mom}
+Assume \(\theta\ne0\), let \(b\) be the greatest dimension of a formal
+subtorus of \(\T\) contained in \(\Theta_B\), and put \(r=d-b\).
+Use \(b=0\) if only the identity subtorus is available.
+There are finitely many subtori of maximal dimension.
+If \(b=0\), then \(H=O(p^{-n})\) uniformly and
+\(\mathbb E H^q=C_qp^{-qn}\) eventually, for each positive integer \(q\).
+If \(b>0\), then for every positive integer \(q\),
+\[
+ \mathbb E H^q\sim
+ \begin{cases}
+ C_qp^{-qn},&q<r,\\
+ C_q n p^{-rn},&q=r,\\
+ C_qp^{-rn},&q>r.
+ \end{cases}
+ \tag{2}
+\]
+All \(C_q\) here are positive rationals.
+The distribution of \(e_nH\) converges in total variation to that
+of \(L\) on Haar-uniform primitive directions, with error \(O(p^{-rn})\).
+If \(b>0\), the maximum height does not tend to zero.
+If \(\operatorname{Pic}^0X\) is simple then \(b=0\); if \(d=f\),
+\(b\) is the maximum \(p\)-rank of an abelian subvariety of
+\(\operatorname{Pic}^0X\) contained in \(\Theta_B\).
+\end{theorem}
+
+\begin{theorem}[Counting polygons]\label{thm:count}
+Without a hypothesis on \(\theta\), the number of distinct \(P_\chi\),
+and the number of distinct individual slopes, are each eventually
+rational polynomials in \(n\) of degree at most \(d-1\).
+For every \(Q\in\mathbb Q[s_1,\ldots,s_{2t}]\), eventually
+\[
+ \mathbb E Q(s_1,\ldots,s_{2t})
+ =\sum_{j=0}^{d-1+\deg Q} A_j(n)p^{-jn},
+ \qquad A_j\in\mathbb Q[n],\quad\deg A_j\le d-1.
+ \tag{3}
+\]
+\end{theorem}
+
+\section{Frobenius and the theta equation}
+Write \(W=W(k)\), \(\Lambda=W[[\Gamma]]\), \(R=k[[\Gamma]]\),
+and extend Witt Frobenius \(\sigma\) by fixing the group elements.
+The local-local Iwasawa--Dieudonn\'e module \(M\) is free of rank \(2t\)
+over \(\Lambda\), with exact control
+\(W[G_n]\otimes_\Lambda M=M_n\) at every level, compatibly with
+\(F,V\), by Cais \cite[Theorem B(i)]{cais}.
+The mod-\(p\) comparison identifies the Hodge pieces of \(M_n/p\) with
+the Cartier-nilpotent differentials and the Frobenius-nilpotent part
+of \(H^1(X_n,\mathcal O)\); both have dimension \(t|G_n|\)
+by Riemann--Hurwitz and Deuring--Shafarevich.
+The Frobenius kernel is the first of these pieces. One can choose at
+the base \(t\) preimages whose images form a basis of the mod-\(p\)
+Frobenius image. Lift them to \(M/p\).
+Their images have a unit \(t\)-minor at the base and hence in \(R\).
+At every finite quotient the span is free of rank \(t\) and,
+by the dimension just stated, is the entire image. Subtract the
+corresponding columns from the other columns, applying \(\sigma^{-1}\)
+to the subtraction coefficients. The error vanishes in every finite
+quotient, hence vanishes upstairs. We obtain a basis with
+\[
+ F=\begin{pmatrix}A&pB'\\ C&pD\end{pmatrix}\sigma .
+ \tag{4}
+\]
+Modulo \(p\), \(A\sigma\) is the Frobenius on the nilpotent
+\(H^1(\mathcal O)\) quotient.
+
+For \(Y=X_n\) the group scheme \(G_n^D=\operatorname{Spec}k[G_n]\)
+maps to \(J=\operatorname{Pic}^0 X\) by the associated line bundle for the
+torsor \(Y\to X\). This is a monomorphism: a character giving a
+base-trivial associated bundle is trivial, since the ratio of two
+trivializations after pulling back to \(Y\) is an invertible function
+from the base. Here proper geometric connectedness gives
+\(H^0(Y,\mathcal O_Y)=k\), compatibly with base change.
+A finite monomorphism is a closed immersion. These maps are compatible
+under restriction, and the induced homomorphism on complete local
+rings surjects onto \(R\): its reduction at \(n=1\) already surjects
+on cotangent spaces. This is the asserted embedding of \(\T\).
+When \(d=f\), the finite subgroups are the maximal multiplicative
+subgroups of \(J[p^n]\), by their order.
+
+The associated universal bundle, viewed as a \(k[G_n]\)-module sheaf,
+is \(\pi_*\mathcal O_Y\) for \(\pi:Y\to X\) (inverting all deck
+elements if the opposite action convention is used).
+The equality \(B_Y=\pi^*B\) follows from the cartesian Frobenius square
+for an \'etale morphism. Raynaud's divisor \cite[Thm.~4.1.1]{raynaud}
+is locally the determinant of an equal-size two-term complex computing
+cohomology of \(B\) tensored with the Poincar\'e bundle; one may obtain
+such a complex by twisting by a sufficiently positive divisor and
+using the restriction to that divisor. Projection formula then gives,
+also on the nonreduced scheme \(G_n^D\),
+\[
+ (\theta_n)=\operatorname{Fitt}_{0,k[G_n]}H^1(Y,B_Y).
+ \tag{5}
+\]
+The exact sequence defining \(B_Y\) computes this group as the cokernel
+of Frobenius on \(H^1(Y,\mathcal O_Y)\), with only the target's scalar
+action twisted by the absolute Frobenius. The bijective Frobenius part
+has zero cokernel. The presentation on the nilpotent part therefore
+has matrix \(\sigma^{-1}(\overline A)\): applying \(\sigma^{-1}\) to
+coefficients identifies the twisted target with the untwisted one,
+and the group symbols are unchanged. Thus
+\((\theta)=(\sigma^{-1}\det\overline A)\) by (5) and completeness.
+Simultaneous inversion of the group coordinates and the coefficient
+automorphism preserve all directional orders.
+
+The \(F\)-action commutes with character projectors after adjoining
+\(\zeta_{p^n}\) and extending \(\sigma\) to fix it.
+Slopes pair under Cartier duality between \(\chi\) and \(\chi^{-1}\);
+these characters are cyclotomic conjugates, so in each summand
+\(s_i+s_{2t+1-i}=1\).
+The least slope of \(\bigwedge^tF\) is \(H\). It equals the limit of
+\(m^{-1}\) times the smallest entry valuation in the \(m\)-fold iterate,
+as follows from Dieudonn\'e--Manin and bounded losses on changing basis.
+In its matrix from (4) only the first column can have entries
+not divisible by \(p\); the first diagonal entry has valuation
+\(w=v_p(\det A(\chi))\). In the path expansion of an iterate, each
+stay at the first state costs \(w\), and a departure followed by a
+return or by another step away costs at least \(1\) over the two steps.
+At most one departure is unpaired. Hence the smallest valuation is
+at least \((m-1)\min(w,1/2)\). If \(w<1/2\), the first diagonal entry
+of the \(m\)-fold iterate has a unique cheapest path, of cost \(mw\).
+It follows that \(\min(H,1/2)=\min(w,1/2)\).
+Upon substituting \(Z=\zeta_{p^n}-1\), the first nonzero mod-\(p\)
+term of order less than \(e_n\) is uniquely cheapest; if no such term
+exists the value has valuation at least \(1\).
+This proves (1). Changing the primitive lift does not affect the
+series modulo \(Z^{p^n}\), hence does not affect the truncation.
+
+\section{Finite character cells and exact counts}
+\paragraph{Cyclic data.}
+Put \(h=2t\). On each character summand there is a cyclic vector from
+the finite set of vectors with Teichm\"uller coordinates from
+\(\F_{p^h}\). To see this, the determinant of the symbolic columns
+\(\sum_j x_j^{p^i}F^ie_j\), \(0\le i<h\), is nonzero:
+column choices are encoded uniquely in the base-\(p\) exponent
+digits, and some choices give independent columns since each
+\(F^ie_j\) is a basis. Its degree in each variable is less than \(p^h\).
+It cannot vanish on the indicated product set.
+For each candidate \(v\) let \(D_i\) be the signed determinant obtained
+by deleting column \(i\) from \(v,Fv,\ldots,F^hv\).
+These are finitely many elements of \(\Lambda\).
+For a candidate with \(D_h(\chi)\ne0\), the polygon is the lower hull
+of \((h-i,v_pD_i(\chi))\), ignoring zero coefficients.
+Indeed, after a finite ramified extension fixing the Frobenius action
+on its chosen uniformizer, each slope block splits into scalar
+semilinear summands. In the standard slope \(a/b\) block choose
+\(c\) of valuation \(a/b\) and solve
+\(\sigma^b y=(c^b/p^a)y\) for a unit \(y\) by successive lifting from
+the algebraically closed residue field. The vectors
+\(\sum_{i=0}^{b-1}c^{-i}\sigma^i(y[x])e_i\), for an \(\F_p\)-basis
+\(x\) of \(\F_{p^b}\), give a basis by the Moore determinant.
+Character projections preserve the split slopes (within each slope
+they are matrices over the Frobenius-fixed field).
+Projection onto one scalar summand right-divides the cyclic relation
+in the skew-polynomial ring by its corresponding linear factor;
+the image of that factor on the cyclic vector generates the kernel.
+Induct on dimension. The minimum of coefficient valuation plus
+index times a real weight is additive on skew-polynomial products:
+off finitely many tied weights the cheapest products are unique,
+and continuity covers the ties. This gives the stated lower hull.
+
+\paragraph{Valuation cells.}
+For finitely many elements of \(W[[\Z_p^d]]\), the finite-order
+characters admit a finite disjoint partition, with a possibly different
+integral basis in each cell. Put \(p^{m_i}\) for the coordinate orders
+in decreasing order and \(z_i=m_i-m_{i+1}\), \(m_{d+1}=0\).
+In each cell the \(z_i\) are fixed nonnegative integers or range
+independently above fixed lower bounds, the number of characters per
+order vector is \(C p^{\sum m_i}\) for a positive rational \(C\),
+and each series is identically zero or has valuation
+\(c_0+\sum c_i p^{-m_i}\) for rational \(c_i\).
+For the proof, cover the compact primitive projective direction space
+by congruence balls. Around each center take it as the first basis
+direction and expand a series as \(\sum_{j\ge0}X^j f_j(Y)\).
+Noetherianity means the coefficient ideal is generated by a finite
+initial segment \(j\le M\) simultaneously for all series. Take a
+direction ball \(D\) digits deep with \(p^D>M\).
+There the first order is \(p^{m_1}\), and the remaining orders are
+at most \(p^{m_1-D}\) once \(m_1>D\). Their values lie in the coarser
+valuation group. Thus the nonzero terms for \(j\le M\) have distinct
+valuations modulo the coarse group, since \(j/e_{m_1}\) are distinct
+modulo it. Every higher term has valuation strictly larger than a
+term among \(j\le M\), by coefficient ideal generation. The
+valuation is therefore the minimum among these finitely many terms.
+Repeat in the remaining coordinates; bounded terminal orders may
+be fixed individually. At each stage a finite disjoint cover is
+obtained by taking maximal balls in a finite cover, since intersecting
+congruence balls are nested. Multiplying \(\varphi(p^{m_i})\) for
+unfixed coordinate characters gives the cell's count.
+
+The signs of the valuation comparisons and lower-hull comparisons
+can be made constant by a finite refinement. Consider a sum of
+rational multiples of \(p^{-m_i}\), including a constant term with
+exponent zero. If the gap after the smallest remaining exponent is
+large enough, its nonzero coefficient dominates the rest. Otherwise
+fix the gap at one of finitely many values, merge the first two terms,
+and repeat. If a canceled position must be skipped, a sum of adjacent
+nonnegative gaps is tested against a fixed threshold by fixing its
+small preceding terms until the threshold is crossed. This justifies
+the refinement and also covers comparisons across two ordered lists
+once their exponents are weakly ordered.
+
+\paragraph{Multiplicity and distinct values.}
+For a monomial \(p^{-\sum\beta_i m_i}\) from a polynomial in the slopes,
+its contribution to the normalized sum at \(m_1=n\) has geometric
+factors with exponents
+\(d-j+\sum_{i\le j}\beta_i\) on \(z_j\), since the normalizing
+character count is \((1-p^{-d})p^{dn}\).
+The resulting \(n\)-generating function has at most \(d\) denominator
+factors \(1-p^{-a}x\), with integers \(0\le a\le d-1+\deg Q\).
+Partial fractions give (3).
+
+For distinct polygons (or slopes), consider two valuation cells
+and merge their exponent lists, including the common \(n\) and zero.
+Split by all possible weak orders and use the comparison just proved.
+Equality of each coordinate value is then a Boolean combination of
+integer difference bounds. Keep only the lexicographically first
+representation of each output, encoding the cell and, for slopes,
+the position in that cell as part of the representation.
+This only requires eliminating existential integer variables from
+difference bounds: after disjunctive normal form all the lower bounds
+on an eliminated variable must be at most all its upper bounds,
+with no new congruence condition. Remaining bounds concern sums of
+adjacent \(z_i\) compared with fixed integers. Fix each \(z_i\) below a
+threshold larger than these constants, or require it to be above the
+threshold. The truth value is constant on the resulting subcells.
+A subcell with \(a>0\) free gaps and total \(n\) contributes eventually
+\(\binom{n-C+a-1}{a-1}\); one with no free gaps eventually contributes
+zero. This proves Theorem~\ref{thm:count}.
+
+\section{Geometry of exceptional directions}
+Let \(V=\operatorname{Hom}(\Gamma,\Z_p)\). For a proper nonzero finitely
+generated ideal \(I\) of \(k[[\Gamma]]\), let \(L_I\) be the minimum of
+the orders of its specialized generators. There exist finitely many
+proper saturated submodules \(V_j\subset V\) with
+\[
+ \{L_I=\infty\}=\bigcup_j V_j,\qquad
+ \max_j p^{\ell_j(a)}\le L_I(a)\le C\max_j p^{\ell_j(a)},
+ \quad
+ \ell_j(a)=\sup\{m:a\in V_j+p^mV\}.
+ \tag{6}
+\]
+In a basis adapted to such a submodule, its formal subtorus is
+defined by the transverse variables. If \(I\) vanishes there,
+this directly gives the lower bound.
+For the upper bound use induction in dimension; in dimension one
+the order scales by \(p^{v_p(a)}\). In general orders satisfy
+\(L_I(p^m a)=p^m L_I(a)\), so consider only primitive directions.
+Choose the same finite congruence balls as above, now over \(k\).
+On a ball \(a=(a_1,a')\) with \(a_1\) a unit and \(a'\) divisible by
+\(p^D\), take \(I'\) generated by the coefficient series of the
+generators expanded in the first variable. It is generated by initial
+segments of degree at most \(M<p^D\). The specialized coefficient
+orders are multiples of \(p^D\), so the minimum in the first
+variable is unique within each generator, and
+\(L_{I'}(a')\le L_I(a)\le L_{I'}(a')+M\).
+If \(I'\) is the unit ideal the orders are bounded on this ball.
+Otherwise append the first basis direction to each saturated
+submodule given by induction for \(I'\). The original ideal vanishes
+identically on each lifted subtorus and the transverse depths agree.
+Take all these lifts and, if necessary, the zero submodule.
+This proves (6). Any subtorus lying in the zero locus has its rational
+cocharacter space contained in one of this finite list of spaces,
+since a vector space over \(\mathbb Q_p\) cannot be covered by
+finitely many proper linear subspaces. Saturation gives the
+corresponding containment of lattices.
+
+For \(I=(\theta)\), \(L\ge1\) since the nilpotent \(H^1(\mathcal O_X)\)
+part implies \(H^0(X,B)\ne0\). If \(b=0\) the primitive orders are
+bounded and depend only on finitely many digits. Equation (1) now
+gives the eventual exact moments. Otherwise a positive-dimensional
+submodule \(V_j\) of codimension \(r_j\) has
+\[
+ \Pr(\ell_j\ge m)=
+ \frac{1-p^{-(d-r_j)}}{1-p^{-d}}p^{-r_jm}\qquad (m\ge1)
+\]
+on Haar-uniform primitive directions. The union estimate and a
+maximal-dimensional submodule give \(\Pr(L\ge x)\asymp x^{-r}\).
+Couple the characters by reducing these directions modulo \(p^n\).
+On \(L<e_n/2\), (1) gives \(e_nH=L\), proving the total variation
+estimate. More generally \(H\) is bounded above and below by
+positive constants times \(\min(1,L/e_n)\).
+Integrating \(q x^{q-1}\Pr(L>x)\) up to \(e_n\) yields all the
+orders of magnitude in (2). Since \(H^q\) is a polynomial in the
+ordered slopes, (3) turns these orders into exact asymptotic
+equivalences with positive rational leading coefficients.
+An exceptional primitive direction has \(H\ge1/2\) at every level.
+
+Finally, if a formal subtorus \(\mathcal S\) is contained in the divisor,
+take the scheme-theoretic closure \(A\) in \(J\) of its finite
+subgroups \(\mathcal S[p^m]\). The restriction kernel on an affine
+neighborhood of the identity is prime, since the formal torus ring
+is a domain, and the subschemes are supported at the identity.
+They are schematically dense also in the product of the resulting
+closures: a finite independent family of functions remains independent
+on a common sufficiently large finite subgroup, by the vanishing
+intersection of the restriction kernels. Multiplication and inversion
+therefore preserve the closure. Thus \(A\) is an abelian subvariety
+contained in the divisor and \(f(A)\ge\dim\mathcal S\).
+Conversely, when \(d=f\), the maximal multiplicative part of any such
+subvariety is a formal subtorus of \(\T\) of dimension \(f(A)\).
+This proves the geometric assertions and completes
+Theorem~\ref{thm:mom}.
+
+\section{Refinements from the exceptional subtori}
+Retain the distinct inclusion-maximal submodules \(V_j\) of (6),
+and suppose \(b>0\). For each of dimension \(b\) write
+\(V=V_j\oplus\Z_p^r\), with adapted variables \(T,U\), and define
+\[
+ d_j(y)=\ord_W\theta\bigl(T,(1+W)^{y_1}-1,\ldots,
+                      (1+W)^{y_r}-1\bigr)
+ \quad (y\in(\Z_p^r)^\circ).
+\]
+The coefficients in this order computation are in \(k[[T]]\).
+The function \(d_j\) has positive finite values: an infinite value
+would give a larger subtorus in the divisor. Each finite-order
+test is determined by finitely many digits of \(y\), so \(d_j\)
+is bounded and locally constant by compactness. With probability Haar
+measure on the primitive transverse vectors, set
+\[
+ \kappa=\frac{(1-p^{-b})(1-p^{-r})}{1-p^{-d}}.
+\]
+Then the critical coefficient in (2) is
+\[
+ C_r=\left(\frac p{p-1}\right)^r
+          \kappa\sum_{\dim V_j=b}\int d_j(y)^r\,dy .
+ \tag{7}
+\]
+In codimension one the integral is the divisor multiplicity along
+the subtorus. If \(t=1\) and \(q>r\), the corresponding coefficient is
+\[
+ C_q=\kappa\sum_{\dim V_j=b}\sum_{v\in\Z}
+      p^{-rv}\int
+      \min\!\left(\frac12,\frac p{p-1}p^v d_j(y)\right)^q\,dy .
+ \tag{8}
+\]
+Here and below \(\theta\ne0\) in these refinements.
+
+To prove the formulae, assign each primitive \(a\) to a submodule
+attaining \(m=\max_j\ell_j(a)\), counting ties in a fixed order.
+For \(\dim V_j=b\) the unrestricted shell \(\ell_j=m\ge1\) consists
+of \((x,p^m y)\) with \(x,y\) independently primitive and has
+probability \(\kappa p^{-rm}\). For almost all \(x\), \((x,0)\) lies
+in no other submodule on the list, so the assignment is eventually
+uniquely to \(j\). Fix \(y\). The coefficient of \(W^{d_j(y)}\)
+has finite directional order for almost all \(x\), by (6) applied in
+the \(T\) variables (a nonzero constant causes no exception).
+For such a pair there is a finite integer \(D(x,y)\) with
+\[
+ L(x,p^m y)=p^m d_j(y)+D(x,y)
+\]
+for all sufficiently large \(m\): once \(D(x,y)<p^m\), no later
+term can have the same order. On assigned shells the quotient
+\(p^{-m}L\) is uniformly bounded by (6). A lower-dimensional submodule
+of positive dimension contributes \(O(p^{-m})\) or less to the
+\(r\)-th moment of \(L\) on shell \(m\); a zero-dimensional submodule
+has no positive-depth primitive shell. Dominated convergence now
+gives the limiting critical moment per shell. For \(m\le n-C\)
+with fixed large \(C\), the truncation in (1) does not apply.
+The omitted shells contribute \(O(1)\) to \(\mathbb E(e_nH)^r\),
+by the boundedness of \(H\) and the shell probabilities.
+Ces\`aro averaging over \(m\) gives (7). Formula (3) further implies
+that subtracting the leading critical term leaves \(O(p^{-rn})\).
+For (8), use (1) without loss when \(t=1\), write \(m=n+v\), and
+sum by dominated convergence using
+\(p^{-rv}\min(1,p^{qv})\) as a summable majorant.
+The integrals reduce to finite rational averages, and both ends of
+the series reduce to geometric sums.
+
+\paragraph{A geometric degree bound.}
+With \(\theta\ne0\), the eventual polynomials counting distinct
+polygons and distinct individual slopes have degree at most \(b\).
+If \(b>0\), the number of polygons is at least \(n-O(1)\).
+In particular, if \(b=1\) its eventual polynomial is linear with
+positive leading coefficient.
+To prove the upper bound, fix one valuation cell with ordered
+\(m_i\). If \(m_{b+1}\) is sufficiently large, the first \(b+1\)
+coordinate characters are unconstrained except for their independent
+fixed orders. For every \(V_j\) choose an integral linear form
+vanishing on \(V_j\) with a nonzero coefficient among these first
+coordinates. Conditional on the other coordinates, the contribution
+of that one coordinate is uniform among roots of exact order
+at least \(p^{m_{b+1}-c_j}\), for some fixed \(c_j\).
+The probability that the linear-form character has order
+less than \(p^{m_{b+1}-A}\) is therefore \(O_j(p^{-A})\).
+Choose \(A\) so the sum of these probabilities is less than one.
+A representative exists for which
+\(\ell_j(a)\le n-m_{b+1}+A\) for all \(j\).
+Indeed, membership in \(V_j+p^\ell V\) makes the linear-form order
+at most \(p^{\max(n-\ell,0)}\).
+By (1) and (6), this gives \(H=O(p^{-m_{b+1}})\) when
+\(m_{b+1}\) is large; the whole cell has that same height.
+
+If every gap \(z_i\) for \(i\ge b+1\) is fixed, all the lower orders
+\(m_{b+1},\ldots,m_d\) are fixed. Otherwise let \(j_0\) be the first
+free gap among those indices. Varying only \(z_{j_0}\) to infinity
+forces the slopes to approach \((0^t,1^t)\), by the height bound
+and the slope pairing. In the slope's expression
+\(c_0+\sum_i c_i p^{-m_i}\), the sum for \(i>j_0\) plus the constant
+must therefore be the corresponding limiting slope, for every
+permitted choice of the other gaps. Also \(m_{b+1},\ldots,m_{j_0}\)
+differ by fixed offsets. For fixed \(m_1=n\) the value thus depends
+on at most \(m_2,\ldots,m_{b+1}\), giving \(O(n^b)\) outputs.
+In the case \(b=0\) this says there is a bounded number of outputs.
+For the lower bound choose one maximal-dimensional \(V_j\) and
+primitive \(x,y\) as in the previous proof with \(D(x,y)<\infty\).
+As \(m\) runs from a fixed point to \(n-C\), the distinct values
+\(p^m d_j(y)+D(x,y)<e_n/2\) give distinct central heights by (1).
+
+\section{The genus-three case in characteristic two}
+\begin{theorem}[Biel\-liptic directions]\label{thm:genus3}
+Suppose \(p=2\), \(g=3\), \(f=d=2\), and let \(u\) count the distinct
+elliptic subgroups of \(J\) arising as pullbacks along separable
+degree-two maps to ordinary elliptic curves.
+Then \(\theta\ne0\) and \(0\le u\le3\).
+Writing \(s=H\), the slopes are \(s,1-s\).
+If \(u=0\), then \(s=O(2^{-n})\) uniformly and the distribution of
+\(2^{n-1}s\) is eventually a fixed finite distribution.
+If \(u>0\), the \(u\) exceptional projective directions have
+\(s=1/2\) at every level, whereas each other fixed direction has
+\(s\to0\). There are exactly \(n+c\) distinct polygons for all large
+\(n\), and for some \(C_X\in\mathbb Q\),
+\[
+ 2^{n-1}\mathbb E s
+ =\frac{u}{3}n+C_X-\frac{u}{3}\,2^{4-n}
+ \tag{9}
+\]
+eventually. Ordinary elliptic curves admit separable Artin--Schreier
+double covers realizing \(u>0\).
+\end{theorem}
+
+\begin{proof}
+In characteristic two \(B\) is a degree-two line bundle with
+\(B^2=\omega_X\); for a separating variable \(z\),
+\(B=\mathcal O_X(\operatorname{div}(dz)/2)\).
+Locally \(z=a^2+v b^2\) for a parameter \(v\), so the section has
+coefficient \(b\) and \(dz=b^2dv\); this also shows that squares of
+sections of \(B\) give Cartier-zero differentials.
+Here \(h^0(B)=1\) by the Frobenius sequence and the one-dimensional
+nilpotent part of \(H^1(\mathcal O_X)\).
+The support of \(\Theta_B\) is a translate of \(W_2\), hence an
+irreducible surface. It contains a translate of the Abel curve
+through zero, so generates \(J\). Consequently it contains no
+abelian surface; by the closure argument above, \(\theta\ne0\).
+The exceptional directions are exactly the formal completions
+of the ordinary elliptic subgroups lying in \(\Theta_B\).
+
+\paragraph{Classifying the elliptic subgroups.}
+Let \(E\hookrightarrow J\) be such an ordinary elliptic subgroup and
+let \(\pi:X\to E\) be the morphism furnished by duality via the
+principal polarizations and the Abel map, with pullback the given
+embedding (up to sign). Write \(D=\deg\pi\).
+It is separable: otherwise it factors through the Frobenius isogeny
+of its target with a twist, whose dual has nontrivial group-scheme
+kernel. For the same reason it does not factor through a nontrivial
+connected finite \'etale isogeny. Thus
+\(\pi_1(X)\to\pi_1(E)\) is onto: a proper closed image would miss a
+finite abelian quotient and yield precisely such a factorization.
+
+The bundle \(V=\pi_*B\) has degree zero, rank \(D\) and is self-dual
+by finite-map duality. It has a section after tensoring by every
+degree-zero line bundle on \(E\). It cannot be semistable, since
+in that case such a section produces the corresponding inverse
+line bundle among the finitely many Jordan--H\"older factors.
+Choose a stable positive maximal-slope subbundle \(W_0\) of rank
+\(a\) and degree \(l>0\); self-duality gives \(2a\le D\).
+For an ordinary elliptic curve there is a cyclic connected \'etale
+isogeny \(e:E'\to E\) of degree \(a\). Its pullback of \(W_0\) is
+semistable of integral slope \(l\): any maximal destabilizing bundle
+would descend. After twisting to slope zero, a semistable rank-\(a\)
+bundle \(U\) has a degree-zero line subbundle. Indeed \(U(P)\) has at
+least \(a\) independent sections; the determinant of \(a\) of them
+vanishes at some point (or identically), giving a nonzero linear
+combination vanishing at that point. Twist back and saturate, using
+semistability to preserve degree zero. Thus there is a line subbundle
+\(L\) of degree \(l\) in \(e^*W_0\).
+Adjunction gives a nonzero map \(e_*L\to W_0\), an isomorphism by
+semistability of \(e_*L\) and stability of \(W_0\) at equal rank and
+slope. Semistability follows after pulling back, when \(e_*L\) becomes
+the sum of its translates.
+
+Now \(X'=X\times_E E'\) is connected and
+\(\pi'_*\pi_1(X')=\pi_1(E')\) by the surjectivity above. Pull the
+nonzero map \(\pi^*W_0\to B\) to \(X'\). Some and therefore all
+translated summands \(\pi'^*g^*L\) map nontrivially to the pulled
+back \(B\). Comparing degrees yields \(Dl\le2a\), so \(l=1\),
+\(D=2a\), and all these maps are isomorphisms.
+The pullback on degree-zero line bundles of \(E'\) is injective on
+\(k\)-points. The norm kills the kernel by \(D\); a prime-to-two
+torsion class in it would give an \'etale isogeny lift, and a
+class of order two represented by \(2D_0=\operatorname{div}(h)\)
+would make \(h\) a square in the separable function-field extension
+and hence already downstairs. Thus \(g^*L\simeq L\) for every deck
+translation. A degree-one line bundle has no nonidentity translation
+stabilizer, proving \(a=1\) and \(D=2\).
+
+Conversely, a separable double cover of an ordinary \(E\) has exactly
+one branch point by Deuring--Shafarevich, and different \(4P\) by
+Riemann--Hurwitz. Put \(Q=\pi(P)\); pulling back differentials shows
+\(B=\pi^*C\), \(C=B_E(Q)\), \(\deg C=1\).
+The quotient \(\pi_*\mathcal O_X/\mathcal O_E\) is a line bundle
+of degree \(-2\), so the map on \(H^1(\mathcal O)\) is injective.
+The order-two square argument also gives injectivity on \(k\)-points
+of the pullback kernel (the norm kills it by two); thus pullback is
+a closed immersion on Jacobians. The projection formula with the
+same quotient line bundle gives
+\(h^0(X,B\otimes\pi^*M)=1\) for every \(M\in\operatorname{Pic}^0E\).
+Therefore its elliptic image lies in the theta divisor.
+
+\paragraph{Transverse coefficient.}
+Choose coordinates \((T,U)\) on \(\T\) with this elliptic formal
+direction given by \(U=0\). We claim
+\[
+ \theta(T,U)=U\bigl(T^2 v(T)+U w(T,U)\bigr),\qquad v(0)\ne0.
+ \tag{10}
+\]
+Along \(E=\operatorname{Pic}^0 E\) the theta conormal is spanned by
+\(s_+(M)s_-(M)\in H^0(X,\omega_X)\), where \(s_\pm\) are the unique
+sections up to scale of \(B\otimes\pi^*M^{\pm1}\).
+The determinant presentation of the divisor has corank one there;
+its first-order variation pairs the deformation obstruction
+\(u_{ij}s_+\) with \(s_-\) by Serre duality. The product is nonzero,
+so the divisor is smooth at all these points.
+Via the linear embedding of \(\mathbb P H^0(E,C^2)\), this conormal
+line gives the map sending \(M\) to the divisor \(q_+(M)+q_-(M)\)
+in \(|C^2|\), where \(q_\pm(M)\) correspond to \(C\otimes M^{\pm1}\).
+It is the degree-two pencil of \(C^2\): the first point is an
+isomorphism from \(E\) to the curve and the second its complementary
+point in the pencil. The fiber over \(2q_+(0)\) is supported at the
+origin and has scheme length two.
+
+The tangent plane of \(\T\) is the Frobenius image on
+\(H^1(\mathcal O_X)\). Indeed Verschiebung is an isomorphism on the
+maximal multiplicative part, its differential is the relative
+Frobenius pullback on \(H^1(\mathcal O_X)\), and both tangent
+dimensions equal two. At the origin the conormal differential
+is a square from \(B\), which is Cartier zero and thus annihilates
+this tangent plane. Along \(E\) the conormal always annihilates
+the invariant tangent line of \(E\). Evaluate it on a second
+invariant vector spanning the plane. This defines a nonzero
+linear form on the conormal pencil, since otherwise the entire
+pencil would annihilate a fixed plane and hence be constant in
+the three-dimensional cotangent space. Its zero corresponds to
+the origin's image and is simple on the pencil. Pulling back shows
+that its vanishing order on \(E\) at the origin is exactly two.
+On \(U=0\) the invariant transverse vector differs from
+\(\partial/\partial U\) by a unit and a tangent vector, so
+\(\partial_U\theta(T,0)\) has order exactly two.
+Together with \(\theta(T,0)=0\) this proves (10).
+The other exceptional directions have distinct prime equations in
+\(k[[T,U]]\). Restricting their product to \(U=0\), each contributes
+at least one to this transverse order. Thus \(u-1\le2\).
+
+\paragraph{Exact counts.}
+Fix disjoint congruence neighborhoods \(v_2(a_2)\ge K\), \(K\ge2\),
+of the exceptional directions in their respective adapted bases;
+\(a_1\) is then a unit. By (10), for \(j=v_2(a_2)\ge K\) finite,
+\(L=2^j+2\). Such a shell has primitive probability \(2^{-j}/3\).
+Outside the neighborhoods the finitely many possible \(L\) values
+are determined by a fixed finite set of digits. Since
+\(e_n=2^{n-1}\) and \(s=\min(1/2,L/e_n)\), each neighborhood
+contributes to \(e_n\mathbb E s\), for large \(n\),
+\[
+ \frac13\left(\sum_{j=K}^{n-3}(1+2^{1-j})
+                    +2^{n-2}\sum_{j\ge n-2}2^{-j}\right)
+ =\frac13\left(n-K+2^{2-K}-2^{4-n}\right).
+\]
+The contribution from outside the neighborhoods is eventually a
+rational constant. Each neighborhood supplies the same list
+\(2^j+2\) for \(K\le j\le n-3\), and the truncated height
+\(2^{n-2}\), after scaling by \(e_n\). Coincidences with the bounded
+outside list stabilize. This proves (9) and the formula \(n+c\).
+For \(u=0\), use the bounded-order case of
+Theorem~\ref{thm:mom}.
+
+For examples, on any ordinary elliptic curve choose a rational
+function with sole pole \(3Q\), by Riemann--Roch. For
+\(y^2-y=w\) the odd-order pole makes the cover connected and totally
+ramified there, unramified elsewhere. If \(v\) is a uniformizer
+at \(Q\), \(v^2y\) is a uniformizer upstairs and its difference
+under the nontrivial automorphism has valuation four.
+The different is four, so the smooth model has genus three and
+\(p\)-rank two by Riemann--Hurwitz and Deuring--Shafarevich.
+Its maximal unramified abelian pro-two tower has rank two, and
+the double-cover pullback supplies \(u>0\).
+\end{proof}
+
+
+
+\section*{Relation to earlier work}
+Cais's control theorem is an input, and the cyclic-vector approach
+has precedent in the one-variable results of Cais--Lewis \cite{caislewis}.
+The finite character-cell argument is related to Monsky's finite
+partitions \cite{monsky}. The additional conclusions here concern the
+theta reading of the truncated central height, the dimension threshold
+for moments, and the count of \emph{distinct} polygons in multiple
+variables. In the genus-three application it is the local theta contact order and the resulting exact mean-height identity, not the existence of ordinary elliptic quotients itself, that is at issue.
+
+\begin{thebibliography}{9}
+\bibitem{cais} B. Cais, \emph{Iwasawa--Dieudonn\'e theory of function fields},
+Compos. Math. \textbf{162} (2026), 1956--1992,
+\href{https://arxiv.org/abs/2207.02283}{arXiv:2207.02283}.
+\bibitem{caislewis} B. Cais and D. Lewis,
+\emph{Unramified Geometric Iwasawa theory of function fields},
+\href{https://arxiv.org/abs/2609.17975}{arXiv:2609.17975v1}.
+\bibitem{raynaud} M. Raynaud, \emph{Sections des fibr\'es vectoriels sur une
+courbe}, Bull. Soc. Math. France \textbf{110} (1982), 103--125,
+\href{https://www.numdam.org/item/10.24033/bsmf.1955.pdf}{numdam}.
+\bibitem{monsky} P. Monsky, \emph{On p-adic power series},
+Math. Ann. \textbf{255} (1981), 217--227,
+\href{https://doi.org/10.1007/BF01450672}{doi:10.1007/BF01450672}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

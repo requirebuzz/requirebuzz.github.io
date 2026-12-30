@@ -1,0 +1,654 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1.02in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Extremal bar counts in flag filtrations},pdfauthor={requirebuzz}}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-1}
+\renewcommand{\labelitemi}{$\bullet$}
+\title{Extremal bar counts in flag filtrations}
+\author{requirebuzz}
+\date{}
+
+\setlength{\emergencystretch}{4em}
+\raggedbottom
+\renewcommand{\labelitemi}{\ensuremath{\bullet}}
+\renewcommand{\textbullet}{\ensuremath{\bullet}}
+\renewcommand{\textasciitilde}{\ensuremath{\sim}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the maximum number of nonempty degree-k bars in a
+filtration of flag complexes on n vertices over an arbitrary field,
+proving the positive-degree bar-count conjecture of Beers and Botnan. We
+characterize equality, including tied edge times, and describe the
+persistence module of every extremizer. We also identify the joint
+convex hull of bar counts across positive degrees, with identical hulls
+for strict edge orders and for edge batches. We also determine the exact total persistence among the bar-count maximizers.
+\end{abstract}
+
+\subsection{Statements and
+conventions}\label{statements-and-conventions}
+
+Fix a field \(F\), an integer \(k\ge 1\), and put \(r=k+1\). Graphs are
+simple. The flag complex \(X(G)\) consists of all cliques of \(G\).
+Start with \(n\) isolated vertices and insert edges in successive
+batches, allowing ties. Count all nonempty barcode intervals in degree
+\(k\), including those surviving at the last index, with multiplicity.
+Write \(B_k\) for this count. One may append batches to reach the
+complete graph for an upper bound. Adding isolated vertices from the
+outset also covers filtrations in which vertices enter at different
+times in positive homological degrees.
+
+For \(s\ge 1\), let \(M_s(n)=0\) if \(n<2s\). Otherwise write
+\(n=qs+b\), \(0\le b<s\), and put
+
+\[
+ M_s(n)=(q-1)^{s-b}q^b.
+\] For \(n\ge s\) this is the largest product \(\prod_{i=1}^s(n_i-1)\)
+for positive integer part sizes totaling \(n\). When the maximum is
+positive, it is attained exactly by the balanced sizes, by transferring
+a unit from a part to a part smaller by at least two.
+
+\textbf{Theorem 1.} For every such filtration,
+
+\[
+ B_k\le M_r(n).
+\] For a complete filtration and \(n\ge 2r\), equality holds exactly
+when the vertices have a balanced partition into \(r\) parts satisfying
+the following condition.
+
+\begin{itemize}
+\tightlist
+\item
+  For every edge \(uv\) inside a part \(P\), the time of \(uv\) strictly
+  exceeds the time of each cross edge incident to \(u\) or \(v\), and of
+  each cross edge with both endpoints outside \(P\).
+\end{itemize}
+
+Call this condition (L). Equivalently, on any \(r+1\) vertices meeting
+all parts, the unique internal edge is strictly last. The partition is
+unique in the equality case, up to naming the parts. If \(n<2r\), every
+count is zero.
+
+This gives a proof of the positive-degree bound in Beers--Botnan,
+\href{https://arxiv.org/pdf/2502.21294}{arXiv:2502.21294v1, Section 8,
+Conjecture 1}, and supplies an equality criterion. The numerical bound
+for \(k=1\) was already known. For \(k=1\) condition (L) allows an
+internal edge to precede a cross edge disjoint from it. Thus a balanced
+bipartite stage need not occur. This distinction matters for
+\href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol332-socg2025/html/LIPIcs.SoCG.2025.14/LIPIcs.SoCG.2025.14.html}{SoCG
+2025, Corollary 25 and Section 7}. The issue with the necessity direction has
+also been observed in
+\href{https://github.com/nazeeh111/open-mathematics/tree/main/problems/06-extremal-persistence}{Nazeeh
+Abdul-Hadi's public repository}. The observation itself is not a novelty
+claim.
+
+For a small example use parts \(\{u,w,v\}\), \(\{x,y\}\). Insert the
+five cross edges other than \(vx\), then \(uw\), then \(vx\), then the
+remaining edges. The first five edges give a four-cycle with a pendant
+edge. The sixth fills the four-cycle by two triangles and the seventh
+creates a new class. The two bars attain \(M_2(5)\). The six-edge graph
+contains a triangle.
+
+\subsection{A filtered vertex inequality and exact
+duplication}\label{a-filtered-vertex-inequality-and-exact-duplication}
+
+For a finite persistence module \(H_0\to\cdots\to H_N\) define
+
+\[
+ \nu(H)=\sum_{t=0}^N\dim\operatorname{coker}(H_{t-1}\to H_t),
+ \qquad H_{-1}=H_{N+1}=0.
+\] By telescoping, this also equals the sum of kernel dimensions for
+maps \(H_t\to H_{t+1}\). The first expression shows monotonicity under
+quotients, the second under submodules. The cokernel expression gives
+subadditivity on short exact sequences by right exactness at each step.
+Thus an exact fragment \(A\to H\to C\) yields
+\(\nu(H)\le\nu(A)+\nu(C)\), by taking the two images. The count is
+additive on direct sums. For persistence homology \(\nu\) equals the
+interval count, directly by evaluation on intervals. Inserting
+intermediate steps can only increase the count, by the cokernel
+inequality for a composite.
+
+For any vertex \(v\), its filtered link \(L_v\) means the sequence of
+links in the stages of \(X\). Use augmented chains, so the link with no
+vertices has only the empty face. The relative chains of \((X,X-v)\) are
+the shifted augmented link chains, naturally along the filtration. The
+homology sequence gives
+
+\[
+ B_k(X)\le B_k(X-v)+\nu(\widetilde H_{k-1}(L_v)). \tag{1}
+\] If another vertex \(v'\) is nonadjacent to \(v\) at every stage and
+has the same neighbors throughout, equality holds. Indeed the map
+\(v\mapsto v'\) fixing the other vertices gives a filtered simplicial
+retraction to \(X-v\). The homology sequence therefore splits into split
+short exact sequences of persistence modules. In particular replacing
+one vertex by \(a\ge1\) independent copies contributes exactly \(a-1\)
+times the indicated link count in addition to the count for one copy.
+
+\subsection{Merging the endpoints of the last
+pair}\label{merging-the-endpoints-of-the-last-pair}
+
+Work with an ordered complete graph on \(h\) labels. Label \(i\)
+represents a nonempty independent set of \(w_i\) copies. All edges
+between the sets of a given label pair enter simultaneously. For
+singleton sets this is any strict edge order. Prove the upper bound in
+this weighted setting, with \(n=\sum_i w_i\).
+
+For \(h<r\) there are no \(k\)-simplices. For \(h=r\) there are no
+\((k+1)\)-simplices, so the maps on degree \(k\) are injective. The
+final join of \(r\) discrete sets has reduced homology concentrated in
+degree \(r-1\) of dimension \(\prod_i(w_i-1)\). This follows by
+tensoring the augmented chains of the factors and shifting the degree by
+\(r-1\). More generally, for a join of \(r\) nonempty complexes its
+degree \(r-1\) homology is naturally the tensor product of their reduced
+degree-zero homologies. These assertions follow over a field from the
+chain formula, by splitting finite chain complexes into homology and
+contractible pairs.
+
+Suppose \(h>r\). The last stage has degree-\(k\) homology zero by the
+same join calculation, so deleting just this stage preserves the number
+of births. Let the removed label pair be \(u,v\), with weights \(a,b\),
+and put \(m=a+b\). On the truncated filtration these sets are mutually
+nonadjacent. Let \(P,Q\) be the link counts from (1) for one copy of
+\(u,v\), respectively. They are independent of the two weights as long
+as the vertex in question is present. Let \(C(a,b)\) denote the
+truncated count, deleting the corresponding label if its weight is zero.
+Repeated use of (1) and exact duplication gives
+
+\[
+\begin{aligned}
+ C(a,b)&\le C(a,0)+bQ=C(m,0)+b(Q-P),\\
+ C(a,b)&\le C(0,b)+aP=C(0,m)+a(P-Q).
+\end{aligned} \tag{2}
+\] Each endpoint on the right is a complete order on \(h-1\) weighted
+labels after deleting repetitions. If \(P\ge Q\) take the first
+inequality and otherwise the second. Induction gives the claimed bound.
+At equality both upper bounds \(C(m,0),C(0,m)\) are maximal and \(P=Q\),
+since a strict inequality of the two link counts would force strict
+loss. This observation will control all possible equality cases.
+
+Refining each batch proves the upper bound for tied times. The balanced
+complete \(r\)-partite graph, reached by taking all cross edges first,
+supplies the lower bound even if we subsequently complete the graph.
+
+\subsection{Sufficiency of (L) for a general
+partition}\label{sufficiency-of-l-for-a-general-partition}
+
+Take any partition into \(r\) nonempty parts satisfying (L). At stage
+\(t\) let \(Y_t\) be the flag complex obtained by keeping only cross
+edges. Then \(\dim Y_t\le k\), and the pure filtration \(Y\) has exactly
+\(\prod_i(n_i-1)\) births because its terminal graph is complete
+\(r\)-partite. The same argument applies to a weighted order with parts
+grouping whole labels, since it contains every edge between distinct
+parts. Edges within a single label are always absent.
+
+Consider a cross edge \(e\) added at \(t\) between parts \(A,B\). Any
+internal edge already present at \(t\) must be in \(A\) or \(B\), and
+disjoint from \(e\), by (L). There is no internal edge at \(t\) meeting
+either endpoint of \(e\). Hence no clique containing \(e\) contains an
+internal edge. In the relative chains of \((X_t,X_{t-1})\), the new
+simplices of \(Y_t\) give a direct summand. Indeed a new simplex outside
+\(Y_t\) contains no current cross edge and has no new pure face. The map
+
+\[
+ H_k(Y_t,Y_{t-1})\longrightarrow H_k(X_t,X_{t-1})
+\] is injective. In each case the birth space is the image of the
+absolute group in the relative group, by exactness. Naturality therefore
+gives an injection of birth spaces. This proves
+\(B_k(X)\ge\prod_i(n_i-1)\), with no balance assumption. In the balanced
+case equality follows from the upper bound. 
+
+\subsection{Necessity and uniqueness}
+
+Assume \(n\ge 2r\), let \(q=\lfloor n/r\rfloor\), and write
+\(M=M_r(n)>0\). For weighted strict label orders, we prove by induction
+on \(h\) that equality gives a balanced partition of the labels by total
+weight satisfying (L) on label pairs. At \(h=r\) the assertion follows
+from the product formula. At \(h>r\) apply (2). Both orders with a
+merged weight \(m\) attain \(M\). Take their partitions from the
+induction hypothesis.
+
+Let \(s\) be the total weight of the part containing the merged label in
+the first order. Keeping this order and partition fixed and varying just
+the merged weight to \(z\ge1\) gives a count affine in \(z\), with slope
+\(P\), by exact duplication. The bound from the sufficiency section
+gives the affine lower bound
+
+\[
+ M\frac{s-m+z-1}{s-1}.
+\] At \(z=m\) the two expressions agree. Since \(m\ge2\), comparison at
+\(m-1,m+1\) implies \(P=M/(s-1)\). The same holds with \(Q\) in the
+second order. By \(P=Q\) both merged parts have the same weight \(s\).
+
+We give the combinatorial detail needed to align the two partitions. On
+any common set of labels with the same strict edge order, two partitions
+satisfying the inequalities in (L) are comparable by refinement. Indeed
+two blocks, one from each partition, cannot overlap without containment.
+For \(x\) in their intersection and \(y,z\) in the respective
+differences, the two inequalities on \(xy,xz\) would be opposite. If the
+partitions were incomparable, choose \(xy\) internal only in the first
+and \(zw\) internal only in the second. Their respective internal blocks
+must be disjoint by the containment property. The inequalities comparing
+an internal edge with a cross edge wholly outside its block now force
+opposite orders of \(xy,zw\).
+
+Apply this observation to the two partitions on the remaining labels
+after deleting the merged label. The restricted inequalities still hold.
+Their numbers of nonempty blocks are the same, equal to \(r\) if \(s>m\)
+and \(r-1\) if \(s=m\). Thus the partitions coincide. If \(s>m\), the
+distinguished remnant of weight \(s-m\le q-1\) is unique because all
+other weights are at least \(q\). Otherwise the merged label forms its
+own part in both orders. Replace the merged label by \(u,v\) in that
+common part. To verify (L), \(uv\) is last. Any other required
+comparison uses at most one of \(u,v\). Indeed if the internal edge
+involves one of them, a relevant cross edge cannot involve the other.
+Each comparison therefore holds in at least one of the two orders,
+proving the induction. The same refinement argument shows uniqueness of
+a partition satisfying (L) with a fixed number of parts in a strict
+order.
+
+For tied times and singleton labels, equality implies that every strict
+refinement is maximal. We show that adjacent transpositions of tied
+edges cannot change the balanced partition. If two different balanced
+partitions arose, some pair of their blocks \(A,B\) would overlap
+without containment. Otherwise no block could split into two blocks of
+the other partition because \(2q>q+1\), and the partitions would
+coincide. For every
+\(x\in A\cap B,y\in A\setminus B,z\in B\setminus A\), the order of
+\(xy,xz\) must reverse. One transposition between consecutive positions
+can reverse just one comparison, so the three regions must each be
+singletons. Now \(A=\{x,y\}\) and the second partition's block
+containing \(y\) contains some \(w\ne y\), necessarily outside \(A\).
+The order of \(xy,yw\) must also reverse, a contradiction. As
+refinements are connected by adjacent transpositions, their partitions
+coincide. The inequalities in (L) for this partition must be strict in
+the original times since either order of a tied pair could be chosen.
+This finishes Theorem 1.
+
+\subsection{The persistence module at
+equality}\label{the-persistence-module-at-equality}
+
+For a maximizing complete filtration with \(n\ge 2r\), denote the parts
+by \(P_i\), their reduced zero-chain spaces by
+\(W_i=\ker(F^{P_i}\xrightarrow{\sum}F)\), and put
+\(U=\bigotimes_i W_i\). Orient cross simplices in part order. The top
+cycles \(A_t=H_k(Y_t)\) identify with subspaces of \(U\), increasing
+with \(t\), by the final pure join calculation. Let
+\(E_i(t)\subset W_i\) be spanned by differences of endpoints of internal
+edges present at \(t\), and put
+
+\[
+ D_t=\sum_{i=1}^r
+ W_1\otimes\cdots\otimes E_i(t)\otimes\cdots\otimes W_r.
+\] \textbf{Theorem 2.} There is a natural isomorphism of persistence
+modules
+
+\[
+ H_k(X_t)\cong A_t/D_t.
+\] In particular the rank from \(s\) to \(t\ge s\) is
+\(\dim A_s-\dim(A_s\cap D_t)\).
+
+Indeed for an edge \(uv\) in \(P_i\) present at \(t\), (L) provides
+every cross edge incident to \(u,v\) and every cross edge between the
+other parts. The join of the edge chain \([u,v]\) with any tensor of
+reduced zero-cycles of the other parts is therefore a chain in \(X_t\),
+with boundary the tensor using \(v-u\) in position \(i\), up to sign.
+Thus \(D_t\subseteq A_t\) maps to zero. Conversely, include \(X_t\) into
+the join of its induced subcomplexes on the parts. On pure cycles the
+induced map is the restriction of
+
+\[
+ U\longrightarrow\bigotimes_i(W_i/E_i(t))
+\] by the join formula, whose kernel in \(U\) is precisely \(D_t\).
+Hence the kernel on \(A_t\) is exactly \(D_t\). Finally, in the sufficiency proof the
+injections of birth spaces must be bijections at every index, because
+their sums of dimensions are equal. Induction over time shows that
+\(A_t\to H_k(X_t)\) is surjective, by lifting the birth quotient and
+then the image of the preceding stage. Every map in this argument is
+compatible with the inclusions, giving the asserted isomorphism.
+
+A consequence for strict orders is that within the bar-count maximizers
+any maximizer of total persistence must pass through the balanced
+complete \(r\)-partite graph. Indeed sort all cross edges before all
+internal edges, keeping their two relative orders. Condition (L) still
+holds. At each index \(A_t\) can only grow and \(D_t\) can only shrink.
+If an internal edge preceded a cross edge, the first internal step had
+\(\dim D_t>0\) since all parts have size at least two, whereas the
+sorted order has \(D_t=0\) at that index. Thus \(\sum_t\dim H_k(X_t)\),
+the sum of the interval lengths for unit steps, strictly increases in
+this case.
+
+\subsection{Optimizing the internal edges in every
+degree}\label{optimizing-the-internal-edges-in-every-degree}
+
+We now impose the bar-count maximum, keep \(n\ge2r\), and use strict
+unit steps. By the module formula and the cross-first exchange we may
+optimize the cross prefix and the internal tail independently. Here is
+an exact algorithm for the tail, including a proof that it attains the
+maximum. This optimization has the bar-count constraint throughout. The
+unrestricted total-persistence question is different, as illustrated
+already for degree one by
+\href{https://hexagonmath.org/pdf/2612.02788v1}{Abdul-Hadi, Hexagon
+2612.02788v1}.
+
+Write \(p_i=|P_i|\) and \(d_i=p_i-1\). After all cross edges are present
+the Betti number is \(\prod_i(c_i-1)\), where \(c_i\) is the current
+number of connected components in part \(i\). Each merger of components
+lowers its corresponding factor by one.
+
+In each part choose an order which grows a clique one vertex at a time.
+This loses nothing. After \(j\) mergers, component sizes have the form
+\(1+b_\ell\) with \(\sum_\ell b_\ell=j\), and there can be at most
+
+\[
+ \sum_\ell\binom{1+b_\ell}{2}\le\binom{1+j}{2}
+\]
+
+edges. The growing-clique order reaches every such capacity. At each
+fixed number of edges in the part it has the fewest possible mergers.
+Replacing the internal orders in their original slots can therefore only
+increase each product.
+
+The \(j\)-th added vertex after the initial one takes \(j\) edges to
+join the clique, the first merging two components and the remaining
+\(j-1\) leaving all factors unchanged. Move the latter edges immediately
+after the first. For each such move, if the other edge changes the
+product from \(L\) to \(L'\le L\), moving the unchanged step ahead
+replaces \(2L'\) by \(L+L'\). Thus an optimum consists of interleaved
+whole blocks \(j=1,\ldots,d_i\), in that order in each part.
+
+A block \(j\) of part \(i\) earns
+
+\[
+ a_{ij}\prod_{\ell\ne i}(d_\ell-j_\ell),
+ \qquad a_{ij}=j(d_i-j),
+\]
+
+where \(j_\ell\) is the number of blocks already used in part \(\ell\).
+Its own factor drops by one. Use this rule to compute the optimal tail
+sum.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Within each part, start with singleton groups of the sequence
+  \(a_{i1},\ldots,a_{i d_i}\). Merge neighboring groups whenever the
+  left mean is smaller than the right mean, until all means are
+  nonincreasing. Replace each entry in a group by its mean, obtaining
+  \(\bar a_{ij}\).
+\item
+  Order the groups of all parts by nonincreasing mean, respecting the
+  order in each part when tied. Process every group uninterrupted, with
+  its original blocks in order.
+\end{enumerate}
+
+For the proof, each group has every initial segment of mean at most the
+whole mean. This holds for singletons and survives every prescribed
+merger. For an initial segment crossing the join, adding only a prefix
+of the higher-mean group to the lower one yields a mean at most that of
+the full union. Hence the modified sequence dominates all original
+partial sums, with equality at every group boundary. For any fixed
+interleaving the multipliers from other parts weakly decrease along a
+given part. Summation by parts shows that replacing \(a\) by \(\bar a\)
+can only increase the reward. For the modified scores, exchanging two
+consecutive blocks of different parts \(i,\ell\) to put \(i\) first
+gains
+
+\[
+ (\bar a_{ij}-\bar a_{\ell h})
+ \prod_{v\ne i,\ell}(d_v-j_v).
+\]
+
+It follows by sorting adjacent inversions that the group order given
+above maximizes the modified reward. Within each uninterrupted group its
+multiplier stays constant, so the modified and true rewards agree. This
+proves optimality for the true tail sum.
+
+\subsection{A direct proof of the cross-prefix formula in the required
+multipartite
+case}\label{a-direct-proof-of-the-cross-prefix-formula-in-the-required-multipartite-case}
+
+For completeness we prove just the fixed-edge bound needed for the cross
+prefix. This avoids any dependency on the general-graph version of
+\href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol332-socg2025/html/LIPIcs.SoCG.2025.14/LIPIcs.SoCG.2025.14.html}{Beers--Botnan,
+Theorem 16}. Write \(e_s(m)\) for the number of edges of the complete
+balanced \(s\)-partite graph on \(m\) vertices, allowing empty parts,
+and let
+
+\[
+ \Delta_s(m)=e_s(m)-e_s(m-1)=m-\lceil m/s\rceil.
+\]
+
+For \(s\ge2\) define \(F_s(0)=0\). Given \(e>0\), choose the unique
+\(m\ge2\) with \(e_s(m-1)<e\le e_s(m)\), and put \(t=e-e_s(m-1)\).
+Define
+
+\[
+ F_s(e)=M_s(m-1)+M_{s-1}(t).
+\]
+
+For any \(s\)-partite graph with \(e\) edges, its top Betti number in
+degree \(s-1\) is at most \(F_s(e)\). All these values are attained
+simultaneously by cycling through parts in vertex order, inserting
+possible cross edges by increasing larger endpoint, then increasing
+smaller endpoint. Indeed on adding vertex \(m\), its first \(t\)
+neighbors form a balanced complete \((s-1)\)-partite graph. The old
+complete \(s\)-partite graph on \(m-1\) vertices has a vertex of the
+same part as \(m\) if \(m>s\), so the neighbor inclusion factors through
+a cone there. The relative homology sequence gives the stated increment.
+For \(m\le s\) both terms vanish, and the graph has too few vertices for
+a top cycle since it is a subgraph of a simplex on at most \(s\)
+vertices. In particular \(F_s\) is nondecreasing and
+\(F_s(e_s(m))=M_s(m)\).
+
+For the upper bound, if \(s=2\) let \(b_i\) be one less than the number
+of vertices in each nontrivial component and put \(b=\sum_i b_i\). The
+edges number at most
+\(\sum_i\lfloor(b_i+1)^2/4\rfloor\le \lfloor(b+1)^2/4\rfloor\), by
+combining positive summands two at a time. Hence \(b\ge m-1\) and the
+cycle rank is \(e-b\le e-(m-1)=F_2(e)\).
+
+For \(s\ge3\) use induction first on \(s\) and then on \(e\). We may
+assume \(e>0\). On \(a\) nonisolated vertices the graph has at most
+\(e_s(a)\) edges by balancing the parts, so \(a\ge m\). Its least
+positive degree \(d\) is at most \(\Delta_s(m)\), by taking a vertex
+from a largest part if \(a=m\), or by averaging if \(a>m\). In the
+latter case use \(2e_s(m)\le(m+1)\Delta_s(m)\), obtained by writing
+\(m=us+b\) with \(0\le b<s\). For \(b=0\) the graph is regular and for
+\(b>0\) the excess of the degree sum over \(m\Delta_s(m)\) is
+\(u(s-b)\le\Delta_s(m)\).
+
+Delete a vertex of degree \(d\). Its link is \((s-1)\)-partite on \(d\)
+vertices, so the top cycles inject into those of the corresponding
+complete multipartite graph. Its top Betti number is thus at most
+\(M_{s-1}(d)\), including the case of an empty part. The relative
+sequence bounds the original Betti number by
+
+\[
+ F_s(e-d)+M_{s-1}(d). \tag{3}
+\]
+
+The sequence \(M_{s-1}(j)\) has nondecreasing first differences, since
+for any \(v\ge2\) the difference \(M_v(j)-M_v(j-1)\) equals
+\(M_{v-1}(\Delta_v(j))\) for \(j\ge2\) by the balanced product formula,
+and the initial difference is zero. If \(d\le t\), the difference
+\(F_s(e)-F_s(e-d)\) is at least \(M_{s-1}(d)\) by this convexity. If
+\(t<d\le\Delta_s(m-1)\), the difference consists of the last \(d-t\)
+increments of the preceding vertex block and the first \(t\) of the
+current one. The former dominate increments \(t+1,\ldots,d\) of
+\(M_{s-1}\). This proves the claim in both cases.
+
+It remains that \(d=\Delta_s(m)>\Delta_s(m-1)\) and \(e<e_s(m)\), as
+successive \(\Delta_s\) differ by at most one. The strict edge deficit
+and the degree-sum inequality force \(a=m\). A largest part has exactly
+\(c=\lceil m/s\rceil\) vertices and is completely joined to the rest by
+the degree bound. Write \(\ell=e_s(m)-e>0\). Removing that part leaves
+\(m-c\) vertices and \(e_{s-1}(m-c)-\ell\) edges. Here \(m\bmod s\ne1\),
+so \(\Delta_{s-1}(m-c)=\Delta_s(m)-c\), and a part of size \(c\) can be
+removed from a balanced partition of \(m-1\). By the join formula,
+induction, and monotonicity of \(F_{s-1}\), the required Betti number is
+at most
+
+\[
+ \begin{aligned}
+ (c-1)\big[&M_{s-1}(m-c-1)\\
+ &+M_{s-2}(\max\{0,\Delta_s(m)-c-\ell\})\big].
+ \end{aligned}
+\]
+
+The first product is \(M_s(m-1)\), by balancing, also when the small
+vertex count forces zero. The second is at most
+\(M_{s-1}(\Delta_s(m)-\ell)\) by using \(c\) as one proposed part
+whenever the term is positive. This is \(M_{s-1}(t)\), proving the
+bound.
+
+Consequently the exact optimum of unit-step total persistence among the
+bar-count maximizers equals \(\sum_{e=1}^{e_r(n)}F_r(e)\) plus the tail
+reward from the preceding section. The sum counts the complete
+multipartite stage just once. The result concerns the value and an
+attaining order, without asserting uniqueness of that order.
+
+
+\subsection{A simultaneous extremal theorem over all
+degrees}\label{a-simultaneous-extremal-theorem-over-all-degrees}
+
+The same merging argument controls the full vector. It is important here
+that averaging (2), with probabilities determined only by the two
+masses, works in every degree at once.
+
+For \(n\ge2\) let \(\mathcal C\) range over all chains of partitions of
+the \(n\) vertices, starting with one block and ending with singletons,
+splitting one block in two at each step. Write \(\pi_h\) for the
+partition with \(h\) blocks. Define a vector indexed by positive degrees
+\(1\le k\le n-1\) by \[
+ f_k(\mathcal C)=\prod_{D\in\pi_{k+1}} (|D|-1).
+\] Write \(B=(B_1,\ldots,B_{n-1})\) and use \([0,f]\) for the coordinate
+box.
+
+\textbf{Theorem 3.} For either arbitrary edge batches or strict orders
+on all edges, the exact convex hull of barcode-count vectors is \[
+ \operatorname{conv}\{B\}
+   =\operatorname{conv}\bigcup_{\mathcal C}[0,f(\mathcal C)].
+\] Each vector \(f(\mathcal C)\) itself occurs for a strict order. Thus
+for \emph{any} nonnegative weights \(c_k\) the maximum weighted number
+of bars is exactly \[
+ \max_{\mathcal C}\sum_{h=2}^{n}c_{h-1}
+                   \prod_{D\in\pi_h} (|D|-1).
+\] The same formula with negative weights replaced by zero applies to
+arbitrary signed weights even for strict orders. This is a joint
+constraint and does not assume the individual optima are simultaneously
+attainable.
+
+\textbf{Upper bound.} Refine to a complete strict order as in the
+filtered vertex argument. At a state with \(h\) labels and latest pair
+\(u,v\), merge their blocks. Retain the incident times of \(u\) with
+probability \(a/(a+b)\) and of \(v\) with probability \(b/(a+b)\).
+Repeat on the induced smaller order. For each \(k<h-1\) the final stage
+of the current state has zero homology in degree \(k\). In (2) take the
+first inequality with weight \(a/(a+b)\) and the second with weight
+\(b/(a+b)\). The two link terms cancel. Hence the expected count in the
+next state is at least the current count in that degree. At \(h=k+1\)
+the count is exactly the displayed product by the merging argument. Read
+the history of the mergers backwards as a chain \(\mathcal C\). For the
+same distribution on chains in every degree we have \[
+ B_k\le \mathbb E f_k(\mathcal C).
+\] If the right side is positive multiply this coordinate of every
+sample by \(B_k/\mathbb E f_k\), and otherwise set it to zero. The
+resulting vectors lie in their respective boxes and have mean \(B\).
+This also proves the bound for every smaller nonnegative vector.
+
+\textbf{Realization for strict orders, including skipped stages.} At
+each partition stage take the complete multipartite graph. Its reduced
+homology is concentrated in degree \(h-1\). Retaining the initial and
+final stages and any subset of the intermediate stages realizes each
+corner of the box by batches. We now show that a jump between \emph{any}
+two strictly nested partitions can be implemented edge by edge with
+exactly the same birth counts.
+
+Suppose the jump goes from \(h\) to \(h'>h\) blocks. Mark an old block
+\(D\) that splits into \(d\ge2\) children. Call one child \(A\), choose
+\(x\in A\) and \(y\in D\setminus A\). Throughout the jump the whole flag
+complex is a join over old blocks.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Inside \(D\) connect \(x\) to all of \(D\setminus A\), then connect
+  each of \(A\setminus\{x\}\) to \(y\). This builds a spanning tree
+  using only allowed edges. On \(D\) there are only surjections in
+  reduced degree zero and no higher homology. Tensoring with the other
+  old factors gives no births.
+\item
+  Hold this tree fixed while filling in every required edge of every
+  other old block. The join has zero reduced homology throughout because
+  the tree factor is contractible.
+\item
+  Insert all required edges among the children in \(D\setminus A\). The
+  result at each step on \(D\) is a cone with apex \(x\) and pendant
+  vertices attached to \(y\), still contractible.
+\item
+  For each \(v\in A\setminus\{x\}\) in turn, complete its neighbors in
+  \(D\setminus A\). Starting from \(y\), first include one vertex of
+  each remaining child there, then any others. At every step for this
+  vertex its link in the factor on \(D\) is a complete multipartite
+  graph's flag complex. Until every one of the \(d-1\) children is
+  represented it is a nonempty simplex. Afterwards its reduced homology
+  is confined to degree \(d-2\). This includes \(d=2\). The inclusion of
+  the link into the deletion of \(v\) factors through the cone with apex
+  \(x\), and that deletion stays fixed while processing \(v\). The pair
+  sequence thus gives a natural short exact sequence with the deletion
+  homology on the left and shifted reduced link homology on the right.
+  The maps on the latter are injective in degree \(d-1\) after shifting,
+  by the dimension bound on the link. Starting from the contractible
+  stage, induction on \(v\) shows that the factor on \(D\) has only
+  degree \(d-1\) reduced homology and all its maps there are injective
+  during this step. The other factors in step 4 are the final joins of
+  their respective child sets. Hence the only births in the jump are in
+  degree \(h'-1\), with number equal to the terminal product. If the
+  marked factor has a singleton child and is acyclic at completion, the
+  same argument gives zero births. When there is only one old block no
+  other join factors are needed. Concatenate these refinements to
+  realize every corner by strict orders. This proves the two convex hull
+  assertions and the optimization formula, independently of the field.
+\end{enumerate}
+
+\textbf{Exact finite computation.} One can maximize by a recursion on
+integer partitions starting at \((n)\). At the partition \(\lambda\)
+with \(h\) parts, add the current contribution (zero for \(h=1\)) to the
+maximum continuation among all replacements of one part \(b\ge2\) by
+\(u,b-u\) with \(1\le u\le b/2\). Use continuation zero at the terminal
+partition. This follows by conditioning on the first split. Only the
+part sizes enter.
+
+For example at \(n=12\), individual maxima in degrees 1 and 2 are 25 and
+27. The first requires the two parts \(6,6\) and the second requires
+\(4,4,4\), which cannot occur in one chain. In fact \(B_1+B_2\le48\).
+Write the three parts as \(a,b,c\), where \(a,b\) came from splitting a
+single part. The sum is \[
+ (c-1)\big[(a+b-1)+(a-1)(b-1)\big]=ab(c-1)\le48.
+\] Here \(a=b=c=4\) gives 48. More generally for \(k\ge1\) and
+\(n\ge2k+2\), \[
+ \max (B_k+B_{k+1})=
+ \left\lfloor\frac{n-k}{k+2}\right\rfloor^{k+2-b}
+ \left\lceil\frac{n-k}{k+2}\right\rceil^{b},
+ \qquad b=(n-k)\bmod(k+2).
+\] In a chain let \(a,b'\) be the two new sizes in the split from
+\(k+1\) to \(k+2\) parts. The sum of the two products is
+\(ab'\prod_{\ell=1}^{k}(c_\ell-1)\) for the unchanged sizes \(c_\ell\).
+These \(k+2\) factors sum to \(n-k\). Balancing gives the claimed
+formula, realized by merging the first two factors at the earlier stage
+and adding one to each remaining factor for its block size. For smaller
+\(n\) both counts are zero.
+
+The unrestricted maximization of total persistence is not considered
+here.
+
+AI tools used: ChatGPT
+
+\end{document}

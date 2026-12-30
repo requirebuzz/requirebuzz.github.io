@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Delayed defects in constant-voltage towers of digraphs}
+\author{requirebuzz}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We disprove Lei--M\"uller's constant-voltage defect conjecture for strongly connected digraph towers. For every prime \(p\) and prescribed first jump \(k\ge1\), we construct a simple loopless \(7\)-regular directed Cayley graph whose degree-\(p^j\) constant-voltage cover has defect \(0\) for \(j<k\) and \(2\varphi(p^k)\) for \(j\ge k\). For directed multigraphs we also realize every admissible finite list of normalized defect increments and determine the smallest possible order of a base graph realizing that list. For simple directed Cayley graphs, we determine the full attainable Jordan data at all p-power roots of unity.
+\end{abstract}
+\section{The defect formula}
+For a finite digraph \(X\) write \(A\) for its adjacency matrix, with \(A_{ij}\) counting the edges from \(j\) to \(i\). Its defect \(\delta(X)\) is the algebraic multiplicity of \(1\) for \(A\) minus its geometric multiplicity. The constant-voltage cover \(X_j\) has vertices \((v,a)\), \(a\in\mathbb Z/p^j\mathbb Z\), and edges \((v,a)\to(w,a+1)\) for each edge \(v\to w\). Let \(c_{n,h}\) be the number of size-\(h\) Jordan blocks of \(A\) for any one primitive \(p^n\)-th root, with \(n=0\) referring to \(1\). These numbers are independent of the chosen primitive root: ranks of powers of \(A-\alpha I\) are invariant under the Galois action. Write
+\[
+ d_n=\sum_{h\ge1}(h-1)c_{n,h},\qquad \delta_{-1}=0,\qquad
+ \delta_j=\delta(X_j).
+\]
+The adjacency operator of the cover is the tensor product of \(A\) with a cyclic permutation. In characteristic zero the latter is diagonalizable with eigenvalues all \(p^j\)-th roots. The block for a root \(\zeta\) is \(\zeta A\). Consequently,
+\begin{equation}
+ \delta_j-\delta_{j-1}=\varphi(p^j)d_j.
+ \label{eq:inc}
+\end{equation}
+In particular the normalized increments form a finitely supported sequence of nonnegative integers; here \(\varphi(1)=1\). The decomposition is the one underlying Lemmas 7.5 and 7.9 of \cite{LM}. Our result concerns exactly their Conjecture 7.11. It does not conflict with the constancy they prove for their isogeny-graph towers.
+\section{A degree-seven construction}
+\begin{theorem}
+For every prime \(p\) and \(k\ge1\), a simple loopless directed Cayley graph with indegree and outdegree \(7\) has strongly connected constant-voltage covers with
+\[
+\delta_j=\begin{cases}0,&0\le j<k,\\2\varphi(p^k),&j\ge k.\end{cases}
+\]
+\end{theorem}
+\begin{proof}
+Use \(D_8\times C_{p^k}\), where
+\[
+D_8=\langle r,s:r^4=s^2=1,\ srs=r^{-1}\rangle,\qquad
+C_{p^k}=\langle t\rangle,\quad u=t^{p^{k-1}}.
+\]
+Use left multiplication by \(t,ru,rsu,r^3,r^3s,s,r^2s\). They are distinct and nonidentity, including when \(p^k=2\), so there are neither repeated directed edges nor loops. In a finite group a generating set generates under positive words as well. The elements \(r^3,s,t\) generate the whole group. Closed walks of lengths \(2\) and \(3\) follow from \(s^2=1\) and \(r^3s(r^3s)=1\), where the three successive factors in the latter product are \(r^3,\ s,\ r^3s\). With left multiplication this product is obtained by traversing those generators in reverse order. Thus between any ordered pair there are walks of every sufficiently large length, since any integer at least \(2\) is a sum of twos and threes. Prescribing the length modulo \(p^j\) proves strong connectivity of \(X_j\).
+
+The complex irreducibles of \(D_8\) consist of four one-dimensional characters and the two-dimensional representation
+\[
+ R=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ S=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+The latter is irreducible since \(R\) exchanges the two eigenspaces of \(S\); the sum of squared dimensions is \(8\). For the character \(t\mapsto y\) of the cyclic factor, the displayed generators act in the two-dimensional block by the sum
+\[
+ yI+(y^{p^{k-1}}-1)N,\qquad N=R+RS=\begin{pmatrix}0&0\\2&0\end{pmatrix},
+\]
+since \(R^3=-R\) and \(S+R^2S=0\). This is a size-two Jordan block exactly when \(y\) has order \(p^k\). The scalar \(2\) is nonzero because this calculation is in characteristic zero, also for \(p=2\). This representation occurs twice in the regular representation; all other blocks are one-dimensional and contribute zero to the defect. Equation \eqref{eq:inc} proves the result.
+\end{proof}
+\section{Optimal order for multigraphs}
+\begin{theorem}
+For fixed \(p\), every finitely supported sequence of nonnegative integers \((d_n)_{n\ge0}\) arises in \eqref{eq:inc} for a strongly connected constant-voltage tower of digraphs with loops and multiple edges allowed. The minimum possible number of vertices of its base graph is
+\[
+ 1+\sum_{d_n>0}(d_n+1)\varphi(p^n).
+\]
+\end{theorem}
+\begin{proof}
+For \(d_n>0\), every primitive root at level \(n\) has algebraic multiplicity at least \(d_n+1\). Any strongly connected nonnegative integer matrix giving a nonzero defect at some layer has Perron eigenvalue greater than \(1\). Indeed, every vertex has an outgoing edge in a strongly connected tower, and if all outdegrees are \(1\) the graph is a directed cycle and has no defect. Otherwise a positive right Perron eigenvector, paired with the all-ones row vector, yields spectral radius strictly greater than \(1\). This eigenvalue is distinct from all specified roots of unity and supplies one more dimension. For the all-zero sequence, nonemptiness gives the lower bound \(1\).
+
+For the converse let \(B\) be a block diagonal matrix with a companion block of \(\Phi_{p^n}(x)^{d_n+1}\) for each positive \(d_n\); \(\Phi_1=x-1\). With \(D=\dim B\), choose a sufficiently large positive integer \(m\), and set
+\[
+ A=mJ_{D+1}+\begin{pmatrix}B&0\\-\mathbf1^{\mathsf T}B&0\end{pmatrix}.
+\]
+Here \(J_{D+1}\) is the all-ones matrix. Then \(A\) is an integral positive matrix, giving a strongly connected digraph with loops, whose constant-voltage covers are strongly connected by varying walk lengths. On the coordinate-sum-zero hyperplane \(A\) induces \(B\), using the first \(D\) coordinates. On the one-dimensional quotient it acts by \(m(D+1)>1\). Each companion block is cyclic and, over \(\mathbb C\), supplies one block of size \(d_n+1\) at each primitive \(p^n\)-th root. The additional quotient eigenvalue does not alter any of those elementary divisors. For \(D=0\) use the single-vertex matrix \((m)\), with \(m>1\). This realizes the lower bound in every case.
+\end{proof}
+\section{Exactly which Jordan data occur for simple Cayley graphs}
+\begin{theorem}
+A finitely supported family of nonnegative integers \(c_{n,h}\) occurs for a strongly connected directed Cayley graph if and only if
+\[
+ c_{n,h}=0\quad\text{or}\quad c_{n,h}\ge h
+\]
+for every \(n,h\). The realizing group can be metabelian and the graph can be primitive, simple, and free of loops and opposite edge pairs. In particular a normalized increment sequence occurs for such graphs if and only if it is finitely supported, nonnegative, and no entry equals \(1\).
+\end{theorem}
+\begin{proof}
+Every irreducible representation of degree \(b\) occurs \(b\) times in the regular representation. If it contributes a Jordan block of size \(h\), then \(b\ge h\), proving necessity.
+
+For each nonzero datum indexed by \(i=(n,h)\) put \(b_i=c_{n,h}\). The signed permutation group \(H_i=(C_2)^{b_i}\rtimes C_{b_i}\) acts naturally on \(\mathbb Q^{b_i}\). Single-coordinate sign changes give all coordinate projections by subtraction and division by two, and the cycle supplies all off-diagonal matrix units. Thus the representation is absolutely irreducible and its image algebra is \(M_{b_i}(\mathbb Q)\). For \(b_i=1\) use the nontrivial sign character. Extend each of these representations trivially over the other factors of \(H=\prod_i H_i\); they are pairwise inequivalent and nontrivial.
+
+Let \(T=\langle t\rangle\) be cyclic of order \(p^K\), where \(K\) is the largest level specified, taken as zero for empty data. Let \(L=H\times T\). The rational group algebra is semisimple. Each indicated \(H\)-representation determines a distinct full matrix factor of \(\mathbb Q[H]\), while \(\mathbb Q[T]\) is the product of \(\mathbb Q(\zeta_{p^n})\) for \(0\le n\le K\). Take \(B\in\mathbb Q[L]\) to have matrix \(J_h(0)\oplus I_{b_i-h}\) in the corresponding factor for \(i=(n,h)\) and the identity in all other factors. Here \(J_h(0)\) denotes the nilpotent size-\(h\) block. For a large clearing multiple \(M\ge3\) and an integer \(a\) sufficiently large, all coefficients \(C_x\) of \(C=MB+a\sum_{x\in L}x\) are positive integers. The added group sum affects only the trivial representation.
+
+Choose a prime \(\ell\ne p\) and a prime \(q\) distinct from \(p,\ell\) with \(q>2(3+\max_x C_x)\). Let \(v,w\) have orders \(\ell,q\) respectively; put \(G=L\times\langle v\rangle\times\langle w\rangle\), \(P=L\times\langle v\rangle\). Use the disjoint connection set
+\[
+ Pw\ \sqcup\ Pw^2\ \sqcup\ \{tvw^3\}\
+ \sqcup\ \bigsqcup_{x\in L}\bigsqcup_{j=4}^{3+C_x}x\langle v\rangle w^j.
+\]
+All \(w\)-exponents are positive and below \(q/2\), ruling out loops and opposite edges. Products of \(m\) elements chosen from the first two layers have every \(w\)-exponent between \(m\) and \(2m\) and arbitrary \(P\)-component, so for \(m\ge q\) every group element is reached. The graph is primitive, including when \(L\) is trivial, and \(G\) is metabelian.
+
+In an irreducible representation write \(y,\eta,z\) for the scalars of \(t,v,w\). For \(\eta\ne1\), the sums over \(\langle v\rangle\) vanish and the operator is \(y\eta z^3 I\), with no \(p\)-power eigenvalue. For \(\eta=1,z\ne1\), the operator is \(yz^3 I+\ell D\) with \(D\) the action of an integral group algebra element (evaluate the sums with \(v=1\), before taking the \(w\)-character). Every eigenvalue of \(D\) is an algebraic integer because it occurs in an integral regular representation. If a \(p\)-power root \(\xi\) were an eigenvalue, reduction at a place over \(\ell\) would identify \(\xi\) and \(yz^3\). Reduction is injective on roots of order prime to \(\ell\): for their common order multiple \(m\), the polynomial \(X^m-1\) has no repeated root in the residue field. This contradicts the order-\(q\) component of \(yz^3\).
+
+For \(\eta=z=1\) and a nontrivial representation of \(L\), the operator is \(y I+\ell M B\) in that component. Identity components have eigenvalues of modulus greater than \(1\). Each specified component contributes one block of size \(h\) at \(y\) and no other \(p\)-power block; the regular representation repeats it exactly \(b_i\) times. The trivial representation contributes only the outdegree, greater than \(1\). This proves the classification. Finally, any desired increment \(d_n\ge2\) is obtained by prescribing \(c_{n,2}=d_n\). A positive increment of \(1\) is impossible by necessity.
+\end{proof}
+
+
+\begin{thebibliography}{1}
+\bibitem{LM} A. Lei and K. M\"uller, \emph{Iwasawa theory for abelian towers of digraphs}, \href{https://arxiv.org/abs/2601.19571}{arXiv:2601.19571}, especially Conjecture 7.11 and Example 7.12.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}

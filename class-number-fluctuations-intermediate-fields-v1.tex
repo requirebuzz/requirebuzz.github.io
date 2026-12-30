@@ -1,0 +1,216 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.1in}
+\setlength{\oddsidemargin}{.2in}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\E}{\mathbf E}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\vp}{v_p}
+\title{Class Number Fluctuations over All Intermediate Fields of Function Field Towers}
+\author{RequireBuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a global function field of characteristic \(p\) have a finitely ramified \(\Z_p^d\)-extension. We study the \(p\)-adic valuation of the degree-zero class number of a uniformly chosen intermediate field of degree \(p^j\). A finite formula valid for every open subgroup gives rational generating functions for power sums. For a ramified tower we prove a coupling, a quadratic correction to the mean, and an explicit discrete rare-deviation measure. When \(d\ge2\), the variance is either asymptotic to a positive rational multiple of \(p^j\), or \(O(j^4)\). The alternative is determined by the leading class number coefficients of finitely many families of lower-rank towers. Both orders are attained by geometric Artin--Schreier--Witt towers.
+\end{abstract}
+
+\section{Character sums on open lattices}
+Fix \(\Gamma=\Z_p^d\) and \(\Lambda=\Z_p[[\Gamma]]\); \([v]\) denotes the group element for \(v\in\Gamma\). For saturated \(W\subseteq\Gamma\) put \(\ell_W(U)=\log_p|\Gamma/(U+W)|\). For torsion characters write \(k_v(\chi)=\log_p\operatorname{ord}\chi(v)\), and set \(v^*(0)=0\), \(v^*(x)=\vp(x)\) otherwise.
+
+\begin{lemma}\label{cells}
+For finitely many power series over \(\Z_p\), there is a finite partition of the torsion characters by comparisons between \(k_v\)'s, including comparisons with \(0\), with integer difference bounds. On each cell each series is identically zero or its valuation is a rational linear combination of \(1,p^{-k_v}\). If all the listed orders tend to infinity, the valuation of each nonzero series tends to its minimum coefficient valuation. This last assertion also holds for series over the integers of a finite extension of \(\Q_p\).
+\end{lemma}
+\begin{proof}
+For one series and an ultrafilter on the characters, the vectors having bounded order form a saturated submodule. Fix the character values on a basis of this submodule on an ultrafilter set. In a basis of a complement choose a coordinate of maximal order on an ultrafilter set. Express each other value as a power of that coordinate, lift the exponents to \(\Z_p\), and subtract the corresponding limiting multiples of the first basis vector. Compactness of \(\Z_p\) makes all resulting orders smaller by differences tending to infinity in the ultrafilter. Repeat on the remaining basis vectors. Thus the unbounded orders satisfy \(k_1-k_2,\ldots,k_{r-1}-k_r,k_r\to\infty\).
+Specialize the fixed coordinates. If the resulting series is nonzero, choose among its terms of minimum coefficient valuation the monomial lexicographically minimizing \((m_r,\dots,m_1)\). For all sufficiently large adjacent gaps and \(k_r\), it is uniquely smallest in valuation: at the last differing coordinate the positive exponent increase dominates the decreases bounded by the chosen exponents, and larger coefficient valuations have a fixed positive gap. Its valuation is \(\mu+\frac{p}{p-1}\sum m_i p^{-k_i}\). The case of an identically zero specialization is immediate. For coefficients in \(\Z_p\), the fixed character values can be enlarged to their simultaneous Galois orbit, specified by the torsion kernel on the fixed submodule, using bounded orders on a basis and zero orders for generators of the kernel. For a finite coefficient ring one may retain the exact fixed character values, or use the orbits over the coefficient field; only the \(\Z_p\)-coefficient variant needs a partition solely by orders below, whereas the limiting assertion over a finite coefficient ring only uses cells without bounded coordinates. Every ultrafilter contains one of the resulting neighborhoods, so a finite subcover exists; refine by all comparisons. Include every basis vector used in the finite cover. If all orders in this list tend to infinity, only empty fixed submodules occur, and the constant is the original coefficient minimum.
+\end{proof}
+
+\begin{theorem}\label{formula}
+For \(F\in\Lambda\), the sum of \(v^*(F(\chi))\) over \(\widehat{\Gamma/U}\) is, on finitely many affine-inequality regions in finitely many \(\ell_W(U)\), a finite sum \(A(\ell)p^{B(\ell)}\), with \(A\) rational affine and \(B\) integral affine. The result persists with Boolean conditions on vanishing of finitely many other evaluations. For \(U=\sum_i p^{n_i}\Z_p g_i\) with \(g_i\) a fixed generating family, it is piecewise polynomial in \(p^{n_i},n_i\), with total degree at most \(d\) and degree at most one in the \(n_i\) alone. The regions are given by integer difference bounds on \(n_i\) and \(0\).
+\end{theorem}
+\begin{proof}
+Use one cell of Lemma~\ref{cells}, with order coordinates \(k_i=k_{v_i}\). The number of characters with coordinates at most \(k_i\) is \(p^{f(k)}\), where
+\[
+ f(k)=\min_I\bigl(c_I+\sum_{i\in I}k_i\bigr),\qquad
+ c_I=\ell_{W_I}(U)+\log_p[W_I:\textstyle\sum_{i\in I}\Z_p v_i].
+\]
+Here \(I\) runs over independent subfamilies, including the empty family, and \(W_I\) is their saturation. This is the minimum valuation of a full minor of the combined generator matrix of \(U\) and the \(p^{k_i}v_i\).
+A minimizing \(I\) is characterized by absence of an improving addition, deletion, or single exchange. Indeed take a column basis attaining its cost. If it does not span the full lattice, some column has a nonintegral coordinate, and its replacement of the corresponding basis column lowers the determinant valuation. Hence the comparison tests are difference inequalities with affine right sides. Partition by the local tests for every candidate \(I\) and choose the first certified minimizer.
+Exact orders are counted by inclusion--exclusion \(N(k)=\sum_{A\subseteq\{i:k_i>0\}}(-1)^{|A|}p^{f(k-\mathbf1_A)}\). If \(N(k)>0\) and \(j\notin I\) has \(k_j>0\), decreasing just \(k_j\) decreases \(f\); hence at the original \(k\) there is a tied addition of \(j\) or replacement by \(j\). Thus \(k_j\) equals a fixed affine function of the parameters, or \(k_i\) plus such a function for \(i\in I\). Choose one tie by a fixed priority. To compute \(f(k-\mathbf1_A)-f(k)\), start at \(I\) and make improving adjacent moves. Each move costs at least one and the total decrease is at most \(d\); splitting according to the chosen move and its decrease needs only finitely many further difference tests. Consequently \(N(k)\) is a constant multiple of \(p^{f(k)}\) on each resulting cell.
+Substitute the expressions for \(k_j\) outside \(I\). Every summand from the valuation has exponent coefficient \(1\) in every free order, except possibly a single \(0\). Sum that variable first: active bounds are another variable or \(0\) plus affine functions in the parameters, so the result is an affine length. Eliminate the remaining variables by finite geometric sums and first derivatives, splitting on active bounds and nonemptiness each time. Positive exponent coefficients stay positive when passed to another variable; the affine factor stays affine. This gives the claimed formula. For rectangular input keep the \(p^{n_i}g_i\) as individual columns throughout; exchanges now compare \(n_i,k_j,0\) plus fixed offsets. Substituting endpoints transfers nonnegative exponent coefficients, starting with a total of at most \(d\), with at least one canceled whenever a length factor arises. The remaining regions are difference regions in the \(n_i\). Boolean restrictions follow by expansion from \(\mathbf1_{G\ne0}v^*(F)=v^*(F^2G)-v^*(FG)\).
+\end{proof}
+
+\section{Class numbers and generating functions}
+Let \(K\) have full constant field \(\F_q\), \(q=p^f\). Fix a finitely ramified \(\Gamma\)-extension \(K_\infty/K\). Put \(K_U=K_\infty^U\), \(E(U)=\vp(h(K_U))\), where \(h\) is the degree-zero class number over its full constant field. Write \(m_U\) for the constant field degree, \(J\) for the image of the geometric absolute Galois group, and \(S_0\) for the finite ramified set. We use Artin \(L\)-functions with all appropriate inertia-invariant Euler factors. Artin factorization, with the constants accounted for by substituting \(T^{m_U}\) in the zeta function of \(K_U\), gives
+\begin{equation}\label{artin}
+ E(U)=\vp(h(K))+\vp(m_U)
+       +\sum_{\substack{\chi\in\widehat{\Gamma/U}\\\chi\ne1}}\vp(L(\chi,1)).
+\end{equation}
+Indeed the ratio of the residues after multiplying by \(1-T\) is \(h(K_U)(1-q)/(h(K)m_U(1-q^{m_U}))\). Nontrivial constant characters have \(L(\chi,T)=Z_K(\xi T)\), \(\xi\ne1\), regular at \(T=1\); regularity for other nontrivial characters also follows from the ray class count below. Thus all factors in~\eqref{artin} are nonzero. Also \(\vp(m_U)=\log_p|\Gamma/(U+J)|\).
+
+For nonempty \(S\subseteq S_0\), kill the inertia outside \(S\). In the resulting quotient and any of its finite quotients \(B\), form the sum
+\begin{equation}\label{theta}
+ \Theta_{S,B}=\sum_{n\ge0}\sum_{\substack{D\ge0,\ \deg D=n\\D\text{ disjoint from }S}}[\mathrm{Frob}_D]\in\Z_p[B].
+\end{equation}
+Global reciprocity gives a modulus \(\mathcal M\) supported exactly on \(S\) through which reciprocity to \(B\) factors. At large \(n\) every ray class of degree \(n\) has \(q^{n+1-g-\deg\mathcal M}\) effective representatives disjoint from \(S\): write \(D=D_0+\operatorname{div}(a)\) with \(a\) in the Riemann--Roch space of \(D_0\), and impose \(a=1\bmod\mathcal M\). Restriction is onto for \(n>2g-2+\deg\mathcal M\); the nonempty modulus eliminates the constant scalar ambiguity. Hence the sum converges at each finite quotient, compatibly under projection, and defines a completed group ring element which lifts to \(\Lambda\). Evaluation gives the \(S\)-imprimitive \(L\)-value at \(1\). In fact the large degree character sums vanish unless the ray-degree-zero subgroup is killed; in that case their tails are geometric with ratio \(q\xi\). The degree image is \(\Z\), since by the curve Weil bound there are closed points outside \(S\) in every sufficiently large degree. These evaluations yield \(L(\chi,1)\) when \(\chi\) ramifies exactly on \(S\).
+For unramified nontrivial characters choose a finite family of places with Frobenius elements generating the maximal unramified quotient; finite generation and Chebotarev on its quotient modulo \(p\) give such a family. Use the first \(x\) with \(\chi(\mathrm{Frob}_x)\ne1\) and divide the \(\{x\}\)-imprimitive evaluation by \(1-\chi(\mathrm{Frob}_x)\). Construction~\eqref{theta} works for any such auxiliary place on this quotient. Define \(g(\chi)=\vp L(\chi,1)\) for \(\chi\ne1\), \(g(1)=0\). The ramification tests use finitely many generators of inertia; thus \(g\) is a finite signed sum of functions \(v^*(F(\chi))\) by the Boolean identity. The constant-field term is also obtained by minima of minor valuations, using fixed generators of \(J\) even if \(J\) is nonsaturated. This proves Theorem~\ref{formula}'s formulas also for \(E(U)\), with the same degree constraints.
+
+\begin{theorem}
+For every integer \(a\ge0\), \(\sum_U E(U)^a z^{\log_p[\Gamma:U]}\) is rational, with denominator a product of \(1-p^u z^v\) for integers \(u\) and positive integers \(v\). Joint recording of any finite family of \(\ell_W(U)\) also gives rationality.
+\end{theorem}
+\begin{proof}
+An additive Haar-random integral \(d\times d\) matrix has a specified column lattice of index \(p^j\) with probability \(c_dp^{-dj}\), \(c_d=\prod_{i=1}^d(1-p^{-i})\). Thus the generating function is \(c_d^{-1}\int E(X\Gamma)^a p^{dj}z^j\,dX\), off the determinant-zero set. All parameters are minima of valuations of finitely many minors. Resolve the product of the nonzero minors and determinant over \(\Q_p\) by characteristic-zero embedded resolution. Off the zero sets, apply change of variables. Properness over the compact open domain and simple normal crossings allow finitely many disjoint coordinate boxes on which each pulled-back factor and the volume Jacobian is a coordinate monomial times a unit of constant absolute value. One obtains affine valuation inequalities on integer orthants and polynomial-exponential weights in the coordinate valuations, with exponent \(j\) also affine. Rational lattice-point generating functions (triangulate the homogenized rational cone and use fundamental parallelepipeds) and their Euler derivatives give the result. On a recession direction of constant \(j\), every \(\ell_W\) is constant because \(0\le\ell_W\le j\); volume and Jacobian give a convergent geometric sum in that direction. All other denominators have positive \(z\)-degree.
+\end{proof}
+
+\section{Uniform lattices, typical values and means}
+Assume now \(S_0\ne\varnothing\). Put \(\Theta=\Theta_{S_0}\), let \(\mu\) be its minimum coefficient valuation and \(f=p^{-\mu}\Theta\bmod p\). There is a torsion character nontrivial on all inertia, by choosing a primitive linear form nonzero on one nonzero vector from each inertia group and reducing at a large level. Hence \(\Theta\ne0\). Let \(E_j=E(U)\) for uniform \(U\) of index \(p^j\). Write \(\alpha\) for a Haar-uniform primitive linear form modulo unit scaling and \(m(\alpha)\) for the \(X\)-order of the image of \(f\) under \([v]\mapsto(1+X)^{\alpha(v)}\) in \(\F_p[[X]]\).
+
+\begin{theorem}\label{typ}
+There are coupled integers \(\lambda,\nu\) with \(\lambda=p^B m(\alpha)\), where \(B=\sum_{i=2}^d B_i\) is independent of \(\alpha\) and the \(B_i\) are independent with probabilities \((1-p^{-i})p^{-it}\) at \(t\ge0\). One can couple all the \(E_j\) so that eventually almost surely
+\[
+ E_j=\mu p^j+j\lambda+\nu.
+\]
+At level \(j\) the failure probability is \(O((j+1)p^{-j})\), which also bounds total variation. Let \(L\) be the sum of the multiplicities of all factors of the form \([v]-1\) in \(f\), with \(v\) primitive, counting each primitive line once. If \(d\ge2\), then
+\[
+ \E E_j=\mu p^j+\tfrac12(1-p^{1-d})L j^2+O(j+1).
+\]
+Moreover, \(\E\lambda<\infty\) exactly when \(L=0\); for \(L>0\), \(\PP(\lambda\ge x)\asymp x^{-1}\) on \(x\ge1\).
+\end{theorem}
+\begin{proof}
+Take a Haar \(d\times(d-1)\) matrix \(Y\), with column image \(H\); let \(s\) be the determinant valuation of its bottom square block. On \(s\le j\) take \(U_j=H+p^{j-s}\Z_p e_1\). For a fixed projected lattice of index \(p^s\), the probability of that lattice is proportional to \(p^{-(d-1)s}\); the top row gives each graph into \(\Z/p^{j-s}\) probability \(p^{-(d-1)(j-s)}\). These choices uniquely describe the lattices of index \(p^j\). On \(s>j\) independently fill in a uniform sample. For \(d=1\) use the empty matrix and \(s=0\).
+Write \(\Gamma/H=\Z_p\oplus T\) with free projection \(\alpha\). The minimum valuations of the maximal minors give \(B=\log_p|T|\). Successively extract the common power of \(p\) from the first column, take the primitive part to a basis vector and pass to the remaining lower block. The powers extracted are independent with ratios \(p^{-d},\ldots,p^{-2}\) since the remaining columns are conditionally Haar. The left linear-group invariance gives a uniform direction independent of \(B\). Also \(s=B+\vp\alpha(e_1)\), by taking the index after quotienting by \(e_1\). If \(j-s\ge B\), then in a fixed splitting \(U_j/H=p^{j-B}\Z_p\), since the torsion component of \(p^{j-s}e_1\) vanishes.
+
+Apply Lemma~\ref{cells} to \(\Theta\), keeping all the basis vectors, representatives of the nonzero inertia groups, a nonzero member of \(J\), and \(e_1\) in one finite list. Let \(t\) be the maximum valuation of \(\alpha\) on that list. Haar counting gives \(\PP(t\ge u)=O(p^{-u})\). For free order \(p^k\), \(k>t+C_0\), no cell with fixed coordinates can occur. In its empty-tail cell the unique minimal monomial at coefficient level \(\mu\) has \(X\)-order \(m(\alpha)=\sum_i m_i p^{\vp\alpha(v_i)}=O(p^t)\): after substitution into \(\F_p[[X]]\) the same strict inequalities between monomial orders apply. Twisting by any character of \(T\) leaves all the listed orders and inertia tests unchanged if \(k>B+t+C_0\). Therefore each such character has \(g(\chi)=\mu+m(\alpha)/\varphi(p^k)\). Start the sum above \(k_0=B+t+C_0\); when \(j-B\ge k_0\), the lower characters are a fixed set, contain all constant characters, and the constant field term in~\eqref{artin} is fixed. The upper characters contribute \(\mu(p^j-\text{constant})+p^B m(\alpha)(j-B-k_0)\). The random integer intercept is fixed. The excluded event lies in \(2B+t+C_0>j\) after enlarging \(C_0\). The independence and \(\PP(B=b)=O(p^{-2b})\) give the claimed upper bound by summation, including the case \(B=0\). Summability proves the almost-sure statement.
+
+For the mean and tail assume \(d\ge2\). Each \([v]-1\) is a prime parameter; different primitive lines give different ideals, so write \(f=f_0\prod_i([v_i]-1)^{a_i}\) with \(f_0\) containing none. The argument for \(m(\alpha)\) applies to an arbitrary lift of any nonzero mod-\(p\) series and gives \(m_g(\alpha)\le C\max_v p^{\vp\alpha(v)}\) for a finite list of primitive vectors. For \(g=f_0\), large order \(\ge p^u\) forces \(\vp\alpha(v)\ge u-O(1)\) for some listed \(v\). Set its coordinate to zero on a direct sum \(\Z_pv\oplus W\); the specialization agrees to degree \(p^{u-O(1)}-1\), the restricted linear form is primitive for large \(u\), and the specialized series is nonzero. The same bound in \(W\) forces \(\vp\alpha(w)\ge u-O(1)\) for a fixed-list \(w\) independent from \(v\) and primitive in \(W\). Counting the two divisibilities gives probability \(O(p^{-2u})\). Thus \(m_{f_0}\) is integrable. On the other hand
+\[
+\begin{gathered}
+ m=m_{f_0}+\sum_i a_i p^{\vp\alpha(v_i)},\\
+ \PP(\vp\alpha(v)=t)=c p^{-t}\quad(t\ge1),\qquad
+ c=\frac{(1-p^{-1})(1-p^{1-d})}{1-p^{-d}}.
+\end{gathered}
+\]
+This follows by conditioning a Haar linear form to be primitive. It proves the assertions about \(\lambda\), since \(\E p^B<\infty\) and \(B\) is independent. Truncating at \(\varphi(p^k)\) gives \(\E\min(m,\varphi(p^k))=cLk+O(1)\): sum the individually truncated terms above, and below use each term truncated at the threshold divided by the number of terms.
+
+Reduce a uniform primitive linear form modulo \(p^k\) to sample characters of exact order \(p^k\). The probabilities of missing some ramification or having \(m\ge\varphi(p^k)\) are \(O(p^{-k})\). The valuation \(g\) is bounded by Lemma~\ref{cells}. Outside the exceptions the one-variable minimum is \(\mu+m/\varphi(p^k)\). The total \(\Delta_k\) over exact order \(p^k\) is therefore
+\[
+ \Delta_k=\mu(p^{dk}-p^{d(k-1)})
+ +(1-p^{1-d})Lk p^{(d-1)k}+O(p^{(d-1)k}).
+\]
+The number of index-\(p^j\) lattices is \(M_j=\prod_{i=1}^{d-1}(p^{j+i}-1)/(p^i-1)\). This follows from the graph count above, giving series \(\prod_{i=0}^{d-1}(1-p^iz)^{-1}\), or its coefficient recursion. A character of order \(p^k\) occurs in \(M_{j-k}\) lattices. Use \(M_{j-k}/M_j=p^{-(d-1)k}(1+O(p^{-(j-k)}))\) in~\eqref{artin}; the \(\mu\)-term counts \(p^j-1\) characters exactly, \(v_p(m_U)\le j\), and summing the \(k\)-term gives the result.
+\end{proof}
+
+\section{Rare deviations and the variance alternative}
+For \(d\ge2\) put \(Z_j=p^{-j}E_j-\mu\). For a primitive line \(v\), let \(p^{u_v}\) be the order of \(v\) in \(\Gamma/U\), and fix a complement \(W\). In the finite signed-sum representation for \(g\), specialize each series at \([v]=\xi\), an exact \(p^k\)-th root of unity. Take the minimum coefficient valuations on \(W\) (value \(0\) for a zero series) and form their signed sum \(\beta_v(k)\). The value is independent of \(\xi\) by Galois conjugacy, and independent of \(W\), since a different complement multiplies its group coordinates by roots of unity and changes the power-series ring by an integral analytic automorphism. Define
+\[
+ c_v(t)=p^{-t}\sum_{k=0}^t\varphi(p^k)(\beta_v(k)-\mu)
+ \quad (\varphi(1)=1).
+\]
+\begin{theorem}\label{variance}
+Only finitely many primitive lines have nonzero \(c_v\); take a finite set \(\mathcal V\) containing them. For each \(v\), eventually \(p^t c_v(t)=a_vt+b_v\), with \(b_v\in\Q\) and \(a_v\) the multiplicity of \([v]-1\) in \(f\). For every continuous real \(\psi\) with \(\psi(z)=O(|z|^r)\) near \(0\), \(r>1\),
+\[
+ \lim_{j\to\infty}p^j\E\psi(Z_j)
+ =(1-p^{1-d})\sum_{v\in\mathcal V,t\ge0}p^t\psi(c_v(t)).
+\]
+In particular, the normalized \(r\)-th absolute centered moment with normalization \(p^{(r-1)j}\) has the corresponding limit for all \(r>1\); integer-order limits are rational. Moreover,
+\begin{equation}\label{residual}
+ \E\left|E_j-\mu p^j-p^j\sum_{v\in\mathcal V}c_v(u_v)\right|^2
+ =O((j+1)^4).
+\end{equation}
+Let \(\mu_v(t)\) be the leading coefficient of the rank \(d-1\) tower with upper field \(K_\infty^{p^t\Z_pv}\), \emph{finite} base \(K_\infty^{W+p^t\Z_pv}\), and standard layers \(K_\infty^{p^nW+p^t\Z_pv}\). Then \(\mu_v(t)=p^t(\mu+c_v(t))\), independent of \(W\). If any of these coefficients differs from \(p^t\mu\), the variance is asymptotic to \(Cp^j\) for positive rational \(C\); otherwise it is \(O((j+1)^4)\).
+\end{theorem}
+\begin{proof}
+First choose a finite list \(\mathcal V\) of distinct primitive directions including the bases and bounded-coordinate tests of the cells for the signed-sum representation, the cells for \(\Theta\), the required inertia vectors, and a basis of \(\Gamma\). Include all prime directions of \(f\). Lemma~\ref{cells} and the boundedness of \(g\) give
+\begin{equation}\label{one}
+ |g(\chi)-\mu|\le C\sum_{v\in\mathcal V}p^{-k_v(\chi)}.
+\end{equation}
+When all listed orders are large, all inertia are active, so the cells of \(\Theta\) with no fixed coordinate give this estimate. When some listed order is bounded, enlarge \(C\). Nonprimitive vectors are replaced by primitive ones, recording their fixed valuation shifts and the truncation at \(0\). The character restrictions to \(v\) are uniform on the roots of order dividing \(p^{u_v}\). Consequently
+\[
+ |Z_j|\ll (j+1)p^{-j}+\sum_{v\in\mathcal V}(u_v+1)p^{-u_v}.
+\]
+The graph count along \(v\) gives \(\PP(u_v=t)=p^{(d-1)t}M_{j-t}^{(d-1)}/M_j^{(d)}\ll p^{t-j}\), and \(p^j\PP(u_v=t)\to (1-p^{1-d})p^t\). For fixed \(t\), conditional on \(u_v=t\), the projected lattice on \(W\) is uniform of index \(p^{j-t}\). The order \(p^{u_w}\) of any fixed \(w\) independent from \(v\) tends to infinity in probability, by applying the same graph count to its projected primitive direction (in rank one use the unique index subgroup). Among characters with the fixed value \(\xi\) on \(v\), the proportion with \(k_w\le R\) is at most \(\min(1,p^{t+R-u_w})\). Apply the large-order part of Lemma~\ref{cells} over the finite coefficient ring to the specialized series; the average of \(g\) tends in probability to the prescribed \(\beta_v(k)\). Averaging over \(k\le t\) proves \(Z_j\to c_v(t)\) conditionally. For \(v\notin\mathcal V\), all directions in~\eqref{one} project nontrivially, so \(c_v(t)=0\).
+
+For large \(k\), after fixing \([v]=\xi\), generic large-order \(W\)-characters still ramify at all places: collinear inertia is detected by the large order of \(\xi\), and every other inertia has a vector with nonzero \(W\) projection. Thus \(\beta_v(k)\) is the coefficient minimum of specialized \(\Theta\), by applying the large-order limit to both expressions. At \(X=[v]-1=\xi-1\), the mod-\(p\) multiplicity \(a_v\) yields \(\beta_v(k)=\mu+a_v/\varphi(p^k)\) once \(\varphi(p^k)>a_v\), by the unique minimum in the coefficient of a suitable \(W\)-monomial. This gives the affine tail. For each fixed \(R\), the events \(u_v\le R\) for two different lines overlap with probability \(o(p^{-j})\), by the conditional divergent-order assertion. Summing over \(u_v\le R\) gives the truncated limit for \(\psi\). The omitted portion is bounded by a constant times \((j+1)^r p^{-(r-1)j}+\sum_{t>R}(t+1)^r p^{-(r-1)t}\) by the global bound on \(Z_j\) and the one-line count. Thus the limit follows; rationality for integer \(r\) uses the eventual fixed sign of \(a_v t+b_v\) and polynomial geometric sums. Replacing the center \(\mu p^j\) by the mean changes no limit, by Theorem~\ref{typ}, the \(L^r\) triangle inequality and \(r>1\). The same fixed-\(\xi\) argument on the standard layers yields the formula for \(\mu_v(t)\).
+
+For the residual bound write \(k_{(1)}\le k_{(2)}\) for the two smallest orders in \(\mathcal V\). We prove
+\begin{equation}\label{two}
+ \left|g(\chi)-\mu-\sum_{v\in\mathcal V}(\beta_v(k_v)-\mu)\right|
+ \ll p^{-k_{(2)}}.
+\end{equation}
+From the affine tail proof, \(\beta_v(k)-\mu=O(p^{-k})\) for the finite list. If the two least orders differ by at most a fixed threshold, use~\eqref{one}. Otherwise take the unique least line \(v\), and write \(\Gamma=\Z_pv\oplus W\). Represent the restriction of \(\chi\) on \(W\) by a \(\Q_p\)-linear form \(\eta\) modulo \(\Z_p\), identifying \(\Q_p/\Z_p\) with the roots of unity. For any listed \(w\ne v\) its \(W\) projection has \(\eta\)-valuation \(-k_w\), because its \(v\) component has smaller order. Vectors on each line occurring before primitivization have fixed scalar valuations. Choose the separation threshold greater than all these shifts and all comparison constants in the finite partition. Then replacing \(\eta\) by \(p^{-m}\eta\), keeping \(\chi(v)\) fixed, adds \(m\) to exactly the off-line raw orders and preserves every cell comparison: off-line differences stay fixed, on-line orders stay fixed, and mixed comparisons were separated beyond all thresholds. Before scaling, perturb the lift by an integral linear form to ensure that it is nonzero on the finite large-order test vectors for the specialized series on \(W\). This is possible by avoiding finitely many proper affine hyperplanes and leaves the already negative valuations unchanged. The new values of \(g\) converge to \(\beta_v(k_v)\). Inside the cell of the original \(\chi\), all off-line \(p^{-k_w}\) terms are multiplied by \(p^{-m}\). Their original sizes are \(O(p^{-k_{(2)}})\), proving~\eqref{two}.
+
+For two distinct directions put \(T=\max(u_v,u_w)\). Averaging \(p^{-\max(k_v,k_w)}\) on the character group gives at most \((T+1)p^{-T}\), by averaging only on the variable with maximum available order. Also
+\[
+ \PP(T\le t)\ll(t+1)p^{2(t-j)}.
+\]
+For a plane generated by part of a basis, its intersection with \(U\) has index \(p^h\), contains the \(p^t\)-multiple of the plane, and has \(O(p^{\min(h,2t-h)})\) choices, the second bound by annihilator duality in \((\Z/p^t)^2\). For \(d>2\) the projection and graph have \(M_{j-h}^{(d-2)}p^{(d-2)h}\) choices. Divide by \(M_j^{(d)}\) and sum \(h\le\min(2t,j)\) to get the bound. When \(d=2\), only \(h=j\) occurs, with the same upper bound. A general fixed pair spans a fixed-index sublattice of its saturated plane, so increase \(t\) by a fixed integer. Since \(k_{(2)}\) is the least pairwise maximum, apply the pair estimates to~\eqref{two}. The average of the individual correction is exactly \(c_v(u_v)\); \eqref{artin}'s constant correction is \(O(j+1)\). Squaring and summing over the finitely many pairs, each contribution is bounded by
+\[
+ p^{2j}\sum_{t=0}^j(t+1)^2p^{-2t}(t+1)p^{2(t-j)}
+ \ll(j+1)^4 .
+\]
+This proves~\eqref{residual}. The alternatives follow by taking \(r=2\) in the limit formula or by~\eqref{residual} when all \(c_v\) vanish.
+\end{proof}
+
+\section{Sharp geometric examples}
+For every prime, take over \(\F_p(x)\) the compositum of the Artin--Schreier--Witt towers with Teichm\"uller right sides \(x\) and \(1/x\). At length \(n\), solve \(\operatorname{Fr}(\mathbf y)-\mathbf y=[a]\) in \(W_n\) and use truncation for the transitions. Translations are \(\Z/p^n\). A nonzero linear combination at length one has a simple pole, so is not an Artin--Schreier difference even locally at that pole. This proves surjectivity modulo \(p\), hence surjectivity at all lengths. Where the right side is integral the tower is unramified (the Witt equations define finite \'etale torsors there), with trivial Frobenius if it reduces to zero. Thus the inertia groups are the two coordinate axes and together generate the whole group, ruling out any constant extension.
+
+In variables \(X,Y\) given by the coordinate generators minus \(1\), the imprimitive \(\Theta\) is \(XY\) times a unit. Both axis specializations vanish: the missing Euler factor at the split place vanishes at \(T=1\) for nontrivial characters, and for the trivial character \(Z_{\mathbf P^1}(T)(1-T)^2\) vanishes there. Torsion characters jointly detect a power series by finite Fourier inversion, hence both parameter factors divide it. The mod-\(p\) coefficient of \(XY\) follows from~\eqref{theta}. Divisors of degree \(n\) away from the two poles correspond to monic polynomials of degree \(n\) with nonzero constant coefficient \(c_0\). The product of the sums of roots and reciprocal roots is the contribution of the first Witt coordinates. At \(n=1\) the total is \(p-1\); at \(n=2,3\) it is the sum of \(c_1^2/c_0\) and \(c_2c_1/c_0\), respectively, over the admissible polynomials. These vanish for odd \(p\) by summing \(c_0^{-1}\); for \(p=2\) they cancel. For \(n\ge4\) a free coefficient makes the sum zero. Hence the quotient is a unit. On an axis nontrivial characters have primitive \(L\)-value a unit: the single-pole imprimitive series has augmentation \(1/(1-p)\) and agrees with that primitive value on the axis. Therefore for \(j=\log_p[\Gamma:U]\),
+\[
+ E(U)=p^{j-u_1}u_1+p^{j-u_2}u_2-(j-u_1)-(j-u_2).
+\]
+Indeed sum the valuations of the two cyclotomic factors on the full group and subtract their contributions on axis characters, on which the actual \(L\)-value is a unit. This gives \(\mu=0,L=2\), and \(c_v(t)=t p^{-t}\) on either coordinate direction and zero elsewhere. In particular \(\operatorname{Var}(E_j)/p^j\to 2(p+1)/(p-1)^2\).
+
+For the second alternative take \(p=3\) and compositum of the three Artin--Schreier--Witt towers over \(\F_3(x)\) with respective Teichm\"uller right sides
+\[
+ x,\qquad 1+x^{-1}+(x-1)^{-1},\qquad x^2+x^{-2}+(x-1)^{-2}.
+\]
+Any nonzero mod-\(3\) combination has a pole of order \(1\) or \(2\); hence the tower has group \(\Z_3^3\), and its inertia groups generate it, so it is geometric. At \(0\) and \(1\) the first coordinate is unramified, and the other two inertia coordinates surject modulo \(3\) by their independent pole orders \(1,2\). At infinity the analogous statement holds for the first and third coordinates, as the second is integral. Each inertia group therefore has rank two.
+
+Use \(X,Y,Z\) for the three parameters. We claim
+\begin{equation}\label{quad}
+ \Theta\bmod(3,(X,Y,Z)^3)=Y^2+Z^2+XZ+2YZ .
+\end{equation}
+For reproducibility, for each monic polynomial \(P\) of degree \(n\) with \(P(0)P(1)\ne0\), let \(f_1,g_1\) be the first two coefficients below the leading term, and \(b,c\) and \(h,i\) be the first two positive-degree coefficients of \(P(x)/P(0)\) and \(P(1+x)/P(1)\). Missing coefficients are zero. Power sums of its roots give the first Witt Frobenius coordinates
+\[
+ A=-f_1,\qquad B=n-b-h,\qquad C=f_1^2-2g_1+b^2-2c+h^2-2i .
+\]
+Evaluate them as residues \(0,1,2\); the ten coefficients contributed are
+\[
+ (1,A,B,C,\tbinom A2,\tbinom B2,\tbinom C2,AB,AC,BC).
+\] If inverse Frobenius is used, the resulting homogeneous quadratic is unchanged, as the constant and linear terms vanish. For \(n\ge9\), fixing the eight raw linear coefficient data leaves fibers divisible by \(3\), so each such degree contributes zero. For \(0\le n\le8\) the totals in the displayed order, reduced modulo \(3\), are
+\[
+ \begin{array}{c|rrrrrrrrrr}
+ 0&1&0&0&0&0&0&0&0&0&0\\
+ 1&1&2&1&0&1&0&0&2&0&0\\
+ 2&1&1&2&0&1&2&1&1&2&2\\
+ 3&0&0&0&0&1&2&0&0&2&0\\
+ 4\text{--}8&0&0&0&0&0&0&0&0&0&0 .
+ \end{array}
+\]
+Explicit enumeration takes all \(a_0,\ldots,a_{n-1}\in\{0,1,2\}\), with \(a_n=1\), discards \(a_0\sum a_j=0\bmod3\), and uses \(\sum ja_j,\sum\binom j2a_j\) for the two numerators at \(1\). This establishes~\eqref{quad}. The Hessian matrix of the quadratic has rows \((0,0,1),(0,2,2),(1,2,2)\), determinant \(1\bmod3\); a product of two linear forms would have Hessian rank at most two. As each primitive parameter \([v]-1\) starts with a nonzero linear form, none divides \(f\), and \(\mu=L=0\). On specializing \([v]=\xi\), every inertia can still ramify on generic large-order complementary characters since its rank is two. The specialized series is a unit in coefficient content, because its residue is the nonzero image of \(f\) modulo \([v]-1\). Hence all \(\beta_v(k)=0\) and all \(\mu_v(t)=0\). Thus \(\E E_j=O(j+1)\) and \(\operatorname{Var}(E_j)=O((j+1)^4)\).
+
+For a matching lower bound, \(0\) splits completely on the first-coordinate axis. Removing that split Euler factor in~\eqref{theta} shows \(\Theta(X,0,0)=0\) by character evaluation, including the trivial character for which the two extra Euler factors remove the pole. So \(f\in(Y,Z)\). Put \(R=\min(\vp\alpha(e_2),\vp\alpha(e_3))\). Then \(m(\alpha)\ge3^R\) and \(\PP(R=r)\asymp3^{-2r}\) for \(r\ge1\), by primitivity and the independent Haar coordinates. Independently \(\PP(B=b)\asymp3^{-2b}\). With the \(t\) of the coupling proof, the event
+\[
+ B=b,\quad R=r,\quad t\le\lfloor j/3\rfloor
+\]
+has probability \(\gg3^{-2b-2r}\) uniformly for \(1\le b,r\le\lfloor j/12\rfloor\): subtract \(O(3^{-j/3})\) in the direction distribution before multiplying by the probability for \(B\). On this event the coupling cutoff \(k_0=b+t+C_0\) leaves at least \(j/3\) free-order indices up to \(j-b\), for sufficiently large \(j\). Each contributes \(3^b m(\alpha)\) to~\eqref{artin}. Every nontrivial torsion character ramifies somewhere, so its \(L\)-value is an evaluation of an integral series and the other contributions are nonnegative. Thus \(E_j\ge(j/3)3^{b+r}\). Sum squares over the disjoint events to obtain \(\E E_j^2\gg j^4\), and subtract the squared mean \(O(j^2)\). The variance is therefore \(\asymp j^4\).
+ 
+\section*{Scope and prior work}
+Wan proved eventual polynomiality for the standard layers in the function-field setting \cite[Theorem 1.3]{Wan}. Here the new objects are the lattice formula over all open subgroups, the resulting distribution over all intermediate fields of fixed degree, and the sharp variance alternative. The finite valuation cells, cyclotomic parameter multiplicities, and \(p\)-adic integral reduction use methods in the setting of Monsky, Cuoco--Monsky, and Denef; no new general elimination or zeta-integral theorem is asserted. The finite variance criterion is existential, not an effective algorithm for an arbitrary infinite tower. These results do not settle the analogous number-field class-number problem.
+
+\begin{thebibliography}{9}
+\bibitem{Wan} D. Wan, \emph{Class numbers and \(p\)-ranks in \(\Z_p^d\)-towers}, arXiv:1712.02906v3 (2018).
+\bibitem{Monsky} P. Monsky, \emph{On \(p\)-adic power series}, Math. Ann. \textbf{255} (1981), 217--227.
+\bibitem{CM} A. A. Cuoco and P. Monsky, \emph{Class numbers in \(\Z_p^d\)-extensions}, Math. Ann. \textbf{255} (1981), 235--258.
+\bibitem{Denef} J. Denef, \emph{Report on Igusa's local zeta function}, S\'eminaire Bourbaki, Exp. 741, Ast\'erisque \textbf{201--203} (1991), 359--386.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

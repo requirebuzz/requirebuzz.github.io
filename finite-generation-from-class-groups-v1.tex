@@ -1,0 +1,287 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\mh}{\mathfrak M_H(G)}
+\title{Detecting finite generation from one sequence of class groups}
+\author{requirebuzz}
+\date{}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{4em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finitely ramified compact \(p\)-adic Lie extension containing the cyclotomic
+\(\Z_p\)-extension, we characterize finite generation of the unramified Iwasawa
+module modulo its \(p\)-primary torsion over the Iwasawa algebra of the cyclotomic
+kernel. The test uses one ordinary ideal class group at each stage. It counts
+cyclic \(p\)-power factors longer than a variable threshold, which can be chosen
+without knowing the exponent of the \(p\)-primary torsion upstairs.
+The normalized count has an integer or infinite limit.
+\end{abstract}
+
+\section{Module setup and uniform recovery}
+Let \(G\) be a compact \(p\)-adic Lie group and \(H\triangleleft G\) a closed
+subgroup with \(G/H\simeq\Z_p\). Put \(\Lambda(G)=\Z_p[[G]]\). Fix a
+\(G\)-normal uniform open subgroup \(J\) of \(H\). Such a subgroup is obtained by
+choosing a sufficiently small open Lie lattice invariant under the compact
+group \(G\). Choose a procyclic lift \(\Gamma_0\simeq\Z_p\) of an open subgroup
+of \(G/H\), small enough to act trivially on \(J/J^p\); a procyclic lift
+exists by lifting a generator inside an open pro-\(p\) subgroup. Set
+\(G_0=J\rtimes\Gamma_0\), \(J_n=J^{p^n}\),
+\[
+ I=(p,J-1)\subset\Lambda(G_0),\qquad
+ \mathfrak a_n=(J_n-1),\qquad
+ M_n=M/\mathfrak a_nM,\quad P_e=p^eM.
+\]
+The augmentation-related ideals and all module operations are closed.
+Let \(D=\Z_p[[\Gamma_0]]_{(p)}\), a discrete valuation ring, and
+\(R_0=\F_p[[\Gamma_0]]\). Tensor products with \(D\) refer to restriction
+to the indicated coefficient subring, not to a central localization of
+\(\Lambda(G)\). Write \(L=M/M(p)\) for the quotient by the \(p\)-primary
+torsion. The condition \(M\in\mh\) means that \(L\) is finitely generated
+over \(\Lambda(H)\).
+
+\begin{theorem}[Uniform recovery]\label{thm:rec}
+For every finitely generated \(\Lambda(G)\)-module \(M\) there is \(c\) such
+that, if \(0\le e\le n-c\) and \(k=p^{n-e}\), the canonical map induces
+\[
+ \frac{P_e}{pP_e+I^kP_e}\ \simeq\
+ \frac{p^eM_n}{p^{e+1}M_n+I^kp^eM_n}.
+ \tag{1}
+\]
+In the Smith data of \(D\otimes M_n\), count free factors as factors of
+infinite exponent. Its largest exponent is bounded in \(n\) precisely when
+\(M\in\mh\), and in that case it eventually equals
+\(\min\{e:p^eM\text{ is finitely generated over }\Lambda(H)\}\).
+Use largest exponent zero for the zero module. Otherwise that exponent is
+at least \(n-O_M(1)\). Moreover, for \(e\) at least the exponent killing
+\(M(p)\) and \(n-e\ge c\), the number of exponents exceeding \(e\) is
+\(\gg_M p^{\delta(n-e)}\), where \(\delta\) is the degree of the nonzero
+eventual polynomial
+\[
+ d(k)=\rank_{R_0}\bigl(L/(pL+I^kL)\bigr).
+ \tag{2}
+\]
+\end{theorem}
+\begin{proof}
+The graded algebra for \(I\) is Noetherian on both sides. Its degree zero
+part is \(R_0\), commuting with the degree-one generators (the symbol of
+\(p\) and those from uniform generators of \(J\)) by the action assumption.
+For \(p=2\) the degree-one symbols commute by \([J,J]\subset J^4\).
+For odd \(p\), \([J,J]\subset J^p\) and
+\((1+x)^p-1\equiv px\pmod{I^3}\) show that their commutator is a linear
+combination of the products of the symbol of \(p\) and a group
+generator's symbol. Filtering each graded piece further by the number
+of group symbols gives a commutative polynomial quotient over \(R_0\).
+The leading-term argument then gives Noetherianity for the first graded
+algebra. In particular, for a fixed inclusion \(P\subset V\) of finitely
+generated modules, the induced graded module of \(P\) in \(V\) is finitely
+generated. Lifting homogeneous generators and successively subtracting
+their terms gives
+\[
+ P\cap I^sV\subset I^{s-C}P\quad(s\ge C).
+ \tag{3}
+\]
+The limiting subtraction is valid because \(I^s\) tends to zero in the
+profinite topology and the finitely generated submodules are closed.
+
+By Noetherianity \(p^tM(p)=0\) for some \(t\).
+Multiplication by \(p\) identifies \((P_i,P_{i+1})\) with
+\((P_{i+1},P_{i+2})\) for \(i\ge t\). Thus (3) gives a single \(C\) with
+\[
+ P_{i+1}\cap I^sP_i \subset I^{s-C}P_{i+1}\quad(s\ge C,\ i\ge0).
+ \tag{4}
+\]
+For \(0\le i\le n\) write \(k_i=p^{n-i}\) and
+\(E_i=\sum_{j=i}^n I^{k_j}P_j\).
+Binomial expansion for \(g^{p^n}-1\), \(g\in J\), using
+\(v_p\binom{p^n}{\ell}\ge n-v_p(\ell)\), gives
+\(\mathfrak a_nM\subset E_0\).
+If \(i<e\le n-c\), choose \(c\) so \(k_i-C\ge k_{i+1}\).
+Since \(E_{i+1}\subset P_{i+1}\), (4) then gives
+\[
+ E_i\cap P_{i+1}\subset E_{i+1}.
+ \tag{5}
+\]
+Consequently \(P_e\cap\mathfrak a_nM\subset E_e\subset
+I^{k_e}P_e+P_{e+1}\), proving (1).
+The number of Smith exponents exceeding \(e\) is the generic \(R_0\)-rank
+of \(p^eM_n/p^{e+1}M_n\), so (1) gives the lower bound
+\(d_e(k)=\rank_{R_0}(P_e/(P_{e+1}+I^kP_e))\).
+Here \(d_e(1)=0\) precisely when \(P_e\) is finite over \(\Lambda(H)\):
+the quotient at \(k=1\) is finite over \(R_0\), so rank zero means it is
+finite over \(\F_p\), and compact Nakayama applies over \(\Lambda(J)\).
+Conversely, when \(P_e\) is finite over \(\Lambda(H)\), its \(J_n\)-coinvariants
+are finite over \(\Z_p\), so their localization at \((p)\) in
+\(\Z_p[[\Gamma_0]]\) vanishes. This implies the upper bound \(e\) for all
+largest exponents. Since \(L\simeq P_t\), choosing \(e\) just below the
+least valid threshold, or choosing \(e=n-c\) when there is none, proves
+the assertions about the largest exponents. For \(e\ge t\), \(d_e=d\).
+Modulo \(p\) the graded algebra is a quotient of
+\(R_0[Y_1,\ldots,Y_{\dim H}]\); after passing to the fraction field of
+\(R_0\), Hilbert--Serre gives the asserted cumulative polynomial. Its
+degree lies between \(0\) and \(\dim H\), and its leading coefficient is
+positive whenever \(d(1)>0\).
+\end{proof}
+
+For example, take \(H=J=\langle h\rangle\simeq\Z_p\) in
+\(G=H\times\Gamma_0\), and \(M=\Lambda(G)/(h-(1+p^s))\) with \(s\ge2\).
+The unique Smith exponent of \(D\otimes M_n\) is \(n+s\) by binomial
+valuation (valid also at \(2\)). This shows that slope one in the
+general lower bound cannot be improved; adding \(a\) freely acting
+\(\Z_p\) variables to \(H\) repeats that exponent \(p^{an}\) times.
+
+\section{One sequence of ordinary class groups}
+Let \(\mathcal F/K\) be a finitely ramified compact \(p\)-adic Lie extension
+of number fields containing the cyclotomic \(\Z_p\)-extension. Let \(H\)
+be its cyclotomic kernel. In this section \(X\) denotes the Galois group
+over \(\mathcal F\) of its maximal abelian pro-\(p\) extension unramified
+at all finite places (including those over \(p\)) and split at its real
+places. Define
+\[
+ d_H=\dim H,\qquad U_{n,m}=J_n\rtimes\Gamma_0^{p^m},\quad
+ A_{n,m}=\mathrm{Cl}(\mathcal F^{U_{n,m}})[p^\infty],
+ \qquad r_e(A)=\dim_{\F_p}(p^eA/p^{e+1}A).
+\]
+The class group here is the ordinary, not narrow, ideal class group.
+
+\begin{theorem}[Single-sequence test]\label{thm:class}
+Suppose \(d_H\ge1\). With \(d_e(k)\) defined as in the proof of
+Theorem~\ref{thm:rec} for \(M=X\), the following bounds hold uniformly
+for \(m\ge0\) and \(0\le e\le n-c\):
+\[
+ \begin{aligned}
+ p^m d_e(p^{n-e})-O(p^{d_Hn})
+ &\le r_e(A_{n,m})\\
+ &\le p^m d_e(1+d_H(p^n-1))+O(p^{d_Hn}).
+ \end{aligned}
+ \tag{6}
+\]
+If \(e_n\to\infty\), \(n-e_n\to\infty\), and \(m(n)-d_H n\to\infty\),
+then
+\[
+ \lim_{n\to\infty}p^{-m(n)}r_{e_n}(A_{n,m(n)})
+ =\sup_{k\ge1}d(k)\in\Z_{\ge0}\cup\{+\infty\}.
+ \tag{7}
+\]
+The limit is zero exactly when \(X\in\mh\).
+If that limit is positive and \(e_n=o(n)\), then
+\[
+ \lim_{n\to\infty}\frac{\log_p r_{e_n}(A_{n,m(n)})-m(n)}{n}=\delta
+ \tag{8}
+\]
+for the degree in (2). One may take \(e_n=\lfloor\sqrt n\rfloor\) and
+\(m(n)=(d_H+1)n\). This is a limit criterion, not a finite stopping test.
+\end{theorem}
+\begin{proof}
+Let \(\mathcal M\) be the extension defining \(X\), and put
+\(P_U=\operatorname{Gal}(\mathcal M/\mathcal F^U)\).
+For \(U=U_{n,m}\) the homological five-term sequence gives
+\(H_2(U,\Z_p)\to X_U\to P_U^{\rm ab}\to U^{\rm ab}\to0\).
+The numbers of generators of \(H_2(U,\Z_p)\) and \(U^{\rm ab}\) are
+bounded independently of \(n,m\): a uniform group of dimension \(d_H\)
+has mod \(p\) cohomology the exterior algebra on \(d_H\) generators,
+and Hochschild--Serre for the procyclic quotient bounds the degrees
+one and two uniformly (universal coefficients give the homology bound).
+The ordinary class group quotient of \(P_U^{\rm ab}\) is obtained by
+killing all finite and real inertia, since the relevant finite-layer
+class extension embeds in \(\mathcal M\) after base change to \(\mathcal F\).
+Inertia injects into \(U\); real inertia is trivial because \(U\)
+is torsion free. Each finite inertia subgroup has uniformly bounded
+generator number, as do closed subgroups of the fixed uniform group
+\(J\) and the procyclic quotient. Only finitely many base primes can
+ramify. They have uniformly bounded splitting in the cyclotomic
+tower \(\mathcal F^{U_{0,m}}/\mathcal F^{U_{0,0}}\) because their local
+cyclotomic decomposition groups are open. Thus there are
+\(O(p^{d_Hn})\) inertia contributions at level \(n,m\).
+It follows that the kernel and cokernel of \(X_U\to A_{n,m}\) have
+\(\Z_p\)-generator numbers \(O(p^{d_Hn})\). In particular \(X_{G_0}\)
+is finitely generated over \(\Z_p\), so compact Nakayama makes \(X\)
+finitely generated over \(\Lambda(G)\).
+Adding a relation subtracts at most one from each \(r_e\) by intersecting
+its cyclic kernel with \(p^e\) times the source. A general kernel costs
+at most its generator number. For an inclusion with \(s\)-generated
+cokernel, Smith form bounds each layer of the smaller module above by
+the corresponding layer of the larger; mapping a direct sum with \(s\)
+cyclic free modules onto the larger gives the reverse bound with error
+\(s\). Consequently
+\[
+ |r_e(X_U)-r_e(A_{n,m})|=O(p^{d_Hn})
+ \tag{9}
+\]
+uniformly also in \(e\).
+
+Write \(Z_i=P_i/P_{i+1}\) for \(P_i=p^iX\). As in the previous proof,
+\(\operatorname{gr}_I Z_i\) is finite over a polynomial ring in
+\(d_H\) variables over \(R_0\). Its \(R_0\)-torsion is a finite graded
+submodule and is annihilated by a fixed power of \(\gamma_0-1\).
+Taking associated graded pieces of the torsion in \(Z_i/I^kZ_i\)
+therefore bounds its \(\F_p\)-dimension by \(O(k^{d_H})\).
+The constant is uniform in \(i\), since \(Z_i\) and its filtration
+stabilize up to isomorphism beyond the \(p\)-primary torsion exponent:
+\[
+ \dim_{\F_p}(Z_i/I^kZ_i)_{\rm tors}\ll k^{d_H}.
+ \tag{10}
+\]
+Put \(\omega_m=\gamma_0^{p^m}-1\).
+In characteristic \(p\), the \(J/J_n\) augmentation ideal dies at
+power \(1+d_H(p^n-1)\). Indeed, its nilpotent graded algebra is
+generated by commuting symbols whose \(p^n\)-th powers vanish.
+Thus, for this \(k\), \((Z_e/I^kZ_e)/\omega_m\) surjects onto the
+\(e\)-th layer of \(X_U\), giving the upper bound by (10), since
+\(\omega_m=(\gamma_0-1)^{p^m}\) over \(R_0\).
+
+For the lower bound keep \(E_i,k_i\) and (5) from the previous proof
+and set \(B_i=P_e\cap(\omega_mP_i+E_i+P_{e+1})\).
+The \(e\)-th layer of \(X_U\) surjects onto \(P_e/B_0\).
+The final quotient \(P_e/B_e\) has dimension at least
+\(p^m d_e(k_e)\). To bound what is lost, write \(y\in B_i\) as
+\(\omega_m x+u\) with \(x\in P_i,\ u\in E_i+P_{e+1}\).
+For \(i<e\), the class of \(x\) in \(Z_i/I^{k_i}Z_i\) is killed by
+\(\omega_m\). If this class vanishes, remove the \(I^{k_i}P_i\)
+part of \(x\) from the expression and use (5) on the remaining
+error; then \(y\in B_{i+1}\). The same argument for a difference
+makes the map from allowable classes of \(x\) onto \(B_i/B_{i+1}\)
+well defined. Thus the difference has dimension at most
+\(\dim_{\F_p}(Z_i/I^{k_i}Z_i)[\omega_m]\), bounded by \(O(k_i^{d_H})\)
+by (10). Since \(d_H\ge1\), the sum of these bounds is
+\(O(\sum_{i<e}p^{d_H(n-i)})=O(p^{d_H n})\).
+Equation (9) now gives (6). Divide by \(p^m\) and let both depth
+arguments tend to infinity, using \(P_{e_n}\simeq L\) eventually,
+to obtain (7). The Hilbert polynomial from Theorem~\ref{thm:rec}
+then gives (8).
+\end{proof}
+
+\section*{Scope and related results}
+Perbet's diagonal-layer estimates \cite{perbet} address mod-\(p\)
+rank and the size of a truncated quotient; his proof of
+Corollary 2.4 already uses stabilization of the high \(p\)-layers.
+The uniform cross-layer lifting (4)--(5) controls their simultaneous
+depth, and (6) uses a separately faster cyclotomic direction and the
+number of factors above a moving threshold. Standard Ore-localization
+terminology is as in \cite{cfksv}. Earlier one-sequence tests for
+pseudo-nullity address a different module property. Neither (7) nor
+(8) assumes commutativity of the cyclotomic kernel. No assertion is
+made that a particular tower satisfies the finite-generation property,
+and no special-value or main-conjecture input is used.
+
+\begin{thebibliography}{9}
+\bibitem{perbet}
+G. Perbet, \emph{Sur les invariants d'Iwasawa dans les extensions de Lie
+$p$-adiques}, Algebra Number Theory \textbf{5} (2011), 819--848,
+\href{https://doi.org/10.2140/ant.2011.5.819}{doi:10.2140/ant.2011.5.819}.
+\bibitem{cfksv}
+J. Coates, T. Fukaya, K. Kato, R. Sujatha and O. Venjakob,
+\emph{The $\mathrm{GL}_2$ main conjecture for elliptic curves without complex
+multiplication}, Publ. Math. IHES \textbf{101} (2005), 163--208,
+\href{https://arxiv.org/abs/math/0404297}{arXiv:math/0404297}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}

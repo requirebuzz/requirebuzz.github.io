@@ -1,0 +1,603 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  11pt,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage[]{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{2}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Sharp complexity growth for regular Toeplitz subshifts of ranks two and three},
+  pdfauthor={requirebuzz},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Sharp complexity growth for regular Toeplitz subshifts of ranks
+two and three}
+\author{requirebuzz}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Abstract}\label{abstract}
+
+We construct regular binary Toeplitz subshifts of topological rank
+exactly two whose word complexity and first difference approach the
+quadratic and linear scales, respectively, from below at an arbitrarily
+slow prescribed rate. At topological rank three we prescribe a broad
+class of sublinear logarithmic growth rates simultaneously for the
+complexity and its first difference, at every sufficiently large length.
+These rank-three systems have a single orbit of nonsingleton odometer
+fibers; each such fiber contains two points differing at one coordinate.
+Both constructions admit any prescribed infinite odometer. The estimates
+distinguish finite topological rank from finite strong Toeplitz rank.
+
+\section{Statements}\label{statements}
+
+Use the left shift on two-sided binary sequences. By topological rank we
+mean the least bound on the numbers of towers in nested generating
+Kakutani--Rokhlin partitions with decreasing base unions converging to a
+single point (equivalently, the least finite rank among properly ordered
+Bratteli--Vershik models, when finite). Regularity means that the
+densities of periodic coordinates at nested periods tend to one. Here
+and throughout, alphabet rank refers to numbers of letters in a
+directive sequence, not to the topological rank of an arbitrary
+subshift. Write \(p(m)\) for the number of length-\(m\) words of a
+subshift, and \(\Delta p(m)=p(m+1)-p(m)\). In a binary subshift
+\(\Delta p(m)\) counts the length-\(m\) words that can be followed by
+both symbols. In particular it is at most \(p(m)\).
+
+\textbf{Theorem A.} For any positive function \(w(m)\to\infty\), there
+is a regular binary Toeplitz subshift of topological rank exactly two
+for which, eventually,
+
+\[
+ \Delta p(m)\ge \frac{m}{w(m)},\qquad
+ \frac{m^2}{w(m)}\le p(m)=o(m^2).
+\]
+
+One may impose \(p(m)/m\to\infty\) and \(\Delta p(m)\to\infty\)
+simultaneously, by replacing \(w(m)\) by \(\min(w(m),\sqrt m)\).
+
+\textbf{Theorem B.} Suppose \(g:\mathbb N\to(0,\infty)\) is
+nondecreasing, \(g(m)/m\) is nonincreasing and tends to zero, and
+\(g(m)/\log(m+1)\to\infty\). There is a regular binary Toeplitz subshift
+of topological rank exactly three for which
+
+\[
+ \log_2 p(m)\sim\log_2\Delta p(m)\sim g(m).
+\]
+
+The maximal equicontinuous factor has just one orbit of exceptional
+fibers. Each such fiber consists of two points differing at precisely
+one coordinate. In particular the separating cover defined by the
+coordinate partition has a one-point boundary.
+
+In both results the maximal equicontinuous factor may be any prescribed
+infinite odometer. In B, every prescribed subexponential lower bound
+\(f(m)\ge1\) can be beaten by both complexities at all sufficiently
+large lengths. Indeed set
+
+\[
+ a(j)=\max(\sqrt j,2\log_2 f(j)),\qquad
+ g(m)=\sup_{j\ge1} a(j)\min(1,m/j).
+\]
+
+Every term increases weakly and its ratio to \(m\) decreases weakly. For
+\(j\) large, \(a(j)\le\epsilon j\) bounds the corresponding supremum by
+\(\epsilon m\), and finitely many remaining terms are bounded
+independently of \(m\).
+
+\section{Common construction and rank
+tests}\label{common-construction-and-rank-tests}
+
+Use nested finite dictionaries of words. At level \(n\) a short word has
+length \(h=h_n\). The long word \(B=B_n\) has length \(b h\) for a
+positive integer \(b\). A prime on a symbol denotes the next level.
+Construct the next dictionary from whole old words in frames of length
+\(h'=Lh\). The new short words consist of one frame each, and \(B'\)
+consists of many frames. Every frame starts and ends with the short word
+\(A=A_n\). Every new dictionary word contains every old dictionary word.
+All lengths \(h_n\) (after the exceptional initial modulus \(h_0=1\) in
+A) can be chosen cofinally along any given divisibility chain of
+unbounded moduli, since the only constraints on \(L\) are lower bounds.
+The data determining those lower bounds are available before \(L\) is
+chosen.
+
+Center \(A_n A_n\) at the seam, with the second copy starting at zero.
+These words are nested and give a two-sided point \(x\). The refinements
+define a tiling at every level on the whole line, since each fixed
+finite interval is eventually internal to these centered words. Every
+level-\(n\) word occurs in \(x\). Every finite pattern in \(x\) occurs
+in a centered \(A_n A_n\), and that pair appears at every
+level-\((n+1)\) dictionary seam. The gaps are bounded for fixed \(n\),
+so the orbit closure \(X\) is minimal. Frames of length \(h_{n+1}\)
+start on the grid \(h_{n+1}\mathbb Z\), even inside the long words.
+Hence \(x\) is \(h_{n+1}\)-periodic at every coordinate in
+\([-h_n,h_n)\). This proves the Toeplitz condition coordinate by
+coordinate.
+
+The local parsing rules given below recover each next tiling from the
+preceding one. All gaps between consecutive marks at a fixed level are
+bounded, so these rules have finite radius. They pass to the orbit
+closure. More explicitly, for shifts converging to \(y\), the marked
+patterns on each bounded interval eventually agree by locality. Every
+tiling identity and refinement identity on a finite interval therefore
+passes to \(y\), simultaneously at all levels.
+
+The clopen partition at level \(n\) records the dictionary type and the
+offset within the word covering the origin. Its atoms are the floors of
+towers, with the union of bases the set of points having a cut at zero.
+The partitions refine one another and the base unions decrease to
+\(\{x\}\), since every level-\(n\) seam has the fixed context
+\(A_{n-1}A_{n-1}\). For the same reason, a word and offset determine the
+point on \([-h_{n-1},h_{n-1})\), including when this interval crosses a
+cut. Thus these are generating nested clopen tower partitions.
+Equivalently, taking one vertex per tower and ordering its incoming
+edges by the old tower visits gives the properly ordered Bratteli
+representation. Nested floors identify paths with points, and moving up
+a floor gives the successor map off the unique top path, which returns
+to the unique base path. This proves the asserted upper bounds for
+topological rank. The associated directive sequence of word
+decompositions is positive, after including the initial binary coding
+when needed. Its language is exactly that of \(X\), since every finite
+factor in \(x\) lies in a sufficiently high dictionary word by the
+common seam context and the existence of internal seams.
+
+The offset from a level-\(n\) cut reduced modulo \(h_n\) gives a
+continuous map \(\pi_n\). All cuts at that level agree modulo \(h_n\),
+and a higher cut is a lower cut. Consequently the offsets are
+compatible, \(\pi_n(Sy)=\pi_n(y)+1\), and their inverse limit \(\pi\)
+maps onto the odometer \(G=\varprojlim\mathbb Z/h_n\mathbb Z\) by
+compactness and density of the integer orbit. Points in the same fiber
+can be shifted together to a level-\((n+1)\) frame seam, where they
+agree throughout \([-h_n,h_n)\). They are proximal. Every equicontinuous
+factor of this invertible minimal system identifies proximal pairs,
+since the inverse iterates are uniformly equicontinuous as well. Thus
+\(\pi\) is the maximal equicontinuous factor. In particular \(X\) is
+infinite.
+
+For lower bounds on rank, any presentation by nested generating towers
+eventually refines the coordinate partition. Its column words then tile
+every point. At rank one this forces periodicity. At rank two, let
+\(a\le d\) be the heights on a two-column level. Length-\(d\) windows
+wholly in short columns allow at most \(a\) phases. Those starting in a
+short column and reaching a long one are specified by the distance to
+that long one. The remaining windows are specified by their offset in a
+long column and the number of subsequent short columns seen, truncated
+once the window ends. Hence
+
+\[
+ p(d)\le a+d+d(\lfloor d/a\rfloor+2).
+\]
+
+On levels tending to infinity the minimum height tends to infinity,
+since otherwise the decreasing base unions converging to a single point
+would give that point a bounded positive return time and hence a period.
+This proves \(p(d)=o(d^2)\) on a subsequence. More generally any bounded
+number \(K\) of equal-height columns of height \(d\) gives
+\(p(d)\le K^2d\). A conjugate of a constant-length presentation with
+bounded alphabet rank has the same linear subsequence bound up to a
+fixed constant, by taking the length-\((d+2R)\) input window for a
+radius-\(R\) conjugacy, which meets at most three columns for large
+\(d\). These tests respectively explain the sharpness of A, the rank
+lower bound in B, and the failure of finite strong Toeplitz rank in
+either example with superlinear growth.
+
+\section{Proof of A}\label{proof-of-a}
+
+Use \(A_0=0,B_0=1,h_0=1\). Choose increasing integer thresholds
+\(M(h)\ge100h\) so that \(w(m)\ge100h\) for \(m\ge M(h)\), after the
+optional reduction of \(w\) in A. Choose \(L\ge32(b+1)\), set
+\(c=\lceil L/8\rceil\), and take
+
+\[
+ F=A^c B B A^{L-c-2b},\qquad A'=F.
+\]
+
+Use the length unit \(h\) for specifying positions within frames. Put
+\(T=M(h')\), \(Q=\lceil T/h'\rceil\). The word \(B'\) starts with \(F\)
+and then contains one record for a single \(B\) and one record for every
+pair \(BA^kB\), \(1\le k\le\lceil T/h\rceil\). A record occupies \(10Q\)
+frames initially filled with copies of \(A\). Overwrite strings of \(b\)
+copies by \(B\) at the designated positions. The first start, in units
+of \(h\) from the record start, is \(3QL+s\), with
+
+\[
+ s\in[c,L-c-b],\quad
+ (s+b+k)\bmod L\in[c,L-c-b]
+\]
+
+for a pair. Only the first constraint is needed for the single. Such a
+residue exists because the indicated integer interval contains more than
+half of all residues modulo \(L\). Both occurrences lie in the interiors
+of frames, and the records have blank margins longer than \(T\) on both
+sides of each cluster. Indeed the occupied span is at most \(2bh+T+h\),
+the first start is less than \((3Q+1)h'\), and \(Q\ge100\). The second
+and last frames of \(B'\) are blank.
+
+Only the initial frames contain adjacent \(B B\) in the old tiling. The
+\(c\) old letters immediately before such a pair are \(A\)'s and locate
+its new cut. The next cut determines the word type by length. This
+proves local parsing and verifies the common construction.
+
+For regularity consider the set \(E_n\) of nonconstant residues of \(x\)
+modulo \(h_n\). Every new frame has \(c\) initial and \(c\) terminal
+copies of \(A\). Every new nonconstant residue projects to an old
+nonconstant residue, and a fraction at least \(2c/L\) of its lifts are
+fixed by these margins. Thus
+
+\[
+ \frac{|E_{n+1}|}{h_{n+1}}
+ \le (1-2c/L)\frac{|E_n|}{h_n}
+ \le\frac34\frac{|E_n|}{h_n}.
+\]
+
+The densities tend to zero. This is the regular Toeplitz condition, or
+equivalently the union of the periodic coordinates has full limiting
+density along the chosen moduli.
+
+Compare \(B\) with \(A^b\). Write \(t\) for the first mismatch offset
+starting at zero, and \(\delta\) for the distance of the last mismatch
+from the exclusive right end. Then
+
+\[
+ 0\le t<2h,\qquad 1\le\delta\le h.
+\]
+
+At level zero this is immediate. At the next level the first frames
+agree, while the second and last frames of \(B'\) are blank and differ
+from \(F\) by the old mismatch. This proves both bounds inductively.
+
+Fix \(M(h)\le m\le T\) and \(\lceil m/2\rceil\le j\le m\). For each
+\(1\le k\le\lfloor j/(2h)\rfloor\) take the \(j\) letters immediately
+before the first mismatch of the second \(B\) in its pair record. The
+single record gives the same context with the opposite next bit by
+aligning the first \(B\)'s. Both sides have sufficient blank margins and
+all placements are aligned modulo \(h\). In the common context, the last
+mismatch against the repeated word \(A\), read from the exclusive right
+end, is at distance
+
+\[
+ t+kh+\delta\le 3h+j/2\le j.
+\]
+
+The reference phase at this end is \(t\bmod h\), independent of \(k\).
+These distances distinguish the words. Thus
+\(\Delta p(j)\ge\lfloor j/(2h)\rfloor\). Taking \(j=m\), and separately
+summing over \(\lceil m/2\rceil\le j<m\), proves the two lower bounds,
+since \(p(m)\ge m^2/(20h)\) for \(m\ge100h\). The intervals
+\([M(h_n),M(h_{n+1})]\) cover a tail.
+
+For the upper bound take \(|B|\le m\le|B'|\). A window entirely in a run
+of \(A'\)'s has \(O(m)\) possibilities. For \(h'>m\) it either sees only
+repeated \(A\)'s or meets a fixed \(BB\) cluster of span at most \(2m\),
+allowing \(O(m)\) offsets, since the spacing is \(h'\). For \(h'\le m\)
+simply count phases. Windows crossing the edge of a \(B'\) have
+\(O(m+m^2/h')\) possibilities by the distance to one edge and the number
+of intervening \(A'\)'s if both neighboring long words occur. For
+windows internal to \(B'\), if \(m\ge T\), use
+
+\[
+ |B'|=h'+10Qh'(1+\lceil T/h\rceil)=O(T^2/h).
+\]
+
+If \(m<T\) only one cluster can be met. A single visible \(B\) gives
+\(O(m)\) offsets, and for two visible copies the gap additionally allows
+at most \(1+\lfloor m/h\rfloor\) choices including zero. Altogether
+\(p(m)=O(m^2/h)\) with absolute constants. As these ranges cover a tail
+and \(h_n\to\infty\), this proves A.
+
+\section{Proof of B}\label{proof-of-b}
+
+Take \(h_0\ge6\) from the prescribed chain. Let \(A_0=11\,0^{h_0-2}\),
+let \(C_0\) add a one at offset 3 of \(A_0\), and let \(B_0\) instead
+add a one at offset 4. Occurrences of \(11\) mark exactly the initial
+cuts. The two short words \(A_n,C_n\) will differ only at one offset
+\(d_n\), initially \(d_0=3\).
+
+Choose strictly increasing thresholds \(M(h)\ge100h\) such that for all
+\(t\ge M(h)\) we have \(h g(t)/t\le 1/h\). At step \(n\) choose
+
+\[
+ L\ge 8(n+1)(b+4),\quad r=L-b-4,\quad h'=Lh.
+\]
+
+In particular \(r/L\to1\). Each frame has the form
+
+\[
+ A\,B\,C\,D\,U\,A,\qquad
+ D\in\{A,C\},\quad U\in\{A,C\}^r.
+\]
+
+Here \(C=C_n\). The first frame in each word has \(D=C\). All later
+frames have \(D=A\). Take \(A'\) and \(C'\) to be single initial frames
+with \(U=A^r\) and \(U=CA^{r-1}\), respectively. Thus
+
+\[
+ d_{n+1}=d_n+(b+3)h.
+\]
+
+Start \(B'\) with \(A'\) and append the records below as later frames.
+In the old tiling every \(B\) has a preceding \(A\) marking a frame
+start, and that frame is initial exactly when the next two letters after
+\(B\) are \(C,C\). The sequence of initial marks determines \(B'\) by
+length and \(A',C'\) by the first slot of \(U\). This proves local
+parsing. Every frame contains all three old words. In particular the
+common tower and language arguments apply.
+
+\subsection{Record specification}\label{record-specification}
+
+Put \(T=M(h')\), \(Q=\lceil T/h'\rceil\). For each integer
+\(M(h)\le t\le T\) put
+
+\[
+ q_t=\left\lceil\frac{t}{h g(t)}\right\rceil,\qquad
+ J_t=\left\lfloor\frac{t}{h q_t}\right\rfloor.
+\]
+
+Allocate one record of \(10Q\) later frames to each binary string of
+length \(J_t+1\), for every such \(t\). Within a record list all the
+\(U\)-slots in order, ignoring fixed material between lists. Designate
+the last slot of the \(6Q\)-th frame of the record by index zero and
+count slots backwards. Write the string in the slots of indices
+
+\[
+ 0,q_t,2q_t,\ldots,J_t q_t,
+\]
+
+using \(A\) for zero and \(C\) for one. Every other slot is \(A\). All
+indicated slots fit. A span of \(s\) backward steps from a last slot
+takes physical length, including both endpoint words, at most
+
+\[
+ h(1+s+(L-r)\lfloor s/r\rfloor)
+ \le h(1+sL/r).
+\]
+
+Here \(s\le T/h\) and \(r/L\ge7/8\). The written interval is therefore
+shorter than \(2T\) and has margins longer than \(T\) inside its record.
+In particular a window of length at most \(T\) can see active slots of
+at most one record. The total size satisfies, with an absolute constant,
+
+\[
+ |B'|\le h'+10Qh' T\,2^{g(T)+1}
+ \le O(T^2)\,2^{g(T)}.
+\]
+
+The definitions are inductive. The choice of \(h'\) precedes that of
+\(T\), and the possibly enormous \(B'\) only constrains the next choice
+of modulus.
+
+\subsection{Fibers and regularity}\label{fibers-and-regularity}
+
+For a fixed residue modulo \(h'\), all frame realizations agree except
+possibly at offset \(d_n\) inside \(D\) or a \(U\)-slot. All nonconstant
+residues modulo \(h'\) therefore project to the single residue \(d_n\)
+modulo \(h\). Their density is at most \(1/h\), proving regularity. The
+\(d_n\)'s form a compatible element \(d_*\) of \(G\). If
+\(\pi(y)=\pi(z)=u\) and \(y_j\ne z_j\), the frame comparison gives
+\(u+j=d_*\) in \(G\). There is at most one such integer \(j\). At this
+coordinate the two possible values are 0 and 1. The two choices really
+occur over \(d_*\), by taking simultaneous subsequential limits in
+\(X^2\) of occurrences of \(A_n\) and \(C_n\) shifted so their \(d_n\)'s
+lie at zero. For each fixed lower level their offsets eventually
+coincide with the corresponding modulus of \(d_*\), and their central
+bits differ. Translation now proves the fiber assertion. In the
+separating cover \(\pi(\{y:y_0=a\})\) for \(a=0,1\), the overlap is
+precisely \(\{d_*\}\). Both images are closed and neither contains a
+neighborhood of \(d_*\) exclusively, as the two witnessing points are
+limits of the orbit of the Toeplitz point with singleton fibers. Indeed
+\(d_n,h_n-d_n\to\infty\), so \(d_*\) does not lie in the integer orbit
+of zero. This proves the one-point boundary statement.
+
+\subsection{Lower estimate at every
+length}\label{lower-estimate-at-every-length}
+
+Take \(M(h)\le m\le T\) and use the records for \(t=m\). At the target
+slot of index zero let the proposed right extension be its symbol at
+offset \(d_n\). At least
+
+\[
+ k=\left\lfloor\frac{(m-h)r}{q_m h L}\right\rfloor
+\]
+
+earlier active slots are fully contained in the preceding \(m\) letters
+by the span estimate. Also \(k\le J_m\). Fix the other earlier bits,
+vary these \(k\) bits independently, and flip the target bit. Every
+assignment occurs in its own record. The terminal prefix of the target
+word is independent of that flip because \(A,C\) differ only at \(d_n\).
+The \(m\)-letter contexts lie inside the records and have identical
+alignments. They yield at least \(2^k\) distinct right-special words.
+Furthermore,
+
+\[
+ \frac{k}{g(m)}
+ \ge
+ \frac{(1-h/m)(r/L)}{1+h g(m)/m}
+ -\frac1{g(m)}.
+\]
+
+On the chosen intervals \(h g(m)/m\le1/h\), eventually \(g(m)\ge1\),
+\(m/h\to\infty\) (since \(m/h\ge hg(m)\)), and \(r/L\to1\). This yields
+the desired lower estimate uniformly as \(m\to\infty\).
+
+\subsection{Uniform upper estimate, including words across
+cuts}\label{uniform-upper-estimate-including-words-across-cuts}
+
+We give the details because counting unconstrained strings of short
+words across a cut could destroy the asymptotic constant.
+
+First observe the following fact about one record at any level with
+short length \(h\). If a length-\(m\) window sees slots from a single
+active progression, its visible \(U\)-slots form a consecutive section
+of the flattened list, allowing partial words at the two ends. Their
+number is at most \(m/h+2\). The number of active choices visible is at
+most
+
+\[
+ \min\left(1+\frac{t}{h q_t},
+            1+\frac{m/h+2}{q_t}\right)
+ \le 3+g(m).
+\]
+
+For \(t\le m\) use \(g(t)\le g(m)\). For \(t>m\) use
+\(1/(h q_t)\le g(t)/t\le g(m)/m\). The pattern of active positions in a
+list of at most \(m+2\) slots has polynomially many possibilities,
+independently of the ambient record length. A nonempty truncated
+arithmetic progression with at least two terms is specified by its first
+index, last index and step, all bounded by \(m+2\). Empty and singleton
+patterns satisfy the same bound. Once the visible list geometry is
+fixed, there are thus at most \(O((m+2)^3)2^{g(m)+3}\) realizations.
+This observation concerns allowed positions even when a chosen bit is
+zero.
+
+Fix \(|B_n|\le m\le |B_{n+1}|\). Continue to write \(B'=B_{n+1}\). A
+word internal to \(B'\) with \(m\ge T\) has at most
+\(|B'|\le O(m^2)2^{g(m)}\) possibilities. If \(m<T\), it sees active
+slots of at most one record, so we need only count the geometry of its
+visible frames with the \(U\)-slots left unspecified. For \(h'\le m\),
+the phase modulo \(h'\) and whether the initial frame is seen determine
+that geometry, with at most \(2m\) possibilities. For \(h'>m\) the
+window meets at most two frames. Each is a concatenation of the six
+consecutive pieces \(A,B,C,D,U,A\). The visible parts of these at most
+twelve pieces are specified by their lengths, an indication of which
+pieces are met, and offsets for partial pieces. For \(A,B,C,D\) there
+are at most \(m\) starting offsets as \(|B|\le m\). For \(U\) only the
+phase modulo \(h\) is needed, because the progression in the visible
+list is specified separately. There are only polynomially many such
+data. This proves a uniform polynomial times \(2^{g(m)}\) upper bound
+for words inside \(B'\).
+
+For all other windows use the next level. Every level-\((n+2)\) frame
+has exactly one \(B'\) in the level-\((n+1)\) parsing, starting at
+offset \(h'\). The distance between these starts is \(h_{n+2}>3|B'|\).
+Thus the window meets at most one \(B'\), and if it does, it meets only
+a prefix or suffix, of one of at most \(m\) lengths. What remains is one
+contiguous part of the run between two consecutive \(B'\)'s. This run is
+exactly
+
+\[
+ C'\,D'\,U'\,A'\,A',
+\]
+
+where the final \(A'\) is the start of the following frame. Its \(U'\)
+is either fixed up to a single exceptional slot, or is a restriction of
+a single progression of the next construction step. The preceding
+counting observation applies with short length \(h'\), even for
+\(m<M(h')\). Here the two monotonicity assumptions on \(g\) are
+essential.
+
+For clarity, if \(h'\le m\), specifying the lengths met in these five
+pieces and the phase modulo \(h'\) gives only polynomially many
+possibilities. If \(h'>m\), a segment of length at most \(m\) meets at
+most two level-\((n+1)\) short words. In a fixed \(A'\) or \(C'\) every
+such fragment, for a specified length, has only \(O(m)\) possibilities.
+Indeed it lies in the repeated \(A\) background or intersects the single
+exceptional contiguous part \(B C D\) with at most one additional \(C\)
+at the start of \(U\). That part has length at most \(|B|+3h\le4m\), so
+an intersecting fragment allows at most \(5m\) offsets. One may freely
+overcount the two touched word types and the split location in this
+case. This avoids any dependence on a possibly enormous \(h'\).
+
+Combining the cases gives absolute constants \(K,D_0\) such that
+
+\[
+ p(m)\le K(m+2)^{D_0}2^{g(m)}
+\]
+
+throughout each indicated range. The ranges cover a tail. The polynomial
+overhead has logarithm \(o(g(m))\). Together with the right-special
+lower bound and the rank test in §2 this proves B.
+
+\section{Relation to earlier
+questions}\label{relation-to-earlier-questions}
+
+\begin{itemize}
+\tightlist
+\item
+  \href{https://arxiv.org/pdf/2003.06328}{Donoso, Durand, Maass and
+  Petite, arXiv:2003.06328}, Corollary 6.6, Proposition 6.19 and
+  Questions 8.2 and 8.5. The rank-two subsequence bound and an ordinary
+  rank-two example of superlinear, subquadratic complexity are already
+  there. A gives the Toeplitz version with a freely prescribed approach
+  to the quadratic upper threshold. B negates the proposed polynomial
+  subsequence bound for positive alphabet rank three. A and B negate the
+  proposed implication from finite topological rank to non-superlinear
+  Toeplitz complexity.
+\item
+  \href{https://arxiv.org/pdf/2504.05582}{Gao, Li, Peng and Sun,
+  arXiv:2504.05582}, Definition 3.3 and Problem 8.2. Their separation at
+  rank two leaves open the existence of a finite bound on strong rank in
+  terms of rank. By the equal-height test, A excludes every finite
+  strong rank already at rank two.
+\item
+  \href{https://arxiv.org/abs/2409.06005}{Sell and Sieron,
+  arXiv:2409.06005},
+  \href{https://doi.org/10.1080/14689367.2026.2679154}{published
+  article}, arXiv PDF p.~21, discussion of property (FB) and bounded
+  holes. The distinction between a finite boundary and a bounded number
+  of holes matters. B has one boundary point despite superpolynomial
+  growth at all large lengths. It makes no bounded-hole claim.
+\item
+  \href{https://arxiv.org/abs/2609.27313}{Entropy and complexity in a
+  strong orbit equivalence class via pseudo-Toeplitz subshifts,
+  arXiv:2609.27313} gives a complementary result.
+  \href{https://arxiv.org/html/2609.27313v1}{Theorem 1.4} prescribes a
+  strong orbit-equivalence class and an entropy, with a liminf
+  comparison of a given sequence to complexity. Theorem B here instead
+  fixes rank and odometer and gives matching all-length logarithmic
+  asymptotics, including the first difference. We do not prescribe a
+  strong orbit-equivalence class. No result from this preprint is used.
+\end{itemize}
+
+The condition \(g(m)/\log(m+1)\to\infty\) is used to absorb the
+polynomial counting factors. This proof does not prescribe asymptotics
+at the polynomial scale in B.
+
+AI assistance was used.
+
+\end{document}

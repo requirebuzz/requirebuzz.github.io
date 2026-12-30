@@ -1,0 +1,715 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\vp}{v_p}
+\title{Realizing Iwasawa modules in noncyclotomic towers: exponent $p^2$ and extensions}
+\author{requirebuzz}
+\date{}
+\setlength{\emergencystretch}{4em}
+\raggedbottom
+\begin{document}
+\maketitle
+\begin{abstract}
+For each odd prime \(p\), every finitely generated \(\Z_p[[T]]\)-module
+annihilated by \(p^2\) is realized, up to isomorphism, as the unramified
+Iwasawa module of a noncyclotomic \(\Z_p\)-extension of a number field.
+In the constructed tower the ordinary ideal class groups at every finite
+layer have \(p\)-parts equal to the corresponding coinvariants. The
+construction controls local characters to finite precision while
+preserving, at all layers, the divisibility required for nonsplit
+extensions of modules.
+The same construction also covers specified finite extensions and a further bounded-exponent class at odd primes. A separate explicit family at (p=2) is included.
+\end{abstract}
+
+Fix an odd prime \(p\). Put \(\Lambda=\Z_p[[T]]\), \(\gamma=1+T\),
+\(R_e=\Lambda/p^e\) and \(\omega_n=\gamma^{p^n}-1\).
+For a number field \(E\), write \(A(E)=\Cl(E)[p^\infty]\).
+An unramified Iwasawa module means the norm inverse limit of these
+ordinary ideal class groups' \(p\)-parts.
+\begin{theorem}\label{main}
+Let \(M\) be a finitely generated \(\Lambda\)-module with \(p^2M=0\).
+There is a noncyclotomic \(\Z_p\)-extension \(K_\infty/K_0\) and a choice
+of generator of its Galois group such that
+\[
+ \varprojlim_n A(K_n)\simeq M,\qquad A(K_n)\simeq M/\omega_nM
+ \quad(n\geq0).
+\]
+Here \(K_n\) is the degree-\(p^n\) layer and the maps on the right are
+the natural reductions. Exactly one prime ramifies in \(K_\infty/K_0\);
+it is above \(p\) and is totally ramified.
+\end{theorem}
+Ozaki's Question A asks for realization of every finitely generated
+torsion module, not merely modules in this theorem's exponent range
+\cite{Ozaki}. Ozaki proves realization of every finite module and, for
+odd \(p\), constructs examples with module \((\Lambda/p)^m\).
+The assertion here concerns exact isomorphism, including nonsplit
+modules, not determination up to pseudo-isomorphism. It does not
+settle the case of general torsion modules.
+
+\section{Presentations and stability}
+Write \(\Omega=R_1\). Choose a decomposition of \(pM\) into its free
+\(\Omega\)-part and a finite summand \(D_0\). Lift a basis of its free
+part to elements \(x_i\) of \(M\) with the stated basis equal to \(px_i\).
+The \(x_i\) generate a free \(R_2\)-module \(W_2\): multiply a purported
+relation by \(p\) to see its coefficients lie in \(pR_2\), then use
+independence of the \(px_i\). Lift a basis of a free summand of
+\(M[p]/pM\) to \(M[p]\); the lifts generate a free \(\Omega\)-module
+\(W_1\) disjoint from \(pM\). Thus \(W=W_2\oplus W_1\) has finite
+quotient \(D=M/W\), since the kernel and image of
+\(p:M/W\to pM/pW_2\) are finite.
+
+Let \(e_1,\ldots,e_r\in\{1,2\}\) be the additive elementary exponents
+of \(D\), and set \(V=\bigoplus_j R_{e_j}\).
+Choose lifts \(y_j\) of the additive generators so that \(py_j\in D_0\),
+subtracting elements of \(W_2\) as needed. This ensures \(p^{e_j}y_j=0\).
+Write the action of \(T\) on \(D\) as a matrix \(A\) respecting these
+exponents and put \(B=TI_r-A\). Then \(A\bmod p\) is nilpotent. Each
+relation \(Ty_j-\sum_i A_{ij}y_i\) belongs to \(W\) and is annihilated
+by \(p\), since its \(p\)-multiple is in \(D_0\cap W=0\).
+Taking negatives of these relations gives a map \(Z:R_2^r\to W[p]\)
+such that
+\[
+ M\simeq \coker\!\left(R_2^r\xrightarrow{(B,Z)} V\oplus W\right).
+ \tag{1}
+\]
+Indeed, the quotient by \(W\) of this presentation is \(D\), by
+evaluation at \(A\) in \(V\); the natural surjection onto \(M\) is
+injective on the image of \(W\), hence injective. Evaluation is valid
+since \(A\) is nilpotent on the finite group \(D\).
+
+We will approximate \(B,Z\) by \(B',Z'\), keeping \(Z'\) in \(W[p]\)
+exactly. Write \(\mathfrak m=(p,T)\). Because \(\coker B\) is finite,
+\(\mathfrak m^c V\subseteq \im B\) for some \(c\). An error in
+\(\mathfrak m^{c+L}V\) gives \(B'=B(I+U)\) with every entry of \(U\) in
+\(\mathfrak m^L\). Reverse this column change. For \(L\) sufficiently
+large the remaining error in the bottom block, viewed in the free
+\(\Omega\)-module \(W[p]\), is divisible by \(T^r\).
+Since \(\det (B\bmod p)=T^r\), the adjugate expresses it as a map
+\(V/pV\to W[p]\) composed with reduction of \(B\); subtract it by a row
+operation. If \(r=0\) there are no relations. Thus sufficiently deep
+approximation, also after dividing the \(R_2\) rows of \(Z'\) by \(p\),
+preserves (1). We use the precision ideal \((\omega_t)\) for a
+sufficiently large fixed \(t\).
+
+\section{An arithmetic base and its units}
+Choose an imaginary quadratic \(k\) in which \(p\) is inert, with
+\(A(k)=0\) and \(k\cap\Q(\mu_{p^\infty})=\Q\).
+For \(p\equiv3\bmod4\) take \(k=\Q(i)\). Otherwise take the least
+positive quadratic nonresidue \(u\bmod p\) and \(k=\Q(\sqrt{-u})\).
+The least nonresidue is squarefree. In the latter case \(-u\) is a
+nonresidue and Minkowski's bound bounds the class number by
+\[
+ \sum_{j\le x}\tau(j)\le x(1+\log x),\qquad x=4\sqrt p/\pi.
+\]
+This is less than \(p\) for \(p\ge17\); for \(p=5,13\) the indicated sums
+are \(3,8\). The unique quadratic subfield in the cyclotomic \(p\)-tower
+is different from the chosen field. Class field theory applied to the
+minus rank-one direction in the local units gives the anticyclotomic
+\(\Z_p\)-extension \(k_\infty/k\). Its sole \(p\)-prime is totally
+ramified, since an unramified first layer would contradict \(A(k)=0\).
+Write \(k_m\) for its layers, \(x\) for a topological generator, and \(c\)
+for complex conjugation, so \(cxc=x^{-1}\). Every rational prime inert
+in \(k\) away from \(p\) splits completely in \(k_\infty/k\), because a
+reflection has square one.
+
+We record the descent used repeatedly. If \(E'/E\) is a cyclic
+\(p\)-extension totally ramified at just one finite prime and unramified
+elsewhere, with no real ramification, then
+\[
+ A(E')_{\Gal(E'/E)}\xrightarrow{\,N\,} A(E)
+ \tag{2}
+\]
+is an isomorphism. In the Galois group over \(E\) of the Hilbert
+\(p\)-class field of \(E'\), the commutator is generated by the
+commutators of one lift of a cyclic generator with the abelian kernel.
+Consequently the largest abelian subfield over \(E\) corresponds to
+the coinvariants. In this abelian quotient, inertia at the unique
+ramified prime maps isomorphically onto \(\Gal(E'/E)\), since the upper
+extension is unramified. Killing inertia therefore gives exactly the
+Hilbert \(p\)-class field of \(E\), and reciprocity identifies the map
+with the norm. This proves (2). It also proves \(A(k_m)=0\) for all \(m\)
+by Nakayama over the local group ring of the cyclic \(p\)-group.
+
+Choose a rational prime \(q_*\) inert in \(k\), congruent to \(1\bmod p\),
+such that \(p\) is not a \(p\)-th power modulo \(q_*\). To do so use
+Chebotarev in the splitting field of \(X^p-p\) over \(\Q(\mu_p)\),
+together with \(k\); the Kummer part is nonzero since
+\(\Q(p^{1/p})/\Q\) is not Galois and hence cannot lie in the cyclotomic
+field. The quadratic and \(p\)-parts over \(\Q(\mu_p)\) are disjoint.
+Let \(J/\Q\) be the cyclic degree-\(p\) subfield of conductor \(q_*\)
+and put \(U_m=k_mJ\). Every \(A(U_m)\) vanishes: first \(U_0/k\)
+satisfies (2) at the unique prime over \(q_*\); next \(p\) is inert
+in \(J\) and \(U_m/U_0\) satisfies (2) at its sole \(p\)-prime.
+The fields \(U_m\) are disjoint from \(\Q(\mu_{p^\infty})\): their
+maximal abelian subfield over \(\Q\) is \(kJ\), and \(J\) ramifies at
+\(q_*\).
+
+Write \(P(E)=\mathcal O_E[1/p]^\times\otimes\Z_p\) and \(G_m=\Gal(k_m/k)\).
+Over \(\Z_p[G_m]\), \(P(U_m)\) is free of rank \(p\), and \(P(k_m)\)
+is free of rank one. For clarity, for each vertical interval the
+first cohomology of the \(p\)-unit lattice vanishes by Hilbert 90
+and the ideal sequence away from \(p\): invariant ideals descend
+because the interval is unramified away from \(p\), and the lower
+\(p\)-class group is trivial. Completion preserves the computation
+by flatness over \(\Z\). The rational character of the \(p\)-unit
+lattice by Dirichlet's theorem is a sum of regular characters:
+the complex places form free orbits and the sole \(p\)-prime
+cancels the trivial term. Its Herbrand quotient is one. Thus the
+vertical norm induces an isomorphism of coinvariants with the
+lower lattice. Lift generators by Nakayama and compare
+\(\Z_p\)-ranks to obtain freeness.
+
+Choose compatible norm bases \(u_{m,h}\) for \(0\le h<p\), fixed
+by \(c\), with valuation one at the unique \(p\)-prime; take the
+basis element \(u_{m,0}\) from \(P(k_m)\). At \(m=0\) complex
+conjugation acts trivially on the \(p\)-unit lattice of the CM
+field \(kJ\) (it acts trivially on its rational character, hence
+on the torsion-free lattice). Use \(p\) and \(p\) plus each of
+a basis of the ordinary units in additive notation. Subsequent
+norm lifts can be averaged by \((1+c)/2\), retaining valuation one
+since the vertical primes are totally ramified. The norm
+\[
+ N_{U_m/k_m}P(U_m)=pP(k_m)
+ \tag{3}
+\]
+is an equality of lattices. To see this, collect the \(p\)-th power
+residue symbols at the primes over \(q_*\) in \(k_m\). Modulo \(p\)
+this is a homomorphism from the rank-one regular module
+\(P(k_m)/p\) to the regular module on the primes. Its augmentation
+on a basis element is the symbol of \(p\) at \(q_*\) in \(k\),
+which is nonzero because the residue degree is two and \(p\) is odd.
+The group ring is local, so the map is an isomorphism.
+At those primes the norms from \(U_m\) are \(p\)-th powers on
+residues, by total tame ramification; hence the norm image is
+contained in \(pP(k_m)\), while norms of lower elements give the
+reverse inclusion. Put \(\rho=p^{-1}N_{U_m/k_m}\). These projections
+are integral and commute with all vertical maps and reflections.
+
+\section{Prescribing finite local data}
+Take \(d=p^N\) large, set \(F_n=U_{N+n}\), \(F=F_0\), and
+\(\gamma=x^d\) above \(F\). The inverse limit \(P_\infty\) of the
+\(P(F_n)\) is free over \(\Lambda\), with basis
+\[
+ v_{i,h}=x^i u_{\infty,h},\qquad |i|\le(d-1)/2,\quad 0\le h<p.
+\]
+It reduces modulo \(\omega_n\) to \(P(F_n)\). The valuation map
+\(\epsilon\) is the sum of the augmentations of these coordinates.
+The reflection \(c_i=x^{2i}c\) fixes \(v_{i,h}\), inverts \(\gamma\),
+and sends \(x^j u_{\infty,h}\) to \(x^{2i-j}u_{\infty,h}\).
+
+Let \(q\) be inert in \(k\), congruent to \(1\bmod p^2\), and
+distinct from all previously used primes. Choose a compatible
+prime above it in the vertical tower, and a residue character
+of order \(p^e\), \(e=1\) or \(2\). At layer \(n\), collecting
+its evaluations at all vertical translates gives
+\[
+ L_{w,n}(z)=\sum_{g\in \Gal(F_n/F)}\chi_w(g^{-1}z\bmod w_n)\,g.
+ \tag{4}
+\]
+These maps are linear over the finite group rings and compatible
+with vertical norms. We use two choices:
+\begin{enumerate}
+\item If \(q\) splits in \(J\), at fixed finite precision \(t\) an
+arbitrary \(c_i\)-equivariant row \(P(F_t)\to R_e/(\omega_t)\) is
+available, with a prime fixed by \(c_i\).
+\item If \(q\) is inert in \(J\), similarly prescribe an equivariant
+row \(\psi\) on the lower \(k\)-tower and pull its residue character
+back by the residue norm. The resulting row on \(P_\infty\) is
+exactly \(p\psi\rho\) at \emph{all} levels by (3).
+\end{enumerate}
+In either choice, one can simultaneously prescribe the character
+on \(p\)-adic principal generators of earlier distinct primes of
+\(F\), provided their \(c_i\)-translates are different; in the second
+choice use the norm of each generator to the lower \(k\)-tower and
+require its prime to split in \(J\).
+
+Here are the details of this local selection. Let \(E=F_t\) in the
+first choice and \(E=k_{N+t}\) in the second. The identity coefficient
+of the desired row is a \(c_i\)-invariant functional on \(P(E)\).
+For the added generators, work in the \(p\)-completion of the
+\(S\)-unit group, allowing all conjugates of their supports.
+Each earlier prime admits a \(p\)-adic principal generator because
+\(A(F)=0\): divide a principalization by the prime-to-\(p\) exponent.
+The extra valuation coordinates in the \(S\)-unit group are
+independent, since \(A(E)=0\), and they split off as \(\Z_p\)-modules.
+A generator in a lower field contributes valuation one at its lifts,
+and in the second choice its norm also has valuation one below since
+the earlier prime splits in \(J\). Independent supports for different
+rational primes, and distinct reflected supports, let one extend the
+functional while assigning all specified values. Average to ensure
+\(c_i\)-invariance.
+
+Over \(E'=E(\mu_{p^2})\) these values give an element \(v\) of the
+Kummer group of the \(p^e\)-th roots of the selected \(S\)-units.
+Indeed \(E^\times/E^{\times p^e}\to
+E'^\times/E'^{\times p^e}\) is injective: the cohomological kernel
+\(H^1(\Gal(E'/E),\mu_{p^e})\) vanishes by the central order-\((p-1)\)
+cyclotomic action; the \(S\)-units are saturated. Lift the specified
+reflection on \(E\), with trivial cyclotomic component on \(E'\), to
+an element \(s\) of order two in the Kummer extension. Such a lift
+exists because the kernel has odd order. Since \(v\) is fixed by
+the reflection, \((v/2)s\), in additive kernel notation, squares to
+\(v\). In the second choice add a generator in \(\Gal(J/\Q)\);
+the required disjointness over \(E'\) follows because the
+order-\((p-1)\) cyclotomic action is scalar on the Kummer group
+and trivial on \(E'J/E'\), with \(J\cap E'=\Q\) by ramification at
+\(q_*\). Chebotarev gives infinitely many such rational primes with
+a chosen prime realizing the specified Frobenius. Squaring
+Frobenius gives the residue symbol over \(\F_{q^2}\) by Kummer
+reciprocity. For the second choice use the norm from the upper
+residue field to \(\F_{q^2}\); it is surjective, so the pulled-back
+character retains order \(p^e\). Formula (4) recovers the whole row
+from its identity coefficient.
+
+\section{Constructing the tower}
+Use \(P=P_\infty/p^2\). Let \(C^0:P\to R_2^{m_0}\) sum each pair
+\(v_{j,0},v_{-j,0}\), \(1\le j\le r\), and retain every other
+coordinate separately. Its kernel has basis \(k_j=v_{j,0}-v_{-j,0}\).
+Each row is equivariant under the reflection about its singleton
+index or about zero for a pair. Choose an index \(l>2r+1\) with
+\(l,2l\pm j\) in the representative range; choose one distinct singleton index \(s_\nu\) for each cyclic
+summand of \(V\oplus W\) of the zeroth basis, outside these
+indices and the paired indices. Increase \(N\) as necessary before fixing \(t\).
+
+Extend the desired \(B,Z\) on the \(k_j\)'s to rows \(B^0,Z^0\)
+on \(P\) equivariant for \(c_l\). Put the desired value on
+\(v_{j,0}\), put zero on \(v_{-j,0}\), prescribe their reflected
+values with \(\gamma\) inverted, and use zero elsewhere.
+For every \(R_2\) row of \(Z^0\), first divide the desired values
+by \(p\) and make the same extension on the lower \(k\)-tower
+modulo \(p\), then lift equivariantly to \(R_2\) (by averaging)
+and use \(p\psi\rho\). The projection is the identity on the
+zeroth basis, so this still gives the desired values on the
+\(k_j\)'s. All lower rows are zero on \(v_{l,0},v_{s_\nu,0}\).
+In all other coordinates an \(R_2\) row of \(Z^0\) may have
+values linked by \(\rho\), and no independent zero is claimed.
+
+For lower rows of exponent \(e\), let \(\sigma\) sum their
+coordinates with weights \(p^{2-e}\) in \(R_2\). Replace the
+\(l,0\) row of \(C^0\) by \(C^0_{l,0}-\sigma(B^0,Z^0)\), which is
+still \(c_l\)-equivariant. Use the first local choice for all the
+baseline rows from this modified matrix. Their primes therefore
+split in \(J\). Use the first local choice for the \(B^0\) rows
+and the exponent-one \(Z^0\) rows, and the second for the
+exponent-two \(Z^0\) rows. Use distinct rational primes for all
+rows. The last choice is made modulo \(p\) after division by \(p\),
+so that every exponent-two bottom row is exactly divisible by
+\(p\), not just modulo \(\omega_t\). Add \(\sigma\) of the actual
+lower rows back to the actual \(l,0\) baseline row to define
+the resulting matrix \((C,B_*,Z_*)\). It agrees with
+\((C^0,B^0,Z^0)\) modulo \(\omega_t\), also after dividing the
+appropriate bottom rows by \(p\).
+
+At the base, the weighted sum of the raw residue characters
+equals valuation on \(P(F)/p^2\): this is obtained by augmentation
+from the congruence, as \(\omega_t\) has zero augmentation.
+It vanishes on ordinary units and is surjective on the local
+units at each baseline prime. By the ray class exact sequence
+and \(A(F)=0\), this sum defines a cyclic extension \(L/F\) of
+degree \(p^2\) with exactly the specified ramification and inertia
+orders. At \(p\) it is unramified and inert: the Artin value
+of a uniformizer is, up to sign, the weighted sum of its
+\(p\)-adic principal generator, which has valuation one.
+Consequently \(K_n=LF_n\) forms a vertical tower with exactly one
+ramified prime, totally ramified, and the horizontal ramification
+orders do not change. The tower is noncyclotomic. The original
+cyclotomic and anticyclotomic \(\Z_p\)-extensions over \(k\)
+are disjoint, since complex conjugation acts respectively as
+identity and inversion and \(p\) is odd. They cannot become the same
+infinite extension after a finite base change.
+
+\section{Ordinary class groups and the limit}
+Put \(\Delta=\Gal(L/F)\). At layer \(n\), let \(Y_n\) be the direct
+sum of the local inertia quotients
+\((\Z/p^e)[\Gal(F_n/F)]\), with one row for each chosen prime.
+Let \(\eta_n:Y_n\to \Z/p^2\) be the weighted augmentation sum
+in the \emph{raw} coordinates and \(D_n^{\mathrm{loc}}\) the
+map of local residues on ordinary units. Class field theory gives
+\[
+ A(K_n)_\Delta=\ker\eta_n\big/\im D_n^{\mathrm{loc}}.
+ \tag{5}
+\]
+In detail, the maximal abelian extension over \(F_n\) containing
+\(K_n\) and unramified over it is obtained by imposing the local
+inertia kernels of \(K_n/F_n\) and allowing no other ramification.
+Its group is \(Y_n/\im D_n^{\mathrm{loc}}\), as
+\(A(F_n)=0\). Agreement of the inertia quotients is equivalent
+to being unramified over \(K_n\). Restricting to \(K_n\) is the
+map \(\eta_n\); the cyclic commutator argument from (2) identifies
+its kernel with the coinvariants. Reciprocity gives transition maps
+by addition on the local rows, since the chosen primes split in
+the vertical tower. This is the ordinary, not the \(p\)-inverted,
+class group; the unramified prime above \(p\) is not required to
+split in its Hilbert class field.
+
+We now justify a choice deferred in the lower residue characters.
+Let \(\mathfrak p_\nu\) be the baseline prime corresponding to
+\(s_\nu\). In \(L\) its unique prime has a Frobenius in (5) represented
+by its local uniformizer; total ramification gives residue degree
+one. Removing a \(p\)-adic principal generator \(\alpha_\nu\) of
+\(\mathfrak p_\nu\), the other coordinates equal
+\(-\chi_w(\alpha_\nu)\). Its own raw coordinate is uniquely
+determined by \(\eta_0=0\) because it is a baseline coordinate
+of weight one. All baseline contributions outside this coordinate
+are fixed before the lower primes are chosen. The triangular row
+operation can change the adjustment coordinate \(l,0\) only.
+To eliminate the baseline coordinates, use a section \(\iota\)
+of \(C^0\bmod T\) given by singleton coordinates and one coordinate
+per pair. For a baseline vector of zero total sum its lift
+\(\iota\) is an ordinary unit modulo \(p^2\).
+Since \((B^0,Z^0)\iota\) vanishes on coordinates \(s_\nu,l,0\),
+the variable contributions in those two baseline positions
+cannot change the adjusted lower coordinates. Thus the lower
+coordinates after elimination are exactly
+\(-\chi_w(\alpha_\nu)\) plus already fixed constants. Their
+values can be prescribed independently by the local selection:
+\(c_l\) sends each earlier baseline support to a different support,
+since \(s_\nu\ne l\bmod d\), even before passing to \(J\).
+Choose the adjusted representatives to be the standard generators
+of \(V/TV\oplus W/TW\). They generate its quotient (5).
+
+Nakayama for the finite cyclic \(p\)-group \(\Delta\) now gives
+generation of \(A(K_0)\) by these same prime classes. Each such
+prime splits in the vertical tower: its prime below in \(F\)
+splits there, and taking the compositum with \(L\) preserves
+splitting at these primes of \(L\). By (2) the norms from each
+\(A(K_n)\) induce the corresponding vertical coinvariants
+\(A(K_0)\), so another application of Nakayama gives generation
+by all primes above the selected primes. Each is fixed by
+\(\Delta\) because the horizontal ramification is total there.
+Thus \(A(K_n)_\Delta=A(K_n)\) at every layer.
+
+Take inverse limits in (5). Finite groups satisfy the
+Mittag--Leffler condition, and compatible images are the images
+of compatible elements by compactness. The unit domains can all
+be reduced modulo \(p^2\), where ordinary units are exactly the
+kernel of valuation; there are compatible valuation-one elements.
+The raw weighted sum becomes the baseline augmentation in
+the \((C,B_*,Z_*)\) coordinates. Thus
+\[
+ X=\ker\!\left(R_2^{m_0}\oplus V\oplus W
+       \xrightarrow{\epsilon_C}\Z/p^2\right)
+        \big/(C,B_*,Z_*)(\ker\epsilon).
+ \tag{6}
+\]
+Choose the \(\Lambda\)-linear section \(\iota\) of \(C^0\) using
+the same singleton and paired coordinates as above. Since
+\(C\iota\equiv I\bmod\omega_t\), it is invertible. Baseline vectors
+of zero augmentation sum are eliminated via
+\(\iota(C\iota)^{-1}\); their lifts are in \(\ker\epsilon\)
+because \(\epsilon_C C=\epsilon\). The remaining relations are
+the images of the basis
+\(k_j-\iota(C\iota)^{-1}Ck_j\) of \(\ker C\).
+This basis agrees with \(k_j\) modulo \(\omega_t\). Applying
+\(B_*,Z_*\) gives the desired precision relative to \(B,Z\),
+including precision after division by \(p\) on rows of exponent
+two. Stability of (1) gives \(X\simeq M\).
+Finally (2) between every pair of vertical layers gives
+\(A(K_n)\simeq X/\omega_nX\). Indeed compatible elements whose norms
+to layer \(n\) vanish are in \(\omega_n X\):
+each higher layer admits a preimage under \(\omega_n\) by (2),
+so compactness gives compatible preimages of every finite
+truncation. This also establishes compatibility of the maps as
+claimed.
+
+\section{Higher exponent realization}
+The preceding construction also realizes the following classes of
+modules, with the same ordinary class group formula at every finite
+layer. In both statements \(p\) is odd and the modules are finitely
+generated over \(\Lambda\).
+\begin{theorem}\label{higher}
+Let \(M\) be annihilated by a power of \(p\).
+\begin{enumerate}
+\item If \(pM\) is a direct sum of a finite module and finitely many
+modules \(\Lambda/(p^{g_i})\), with \(g_i\geq1\), then \(M\) is
+realizable.
+\item If \(M\) is an extension of a finite direct sum of modules
+\(\Lambda/(p^{b_i})\), with \(b_i\geq1\), by a finite module, then \(M\)
+is realizable for every extension class.
+\end{enumerate}
+The extensions of number fields may again be taken noncyclotomic
+and totally ramified at their unique ramified prime above \(p\).
+\end{theorem}
+
+\subsection{A local prescription with exact divisibility}
+Fix \(a\geq2\), replace the auxiliary field \(J\) by one of degree
+\(H=p^a\), and take \(q_*\equiv1\bmod p^a\) with the same
+non-\(p\)-th-power condition. The Chebotarev argument is unchanged,
+since no abelian extension of \(\Q\) contains \(p^{1/p}\).
+The proof of (3), now using power residue symbols modulo \(p^a\),
+gives \(N_{U_m/k_m}P(U_m)=p^aP(k_m)\): the rank-one group-ring
+map remains invertible by its nonzero augmentation modulo \(p\).
+With \(g\) a generator of \(\Gal(J/\Q)\), put
+\[
+ {\mathcal B}=\Z_p[\langle g\rangle]/(1+g+\cdots+g^{H-1}),\qquad
+ W'_m=\ker N_{U_m/k_m}.
+\]
+Thus \(P(U_m)=P(k_m)\oplus W'_m\) integrally. Moreover \(W'_m\)
+is free of rank one over \({\cal B}[G_m]\). In fact,
+\(W'_m/(g-1)W'_m=H^1(\langle g\rangle,P(U_m))\).
+Hilbert 90 and the exact sequence of ideals away from \(p\) identify
+this group with the invariant ideals modulo extensions of ideals,
+on their \(p\)-primary parts: both fields have trivial \(p\)-class
+groups. Only the primes over \(q_*\) contribute, each contributing
+\(\Z/p^a\), and they are freely permuted by \(G_m\).
+Nakayama and equality of the \(\Z_p\)-ranks now give freeness.
+The vertical norms commute with the splitting projection and are
+surjective. Hence one can choose norm-compatible generators \(w_m\),
+fixed by \(c\) by averaging, just as for the earlier unit bases.
+Use the basis of \(P(U_m)\) consisting of \(u_{m,0}\) and
+\(u_{m,0}+g^j w_m\) for \(0\leq j\leq H-2\), with their \(G_m\)-translates.
+
+Here is the strengthened local prescription. Given an exponent
+\(e\leq a\) and a divisibility threshold \(0<b<e\), one can choose a
+residue character of order \(p^e\) such that its row on \(P_\infty\)
+lands in \(p^b R_e\) at every layer, is zero on the lower \(k\)-unit
+component, and on the finite layer \(t\) attains any prescribed
+reflection-equivariant row after division by \(p^b\) on the orbit of
+the first basis element \(u_{N+t,0}+w_{N+t}\). Other orbits in the
+\(J\)-direction can be linked by the construction; no independent
+prescription on them is asserted. One can still independently
+prescribe the character modulo \(p^e\) on the earlier split-prime
+principal generators.
+
+To prove the prescription put \(\delta=1+p^b\bmod p^a\).
+Use a rational Frobenius whose finite restrictions are the
+chosen reflection \(c_i\), the generator \(g\), and \(\delta\) in
+the cyclotomic factor. The fields are disjoint as in the preceding
+section. The element has order \(2H\). Over
+\(E'=F_t(\mu_{p^a})\) include the \(p^e\)-th roots of the relevant
+\(S\)-units of \(F_t\), and write their Kummer group additively as
+\(B_0\). A lift of an order-\((p-1)\) cyclotomic generator acts by a
+scalar with scalar minus one invertible on \(B_0\). This element is
+central in the downstairs group. Its centralizer upstairs maps
+isomorphically onto that group: for any lift, there is exactly one
+correction by \(B_0\) making it commute. We may thus take an
+order-\(2H\) lift \(s\) of the specified Frobenius. For \(v\in B_0\),
+the \(2H\)-th power of \(vs\), acting on the \(S\)-units as a
+functional, corresponds to
+\[
+ (1+c_i)\sum_{j=0}^{H-1}\delta^j g^j v;
+ \quad g^j v \text{ denotes }z\longmapsto v(g^{-j}z).
+ \tag{7}
+\]
+This follows by summing the \(2H\) iterates: \(2\) and \(H\)
+are coprime, the cyclotomic weight has order dividing \(H\),
+and the order-two part acts trivially on roots of unity.
+The residue field upstairs is \(\F_{q^{2H}}\), which admits a
+character of order \(p^e\), since \(\delta^H=1\bmod p^a\).
+The character reduced modulo \(p^b\) factors through the norm
+to \(\F_{q^2}\), since that field contains the \(p^b\)-th roots
+of unity. Also the inclusion of the lower residue group into the
+upper residue group multiplies cyclic coordinates by
+\((q^{2H}-1)/(q^2-1)\), whose \(p\)-valuation is \(a\) by the
+odd-prime valuation formula. Thus the full character vanishes on
+the lower units at every layer. The norm identity above makes the entire
+row divisible by \(p^b\), including outside the layer where the
+prescription is made.
+
+On lower units, (7) vanishes modulo \(p^e\), as
+\(\sum_{j<H}\delta^j\equiv0\bmod p^a\) by the odd-prime
+valuation formula for \((1+p^b)^H-1\). On \(W'_{N+t}\) the
+norm operator \(1+\cdots+g^{H-1}\) is zero. Dividing the
+remaining operator on its argument by \(p^b\) gives
+\[
+ \Theta_\delta=\sum_{j=0}^{H-1}
+       \frac{(1+p^b)^j-1}{p^b}g^{-j}.
+\]
+Modulo \(p\) this is \(\sum_{j<H}jg^{-j}\), equal to a unit
+times \((g-1)^{H-2}\) in
+\(\F_p[g-1]/((g-1)^{H-1})\), by differentiating the geometric sum.
+In particular the \(G_{N+t}\)-translates of
+\(\Theta_\delta w_{N+t}\) are linearly independent modulo \(p\),
+so they span a primitive \(\Z_p\)-submodule. Evaluation on it
+may be prescribed freely modulo \(p^{e-b}\), and the
+reflection average in (7) provides exactly the invariant
+functionals. The separate prime-generator evaluations stay
+free modulo \(p^e\) because the prime split in \(J\): its
+\(g\)-orbit has independent valuation supports, and its
+reflected support is different. Prescribing only one
+coordinate in such a support orbit gives an arbitrary value
+in (7). Chebotarev finishes the construction. For threshold
+\(b=0\) use the split case of ordinary local prescription;
+for \(b=e\) use the inert case with trivial cyclotomic factor,
+whose row on units vanishes exactly by the norm identity.
+
+For these strengthened rows the matrix construction changes only as
+follows. Place the paired source columns on the first \(J\)-basis
+orbit, reserving the adjustment coordinate and all distinguished
+baseline singleton indices on the zeroth orbit. Prescribe the
+desired column at \(+j\), zero at \(-j\), and impose equivariance
+on its reflection. The linked remaining \(J\)-coordinates are
+first determined in the finite quotient, then lifted equivariantly;
+the zeroth-orbit zeros remain zero. Accordingly the adjustment
+row is known before choosing any prime. At specified positive
+divisibility divide by the corresponding power of \(p\) before
+lifting. The weighted sum for the adjustment row uses \(p^{a-e}\)
+on rows of target exponent \(e\); all baseline rows now have
+exponent \(a\). The proof of (5) is unchanged, as is the proof
+that chosen totally ramified prime classes generate and give
+ordinary class groups. The inverse-limit elimination yields
+the prescribed matrix on the chosen paired columns modulo
+\(\omega_t\), and it gives that same precision after dividing
+each prescribed divisible row by its designated power of \(p\).
+
+\subsection{The two algebraic applications}
+For the first assertion of Theorem~\ref{higher}, write
+\(pM=D_0\oplus\bigoplus_i R_{g_i}\), with \(D_0\) finite.
+Lift cyclic generators of its infinite factors to \(x_i\in M\)
+whose multiples \(px_i\) are those generators. Their submodule
+\(W_+\) is isomorphic to \(\bigoplus_i R_{g_i+1}\).
+Indeed multiplying a relation by \(p\) forces the coefficient
+of each \(x_i\) to be divisible by \(p^{g_i}\), and applying
+independence to the resulting coefficients of the \(px_i\)
+forces one further \(p\). Also \(W_+\cap pM=pW_+\):
+if \(w\in W_+\cap pM\), the coefficients of \(pw\) belong to
+\(p\) times the corresponding summands of \(pM\).
+Choose a free basis of the free part of \(M[p]/(pM)[p]\) over
+\(\Omega\), and lift it to generate \(W_1\subset M[p]\).
+The direct sum \(W=W_+\oplus W_1\) satisfies \(W\cap pM=pW_+\).
+To see the last assertion, if \(w_++w_1\in pM\), multiplying
+by \(p\) forces the coefficients of \(w_+\) to be \(p\)-divisible,
+then \(w_1\in (pM)[p]\), hence \(w_1=0\).
+The quotient \(D=M/W\) is finite: the map to \(pM/pW_+\)
+induced by \(p\) has finite image, and its kernel is
+\(M[p]/W[p]\), also finite.
+
+Lift additive generators of \(D\) to \(y_j\in M\) with
+\(py_j\in D_0\). If the generator has order \(p^{e_j}\), then
+\(p^{e_j}y_j\) belongs to \(D_0\cap W=0\). As before the presentation
+has top block \(TI-A\) and lower block in \(W[p]\).
+On an \(R_f\) factor of \(W\), use the threshold \(f-1\)
+of (7). The presentation stability proof still applies:
+after division the lower target is over \(\Omega\), and the
+same adjugate of \(B\bmod p\) absorbs the small error. This proves
+assertion 1.
+
+For assertion 2, choose lifts in \(M\) of the standard generators
+of the quotient factors \(R_{b_i}\) and add generators of the
+finite kernel, denoted \(D\). Take a surjection
+\(Y=\bigoplus_h R_{e_h}\to M\) with exponents given by their
+additive orders. Put \(b_h=b_i\) on quotient lifts and \(b_h=0\)
+on kernel generators. Set \(Y'=\bigoplus_h p^{b_h}R_{e_h}\).
+The map onto the original quotient has kernel exactly \(Y'\),
+so \(Y'\) maps onto \(D\) and the kernel \(I\) of \(Y\to M\)
+has finite index in \(Y'\). Choose a matrix \(Q:R_a^r\to Y'\)
+with image \(I\). Use the strengthened local prescription with
+threshold \(b_h\) and the same paired-column construction.
+The resulting matrix \(Q'\) still lands in \(Y'\) and differs
+from \(Q\) only by a map whose image lies in \(\omega_tY'\).
+Since \(Y'/I\) is finite, for sufficiently large \(t\) one has
+\(\omega_tY'\subseteq \mathfrak m I\). Lift the error column by
+column on the right to get \(Q'=Q(I_r+U)\) with
+\(U\in\mathfrak m M_r(R_a)\). Thus \(\im Q'=\im Q\), giving
+the required exact realization independently of the extension
+class of \(M\).
+
+\section{A separate explicit family at \texorpdfstring{\(p=2\)}{p=2}}
+The following family does not assert general realization at \(p=2\).
+\begin{theorem}\label{dyadic-family}
+Let \(s\geq1\) and choose distinct primes \(q_1,\ldots,q_s\equiv3
+\bmod8\). Let \(k_n\) be the \(n\)-th layer of the anticyclotomic
+\(\Z_2\)-extension of \(k=\Q(i)\), and put
+\[
+ K_n=k_n\!\left(\sqrt{(1+i)\prod_{j=1}^s q_j}\right).
+\]
+Then \(K_\infty/K_0\) is a noncyclotomic \(\Z_2\)-extension and
+\[
+ X\simeq \F_2[[T]]^{s-1}\oplus\F_2,\qquad
+ A(K_n)\simeq(\Z/2)^{(s-1)2^n+1}\quad(n\geq0),
+\]
+with trivial \(T\)-action on the last summand.
+\end{theorem}
+The anticyclotomic tower is unramified away from \(2\); its sole
+dyadic prime is totally ramified, since \(A(k)=0\).
+Consequently (2) also gives \(A(k_n)=0\).
+The first layer is \(k_1=k(\sqrt i)=\Q(\mu_8)\), as in
+Hubbard--Washington, Section 4.2.\footnote{D. Hubbard and
+L. C. Washington, \emph{Iwasawa invariants of some non-cyclotomic
+\(\Z_p\)-extensions}, arXiv:1703.06550v1,
+\url{https://arxiv.org/pdf/1703.06550v1}. Their Proposition 6
+proves the unit-radical assertion used below; their Theorem 2
+gives a lower bound on the \(\mu\)-invariant in their setting.}
+The first quadratic layer, the quadratic field \(K_0/k\), and
+the third quadratic subfield of their compositum are all ramified
+at \(2\). For the latter two this follows from odd valuation of
+their radicands at the prime \(1+i\). Thus all \(K_n/k\) are
+totally ramified at \(2\), since a nontrivial unramified quotient
+of their abelian \(2\)-groups would have a quadratic quotient.
+The vertical tower satisfies (2).
+
+Adjoining all \(\sqrt{-q_j}\) to \(K_0\) gives an unramified
+extension of degree \(2^s\): the square classes are independent
+by valuations, and their span cannot contain the defining
+radicand of \(K_0\), which has odd dyadic valuation. Each
+\(\Q(\sqrt{-q_j})\) is unramified at \(2\), and at \(q_j\) forming
+the compositum introduces no greater tame \(2\)-inertia than
+the existing quadratic inertia. At every other finite prime
+these radicands introduce no ramification. For the unique prime
+above \(q_j\) in \(K_0\), the Frobenius is trivial on all
+other radicals, since every rational unit is a square in
+\(\F_{q_j^2}\); for its own radical use \(\sqrt{-q_j}\) divided by
+the defining radical of \(K_0\). The square class left in the
+residue field is that of \(1+i\), up to inversion, which is
+not a square since its norm is \(2\), a nonsquare modulo \(q_j\).
+The Frobenius classes therefore generate the genus quotient of
+order \(2^s\), which is the whole horizontal coinvariant group:
+Chevalley's ambiguous class formula bounds its order by \(2^s\),
+as there are exactly \(s+1\) ramified primes.
+By Nakayama these primes generate \(A(K_0)\).
+Their vertical translates generate all \(A(K_n)\), by (2)
+and Nakayama just as above. All generators have order at most
+two, because their squares come from \(k_n\), whose class number
+is odd. They are all fixed by the horizontal involution.
+
+Write \(N=2^n\). Hubbard--Washington, Proposition 6, gives
+a nonsquare unit \(u_n\) of \(k_n\) whose square root generates
+\(k_{n+1}\). At every prime over \(q_j\) the unit is locally
+a square, because \(q_j\) splits throughout the anticyclotomic
+tower. At every other odd prime the horizontal extension is
+unramified and units are norms. Reciprocity gives the local norm
+condition also at the unique dyadic prime; the Hasse norm theorem
+then makes \(u_n\) a global norm from \(K_n\). The square-class
+dimension of the units is \(N\). Thus Chevalley's formula,
+using \(sN+1\) ramified primes and the nontrivial norm class of
+\(u_n\) modulo unit squares, yields
+\(\dim_{\F_2} A(K_n)\ge (s-1)N+1\).
+At \(n=0\) equality is already known. At \(n=1\) the unit
+\(\zeta_8\) is a nonsquare at primes above \(q_j\), since
+\(v_2(q_j^2-1)=3\), and hence it is not a local norm from this
+totally ramified quadratic extension. The norm index at this
+layer is therefore exactly two, and the dimension is \(2s-1\).
+
+By (2), \(X\) is a finitely generated \(\F_2[[T]]\)-module with
+\(A(K_n)=X/T^{2^n}X\). If its free rank is \(r\) and its finite
+cyclic exponents are \(d_\nu\), the dimensions are
+\(rN+\sum_\nu\min(d_\nu,N)\).
+The lower bound forces \(r\ge s-1\); the dimensions at \(n=0,1\)
+show \(2s-(2s-1)=1\) cyclic exponent equals one. Hence
+\(r=s-1\) and there are no other finite factors. Finally the
+vertical extension is the base change of the anticyclotomic
+one, which stays distinct from the cyclotomic one after finite
+base change: their intersection over \(k\) can only have
+exponent two since conjugation acts in opposite ways. This
+completes the proof of Theorem~\ref{dyadic-family}.
+
+
+
+\begin{thebibliography}{9}
+\bibitem{Ozaki} M. Ozaki, \emph{Construction of \(\Z_p\)-extensions with
+prescribed Iwasawa modules}, J. Math. Soc. Japan \textbf{56} (2004),
+787--801, \href{https://www.jstage.jst.go.jp/article/jmath1948/56/3/56_3_787/_pdf}{publisher PDF}.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+
