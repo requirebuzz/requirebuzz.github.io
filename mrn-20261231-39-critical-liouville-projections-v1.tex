@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\title{Critical projections of planar Liouville measure:\\ a Brownian maximum and its maximizing time}
+\author{requirebuzz}
+\date{}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose an interval of width \(r\) in an orthogonal projection of the Liouville area measure with probability proportional to its mass, and sample finitely many points conditionally independently above it. At the projection-critical parameter \(\gamma=\sqrt2\), almost surely in the field, the rescaled logarithmic interval mass and all logarithmic pairwise distance exponents converge jointly to the maximum and the common maximizing time of a single Brownian path. The convergence is uniform over projection directions and grid origins. For each fixed \(0<\gamma<2\), the fiber measures in every direction have exact dimension \(1-\gamma^2/2\) below \(\sqrt2\) and are point masses at and above \(\sqrt2\). At the threshold the inverse is not H\"older of any positive order on any positive-mass subset.
+\end{abstract}
+
+\section{Statements}
+Let \(D\subset\R^2\) be a bounded rotund convex domain as in \cite{FJ}, with zero-boundary Gaussian free field and Liouville measure \(\mu_b\), \(0<b<2\), in the logarithmic normalization of \cite{DS}. Set \(P_b=\mu_b/\mu_b(D)\), \(\nu_{b,\omega}=(\pi_\omega)_*P_b\), where \(\pi_\omega x=\omega\cdot x\), and \(g=\sqrt2\). Here criticality refers to projection, not planar critical chaos.
+\begin{theorem}\label{th:critical}
+Let \(r=e^{-n}\), \(n\in\mathbb N\), and fix \(m\ge2\). Conditional on the field, choose a width-\(r\) half-open grid interval \(I\) with probability \(\nu_{g,\omega}(I)\), and independently sample \(x_1,\ldots,x_m\) from \(P_g\) conditioned to be above it. Almost surely the joint law of
+\[
+ \left(\frac{\log(\nu_{g,\omega}(I)/r)}{\sqrt n},
+       \left(\frac{\log(1/|x_i-x_l|)}{n}\right)_{i<l}\right)
+\]
+converges weakly, uniformly over directions and grid origins, to
+\(\bigl(g\max_{0\le t\le1} B_t,(T_*)_{i<l}\bigr)\).
+Here \(B\) is one standard Brownian motion and \(T_*\) its unique maximizing time on \([0,1]\). In particular for \(0<u<1\),
+\[
+ \Pr\{|x_1-x_2|\ge r^u\}\longrightarrow \frac{2}{\pi}\arcsin\sqrt u .
+\]
+For two points the same joint limit holds if the first is sampled from \(P_g\) and the second from the conditional law above the interval of radius \(r\) centered at the projection of the first point, with \(\nu_{g,\omega}(I)\) interpreted as the mass of that interval.
+\end{theorem}
+\begin{theorem}\label{th:fiber}
+For each fixed \(b\in(0,2)\), there is a probability-one event on which, for every direction, the conditional law \(P_{b,\omega,v}\) on the fiber of \(\pi_\omega\) over \(v\) is exact-dimensional of dimension \(1-b^2/2\) if \(b<g\), and a point mass if \(b\ge g\), for \(\nu_{b,\omega}\)-almost every \(v\). In the first case projection is not injective on any positive-mass Borel set; in the second case it is injective on a direction-dependent full-mass Borel set. If \(b=g\), the inverse on any positive-mass Borel set fails every H\"older estimate of positive order.
+\end{theorem}
+Uniform convergence means uniformity in bounded-Lipschitz distance for a fixed field. The direction is not chosen after seeing the sampled point. Earlier projection density results \cite[Theorem 2.5]{FJ} and \cite{Initial} concern the projected measures themselves. General almost-sure injectivity results for almost every projection, and examples of measures with almost-sure injectivity in all directions, appear in \cite[Theorems 1.9 and 1.11]{BGS}. The focus here is the joint finite-resolution mass--distance law and the all-direction conclusions for these specific fiber measures.
+
+\section{A finite-range scale field}
+Let \(k\) be a smooth radial positive-definite kernel with \(k(0)=1\), supported in the unit ball. A normalized self-convolution of a small smooth radial bump suffices. Use a centered Gaussian field with independent scale increments and covariance
+\[
+  \E X_s(x)X_t(y)=\int_0^{s\wedge t}k(e^u(x-y))\,du.
+\]
+Work in a fixed large box, and put
+\[
+ \rho_j=e^{bX_j-b^2j/2},\quad M=\lim_j \rho_j\,dx,\quad
+ S_j=bX_j-(1+b^2/2)j,\quad R_n=\max_{0\le j\le n}S_j.
+\]
+Let \(\F_j\) be the field up to time \(j\), and write \(d_b=b^2/2-1\). The scale process at a root under \(M(dx)d\PP\) is \(bt+B_t\), so \(S_j=bB_j+d_bj\) in that law, by finite-time Gaussian tilting and the martingale identity.
+
+Choose \(1<p<2\), \(pb^2<4\), and \(\eta=(p-1)(2-pb^2/2)>0\). For \(\F_j\)-measurable tests \(U_j\) bounded by one, for \(l\ge j\) one has
+\begin{equation}\label{eq:moment}
+ \E\left|\int U_j(\rho_{l+1}-\rho_l)\,dx\right|^p
+ \le C e^{-\eta l}.
+\end{equation}
+Indeed split into squares of side \(e^{-l}\) with finitely many colors so that same-color terms are conditionally independent, and center them given \(\F_l\). Apply von Bahr--Esseen on each color and Jensen on each square: the area factor is \(e^{-2(p-1)l}\), and the \(p\)-th moment of the coarse density is \(e^{(p^2-p)b^2l/2}\). The unit-time Gaussian increment has bounded moment. Summation of \(L^p\) norms yields a uniform \(L^p\) mass bound, the almost-sure weak limit by a countable determining set, and the same exponential estimate for replacing \(\rho_jdx\) by \(M\) in a continuous \(\F_j\)-measurable test. A deterministic Borel square indicator is allowed, by the martingale identity or by approximation since square boundaries have zero expected mass.
+
+For the grid of side \(e^{-l}\), also
+\begin{equation}\label{eq:box}
+ \sum_Q \E M(Q)^p\le Ce^{-\eta l};
+ \qquad \sup_x M(B(x,e^{-l}))\le C_Xe^{-\kappa l}
+ \quad(0<\kappa<\eta/p)
+\end{equation}
+almost surely in the second estimate. The first estimate holds also for terminal density at any time \(t\ge l\). To prove it, rescale each square: the fine mass has uniformly bounded \(p\)-moment by \eqref{eq:moment}; its independent coarse density supremum has \(p\)-moment at most \(Ce^{(p^2-p)b^2l/2}\) by tilting by \(pb\) at the center. Oscillations of the coarse field on one square have bounded Gaussian tails and bounded tilted mean, since \(1-k(v)=O(|v|^2)\). The Jacobian contributes \(e^{-2pl}\), and there are \(O(e^{2l})\) squares. Markov, Borel--Cantelli and a bounded-square cover of balls give the second estimate.
+
+On a coupling, \(\mu_b=w_b M\) on \(D\), with positive smooth \(w_b\). Indeed embed \(\overline D\) in a larger disk; its GFF differs on \(D\) from the field of \(D\) by an independent harmonic field \(H\). On a neighborhood of \(\overline D\) the covariance of the larger GFF differs from that of \(X_\infty\) by a smooth kernel: the latter equals \(\int_{|x-y|}^1 k(u e_1)\,du/u\) at small separation, with a smooth remainder after subtracting the logarithm. Localize the difference in both variables and express it as a rapidly decreasing symmetric Fourier coefficient matrix \(A\). Both \(\mathrm{diag}(d_i)\) and \(\mathrm{diag}(d_i)+A\), \(d_i=\sum_j|A_{ij}|\), are positive semidefinite smooth covariances by \(2|xy|\le x^2+y^2\). Add independent smooth fields on the two sides so that the sums have the same covariance and identify the common law by conditional distributions. The resulting difference of the two fields is smooth. Subtracting \(H\) gives the field of \(D\) as \(X_\infty+W\), with no independence assumed for \(W\) and \(X\). The circle-average normalization and subcritical approximation \cite{DS,Shamov} give \(w_b=\exp(bW+b^2c_k/2)\), where \(c_k\) is the constant part of the circle-average variance of \(X_\infty\). The continuous-shift formula follows by multiplying approximating measures by the locally uniformly convergent factors \(e^{bW_r}\).
+
+Let \(\delta(x)=\dist(x,\partial D)\). On \(\{\delta\ge n^{-A}/4\}\) the weights \(w_b,w_b^{-1},|\nabla w_b|\) are bounded by powers of \(n\), almost surely eventually. In fact the harmonic variance is at most \(C+\log^+(1/\delta)\) by the conformal-radius comparison. Cover the region by polynomially many disks of radius comparable to \(n^{-A}\) and bound harmonic suprema and scaled gradients by the mean absolute value on larger interior disks. Gaussian tails and a union bound give \(\sup|W|=O_A(\log n)\) and a polynomial gradient bound. For any \(D_0>0\), by increasing \(A\) one has
+\begin{equation}\label{eq:boundary}
+ P_b\{\delta<4n^{-A}\}\le n^{-D_0}
+\end{equation}
+almost surely eventually: the expectation of the unnormalized mass is \(O(n^{-Ab^2/2})\), since \(\E\mu_b(dx)=r_D(x)^{b^2/2}dx\) and \(r_D(x)\le4\delta(x)\). Apply Markov with spare powers, Borel--Cantelli, and the positive normalization.
+
+In what follows, an exceptional mass of arbitrary polynomial order means at most \(n^{-D_0}\) almost surely eventually, for prescribed \(D_0>0\), on increasing the constants. The tilted Gaussian law and the preceding boundary estimate show that outside such an exceptional mass,
+\begin{equation}\label{eq:root}
+ |S_j-S_i-d_b(j-i)|\le C\sqrt{(j-i)\log(n+2)}
+ \quad(0\le i\le j\le C_*n).
+\end{equation}
+For all \(j\ge n,i=n\) the bound with \(\log(j+2)\) holds by a summable tail bound. First bound the \(M\)-mass by Gaussian tails, Markov and Borel--Cantelli, then use \eqref{eq:boundary} and the polynomial interior weights. With \(L=\lceil8\log n\rceil\), the same argument gives
+\begin{equation}\label{eq:osc}
+ \sup_{|z-x|\le2e^{-j}}|X_{j+L}(z)-X_j(x)|\le C\log n
+ \quad(0\le j\le n-L).
+\end{equation}
+The coarse scaled difference has bounded tilted mean and bounded Gaussian oscillation; the fine part has tilted mean \(O(L)\), point variance \(L\), and bounded Gaussian oscillation on each of \(O(e^{2L})\) fine cells. Finally the almost-sure eventual bounds \(\|X_j\|_\infty=O(j)\), \(\|\nabla X_j\|_\infty=O(je^j)\) follow from Gaussian tails on the \(O(e^{2j})\) scale-\(j\) cells.
+
+\section{Uniform strip bounds and the rooted Brownian path}
+Write \(T_n(x,\omega)=\{y:|\pi_\omega(y-x)|<e^{-n}\}\). Width conventions at a fixed scale differ only by absolute constants in the estimates; closed and half-open strips may be included by using a slightly wider open strip. We first show a strip upper bound using a barrier. For \(a\) a nonnegative integer and \(n\in\mathbb N\cup\{\infty\}\), impose for every integer \(j\ge1\)
+\begin{equation}\label{eq:barrier}
+ S_j\le a-8\log(1+j)+(j-n)_+/2.
+\end{equation}
+On the resulting set \(G_{n,a}\), each strip of half-width \(e^{-n}\) has \(M\)-mass at most \(C_X(1+a)e^a e^{-n}\); at \(n=\infty\) its projected measure is bounded by \(C_X(1+a)e^a\) times Lebesgue measure.
+
+Here is the proof, including the passage from finite stages. At time \(j\), multiply \(\rho_j\) by a smooth nonnegative spatial cutoff equal to one on the box and by the product of smooth barriers up to \(j\) (one on the allowable half-line and zero after an additive enlargement of two). Let \(F_j\) be its integral over the line for \(j\le n\), or over the strip divided by \(2e^{-n}\) for \(j>n\); begin the latter at \(n\) by averaging the line integrals. With the same spatial integral applied to the previous stage, write \(F\) for its value. Tile space at side \(e^{-j}\), splitting into finitely many colors separated at distance exceeding \(e^{1-j}\). Given \(\F_{j-1}\), each color consists of independent contributions. Their total conditional expectation is at most \(F\) by the decreasing barriers. Each individual contribution is bounded by
+\[
+ d_j=C e^a(1+j)^{-8}e^{-(j-n)_+/2}.
+\]
+This uses \(\rho_j=e^{j+S_j}\) and the line length or strip-area bound in a square. The conditional variance sum is at most \(d_j F\). Bernstein at failure probability \(Ce^{-u}\) gives \(F_j\le F+C(\sqrt{u d_jF}+u d_j)\). Take grids of spacing \(e^{-Kj}\) in direction and displacement, of total size \(O(e^{2Kj})\), and union with \(n<j\) and \(a\ge0\), using \(u=C'(1+j+a)\). The integrals have eventually an exponential Lipschitz bound in \(j\), independent of \(n,a\), by the field supremum and gradient bounds and differentiating the product of barrier cutoffs. Choosing \(K\) sufficiently large first permits interpolation with error \(O(e^{-j})\) in square roots. Hence
+\[
+ \sqrt{F_j}\le\sqrt{F}+C\sqrt{u d_j}+O(e^{-j}),
+\]
+and the sum of increments gives the stated bound. To pass to the limit, apply \eqref{eq:moment} to the barrier product at \(j\) times each of a countable dense set of continuous space tests. Their integrals against \(\rho_jdx\) and \(M\) agree in the limit. The latter dominate the restriction to \(G_{n,a}\). Therefore every weak subsequential limit of the cut-off densities dominates the desired restriction. Use open strips for finite \(n\), and nonnegative continuous projected tests for \(n=\infty\). This proves the claim without interchanging a random survival set and weak convergence.
+
+We next record the lower estimate at \(b=g\). At unit scale, in a tube of half-width \(ce^{-m}\) around a line segment of length bounded above and below, with probability \(\ge c_1(1+m)^{-4}\) the \(M\)-mass of the tube is at least \(c_2 e^{-m}(m+2)^{-C}\). To prove it, take \(\asymp e^m\) points separated by \(3e^{-m}\) on the central segment. A point \(z\) is successful if it obeys
+\[
+ X_t(z)-gt\le 1\ (0\le t\le m),\qquad -1\le X_m(z)-gm\le0,
+\]
+if the scale-\(m\) oscillation on a ball of radius \(c'e^{-m}\) around it is at most \(C\sqrt{\log(m+2)}\), and if the scaled fine mass of the ball is at least a fixed positive constant. A \(g\)-tilt and the reflection principle give probability \(\asymp (1+m)^{-3/2}\) for the first two conditions in the tilted law, hence \(\asymp e^{-m}(1+m)^{-3/2}\) before the tilt. Under the tilt the oscillation has a bounded mean and a uniform Gaussian tail, so a sufficiently large \(C\) retains that order. The independent fine mass criterion costs only a positive constant. On success, the scaled volume \(e^{-2m}\) times the coarse density \(e^{m-O(\sqrt{\log(m+2)})}\) gives the claimed mass.
+
+For two candidates at distance \(d\) set \(\ell=\log^+(1/d)<m\). Use independent increments after \(\ell\), exponential Markov for the two endpoint lower bounds, and retain the barrier for one of the paths at \(\ell\). The joint probability is at most
+\[
+ C e^{-2m-2\ell}\E[\ind_{\{Y\le g\ell+1\}}e^{g(X+Y)}]
+ \le C e^{-2m+\ell},\qquad X=X_\ell(z),\ Y=X_\ell(z').
+\]
+For the second inequality, if \(c_*=\E XY\), the tilt has prefactor \(e^{2\ell+2c_*}\) and shifts \(Y\) by \(g(\ell+c_*)\); the remaining Gaussian lower-tail factor is at most \(C e^{-c_*^2/\ell}\) for \(c_*\ge0\), so \(2\ell+2c_*-c_*^2/\ell\le3\ell\). For \(c_*<0\) the untruncated prefactor suffices, and \(\ell=0\) is immediate. Each distance level has \(O(e^{2m-\lfloor\ell\rfloor})\) pairs, so the number of successes has second moment \(O(1+m)\) and expectation \(\gtrsim (1+m)^{-3/2}\). Cauchy--Schwarz yields the claimed success probability. Bounded \(m\) is covered by a fixed positive-probability fine-mass event.
+
+Amplify as follows. For \(j_0=\lceil(A+3)\log n\rceil\le j\le n-L\), put a segment of length \(e^{-j}\) through \(x\) along the strip. Use a \(ce^{-n}\)-net of centers and angles, and pack \(\asymp e^L\) small disjoint segments at separation \(4e^{-(j+L)}\), each of length a fixed small multiple of \(e^{-(j+L)}\). Their tubes of width \(c'e^{-n}\) lie inside the original strip and \(B(x,2e^{-j})\) even after net interpolation. Beyond \(j+L\) the fields of the tubes are independent. The preceding small success bound with \(m=n-j-L\) gives total failure at most \(\exp(-c n^4)\); this is summable after multiplying by the \(e^{O(n)}\) net size and number of \(j\)'s. For a root with \(\delta(x)\ge4n^{-A}\), use \eqref{eq:osc}, and the polynomial lower bound for \(w_g\) in the tubes. The term from the successful tube, after multiplication by \(e^n\), has logarithm at least \(S_j-O(\log n)\). In fact its mass is bounded below by \(e^{-2(j+L)}e^{-m}\rho_j(x)n^{-C}\), up to the controlled weight. The discarded \(O(\log n)\) stages near the endpoints change the maximum by \(O(\log n)\) by \eqref{eq:root}.
+
+At the same parameter \(b=g\), we consequently have the comparison
+\begin{equation}\label{eq:compare}
+ Z_n(x,\omega):=\log[e^nP_g(T_n(x,\omega))]
+     =R_n(x)+O(\log n)
+\end{equation}
+outside \(P_g\)-mass of arbitrary polynomial order, uniformly in direction. Only the upper bound remains. For roots satisfying \eqref{eq:root}, the supremum of \(S_j-(j-n)_+/2+8\log(1+j)\) is at most \(R_n+C\log n\), by absorbing \(\sqrt{(j-n)\log(j+2)}\) into the negative linear term past \(n\). On good roots in the interior with \(q\le R_n<q+1\), let \(\lambda_q\) be the restricted \(P_g\)-measure. The barrier bound with \(a=q+\lceil C\log n\rceil+2\) and the polynomial weight bound give
+\begin{equation}\label{eq:layers}
+ e^n\lambda_q(T)\le n^C e^q .
+\end{equation}
+There are \(O(n)\) such layers by the field supremum bound. Fubini gives \(\int e^{Z_n(x,\omega)}\,d\lambda_q(x)=\int e^n\lambda_q(T_n(y,\omega))\,dP_g(y)\le n^C e^q\); Markov and summing the layers prove the upper estimate. For an interval \(I(v)\) of a grid containing \(v\), \(I(v)\subset B(v,r)\), and the latter meets at most three grid intervals. Summing over the grid gives, for every \(u>0\),
+\begin{equation}\label{eq:grid}
+ \nu_{g,\omega}\!\left\{v:\frac{\nu_{g,\omega}(B(v,r))}{\nu_{g,\omega}(I(v))}>e^u\right\}
+ \le 3e^{-u}.
+\end{equation}
+This transfers \eqref{eq:compare} to logarithmic grid mass uniformly over grid origins.
+
+We need a quenched, not just a rooted-averaged, Brownian approximation. For fixed \(b\), let \(Y_n(i/n)=(X_i-bi)/\sqrt n\), with linear interpolation. Under \(P_b\), almost surely the joint law of \((x,Y_n)\) converges to \(P_b(dx)\) times Wiener measure. To prove it, take \(l=\lceil C_0\log n\rceil\) and discard scales before \(l\), replacing \(Y_n\) by the interpolated centered increments \(V_n\) after \(l\), zero before. The error is \(O(\log n/\sqrt n)\) uniformly in space. For any bounded Lipschitz path test \(F\), let \(\overline F\) denote its expectation for the similarly interpolated centered Brownian increments. Given \(\F_l\), the integral of \((F(V_n)-\overline F)\rho_n\) over each square of side \(e^{-l}\) is centered, by one-point Gaussian tilting. In each of finitely many colors these integrals are independent; the same estimate holds with any deterministic bounded spatial cutoff. By \eqref{eq:box}, their summed \(p\)-moment is \(O(e^{-\eta l})\). By \eqref{eq:moment} we can replace \(\rho_n dx\) by \(M\) for each test, with exponential error in \(n\).
+
+For dependent \(w_b\), take a deterministic continuous partition at mesh \(n^{-B}\) covering \(\{\delta\ge4n^{-A}\}\) with support in \(\{\delta>n^{-A}\}\). Apply the preceding estimates to each partition element before multiplying it by the random center value of \(w_b\); there are polynomially many elements, \(B\) is chosen large to control the spatial oscillation, and \(C_0\) is finally chosen large enough for Markov and Borel--Cantelli. Boundary mass is negligible by \eqref{eq:boundary}. Normalization gives the stated product weak limit by using countable determining sets of spatial and path tests. In detail, one can use Lipschitz approximations inside a countable base and its finite unions; this gives the open-set inequalities of Portmanteau and thus weak convergence. The Brownian interpolation converges in \(C[0,1]\). This argument does not treat the weight as independent of the scale field.
+
+\section{Annular contributions and critical joint convergence}
+We may rescale so the domain has diameter at most one. Define
+\(A_j(x)=\{y:e^{-j-1}<|y-x|\le e^{-j}\}\).
+For fixed \(b\in(0,2)\), any \(C_*>0\), and any prescribed \(D_1>0\), there is \(K\) such that almost surely eventually outside \(M\)-mass \(n^{-D_1}\), uniformly in direction, simultaneously for \(0\le j\le C_* n\),
+\begin{equation}\label{eq:annulus}
+ e^n M(A_j(x)\cap T_n(x,\omega))
+   \le n^K e^{S_j(x)}\min(1,e^{n-j}).
+\end{equation}
+Exceptional roots may depend on direction. The estimate holds with any fixed multiple of the strip width after changing constants.
+
+For the proof let \(l=j+\lceil L_1\log n\rceil\) and discard roots for which \(\rho_l>n^a e^{j+S_j}\), with \(a\) chosen after \(L_1\). The tilted Gaussian increment and Markov--Borel--Cantelli bound the discarded mass by \(n^{-D_1-2}\) after summing over \(j\). Tile into squares of side \(e^{-j}/100\) and color so centers of squares of the same color are separated by \(5e^{-j}\). For one color, let \(E\) be its squares and \(V\) the union of closed rings of inner radius \(e^{-j}/4\) and outer radius \(2e^{-j}\) about their centers. Then for \(x\in E\), \(A_j(x)\subset V\), while \(E,V\) are separated by \(ce^{-j}\). Fix the field up to \(l\) and all the later field on \(V\); the later field on \(E\) is unaffected. With \(\beta_j=\min(1,e^{n-j})\), let \(U\subset E\) be the remaining violation set for \eqref{eq:annulus}, with doubled half-width. This is a known Borel set under the conditioning. Conditional expectation and Fubini give
+\begin{align*}
+ \E[M(U)\mid \text{conditioning}]&=\int_U\rho_l(x)\,dx\\
+ &\le n^{a-K} e^{n+j}\beta_j^{-1}
+  \int_V M(dy)\!
+    \int_{\{|x-y|\le e^{-j},\,|\pi_\omega(x-y)|\le2e^{-n}\}}\! dx\\
+ &\le C n^{a-K} M(V).
+\end{align*}
+The inner area is at most \(Ce^{-j}\min(e^{-n},e^{-j})\), which exactly cancels the scale factors. Next split \(E\) into squares of side \(e^{-l}\), with a finite coloring for conditional independence, and truncate \(M(U\cap Q)\) above at \(h=n^{-D_1-6}\). When \(M(V)\le n\), the total conditional mean is at most \(n^{-D_1-4}\) for large \(K\), and the variance sum at most \(h\) times that mean. Bernstein bounds the conditional probability that the truncated sum exceeds \(n^{-D_1-2}\) by \(Ce^{-c n^4}\). Use a direction grid of mesh \(c'e^{-n}\), then interpolate by the doubled strip width. The union with all colors and \(j\)'s is summable, and \(M(V)\le n\) eventually for all of them. Finally \eqref{eq:box} gives
+\[
+ \PP\{\exists j,Q:M(Q)>h\}
+   \le C h^{-p}\sum_{j\le C_*n}e^{-\eta(j+\lceil L_1\log n\rceil)} .
+\]
+Choose \(L_1\) first so that this is summable. This removes the truncation without conditioning on its success, completing the proof.
+
+Now let \(b=g\). Initially the root is restricted to \(\delta\ge4n^{-A_1}\). The companion point can also be restricted to \(\delta\ge4n^{-A_2}\), choosing \(A_2\) after the constants for the root. For the grid experiment this follows from the companion marginal \(P_g\). For the centered experiment, and also for the grid, let \(I_x\) be the inverse image of the chosen interval. On good roots in layer \(q\) one has \(P_g(I_x)\ge e^{-n+q}n^{-C_2}\) by \eqref{eq:compare} and, for the grid, \eqref{eq:grid}. For any Borel \(F\), Fubini and \eqref{eq:layers} therefore give
+\[
+ \int_{\text{good roots}}\frac{P_g(F\cap I_x)}{P_g(I_x)}\,dP_g(x)
+ \le n^{C_1+C_2+2}P_g(F),
+\]
+where \(C_1\) is the strip bound exponent for \(\lambda_q\). This proves the claim by \eqref{eq:boundary}. Interior weights are bounded on the two regions by powers of \(n\) so \eqref{eq:annulus} transfers to these draws. The probability of distances \(\le e^{-C_*n}\) is negligible, by \eqref{eq:box} and the denominator lower bound, for \(C_*>3/\kappa\).
+
+Given a good root \(x\), the conditional probability that its companion is in annulus \(j\), with the restriction just described, is at most
+\begin{equation}\label{eq:gibbs}
+ n^C\exp\{S_j(x)-R_n(x)-(j-n)_+\}.
+\end{equation}
+For \(j>n\), \eqref{eq:root} implies \(S_j-(j-n)\le S_n+C'\log n-(j-n)/2\). It follows by summing \eqref{eq:gibbs} that, with probability tending to one uniformly in direction and grid origin,
+\[
+ j\le n+C''\log n,\qquad S_{j\wedge n}\ge R_n-C''\log n
+\]
+for sufficiently large \(C''\). The quenched path convergence at \(b=g\) proved above is exactly convergence of the interpolated \(S_i/\sqrt n\) to \(gB_t\). Brownian motion has a unique maximizing time almost surely: for each rational splitting time the maxima on the left and right, measured relative to the value there, are independent with continuous laws by time reversal, independent increments and reflection. A continuous path with a unique maximum has a strictly smaller maximum outside each fixed neighborhood of that time. Hence near-maximizers with vanishing value error converge to the maximizing time under path convergence. Formally apply Portmanteau to the closed sets of paths with two \(\varepsilon\)-separated points both within \(\zeta\) of their maximum, then take \(\zeta\downarrow0\). By \eqref{eq:compare} and \eqref{eq:grid}, the mass term converges to the maximum of the same path. For multiple points, apply this argument to each ordered pair. Both root maximizing times approximate the same pairwise scale, so all pairwise scales agree asymptotically, by connectivity of the complete graph on the sampled points. Finally
+\[
+ \PP(T_*\le u)=\PP(\sqrt u\,|N_1|\ge\sqrt{1-u}\,|N_2|)
+       =\frac2\pi\arcsin\sqrt u .
+\]
+Here \(N_1,N_2\) are independent standard normals by reflection and time reversal on the two parts, and the last identity is uniformity of the polar angle. This proves Theorem~\ref{th:critical}.
+
+\section{Disintegration and inversion}
+If the two points sampled above the same grid interval approach one another in probability, then the exact fiber measures are point masses. Indeed the conditional expectations of bounded continuous coordinate functions given the grid converge in \(L^2(P_b)\) to their conditional expectations given the projection. No nesting is required: continuous functions of the bounded projection coordinate are \(L^2\)-dense and uniformly approximated on cells. The conditional coordinate variance integrated over the projected measure equals one half the corresponding mean squared difference between the two sampled points. Thus if both variances tend to zero, the conditional measure is concentrated on its Borel conditional mean, giving a Borel inverse on a full-mass set. The critical theorem gives the required proximity, since \(\PP(T_*=0)=0\).
+
+For \(b>g\) put \(f_0=2-b^2/2<1\). The \(P_b\)-typical root is eventually contained in scale-\(n\) squares of side \(e^{-n}/4\) meeting \(\{X_n\ge(b-\epsilon)n\}\), for any \(\epsilon>0\), by the rooted strong law. After decreasing \(\epsilon\), for each \(\xi>0\) the number of such squares is at most \(e^{(f_0+\xi/2)n}\) almost surely eventually. Indeed the uniform within-square oscillation is \(O(\sqrt n)\) by a Gaussian tail and union bound; the Gaussian tail at each center and Markov--Borel--Cantelli then give the count. The sum of masses of these squares having mass below \(e^{-(f_0+\xi)n}\) is summable. It follows that \(P_b(B(x,e^{-n}))\ge e^{-(f_0+\xi)n}\) eventually at a typical root. Since the projected ball contains the image of the planar ball, the deterministic estimate \eqref{eq:grid}, valid for every projected probability measure, shows that grid mass is at least \(e^{-(f_0+2\xi)n}\) with probability tending to one, uniformly in direction. Restrict both points to a fixed interior compact, costing at most twice its complement mass by the marginals. To have distance \(\ge h>0\) one must lie in finitely many fixed annuli. On the compact \eqref{eq:annulus} bounds their strip mass by \(C_{h,X}n^K e^{-n}\) outside a negligible root mass. The ratio tends to zero when \(f_0+2\xi<1\). Exhaust \(D\) by compacts, and apply the conditional variance argument.
+
+For \(b<g\) let \(d=1-b^2/2>0\). For \(0<\alpha<d\) let \(E_l=\{S_j\le-\alpha j\text{ for all }j\ge l\}\). Its union has full mass by the rooted strong law. We detail the needed localized line bound. For any grid square \(Q\) of side \(e^{-q}\), the restriction of \(M\) to \(Q\) and \(\{S_j\le-\alpha j:j\ge q\}\) has projected density bounded in every direction by
+\begin{equation}\label{eq:local}
+ C_X(1+q)^3e^{-\alpha q}.
+\end{equation}
+Use a smooth cutoff on twice \(Q\), equal to one on \(Q\), and begin the smooth product of the stated barriers at \(q\). At time \(q\) the line integral is at most \(Ce^{-\alpha q}\) by the coarse barrier and line length. At every \(j>q\) each small square contributes at most \(Ce^{-\alpha j}\). The Bernstein square-root recurrence in the barrier proof applies with \(u=L'j\); its grids can also sum over \(q\le j\) and \(O(e^{2q})\) boxes, and the spatial cutoff derivative adds only \(O(e^q)\) to the interpolation bound. Choose the grid so the interpolation error is \(O(e^{-2j})\). Summing the increments via \(\sum_{j>q}\sqrt j e^{-\alpha j/2}\le C_\alpha\sqrt{1+q}e^{-\alpha q/2}\) yields \eqref{eq:local}. The finite-to-infinite passage again uses \eqref{eq:moment}. Summing over finitely many \(q=l\) boxes for each \(l\), taking compacts contained in \(D\), and then taking the union over \(l\) shows \(\nu_{b,\omega}\ll dv\) for every \(\omega\).
+
+Write \(f(v)=d\nu_{b,\omega}/dv\), positive and finite for \(\nu_{b,\omega}\)-almost every \(v\). On a fixed compact \(K_0\subset D\), \eqref{eq:local} shows
+\(P_{b,\omega,v}(Q\cap E_l\cap K_0)\le C_{K_0,X}(1+q)^3 e^{-\alpha q}/f(v)\)
+for \(q\ge l\). There are countably many such boxes; a ball of radius \(e^{-q}\) is covered by a bounded number of them. By the differentiation theorem for the conditional measure, at almost every point of \(E_l\cap K_0\) its restriction to that set has the same lower local dimension as the full conditional measure. Exhausting \(l,K_0\) and taking \(\alpha\uparrow d\) gives lower local dimension at least \(d\).
+
+For the other direction use the same typical-box count as above, now with \(f_0=1+d\). For any \(\xi>0\) one has at most \(e^{(1+d+\xi)n}\) boxes eventually covering a typical root. In any direction the integral over \(v\) of the number of these boxes meeting its fiber is at most \(Ce^{(d+\xi)n}\), by their projected lengths. At Lebesgue-almost every \(v\) the count is consequently at most \(e^{(d+2\xi)n}\) eventually, hence also at \(\nu_{b,\omega}\)-almost every \(v\). There the total conditional mass of boxes from the cover with mass below \(e^{-(d+3\xi)n}\) is at most \(e^{-\xi n}\). Borel--Cantelli inside the fiber and the eventual typical-box cover show upper local dimension at most \(d+3\xi\), and hence at most \(d\). This proves exact dimensionality. In particular the fiber measures are non-atomic and assign zero mass to any injective Borel set.
+
+Finally, at \(b=g\), the Brownian limit for the first root remains valid conditioned on \(x_1\in A\) for any fixed positive-mass Borel set \(A\) after the field is fixed. Indeed the product weak convergence proved above allows \(L^1(P_g)\) approximation of \(\ind_A\) by continuous spatial tests, since the first root always has marginal \(P_g\). The annulus and mass comparison failures are divided by at most the factor \(1/P_g(A)\). In the grid experiment \(x_2\in A\) with probability tending to one given \(x_1\in A\): since the exact inverse exists, \(\ind_A\) is measurable, up to completion, in the projection coordinate, so the same conditional variance argument applies to \(\ind_A\). A H\"older bound on \(A\) of exponent \(\alpha>0\) would then give \(|x_2-x_1|\le Cr^\alpha\) with probability tending to one in this conditioned experiment. For \(0<u<\min(\alpha,1)\) the arcsine limit instead gives strictly positive limiting probability to \(|x_2-x_1|\ge r^u\). This proves the last claim of Theorem~\ref{th:fiber}.
+
+\begin{thebibliography}{9}
+\bibitem{BGS} K. Bara\'nski, Y. Gutman and A. \'Spiewak, \emph{Regularity of almost-surely injective projections}, \href{https://arxiv.org/abs/2301.11918}{arXiv:2301.11918}.
+\bibitem{DS} B. Duplantier and S. Sheffield, \emph{Liouville quantum gravity and KPZ}, Invent. Math. 185 (2011), 333--393, \href{https://arxiv.org/abs/0808.1560}{arXiv:0808.1560}.
+\bibitem{FJ} K. Falconer and X. Jin, \emph{Exact dimensionality and projection properties of Gaussian multiplicative chaos measures}, Trans. Amer. Math. Soc. 372 (2019), 2921--2957, \href{https://arxiv.org/abs/1601.00556}{arXiv:1601.00556}.
+\bibitem{Initial} requirebuzz, \emph{All-direction projections of planar Liouville quantum gravity: Absolute continuity and the sharp H\"older exponent}, \href{https://hexagonmath.org/2612.07530v1}{Hexagon 2612.07530v1} (2026).
+\bibitem{Shamov} A. Shamov, \emph{On Gaussian multiplicative chaos}, J. Funct. Anal. 270 (2016), 3224--3261, \href{https://arxiv.org/abs/1407.4418}{arXiv:1407.4418}.
+\end{thebibliography}
+
+\noindent AI assistance was used.
+\end{document}
+

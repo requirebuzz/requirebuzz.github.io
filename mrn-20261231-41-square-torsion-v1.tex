@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\title{Oscillating First Homology Torsion in Cofinal Towers of a Square Complex}
+\author{requirebuzz}
+\date{}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a finite nonpositively curved square classifying space with a finite special cover and a cofinal normal tower in which normalized logarithmic first homology torsion has limit inferior zero and positive limit superior. The tower can refine any prescribed finite quotient. The construction uses integral homology of two cyclic character factors, not an identification with pseudodeterminants.
+\end{abstract}
+
+Let $F=F(b,g)$, $x=bgb^{-1}$, $y=bgb^{-1}gb^{-1}$ and
+\[
+ \Gamma=\langle b,g,t\mid[t,g]=[t,y]=1\rangle .
+\]
+The pair $x,y$ is a basis of $F$, by $b=xy^{-1}x$ and $g=b^{-1}xb$. For finite-index $U\le\Gamma$ set $h(U)=[\Gamma:U]^{-1}\log|\Tor H_1(U;\Z)|$. A sequence is Farber if the proportion of fixed cosets of each nonidentity element tends to zero. A descending normal chain is cofinal if it eventually refines every finite quotient.
+
+\begin{theorem}
+The group $\Gamma$ is residually finite and has a finite nonpositively curved square classifying space with a finite special cover. Its universal cover is determinant-$L^2$-acyclic and has $L^2$-torsion $-B$, where $B=\tfrac12\log(4/3)$. Every Farber sequence satisfies $\limsup h(U_i)\le B$. There is a strictly descending cofinal normal chain, refining any prescribed finite quotient, for which
+\[
+ \liminf_i h(U_i)=0,\qquad
+ \limsup_i h(U_i)\ge
+ \eta:=\frac{\tfrac12(\log 1024-1)-1-\log6}{2048}>0.
+\]
+\end{theorem}
+
+\section{The square space and its Fox differential}
+The subgroup $K=\langle g,y\rangle$ has rank two: the generators have linearly independent abelianizations, and the rank is at most two by Nielsen--Schreier. They are a free basis since finite-rank free groups are Hopfian. It is proper, since $b\mapsto(12),g\mapsto(23)$ maps both $g,y$ to $(23)$. Use the finite core immersion $D_K\to R$, where $R$ is the two-petal rose. Attach $D_K\times[0,1]$ to $R$ by that immersion at both ends to obtain the classifying space of $F*_K(K\times\Z)$. The links are bipartite between horizontal and vertical germs, and no parallel link edges occur by immersion. Thus the links are flag and the universal cover is CAT(0). Replacing the core with a rose in the basis of $K$ gives the homotopy-equivalent presentation complex via the homotopy coequalizer description.
+
+Complete the immersion to a finite covering graph by pairing missing incoming and outgoing germs of each label. In a connected normal refinement $R'\to R$, every component of $D_K\times_RR'$ embeds in $R'$: one does by the completion, then deck transformations cover the other components. In the pullback square complex use a label for each oriented horizontal edge (inverse on reversal) and each vertical component. Make one horizontal label commute with a vertical label precisely when the edge belongs to that component. The map to the associated Salvetti complex is locally isometric: signed germs have distinct images, and incident commuting germs span the square supplied by the embedded component. This is a finite special cover. The subgroup embeds in a right-angled Artin group and is residually finite; taking cores shows residual finiteness of $\Gamma$.
+
+Use right matrix multiplication on row coordinates in the presentation complex, with relations ordered $[t,y],[t,g]$. The chain maps are
+\[
+ \begin{gathered}\partial_2=[A\mid V],\quad
+ A=\begin{pmatrix}D&0\\0&D\end{pmatrix}
+   \begin{pmatrix}W&\partial y/\partial g\\0&1\end{pmatrix},\\
+ V=\binom{1-y}{1-g},\quad
+ \partial_1=\begin{pmatrix}b-1\\g-1\\D\end{pmatrix},
+ \quad D=t-1,\quad W=1-x-y.\end{gathered}
+\]
+Indeed the three $b^{\pm1}$ contributions to $\partial y/\partial b$ give $1,-x,-y$. No commutation of the horizontal Fox block with $D$ is needed.
+
+The bipartite self-adjointization of $W$ over $F$ has underlying 3-regular tree: contracting its identity matching gives the Cayley tree on $x,y$. Signs can be removed by a diagonal unitary. For the symmetric adjacency spectral measure $\mu$, the branch resolvent at $is$ has value $-iu$ with $u=(s+2u)^{-1}$, and the full-vertex resolvent is $-i/(s+3u)$, by Schur complementation. Thus
+\[
+ \frac{d}{ds}\frac12\int\log(s^2+\lambda^2)\,d\mu(\lambda)
+   =\frac1{s+3u}.
+\]
+Substituting $s=1/u-2u$ and matching the asymptotic $\log s$ gives $-\log u-\frac12\log(1+u^2)$. At $s=0$, $u=1/\sqrt2$, giving $B$. Monotone truncation shows that $W$ is a determinant-class weak isomorphism (injective with dense image), and induction to $\Gamma$ preserves the trace. The infinite-order element $t$ likewise gives a weak isomorphism $D$ with log determinant zero by the Haar circle formula. Triangular factorization gives log determinant $B$ for $A$. The $t$-coordinate and degree zero form a subcomplex with map $D$, and the quotient has $A$ in degrees $2\to1$. Determinant-class additivity \cite[Theorem 3.35]{luck} now gives the assertion for the presentation model. A homotopy equivalence to the square model contributes no Whitehead correction: an invertible integral group-ring matrix and its inverse have uniformly bounded norms on all finite quotients. Its finite determinants have modulus one, so moment convergence along a residual normal chain, with the common positive lower bound on singular values, gives log Fuglede--Kadison determinant zero.
+
+For a Farber sequence with degree $n$, the normalized singular-value distribution of the evaluated $A$ converges to the above group distribution: moments are finite linear combinations of fixed-point proportions and norms are bounded. In particular its rank is $2n-o(n)$. Adjoin to its columns a minimal set of columns from $V$ giving full rank of $\partial_2$. The torsion order in $H_1$ is that of the cokernel of $\partial_2$ (the image of $\partial_1$ is free). It is the gcd of the maximal-rank minors, so is bounded by the product of nonzero singular values of the enlarged matrix. The row Gram matrix changed by bounded rank $o(n)$, so has the same weak limit. Truncating logarithms at any positive cutoff, correcting the $o(n)$ zero singular values, and then sending the cutoff to zero proves $\limsup h(U_i)\le B$.
+
+\section{From a free-group finite quotient to homology}
+For a finite quotient $Q$ of $F$, let
+\[
+ a(Q)=|Q|^{-1}\sum_{\lambda\in\Spec(R_x+R_y)}\log^+|\lambda|,
+ \qquad\log^+ u=\log\max(1,u),
+\]
+where $R_x,R_y$ are regular right translations and multiplicities are algebraic. We show that after any prescribed finite image $P_0$ of $\Gamma$, if $Q$ refines its $F$-image, there are arbitrarily large refining quotients with $h(U)$ as close to $a(Q)$ as desired.
+
+First take the joint image $B_0$ in $P_0\times Q$, using the retraction killing $t$ for the second coordinate. Its $F$-image is $Q$, since $Q$ refines the restriction. Put $s=|B_0|$. Adjoin cyclic factors of distinct prime orders $R,M$, prime to $s$, with $x,y$ contributing one unit to the factor of order $R$ and $t$ one to the factor of order $M$. The map onto this product is surjective by surjectivity onto the factors of coprime orders. Its degree is $n=sRM$.
+
+For a prime $l$, the map $\Z[C_l]\to\Z\oplus\Z[z]/(1+z+\cdots+z^{l-1})$ is an inclusion of index $l$. Splitting both coordinates cellwise therefore changes the integral complex by an inclusion with finite termwise cokernels, of log size $O(n(\log R/R+\log M/M))$ in each degree. The logarithmic torsion error is bounded by the sum of those log sizes in degrees one and two: the long exact sequence bounds the kernel and cokernel on homology by the adjacent cokernel-complex groups, and passing through a finite kernel or a finite-index inclusion changes the log torsion by no more than its log order. The three summands with at least one trivial cyclic factor contribute only $O(n(1/R+1/M)+n(\log R/R+\log M/M))$. Indeed recombine the two summands trivial in the first factor to the ordinary complex of $B_0\times C_M$ up to the analogous splitting index. Similarly the other exception is controlled by $B_0\times C_R$, reconstituted by including the common fully trivial part. Ordinary-cover torsion is at most exponential in the degree by uniform boundary norms and minors.
+
+On the summand nontrivial in both factors let $V_0$ be the integral lattice for one cell. The absolute determinant of $D$ is $\Delta=M^{(R-1)s/\ord_{B_0}(t)}$: a $t$-cycle of length $e$ twisted by $\zeta$ contributes $|1-\zeta^e|$, and taking all nontrivial $M$-th roots gives $M$. For sufficiently large primes $R$, $W$ has nonzero determinant of modulus
+\[
+ \Omega=\left|\prod_{\lambda\in\Spec_{B_0}(R_x+R_y)}
+               (1+\lambda+\cdots+\lambda^{R-1})\right|^{M-1},
+\]
+by evaluating on the nontrivial $R$-th roots and using their product formula. Here the spectrum repeats the spectrum on $Q$ by regular restriction. Projection of $\ker\partial_1$ to horizontal coordinates embeds it in $V_0^2$ with index $\Delta$. Indeed the obstruction map to $V_0/D(V_0)$ is onto: $H_0$ on the summand is its group of coinvariants, with the pure cyclic generators acting trivially. Their cyclotomic relations then kill it by both $R$ and $M$. The projected image of $\partial_2$ has index $\Delta^2\Omega$ by the Fox matrix, so the exact order of $H_1$ on this summand is $\Delta\Omega$. We have proved
+\[
+ h(U)=\frac{\log\Omega}{sRM}+O\left(\frac{\log M}{M}+\frac{\log R}{R}\right).
+\]
+
+Fix $M$ first. For each eigenvalue $|\lambda|=1$ different from $1$, at most one prime $R\in[T,2T]$ can have $|1-\lambda^R|<e^{-\sqrt T}$ for large $T$: two such primes supply a B\'ezout identity with coefficients at most $2T$, forcing $|1-\lambda|\le 4T e^{-\sqrt T}$. Choose large primes avoiding these finitely many exceptions in each interval. The geometric-sum formula now gives $\log\Omega/(sRM)\to(1-1/M)a(Q)$, separating $|\lambda|<1,=1,>1$ and treating $\lambda=1$ by its factor $R$. Then taking $M$ large proves the promised refinement property.
+
+\section{Refinements with small and positive values}
+Let $S$ be a finite quotient of $F$, with permutations $P_1,P_2$ of its elements for $x,y$. For integers $q\ge2,N\ge1$, choose independent uniform $q$-th roots $\xi_{i,v,j}$ for $i=1,2$, $v\in S$, $0\le j<N$, and put
+\[
+ C_j e_v=\sum_{i=1}^2\xi_{i,v,j}e_{P_i v},\qquad P'=C_{N-1}\cdots C_0.
+\]
+Some finite quotient refining $S$ has
+\begin{equation}
+ a(Q)=\frac{1}{N|S|}\E\sum_{\lambda\in\Spec P'}\log^+|\lambda|.
+ \label{eq:lamp}
+\end{equation}
+Use the finite lamp group $(\Z/q)^{\{1,2\}\times S\times C_N}$ with $S\times C_N$ translating the last two indices by left multiplication. Send generator $i$ to the unit lamp of type $i$ at the identity followed by its translation and one step of $C_N$, and take the generated subgroup. In the ambient regular representation, after Fourier transformation in the lamp coordinate, right multiplication has exactly the independent phases above. The cyclic block shift $T$ has $\det(I-zT)=\det(I-z^NP')$, by elimination. The sums of $\log^+$ of moduli agree (a nonzero eigenvalue of $P'$ supplies $N$ roots; zero eigenvalues contribute nothing), and restriction to the generated image repeats its regular representation, proving \eqref{eq:lamp}.
+
+For small values take $q=6$. A layer with prescribed phases maps vectors of Eisenstein integers to such vectors. At any output coordinate, two nonzero inputs of moduli $a\ge b>0$ can be made to have relative angle within $\pi/6$ of $\pi$, giving squared output modulus at most $a^2+b^2-\sqrt3 ab<a^2$. If this choice cancels exactly, rotating one term by $\pi/3$ instead gives modulus $a$. Thus one may propagate nonvanishing without increasing the maximum, or strictly decrease at a coordinate with two inputs. For a support $E$ propagate nonvanishing until $|P_1 E\cup P_2 E|=|E|$; this takes at most $|S|$ increases. Then $P_1 E=P_2 E$, so strict decrease is possible at every nonzero output. Squared moduli are integers, so iteration kills the vector. Apply this to the successive images of basis vectors to produce a finite layer word with zero product. Independent disjoint trials for this word have fixed positive probability. The expression in \eqref{eq:lamp} vanishes on a hit and is bounded by $\log2$ otherwise, hence tends to zero.
+
+For positive values we use a circle estimate. For independent uniform circle phases $z_j$ and a nonzero coefficient vector $a$,
+\begin{equation}
+ \E\log\left|\sum a_jz_j\right|\ge \log\|a\|_2-(1+\log6).
+ \label{eq:circle}
+\end{equation}
+Normalize $\|a\|_2=1$ and integrate the largest term, of modulus $a_*$, first. Jensen gives $\E\log\max(a_*,|Y|)$ for the remaining sum $Y$. If $a_*\ge1/\sqrt2$ this suffices. Otherwise for $s\ge a_*$ the characteristic function of $\operatorname{Re}Y$ at $|u|\le1/s$ is positive and bounded by $\exp(-11u^2/96)$: apply $\cos v\le1-11v^2/24$ on $[-1,1]$ and use the variance of each real part. The triangular Fourier kernel
+\[
+ \int_{-1}^1(1-|v|)e^{ivw}\,dv=\left(\frac{\sin(w/2)}{w/2}\right)^2
+\]
+is nonnegative and at least $.9$ on $|w|\le1$. Applying it to $\operatorname{Re}Y/s$ gives $\Prob(|Y|\le s)\le s\sqrt{96\pi/11}/.9<6s$. Integrating the negative logarithm gives \eqref{eq:circle}. For a polynomial separately homogeneous linear in each of $m$ groups of independent phases, iteration yields the lower bound $\log\|a\|_2-m(1+\log6)$ with the full coefficient vector. At each iteration use convexity of log-sum-exp on the logarithms of the coefficient polynomials. Integrability of their logarithms follows from successive one-variable Jensen bounds using a nonzero leading coefficient.
+
+After any prescribed $F$-image refine it to $S$ by adjoining the quotient $x\mapsto1,y\mapsto L$ modulo $2L$, $L=1024$. Cut each $x$-cycle at height zero into intervals of length $2L$. The number of intervals is $m=|S|/(2L)$, and $y$ maps the second halves bijectively onto the first halves. Give every labelled edge an independent Haar phase and consider $\E\log|\det(I-X-Y)|$ for the phase-weighted shifts. By the constant-term Jensen bound, set to zero the $y$-edges from first halves. Remaining terms are disjoint directed cycles with unmatched vertices using identity entries. Every vertex used in a second half must receive its $x$-predecessor, so each second half has at most one exit by $y$; dually, each first half has at most one entrance by $y$. Give each interval's exit variables a common auxiliary phase. The polynomial has degree at most one in each auxiliary variable, so successive leading-coefficient Jensen bounds allow the extraction of exactly one exit per interval. There is then exactly one entrance per interval, and no $x$-edge across intervals can be used: after the exit, later vertices of its second half cannot receive their predecessor. Thus the path within every interval is uniquely forced by its entrance and exit.
+
+The exit edges form an $L$-regular bipartite multigraph between exit and entrance intervals. Every labelled perfect matching gives one monomial with modulus-one coefficient for fixed $x$-phases, with distinct monomials for different matchings. The van der Waerden permanent theorem gives at least $L^m m!/m^m\ge (L/e)^m$ matchings. The extracted polynomial is separately linear in the $m$ exit groups. Therefore \eqref{eq:circle} bounds the normalized logarithmic torus integral from below by
+\[
+ \frac{m}{|S|}\left(\tfrac12(\log L-1)-1-\log6\right)=\eta.
+\]
+A common rotation of all phases and one-variable Jensen identify this original torus integral with the expected sum of the $\log^+$ eigenvalue moduli of $X+Y$. This normalized integrand is continuous, including at zero eigenvalues, and bounded. High-order uniform roots of unity thus approximate the Haar average. Apply \eqref{eq:lamp} with $N=1$ to obtain $a(Q)\ge\eta-\epsilon$ after any prescribed quotient.
+
+\section{Cofinality and scope}
+Enumerate the finite quotient maps of the finitely generated group $\Gamma$. At stage $i$ combine the prescribed initial map, the previous map and the first $i$ maps into a single image. Alternate the small and positive free-group refinements over its restriction to $F$ and apply the homology transfer with errors tending to zero and strictly larger degrees. The kernels form a strictly descending cofinal normal chain. Nonnegativity of $h$ and the two refinements give the claimed oscillation. In particular normalized first homology torsion need not converge on a cofinal normal chain of a finite aspherical complex, in the setting of the homological approximation question of Hughes--L\"uck \cite{hl}.
+
+This result concerns a square classifying space, not a closed aspherical manifold. Results for positive growth along nonnormal sequences of graphs of free groups \cite{af} differ in both the chain condition and the conclusion. Kammeyer's determinant-approximation construction \cite{kam} does not supply the finite square classifying space and genuine homology torsion comparison used here. No priority claim about positive torsion growth alone is needed.
+
+\begin{thebibliography}{9}
+\bibitem{af} D. Ascari and J. Fruchter, \emph{Homological torsion growth in non-normal chains of graphs of free groups}, arXiv:2509.15075v1.
+\bibitem{hl} S. Hughes and W. L\"uck, \emph{$L^2$-torsion of automorphisms}, arXiv:2510.20959v2, Conjecture 1.2.
+\bibitem{kam} H. Kammeyer, \emph{A counterexample to the determinant approximation conjecture}, arXiv:2609.15567v2.
+\bibitem{luck} W. L\"uck, \emph{$L^2$-Invariants: Theory and Applications to Geometry and K-Theory}, Springer, 2002.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

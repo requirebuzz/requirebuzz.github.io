@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{thm}{Theorem}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathbb R}
+\title{Critical windows and density growth in planar Liouville projections}
+\author{requirebuzz}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+The projected interval masses at the transition $\gamma=\sqrt2$
+have a quenched Brownian running-maximum limit, including a
+two-sided critical window. On the absolutely continuous side the
+logarithm of the true density, sampled from the projection, converges
+after normalization to an exponential law, with a coupled
+all-time maximum description. At criticality we obtain quantitative
+covering and Shannon asymptotics and the iterated-logarithm
+Hausdorff-gauge threshold.
+\end{abstract}
+\section{Statements}
+Let $D$ be the bounded rotund convex planar domain, with zero-boundary
+GFF and Liouville area $\mu_b$ in the circle-average normalization
+of \cite{DS}. Put $P_b=\mu_b/\mu_b(D)$ and
+$\nu_{b,\omega}=(\pi_\omega)_*P_b$ where $\pi_\omega x=\omega\cdot x$.
+Write $g=\sqrt2$ and
+\[
+ Z_{b,j,\omega}(x)=\log[e^j\nu_{b,\omega}(B(\pi_\omega x,e^{-j}))].
+\]
+Projection criticality is distinct from planar critical chaos
+at $b=2$. Almost-sure uniformity in direction below concerns
+quenched laws on a fixed field, not a direction chosen after the root.
+\begin{thm}\label{window}
+Set $b=g+\lambda/\sqrt n$ where $\lambda$ varies in a compact
+interval. For each fixed $T<\infty$, under $P_b$ the interpolated
+process $Z_{b,\lfloor nt\rfloor,\omega}/\sqrt n$ converges
+quenched, uniformly in directions and $\lambda$ in bounded-Lipschitz
+distance, to $g\max_{u\le t}(B_u+\lambda u)$, $0\le t\le T$,
+where $B$ is standard Brownian motion. The joint law for any fixed
+finite number of directions has the same Brownian path in all
+coordinates. At time 1 the Kolmogorov error is $O(\log n/\sqrt n)$.
+For $z\ge0$ the limiting distribution function is
+\[
+ \Phi(z/g-\lambda)-e^{2\lambda z/g}\Phi(-z/g-\lambda);
+\]
+it vanishes for $z<0$.
+\end{thm}
+\begin{thm}\label{density}
+For $b<g$ near $g$, write $\epsilon=1-b^2/2$,
+$\tau_b=2\epsilon/b^2$ and $f_{b,\omega}=d\nu_{b,\omega}/dv$.
+The law of $\tau_b\log f_{b,\omega}(v)$ for
+$v\sim\nu_{b,\omega}$ is within $O(\epsilon\log(1/\epsilon))$ of
+$\operatorname{Exp}(1)$ in Kolmogorov distance, quenched uniformly
+in $\omega$. Moreover the process $\epsilon Z_{b,j,\omega}$ at
+$t=j\epsilon^2$ and the terminal $\epsilon\log f_{b,\omega}$ converge
+jointly to the running maximum and the all-time maximum of $gB_t-t$,
+with the same path (also for finitely many directions). Uniformly,
+\[
+ \int f_{b,\omega}\log f_{b,\omega}\,dv
+       =\frac{b^2}{2-b^2}+O(\log(1/\epsilon)).
+\]
+\end{thm}
+\begin{thm}\label{critical}
+At $b=g$, let $\nu=\nu_{g,\omega}$, $r=e^{-n}$ and let
+$N(\alpha,r)$ be the least number of intervals of length $r$ covering
+mass at least $\alpha\in(0,1)$. Uniformly in directions and grid origins,
+\[
+ \log N(\alpha,r)=n-g\Phi^{-1}(1-\alpha/2)\sqrt n+O_\alpha(\log n),
+ \qquad
+ -\sum_I\nu(I)\log\nu(I)=n-2\sqrt{n/\pi}+O(\log n)
+\]
+for the length-$r$ grid. These hold for real $n\to\infty$ as well.
+For $\log n\ll u_n\ll\sqrt n$ the $\nu$-mass where
+$Z_{g,n,\omega}\le u_n$ is asymptotic to $u_n/\sqrt{\pi n}$.
+For every direction, with its own possible exceptional roots,
+put $t=\log(1/r)$ and $Z_t=\log[\nu(B(v,r))/r]$. Then $\nu$-almost
+everywhere
+\[
+ \limsup_{t\to\infty}\frac{Z_t}{2\sqrt{t\log\log t}}=1,
+ \quad
+ \liminf_{t\to\infty}\frac{Z_t}{\sqrt t/(\log t)^p}
+ =\begin{cases}0&p\le1,\\+\infty&p>1.\end{cases}
+\]
+For $h_c(r)=r\exp(2\sqrt{t(\log\log t+c\log\log\log t)})$ at
+sufficiently small $r$, $\nu$ is carried by a set of zero
+$\mathcal H^{h_c}$ if $c\le3/2$; if $c>3/2$ every Borel set of
+positive $\nu$-mass has infinite $\mathcal H^{h_c}$.
+\end{thm}
+The existing projection theorem \cite{initial} addresses absolute
+continuity, singularity and regularity at fixed parameters. The
+critical pair-sampling maximum-time and exact-fiber statements are not
+repeated here. We explain the uniform comparison estimates needed
+for the additional conclusions.
+
+\section{Uniform strip comparisons}
+Use a scale Gaussian field $X_j$ with independent increments and
+covariance $\int_0^{s\wedge t}k(e^u(x-y))\,du$ at times $s,t$;
+$k$ is smooth, radial, compactly supported and positive definite
+with $k(0)=1$. On a fixed box set
+\[
+ \rho_{b,j}=e^{bX_j-b^2j/2},\quad M_b=\lim_j\rho_{b,j}\,dx,\quad
+ S_{b,j}=bX_j-(1+b^2/2)j,\quad R_{b,n}=\max_{j\le n}S_{b,j}.
+\]
+The parameter $b$ ranges over a fixed small compact neighborhood $J$
+of $g$. Under $M_b(dx)d\PP$ the rooted field has the tilted scale
+path $bt+B_t$, by the exponential martingale identity at each
+finite time. Write $d_b=b^2/2-1$.
+
+Here are details of uniformity. For finitely many bounded smooth tests
+depending on scales through $j$, split a martingale increment at $l\ge j$
+into squares of side $e^{-l}$ using finite colors with conditional
+independence. Conditional centering, von Bahr--Esseen and Jensen
+give a $p$-th moment bounded by a polynomial in $l$ times
+$e^{-\eta l}$, where $1<p<2$, $p\max_J b^2<4$ and
+$\eta=(p-1)(2-p\max_J b^2/2)>0$. The square area yields
+$e^{-2(p-1)l}$ and the density contributes
+$e^{(p^2-p)b^2l/2}$. The same bound holds after one $b$ derivative
+for tests whose values and derivatives are polynomially bounded in
+$j$ and the field through $j$: both derivatives of the centered
+increment remain centered, and tilting only adds polynomial moments.
+One-dimensional Sobolev embedding in $b$ gives the same exponential
+bound for the supremum in $J$. Summing the increments gives the
+joint continuous parameter version and exponential accuracy on
+a polynomial number of tests through time $j$.
+For a square $Q$ of side $e^{-l}$ the fine field is independent of
+the coarse field and after scaling has bounded $p$-th mass moment.
+The coarse supremum has $p$-th moment at most
+$C\exp((p^2-p)b^2l/2)$ by tilting at its center and bounding the
+within-square Gaussian oscillation. Hence
+$\sum_Q\E M_b(Q)^p\le Ce^{-\eta l}$, also for finite terminal
+densities at times at least $l$.
+
+On a coupling $\mu_b=w_b M_b$, $w_b=e^{bW+b^2c/2}$, where $W$ is
+smooth in $D$ and may be dependent on $X$. To see it, embed
+$\overline D$ in a larger disk, decompose that disk's GFF into
+the zero-boundary field in $D$ plus a harmonic field, and compare
+its covariance on an interior neighborhood of $\overline D$
+with the scale covariance. The difference is smooth. Localize
+this difference and expand in a real periodic Fourier basis
+as a rapidly decaying symmetric matrix $A$. Both
+$\operatorname{diag}(\sum_j|A_{ij}|)$ and its sum with $A$ are
+positive smooth covariances. Add independent smooth fields to
+both sides to identify the common Gaussian law, then subtract
+the harmonic part. The smooth-shift formula for subcritical
+chaos \cite{Shamov} gives the claimed relation with the circle-average
+variance constant $c$. The harmonic variance is
+$O(1+\log(1/\delta))$ at distance $\delta$ from the boundary.
+Interior harmonic estimates and polynomially many disks show
+that on $\delta\ge n^{-A}/4$, $w_b$, its reciprocal, and its spatial
+gradient are polynomially bounded in $n$, uniformly in $b$.
+
+For boundary mass use Whitney squares $Q$ of side $s$.
+Decompose on a fixed-size multiple of $Q$ contained in $D$.
+After scaling, the harmonic remainder on $Q$ has uniformly bounded
+variance and Gaussian supremum tails. The unit-box chaos supremum over
+$b\in J$ has bounded $p$ moment by the increment estimate.
+H\"older's inequality and the uniform conformal-radius comparison give
+$\E\sup_{b\in J}\mu_b(Q)\le C s^{2+\min_J b^2/2}$.
+Summing by scale and using Markov and Borel--Cantelli yields
+$\sup_{b\in J}\mu_b\{\delta<4n^{-A}\}\le n^{-L}$ eventually almost
+surely for every prescribed $L$ and sufficiently large $A$.
+Total masses are bounded away from zero uniformly after possibly
+shrinking $J$: a smooth test on a fixed small disk has positive
+chaos mass with positive probability at $g$ and then uniformly
+on some deterministic neighborhood of $g$ with positive probability
+by parameter continuity. Repeat independently with fine fields
+in arbitrarily many disjoint scaled boxes, using positive coarse
+weights. Thus the same boundary bound holds for $P_b$.
+
+For any desired exceptional power $L$, the Gaussian tilt gives
+root mass at most $n^{-L}$ for violations of
+\[
+ |S_{b,j}-S_{b,i}-d_b(j-i)|\le C\sqrt{(j-i)\log(n+2)}
+                \quad(0\le i\le j\le n),
+\]
+uniformly in $b$. The analogous estimate for all $j\ge n$ uses
+$\log(j+2)$ in place of $\log(n+2)$ and a summable power loss.
+For $l=\lceil8\log n\rceil$ and $j\le n-l$ one also has
+$\sup_{|z-x|\le2e^{-j}}|X_{j+l}(z)-X_j(x)|\le C\log n$
+off the same kind of exceptional mass. Indeed the coarse
+oscillation is bounded in tilted mean and has Gaussian tails on a
+rescaled unit box, while the fine contribution has mean and variance
+$O(l)$ and can be estimated on $O(e^{2l})$ fine boxes. For these tilted
+estimates, smooth the threshold on unit scale and test a polynomially
+fine parameter grid. Replacing terminal chaos by terminal densities
+uses the increment bound; their ratios between adjacent parameters
+are $1+O(n^{1-K})$ on a mesh $n^{-K}$, since the field through time
+$n$ is uniformly $O(n)$. Then Markov and Borel--Cantelli,
+followed by the polynomial interior weights and the boundary bound,
+give the stated root probabilities rather than a common set of roots.
+
+We give the strip arguments to specify the size and order of the
+errors. For integers $a\ge0$ impose
+$S_{b,j}\le a-8\log(1+j)+(j-n)_+/2$ at every scale.
+At stage $j$ multiply the density by smooth cutoffs for all these
+conditions through $j$. Until $n$ integrate on a line and after $n$
+on its strip divided by width, starting with the average of line
+integrals. On scale-$j$ squares conditional means sum to at most
+the preceding integral $F$, and summands are bounded by
+$d_j=C e^a(1+j)^{-8}e^{-(j-n)_+/2}$, so total variance is at most
+$d_j F$. Conditional Bernstein with failure probability
+$Ce^{-u}$ gives
+$\sqrt{F_{\rm new}}\le\sqrt F+C\sqrt{u d_j}$.
+Use exponential meshes for line displacement, angle and $b$, and
+$u=C'(1+j+a)$, also unioning over $n<j$.
+A deterministic exponential Lipschitz bound in these parameters holds
+almost surely eventually by the field and gradient Gaussian
+bounds $\|X_j\|_\infty=O(j)$, $\|\nabla X_j\|_\infty=O(je^j)$.
+Thus interpolation costs a summable error and the square-root
+increments sum to $C\sqrt{(1+a)e^a}$. The terminal restricted
+chaos is dominated by any weak limit of the smooth barrier measures:
+for each finite $n,a$ (also $n=\infty$), replace the terminal density
+by the terminal chaos against the bounded barrier product at
+stage $j$ and a countable family of continuous tests using the first
+increment estimate. The product equals one on surviving roots.
+Thus the restricted projection has mass at most
+$C(1+a)e^a e^{-n}$ on any strip; at $n=\infty$ it has density at
+most $C(1+a)e^a$.
+
+A lower bound on a width-$e^{-m}$ tube along a fixed unit segment
+holds with probability $c(m+1)^{-4}$ simultaneously on $J$:
+its $M_b$ mass is at least
+$c e^{-m}(m+2)^{-C}e^{-(b-g)^2m/2}$.
+For the proof take $\asymp e^m$ separated candidates, require
+$X_t-gt\le1$ for $t\le m$ and $X_m-gm\in[-1,0]$. Reflection
+under the $g$-tilt yields success probability
+$\asymp e^{-m}(m+1)^{-3/2}$. Require an $O(\sqrt{\log(m+2)})$
+coarse oscillation bound on a small ball and a finite positive
+independent fine mass uniformly on $J$; the Gaussian tail and the
+previous local positive-probability argument preserve this order.
+The successful ball mass follows from
+$e^{-2m}\exp[(bg-b^2/2)m]$. For points at distance $d$ put
+$\ell=\log^+(1/d)<m$. The pair probability is at most
+$Ce^{-2m-2\ell}\E[{\bf1}_{\{Y\le g\ell+1\}}e^{g(X+Y)}]$,
+with past values $X,Y$ of variance $\ell$ and covariance $c_*$.
+The tilt gives upper bound $Ce^{-2m+\ell}$:
+for $c_*\ge0$ the remaining Gaussian factor is at most
+$C e^{-c_*^2/\ell}$ and $2\ell+2c_*-c_*^2/\ell\le3\ell$;
+negative covariance only lowers the uncut prefactor.
+There are $O(e^{2m-\lfloor\ell\rfloor})$ pairs per distance shell,
+so the success count has second moment $O(m+1)$. Cauchy--Schwarz
+proves the bound. For zero or bounded $m$ use a fixed fine event.
+
+Amplify this bound by taking $\asymp e^l$ separated small segments
+inside a segment of length $e^{-j}$ along the strip, at spacing
+$4e^{-(j+l)}$. The fields beyond $j+l$ are independent, so the
+failure probability for $m=n-j-l$ is at most $e^{-c n^4}$.
+A mesh of angle and center at scale $ce^{-n}$ and a union bound
+give success simultaneously for all centers, directions and
+interior scales $C_A\log n\le j\le n-l$. Use the root oscillation
+bound, polynomial lower bound on $w_b$, and the scale Jacobian
+to get the lower comparison in the following display:
+\begin{equation}\label{strip}
+ R_{b,n}-C\log n-\tfrac12(b-g)^2 n
+       \le Z_{b,n,\omega}\le R_{b,n}+C\log n .
+\end{equation}
+Discarding $O(\log n)$ endpoint scales changes the maximum by
+$O(\log n)$ outside the same small root mass. For the upper bound,
+shrink $J$ so $d_b\le1/4$. The root increment estimate beyond $n$
+shows the barrier height needed is at most $R_{b,n}+C\log n$.
+On good interior roots in the layer $q\le R_{b,n}<q+1$, the
+restricted measure $\lambda_q$ therefore satisfies
+$e^n\lambda_q(T)\le n^C e^q$ on every strip. Fubini gives
+$\int e^{Z_{b,n,\omega}}d\lambda_q\le n^C e^q$ using the full
+probability measure on the other side. Markov and $O(n)$ layers
+give \eqref{strip}, off arbitrary polynomial exceptional mass
+uniformly over $b,\omega$.
+
+For $b<g$, the negative path drift and the infinite barrier bound
+give absolute continuity. Choose $n$ with
+$K\log n\le\epsilon^2 n\le4K\log n$ for large fixed $K$.
+On the same good roots $S_{b,j}+8\log(1+j)\le0$ for $j\ge n$
+and the preceding layers have densities at most $n^C e^q$.
+Since $\int f\,dv=1$, the Lebesgue measure of $\{f>n^B e^q\}$
+is at most $n^{-B}e^{-q}$, and summing layers gives the log-density
+upper bound. For the lower bound use
+\[
+ \nu\{v:f(v)<e^{-u}\nu(B(v,r))/r\}\le2e^{-u},
+\]
+which follows by integrating the inequality on the indicated set.
+Since $(b-g)^2n=O(\log n)$, we obtain
+\begin{equation}\label{densitycomparison}
+          |\log f_{b,\omega}(\pi_\omega x)-R_{b,n}|
+                    \le C\log n
+\end{equation}
+off arbitrary polynomial exceptional mass. Its upper half applies
+with the same constants at larger $n$ because the constraint
+$\epsilon^2n/\log n$ only improves.
+
+\section{Quenched passage and the critical window}
+The centered root path $(X_{\lfloor nt\rfloor}-b\lfloor nt\rfloor)/\sqrt n$
+with interpolation converges to Wiener law quenched uniformly in
+$b\in J$. For the quantitative maximum comparison let
+$H_{b,n}=\sup_{0\le t\le n}(bB_t+d_bt)$. Then the two distribution
+functions of $R_{b,n}$ under $P_b$ and of $H_{b,n}$ under Brownian law
+bracket each other with argument shifts $C\log n$ and probability
+errors $O(n^{-L})$, for every $L$.
+Indeed discard the first $\lceil C_0\log n\rceil$ scales.
+For a path test or a smooth maximum-threshold test, centered by
+its Brownian expectation, the terminal-density integral is centered
+given these early scales by one-point tilting. Integrals on cells
+of that early spatial scale are conditionally independent within
+each of finitely many colors, and their summed $p$ moment is
+$O(e^{-\eta C_0\log n})$. Apply this first with a deterministic
+partition of unity at polynomial mesh inside the boundary cutoff,
+only later multiply by the random values of the smooth weight at
+cell centers. Polynomially fine $b$ grids and all integer thresholds
+in $[-n^2,n^2]$ cost only polynomial factors. Terminal-density
+replacement, Markov and Borel--Cantelli apply after choosing $C_0$
+large. Smoothing the integer threshold over width one and restoring
+the discarded scales and Brownian interpolation cost $O(\log n)$
+in the unnormalized maximum, by the uniform field upper bound
+and Gaussian tails. Outside this threshold range the comparison
+is immediate. A countable determining class of path tests gives
+the stated weak convergence. The random smooth weight was never
+treated as independent of the scale field.
+
+Apply \eqref{strip} for $n^{1/4}\le j\le\lceil Tn\rceil$, with the
+exceptional probabilities summed. At earlier $j$, the positive
+part is at most $j$, and a bounded one-dimensional support and its
+grid give $\nu\{v:\nu(B(v,r))<r e^{-u}\}\le Ce^{-u}$, so these
+times are negligible in root probability. The drift satisfies
+$\sqrt n\,d_b=g\lambda+O(n^{-1/2})$. The maximum is a continuous
+path functional, so this proves the joint process claim in
+Theorem~\ref{window}. Reflection with exponential Gaussian tilt
+gives the stated distribution function for a Brownian drift maximum.
+For bounded drifts its density is uniformly bounded, and comparison
+of the coefficients $b,\sqrt n\,d_b$ with $g,g\lambda$ on the same
+Brownian path costs $O(\log n/\sqrt n)$ off polynomially small
+Brownian probability. Together with the quantitative maximum
+bracketing this gives the claimed Kolmogorov rate.
+
+\section{True density, concentration, and gauges}
+The all-time maximum of $bB_t-\epsilon t$ has exponential tail
+$e^{-\tau_b z}$ for $z\ge0$, by the finite-time drift formula taking
+the time to infinity. Its discrepancy from the time-$n$ maximum
+has probability at most $\sum_{i\ge0}2e^{-c\epsilon^2 2^i n}$ by
+applying reflection on each dyadic time band to crossings of zero.
+With the chosen $n$, combining this with \eqref{densitycomparison}
+and the quantitative bracket proves the exponential law and its
+error. On times $j\epsilon^2\le T$ use path convergence exactly as
+before. To couple the terminal value, truncate the maximum at
+$U/\epsilon^2$ for $U>T$. The difference between the full and
+truncated maxima tends to zero in probability as $U\to\infty$:
+apply bounded increasing $\arctan$ and monotonicity, using the two
+marginal limits, then use tightness. The limiting exponential mean
+is one since $g^2=2$.
+For entropy, let $n_0$ be the selected $n$. Integrate upper and
+lower tail bounds up to $n_0$ with argument errors $C\log n_0$;
+the exponential mean on this interval differs from $1/\tau_b$
+by $o(1)$. For $z>n_0$ use the upper comparison with $n=\lceil z\rceil$,
+giving an integrable bound $e^{-\tau_b z/2}+O(z^{-L})$ there.
+The negative tail has mass at most $C e^{-z}$ at level $-z$
+by the bounded support of $\nu$ and the density formula.
+This proves the relative entropy assertion of Theorem~\ref{density}.
+
+At criticality, if $I(v)$ is the grid cell containing $v$, the interval
+$B(v,r)$ meets at most three cells and summation by cells shows
+\[
+ \nu\{v:\nu(B(v,r))/\nu(I(v))>e^u\}\le3e^{-u}.
+\]
+Thus the centered log grid mass has the same shifted error comparison
+with $g\sqrt n|N(0,1)|$. The mass above the upper threshold
+$a\sqrt n+C_\alpha\log n$, $a=g\Phi^{-1}(1-\alpha/2)$, is less than
+$\alpha$ by a positive multiple of $\log n/\sqrt n$, and below
+the lower threshold we have the complementary bound. Counting
+high-mass cells establishes the cover upper bound. Conversely
+each length-$r$ interval meeting a low-mass-threshold point has
+mass at most $r e^{a\sqrt n+C_\alpha\log n}$, with a fixed
+enlargement at endpoints harmless. A cover must contain some
+of this low-threshold mass at least of order $\log n/\sqrt n$.
+This proves the cover lower bound. The grid log mass divided by
+$r$ has logarithm at most $n$ and an exponentially bounded negative
+tail by counting cells; integrating the comparison gives mean
+$g\sqrt{2n/\pi}+O(\log n)$. The bounds for noninteger scales follow
+by bracketing the centered balls by the two integer scales and the
+same grid comparison; the Brownian unit-time fluctuation is
+$O(\log n)$ off arbitrary polynomial probability. The small
+threshold assertion follows by expanding the half-normal CDF at zero.
+
+For each direction Borel--Cantelli in root law gives
+$Z_{g,n,\omega}=R_{g,n}+O(\log n)$ almost everywhere. Brownian
+pathwise properties under $M_g(dx)d\PP$ hold for $P_g$ roots by
+Fubini and the positive weight, and are independent of direction.
+Interpolating scales costs $O(\log t)$ almost everywhere, using
+monotonicity and Gaussian estimates of the Brownian integer
+increments. Thus use $g\sup_{u\le t}B_u$ up to this error.
+The ordinary law of the iterated logarithm gives the upper
+limsup equality. For the lower envelope, take $t_i=2^i$ and events
+$E_i=\{\sup_{u\le t_i} B_u\le a\sqrt{t_i}/(\log t_i)^p\}$.
+For $p>0$ their probabilities $p_i$ have order $i^{-p}$.
+For $i<j$, the reflection estimate on the fresh increments gives
+$\PP(E_i\cap E_j)\le C p_i(p_j+2^{-(j-i)/2})$:
+writing $b_i$ for the threshold, optional stopping at its first
+crossing gives $\E[-B_{t_i}{\bf1}_{E_i}]=b_i(1-p_i)$, and
+$b_i\asymp\sqrt{t_i}p_i$. A second-moment argument gives positive
+probability of infinitely many events for $p\le1$ and the lower
+liminf event is unchanged by finite-time increments, so it has
+probability one. Summable probabilities for $p>1$ and monotone
+interpolation from dyadic scales give the other side. Countable
+thresholds and comparison give the remaining $p$.
+
+For the finer upper boundary, $U_s=e^{-s/2}B_{e^s}$ is stationary
+Ornstein--Uhlenbeck with correlation $e^{-|s-u|/2}$.
+For $z\ge2$ its unit-block exceedance probability is comparable
+to $z e^{-z^2/2}$. The upper bound partitions the block into intervals
+of length $z^{-2}$ and applies Brownian reflection to each under
+the time change. For the lower bound count exceedances on the same
+mesh: at mesh separation $k/z^2$, the joint event is bounded by the
+Gaussian tail for the sum, at most $C\overline\Phi(z)e^{-c_0 k}$;
+second moments give the matching lower bound.
+At boundary $\sqrt{2(\log s+c\log\log s)}$, the block probabilities
+are summable precisely for $c>3/2$.
+For divergence, the covariance of distinct block indicators
+of probabilities $p_i,p_j$ is bounded in absolute value by
+$e^{-(j-i-1)/2}\sqrt{p_i p_j}$ by conditioning on the intervening
+endpoints and using the mean-zero $L^2$ contraction of the OU
+semigroup (its Hermite eigenvalues in degree $m$ are $e^{-mh/2}$).
+The variance of the count is therefore bounded by a constant
+times its mean, giving almost surely infinitely many exceedances.
+At $c=3/2$ the same divergence persists after adding
+$\tfrac12\log\log\log s$ inside the parentheses. This provides
+slack larger than the $O(\log t)$ root comparison error.
+For $c>3/2$, use a slightly smaller parameter still above the
+threshold. The time boundary for $B_t$ is eventually increasing,
+so the same upper bound applies to its running maximum.
+It follows that the upper limit of $\nu(B(v,r))/h_c(r)$ is
+infinite on the divergent side and zero on the convergent side.
+These gauges are eventually monotone and doubling at fixed radius
+multiples. In the first case arbitrarily small balls with mass
+$>K h_c(r)$ and the disjoint-ball covering lemma give Hausdorff
+measure at most $C/K$ for the full-measure set, for every $K$.
+In the second case restrict any positive-mass Borel set to a
+positive-mass subset with uniformly small-scale ratios below $1/K$;
+the mass-distribution bound gives arbitrarily large Hausdorff
+measure. This proves Theorem~\ref{critical}.
+
+The direction quantifier cannot be strengthened to all directions
+after seeing a typical root. Fix $b'>g$ close to $g$ and a typical
+$P_{b'}$ point $y$, so $X_j(y)/j\to b'$. The uniform tube lower
+construction, with coarse scale $j=n-\lceil8\log n\rceil$ and
+evaluating mass at $b=g$, gives
+$\inf_\omega Z_{g,n,\omega}(y)\ge(gb'-2)n-o(n)$.
+For any other point $x$, choose $\omega$ perpendicular to $x-y$.
+The centered strips are then identical at all scales. This is
+consistent with the quenched direction-uniform laws since the
+exceptional sets of roots can depend on direction.
+
+\begin{thebibliography}{9}
+\bibitem{DS} B. Duplantier and S. Sheffield, \emph{Liouville quantum
+gravity and KPZ}, Invent. Math. 185 (2011), 333--393.
+\bibitem{Shamov} A. Shamov, \emph{On Gaussian multiplicative chaos},
+\href{https://arxiv.org/abs/1407.4418}{arXiv:1407.4418}.
+\bibitem{initial} requirebuzz, \emph{Planar LQG projections},
+\href{https://requirebuzz.github.io/results/planar-lqg-projections/}{first edition}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

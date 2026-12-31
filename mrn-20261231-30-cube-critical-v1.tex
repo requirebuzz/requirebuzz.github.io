@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\title{A Uniform Second Term for the One-Sided Boundary of the Cube}
+\author{requirebuzz}
+\date{}
+\newcommand{\Prob}{\mathbb P}
+\begin{document}
+\maketitle
+\begin{abstract}
+For complements of small measure $t$ in the uniform binary cube, we determine the minimum squared normalized square-root boundary to bounded absolute error, uniformly from moderate through large deviations away from the sparsest endpoint. The correction is a shift of $\frac12\log\log(1/t)$ in the entropy variable. At the moderate endpoint this yields a cubic dimension threshold for the bounded-error regime.
+\end{abstract}
+
+Use the uniform measure on $\{0,1\}^n$. For $A$ in this cube let $d_A(x)$ be the number of coordinate flips from $x$ to $A^c$ when $x\in A$, and zero otherwise. Put
+\[
+ P_n(t)=\min_{\mu(A^c)=t}\E\sqrt{d_A},\qquad L=\log(1/t).
+\]
+All logarithms are natural and $2^nt$ is assumed integral. For $0<q\le1/2$ define $D(q)=q\log(2q)+(1-q)\log(2(1-q))$, $H(q)=(1-2q)^2/q$, and $h(D(q))=H(q)$, with $h(0)=0$.
+
+\begin{theorem}
+For every $\epsilon>0$, uniformly as $L\to\infty$ and $L/n\le\log 2-\epsilon$,
+\[
+ \left(\frac{P_n(t)}t\right)^2
+   = n h\left(\frac{L-\tfrac12\log L}{n}\right)+O_\epsilon(1).
+\]
+\end{theorem}
+Durcik--Ivanisvili--Roos \cite[Remark 3.7]{dir} already obtain the dimension-free lower leading term $2t\sqrt L(1-o(1))$. Durcik--Ivanisvili--Roos--Xie \cite[Remark 2.2]{dirx} ask about the large-set side at this exponent. The result here determines the logarithmic shift and its dependence on dimension; it does not identify finite-dimensional minimizers.
+
+\section{Recursion and shape}
+Write $F=\E\sqrt{d_A}$. Split into two slices with missing masses $s\ge u$, $t=(s+u)/2$, and put $q=u/(s+u)$ and $w=(1-q,q)$. If $F_i$ is the vertical square-root boundary in a slice and $t_i=2tw_i$, the triangle inequality for two-component Euclidean vectors, with vertical entry the square root of vertical degree and horizontal entry the crossing indicator, gives
+\begin{equation}
+ \frac{F}{t}\ge \sum_i w_i\sqrt{(F_i/t_i)^2+R_i}.
+ \label{eq:rec}
+\end{equation}
+Here $R=(0,(1-2q)^2/q^2)$, $L_i=L-\ell_i$, and $\ell_i=\log(2w_i)$.
+Indeed the smaller missing slice has horizontal contribution at least $s-u$. At $q=0$ its contribution to the right is one; the other term is interpreted directly. In this notation $\E_w\ell_i=D(q)$ and $\E_w R_i=H(q)$.
+
+Put $d=1-2q$. Differentiating in $d$ gives $D''=1/(1-d^2)$ and $H''/D''=4(1+d)/(1-d)^2$, strictly increasing. Since $D'(0)=H'(0)=0$, the ratio $H'/D'$ is the weighted average of $H''/D''$ up to $d$ with positive weight $D''$. Hence $h''>0$ for $x>0$ and $h'(0+)=4$. Near zero,
+\begin{equation}
+ h(x)=4x+4\sqrt2\,x^{3/2}+O(x^2).
+ \label{eq:h}
+\end{equation}
+Indeed $D=d^2/2+O(d^4)$ and $H=2d^2/(1-d)$. The map $u\mapsto h(u^2)$ is analytic near zero by analytically inverting $\sqrt{D}$ as a function of $d\ge0$. In particular $h''(x)\asymp x^{-1/2}$ and $h'''(x)=O(x^{-3/2})$ there.
+
+We use the preceding dimension-free lower leading term, uniformly in $n$, only for initialization and distant slices. In particular, $(F/t)^2\ge(4-o(1))L$, so for large $L$ it exceeds $3L$.
+
+\section{The compact-range lower bound}
+First we record a coarse affine bound. If $H(q)\ge aD(q)-b$ for all $q$, with $a$ in a compact positive interval and $b\ge0$ bounded, then for $W=aL-bn$ large,
+\begin{equation}
+ (F/t)^2\ge W-O(\log W).
+ \label{eq:aff}
+\end{equation}
+Here and below constants are uniform in the indicated compact ranges. To prove \eqref{eq:aff}, take $y=W-C_0$ and $f(y)=y-M_0\log y$ and induct on dimension with target $\sqrt{f(y)}$ for $y\ge Y$. The child shifts are $e_i=b-a\ell_i\ge-E$ with fixed $E$. For $Y\le y\le Y+E$ choose $C_0$ last and large enough to use $(F/t)^2\ge3L$; in dimension zero the target region is empty. For $q\ge\tau>0$, expand the right side of \eqref{eq:rec} and multiply its difference from the target by $2\sqrt{f(y)}$. Convexity of $f$ and Taylor's formula give the lower bound
+\[
+ (1-M_0/y)(b-aD)+H-\frac{C_\tau}{y}\E_w(e_i^2+R_i^2).
+\]
+The expectation is $O_\tau(b^2+D)$, since $\ell_i=O_\tau(d)$, $R_i=O_\tau(d^2)$ and $D\asymp d^2$. Also $H\ge4D$. Writing $S=b-aD+H\ge0$, the main terms are $(1-M_0/y)S+(M_0/y)H$; $b+D\lesssim S+H$. Taking $M_0$ large and then $Y$ large handles this case. For $0<q<\tau$, replace both vertical targets by $\sqrt{f(y-E)}$, a loss $O(y^{-1/2})$ whose constant is independent of $\tau$. The horizontal gain in the small slice is $\gtrsim\min(1,q^{-1}y^{-1/2})$, using $R_2\gtrsim q^{-2}$ in the square root. Choose $\tau$ first small, then $Y$ large. The $q=0$ gain is one. This closes the induction.
+
+Let $I\subset\operatorname{int}J\subset J\subset\operatorname{int}J^+$ be nested compact intervals in $(0,\log 2)$. Applying \eqref{eq:aff} to the tangent at $x=L/n$ gives $(F/t)^2\ge nh(x)-O(\log n)$ throughout $J^+$. Choose a smooth function $C(x)\ge h'(x)/2$, equal to $h'(x)/2$ on $I$ and with coefficient larger than the coarse logarithmic error on $J^+\setminus J$. Use the induction target
+\[
+ U_n(L)=nh(x)-C(x)\log n-B_n,\quad x=L/n,
+ \quad B_n-B_{n-1}=C_1(\log n)^2/n^2.
+\]
+Start at large $N$ with $B_N=C_2\log N$ from \eqref{eq:aff}, and take $C_1$ fixed large before making $N$ large, so that $B_n=O(\log n)$. For $x\in J^+\setminus J$ use the coarse bound.
+
+For $x\in J$, first take $q\ge\tau$. Put $a=h'(x)$, $b=xa-h(x)$, $z_i=x-\ell_i$, $Y_i=b-a\ell_i+R_i$, and $S=H-h(x)-a(D-x)$. The child arguments lie in $J^+$. Taylor expansion of \eqref{eq:rec} at $\sqrt{U_n}$, multiplying the difference by $2\sqrt{U_n}$, gives
+\[
+ S+\Delta_n+\frac1n\left[
+ C-C'\log n\,\E_w z_i+\tfrac12h''\E_w z_i^2
+ -\frac1{4h}\E_w Y_i^2\right]+O((\log n)^2/n^2),
+ \]
+Here $\Delta_n=B_n-B_{n-1}$.
+Indeed the child minus parent squared target, with $R_i$ included, is $Y_i+\Delta_n+n^{-1}(\tfrac12h''z_i^2+C-C'z_i\log n)+O(\log n/n^2)$. The remainders can be taken independent of $C_1$ once $\Delta_n\le 1/n$ and the initial $N$ is sufficiently large. If $D(q_x)=x$, then $S\gtrsim(q-q_x)^2$ uniformly. At $q=q_x$, $\E_w z_i=\E_w Y_i=0$ and
+\begin{equation}
+ \frac{1}{2h}\E_w Y_i^2-h''\E_w z_i^2=a.
+ \label{eq:cancel}
+\end{equation}
+To check this, denote differentiation in $q$ by primes in the following calculation and put $v=R_2$. The two variances are $q(1-q)D'^2$ and $q(1-q)(v-H')^2$. Using $H=qv$ gives $v-H'=2v/(1-2q)$ and $H''=2v/[q(1-2q)^2]$, so the first term in \eqref{eq:cancel} is $q(1-q)H''$. The chain rule and $q(1-q)D''=1$ finish the check. The bracket in the Taylor expansion is thus nonnegative at contact and changes by $O((1+\log n)|q-q_x|)$. Completing the square leaves only an $O((\log n)^2/n^2)$ deficit, absorbed by $\Delta_n$.
+
+For $q<\tau$, both vertical targets are bounded below by $U_n-O(1)$ in squared form. Within $J^+$ this follows by monotonicity in $L$ (for large $n$), and the bounded shift on the large slice. If the small slice exceeds $J^+$, apply \eqref{eq:aff} with the parent's tangent: its affine value is $nh(x)+b-a\ell_2$, with extra $\Omega(n)$ because $J$ lies in the interior of $J^+$. This dominates the logarithmic error. Thus the loss in the square-root recursion is only $O(n^{-1/2})$ with constant independent of $\tau$, and the horizontal gain $\gtrsim\min(1,q^{-1}n^{-1/2})$ absorbs it for $\tau$ small, with $q=0$ direct. The induction closes. Since $B_n$ is bounded for fixed $N$, on $I$ we have
+\begin{equation}
+ (F/t)^2\ge nh(x)-\tfrac12h'(x)\log n-O(1).
+ \label{eq:compact}
+\end{equation}
+On a compact interval this is the claimed shifted profile lower bound, since $\log L-\log n=\log x$ is bounded.
+
+\section{The lower bound down to moderate deviations}
+Fix small $r_0$ with $h(r_0)<6r_0$ and $2r_0<\log 2$. Choose constants $A_0,Y,L_0$ in that order and let
+\[
+ y'=1-\frac1{2y}-\frac{A_0}{y^2},\qquad y(L_0)=Y .
+\]
+Take $Y$ large so $1/2<y'<1$. Integration after inversion gives $y=L-\frac12\log L+O(1)$, and increasing $L_0$ makes the implicit subtractive constant arbitrarily large uniformly in $L\ge L_0$. More explicitly $L=y+\frac12\log y+C+O(1/y)$ with $C=L_0-Y-\frac12\log Y+O(1/Y)$ (constant may depend on $A_0$). Since $L-y=C+O(\log y)$ and $L\ge y$, the difference $\log L-\log y$ is largest at $y=Y$ once $L_0$ is large, so $L-y-\frac12\log L$ is bounded below by a quantity tending to infinity with $L_0$. We induct with target $U=nh(y/n)$. The base band $L_0\le L\le L_0+\log 2$ follows from the leading bound since $y$ there is bounded independent of $L_0$. The strip $r_0\le L/n\le2r_0$ follows from \eqref{eq:compact} by taking the initial deficit large. Thus work with $L/n<r_0$ and $L>L_0+\log 2$.
+
+If $q<\tau$, vertical targets in squared form are at least $U-O(1)$ by monotonicity and a bounded shift on the large slice, provided the child remains below $2r_0$. For the other child range, $L_i/(n-1)>2r_0$, the lower leading bound $(4-o(1))L_i$ exceeds $nh(r_0)$ once $n$ is large. Thus the loss is $O(y^{-1/2})$, and $\gtrsim\min(1,q^{-1}y^{-1/2})$ restores it, with constants independent of $\tau,A_0$ (use $1/2<y'<1$). Choose $\tau$ small first and include $q=0$ directly.
+
+For $q\ge\tau$, both children lie below $2r_0$ for large $n$ by boundedness of $\ell_i$. Put $x=y/n$, $u=\sqrt x$, $a=h'(x)$, $b=xa-h(x)$, $Z_i=x-\ell_i$, $Y_i=b-a\ell_i+R_i$, and $S=H-h(x)-a(D-x)$. Let $d_x$ solve $D((1-d_x)/2)=x$, so $d_x\asymp u$. The lower bound for $h''$ and $|D-x|\asymp(d+d_x)|d-d_x|$ give
+\begin{equation}
+ S\ge c_\tau(u+d)(d-d_x)^2 .
+ \label{eq:tangent}
+\end{equation}
+For instance integrate $h''$ between the two arguments using its lower bound by a constant divided by the square root of the larger argument. This is valid up to the compact right endpoint defined by $\tau$.
+
+We have $|\ell_i|=O_\tau(d)$, $y''=O(y^{-2})$, and the new child argument equals $x+(Z_i+O_\tau(d/y))/(n-1)$. It has the same order as $x$ by taking $Y$ large. Taylor expansion yields
+\[
+ U_{n-1}(L_i)+R_i-U
+ =Y_i+a\left(\frac1{2y}+\frac{A_0}{y^2}\right)\ell_i
+ +\frac{h''}{2n}Z_i^2+O_\tau((x^2+d^2)/y^2).
+\]
+The cubic term is bounded by $O_\tau(u^{-3}(x+d)^3/n^2)$, which is of the stated order as $n=y/u^2$. All error constants can be chosen independently of $A_0$ if $A_0/y\le1$. Substitute into \eqref{eq:rec}, subtract $\sqrt U$, and multiply by $2\sqrt U$. As $U=yh(x)/x\asymp y$, the result is
+\[
+ S+\frac{J}{2y}+\frac{A_0 aD}{y^2}+O_\tau((x^2+d^2)/y^2),
+ \quad J=aD+xh''\E_w Z_i^2-\frac{x}{2h}\E_w Y_i^2 .
+\]
+The contact identity \eqref{eq:cancel} gives $J(u,d_x)=0$. As a smooth function of $(u,d)$, $J$ has all Taylor coefficients of degree at most two equal to zero: $aD=2d^2+O((u+d)^3)$, $xh''=O(u)$, $\E_w Z_i^2=O((u+d)^2)$, $\E_w Y_i^2=16d^2+O((u+d)^3)$ and $x/(2h)=1/8+O(u)$. Analyticity in $u$ follows from \eqref{eq:h}. Therefore $|J|\lesssim_\tau(u+d)^2|d-d_x|$, and \eqref{eq:tangent} implies $J^2\lesssim_\tau S(S+D)$. Indeed $(u+d)^3\lesssim S+D$: for $d\ge d_x/2$ use $D\asymp d^2$, otherwise use \eqref{eq:tangent}. The same argument gives $x^2+d^2\lesssim S+D$. Completing the square, the recursion deficit is at least
+\[
+ \tfrac12 S+\frac{A_0aD-C_\tau(S+D)}{y^2}.
+\]
+Choose $A_0$ large (since $a\ge4$), then $Y$ large, then $L_0$ to initialize. This proves $(F/t)^2\ge nh(y/n)$. Since $h'$ is bounded on this small interval, replacing $y$ by $L-\tfrac12\log L$ costs only $O(1)$. Together with \eqref{eq:compact}, this proves the full lower bound.
+
+\section{Upper bound at every admissible mass}
+Write $p_j=\Prob(\operatorname{Bin}(n,1/2)=j)$, $T_k=\sum_{j\le k}p_j$, and choose $T_k\le t<T_{k+1}$. Put $v=k/n$, $z=1-2v$ and $r=v/(1-v)$. Uniformly in the theorem's range, $v$ stays away from zero (the large-deviation tail bound and the cutoff from $\log2$ suffice), $v<1/2$, and $nz^2\to\infty$ by the binomial central limit theorem as $t\to0$. The ratio expansion
+\[
+ \frac{T_k}{p_k}=\frac{1}{1-r}\left(1+O((nz^2)^{-1})\right)
+\]
+follows by comparing $p_{k-j}/p_k$ to $r^j$: the error is at most $C r^j j(j+1)/n$, by telescoping the ratios divided by $r$. Terms with $j>k$ satisfy this bound as well, since $k$ is of order $n$. Stirling's formula and the adjacent ratio then give
+\[
+ -\log T_k=nD(v)+\tfrac12\log(nz^2)+O(1),\qquad
+ \left(\frac{p_{k+1}\sqrt{k+1}}{T_k}\right)^2=nH(v)+O(1).
+\]
+Indeed the relative ratio error $O((nz^2)^{-1})$ multiplies $nH(v)=O(nz^2)$. Both adjacent balls have the same estimates up to $O(1)$ in the displayed quantities. Consequently $nz^2\asymp L$ and their squared normalized boundary is $nh((L-\tfrac12\log L)/n)+O_\epsilon(1)$.
+
+For intermediate mass add a top lexicographic segment of the $(k+1)$-layer to the removed ball, with relative size $\theta=(t-T_k)/p_{k+1}$. The boundary contribution on that layer is exactly linear in $\theta$. On layer $k+2$ let $Z$ be the fraction of downward neighbors selected. Then $\E Z=\theta$. For a uniform word on this layer, the number of coordinates through its first disagreement with the threshold has bounded expectation: a fixed prefix of length $j$ has probability at most $(1-c')^j$ up to a fixed small positive fraction of $n$, by exposure without replacement and the interior range of $v$. If the word is below the threshold then $Z=0$. If it is above, deleting a one after the first disagreement leaves the neighbor above the threshold, hence $1-Z$ is at most the prefix length divided by $k+2$. Therefore $\E(\sqrt Z-Z)=O(1/n)$. The additional error relative to linear interpolation of boundaries is $O(p_{k+2}/\sqrt n)=O(t/\sqrt n)$, by the adjacent ratios. After normalization this changes the square by $O(1)$ because the normalized boundary is $O(\sqrt n)$. The normalized linear interpolation is a convex combination of the two normalized ball boundaries, completing the upper bound.
+
+Finally, when $L/n\to0$, putting $s=L-\frac12\log L$ in \eqref{eq:h} gives
+\[
+ (P_n(t)/t)^2=4L-2\log L+4\sqrt2\,s^{3/2}/\sqrt n+O(1+L^2/n).
+\]
+Thus bounded error relative to $4L-2\log L$ begins at dimensions of order $L^3$, within this moderate-deviation regime.
+
+\begin{thebibliography}{9}
+\bibitem{dir} P. Durcik, P. Ivanisvili and J. Roos, \emph{Sharp isoperimetric inequalities on the Hamming cube near the critical exponent}, arXiv:2407.12674v2.
+\bibitem{dirx} P. Durcik, P. Ivanisvili, J. Roos and X. Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube II: The critical exponent}, arXiv:2602.20462v1.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

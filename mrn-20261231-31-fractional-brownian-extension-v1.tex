@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newcommand{\EE}{\mathbb E}
+\newtheorem{theorem}{Theorem}
+\title{Sharp mixed-norm Fourier extension on fractional Brownian graphs}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the sharp Fourier extension range for graphs of isotropic fractional Brownian fields with independent coordinates and unequal Hurst indices. Mixed norms make the difference between an outer and an inner vertical supremum explicit. The method also treats deterministic rough perturbations and establishes the sharp mixed-norm range for fractional Brownian sheets on the full cube when the input exponent is at most two.
+\end{abstract}
+\section{Results}
+Let \(B_j\), \(1\le j\le m\), be independent centered isotropic fractional Brownian fields on the parameter cube \([0,1]^d\), pinned at zero, with increment variances \(|x-x'|^{2H_j}\), \(0<H_j<1\). Let \(\mu\) be the unweighted graph measure. Let \(q_i\) be horizontal and \(r_j\) vertical Fourier exponents, and use \(e^{-2\pi i z\cdot(x,y)}\). For \(1\le p\le\infty\), put \(P=\max(2,p')\).
+
+\begin{theorem}
+Almost surely the \(L^p(\mu)\) extension estimate into the indicated mixed norm, integrating the horizontal variables before the vertical, is equivalent to
+\[
+ q_i,r_j\ge P,\qquad \sum_i q_i^{-1}+\sum_jH_j/r_j<d/P,
+\]
+where equality in the sum is allowed if all vertical exponents are infinite. In interleaved orders the strict range is sufficient, and the individual bounds and non-strict sum are necessary. For the order \(L^q_\xi\sup_\eta\), with \(p\ge2\), the range is exactly \(q>2\). The conclusions hold on one event for all exponents.
+\end{theorem}
+In particular the scalar range is \(q=\infty\) or both \(q>2(1+S/d)\) and \(dq(1-1/p)>d+S\), \(S=\sum H_j\). Adding a fixed function in each component, H\"older of every exponent below \(H_j\), preserves the sufficient range and the two non-strict scalar necessary bounds. The scalar range is still exact for an additive Brownian sheet plus any independent isotropic Hurst-\(1/2\) field with nonzero constant multiplier.
+\begin{theorem}
+For independent ordinary fractional Brownian sheets \(W_j\) on the full cube \([0,1]^k\), with covariance the product of one-variable fractional Brownian covariances of indices \(H_{ij}\), let \(\mu\) be their unweighted graph measure. For \(1\le p\le2\) and horizontal-first mixed norms, if some \(r_j\) is finite the exact range is
+\[
+ r_j\ge p',\qquad 1/q_i+\sum_j H_{ij}/r_j<1/p'
+ \quad(1\le i\le k).
+\]
+If all \(r_j=\infty\), the exact condition is \(q_i\ge p'\) for all \(i\).
+\end{theorem}
+The related extension questions of Fraser and de Orellana \cite{FdO} distinguish ordinary and additive Brownian sheets. In particular the isotropic full-dimensional noise argument below does not imply the full-input extension theorem on a higher-dimensional additive sheet.
+\section{Isotropic estimates}
+Use independent harmonizable noises of densities \(c_j|\lambda|^{-d-2H_j}\), multiplied by \(e^{2\pi ix\cdot\lambda}-1\). The integral converges in mean square at zero and infinity because \(0<H_j<1\), and reproduces the pinned Gaussian law by rotation and scaling. Remove the constant part at \(|\lambda|>1\), an irrelevant vertical translation. Write \(X_n\) for the field through radius \(R=2^n\), and \(Z_{n,j}\) for its last annular component at \(R/2<|\lambda|\le R\). The one-point remainder variances are \(c'_jR^{-2H_j}\), defining a product Gaussian density \(g_n\). By Plancherel,
+\[
+ \operatorname{Var}\int bZ_{n,j}\le C R^{-d-2H_j}\|b\|_2^2 .
+\]
+Finite bands are smooth by local Sobolev embedding and derivative moments. Periodize \(\rho(x)g_n(y-X_n(x))\) on the \((d+m)\)-torus, where \(\rho\) is smooth, nonnegative, compactly supported and one on the cube. Denote the resulting measure by \(\mu_n\). Conditional expectation given the previous bands gives \(\mu_{n-1}\); each integer Fourier coefficient converges to the graph coefficient by martingale convergence.
+
+First let \(p=2\). Let \(A_n\) be the operator norm of \(P_c(z)=\sum c_\ell e^{2\pi i\ell\cdot z}\) from the dual mixed coefficient norm (all its indices at most two) to \(L^2(\mu_n)\). This norm is finite for each \(n\) by bounded density and mixed sequence inclusion into \(\ell^2\). In a fixed-size multiple of the local rectangle with sides \(R^{1+\delta}\) horizontally and \(R^{H_j+\delta}\) vertically let \(J_n\) be the unit dual-ball supremum of \(|\int|P_c|^2d(\mu_n-\mu_{n-1})|\). Its \(M\) lattice points give unit-ball \(\ell^1\) bound
+\[
+ L_R=\prod_i(CR^{1+\delta})^{1/q_i}\prod_j(CR^{H_j+\delta})^{1/r_j}.
+\]
+For each fixed \(l\ge1\) we claim
+\[
+ \|J_n\|_l\le C_l R^{-d/2+\delta}L_R(1+\log R)^2\|A_n\|_l
+\]
+with probability-space norms. Condition on previous bands, symmetrize using an independent copy, then rotate the two Gaussian fields from angle zero to \(\pi/2\). At each angle the field and its velocity are independent; integrate the derivative using Minkowski. Conditional on the field, the differentiated functional is Gaussian, with metric between \(c,b\) bounded by \(CR^{-d/2+\delta} A_n\|P_c-P_b\|_\infty\). Indeed the coefficient tested against the velocity is \(\rho(x)\) times the Gaussian average of \(\partial_{y_j}(|P_c|^2-|P_b|^2)\). Apply Jensen and the variance estimate, using \(\rho^2\le\|\rho\|_\infty\rho\); one factor goes in supremum norm and the other in \(L^2(\mu_n)\). Differentiation costs \(O(R^{H_j+\delta})\) by Bernstein for the former and coefficient multiplication for the latter.
+
+Bernstein also discretizes the supremum distances on an \(O(M)\)-point grid. The coefficient ball is in the convex hull of \(2L_R\) times signed and imaginary characters and zero. Averages of \(s\) samples from a convex decomposition approximate the polynomial to expected supremum error \(O(L_R\sqrt{\log(2M)/s})\) by bounded-variable concentration, and there are at most \((4M+1)^s\) such averages. Re-center balls in the coefficient ball at cost two. Together with the ordinary dimension-\(2M\) volume bound this gives log covering count
+\[
+ O\big(\min\{M\log(1+CL_R/u),L_R^2\log^2(2M)/u^2\}\big).
+\]
+Its square-root integral is \(O(L_R\log^2(2M))\) by splitting at \(L_R/\sqrt M\). Join successive dyadic nets from the origin, and bound each Gaussian increment maximum in \(L^l\) by its standard-deviation bound times \(C(\sqrt{\log(2N)}+\sqrt l)\) for \(N\) edges. Summation gives the claimed inequality.
+
+Density derivatives along a coordinate of order \(b\) have expected \(L^1\) size \(O(R^{ba_i})\), also in every fixed probability moment, where \(a_i=1\) horizontally and \(H_j\) vertically. A center derivative of order \(s\ge1\) costs \(O(R^{s-H_j})\) and the associated Gaussian derivative costs \(O(R^{H_j})\); use Minkowski and periodicity. Repeated integration by parts in the largest scaled coordinate outside the rectangle \(K_i=\lceil R^{a_i+\delta}\rceil\) thus bounds the sum \(T_n\) of absolute tail coefficients of \(\mu_n-\mu_{n-1}\) by \(O(R^{-2})\) in each moment. The shell of scaled radius \(u\) has \(O(R^{d+S}u^{d+m})\) points, each coefficient \(O(u^{-b})\) in moment, starting at \(u\gtrsim R^\delta\). Split arbitrary coefficients into boxes of side \(K_i\). Neighboring pairs translate into one enlarged local rectangle and are bounded by polarization and \(J_n\), since the square sum of local mixed norms is bounded by the global squared norm (move the block-label \(\ell^2\) inside by Minkowski and use disjointness). Distant pairs are bounded by \(T_n\|c\|_2^2\) by Cauchy--Schwarz at each difference. Thus \(A_n^2\le A_{n-1}^2+CJ_n+T_n\). For strict output exponents a small \(\delta\) gives summable coefficients in the claim, so \(b_n=\|A_n\|_{2l}\) satisfies \(b_n^2\le b_{n-1}^2+u_n b_n+O(R^{-2})\) with summable \(u_n\), hence is bounded. Fatou yields a finite restriction constant for the limit, with all fixed moments. Use countable dense finite coefficient sequences and duality on finite boxes followed by monotone limits.
+
+For continuum norms, repeated one-dimensional integration and the fundamental theorem of calculus give on each integer box
+\[
+ \sup_{v\in[0,1]^{d+m}}|F(\ell+v)|
+ \le C\sum_{\gamma\in\{0,1\}^{d+m}}
+           \int_{[0,1]^{d+m}}|\partial^\gamma F(\ell+v)|\,dv .
+\]
+Here derivatives correspond to bounded monomials on the compact graph and frequency shifts to unimodular modulation. Minkowski yields the continuum estimate in any order. Conversely the same box estimate and mixed H\"older return the lattice estimate from the continuous one. Gaussian increments on dyadic nets show the compact support radius has all finite moments, so random constants retain that property. For \(p>2\) use inclusion; for \(1<p<2\) interpolate \(L^2\) at output exponents scaled by \(2/p'\) with \(L^1\to L^\infty\). Mixed interpolation on finite boxes follows by sequentially dividing a dual unit vector by its fiber norms, factoring it into conditional unit vectors, and interpolating each factor with scalar reciprocal exponents in the three-lines proof. Increasing the output lattice exponents and using rational exponents strictly inside the permitted range gives a common event. If all vertical exponents are infinite with horizontal integration first, use Hausdorff--Young at each fixed vertical frequency and the same unit-box estimate to enlarge individual horizontal exponents. This also covers the \(p=1\) case with all output exponents infinite.
+\section{Endpoint tests}
+Compactness gives, in each spatial coordinate, a slab of width \(\epsilon\) carrying mass \(\gtrsim\epsilon\). Its indicator has output bounded below by a constant times that mass on the dual box (frequency breadth \(\epsilon^{-1}\) in that coordinate and fixed small widths in the others), forcing each individual exponent to be at least \(p'\). To force at least two, take signs of a length \(N=2^j\) polynomial of supremum norm \(\sqrt{2N}\); recursively update \((P,Q)\mapsto(P+w^NQ,P-w^NQ)\) starting from \((1,1)\). Use the resulting signed modulations of the constant input at large fixed frequency spacing in the selected coordinate, with an added phase \(e^{2\pi ia\vartheta}\) on the \(a\)-th term. The absolute output averaged over \(\vartheta\in[0,1]\) is at least a fixed constant on each of \(N\) disjoint frequency boxes, by extracting the corresponding coefficient in \(\vartheta\) and continuity of \(\widehat\mu\) near zero. Minkowski forces \(N^{1/q_i}\) or \(N^{1/r_j}\) to be \(O(\sqrt N)\).
+
+For \(p\le2\), the scaled fields \(2^{nH_j}B_j(2^{-n}x)\) form a stationary mixing sequence. For fixed evaluations their cross covariance across scale separation \(n\) is \(O(2^{-nH_j}+2^{-n(1-H_j)})\) by the pinned covariance formula; Gaussian independence in the limit and countable cylinder approximation give mixing on paths. Every centered open supremum ball has positive probability: separability gives a small uncentered ball of positive probability, and the normalized difference of two independent copies in it has the original centered law. So every such centered event occurs infinitely often. On such a cube of side \(R^{-1}\), at scale \(R\) the field is bounded by \(\epsilon R^{-H_j}\). Test its indicator and the box of horizontal widths \(cR\) and vertical widths \(cR^{H_j}/\epsilon\). The lower operator bound is
+\[
+ c\epsilon^{-\sum_j1/r_j}R^{\sum_i1/q_i+\sum_jH_j/r_j-d/p'} .
+\]
+It excludes positive exponent and, by arbitrarily small \(\epsilon\), also equality with any finite vertical exponent.
+
+For \(p\ge2\) take \(f=1\). On the vertical box \(\prod_j[R^{H_j},2R^{H_j}]\), horizontal Plancherel gives squared mass one at each vertical point. The expected mass beyond horizontal radius \(CR\) is uniformly small as \(C\to\infty\): average the squared spatial increment of the cutoff phase over shifts up to \((CR)^{-1}\), giving boundary error \(O((CR)^{-1})\) and Gaussian phase error \(O(\sum_jC^{-2H_j})\); the Fourier multiplier of this averaging is bounded below on the tail. On a geometric sequence Markov and the probability of the limsup give infinitely many boxes retaining half the mass on average for some finite \(C\), almost surely. Mixed H\"older in those boxes gives the lower bound \(c_C R^{\sum_i1/q_i+\sum_jH_j/r_j-d/2}\). At equality and with some finite vertical exponent, remove outer vertical suprema by fixing them at zero (continuity and Fatou) and repeat on that projected graph; the outermost finite vertical norm sums over disjoint geometric frequency boxes, so diverges. In interleaved order we only use non-strict necessity.
+
+For the global inner vertical supremum, the mixed strict range proves \(q>2\), while \(q<2\) is already excluded. At \(q=2\) use the constant input and just one vertical frequency \(R^{H_1}e_1\). The horizontal tail over \(CR\) is as above. On the other hand the expected squared amplitude at each horizontal frequency is \(O(R^{-d})\) by integrating the Gaussian increment characteristic function; thus expected mass below \(R/C\) is \(O(C^{-d})\). Infinitely many annuli \([R/C,CR]\) retain at least half the squared mass for some finite \(C\) almost surely. A disjoint subsequence proves divergence after supremum, which agrees with essential supremum by continuity.
+\section{Fixed drifts and degenerate slices}
+For fixed \(g_j\) of every H\"older regularity below \(H_j\), first extend by projecting onto the parameter cube. Add \(g\) to the centers of the Gaussian densities. The band metric bound is unchanged. For the far frequency step, mollify the drift at radius \(R^{-1-\delta/4}\) and use this same mollification in both adjacent bands. Choose an available H\"older index \(\beta_j<H_j\) sufficiently close to \(H_j\) that \((1+\delta/4)\beta_j>H_j+\tau\) for some \(\tau>0\). Then the center error is \(O(R^{-H_j-\tau})\), and derivative of order \(b\) is bounded by \(C_b R^{(1+\delta/4)b-H_j}\). The absolute density error in each band is at most \(C R^{-\tau}\) times a normal density at the original center with twice the standard deviation, by Gaussian differentiation and translation. Such a density is a mixture of vertical translates of the original density, so its quadratic form is bounded by \(A_v^2\|c\|_*^2\) in band \(v=n-1,n\). The mollified density's high-frequency tail estimate still uses a gap of at least \(3\delta/4\). Comparing differences and returning to the true band costs \(O(R^{-\tau})(A_n^2+A_{n-1}^2)\), absorbable on the left and summable on the right of the recurrence. Thus sufficiency persists, with the fixed-frequency Hausdorff--Young endpoint unaffected. For non-strict scalar necessity use H\"older regularity slightly below \(H_j\) and vertical boxes of widths \(R^{H_j-\epsilon}\) in the Plancherel or spatial cube tests. The former excludes \(q<2(1+S/d)\), the latter excludes \(dq(1-1/p)<d+S\), by taking \(\epsilon\) small. An independent additive Hurst-\(1/2\) sheet has the required path regularity, and the independent sum with isotropic Hurst-\(1/2\) still has increment variance \(O(|x-y|)\), scaling stationarity and decaying cross-scale covariances. Thus both scalar strictness tests apply to the sum, giving the stated sharp special case.
+
+For the sheet, the necessary individual tests are unchanged. Shrink only the parameter direction \(i\) by \(R^{-1}\); rescaling component \(j\) by \(R^{H_{ij}}\) gives a stationary mixing sequence on the full parameter cube, by the one-dimensional cross-scale covariance estimate multiplied by the bounded product over the other coordinates. The small-ball argument then yields arbitrarily small uniformly scaled field over the entire spatial slab infinitely often. Testing its indicator, keep the horizontal frequency widths fixed except for direction \(i\) of width \(cR\), and use vertical widths \(cR^{H_{ij}}/\epsilon\). The lower quotient is \(c\epsilon^{-\sum_j1/r_j}R^{1/q_i+\sum_j H_{ij}/r_j-1/p'}\), excluding equality with any finite vertical exponent.
+
+For sufficiency when a vertical exponent is finite, apply Hausdorff--Young to the horizontal variables in their norm order, leaving the outermost horizontal coordinate to the one-dimensional graph bound. At each step move the new physical-variable \(L^{q_i'}\) norm to the outside by Minkowski; all output exponents are at least two and \(q_i'\le2\). At fixed transverse \(u\), each component along the remaining line is fractional Brownian motion times \(\prod_{i\text{ transverse}}u_i^{H_{ij}}\) in law. In the vertical outputs, rescaling contributes the factor \(\prod_{i\text{ transverse}}u_i^{-\sum_j H_{ij}/r_j}\). The normalized slice bound has every fixed finite moment uniformly in transverse \(u\) by the preceding restriction proof (and interpolation); it is measurable by simple functions and bounded frequency boxes. Set \(1/l_i=1-1/q_i-1/p\) for eliminated directions. The strict conditions make \(l_i\) finite and each singular exponent smaller than \(1/l_i\). Hence the random weighted bound belongs almost surely to the required mixed \(L^{l_i}\): move a fixed probability moment at least \(\max_i l_i\) inside by Minkowski and use the uniform moment bound and integrable deterministic weights. Mixed H\"older gives the result with \(L^p\) input. With all vertical exponents infinite just modulate the input at each fixed vertical frequency and use Hausdorff--Young with the unit-box argument. To obtain one event on the strict domain, first use countably many rational output tuples at \(p=2\), transfer to lattice, then use mixed sequence inclusion and interpolation as above. No independence across slices is required.
+\begin{thebibliography}{9}
+\bibitem{FdO} J. M. Fraser and A. de Orellana, \href{https://arxiv.org/html/2601.05802v1}{arXiv:2601.05802v1}, 2026.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

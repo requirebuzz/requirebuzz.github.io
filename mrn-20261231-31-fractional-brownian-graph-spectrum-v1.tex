@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\title{The Fourier spectrum of anisotropic vector-valued fractional Brownian graphs}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compute the almost-sure Fourier spectrum of the graph of a vector of independent isotropic fractional Brownian fields on a \(d\)-dimensional cube, allowing a distinct Hurst index in each target coordinate. A fixed smooth lift attains the full spectrum. The upper bound applies to every probability on the graph, including measures chosen after observing the field. The moment estimate uses a dyadic closest-neighbour decomposition and integration by parts in an isolated parameter point.
+\end{abstract}
+\section{Statement and convention}
+Let \(B_1,\ldots,B_m\) be independent, real, centred Gaussian fields on \(\R^d\), with \(B_j(0)=0\) and stationary isotropic increments of variance \(|x-y|^{2H_j}\), \(0<H_j<1\). Use continuous versions and let \(G\subset\R^{D}\), \(D=d+m\), be their joint graph over \([0,1]^d\). Our transform is
+\(\widehat\nu(z)=\int e^{-2\pi i z\cdot x}\,d\nu(x)\).
+For \(0<\theta\le1\) use the Fourier spectrum of \cite{Fraser}: the measure exponent is the supremum of \(s>0\) with
+\[
+ J_{s,\theta}(\nu)=\int_{\R^D}|\widehat\nu(z)|^{2/\theta}|z|^{s/\theta-D}\,dz
+ <\infty .
+\]
+At \(\theta=0\) use the supremum of \(s\) with
+\(|\widehat\nu(z)|\lesssim(1+|z|)^{-s/2}\). The graph exponent is the supremum over probabilities on \(G\) of their exponents capped at \(D\).
+
+\begin{theorem}
+Almost surely, simultaneously for \(0\le\theta\le1\),
+\[
+ \dim_F^\theta G=\min_{h\in\{1,H_1,\ldots,H_m\}}
+        \left(\frac{d}{h}+\theta\sum_{j=1}^m(1-H_j/h)_+\right).
+\]
+The lift to \(G\) of any fixed nonnegative smooth compactly supported probability density in the interior of the parameter cube realises the entire formula. In particular the Fourier dimension is \(d\).
+\end{theorem}
+
+The statement is about isotropic fields in the base variable, with possibly unequal Hurst exponents in the target coordinates. It does not concern additive or product-type Brownian sheets, as studied in \cite{FdO}, or extension estimates for arbitrary input densities. In dimension \(d=m=1\) its Fourier-dimension assertion is consistent with the Brownian and fractional Brownian graph results in \cite{FS,LL,LT}. We do not claim novelty for the already known scalar endpoint.
+
+\section{A deterministic upper bound}
+Almost surely each field is Hölder of every order below its Hurst exponent, by Gaussian moments and Kolmogorov continuity. Fix such a sample, an arbitrary probability \(\nu\) on its graph, and \(h\in\{1,H_1,\ldots,H_m\}\). For large \(T\), take an origin-centred frequency box with horizontal half-width \(T^h\) and vertical half-widths \(T^{\min(h,H_j)-\delta}\), with sufficiently small \(\delta>0\); its volume is comparable to \(T^b\) for
+\(b=dh+\sum_j(\min(h,H_j)-\delta)\).
+Multiply the Fourier square by product triangular windows supported on this box. Their inverse transform is nonnegative, a product of squared sinc functions. For pairs of points whose parameters lie in the same cube of side \(c_0/T\), this inverse transform is at least a positive multiple of \(T^b\): the scaled horizontal differences are small, and the scaled vertical differences tend to zero by using Hölder exponents \(H_j-\delta/2\). Small \(c_0\) suffices for the horizontal factors. The sum of the squares of the masses of the parameter cubes is at least a constant times \(T^{-d}\), by Cauchy--Schwarz. Consequently
+\begin{equation}\label{eq:box}
+ \int_{\mathrm{box}}|\widehat\nu(z)|^2\,dz\gtrsim T^{b-d}.
+\end{equation}
+
+For \(0<\theta<1\) and \(0<s<d+\theta m\), let
+\(\alpha=(\theta D-s)/(1-\theta)>-d\). If \(J_{s,\theta}(\nu)<\infty\), H\"older gives
+\[
+ \int_{\mathrm{box}}|\widehat\nu|^2
+ \le J_{s,\theta}(\nu)^\theta
+       \left(\int_{\mathrm{box}}|z|^\alpha\,dz\right)^{1-\theta}
+ \lesssim J_{s,\theta}(\nu)^\theta T^{(1-\theta)b+h(\theta D-s)} .
+\]
+If \(\alpha\ge0\), use the bound \(|z|\lesssim T^h\); if \(-d<\alpha<0\), discard vertical coordinates inside the negative power and integrate the horizontal singularity. Compare with \eqref{eq:box} and let \(\delta\downarrow0\); the result is
+\(s\le d/h+\theta\sum_j(1-H_j/h)_+\).
+The restriction \(s<d+\theta m\) is harmless: the \(h=1\) bound is strictly smaller, and if a larger exponent is finite then every smaller positive exponent is finite (split at \(|z|=1\)). For \(\theta=1\), if \(s<D\), bound the box integral by \(C T^{h(D-s)}J_{s,1}\) instead. Again the \(h=1\) candidate is strictly less than \(D\). For \(\theta=0\), pointwise decay of exponent \(s>0\) gives \(J_{s',\theta}<\infty\) for all \(0<s'<s,\ 0<\theta<1\), and passing \(\theta\downarrow0\) gives the bound. This argument is pathwise and does not assume \(\nu\) independent of the field.
+
+\section{Moment estimate for a smooth lift}
+Fix the stated smooth density \(w\) and let \(\mu\) be its graph lift. We show for every integer \(q\ge1\) that
+\begin{equation}\label{eq:mom}
+ \EE |\widehat\mu(\xi,\eta)|^{2q}
+ \lesssim_q (1+|\xi|+\textstyle\sum_j|\eta_j|^{1/H_j})^{-dq}.
+\end{equation}
+Expand the moment into \(2q\) parameter variables \(x_i\) with \(q\) positive and \(q\) negative signs \(\varepsilon_i\). For pairwise distinct parameters let \(r_i=\min_{k\ne i}|x_i-x_k|\). The expectation of the Gaussian phase is \(e^{-2\pi^2 W}\), where \(W=\sum_j\eta_j^2 V_{H_j}\) and
+\[
+ V_H=\operatorname{Var}\left(\sum_i\varepsilon_i B_H(x_i)\right)
+ =- \sum_{i<k}\varepsilon_i\varepsilon_k|x_i-x_k|^{2H}.
+\]
+For each \(i\), \(V_H\gtrsim_H r_i^{2H}\). Indeed the harmonisable covariance formula expresses this variance as a positive constant times
+\(\int|\sum_i\varepsilon_i e^{2\pi i x_i\cdot\lambda}|^2|\lambda|^{-d-2H}\,d\lambda\).
+This formula follows from the spectral white-noise representation with integrand \(e^{2\pi i x\cdot\lambda}-1\); the integrability at zero and infinity uses \(0<H<1\), and scaling gives the required increment variance. Test against the Fourier transform of a bump supported within radius \(r_i/2\) about \(x_i\), equal to one at the centre. Fourier inversion gives pairing of magnitude one. Weighted Cauchy--Schwarz and scaling of its dual squared norm \(O(r_i^{-2H})\) give the bound.
+
+For a unit direction \(e\) acting on \(x_i\), the pairwise covariance formula gives \(|\partial_e^k V_H|\lesssim_{q,k}r_i^{2H-k}\) for \(k\ge2\); the exponent is negative. It holds uniformly on displacements of \(x_i\) by at most \(r_i/4\), with the original \(r_i\) on the right. Nonnegativity at \(\pm r_i/4\) and Taylor's theorem then give \(|\partial_e V_H|\lesssim V_H/r_i+r_i^{2H-1}\lesssim V_H/r_i\). The same type of bound holds for every higher derivative by the variance lower bound. Thus the chain rule, absorbing fixed powers of \(W\) into its exponential, gives
+\[
+ |\partial_e^k e^{-2\pi^2 W}|\lesssim_k r_i^{-k}e^{-c W}
+\]
+with a positive constant \(c\). This estimate does not differentiate any other parameter point.
+
+Choose a smooth nonnegative radial cut-off \(\chi\) equal to zero on the unit ball and one outside radius 2. Write
+\[
+ A_i(t)=\prod_{k\ne i}\chi((x_i-x_k)/t),
+ \qquad S(t)=\prod_i(1-A_i(t)).
+\]
+For dyadic \(t\), the sum of \(S(2t)-S(t)\) is one off the collision diagonals. Expand each difference telescopically by changing one factor at a time. In its \(i\)-th summand and on the support of any of its derivatives, \(r_i\ge t\) and every \(r_k\le4t\): the changed factor vanishes if \(r_i<t\) or if \(r_i>4t\); the other factors impose the upper bounds. Derivatives of order \(k\) of these cut-offs in \(x_i\) are \(O_k(t^{-k})\). All configurations being integrated lie in the fixed compact support of the product of \(w\)'s. Their volume under \(r_k\le4t\) for all \(k\) is \(O_q(t^{dq})\) for bounded \(t\): connect each point to a neighbour within \(4t\), then select a spanning forest. Each component has at least two vertices, so the forest has at least \(q\) edges. After choosing one root in each component, its tree-edge constraints give a factor \(O(t^d)\) per nonroot, and there are only finitely many labelled forests.
+
+Apply either zero or \(L\) integrations by parts in \(x_i\) in direction \(\xi/|\xi|\). There is no cube boundary term because \(w\) has compact interior support. In this summand all distances involving \(i\) are bounded away from zero, so differentiation and integration by parts remain valid even if other variables collide, a null set in their integration. The variance bound for \(r_i\ge t\), the forest bound and the cut-off derivatives give
+\[
+ C_{q,L} t^{dq}(1+t|\xi|)^{-L}
+     \exp\left(-c\sum_j \eta_j^2 t^{2H_j}\right).
+\]
+The dyadic scales above a fixed constant do not contribute. For \(T=1+|\xi|+\sum_j|\eta_j|^{1/H_j}\), the sum over \(t\le T^{-1}\) is \(O(T^{-dq})\). For \(t>T^{-1}\), either the horizontal frequency is comparable to \(T\), yielding geometric summability with \(L>dq\), or at least one vertical frequency has \(|\eta_j|^{1/H_j}\gtrsim T\), giving stretched-exponential summability in \(tT\); bounded \(T\) is trivial. This proves \eqref{eq:mom}.
+
+\section{Almost-sure decay and the lower spectrum bound}
+Use dyadic anisotropic shells of \(T=1+|\xi|+\sum_j|\eta_j|^{1/H_j}\). On \(T\asymp2^n\) a rectangular grid of ordinary mesh \(2^{-n(d+2)}\) has at most \(2^{Cn}\) points in the surrounding box, with \(C\) fixed. A nearest grid point stays in a constant enlargement of the shell for all large \(n\). Markov's inequality applied to \eqref{eq:mom} then bounds the probability that the value exceeds \(2^{-n(d/2-\epsilon)}\) at any such grid point by \(C_q2^{n(C-2q\epsilon)}\). Take \(q\) sufficiently large for summability. Almost surely the transform is Lipschitz in ordinary frequency, with a path-dependent constant since its support is compact. The mesh error is therefore negligible, and Borel--Cantelli followed by a countable intersection gives, simultaneously for all \(\epsilon>0\),
+\begin{equation}\label{eq:decay}
+ |\widehat\mu(\xi,\eta)|\lesssim_\epsilon
+ (1+|\xi|+\textstyle\sum_j|\eta_j|^{1/H_j})^{-d/2+\epsilon}.
+\end{equation}
+
+For \(0<\theta\le1\) further slice the shell by \(|(\xi,\eta)|\asymp 2^k\) and set \(h=k/n\). For large \(n\), \(h\) lies between \(\min_j H_j-O(n^{-1})\) and \(1+O(n^{-1})\). Indeed one of the summands defining \(T\) must be comparable to \(2^n\), and all are \(O(2^n)\). The volume of the intersection is bounded by
+\(C2^{n(dh+\sum_j\min(h,H_j))}\) by the two rectangular bounds. Combining the weight \(|z|^{s/\theta-D}\), this volume, and \eqref{eq:decay}, the exponent of the dyadic contribution per \(n\) is at most
+\[
+ \frac{ -d+2\epsilon+hs-\theta\sum_j(h-H_j)_+ }{\theta}.
+\]
+For \(s\) strictly below the claimed formula it is uniformly negative for sufficiently small \(\epsilon\). This uses linearity in \(1/h\) between adjacent breakpoints of \(d/h+\theta\sum_j(1-H_j/h)_+\), and the fact that the endpoint errors \(O(n^{-1})\) change the exponential bound by only a fixed factor. The \(O(n)\) choices of \(k\) do not affect convergence. Frequencies near zero are integrable for \(s>0\). At \(\theta=0\), \(T\gtrsim 1+|z|\) and \eqref{eq:decay} gives the lower bound \(d\). The probability-one estimates do not depend on \(\theta\), proving the simultaneous assertion and completing the proof.
+
+\begin{thebibliography}{9}
+\bibitem{Fraser} J. M. Fraser, \emph{The Fourier spectrum and sumset type problems},
+ \href{https://arxiv.org/abs/2210.07019}{arXiv:2210.07019}, Section 1.
+\bibitem{FdO} J. M. Fraser and A. E. de Orellana, \emph{Fourier restriction for the additive Brownian sheet},
+ \href{https://arxiv.org/abs/2601.05802}{arXiv:2601.05802v1}.
+\bibitem{FS} J. M. Fraser and T. Sahlsten, \emph{On the Fourier analytic structure of the Brownian graph},
+ \href{https://msp.org/apde/2018/11-1/apde-v11-n1-p03-s.pdf}{Anal. PDE 11 (2018), 115--132}.
+\bibitem{LL} C.-K. Lai and C. Y. Lee, \emph{Fourier dimension of the graph of fractional Brownian motion with \(H\ge1/2\)}, \href{https://arxiv.org/abs/2502.09032}{arXiv:2502.09032v4}.
+\bibitem{LT} C. Y. Lee and S. Tindel, \emph{On the Fourier dimension of fractional Brownian graphs},
+ \href{https://arxiv.org/abs/2510.09818}{arXiv:2510.09818}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

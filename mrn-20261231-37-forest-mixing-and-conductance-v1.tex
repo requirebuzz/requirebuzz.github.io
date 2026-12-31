@@ -1,0 +1,470 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newcommand{\Lr}{\lambda_{\rm c}}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\title{Uniform mixing and electrical reconstruction bounds\\in hard-core forests}
+\author{requirebuzz}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+For single-site hard-core heat bath on a forest, uniform relaxation
+bounds on induced subforests imply nearly matching mixing estimates
+without any minimum activity or maximum degree assumption. At criticality
+and in the upper window this transfers the known relaxation orders
+to mixing on the corresponding logarithmic scale. We also prove sharp distance decay up to constants near the transition, and compare reconstruction from arbitrary antichains with electrical conductance when branching is bounded. A counterexample shows why this upper comparison must depend on branching.
+\end{abstract}
+\section{Notation and the mixing transfer}
+Let $T$ be a finite forest. The hard-core law $\mu_T$ assigns weight
+$\prod_{x\in I}\lambda_x$ to each independent set $I$. Activities
+are positive and at most $\Lambda<\infty$. Continuous time means
+an independent rate-one heat-bath clock at each vertex.
+In discrete time choose a uniformly random vertex and apply its heat
+bath. Site conditions only delete vertices or force their neighbors
+empty, leaving the original activities on all free sites.
+\begin{thm}\label{mix}
+Suppose the continuous relaxation time on every nonempty induced
+subforest of an $N$-vertex forest is at most $R\ge1$. Then
+\[
+ t_{\mathrm{mix}}^{\mathrm{disc}}(1/4)\le
+ C_\Lambda N R\log((1+R)(1+N))\log(2N).
+\]
+There is no lower bound on the positive activities in the constant.
+\end{thm}
+\begin{proof}
+Order the independent sets by occupation on one bipartition class
+and by vacancy on the other. The common-clock heat bath preserves
+this order, because each conditional occupation probability is
+$\lambda_x/(1+\lambda_x)$ when all neighbors are empty and zero
+otherwise. The reverse order works as well. Write
+\[
+ D(T,t)=\sup_{\substack{0\le f\le1\\ f\ {\rm increasing}}}
+       \left(\E_{\max}f(X_t)-\mu_T f\right).
+\]
+This quantity decreases in $t$ by monotonicity of the chain from
+the top and of its semigroup. On a disconnected forest replace
+components one at a time to bound it by the sum of the component
+quantities. Define
+\[
+ L=\log(1000(1+\Lambda)(1+R)(1+N)),\qquad
+ \delta=e^{-8L},\qquad u=16RL.
+\]
+
+In a connected component of size at least two choose a centroid $z$,
+every component after its deletion having at most half the size.
+Hold $z$ at its top value $s$ through time $t_0$, then run the
+unrestricted chain for $2u$. This stochastically dominates
+the unrestricted evolution from the top by the common-clock coupling.
+During pinning, the free configurations form independent components
+on induced subtrees, each started at its top. If $s=1$, remove the
+neighbors made vacant as well; this only decreases component sizes.
+Replacing each of their laws after $t_0$ by stationarity changes the
+expectation of any increasing test at the final time by at most
+$\sum_i D(T_i,t_0)$, because the unrestricted semigroup preserves
+monotonicity. It remains to start from $\mu_s=\mu_T(\cdot\mid X_z=s)$
+and run freely for $2u$.
+
+If $\pi_s=\mu_T(X_z=s)\ge\delta$, the $L^2$ estimate gives total
+variation error at most $\frac12\delta^{-1/2}e^{-2u/R}$.
+Otherwise $s=1$ since the vacancy probability is at least
+$(1+\Lambda)^{-1}$. Let $p(t)=\PP_{\mu_1}(X_z(t)=1)$.
+The covariance estimate for the stationary occupation indicator
+gives $p(t)\le\pi_1+e^{-t/R}$ (indeed divide its covariance with
+its time-$t$ image by $\pi_1$ and use the spectral gap).
+The probability $z$ is ever occupied in $[u,2u]$ is at most
+\[
+ p(u)+\E[\text{entries}]=p(2u)+\E[\text{exits}]
+                              \le (1+u)(\delta+\delta^2).
+\]
+For the last bound the exit rate is at most the occupation
+probability, and $e^{-u/R}=\delta^2$. In the common-clock coupling
+an auxiliary chain pinned occupied up to $u$ stochastically dominates
+the free chain and has law $\mu_1$ at $u$. Set its $z$ to vacant at
+that moment and hold it vacant in the second half. Except on the
+previous bad event the free $z$ remains vacant, so domination
+continues. This is an unconditioned domination estimate with an
+added probability error, not a conditioning of the auxiliary law.
+The auxiliary branches then start independently with their free
+branch laws conditioned on vacancy of their root. These
+conditioning events each have probability at least $(1+\Lambda)^{-1}$.
+By the $L^2$ estimate after $u$, their total variation distance from
+the independent stationary branches is at most
+$\tfrac12 N\sqrt{1+\Lambda}e^{-u/R}$. The combined law with $z$
+vacant is finally within $\pi_1<\delta$ of $\mu_T$.
+
+In both cases the error is at most
+\[
+ \varepsilon=(1+u)(\delta+\delta^2)+\delta+
+              N\sqrt{1+\Lambda}\delta^2+\delta^3
+           \le(64N^2)^{-1}.
+\]
+The last inequality follows directly from
+$N,R,1+\Lambda\le e^L/1000$. A singleton is estimated by the same
+restart argument with no branches. The centroid recursion has depth
+at most $1+\lfloor\log_2 N\rfloor$ and at most $N$ removed sites.
+It follows that $D(T,t_*)\le N\varepsilon$ at
+$t_*=2u(1+\lfloor\log_2 N\rfloor)$, in either orientation.
+In the common-clock coupling from top and bottom, the disagreement
+probability at one vertex is the difference of the expectations
+of its increasing binary coordinate, hence at most $2N\varepsilon$.
+The expected Hamming distance is at most $2N^2\varepsilon$.
+Every fixed initial state and an independent stationary initial
+state may be sandwiched in this same coupling, so the expectation
+bounds the continuous total variation distance.
+
+For discrete updates this expected Hamming distance of the two
+extremal chains is nonincreasing with the number of steps: each
+increasing binary coordinate has decreasing expectation from the
+top and increasing expectation from the bottom by monotonicity of
+the discrete update kernel. The continuous-time distance is the
+Poisson mixture with mean $Nt_*$. The probability of a step count
+at most $\lceil2Nt_*\rceil$ is at least $1/2$, whence the discrete
+expected distance at that step is at most twice the continuous
+bound. This yields the theorem.
+\end{proof}
+
+For instance put $q=1/\sqrt5$ and $\Lr=q/(1-q)^6$.
+Applying the transfer to the continuous-time relaxation window for
+forests (the companion relaxation theorem), with
+$\Lambda=\Lr e^\tau$, $0\le \tau\le\tau_0$, gives
+\[
+ \log(1+t_{\mathrm{mix}}^{\rm worst}/N)
+     =\Theta(\log\log(2+N)+\tau\log(2+N)) .
+\]
+The lower bound uses the companion free-boundary degree-six slow
+family and the standard eigenfunction lower bound
+$t_{\rm mix}(1/4)\ge (t_{\rm rel}-1)\log 2$ for the heat bath.
+This transfers orders, not optimal exponents or a scaling function.
+
+\section{An electrical lower bound for reconstruction}
+Root a finite tree at $o$ and let $W$ be an antichain not containing
+$o$. Spins are denoted by $X_v$, with mean $\pi_v$ and variance
+$V_v$. For a child $i$ of $v$, set
+$q_i=\PP(X_i=1\mid X_v=0)$ and
+$\rho_{vi}=-q_i\sqrt{V_v/V_i}$. This is the correlation of the
+two standardized spins because the other transition has child
+occupation zero. Write $\Theta_v$ for the product of the correlations
+along the root path, and put an electrical resistance $\Theta_i^{-2}$
+on edge $(v,i)$. Short the terminals in $W$, and let $C_o$ be the
+effective conductance from $o$ (zero if $W$ is empty).
+\begin{thm}
+For every finite hard-core tree, with no degree, activity, or
+criticality restriction,
+\[
+ \frac{\operatorname{Var}(\E[X_o\mid X_W])}{V_o}
+                \ge \frac{C_o}{1+C_o}.
+\]
+The conductance has the recurrence
+$C_v=\sum_{i}\rho_{vi}^2C_i/(1+C_i)$ when rooted at $v$, with
+$C_w=\infty$ at terminals. There is no universal upper bound by
+a constant times this conductance even if all activities equal
+the same fixed positive number.
+\end{thm}
+\begin{proof}
+With $Z_v=(X_v-\pi_v)/\sqrt{V_v}$, the child innovations
+$Z_i-\rho_{vi} Z_v$ are orthogonal martingale differences
+for a parent-first exploration. The Markov property on the tree
+gives conditional expectation $\rho_{vi} Z_v$ even given earlier
+branches. Their variances are $1-\rho_{vi}^2\le1$.
+For a unit flow of current $f_i$ on each edge and $f_w$ at terminals,
+telescoping expresses
+$\sum_{w\in W}f_w Z_w/\Theta_w$ as $Z_o$ plus innovations with
+coefficients $f_i/\Theta_i$. It has covariance $1$ with $Z_o$ and
+variance at most $1+\sum_i f_i^2\Theta_i^{-2}$. The energy infimum
+is $1/C_o$ and variance of the conditional expectation is at least
+the variance of the linear projection onto this statistic.
+The recurrence follows by series and parallel addition with
+each child branch rescaled by $\rho_{vi}^{-2}$.
+
+For a counterexample to a degree-independent converse, take $o$
+with single child $v$, who has $m$ leaf children, all observed.
+For fixed common activity $\lambda>0$ put $r=\lambda/(1+\lambda)$
+and $x=q_v=\lambda(1-r)^m/(1+\lambda(1-r)^m)$.
+Then $V_v\asymp x$, $\pi_o=r+o(1)$, and the leaf variances
+are bounded away from zero. Given all leaves vacant the posterior
+occupation of $v$ equals $\lambda/(1+2\lambda)$ (compare the
+three possibilities for $o,v$); otherwise it is zero.
+Thus the normalized information about $v$ is of constant order,
+and single-branch regression gives normalized information
+$\asymp x$ about $o$, since $\rho_{ov}^2\asymp x$.
+Each $\rho_{v i}^2\asymp x$, so $C_o\asymp m x^2$ for large $m$.
+Their ratio tends to infinity. Using the unstandardized transition
+squares instead in the capacity would also fail as the first
+branch factor alone is $x^2$.
+\end{proof}
+
+\section{Sharp reconstruction distance at the window}
+Write $d=5$, $p=1/\sqrt d$, $L_d=p/(1-p)^{d+1}$ and
+$\Lambda=L_de^\tau$ with $|\tau|$ small. Let $q$ solve
+$q/(1-q)^{d+1}=\Lambda$ and $s=dq^2$. For a tree let
+$I_\Lambda(h)$ be the supremum of the normalized squared
+root information from its entire depth-$h$ layer, over activities
+at most $\Lambda$. Let $I_\Lambda^0(h)$ additionally require
+at most $d$ children, free boundary and common activity $\Lambda$.
+\begin{thm}\label{dist}
+Uniformly for small $|\tau|$ and all $h\ge1$,
+\[
+ c\left(\sum_{j=0}^h s^{-j}\right)^{-1}
+  \le I_\Lambda^0(h)\le I_\Lambda(h)
+  \le C\left(\sum_{j=0}^h s^{-j}\right)^{-1}.
+\]
+For $2\le d<5$ the same statement holds with the unrestricted
+supremum restricted to at most $d$ children.
+\end{thm}
+We use the companion relaxation proof's bound
+$I_\Lambda(h)\le C(h^{-1}+\tau_+)$ obtained by the independent
+disclosure differential inequality. Its proof uses the critical
+row inequality, near-equality rigidity, and strict positive sign of
+$6a(1-a)-1$ at $a=(1+\sqrt d)^{-1}$; as verified below all three
+hold also for $2\le d<5$ with at most $d$ children. The proof
+then uses the same finite-depth differential inequality since the
+conditional messages still satisfy that child bound. We give the
+additional sharp row estimate and the exact exponential-rate argument.
+
+Set $\alpha=(1+dq)^{-1}$ and $\beta=2(1-\alpha)>1$. For parent
+message $v$ and child messages $u_i$ satisfying
+$v/(1-v)\le\Lambda\prod_i(1-u_i)$ we have
+\begin{equation}\label{row}
+             v^{2\alpha}\sum_i u_i^\beta\le s.
+\end{equation}
+For fixed $X=\sum_i-\log(1-u_i)$ maximize the sum of
+$(1-e^{-x_i})^\beta$ on $\sum x_i=X$. If two distinct positive
+$u_i,u_j$ occur at a maximum, their first derivatives coincide.
+Writing $u_j/u_i=e^{2t}$, their equality gives
+\[
+ \frac1{u_i}+\frac1{u_j}
+  =2\cosh t\,\frac{\sinh(\beta t)}{\sinh((\beta-1)t)}
+  >\frac{2\beta}{\beta-1}.
+\]
+The inequality follows since $\sinh z/z$ is strictly increasing.
+But the second-to-first derivative ratio is
+$(\beta-1)/u_i-\beta$, and similarly for $u_j$, making their
+exchange second derivative positive, a contradiction. Thus
+there are $k$ identical positive messages $u$. Put
+$v_k=\Lambda(1-u)^k/(1+\Lambda(1-u)^k)$.
+The maximum $M_k=\max_u k v_k(u)^{2\alpha}u^\beta$ has unique
+maximizer $u_k$ given by $dq(1-u_k)=k u_k(1-v_k(u_k))$.
+In particular $u_d=q$, $M_d=s$. For real $k>0$, $u_k$ is
+strictly decreasing (the right side increases with both arguments)
+and the envelope derivative of $\log M_k$ in $\log k$ is
+$1-\beta g(u_k)$ where $g(u)=-(1-u)\log(1-u)/u$ decreases
+in $u$. The envelope derivative thus decreases strictly in $k$.
+For $2\le d<5$, at criticality $q\ge1/2$ and $\beta\le4/3$,
+so $\beta g(q)<1$, and only $k\le d$ is required. For $d=5$ at
+criticality it is negative at $k=5$: the first four terms of
+$-\log(1-q)$ give $\beta g(q)-1\ge 33/20-221\sqrt5/300>0$.
+At $k=4$, the defining polynomial in $u$ brackets
+$.5127<u_4<.513$, $v_4(u_4)<.4695$, while $g(.5127)<.7$,
+so the derivative is positive. Also
+\[
+ \sqrt{M_4}\le 2(\alpha v_4+(1-\alpha)u_4)
+    <2(.513-.308\cdot .0435)<1.
+\]
+The brackets follow by substitution using
+$2.2360679<\sqrt5<2.2360680$.
+All strict inequalities persist in a fixed neighborhood of
+criticality. Thus the integer maximum is at $k=d$.
+Near equality forces $v$ near $q$ even when the child number
+is unrestricted: for small $v$ the row bound
+$O(v^{2\alpha}\log(\Lambda/v))$ tends to zero, and otherwise
+the sorted sequence of $x_i$ has bounded total mass, so the
+power-sum tails are $O(k^{1-\beta})$. Compactness and the same
+strict exchange test in the limit give equality only at the
+stated row. This also checks the needed critical rigidity.
+For $2\le d\le5$ direct substitution gives $a(1-a)>1/6$.
+
+For $\tau\ge0$, or $h|\tau|\le4$, the bound
+$I_\Lambda(h)\le C(h^{-1}+\tau_+)$ has exactly the required
+upper order because $\log s\asymp\tau$ with matching sign.
+It follows by differentiating the equation for $q$ that
+$d\log s/d\tau=2(1-q)/(1+dq)$. For $\tau<0$ and $h|\tau|>4$
+take $j=\lceil1/|\tau|\rceil$ and $m=h-j$.
+The upper experiment bound replaces the final $j$ levels at each
+depth-$m$ vertex by revealing its spin independently with
+probability $T\le C/j$, as follows from binary channel comparison
+and the critical $C/j$ bound. Indeed conditioning on other branches
+leaves a prior between $(1-r)q_v$ and $q_v$, where
+$r=\Lambda_{\max}/(1+\Lambda_{\max})<1$. In the binary normalized
+variance formula the change of prior costs at most $(1-r)^{-2}$.
+The root information then cannot decrease when a branch is
+replaced by erasure with this dominating normalized information,
+by regression and the law of total variance; large $j$ ensures
+$T\le r$. Any bounded values of $j$ may be absorbed in constants.
+
+Differentiate the finite Bernoulli disclosure polynomial: with
+$P_{ui}$ the product of transition squares on the path from $u$ to $i$,
+$D_u=\sum_i P_{ui}/V_i$ over the unrevealed terminals in the conditional
+root component, and $V_*$ the original root variance, the derivative is
+$\E[V_o^2D_o]/((1-t)V_*)$. This follows by summing the individual
+binary regression gains and dividing by the erasure probability.
+Write $G_u=q_u^{2\alpha}D_u$, where $q_u$ at the root is its
+conditional occupation. At the last interior layer $G_u$ is
+bounded by $C q_u^{2\alpha}\log(\Lambda/q_u)$ because
+$V_i\ge(1-r)^2q_i$. Above, $G_u$ satisfies the exact weighted row
+recursion with weights $q_u^{2\alpha}q_i^\beta$, so
+$G_o\le Cs^{m-1}$ by \eqref{row}, even after conditioning.
+Moreover $\E[V_o^2q_o^{-2\alpha}]\le C V_*$ by the
+posterior-mean identity and $2-2\alpha\ge1$.
+Thus the disclosure derivative is at most $Cs^{m-1}$ for
+$t\le r$. Integrate to $T$ to obtain $Cj^{-1}s^{m-1}
+ \le C(1-s)s^h$ since $s^{-j-1}$ is uniformly bounded.
+
+For the lower bound construct a complete $d$-ary tree with exact
+transition $q$, taking the terminal odds $q/(1-q)$ and the
+interior activities $\Lambda$. Variances are uniformly comparable
+to those of the stationary two-state channel since the root prior
+and all descendants stay away from 0 and 1 near criticality.
+The uniform flow of depth-$j$ current $d^{-j}$ has energy
+at most $C\sum_{j=1}^h s^{-j}$ in the normalized resistance
+network (the variance ratios telescope along each branch).
+Apply the electrical lower bound above. To obtain common
+activity at leaves, approximate the desired odds $x=q/(1-q)$
+using finite free-boundary decorations. The singleton odds
+$\Lambda$ and the center of a $d$-leaf star bracket $x$;
+successively replace child types one at a time and retain adjacent
+outputs bracketing $x$ under the parent odds recursion.
+The logarithmic width contracts by at most
+$\Lambda/(1+\Lambda)$ at each step. Attach the resulting types
+at terminals, preserving the child bound and unpinned boundary.
+For fixed $h$ the core distribution tends to that with exact
+terminal odds, so normalized information converges. This proves
+Theorem~\ref{dist} with no claim about the leading constant.
+
+
+\section{Bounded-branching converse for the electrical bound}
+Suppose each vertex has at most $B$ children and activities at
+most $L_5$. For $B=2,3,4$ one may instead use $L_B$. With the
+same notation as the preceding sections,
+\begin{equation}\label{capacity}
+       \operatorname{Var}(\E[X_o\mid X_W])/V_o\le C_B C_o.
+\end{equation}
+Here is a verification including the dependence on $B$.
+At each vertex $v$ with subtree observations define
+$R_v=(\E[X_v\mid X_{W_v}]-\pi_v)/V_v$,
+$M_v=\E R_v^2$ and $T_v=\E R_v^4$.
+Away from directly observed vertices, $|R_v|\le C_B$:
+conditional on occupation the child branch law is included
+in the conditional-vacancy law with weight at least $1-r$,
+where all empty-parent transition probabilities are $\le r<1$.
+Their product likelihood ratio is bounded by $(1-r)^{-B}$.
+Normalizing to the unconditional density costs at most a further
+factor depending on $r$. In particular $T_v\le C_BM_v$ there.
+
+Under the product of unconditional child experiment laws,
+let $z_i=-q_i R_i$, $t_i=\E z_i^2$, $U_i=\E z_i^4$ and $S=\sum_i t_i$.
+For $y=\pi_v$ the two parental likelihoods are
+$L_0=\prod_i(1-yz_i)$ and $L_1=\prod_i(1+(1-y)z_i)$, and
+$L=(1-y)L_0+yL_1$. The exact moments are
+$\E_\otimes[(L_1-L_0)^2/L]$ and
+$\E_\otimes[(L_1-L_0)^4/L^3]$. The factors satisfy
+$1-yz_i\ge1-r$, $1+(1-y)z_i\ge0$ and $|z_i|\le(1-r)^{-2}$,
+including terminal observations; these bounds persist on every
+coordinate segment from $z_i$ to zero. Thus the derivatives in
+the two exact rational expressions are uniformly bounded.
+Expand each coordinate averaging operator as evaluation at
+zero plus its difference. Each difference cancels constants and
+linear terms and costs at most $t_i$ times a uniform bound of a
+second derivative. The single-coordinate terms are exactly $t_i,U_i$;
+the two-coordinate coefficient of $z_i^2z_j^2$ in the first
+expression is $1-6V_v$, by expansion at the origin. Bounding the
+remaining two-coordinate terms by
+$O(t_i\sqrt{t_jU_j}+t_j\sqrt{t_iU_i})$ and higher interactions
+by $O_B(S^3)$ gives
+\[
+ M_v=S+(1-6V_v)\sum_{i<j}t_i t_j
+           +O_B(S^3+S\sum_i\sqrt{t_iU_i}),\qquad
+ T_v\le\sum_i U_i+O_B(S^2).
+\]
+In particular $M_v=S+O_B(S^2)$ also follows by bounding all
+interactions of at least two coordinates by $O_B(S^2)$.
+
+Let $a=(1+\sqrt d)^{-1}$ for the critical row parameter with the
+chosen activity bound ($d=5$ except for the indicated smaller bounds).
+There are constants $A,D>0$ such that
+$u(x,y)=Ax^{2a}+D+1-D(y-a)^2$ satisfies, for any probability
+vector $(\alpha_i)$,
+\[
+ \sum_i\alpha_i^2\frac{u(q_i,\pi_i)}{q_i^2}
+ -u(q_v,y)-(1-6V_v)\sum_{i<j}\alpha_i\alpha_j\ge c_B>0 .
+\]
+Indeed the coefficient of $A$ is nonnegative by Cauchy--Schwarz
+and the critical row bound. Equality forces the critical
+row $q_v=q_i=p$, with $d$ active children and $\alpha_i=1/d$
+on those children. There $\pi_i-a=-p(y-a)$ and the remaining
+expression is
+$D(1-p^2)(y-a)^2-(1-6y(1-y))(d-1)/(2d)$, uniformly positive
+for large $D$ since $a(1-a)>1/6$. Compactness then gives the
+claimed bound for large $A$: allow zero messages and treat a
+quotient at zero as zero for vanishing numerator weight, infinity
+otherwise. Both nonnegative quotient sums are lower semicontinuous
+and the remainder is bounded below; the $A$ coefficient cannot
+vanish at $q_v=0$ since $\sum\alpha_i^2\ge1/B$.
+
+Set $F_v=M_v+\varepsilon T_v+u(q_v,y)M_v^2\asymp_B M_v$ at
+unobserved vertices. For small $S$, initially suppress directly
+observed child experiments. Insert $\alpha_i=t_i/S$ in the
+row inequality ($S=0$ is immediate), use $U_i=q_i^4T_i$,
+$M_v^2=S^2+O_B(S^3)$ and
+$S\sum_i\sqrt{t_iU_i}\le S^{3/2}\sqrt{\sum_iU_i}$.
+Young's inequality absorbs half of the fourth-moment gap
+$\varepsilon(1-r^2)\sum_i q_i^2T_i$ at cost $O_{B,\varepsilon}(S^3)$.
+Take first $\varepsilon$ small and then $S$ small. Since
+$T_i\ge M_i^2$, this yields
+\[
+ F_v\le\sum_{i\notin W}q_i^2\frac{F_i}{1+cF_i}
+              +C_B\sum_{i\in W}q_i^2/V_i .
+\]
+The last terms come from restoring direct child observations:
+the coordinate averaging difference bound costs at most
+$C_B t_i=C_Bq_i^2/V_i$ at such a terminal. If the suppressed
+sum is small but the original sum is not, the large-$S$ argument
+below still applies.
+
+For $S$ bounded below, the root information $M_v$ is bounded below
+because its largest single-child experiment contributes at least $S/B$.
+First reveal only terminals at distance at least $H$.
+By data processing and the critical $C/H$ depth bound of the
+companion relaxation argument, these experiments yield at most
+$C_B/(H-1)$ in $M_v$ (apply the depth estimate to each child,
+take its variance into account using $q_i^2/V_i\le C$, and use
+the coarse moment estimate). Next reveal the finitely many
+remaining terminals individually. Along an uncut path the
+conditioned transitions change by at most a factor
+$(1-r)^{-B}$ on each edge by the odds recursion and the child
+bound; likewise $V_v'/V_v$ is bounded, while $V_w'\ge(1-r)^2q_w$
+at the terminal, since the antichain excludes any observed
+descendants of $w$. Cut paths give zero gain.
+The one-site regression gain is $V_v'^2P_{vw}'/V_w'$, with $P'$
+the product of conditioned transition squares. Dividing by $V_v^2$
+shows
+\[
+ M_v\le C_B/(H-1)+C_{B,H}
+         \sum_{w:\,|w|-|v|<H}P_{vw}/V_w.
+\]
+Fix $H$ large; one of the boundedly many terms is now bounded
+below. That path alone yields conductance at least
+$V_vP_{vw}/(H V_w)$, since its effective resistance is at most
+$H$ times its last resistance. Thus $F_v\le C_B C_v/V_v$ in this
+case. In the small-information case the displayed inequality
+for $F_v$ proves the same inductively with a sufficiently large
+constant: insert $F_i\le K C_i/V_i$, use $cK\ge V_i$ and
+$C_v/V_v=\sum_i q_i^2(C_i/V_i)/(1+C_i)$. At terminals the
+branch value is interpreted by the limit $C_i=\infty$.
+This proves \eqref{capacity}; its degree dependence is necessary
+by the preceding counterexample.
+
+For comparison, electrical flows for symmetric broadcasting are
+classical \cite{EKPS}. The bounded-degree upper comparison here
+uses the nonsymmetric hard-core likelihoods and critical row
+geometry; the lower bound alone does not imply it.
+\begin{thebibliography}{9}
+\bibitem{EKPS} W. Evans, C. Kenyon, Y. Peres and L. J. Schulman,
+\emph{Broadcasting on trees and the Ising model}, Ann. Appl. Probab.
+10 (2000), 410--433.
+\bibitem{forest} requirebuzz, \emph{Critical profiles for hard-core
+forests},
+\href{https://requirebuzz.github.io/results/forest-critical-profiles/}{first edition}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

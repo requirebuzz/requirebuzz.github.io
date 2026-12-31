@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{A logarithmic regularity threshold for Fourier maxima on Brownian graphs}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For standard vector Brownian motion, we examine the maximal Fourier amplitude of path-dependent continuous time densities. A modulus of continuity \(\sqrt h(\log(e/h))^{-\delta}\) yields a finite critical Fourier amplitude for every density if and only if \(\delta\ge1/2\). At equality the amplitudes are unbounded in every uniform neighbourhood of the constant probability density, although each is finite. Below equality there are positive probability densities arbitrarily close to the constant one with infinite amplitude. We also identify the exact amplitude for densities strictly above this logarithmic threshold.
+\end{abstract}
+
+\section{Setup and results}
+Let \(B_t\) be standard \(m\)-dimensional Brownian motion, \(0\le t\le1\), \(m\ge1\), and \(Z_t=(t,B_t)\). For real \(w\in L^1[0,1]\) set
+\[
+ F_w(q)=\int_0^1 w(t)e^{iq\cdot Z_t}\,dt,\qquad
+ L(w)=\limsup_{|q|\to\infty}\sqrt{|q|/\log |q|}\,|F_w(q)| .
+\]
+Here \(q\) is angular frequency. Let \(\mathcal H_\delta\) be the class of real continuous functions \(w\) satisfying, for some finite \(C_w\),
+\[
+ |w(t)-w(s)|\le C_w |t-s|^{1/2}
+                 (\log(e/|t-s|))^{-\delta}.
+\]
+Write \(n=1+m/2\).
+\begin{theorem}
+Almost surely, on one event valid for all the following statements:
+\begin{enumerate}
+ \item If \(\delta>1/2\), then \(L(w)=\sqrt n\,\|w\|_2\) for every \(w\in\mathcal H_\delta\).
+ \item If \(\delta=1/2\), every \(w\in\mathcal H_\delta\) has \(L(w)<\infty\), but \(L(w)\) is unbounded over strictly positive probability densities in this class in any uniform neighbourhood of \(1\).
+ \item If \(\delta<1/2\), there exist strictly positive probability densities in \(\mathcal H_\delta\), arbitrarily uniformly close to \(1\), with \(L(w)=\infty\).
+\end{enumerate}
+All densities may depend on the entire Brownian path.
+\end{theorem}
+Fraser and Sahlsten \cite[Theorem 1.3]{FS} give the order of the upper bound for the natural graph measure in the one-dimensional case. We study the density-regularity threshold and the amplitude, not the Fourier dimension alone. No optimisation over all path-dependent measures is claimed here.
+
+\section{Elementary estimates and a transfer from lattices}
+Set \(D(q)=\max(1,|u|,|v|^2)\) for \(q=(u,v)\) and \(\phi_q(t)=e^{iq\cdot Z_t}\). It\^o's formula with \(a_q=iu-|v|^2/2\) gives, for intervals \(I=[s,t]\),
+\begin{equation}\label{eq:ito}
+ \int_I\phi_q(r)\,dr
+ =\frac{\phi_q(t)-\phi_q(s)}{a_q}
+       -\frac{iv}{a_q}\cdot\int_I\phi_q(r)\,dB_r .
+\end{equation}
+The same holds with a fixed step weight, adding its finitely many endpoint terms. Fixed moments of the integral against \(dB\) over length \(h\) are \(O_p(\sqrt h)\) by the martingale inequality, and its real and imaginary tails are sub-Gaussian by the exponential martingale bound. On any fixed lattice of mesh \(a>0\), the number of frequencies with \(D\le T\) is \(O_a(T^n)\). Thus by a union bound and Borel--Cantelli, for each fixed step weight,
+\begin{equation}\label{eq:rough}
+ |F_w(q)|\le C_w\{D^{-1}+|v|D^{-1}\sqrt{\log D}\}
+\end{equation}
+on the lattice at all sufficiently large \(D\); the eventual bound may be taken uniform over any prescribed countable sequence of meshes, with start scales depending on the mesh. For a countable family of steps this gives a common event.
+
+We will transfer upper bounds for \(L\) from meshes tending to zero. For any measure supported on the compact graph, its transform and first derivatives are convolutions with fixed Schwartz kernels, by multiplying the measure by a smooth cut-off equal to one on the graph. Put \(W(q)=\sqrt{(2+|q|)/\log(2+|q|)}\), \(W_A=\min(W,A)\). The ratio \(W_A(q)/W_A(q-y)\lesssim1+|y|\), uniformly in \(A\), gives \(\|W_A\nabla F\|_\infty\le C\|W_A F\|_\infty\). Integrating to the nearest point on a lattice of small mesh \(a\) gives a bound on \(\|W_A F\|_\infty\) in terms of its lattice norm after absorption of \(Ca\|W_A F\|_\infty\). Let \(A\to\infty\). The convolution then gives the same gradient bound for the limsup at infinity, since the contribution of any fixed bounded set vanishes there. Consequently the limsup over the full space is at most \((1-C'a)^{-1}\) times the lattice limsup. Constants depend on the compact support, not on the particular measure. Pathwise the graph is in some compact box, so arbitrary small members of a fixed countable family of meshes suffice.
+
+\section{Sharp constants for step weights}
+We supply the moderate-deviation argument used to establish sharp step constants. Fix a nonzero real dyadic step \(w\) and write \(d_w=\|w\|_2\).
+For \(u\asymp T\), \(|v|\asymp\sqrt T\), define
+\[
+ X_q=\frac{\sqrt T\,F_w(q)}{d_w\sigma_q},\qquad
+ \sigma_q^2=\frac{T|v|^2}{u^2+|v|^4/4}.
+\]
+Under this normalisation the limiting complex Gaussian variance is 1, with vanishing pseudo-variance. Uniformly over polynomially many deterministic choices of such frequencies, a quantitative version holds after conditioning on a fine enough Brownian skeleton, as follows.
+
+\begin{lemma}\label{lem:skeleton}
+Fix any \(\rho>0\) and select a dyadic skeleton with mesh \(\ell\asymp T^{-a_0}\), \(0<a_0<1/8\). For one normalised coordinate, or two coordinates with \(D(q-q')\ge T^\rho\) and both \(u,u'\asymp T>0\), the real covariance matrix given the skeleton differs from the covariance of independent standard circular complex Gaussians by \(O(T^{-c})\); the mean is \(O(T^{-c})\), for some \(c>0\). For \(\chi\in C_c^\infty((0,1))\) nonnegative and nonzero and fixed \(\beta>0\),
+\[
+ \EE\!\left[\prod_{j=1}^k\chi(|X_{q_j}|^2-\beta\log T)
+                  \,\middle|\,\text{skeleton}\right]
+ =(\gamma_\chi T^{-\beta})^k(1+O(T^{-c'})),\qquad k=1,2 ,
+\]
+where \(\gamma_\chi=\int_0^1\chi(t)e^{-t}\,dt\), some \(c'>0\), and the estimates hold simultaneously outside a skeleton event of probability \(O_A(T^{-A})\) for arbitrary fixed \(A\).
+\end{lemma}
+\begin{proof}
+Conditional on the skeleton the bridges are independent; for \(T\) large every jump of \(w\) is a skeleton point. The conditional expectation of each normalised interval integral is \(O(T^{-1/2})\) because the bridge-variance factor is \(\exp(-|v|^2 s(\ell-s)/(2\ell))\) at offset \(s\); integrating this factor costs \(O(T^{-1})\). The total mean is \(O(T^{a_0-1/2})\). By \eqref{eq:ito}, every fixed unconditional \(p\)-moment norm of an interval contribution is \(O_p(\sqrt\ell)\). Conditional Jensen and Markov with arbitrarily high moments give simultaneous conditional moment bounds \(O_p(T^\epsilon\sqrt\ell)\) on a good skeleton, for any fixed finite list of orders and any \(\epsilon>0\).
+
+For the covariance compare the sum of skeleton-conditional interval product expectations with the sum of left-endpoint-conditional product expectations. Differences are martingale differences for the skeleton filtration, each of \(L^p\)-size \(O_p(\ell)\) by the same moment bounds. Their sum is \(O_{L^p}(\sqrt\ell)\). This uses the fixed \(p\) martingale square-function bound \(\|\sum_i d_i\|_p\le C_p(\sum_i\|d_i\|_p^2)^{1/2}\), \(p\ge2\). The two martingale integrals in \eqref{eq:ito} give by isometry a constant bounded prefactor times the conditional expectation of \(\int_I w^2\phi_{q-q'}\); without conjugation the argument is \(q+q'\). Replacing these conditional expectations by the actual integrals costs \(O_{L^p}(\sqrt\ell)\) by the same argument. Endpoint terms total \(O_{L^p}(T^{(a_0-1)/2}+T^{a_0-1})\) by the per-interval bounds \(O(\sqrt\ell)\), \(O(T^{-1/2})\). Subtracting products of conditional means costs \(O(T^{a_0-1})\). On the diagonal the conjugate prefactor is exactly \(1/d_w^2\), giving variance 1. For the other terms \eqref{eq:ito} applied at the deterministic sum and difference frequencies gives \(O_{L^p}(D^{-1/2})\) apart from a constant depending on \(w\). This is a negative power of \(T\) by separation or by \(u+u'\asymp T\). Taking arbitrarily high \(p\) and using a union bound proves the desired covariance estimates, interpreted as inequalities on the skeleton alone.
+
+Here are details ensuring the approximation has \emph{relative} precision on the rare shells. For either real vector of dimension \(2k\), condition on the good skeleton and write it as a sum of independent interval vectors. Expand the logarithm of each centred characteristic function on \(|\zeta|\le T^{a_0/20}\) using the moment bounds; choose \(\epsilon<a_0/100\). A power of degree \(j\) times its coefficient is \(O_j(T^{-0.44a_0j})\) there. The logarithm is well defined near 1. Sum over intervals, keep mean and covariance exactly, and expand the exponential of the terms of degree at least three, whose total size is a negative power on the stated ball. By taking the Taylor orders large, the uniform error is \(O(T^{-A'})\) for any prescribed fixed \(A'\), and the approximating characteristic function is the Gaussian one times a finite polynomial with nonconstant coefficients \(O(T^{-c''})\). This follows directly from the Taylor remainder \(O(T^{a_0-0.44a_0(j+1)})\) after keeping order \(j\) in the interval expansion. The constant term is one. Each derivative of fixed order of the product test has at most a fixed power of \(\log T\) in its \(L^1\) norm, by its radial support. Thus Fourier inversion, using sufficiently many such derivatives for the tail off the ball, makes the approximation error \(O(T^{-A''})\) for any prescribed \(A''\), plus finitely many Gaussian derivative expectations times coefficients \(O(T^{-c''})\). All those derivatives are supported on the same annuli. The Gaussian density on these annuli is \(1+O(T^{-c_1})\) times the independent circular density, by the mean and covariance bounds and \(|X|=O(\sqrt{\log T})\). Derivative expectations are therefore \(O(T^{-k\beta}(\log T)^C)\). Choosing \(A''>k\beta+1\) yields the relative estimate. The moment orders, polynomial orders and union bound are fixed in that order, so the good event may be chosen after the finite list of tests.
+\end{proof}
+
+For the upper bound use \(\sqrt{|u|}F_w(q)/d_w\), whose complex variance is at most \(1+O(T^{-c})\) by the same computation. Outside \(l\sqrt{|u|}\le |v|\le M_0\sqrt{|u|}\), \eqref{eq:rough} gives an arbitrarily small normalised bound by taking \(l\) small and \(M_0\) large. Inside this sector \(|q|/|u|\to1\) and there are \(O(T^n)\) lattice points with \(T\le |u|\le2T\); take \(u>0\) using reality. A smooth majorant of the event \(|\sqrt{|u|}F_w(q)/d_w|\ge\sqrt{(n+\epsilon)\log T}\), cut off at radius \(\log^2 T\), can be used in the same Taylor proof. Take it with a transition of bounded width in modulus, so its support begins at \(\sqrt{(n+\epsilon)\log T}-1\). Its Gaussian derivative expectations are \(O(T^{-n-\epsilon+o(1)})\), since the covariance is uniformly bounded above by \((1+o(1))I/2\) on real coordinates and the mean is negligible. The part beyond \(\log^2 T\) has probability smaller than any fixed power by the unconditional martingale bound. Thus the probabilities are summable over lattice points and dyadic \(T\) for each \(\epsilon>0\); transfer from small meshes gives \(L(w)\le\sqrt n\,d_w\).
+
+For the lower bound fix a small window about \((u/T,v/\sqrt T)=(1,\sqrt2 e_1)\) and choose deterministic lattice frequencies separated so \(D(q-q')\ge T^\rho\). For example take horizontal steps of size comparable to \(T^\rho\) and vertical coordinate steps comparable to \(T^{\rho/2}\); there are \(\asymp T^{n(1-\rho)}\) such frequencies. Pick \(0<\beta<n(1-\rho)\). The first and second moment statements of Lemma~\ref{lem:skeleton} show that the average of the smooth shell tests, divided by \(\gamma_\chi T^{-\beta}\), converges almost surely to 1 along dyadic \(T\). Indeed the diagonal relative variance is \(O(T^{\beta-n(1-\rho)})\), by applying the same lemma with \(\chi^2\), and the off-diagonal relative error is a negative power. Use conditional Chebyshev and summability, including the bad skeleton event. Hence at some such frequency \(|X_q|^2\ge\beta\log T\). As the window shrinks, \(\sigma_q\sqrt{|q|/T}\) is uniformly as close to 1 as desired. Let \(\rho\downarrow0,\ \beta\uparrow n\) on countable sequences. This proves \(L(w)\ge\sqrt n\,d_w\). Taking a countable dense family of rational step weights, and using the finite upper bound for each basis step to extend by the triangle inequality on each finite partition, gives simultaneously
+\begin{equation}\label{eq:step}
+ L(w)=\sqrt n\,\|w\|_2\quad\text{for every real dyadic step }w.
+\end{equation}
+
+\section{The upper bound at critical logarithmic regularity}
+Use dyadic partitions \(\mathcal D_j\) and their conditional averages \(E_j\). For each interval \(I\in\mathcal D_j\), let \(r_I\) be \(+1\) on the left half, \(-1\) on the right, and zero elsewhere. At \(T=2^N\le D(q)<2T\), \(j\le N\), the variables
+\[
+ U_I=\sqrt{T/|I|}\left|\int r_I(t)\phi_q(t)\,dt\right|
+\]
+have a uniform sub-Gaussian tail by \eqref{eq:ito}; the endpoint cost is \(O(1)\) since \(|I|\ge T^{-1}\). For fixed \(q,j\) they are independent, since absolute values cancel the starting phase and the Brownian increments are independent. Their centred averages have tails at most \(2e^{-c2^j x^2}\). A union bound over the \(O(T^n(N+1))\) lattice-frequency and level choices, followed by Borel--Cantelli, gives
+\[
+ 2^{-j}\sum_I U_I\le C_m(1+2^{-j/2}\sqrt N)
+\]
+eventually, simultaneously, on each mesh in a countable sequence.
+
+The Haar coefficient of \(E_{j+1}w-E_jw\) on \(I\) is bounded by \(C_w2^{-j/2}(1+j)^{-\delta}\), directly by the modulus. For \(j>N\) one may bound the entire tail \(w-E_{N+1}w\) in supremum norm. Consequently for fixed \(J\le N\),
+\[
+ \sqrt{T/\log T}|F_{w-E_Jw}(q)|
+ \le C'_w\left[
+ \sum_{j\ge J}2^{-j/2}(1+j)^{-\delta}
+ +N^{-1/2}\sum_{j=J}^N (1+j)^{-\delta}
+ +N^{-1/2}(1+N)^{-\delta}\right].
+\]
+The Euclidean normalisation is at most a constant times this, since \(|q|\lesssim D(q)\) and the scalar weight is comparable to an increasing function. For \(\delta=1/2\) the bound is finite at infinity; for \(\delta>1/2\) take \(N\to\infty\) then \(J\to\infty\) to make it vanish. Transfer from lattices, then \eqref{eq:step} and the triangle inequality for \(L\), yield the first assertion and the finiteness part of the second. These estimates hold on a single pathwise event and impose no measurability restriction on \(w\) as a function of the path.
+
+\section{Path-dependent densities with large amplitude}
+Fix a nonzero real \(\varphi\in C_c^\infty(0,1)\) of integral zero, and denote its rescaling to \(I=[a,a+h]\), extended by zero, by \(\varphi_I(t)=\varphi((t-a)/h)\). Set \(q_N=(2^N,\sqrt{2^{N+1}}\,e_1)\). Uniformly for \(N/4\le j\le N/2\), almost surely eventually
+\begin{equation}\label{eq:bump}
+ \sum_{I\in\mathcal D_j}\left|\int \varphi_I(t)\phi_{q_N}(t)\,dt\right|
+ \ge c\,2^{j/2}2^{-N/2}.
+\end{equation}
+To prove it, normalise each absolute value by \(\sqrt{2^N/h}\). The resulting variables are independent. In \eqref{eq:ito} integrated against the smooth weight, the martingale term has squared mean \(\|\varphi\|_2^2\) after this normalisation (the optimal ratio is \(|v|^2=2u\)); its fourth moment is uniformly bounded. The non-martingale term has size at most \(C(2^Nh)^{-1/2}\) by the total variation of \(\varphi_I\). Thus each absolute value exceeds a fixed positive threshold with uniformly positive probability, by the second and fourth moment bounds. An exponential bound for the number of successes and Borel--Cantelli give \eqref{eq:bump}, since \(j\ge N/4\).
+
+Let \(N_k=16^k\). For arbitrary \(A>0\), choose signs in
+\[
+ w(t)=1+A\sum_{k\ge k_0}\ 
+         \sum_{N_k/4\le j\le N_k/2}
+          2^{-j/2}(1+j)^{-\delta}
+                    \sum_{I\in\mathcal D_j}\varepsilon_I\varphi_I(t).
+\]
+For the \(k\)-th band choose a common complex direction so that the sum of absolute real projections of the bump integrals at \(q_{N_k}\), with their weights, is at least \(2/\pi\) times their total magnitude (average over direction). Choose signs so all these projections agree, and flip all new signs, if necessary, to align with the projection of the part of the density already constructed. Then \eqref{eq:bump} implies the normalised Fourier amplitude of this partial sum at \(q_{N_k}\) is at least \(c_\delta A N_k^{1/2-\delta}\). Future bands start at \(j\ge4N_k\), so their supremum norm after the frequency normalisation is \(o(1)\).
+
+Each level has modulus bounded by
+\(C_\varphi A 2^{-j/2}(1+j)^{-\delta}\min(1,2^j|t-s|)\), uniformly across cell boundaries. Summing on both sides of \(2^j|t-s|=1\) yields the claimed \(\mathcal H_\delta\) bound by geometric summation with a polynomial factor. All perturbations have integral zero and the entire perturbation is uniformly small for large \(k_0\), regardless of the signs. Thus \(w\) is positive, normalised and can be placed in any uniform neighbourhood of 1. If \(\delta=1/2\), let \(A\) be arbitrarily large; if \(\delta<1/2\), any \(A>0\) gives infinite limsup. All constructions use the single event for \eqref{eq:bump} and the pathwise upper bound. This proves the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{FS} J. M. Fraser and T. Sahlsten,
+\emph{On the Fourier analytic structure of the Brownian graph},
+\href{https://msp.org/apde/2018/11-1/apde-v11-n1-p03-s.pdf}{Anal. PDE 11 (2018), 115--132}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

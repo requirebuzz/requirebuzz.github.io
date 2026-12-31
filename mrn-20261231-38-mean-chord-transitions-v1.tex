@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{Coexistence and two transitions in the mean-chord problem}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the largest \(p\)-th mean chord functional for closed unit-speed curves at a fixed arclength separation. Near half the perimeter, the circle gives way continuously to a unique small noncircular branch. We identify a boundary of this regime and prove that a second, discontinuous transition occurs on its half-perimeter side: two noncircular maximisers coexist, one uniformly separated from the circle. The global threshold is locally semiconcave. We do not determine the location of the boundary or the identity of the distant branch.
+\end{abstract}
+\section{Statement}
+Let the ambient space be a real Hilbert space of dimension at least two. Curves are closed on \(\R/(2\pi\mathbb Z)\), absolutely continuous, with a.e. unit speed. Write \(T\) for the tangent, use normalised integration \(\E\) on this circle, and set
+\[
+ A_v T(s)=\frac{1}{2\sin v}\int_{s-v}^{s+v}T(t)\,dt,\qquad
+ J_{v,p}(T)=\E|A_vT|^p,\qquad 0<v\le\pi/2.
+\]
+For circular tangents \(J_{v,p}=1\). Let \(p_g(v)\) be the largest exponent for which all curves have \(J_{v,p}\le1\), and put \(y=\sin^2 v,\ P(v)=3/y\). Denote the circular tangent family by \(\mathcal C\), measuring distance in \(L^2\) modulo rigid motions. Let
+\[
+ U=\{v:p_g(v)=P(v)\text{ and only circles maximise at }P(v)\}.
+\]
+\begin{theorem}\label{thm:main}
+The set \(U\) is relatively open, and its component at half the perimeter is \((v_*,\pi/2]\), with
+\(\arcsin\sqrt{15/19}<v_*<\pi/2\).
+For each \(v\in U\), immediately above \(P(v)\) there is a unique maximiser up to isometries and parameter shifts, with central symmetry and two perpendicular reflection axes. Its angular amplitude is asymptotic to a positive constant times \(\sqrt{p-P(v)}\).
+
+At any relative boundary point \(v_0\) of \(U\), there is coexistence of the circle and a noncircular maximiser at \(p_0=P(v_0)=p_g(v_0)\). In a neighbourhood of \((v_0,p_0)\) there exist \(d>0\) and a locally Lipschitz semiconcave \(q\), with \(q(v_0)=p_0\), such that \(p_g=\min(P,q)\). Below \(q(v)\) the only maximiser is the circle for \(p\le P(v)\) and the unique small branch otherwise. At \(q(v)\) this near maximiser coexists with one at distance at least \(d\) from \(\mathcal C\); above \(q(v)\) all maximisers are at distance at least \(d\). The maximal value has a positive derivative jump in \(p\) there.
+
+In particular, for all \(v>v_*\) sufficiently close to \(v_*\), there are two transitions in that order, with distinct noncircular maximisers at the second. The intermediate interval collapses as \(v\downarrow v_*\), but the second jump in shape does not. For every \(v\) with \(p_g(v)<P(v)\), the circle coexists with a distant noncircular maximiser at \(p_g(v)\). The function \(p_g\) is locally semiconcave throughout the interior, and on any compact interval of separations the distance to \(\mathcal C\) of noncircular maximisers coexisting at \(p_g\) is bounded uniformly away from zero.
+\end{theorem}
+The classical mean-chord problem and a local variation calculation appear in \cite{EFH}. The local Hessian here is computed directly in the exact unit-speed, closed tangent chart, with the convention above. The fixed-exponent uniform bound \(p_g\ge12/5\) is from \cite{earlier}; no prior assertion about the competing branches or their uniqueness is used.
+
+\section{Compactness and regularity needed for the transitions}\label{sec:compact}
+We record the needed global input with proof. In this section use unnormalised integration, and write \(AT(s)=\int_s^{s+u}T\), \(u=2v\le\pi\); this merely rescales and translates the window. For \(p>2\), maximise \(\int|AT|^p\) on \(\int T=0,\ |T|\le1\). Work first in a separable infinite-dimensional Hilbert space. Any maximising sequence of primitives, based at zero, can be rotated so that its values at the first \(k\) points of a fixed dense countable set span the first \(k\) coordinates (or lie in their span). A diagonal subsequence and equicontinuity yield a uniform limit, also 1-Lipschitz and closed. This gives a maximum. A maximum has \(|T|=1\) a.e.: on a positive-measure set with uniform slack choose two distinct density points separated by a window, use equal small-measure pieces near the points and add opposite constant vectors there. Both signs of the perturbation are admissible and the windowed perturbation is nonzero on an open set, contradicting strict convexity. Every curve in any Hilbert space is contained in a separable subspace.
+
+Put \(m=AT,\ w=|m|^{p-2},\ B=A^*wA,\ G=BT\). Linearising gives
+\[
+ G=b+\lambda T,\qquad \lambda=|G-b|
+\]
+for a constant \(b\). Indeed minimise \(\int|G-b|\) over constants (weak lower semicontinuity and coercivity). The subgradient condition says that the integral of the unit directions on \(G\ne b\) can be cancelled by a vector of length at most the measure of the zero set. Fill that set with a vector of length at most one, obtaining an admissible field realising the upper bound for the linear functional \(\int G\cdot T\). The given maximiser realises it as well, proving the equation.
+
+Adding a new perpendicular direction and varying with mean-zero scalar \(g\) gives
+\begin{equation}\label{eq:q}
+ \int\lambda g^2-\int w(Ag)^2\ge0.
+\end{equation}
+For bounded \(g\) use perpendicular component \(\epsilon g\) and component in the original span \(\sqrt{1-\epsilon^2g^2}(T+z)/|T+z|\). The derivative of the mean in \(z\) at zero is \(2\pi I-\int T\otimes T\), invertible when \(T\) is not line-valued (the integral is compact and an eigenvalue \(2\pi\) would force line-valuedness). Hence a correction \(z=O(\epsilon^2)\) restores the mean. The second-order condition gives \eqref{eq:q}. For line-valued \(T=\pm e\), take \(b\) on the line. On either sign there is positive measure with \(\lambda<\delta\) for every \(\delta>0\), by continuity of \(G-b\) and the two signs' positive measures (a sign present only at zeros already has this property). With \(z=0\), correct the axial mean error, of order \(\epsilon^2\), by modifying the axial component towards zero on the appropriate sign set with \(\lambda<\delta\). This stays in the unit ball for sufficiently small \(\epsilon\). The cost in the quadratic expansion is \(O(\delta\epsilon^2)\) since the correcting mean cancels the constant multiplier term. Let \(\delta\downarrow0\). Approximation extends \eqref{eq:q} to mean-zero \(L^2\).
+
+In fact \(\lambda>0\) everywhere. If \(\lambda(s_0)=0\), take a nonnegative unit-integral bump \(\eta_\epsilon\) proportional to \((\epsilon+|s-s_0|)^{-1}\) near \(s_0\). Since \(\lambda\) is Lipschitz, \(\int\lambda\eta_\epsilon^2\to0\); and \(A\eta_\epsilon\to\chi_x(s_0)\) a.e., with \(\chi_x\) the indicator of the window beginning at \(x\). Substituting \(g=f-\eta_\epsilon\int f\) into \eqref{eq:q} gives \(\langle f,Kf\rangle\le\int\lambda f^2\) for all \(f\), with nonnegative kernel
+\[
+ K(s,t)=\int w(x)\big(\chi_x(s)-\chi_x(s_0)\big)
+                    \big(\chi_x(t)-\chi_x(s_0)\big)\,dx .
+\]
+Closure gives \(KT=G-G(s_0)=\lambda T\). Applying the inequality to 1 and comparing the sum on components of \(T\) gives \(\iint K(s,t)|T(s)-T(t)|^2=0\). For a.e. window with \(w>0\), the arc not containing \(s_0\) must therefore have constant tangent. It cannot have length greater than half the circle by the mean-zero condition; at exactly half the complementary arc must be the opposite constant. Thus in either case \(|m|=u\) at a.e. such window. Since \(w=|m|^{p-2}\), continuity forces \(|m|\) constant, either zero or \(u\). Zero contradicts positive circular value; \(u\) would make \(T\) constant by overlapping windows. This proves the claim. The equation now yields \(T\in C^1\) and rules out line-valuedness.
+
+For planarity, let \(f\) be a scalar projection of \(T\) with only simple zeros. It has equality in \eqref{eq:q}, hence \(Bf=\lambda f+\text{constant}\). Suppose it has \(2k\ge4\) alternating sign intervals \(I_i\), signs \(e_i\), masses \(x_i=\int_{I_i}|f|\), normalised so each sign group's masses sum to 1. Let \(\xi_i\) be independent centred unit-variance variables. On \(I_i\) put
+\[
+ g=\left(\xi_i/\sqrt{x_i}-\sum_{e_j=e_i}\sqrt{x_j}\xi_j\right)f,\qquad
+ d=(1/x_i-1)f.
+\]
+Both have zero integral, and \(\EE_\xi\int\lambda g^2=\int\lambda fd=\int w(Af)(Ad)\). For a window let \(u_i\) be its included mass fraction of interval \(i\), \(P,N\) its positive and negative included masses, and \(D=\sum_i e_i u_i\). Then
+\[
+ R=\EE_\xi(Ag)^2-(Af)(Ad)
+   =\sum_i x_i u_i^2-2PN-(P-N)D.
+\]
+This is individually affine in the mass fractions, and unchanged under taking the complementary window. For endpoints in different intervals round the two partial fractions independently to 0 or 1 with their correct means. At each resulting contiguous block \(D=0,\pm1\) and
+\(R=(1-D)P(1-N)+(1+D)N(1-P)\ge0\).
+If both endpoints are interior to different intervals, some rounding gives an even block of length between 2 and \(2k-2\), so \(R>0\). Endpoints in one interval give \(R=0\) by taking the arc inside that interval or its complement. If a sign interval has length at least \(u\), take windows just straddling its end; opposite endpoint signs imply \((Af)'\ne0\), yielding an open set with \(w>0\) and \(R>0\). If none has that length, a.e. window has endpoints in different intervals and \(\int w>0\). In all cases this contradicts \eqref{eq:q} averaged in \(g\).
+
+If a primitive is not planar, take four affinely independent points in cyclic order, and an affine functional assigning alternating values to them. Its tangent projection has alternating signs somewhere in the intervening arcs, persisting under small perturbations. A perturbation can be chosen with only simple zeros: use a finite-dimensional subspace containing the direction and a finite net of the unit tangent image, so the incidence equation \(\langle a,T(s)\rangle=0\) is a \(C^1\) submersion, and apply the equal-dimensional \(C^1\) Sard theorem to projection onto the \(a\)-space. This contradicts the sign bound. For a planar tangent its continuous lifted angle is monotone with degree \(1\), after reversal if necessary: degree at least two in magnitude forces at least four transverse crossings of a generic line; degree zero has angle range wider than \(\pi\) by closure and crosses each of two successive opposite regular angles at least twice. Degree one with a backwards passage crosses one regular angle at least three times and its opposite at least once. Thus the curve has supporting tangents and is simple: a return to the same supporting line can only occur on a flat arc or at the starting point, because the normal projection first increases and then decreases. A flat contact arc has length strictly less than half the circle by closure and non-line-valuedness. Differentiating the multiplier equation and projecting on the inward unit normal gives
+\[
+ \lambda\kappa=\nu\cdot[w(s)m(s)-w(s-u)m(s-u)].
+\]
+Both terms have nonnegative inward contribution. If a flat arc existed, each of its points would therefore have its two distance-\(u\) neighbours on the supporting line (a zero weight implies a zero chord). This is impossible just before its endpoint, since its length is less than half the circle. Thus there are no flat arcs, the terms are strictly positive, and all nontrivial chords are nonzero. Repeated differentiation now yields smoothness.
+
+The above global optimum is planar, so the value is the same in any Hilbert dimension at least two and any maximiser there has the proved properties by embedding. It also gives the compactness used below. Along converging \(v>0,p>2\), planar maximisers based at zero have uniformly convergent primitives after passing to a subsequence. The limit is a maximiser of the relaxed problem by comparison with fixed competitors, hence unit-speed. Weak convergence of tangents and equality of norms give strong \(L^2\) convergence. The fields \(G\) converge uniformly, and the constants \(b\) are bounded in the plane (a minimiser lies in the convex hull of the image of \(G\)). A limit is a minimiser for the limiting problem, necessarily with strictly positive \(\min\lambda\) by the preceding argument. The normalised multiplier equation gives uniform convergence of tangents; all limiting chords are nonzero, so differentiation gives convergence in every fixed \(C^k\) norm.
+
+\section{The half-perimeter endpoint}
+At \(v=\pi/2\) put \(z(s)=(\gamma(s+\pi)-\gamma(s))/2,\ r=|z|\). Then \(z\) is antiperiodic and \(|z'|\le1\). Suppose \(a=\min r<b=\max r\). Set \(K=(b^4-a^4)/(b-a)\) and \(h=a(K-a^3)=b(K-b^3)\); the function \(r(K-r^3)\) is concave on \([a,b]\) and at least \(h\). Decomposing speed into radial and angular components and applying Cauchy--Schwarz gives
+\[
+ K-r^3\ge h |(z/r)'|+\sqrt{(K-r^3)^2-h^2/r^2}\,|r'|.
+\]
+If \(a=0\), omit the first term and take \(h=0\) throughout. On a half-period the radius attains both extrema, returning to its initial value, while the direction turns between antipodal points, of spherical distance \(\pi\) if \(a>0\). Hence
+\[
+ \E r^3\le K-h-\frac2\pi\int_a^b\sqrt{(K-x^3)^2-h^2/x^2}\,dx .
+\]
+Write \(x=Rt,\ R=(K/4)^{1/3}\) and \(h'=h/R^4\). The two roots at height \(0<b'<3\) of \(t(4-t^3)\) have ratio \(\tau<1\). Their relation gives
+\[
+ b'=\frac{4^{4/3}\tau(1+\tau+\tau^2)}{(1+\tau+\tau^2+\tau^3)^{4/3}}
+       > \frac{6\tau}{1+\tau^2}.
+\]
+Indeed cubing and clearing positive factors leaves
+\(8(1-\tau)^4(1+\tau^2)^3(5\tau^2+8\tau+5)>0\).
+Thus the logarithmic root width exceeds \(\operatorname{arcosh}(3/b')\). By layer integration of the square root after the change to \(t\), the integral term including \(2/\pi\) strictly exceeds
+\[
+ R^4\frac2\pi\int_{h'}^3
+ \frac{b'\operatorname{arcosh}(3/b')}{\sqrt{b'^2-h'^2}}\,db'
+ =R^4(3-h').
+\]
+For the equality, write the inverse hyperbolic cosine as the integral of
+\(1/\sqrt{c^2-b'^2}\) between \(b'\) and 3, exchange order, and integrate in \(b'\) to get \(\pi/2\) at each \(c\). Hence \(\E r^3<4R^3-3R^4\le1\). For constant radius, the angle estimate gives \(r\le1\); equality entails a constant-speed great circle and \(|z'|=1\). Equality in the difference of the two unit tangents gives \(T(s+\pi)=-T(s)\), whence \(\gamma\) is itself circular. This proves uniqueness at the endpoint.
+
+\section{The local branch}
+Identify the maximiser's plane with \(\mathbb C\). Near the circle write \(T=e^{is+i\phi(s)}\) with \(\phi\) real and continuous and mean zero after rotation. Closure \(\E T=0\) can be solved analytically for the first harmonic of \(\phi\) in terms of the modes \(n\ge2\), since its derivative in the first harmonic is an isomorphism onto \(\mathbb C\). At the circle the first variation is zero. In the resulting chart the quadratic term is
+\[
+ \frac p2\sum_{n\ge2}Q_n(p)\E\phi_n^2,\quad
+ Q_n(p)=-1+\frac{a_{n+1}^2+a_{n-1}^2}{2}
+              +\frac{p-2}{4}(a_{n+1}-a_{n-1})^2,\quad
+ a_k=\frac{\sin(kv)}{k\sin v}.
+\]
+Indeed in rotating coordinates the first two chord terms are
+\(i e^{-is}A_v(e^{is}\phi)\) and \(-e^{-is}A_v(e^{is}\phi^2)/2\);
+expanding the norm power and using Fourier orthogonality gives the formula. In particular \(Q_2=4y(py-3)/9\); at half-perimeter the \(\sin(2s)\) quadratic coefficient is \(p(p-3)/9\). If \(y>15/19\), the modes \(n\ge3\) have a negative gap at \(P\), since \(|a_{n\pm1}|\le (2\sqrt y)^{-1}\) gives \(Q_n(P)\le-1+(P-1)/(4y)<0\).
+
+Project the \(L^2\) gradient of the chart functional to the higher modes to solve their stationarity by the implicit function theorem in \(C^0\). The gradient is well defined in that space: the window maps into \(C^1\), the pointwise functions are smooth near the circle, and the closure correction contributes continuous finite-rank terms. The linearisation is \(-pI\) plus a compact operator on the higher modes, by the smoothing of the window; the Fourier gap gives trivial kernel. It is therefore invertible. The window depends continuously on \(v\) in \(C^0\) operator norm, and the solution is analytic in the angle variables and \(p\). It has any fixed finite number of \(v\) derivatives in \(C^0\): solve in \(C^k\) for sufficiently large \(k\), where the same inverse exists and the solutions agree by uniqueness. The window derivative in \(v\) is evaluation at the two endpoints plus the derivative of its normalisation, and exists in operator norm from \(C^{k+1}\) to \(C^k\). Apply difference quotients and the inverse of the linearisation in \(C^k\) for one derivative, then repeat, losing a spatial derivative each time. This also gives mixed derivatives as needed below.
+
+Parameter shift and rotation put the low mode in the form \(\epsilon\sin 2s\). Uniqueness of the higher-mode solution gives invariance under a shift by \(\pi\) and under \(\phi(s)\mapsto-\phi(-s)\), so the solution is odd and \(\pi\)-periodic. In particular the first harmonic is zero. Shift by \(\pi/2\) gives invariance of the reduced value under \(\epsilon\mapsto-\epsilon\). By mode addition its second-order correction lies in \(\sin4s\). At \(p=P\), for the trial angle \(\epsilon\sin2s+c\epsilon^2\sin4s\), the quartic coefficient is \(Ac^2+Bc+C\), where
+\[
+ A=-16y(5-4y)/25,\quad
+ B=4-28y/5+488y^2/225,\quad
+ C=-1/2+3y/10+11y^2/225.
+\]
+For explicit verification, expand \(e^{\sum_{j\ge1}c_j\epsilon^j(t^j-t^{-j})/2}\) with \(t=e^{2is}\), multiply its \(t^k\)-coefficient by \(a_{|2k+1|}\) to form \(V\), and take the constant term of \((V(t)V(t^{-1}))^{P/2}\) through degree four. Use \(c_1=1,c_2=c\) and \(a_k=U_{k-1}(\cos v)/k\), where \(U_j\) is the Chebyshev polynomial of the second kind; higher mode terms do not enter the quartic stationary value because the quadratic form is diagonal and the second mode is in its kernel. With \(c=-B/(2A)\) the coefficient is
+\[
+ H(y)=\frac{(15-19y)(3-2y)(3-y)(15-14y)}{324y(5-4y)} .
+\]
+It is negative in the local-branch range. The same trial angles show that the circle is beaten at \(P\) whenever \(0<y<15/19\), since the coefficient is positive. At \(y=15/19\) include \(c_3=3/8\) and \(c_2=1/2\): the fourth term is zero and the sixth term is \(1251/672182>0\), obtained by the same Laurent calculation to degree six. All these odd \(\pi\)-periodic trial angles are exactly closed, since \(T(s+\pi)=-T(s)\).
+
+With \(z=\epsilon^2\), the reduced value now is
+\[
+ 1+\frac{py(py-3)}9 z+
+   (H(y)+O(|p-P|))z^2+O(z^3).
+\]
+This is strictly concave in \(z\) locally. At \(p\le P\) only the circle is a near maximiser; at \(p>P\) only one positive stationary radius can maximise, and it exists with
+\[
+ z=-\frac{y}{6H(y)}(p-P)+O((p-P)^2),\quad
+ N(v,p)=1-\frac{y^2}{36H(y)}(p-P)^2+O((p-P)^3).
+\]
+Here \(N\equiv1\) on \(p\le P\). This defines the value of an admissible near competitor on both sides and \(N\) is \(C^{1,1}\) jointly across the boundary, by agreement of the first derivatives. Antiperiodicity and the reflection symmetry of the tangent give the stated central and two perpendicular axial symmetries of the integrated curve.
+
+\section{Global competition and coexistence}
+At \(p=2\), Fourier orthogonality gives \(J_{v,2}\le1\) with equality only for the circular first harmonic: on nonzero modes \(|a_1|=1\), whereas \(|a_k|<1\) for \(|k|\ge2\) by the strict triangle inequality in the sine multiplication formula. A unit tangent supported on the first harmonic is circular. Power means then give a closed interval of global validity with strict inequality for every noncircle below \(p_g\). The quadratic term in mode 2 gives \(p_g\le P\), since immediately above \(P\) a small admissible variation beats the circle. From the local trials and continuity of a fixed trial in \(v\), \(\overline U\) lies strictly above the separation where \(y=15/19\). The half-perimeter lemma gives \(\pi/2\in U\). At a point of \(U\) compactness from Section~\ref{sec:compact} forces all nearby maximisers into the local chart, otherwise a subsequential limiting maximiser there would be noncircular. Thus \(U\) is relatively open and its component at the half-perimeter endpoint has the stated form and bounds. It also proves the global uniqueness immediately above \(P\) for each \(v\in U\).
+
+For \(v_0\in\partial U\), put \(p_0=P(v_0)\). Taking a sequence in \(U\) gives \(J_{v_0,p_0}\le1\) for each fixed competitor, hence \(p_g(v_0)=p_0\). Since \(v_0\notin U\), there is a noncircular maximiser. The circle is isolated among maximisers by the local chart; in planar coordinates the remaining maximisers form a compact set \(K_0\) in every \(C^k\), at distance at least \(3d>0\) from the circle family for some \(d>0\). For each \(S\in K_0\), put \(r=|A_{v_0}S|\). This is nonconstant, since a constant would give equality in the quadratic problem. By strict convexity of \(x\log x\) and \(\E r^{p_0}=1\),
+\[
+ J_p(v_0,p_0;S)=\E r^{p_0}\log r>0 .
+\]
+The minimum over \(K_0\) is positive by compactness, whereas \(N_p(v_0,p_0)=0\).
+
+For a small closed rectangle about \((v_0,p_0)\), fix the set \(K\) of planar tangents that maximise at some point in it and have distance at least \(d\) from \(\mathcal C\). It is compact by the parameter compactness. As the rectangle shrinks, \(K\) lies in any prescribed neighbourhood of \(K_0\); all other actual maximisers belong to the local branch chart, by the same subsequence argument. Thus the maximum \(M\) in that rectangle is exactly
+\[
+ M(v,p)=\max\{N(v,p),\ \max_{S\in K}J_{v,p}(S)\}.
+\]
+The reverse inequality here holds because every listed candidate is an admissible curve even away from the point where it maximises.
+
+In a common neighbourhood, \(D_S=J_{v,p}(S)-N(v,p)\) has \(p\)-derivative bounded below by a fixed \(c>0\) and uniformly bounded \(C^{1,1}\) norm for \(S\in K\); the chords are nonzero uniformly by compactness. To ensure a common root, first obtain the lower derivative bound near \(K_0\), then choose two nearby \(p\)-values above and below \(p_0\) giving opposite signs at \(v_0\) for all \(S\in K_0\), then shrink the rectangle defining \(K\) so these signs persist throughout its \(v\)-range. The interval used to find the roots may be wider than the rectangle defining \(K\). For each \(S\in K\) there is a continuous-in-\(S\), uniformly \(C^{1,1}\) graph \(q_S(v)\) of its unique root. Put \(q(v)=\min_{S\in K}q_S(v)\). It is Lipschitz and semiconcave: subtract the same quadratic upper curvature bound from the graphs and use that a pointwise infimum of concave functions is concave. Since \(q(v_0)=p_0\), shrink the \(v\)-range so that its graph lies in the original rectangle.
+
+Below \(q(v)\) all distant candidates have smaller value than \(N\); at its graph at least one equals \(N\), and above it a distant candidate beats \(N\). This gives the claimed near and far classifications and \(p_g=\min(P,q)\). At a crossing, an active \(J_{v,p}(S)\) has derivative at least \(N_p+c\), so the derivative jumps up from its left value \(N_p\); one-sided derivatives exist because \(p\mapsto M(v,p)\) is convex (a supremum of integrals of convex exponentials). For \(v>v_*\) close to \(v_*\), \(v\in U\) implies \(q(v)>P(v)\), as no distant candidate is tied nor higher at \(P(v)\). Both \(q\) and \(P\) tend to their common value at \(v_*\), whereas the distant shape remains at distance at least \(d\) from the circle and the near branch tends to it. This proves the two distinct transitions.
+
+For completeness the one-sided derivatives at a coexistence graph satisfy
+\[
+ q'_+(v)=\min_{S:q_S(v)=q(v)}\frac{N_v-J_v(S)}{J_p(S)-N_p},\qquad
+ q'_-(v)=\max_{S:q_S(v)=q(v)}\frac{N_v-J_v(S)}{J_p(S)-N_p}
+\]
+with partial derivatives evaluated at \((v,q(v))\). Compare with an active fixed curve for one inequality and use compactness of moving active curves for the reverse inequality. In particular \(q'_-(v_*)\ge q'_+(v_*)\ge P'(v_*)\), so the derivative of \(J_{v,P(v)}(S)\) at \(v_*\) is nonpositive for each distant active curve. Strict transversality is not asserted.
+
+\section{Separations with \(p_g<P\)}
+We use the negative gap of higher harmonics at \(P\) for every \(0<y\le1\). For \(n\ge3\) put \(N_0=n^2\), \(W=(N_0-1)^2 y\), and \(S_n=-8yWQ_n(P)\). Trigonometric expansion of the preceding Hessian gives
+\[
+ S_n=B+4[3-2(N_0+2)y]\cos(2nv)+12n\sin(2v)\sin(2nv),
+ \quad B=-12+8(N_0-1)y(N_0 y-2).
+\]
+For \(N_0 y>4\), \(B>0\), and its square minus the squared amplitude of the pair of trigonometric terms is \(64 N_0(N_0-1)^2y^3(N_0y-4)>0\). For \(N_0 y\le4\) write
+\(\cos(2nv)=\sum_{j=0}^n(-1)^j c_jy^j\) with \(c_0=1\) and
+\(c_{j+1}/c_j=2(N_0-j^2)/((j+1)(2j+1))\); this is the Chebyshev differential equation in \(y\). The sine term becomes \(-24y(1-y)\) times the derivative of this polynomial. Terms through degree 3 cancel, and the coefficient of degree \(k\), \(4\le k\le n+1\), is \((-1)^k8(k-3)(N_0-1)c_{k-1}/k\). The ratio of consecutive terms' absolute values after evaluating at \(y\) is at most \(8(k-2)/[(k+1)(k-3)(2k-1)]\le16/35\). Hence the sum is positive. The high modes tend to \(-1\) in \(Q_n\), yielding the gap. Since \(p\mapsto Q_n(p)\) is nondecreasing, the gap persists at lower \(p\).
+
+When \(p_g(v)<P(v)\), the full Hessian has negative gap there, including mode 2. Also \(p_g(v)>2\) by the uniform bound quoted above. The same chart and inverse as in the branch proof, now inverting all modes \(n\ge2\), show that only the circle is stationary nearby for nearby parameters. A limit of maximisers from \(p>p_g\) cannot be circular; it gives distant coexistence at \(p_g\). The fixed-set competition argument applies verbatim with \(N=1\), giving \(p_g=q\) locally. At a separation with \(p_g=P\) and coexistence, the same fixed-set argument works whether or not the point is on \(\partial U\); such a point again has \(y>15/19\). Inside \(U\), \(p_g=P\) smoothly. This proves local semiconcavity everywhere asserted.
+
+Finally, on any compact separation interval a sequence of coexisting noncircular maximisers approaching \(\mathcal C\) would have a subsequence with \(v\) convergent and \(p_g\) convergent. By the local descriptions just proved the limiting exponent is \(p_g\) at the limit. If it is below \(P\), the circular stationary point is locally isolated; if it equals \(P\), the chart excludes any near noncircle for \(p\le P(v)\). Both contradict the sequence. This proves the uniform separation and completes Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{EFH} P. Exner, M. Fraas and E. M. Harrell II,
+\emph{On the critical exponent in an isoperimetric inequality for chords},
+\href{https://doi.org/10.1016/j.physleta.2007.03.067}{Phys. Lett. A 368 (2007), 1--6}.
+\bibitem{earlier} requirebuzz, \emph{Mean-chord stability},
+\href{https://requirebuzz.github.io/results/mean-chord-stability/}{first edition}, 20 December 2026.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

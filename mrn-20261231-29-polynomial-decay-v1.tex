@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\CN}{\mathsf C}
+\title{Log-Free Polynomial Decay for Inverse Semigroups and Cayley Products}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize polynomial stability of a bounded Hilbert-space semigroup by log-free polynomial decay of its smoothed inverse semigroup, or of one variable-step smoothed Crank--Nicolson product. The forward estimates hold for arbitrary positive regularity powers and A-stable rational products with steps in a fixed compact positive range.
+\end{abstract}
+
+Let $A$ be the generator of a bounded strongly continuous semigroup $T$ on a complex Hilbert space, and assume $0\in\rho(A)$. Define $\CN_h(A)=(I+hA/2)(I-hA/2)^{-1}$. Our sign convention is opposite to works writing $-A$ for the generator. The time localization results below are the positive-time band estimates of the companion papers \cite{core,var}, not their growth upper bounds.
+
+\begin{theorem}
+For $\beta>0$, put $\delta=1/(2+\beta)$. The following are equivalent:
+\begin{enumerate}
+\item $\|T(t)A^{-1}\|=O(t^{-1/\beta})$;
+\item $\|e^{tA^{-1}}A^{-1}\|=O(t^{-\delta})$;
+\item for one step list $0<h_-\le h_i\le h_+<\infty$ and $V_m=\prod_{i=1}^m\CN_{h_i}(A)$, one has $\|V_m A^{-1}\|=O(m^{-\delta})$.
+\end{enumerate}
+Under the first condition, for every $p>0$,
+\[
+ \|e^{tA^{-1}}(-A)^{-p}\|\lesssim_p t^{-p\delta},
+ \qquad \left\|\left(\prod_{i=1}^m r(h_iA)\right)(-A)^{-p}\right\|
+ \lesssim_{p,r,h_-,h_+} m^{-p\delta},
+\]
+where $r$ is any fixed nonconstant A-stable rational function (no poles and modulus at most one on the closed left half-plane). The second estimate is uniform for steps in $[h_-,h_+]$. The exponents are sharp for the inverse semigroup and the Crank--Nicolson product.
+\end{theorem}
+
+\section{Regularity}
+Set $B=(I-A)^{-1}$. Its negative-generator power representation is $B^p=\int_0^\infty k_p(s)T(s)\,ds$, where $k_p(s)=s^{p-1}e^{-s}/\Gamma(p)$ for $s>0$ and zero otherwise. The semigroup multiplication law for these integrals follows from the beta integral. Since $AB=B-I$, the first hypothesis implies $\|T(t)B\|\lesssim(1+t)^{-1/\beta}$. For $0<p<1$ split the integral for $T(t)B^p$ at $a=(1+t)^{-1/\beta}$. The first part is $O(a^p)$. In the remaining part use $e^{-s}T(t+s)=-\frac{d}{ds}(e^{-s}T(t+s)B)$ and integrate by parts. The boundary and the integrable derivative are bounded by $C_pa^{p-1}\|T(t)B\|=O(a^p)$. Multiply a finite number of such bounds on equal time subdivisions for any $p>0$. This gives
+\begin{equation}
+ \|T(t)B^p\|\lesssim_p(1+t)^{-p/\beta}.
+ \label{eq:prep}
+\end{equation}
+It also holds uniformly with $A_\varepsilon=A-\varepsilon I$ and $T_\varepsilon(t)=e^{-\varepsilon t}T(t)$, $0<\varepsilon\le1$, since $B_\varepsilon=B(I-\varepsilon B_\varepsilon)$ and $\|B_\varepsilon\|$ is uniformly bounded.
+
+We use $(-A)^{-p}=B^p(I-B)^{-p}$. To justify the branch identity, $\sigma(B)$ lies in the closed disk of center $1/2$ and radius $1/2$, and $1\notin\sigma(B)$. Taking $B+\eta I$ with sufficiently small $\eta>0$ places both $z$ and $1-z$ in their right half-planes on its spectrum; their quotient avoids the nonpositive real axis, so the identity follows from holomorphic calculus there. Pass to $\eta=0$ using fractional power continuity: the sectorial resolvents of $B+\eta I$, and of $(B+\eta I)(I-B-\eta I)^{-1}$, have uniform bounds $O(s^{-1})$ on the negative real axis. For the latter this follows near zero from inverting $sI+(1-s)(B+\eta I)$, for large $s$ by boundedness, and on intermediate compact intervals by continuity. The integral formula for powers $0<p<1$ with integrand $s^{p-1}D(s+D)^{-1}$ then gives norm continuity using the uniform $\min(1,s^{-1})$ bound. Higher powers follow by multiplication. This allows use of $B^p$ in both forward estimates.
+
+\section{The two frequency ranges}
+Let $X=t$ for the inverse semigroup, or $X=m$ for the product; it suffices to take $X$ large. With Fourier transform convention $e^{-is\xi}$ the unsmoothed symbol $b_X$ is $e^{iX/\xi}$ or $\prod_i r(-ih_i\xi)$. In the inverse case justify the transfer first in the exponentially damped model $T_\varepsilon$ with generator $A_\varepsilon$, then send $\varepsilon\downarrow0$. In either case smoothing by $B^p$ multiplies the symbol by $(1+i\xi)^{-p}$, the transform of $k_p$.
+
+Use dyadic frequency bands of size $R$ and set $Y=X^\delta$. In the inverse case every $R\le X$ is covered by the band estimates of \cite{core}; for rational functions of unimodular limit, they hold above a fixed large frequency by \cite{var}. Specifically the unsmoothed kernel is bounded outside $[cX/R^2,CX/R^2]$ by $C_J R(X/R+R|s|)^{-J}$. Its truncated transform has bounded supremum norm. These features are consequences of the rescaled phase derivative and repeated integration by parts; they hold with uniform constants over $[h_-,h_+]$.
+\begin{enumerate}
+\item For $Y<R\le X$, after rescaling the extra smoothing multiplier and each fixed number of its derivatives are $O_p(R^{-p})$. The time-tail proof therefore gives an $O_p(R^{-p})$ kernel error, and the positive-time transfer bound gives the same estimate on the truncated kernel. For $R>X$ direct bounds up to two rescaled frequency derivatives give $L^1$ kernel norm $O_p(R^{-p})$. The sum of these bands is $O_p(Y^{-p})$.
+\item For $R\le Y$ truncate the unsmoothed kernel first, before convolving with $k_p$. The removed $L^1$ norm is $O_J((R/X)^J)$ for every fixed $J$ by the band estimates. Translate the retained kernel left by $cX/(2R^2)$ so its time support still lies in a positive interval with comparable endpoints; its transferred norm remains bounded. Outside the transferred operator one now has $T(cX/(2R^2))B^p$. By \eqref{eq:prep} each such band costs $O_p((R^2/X)^{p/\beta})$. This geometric sum equals $O_p((Y^2/X)^{p/\beta})=O_p(Y^{-p})$. Choose $J$ sufficiently large for the discarded tails to be smaller.
+\item For a rational symbol on a fixed compact frequency range apply the analogous time cut $[cm,Cm]$ from \cite{var}; its tails cost any fixed negative power of $m$ and \eqref{eq:prep} gives $O(m^{-p/\beta})$ for the retained kernel. If $|r(\infty)|<1$, a fixed sufficiently high range contributes only exponentially small error, including the limiting constant: the telescope of the factors minus the constant gives a summable $O((m+1)^3q^{(m-3)_+}/R)$ band bound, and the constant times the complementary smooth cutoff has bounded measure norm times $|r(\infty)|^m$.
+\end{enumerate}
+In the inverse case the high smoothed bands converge in $L^1$ and the compact-frequency low sum in $L^2$. Their distributional sum is the original inverse kernel convolved with $k_p$, including the time-zero mass. For fixed $\varepsilon>0$ the transfer acts continuously on $L^1+L^2$. Compatibility with convolution follows by truncating the positive-time $L^2$ kernel on bounded intervals, then using Young's inequality with $k_p$ in $L^1$. Finally $A_\varepsilon^{-1}\to A^{-1}$ and $B_\varepsilon^p\to B^p$ in norm (the latter also follows by dominated integration of the kernels). This proves the forward estimates. In particular it is essential to use different truncation orders below and above $Y$; no boundedness of the unsmoothed products is assumed.
+
+\section{Converses and sharpness}
+For a unit $x\in D(A)$ let $y=(A-i\xi)x$, $\xi\ne0$. If the inverse assumption holds, Duhamel's formula, using
+$(A^{-1}-(i\xi)^{-1})x=-(i\xi)^{-1}A^{-1}y$, gives
+\[
+ \|e^{tA^{-1}}x-e^{t/(i\xi)}x\|
+ \lesssim |\xi|^{-1}(1+t)^{1-\delta}\|y\|.
+\]
+Under the Cayley assumption, $v_h=(1+ih\xi/2)/(1-ih\xi/2)$ has modulus one and
+\[
+ (\CN_h(A)-v_h)x=\frac{h}{1-ih\xi/2}(I-hA/2)^{-1}y .
+\]
+In the telescoping product place all operator factors to the left in their original prefix and all scalar factors to the right. Then use the assumed bound on each $V_{j-1}A^{-1}$ and uniform boundedness of $A(I-hA/2)^{-1}$ for $h\ge h_-$, obtaining
+\[
+ \|V_mx-\textstyle\prod_i v_{h_i}x\|
+ \lesssim |\xi|^{-1}(1+m)^{1-\delta}\|y\|.
+\]
+Thus only one step list and its prefixes are needed. In each case, with $Z=t$ or $m$, split the unit-modulus scalar orbit from the operator evolution to get
+\[
+ 1\lesssim (1+Z)^{-\delta}(|\xi|+\|y\|)
+           +|\xi|^{-1}(1+Z)^{1-\delta}\|y\|.
+\]
+A fixed $\xi\ne0$ cannot be an approximate eigenvalue, by taking $Z$ large and $\|y\|\to0$. Spectral points on the imaginary axis are boundary points of the spectrum because the right half-plane is resolvent; hence they would be approximate eigenvalues. Using also $0\in\rho(A)$, we have $i\mathbb R\subset\rho(A)$. For $|\xi|\ge1$ take $Z=\lceil C|\xi|^{2+\beta}\rceil$ with sufficiently large fixed $C$. The inequality forces $\|y\|\gtrsim|\xi|^{-\beta}$. Borichev--Tomilov's theorem \cite[Theorem 2.4]{bt} now yields the first condition.
+
+For sharpness use the normal diagonal generator with eigenvalues $\lambda_k=-k^{-\beta}+ik$, $k\ge1$. Its first decay condition follows by maximizing $k^{-1}\exp(-t/k^\beta)$. The real part of $\lambda_k^{-1}$ has magnitude comparable to $k^{-2-\beta}$ and
+\[
+ 1-|\CN_h(\lambda_k)|^2
+ =\frac{2h k^{-\beta}}{|1-h\lambda_k/2|^2}\asymp k^{-2-\beta}
+\]
+uniformly in the compact step range. Taking $k\asymp Z^\delta$ gives the matching lower bound $c_p Z^{-p\delta}$ in both cases.
+The general estimates with logarithmic losses in Wakaiki \cite[Theorems 3.1 and 4.4]{waka} provide the nearest comparison; the result here neither assumes normality nor asserts log-free approximation without regularity.
+
+\begin{thebibliography}{9}
+\bibitem{core} requirebuzz, \emph{Sharp Growth of Inverse Semigroups and Crank--Nicolson Powers}, companion manuscript.
+\bibitem{var} requirebuzz, \emph{Sharp Variable-Step Rational Powers of Hilbert-Space Semigroups}, companion manuscript.
+\bibitem{bt} A. Borichev and Y. Tomilov, \emph{Optimal polynomial decay of functions and operator semigroups}, Math. Ann. 347 (2010), 455--478.
+\bibitem{waka} M. Wakaiki, \emph{Decay estimates for Cayley transforms and inverses of semigroup generators via the B-calculus}, arXiv:2312.05692v2.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

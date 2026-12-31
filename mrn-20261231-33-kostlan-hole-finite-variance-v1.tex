@@ -1,0 +1,871 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\begin{document}
+\title{Real hole probabilities for Kostlan-type polynomials with logarithmic tails}
+\author{requirebuzz}
+\date{}
+\maketitle
+
+\begin{abstract}
+For symmetric independent identically distributed real coefficients
+of a Kostlan-weighted homogeneous polynomial, we determine the
+leading probability of having no real projective zeros in a range of
+logarithmic tail regimes. Below the Gaussian persistence scale the
+constant is an entropy-ball covering cost. At the critical scale, in
+dimension at least three, the constant is the smaller of the
+Gaussian persistence cost and a diffuse covering cost. We also
+give the conditional large-deviation rate of the magnitudes and
+show that both distinct phases can occur along subsequences at the
+critical equality for a single coefficient law. Under finite variance we characterize exactly when the Gaussian constant holds using the lower limit of the logarithmic tail ratio; in dimensions one and two we also treat finite-variance power-law tails.
+\end{abstract}
+
+\section{Model and results}
+Fix $d\ge1$, put $D=d/2$, and let $n$ tend to infinity through even
+positive integers. Let $\xi_j$ be independent copies of a
+nondegenerate symmetric real variable, and set
+\[
+ F_n(x)=\sum_{|j|=n}\xi_j\binom{n}{j}^{1/2}x^j,\qquad
+ H_n=\{F_n \text{ has no zero on }\mathbb{RP}^d\}.
+\]
+The sphere is connected, and $H_n$ requires a strictly constant sign.
+Assume
+$-\log\PP(|\xi|>e^u)\sim\lambda u^\gamma$ with
+$0<\lambda,\gamma<\infty$. Set
+$Y=\{y\in S^d:y_i\ge0\}$, with area measure $\mu$ and area
+$V=|S^d|/2^{d+1}$. Denote Euclidean unit-ball volume by $\omega_d$.
+Write $z_j=\sqrt{j/n}$ componentwise. On the probability simplex use
+\[
+ I(q,p)=\tfrac12\sum_{i:q_i>0}q_i\log(q_i/p_i),
+ \qquad B(q,a)=\{p:I(q,p)<a\}.
+\]
+We identify its square-root image with a subset of $Y$. For
+$0<\gamma<D$ let $C_{d,\gamma}$ be the infimum of
+$\sum_i a_i^\gamma$ over finite open covers of the simplex by
+these sets. Let $G$ be stationary Gaussian with covariance
+$e^{-|s-t|^2/2}$, and put
+\[
+ \theta_d=\lim_{L\to\infty}-L^{-d}\log\PP(\min_{[0,L]^d}G>0),
+ \qquad c_d=2^d\theta_d .
+\]
+\begin{thm}\label{t:main}
+The quantities $C_{d,\gamma}$ and $\theta_d$ are finite and positive.
+For $0<\gamma<D$, the limit of $-n^{-\gamma}\log\PP(H_n)$ is
+$\lambda C_{d,\gamma}$, also if one tests a single closed orthant.
+For $\gamma>D$, $\gamma>1$, the limit of
+$-n^{-D}\log\PP(H_n)$ is $c_d V$.
+For $\gamma=D>1$ that limit is $V\min(c_d,\lambda/\omega_d)$.
+The last two assertions for one orthant use $\theta_d$ in place of $c_d$.
+\end{thm}
+
+\begin{thm}\label{t:ldp}
+Suppose $\gamma=D>1$. Write $u_j=\log^+|\xi_j|$ and
+\[
+ M_n=\sum_{u_j>(d/8)\log n}(u_j/n)^D\delta_{z_j},
+ \qquad U_\nu=\bigcup_{z:\nu\{z\}>0}B(z^2,\nu\{z\}^{1/D}) .
+\]
+On finite positive measures on $Y$ with weak topology, the law of
+$M_n$ conditional on $H_n$ satisfies a large-deviation principle
+at speed $n^D$ with good rate $J-\min J$, where
+\[
+ J(\nu)=\lambda\nu(Y)+c_d\int_{Y\setminus U_\nu}(1-\omega_d f)_+\,d\mu,
+ \qquad f=\frac{d\nu_{\rm ac}}{d\mu}.
+\]
+Its unique minimizer is $\mu/\omega_d$ for $\lambda<c_d\omega_d$
+and zero for $\lambda>c_d\omega_d$. At equality the minimizing
+measures are $f\mu$, $0\le f\le1/\omega_d$. At the equality there
+is one symmetric law with the assumed tail for which both extreme
+minimizers are limits in conditional probability along distinct
+subsequences.
+\end{thm}
+The model is distinct from Kac-type polynomials with no binomial
+weights \cite{DPSZ,DM}. The Gaussian one-dimensional elliptic
+limit is prior work, see \cite{DM}; the non-Gaussian covering
+quantities and conditional regimes are the objects here. The last two sections treat power-law tails in low dimensions and a finite-variance criterion.
+
+\section{The heavy-tail regime}
+Write $b_j(y)=\binom nj^{1/2}y^j$ on $Y$.
+The Hellinger distance $h(p,q)=|\sqrt p-\sqrt q|$ satisfies
+$h^2\le2I$. Stirling bounds give, uniformly up to faces,
+\begin{equation}\label{e:st}
+ (n+1)^{-C_d}e^{-nI(j/n,p)}\le b_j(\sqrt p)
+                  \le e^{-nI(j/n,p)} .
+\end{equation}
+Consequently $\mu(B(q,a))\lesssim_d \min(1,a^D)$, and hence
+$C_{d,\gamma}>0$ when $\gamma<D$. Centering balls of radius
+parameter greater than $\frac12\log(d+1)$ at the vertices
+gives finiteness. For a fixed finite cover, approximate its centers
+by even multi-indices $j_i/n$ with unchanged support, removing
+duplicates first. On each ball the positive coordinates of the
+center see $p_i$ bounded below, so the approximation error in $I$
+is uniformly $o(1)$. Require the chosen coefficients to be
+positive and exceed $e^{n(a_i+\eta)}$, and all other coefficients
+to have modulus $\le e^{n\eta/3}$. The latter event has probability
+$1-o(1)$. By \eqref{e:st} at least one chosen monomial dominates
+the whole unchosen sum at each point, and all chosen monomials
+are nonnegative on every orthant. This proves the upper bound on
+the cost as $\eta\downarrow0$.
+
+\begin{lem}\label{l:face}
+Let $p^r=(1-(d+1)r^2)p+r^2\mathbf1$. For fixed
+$A<\infty,\epsilon>0$, and small $r$, each $q$ and $0<a\le A$
+admit $q'$ independent of $p$ such that
+\[
+ I(q,p^r)\le a\ \Longrightarrow\
+ I(q',p)\le (1+\epsilon)a+C_{\epsilon,A,d}r^2 .
+\]
+Also an $h$-ball of radius $r$ is contained in some $B(q',C_dr^2)$.
+\end{lem}
+\begin{proof}
+Put $f(u,v)=u\log(u/v)-u+v\ge0$.
+Delete coordinates $q_i\le\delta a+Kr^2$ and renormalize.
+The deleted mass is $s\le(d+1)(\delta a+Kr^2)<1/2$.
+For retained coordinates, $f(q_i,p_i^r)\le2a$ gives
+$q_i/p_i^r\le M=e^{1+2/\delta}$. Choose $K>2M$;
+then $p_i^r>2r^2$ and
+$q_i\log(p_i^r/p_i)\le 2Mr^2$. On a deleted coordinate the
+lost negative contribution is at most
+$q_i\log(C(1+a/q_i))\le\eta a+C_\eta q_i$, using
+$(\sqrt{q_i}-\sqrt{p_i^r})^2\le f(q_i,p_i^r)$.
+After renormalizing add $-\log(1-s)$ and multiply the old sum
+by $(1-s)^{-1}$. Take $\eta$, then $\delta$, small, then fix $K$.
+For the second claim, regularization is a contraction in each
+square-root coordinate, both regularized coordinates are
+at least $r$, and $f$ is bounded by a constant times their squared
+difference when their ratio is bounded. So
+$I(p_0^r,p^r)\lesssim r^2$, and apply the first claim with slack.
+\end{proof}
+
+Choose $U=(\log n)^b$ with $b>\max(1,1/\gamma)$ and put
+$Z=\sum_{u_j>U}u_j^\gamma$. For every $0<\beta<\lambda$,
+$\EE e^{\beta Z}=1+o(1)$ by integrating the tail over
+$u>U$; the number of coefficients is polynomial in $n$.
+On $Z\le B_0n^\gamma$ there is a dyadic $T\in[n^{1/4},n^{1/2}]$
+such that
+\begin{equation}\label{e:scale}
+ T^\gamma\#\{u_j>T\}+
+ \sum_{U<u_j\le T}u_j^\gamma (u_j/T)^{D-\gamma}
+   =O_{B_0}(n^\gamma/\log n).
+\end{equation}
+Sum over choices of $T$: each coefficient contributes a bounded
+geometric sum because $0<\gamma<D$.
+
+Set $r=\sqrt{T/n}$. Test points not covered in the regularized
+variables by the balls with parameters $(1+\epsilon)u_j/n$,
+$u_j>T$. If their maximal $r$-packing has size $M_T$, the
+regularized points retain a fixed fraction separated by
+a constant times $r$, since each is displaced $O_d(r)$.
+Put disjoint balls of radius $\kappa r$ around those regularized
+points. On each ball $nI>(1+\epsilon/2)u_j$ for every $u_j>T$.
+Indeed all coordinates are at least $r/2$, and the tangent gradient
+of $I(q,y^2)$ has norm at most
+$C_d(\sqrt I+I/r)$: subtract the tangent-zero term, and bound
+$|q_i-y_i^2|/y_i\le 2|\sqrt q_i-y_i|
+ +|\sqrt q_i-y_i|^2/y_i$. A first-crossing argument along a
+short arc proves the assertion for small $\kappa$.
+
+Use a deterministic maximal $3l$-separated net of $Y$ with
+$l=\sqrt{C_0U/n}$. Each test ball contains
+$\gtrsim(T/U)^D$ points for large $n$. Exclude net points inside
+$I(j/n,p)\le2u_j/n$ for $U<u_j\le T$, and also within $l$ of
+any center with $u_j>U$. By packing and \eqref{e:scale} the
+total excluded is $O_{B_0}(n^\gamma T^{D-\gamma}/(U^D\log n))$.
+The untested large terms and the small terms outside each $l$-ball
+contribute at most $O(n^d e^{-cU})$ by \eqref{e:st}, taking
+$C_0$ large. Each $l$-ball contains a basis term of size
+$\gtrsim n^{-d/2}$, since $\sum_j b_j^2=1$ and the terms
+outside it are negligible. Condition on the large locations
+and values. The remaining variables are independent symmetric
+truncations, with probability bounded below of exceeding a
+fixed positive magnitude on either sign. In each disjoint
+$l$-ball this term can make the local sum positive or negative
+with uniformly positive probability while all other local
+terms sum with the same weak sign. Its size dominates the
+deterministic error. Thus a sign persisting at $k$ safe net
+points has conditional probability at most $2(1-c)^k$.
+
+If $M_T T^\gamma\ge n^\gamma/\sqrt{\log n}$, there are after
+exclusions at least
+$c n^\gamma T^{D-\gamma}/(U^D\sqrt{\log n})\gg n^\gamma$
+safe net points. The event, for any candidate $T$ satisfying
+\eqref{e:scale}, is superexponentially rare at speed $n^\gamma$.
+The safe net points are determined by the large magnitudes and
+locations; no random packing choice enters the independent test.
+Thus off that exception $M_T T^\gamma=o(n^\gamma)$.
+
+Restore the original points with Lemma~\ref{l:face}, and cover
+the remaining packing by $M_T$ balls with parameters $O(r^2)$.
+Increase all radii by $r^2$ to make the cover strict.
+The inequality $(s+t)^\gamma\le(1+\epsilon)s^\gamma+
+C_{\epsilon,\gamma}t^\gamma$ and \eqref{e:scale} show
+$C_{d,\gamma}\le(1+\epsilon)^{1+2\gamma}Z/n^\gamma+o(1)$.
+Choose $B_0$ large so the same lower cost holds on $Z>B_0n^\gamma$.
+Exponential Markov and $\beta\uparrow\lambda,\epsilon\downarrow0$
+complete the lower cost bound even for one closed orthant.
+
+\section{Persistence and exponential-precision localization}
+The field $G$ is the white-noise convolution with
+$\phi(z)=(2/\pi)^{d/4}e^{-|z|^2}$. Write $G_Q$ for the same
+integral restricted to $Q$. Nonnegative covariances give the
+product lower bound for increasing events, first by Gaussian
+interpolation of smooth increasing finite-dimensional tests and
+then by approximation. On each unit cube within bounded distance
+of a fixed positive-size subcube of $Q$, the probability that
+$G_Q$ is above any fixed level is uniformly positive: split off
+the constant white-noise direction on that subcube and bound the
+remaining supremum in $L^2$ by Sobolev embedding.
+All derivatives needed for this bound have bounded variance.
+Outside $Q$ at distance $s$ their variances are $O(e^{-cs^2})$.
+For $G$, the same positive direction also shows that the minimum
+on a fixed cube has no atoms: condition on the remaining field
+and use strict uniform monotonicity in the Gaussian direction.
+
+Write $p(L)=\PP(\min_{[0,L]^d}G>0)$.
+Cover large cubes by translates of side-$h$ cubes and apply
+the product bound. It follows that
+$\limsup -L^{-d}\log p(L)\le-h^{-d}\log p(h)$ for every $h$,
+which gives the limit by taking the infimum. A lower bound
+$p(L)\ge e^{-C(L+1)^d}$ follows from unit cubes.
+On a fixed large-spacing lattice in a cube the covariance is
+within $\delta$ of the identity in operator norm by summing
+the off-diagonals. Comparing the Gaussian density to that of a
+spherical Gaussian of covariance $(1+\delta)I$ gives probability
+at most $[2^{-1}((1+\delta)/(1-\delta))^{1/2}]^m$ for
+positivity at its $m$ lattice points. Hence $\theta_d>0$.
+
+\paragraph{Blocking.}
+Assume in the rest of the proof $\gamma\ge D$, $\gamma>1$,
+normalize the variance to one, and call a coefficient large
+if $u_j>(d/8)\log n$. After conditioning on those locations and
+values the other variables are independent symmetric truncations.
+Natural length is spherical length multiplied by $\sqrt n$.
+Use finitely many coordinate charts selected by a largest
+coordinate, then affine mesh boxes of width $n^{-1/4}$.
+In the interiors where all coordinates exceed $2n^{-\kappa}$,
+$\kappa=1/100$, tile completely contained boxes by natural cubes
+of side $L$ in coordinates orthonormal at the box center.
+Discard chart seams, boundary boxes, coordinate walls and a
+buffer of natural width $n^{1/10}$ at the discarded portions.
+The resulting exceptional region $E_n$, even enlarged by a
+fixed natural neighborhood, has area $O_L(n^{-c})$ for some $c>0$:
+the respective widths are $O(n^{-1/4})$, $O(n^{-\kappa})$,
+and proportion $O(n^{1/10-1/4})$ across the mesh boxes.
+Each block $Q$ has area $(1+o(1))L^dn^{-D}$ and an inscribed natural
+ball of radius $\asymp L$; natural-radius-$R$ balls contain
+$O((1+R/L)^d)$ centers. Evaluation on $2^d$ projective orthants
+uses the same coefficient locations but their appropriate signs.
+Write $X_Q$ for the sum restricted to the indices with $z_j\in Q$.
+
+For fixed $L$, with all entries of $Q$ small, $X_Q$ on any fixed
+natural neighborhood converges in law to $2^d$ independent copies
+of $G_{[0,L]^d}$, uniformly over admissible $Q$.
+Indeed for bounded natural distances Stirling yields
+\[
+ b_j(y)^2=(1+o(1))(2\pi n)^{-d/2}
+ \left(\prod_i z_{j,i}^{-1}\right)e^{-2n|y-z_j|^2}.
+\]
+Here $I(z^2,y^2)=|z-y|^2+
+O(|z-y|^3/\min y_i)$. The simplex-coordinate Jacobian is
+$2^d\prod_i z_i$ times spherical area. The natural lattice mesh
+is $O(n^{-1/2+\kappa})$. Thus covariance is the Riemann sum
+for the product of two copies of $\phi$ over the block.
+Different orthants give a nontrivial character of the $d$
+independent parities; each parity Riemann sum has the same
+$2^{-d}$ fraction of the limit. Uniform maximal amplitudes
+$O(n^{-d/4+(d+1)\kappa/2})$ and the imposed coefficient cutoff
+give Lindeberg.
+
+We also use the uniform estimate, for any subset of small terms
+of a block and any natural unit patch $J$ in the test region,
+\begin{equation}\label{e:loc}
+ \PP\{\sup_J|X_Q|>t e^{-c_1s^2}\}\le C e^{-c_2t},
+ \qquad s=\operatorname{dist}(J,Q),\quad t\ge1.
+\end{equation}
+To derive it, on natural distance $R\le n^{1/8}$ a fixed
+$k$-th order derivative of $b_j$ is bounded by
+$C_k(1+R)^{2k}b_j$. In the first logarithmic derivative use
+the tangent cancellation and
+$|j_i-ny_i^2|\le2\sqrt n\,y_iR+R^2$.
+Higher logarithmic derivatives use $j_i=O(n y_i^2)$ and
+$y_i\gtrsim n^{-\kappa}$. Beyond that distance use the
+polynomial bound for the derivative factor and the exponential
+loss in \eqref{e:st}.
+Under the multinomial weights $b_j^2$, the $R$ tail is
+$O(e^{-cR^2})$ by one-dimensional binomial Chernoff bounds for
+each squared-root coordinate, then a union bound.
+Thus derivative variances and the uniform bounds on individual
+cutoff summands have Gaussian loss with $s$, the latter by Stirling
+and the factor $n^{d/8}$. Bernstein's inequality gives
+$L^p$ norms $O(p e^{-cs^2})$; Minkowski and fixed-order Sobolev
+embedding on the unit patch give the same bound for the supremum
+and its first derivative. This proves \eqref{e:loc} and tightness
+for the preceding local convergence.
+
+\section{Upper probability bound by blocking}
+Set $Z=\sum_{u_j>(d/8)\log n}u_j^\gamma$;
+$\EE e^{\beta Z}=1+o(1)$ for $\beta<\lambda$ since $\gamma>1$.
+Condition on large coefficients with $Z\le B_0n^D$.
+Assign them balls $B_j=B(j/n,(1+\epsilon)u_j/n)$.
+Outside its ball a large summand has size
+$e^{u_j}b_j(y)\le e^{-\epsilon u_j/2}e^{-c_\epsilon n|y-z_j|^2}$,
+by splitting the two lower bounds for $I$. The sum of the
+unit-patch suprema of these out-of-ball contributions is $o(n^D)$.
+Thus for fixed $L$ and positive threshold $b_L$ it is enough to
+discard blocks of total area $o(1)$ to bound their aggregate
+effect by $b_L$. Also discard blocks containing large locations;
+their number is $O_{B_0}(n^D/(\log n)^\gamma)$.
+
+Discard every block touching a large ball. The discarded area is
+at most $\mu(\bigcup B_j)+o(1)$. In fact $I(q,y^2)$ is strictly
+convex along positive-orthant geodesics: its second derivative is
+$1+\sum_i q_i(y_i'/y_i)^2$ where defined. Each ball is of radius
+$O(\sqrt{u_j/n})$ and its outer collar of width $w=O(L/\sqrt n)$
+has area $O_d(w\min(1,\sqrt{u_j/n})^{d-1}+w^d)$.
+For this collar bound centrally project to the affine simplex,
+which preserves convexity and is bi-Lipschitz on $Y$, then
+enlarge by successive coordinate line segments. Sum the collar
+bound using $u_j\gtrsim\log n$ and $\sum u_j^D=O(n^D)$.
+If $\gamma>D$ the total area of the balls themselves is $o(1)$
+using the same lower cutoff.
+
+Use only inner cubes $Q^-$ obtained by removing boundary width
+$\delta L$, $0<\delta<1/4$. By \eqref{e:loc} and a sum over
+unit patches there are independent block envelopes $A_R\ge1$
+controlling $|X_R|$ by $A_Re^{-c\,\mathrm{dist}(\,\cdot\,,R)^2}$,
+with $\PP(A_R>t)\le C(1+L)^d e^{-c't}$. For
+$h_R=\min\{h\ge1:A_R\le e^{c_3 h^2\delta^2 L^2}\}$, discard
+each abnormal block $h_R\ge2$ and cores at distance $O(h_RL)$,
+at most $C'h_R^d$ of them. With $c_3$ small, on remaining cores
+the sum of the contributions from all other blocks is
+$O(e^{-c_4\delta^2L^2})$: absorb each envelope in half its distance
+decay, then sum using the center counts. Terms in the originally
+discarded coefficient region are $o(1)$ on tests by the
+$n^{1/10}$ buffer and \eqref{e:st}. Take
+$b_L=e^{-c_5\delta^2L^2}$ with small $c_5$.
+
+A retained core must have its own field at least $-3b_L$ on
+every orthant if the full sign is positive. This probability
+has, for fixed $L$ and large $n$, upper bound
+\[
+ p_L\le\exp\{-(c_d-o_L(1))(1-2\delta)^d L^d\}.
+\]
+First pass the closed event to the limiting independent $G_Q$.
+Add the independent external convolution; its supremum is at most
+$b_L$ with probability $1-o_L(1)$ by the natural buffer.
+The remaining Gaussian probability is bounded by positivity
+for a white-noise shift of size $C b_L$ on the unit neighborhood
+of the core, whose squared norm is $O(b_L^2 L^d)$.
+Hölder with exponent $1/b_L$ bounds this by the strict positivity
+probability to the power $1-b_L$ times $\exp(O(b_L L^d))$.
+This gives an exponentially accurate comparison, without
+subtracting an additive anti-concentration error.
+
+If $M$ cores were deterministic candidates and $N$ is the total
+number of blocks, sum over abnormal sources and their $h$ values.
+The surviving core conditions and the abnormal sources depend on
+disjoint independent blocks. Hence the conditional probability
+is at most
+\[
+ 2p_L^M
+ \left(1+\sum_{h\ge2}C(1+L)^d
+ e^{-c'\exp(c_3(h-1)^2\delta^2L^2)}p_L^{-C'h^d}\right)^N .
+\]
+The sum is $o_L(1)$ since the double exponential dominates
+the power of $p_L^{-1}$. Upon taking $n$, then $L$, large the
+cost per $n^D$ is at least
+$c_d(1-2\delta)^d\mu(Y\setminus\bigcup B_j)$ up to vanishing errors.
+For $\gamma=D$, add the cost $\beta Z/n^D$ from exponential
+averaging, and use $\sum_j a_j^D=(1+\epsilon)^D Z/n^D$.
+Discard $Z>B_0n^D$ by the exponential moment with $B_0$ large.
+Let $\delta,\epsilon$ go down to zero and $\beta$ up to $\lambda$.
+This yields the lower bound on the cost by the infimum over
+finite families of $\lambda\sum a_i^D+c_d\mu(Y\setminus\bigcup B_i)$.
+For $\gamma>D$ it yields $c_d V$.
+
+\section{Lower probability bound by blocking}
+Fix a finite distinct-center family of balls (empty in the light
+regime) and put $K=Y\setminus\bigcup B_i$. Start with independent
+small truncations at every index, including any to be replaced
+later. For every block touching $K$, demand $X_Q>2\eta$ inside
+$Q$ on every orthant. On every block, active or not, demand in
+the exterior $X_Q>-\eta a_0 e^{-b\,\operatorname{dist}(\cdot,Q)^2}$.
+The sum of these negative bounds is at most $\eta/2$ for
+fixed small $a_0$ by the center counts, and the distant discarded
+small terms are $o(1)$. Thus every test point in $K$ is positive.
+
+For fixed $L$, evaluate the event first for $G_Q$.
+The exterior cost is $O_\eta((1+L)^{d-1})$ by the Gaussian
+product bound on unit patches. At bounded distance use the positive
+small cube noise direction; far away the failure probabilities
+are $O_\eta(e^{-cs^2})$ by the variance decay (choose $b$ small).
+There are $O((1+L+s)^{d-1})$ patches per distance shell.
+For the interior use side-$h$ cubes. Away from a fixed
+boundary layer, $\PP(\min G_Q>3\eta)$ on each cube is at least
+$\frac12\PP(\min_{[0,h]^d}G>4\eta)$ by an independent external
+convolution whose supremum exceeds $\eta$ with sufficiently small
+probability. The layer has $O_{h,\eta}((1+L)^{d-1})$ unit patches.
+Thus the entire cost of an active block is at most
+\[
+ \frac{2^d L^d}{h^d}
+ \bigl[-\log\PP(\min_{[0,h]^d}G>4\eta)+\log2\bigr]
+ +O_{h,\eta}((1+L)^{d-1}).
+\]
+For a nonactive block only the latter term is used. Passing back
+to finite $n$ is legitimate on a fixed outer neighborhood with
+strict slack in thresholds, and the exterior beyond it contributes
+an arbitrarily small failure probability by \eqref{e:loc}, compared
+with the fixed positive block probability just obtained.
+Blocks are independent. The total active area is at most
+$\mu(K)+o(1)$ by closedness. Take $n$, then $L$, large,
+then $\eta\downarrow0$ (no atoms in the minimum), then $h\to\infty$.
+The residual cost is at most $c_d\mu(K)$.
+
+Cover the exceptional region $E_n$ by $O_L(n^{D-c})$
+natural unit balls. At each center $z$ round $nz_i^2$ down
+to even integers, first zeroing the coordinates $z_i\le3/\sqrt n$
+and moving the leftover to a largest coordinate.
+On its unit ball this gives $nI(j/n,y^2)=O_d(1)$: zeroed coordinates
+have $ny_i^2=O(1)$ and retained ones have bounded component
+ratios and square-root displacement $O(n^{-1/2})$.
+For the corresponding even monomials require positive coefficients
+of size at least $n^{C'_d}$, with the exponent large.
+By \eqref{e:st} these dominate the full small sum there at cost
+$O(n^{D-c}(\log n)^\gamma)=o(n^D)$. For the fixed balls similarly
+make the chosen even monomials dominate on their balls using
+coefficients $>e^{n(a_i+\eta')}$.
+Choose the larger demand where locations coincide.
+Replacement of the auxiliary small coefficient by the specified
+positive coefficient never decreases the field anywhere.
+This avoids any double counting: couple with independent auxiliary
+small variables at the replacement slots and then ignore those slots.
+All other slots are small at cost $o(n^D)$.
+Let $\eta'\downarrow0$; this gives the matching upper cost
+bound for the finite-family formula and the light regime.
+
+For standard Gaussian coefficients the same constant $c_dV$ holds
+in every dimension: the preceding upper probability bound only
+needs the exponential moment estimate for one $\gamma>\max(D,1)$.
+For the lower bound apply nonnegative-covariance association
+directly to $(x\cdot y)^n$, use rotation-invariant local convergence
+to $G$ on fixed natural cubes, and cover the exceptional region
+by $o(n^D)$ natural unit balls of uniformly positive positivity
+probability. Then send the fixed cube side to infinity.
+For $d=1$ this agrees with Remark 1.9 of \cite{DM} after
+rescaling their limiting covariance $e^{-t^2/8}$ to $e^{-t^2/2}$.
+
+\section{Exact critical cost and conditional large deviations}
+For $y,y'\in B(q,a)$ put $b=\langle y,y'\rangle>0$. Then
+\[
+ 2a>I(q,y^2)+I(q,(y')^2)
+      =\sum_i q_i\log\frac{q_i}{y_i y_i'/b}-\log b
+      \ge-\log b.
+\]
+The diameter is bounded by $s=\arccos(e^{-2a})<\pi/2$.
+The spherical isodiametric theorem of B\"or\"oczky and Sagmeister
+\cite[Theorem 1.2]{BS} applies to this measurable set and gives
+\begin{equation}\label{e:diam}
+ \mu(B(q,a))\le d\omega_d\int_0^{s/2}\sin^{d-1}t\,dt
+                  <\omega_d a^D .
+\end{equation}
+Indeed $\log\cos s<-s^2/2$, so $s/2<\sqrt a$.
+The ratio to $\omega_d a^D$ is bounded strictly below one
+uniformly when $a$ is bounded away from zero. For an interior
+center, $I(q,y^2)=\operatorname{dist}(\sqrt q,y)^2(1+o(1))$
+near the center, so the bound is locally sharp as $a\downarrow0$.
+By \eqref{e:diam} the finite-family cost is at least
+$V\min(c_d,\lambda/\omega_d)$. The empty family gives the Gaussian
+cost. For the other cost, take arbitrarily small spherical balls
+with interior centers; each fits in a corresponding entropy ball
+of parameter $(1+\tau)r^2$. By Vitali choose finitely many
+disjoint spherical balls covering arbitrarily close to area $V$.
+At sufficiently small radii their volume is
+$(1+o(1))\omega_d r^d$. Let $\tau\downarrow0$.
+This proves the explicit constant.
+
+\paragraph{Lower semicontinuity.}
+If $\nu_l\to\nu$ weakly, take an arbitrary selection of atoms
+from $\nu_l$ and cover with their enlarged balls, radius parameters
+$(1+\epsilon_l)\nu_l\{z\}^{1/D}$, $\epsilon_l\downarrow0$.
+Write the resulting union $U_l$, and let
+$0\le h_l\le1$ satisfy $h_l\mu\le\omega_d(\nu_l)_{\rm ac}$.
+Any weak limit of
+$\mathbf1_{U_l}\mu+\mathbf1_{Y\setminus U_l}h_l\mu$
+is bounded by $\mu$. Order the chosen atoms by mass, pass to
+a diagonal subsequence of positions and masses, and first count
+only the first $k$. Their limiting balls are contained in $U_\nu$:
+a positive limiting mass is at most the limiting atom's mass.
+Indicator convergence in measure follows from continuity of $I$
+in the center for interior evaluation points and strict geodesic
+convexity, which makes positive level sets null. Zero masses
+have vanishing ball area by \eqref{e:diam}. Every remaining
+ball has diameter $O(k^{-1/d})$ by bounded masses. Its contribution
+tested against a continuous nonnegative function is bounded
+by $\omega_d(1+\epsilon_l)^D$ times its mass times the value
+at the atom, with an error bounded by the same mass times the
+modulus of continuity at $O(k^{-1/d})$.
+The small-atom contribution and $h_l$ contribution use mutually
+singular parts of the measure. Let $l$, then $k$, tend to infinity.
+The resulting weak limit is bounded by
+$\mathbf1_{U_\nu}\mu+\omega_d\nu$, in addition to being bounded by
+$\mu$. Thus the limiting uncovered cost is at least
+$\int_{Y\setminus U_\nu}(1-\omega_d f)_+d\mu$.
+With $h_l=\min(1,\omega_d\,d(\nu_l)_{\rm ac}/d\mu)$ this proves
+lower semicontinuity of $J$. It is good by the mass penalty
+and compactness of $Y$.
+
+\paragraph{Upper and lower bounds.}
+For the subprobabilities $\PP(H_n,M_n\in\cdot)$, apply the upper
+probability estimate first with $M_n$ restricted to a closed set
+and a fixed total-mass bound. Before averaging the estimate, add
+$\beta M_n(Y)$ and use its exponential moment. Compactness
+allows choosing a subsequence of approximately minimizing
+configurations; the previous semicontinuity argument with
+$h_l=0$ gives cost at least $\inf J$ on the closed set as
+$\epsilon,\delta\downarrow0$ and $\beta\uparrow\lambda$.
+The mass bound is removed by the same exponential moment.
+
+Conversely, approximate any $\nu$ in any weak neighborhood by
+finite distinct atomic configurations of mass $\nu(Y)$ whose
+uncovered areas are at most
+$\int_{Y\setminus U_\nu}(1-\omega_d f)_+d\mu+o(1)$.
+To do so retain finitely many true atoms covering all but an
+arbitrarily small area of $U_\nu$, and partition $Y$ into
+small-diameter cells with null area boundaries. In each cell,
+outside the closure of the retained balls, the area target
+is $\int\min(1,\omega_df)d\mu$ over this open portion.
+Take slightly less than this target with finitely many disjoint
+tiny spherical balls by Vitali; each is enclosed by an entropy
+ball of radius parameter $(1+\tau)r^2$ contained in the same
+open portion. By choosing sufficiently small balls one can
+stop their total area arbitrarily close to the target; reducing
+the target by a factor $1-O_d(\tau)$ ensures their cost does
+not exceed the original absolutely continuous mass of this
+portion. Place any unused cell mass at a separate point of
+the same cell. Up to the fixed true atoms this preserves cell
+masses, hence weak approximation; the extra balls cannot
+raise the uncovered area. In the lower probability construction
+require each chosen coefficient's logarithm to be between
+$n(a_i+\eta')$ and $n(a_i+2\eta')$, with positive sign.
+The upper-tail subtraction is exponentially negligible relative
+to the lower endpoint, so the same cost bound holds. Require the
+wall coefficients in a corresponding interval with endpoints
+of order $\log n$; their total added normalized mass tends to zero.
+The other coefficients contribute no $M_n$ mass.
+Letting all tolerances decrease proves the open-set bound.
+
+\paragraph{Minimizers and nonselection at equality.}
+By \eqref{e:diam} positive atoms buy strictly less area than
+their mass times $\omega_d$. On the union of the atom balls replace the current density $f$ by $\max(f,1/\omega_d)$ and discard the atoms. The same covered-area term is preserved and the added mass is at most the union area divided by $\omega_d$, strictly less than the sum of the atom masses if any atom is present. This strictly reduces $J$. A singular continuous part
+buys no area, so also cannot minimize. For densities minimize
+$\lambda f+c_d(1-\omega_d f)_+$ pointwise. This gives the stated
+minimizers and conditional rate after normalization.
+A fixed positive lower bound on the largest atom is a closed
+constraint disjoint from the minimizers, so any coefficient
+with $u_j\gtrsim n$ is exponentially rare conditional on the
+critical hole event.
+
+Finally set $\lambda_c=c_d\omega_d$. For $|\xi|=e^U$ with
+independent fair sign, prescribe $\PP(U>u)=e^{-\Psi(u)}$.
+Choose increasing cutpoints $t_k\to\infty$, with initial piece
+$\Psi(u)=\lambda_c u^D$ through $t_1=1$.
+At stage $k$ extend provisionally with constant slope
+$\lambda_c(1+(-1)^k/(k+2))$ in $u^D$ starting at $t_k$.
+For this provisional law choose an increasing even degree $n_k$
+at which the conditional law is within bounded-Lipschitz distance
+$1/k$ of the unique minimizer with conditional probability at least
+$1-1/k$. Let $p_k>0$ be that provisional hole probability.
+Take the next cutpoint $t_{k+1}>t_k+1$ so far that the probability
+of any of the degree-$n_k$ coefficients entering the unfinished
+tail is $\le2^{-k}p_k$. Quantile coupling then makes the
+old and final degree-$n_k$ joint laws differ with at most this
+probability, so their conditioned laws have distance $O(2^{-k})$.
+The limiting slope of $\Psi$ is $\lambda_c$, and $D>1$
+gives all moments. The two different conditional limits follow.
+No second-order asymptotic is claimed for a tail exactly equal to
+$\lambda_c u^D$ eventually.
+
+
+\section{Dimension one and two with power-law tails}
+Assume $\mathbb P(|\xi|>x)=x^{-\lambda+o(1)}$ with $\lambda>2$.
+For $d=1$ the leading constant at speed $n^{1/2}$ is $c_1V$.
+For $d=2$ it is $V\min(c_2,\lambda/\omega_2)$, and the conditional
+large-deviation result in Theorem~\ref{t:ldp} holds with the same functional
+and speed $n$, for the measure
+\[
+  M'_n=\sum_j n^{-1}(u_j-a\log n)_+\delta_{z_j},
+       \qquad 1/\lambda<a<1/2.
+\]
+It is not asserted here for the sum of the full logarithms above that threshold.
+
+To verify these statements, take $D/\lambda<a<d/4$ (choose the given
+$a$ for $d=2$). Truncate at $n^a$, retaining the projected centers with
+coordinates above $n^{-\kappa}$ for $\kappa$ small enough that
+$a<d/4-(d+1)\kappa/2$. In the blocks the Lindeberg condition follows
+from the resulting $o(1)$ bound on a normalized summand and finite
+variance. Neither the derivative variance estimates nor the
+Bernstein bound above require a higher moment. The cost of requiring
+all coefficients small is $O(n^{d-a\lambda+o(1)})=o(n^D)$.
+
+At each large index write $v_j=u_j-a\log n>0$ and give it the padded
+size $w_j=v_j+\sigma\log n$, with $0<\sigma<a$ and
+$\lambda\sigma<a\lambda-D$. For fixed $0<\beta<\lambda$, integrate the
+tail using an exponent $\lambda'$ slightly below $\lambda$ and above
+$\beta$. Independence gives
+\[
+  \log\mathbb E \exp(\beta\textstyle\sum w_j)
+      =O_\beta(n^{d-a\lambda+\beta\sigma+o(1)})=o(n^D);
+\]
+equivalently one can replace the $o(1)$ in the exponent by an
+arbitrarily small fixed positive number. Inside the retained region
+Stirling yields
+\[
+ b_j(y)\le n^{-a}\exp(-(1-\epsilon/8)nI(j/n,y^2)).
+\]
+If a coordinate of $z_j$ lies below half the retained lower bound,
+the coarse entropy estimate already has enough exponential slack
+to yield this bound. Outside the ball of parameter
+$(1+\epsilon)w_j/n$ its summand is bounded by
+$e^{-c_\epsilon w_j}e^{-c'_\epsilon n|y-z_j|^2}$.
+The packing and blocking upper bound above therefore applies: on
+$\sum w_j\le Bn^D$ the number of balls is $o(n^D)$, their collars
+have vanishing total area, and their tails produce a negligible
+exceptional area. In $d=1$, their total length tends to zero by
+$\sum w_j^{1/2}\le(\sigma\log n)^{-1/2}Bn^{1/2}$; in $d=2$ use
+the sharp ball area bound and the same weak-limit argument.
+For the latter argument first impose the budget with a fixed allowed
+$\sigma_0$ at an exponentially small cost for large $B$.
+For $\sigma\le\sigma_0$ the total variation difference of the
+padded and excess measures on this event is at most $B\sigma/\sigma_0$.
+Then take $\sigma\downarrow0$ in the closed-set upper bound.
+This step is why the excess, not the full logarithm, is used.
+In the lower bound finite balls still use positive coefficients in
+the fixed exponential intervals; the threshold shift divided by $n$
+vanishes at each selected position, and wall coefficients contribute
+$o(1)$ total mass. The lower construction and recovery by small balls
+therefore give the stated constant and open-set bound.
+
+\section{A criterion assuming only finite variance}
+For every symmetric coefficient law of finite nonzero variance put
+\[
+ \lambda_*=\liminf_{u\to\infty}
+         \frac{-\log\mathbb P(|\xi|>e^u)}{u^D}.
+\]
+Infinite values are allowed when the tail vanishes.
+\begin{thm}
+The limit of $-n^{-D}\log\mathbb P(H_n)$ equals $c_dV$ if and only if
+$\lambda_*\ge c_d\omega_d$. In particular the Gaussian constant holds
+for every such coefficient law in dimension one and for bounded
+nondegenerate symmetric coefficients in all dimensions. If $d=2$ and
+the tail ratio has limit 2, under the same finite-variance assumption
+the constant is $V\min(c_2,2/\omega_2)$.
+\end{thm}
+
+\paragraph{A lower probability bound on closed sets.}
+Normalize variance to one. Set $a_n=n^{d/4}/b_n$, where $b_n\to\infty$
+sufficiently slowly, and at most $\log n$. Finite variance permits
+$n^D\mathbb P(|\xi|>a_n)=o(1)$, and truncation at $a_n$
+thus costs $o(n^D)$ in negative log probability. We prove that on the
+orthants above any fixed closed $K\subset Y$, the small-coefficient
+polynomial is strictly positive with negative log probability at most
+$(c_d\mu(K)+o(1))n^D$, in the limsup sense.
+
+Use interior blocks as above, now staying above $2\rho_n$ in every
+coordinate, with $\rho_n=b_n^{-1/(d+1)}$. The largest summand at
+retained evaluation points is $O(b_n^{-1/2})$ by Stirling and the
+truncation, so the same local Gaussian and tail bounds apply.
+An active block lies within fixed natural distance $R$ of $K$,
+and positivity with margin $2\eta$ is required on the block and
+its natural $R$-neighborhood. The extra layer entails only
+$O_R((1+L)^{d-1})$ unit patches, so its cost does not change the
+limit of the block bound. On the rest of the space allow a negative
+amount of size $\eta a_0 e^{-b\operatorname{dist}(\cdot,Q)^2}$ per
+block with small fixed $a_0,b>0$. Below $\rho_n$ in any coordinate
+the distance to an interior source block is at least
+$\sqrt n\,\rho_n$; the coarse entropy bound extends the envelope there
+because this squared distance dominates $\log n$. No Gaussian
+approximation is assumed across a coordinate wall.
+
+At each vertex $e_k$, isolate all monomials with $j_i\le B$ for
+$i\ne k$, for large fixed even $B$. The groups are disjoint for
+$n>(d+1)B$. Choose any positive support point $a$ and prescribe vertex
+coefficients near $a\prod_{i\ne k}s_{j_i}$, with
+$s_{2m}=1$, $s_{2m+1}=(-1)^m$. This costs only $O_B(1)$.
+The polynomial $\sum_{\ell=0}^B s_\ell t^\ell/\sqrt{\ell!}$ is
+bounded below by a fixed positive multiple of its absolute term sum
+for all real $t$. For the odd terms, the absolute sequence is
+unimodal, so the alternating sum is bounded in magnitude by its
+largest term (integrate the indicators of its consecutive upper
+level sets). If $b_\ell=|t|^\ell/\sqrt{\ell!}$, for odd $\ell$
+the adjacent even terms have sum at least
+$2(\ell/(\ell+1))^{1/4}b_\ell\ge 2^{3/4}b_\ell$. This also
+bounds the sum of all odd magnitudes by a constant times the even
+sum, since each even index appears at most twice. Taking products
+with $t_i=\sqrt n\,x_i/x_k$ proves the same bound for the group,
+up to multiplicative perturbations $1+O_B(n^{-1})$ in the individual
+coefficient weights and uniformly small support neighborhoods.
+At $x_k=0$ the group is zero. If $\sqrt n\,y_i\le\sqrt B+R$ for
+all $i\ne k$, its positive contribution is bounded below by
+$m_0>0$ uniformly for sufficiently large $B$, then $n$.
+Indeed the sum of squared basis coefficients in the group is the
+multinomial probability of these counts all being at most $B$.
+For fixed $B$ it is approximated uniformly by independent Poisson
+counts with the same bounded means. The smallest relevant Poisson
+probability tends to $\Phi(-2R)>0$ as $B\to\infty$ by the normal
+approximation at mean $(\sqrt B+R)^2$.
+
+\paragraph{Small balls for the remaining coefficients.}
+Group locations outside the interior blocks and the vertex sets by
+nearest centers in a maximal naturally 1-separated net; nonempty
+groups $A$ number $o_L(n^D)$ since the natural 3-neighborhood of the
+discarded region has vanishing area. For each center $z_A$ use a
+fixed natural $\delta$-net $\mathcal N_A$ of the neighborhood of
+radius $R+2$. Set the nonnegative target in every orthant to
+\[
+ g_A(y)=a_1\sum_{\substack{j\in A\\j\ {\rm even\ in\ every\ coordinate}}}
+           b_j(y)\sum_{v\in\mathcal N_A}b_j(v).
+\]
+Uniformly over these groups the field on every orthant lies within
+$\varepsilon$ of $g_A$ in the supremum norm with weight
+$e^{b n|y-z_A|^2}$ with probability bounded below by a positive
+constant, for sufficiently large fixed $B$, then large $n$.
+Here $a_1,\delta,R,\varepsilon$ are fixed, and $b$ is sufficiently
+small. We give details because this assertion does not require
+any density of the coefficient distribution.
+
+If the small-ball lower bound failed, choose a sequence of groups
+with $B\to\infty$, $n/B\to\infty$, and probabilities tending to
+zero. At each retained index some nonmaximal coordinate count lies
+in $(B,n/2]$. Maximizing that marginal binomial point probability
+gives $\sup_y b_j(y)=O(B^{-1/4})$. Uniform integrability of the
+squared truncated coefficients gives Lindeberg for each finite
+linear combination of evaluations. In natural exponential coordinates
+around $z_A$ the pointwise derivative variances of every fixed order
+are uniformly bounded, even for a partial group. For the full
+group this follows by differentiating $(y\cdot v)^n$ at $y=v$:
+first derivatives of the inner product vanish and each factor hit
+requires at least two differentiations; natural scaling cancels
+the resulting powers of $n$. For partial groups the variance is
+bounded by the same squared derivative sum. Sobolev embedding gives
+tightness locally. At distance $s$ from the center the pointwise
+variance on unit patches decays as $Ce^{-cs^2}$ by the multinomial
+bound. A mesh of step $e^{-c's^2}$, with $c'>0$ small, estimates
+the expected squared supremum by the sum of the variances on the
+mesh plus the squared step times the expected squared supremum
+of the gradient; both decay exponentially in $s^2$. Cut off in
+the natural one-neighborhood of $Y$ by a Lipschitz cutoff equal to
+one on $Y$ and extend by zero in exponential coordinates.
+For points in the band reflection to $Y$ changes the distance by
+only a bounded natural amount. The ratio of natural chord distance
+to radial exponential-coordinate distance is uniformly bounded
+above and below on this band. Thus the weighted fields are tight in
+$C_0(\R^d)^{2^d}$ by the same tail bound and local equicontinuity.
+The appropriately reflected polynomial is evaluated in each orthant component.
+
+Writing $g_A$ using a coefficient vector $h$, we have
+$\|h\|_2\le a_1|\mathcal N_A|$ and $\|h\|_\infty=o(1)$.
+Append $Z_A=\sum h_j\xi_j$ with the truncated variables. The same
+finite-dimensional Lindeberg argument, after passing to convergent
+covariances, gives a Gaussian limit $(X,Z)$ along a subsequence.
+The weighted target converges uniformly after further selection
+by the derivative and tail bounds, and its limit is $\mathbb E[XZ]$
+since the truncated variance tends to one. Multiplication of the
+joint Gaussian law by $e^{Z-\mathbb E Z^2/2}$ is an equivalent law
+and shifts $X$ by $\mathbb E[XZ]$ (check finite evaluation vectors).
+A centered Gaussian measure on this separable space gives positive
+mass to every ball about zero: take independent samples in one
+ball of smaller radius with positive probability, and take their
+difference divided by $\sqrt2$. Equivalence now gives positive
+mass in the target ball; the open-set bound contradicts the chosen
+sequence. This establishes the uniform small-ball estimate.
+
+\paragraph{Patching.}
+For even $n$ the sum of the squared basis coefficients of all-even
+indices is at least $2^{-d}$ by parity averaging: the all-plus and
+all-minus terms are 1 and all other terms are nonnegative.
+The portion within fixed sufficiently large natural distance $R$
+is at least $2^{-d-1}$ by the multinomial tail bound. At any point
+of $K$, a nearby interior group or vertex group supplies a fixed
+positive margin by the preceding requirements. Otherwise the nearby
+all-even mass lies in the residual groups. Their centers are
+uniformly separated, so there are only boundedly many within
+$R+1$. In each such group take $v$ within $\delta$ of the evaluation
+point, using
+\[
+ \sum_j [b_j(y)-b_j(v)]^2
+ =2(1-(y\cdot v)^n)\le\delta^2.
+\]
+By Cauchy--Schwarz the sum of the relevant products drops from the
+local square mass by at most a bounded multiple of $\delta$.
+Choose $\delta$ small and $a_1$ large to get margin at least 1.
+The summed block errors are at most $\eta/2$, and summed residual
+errors at most $C\varepsilon$ by separation. Choose $\eta<m_0/4$
+and $\eta<1/4$, then $\varepsilon$ small. Independence shows the
+residual and vertex requirements cost $o_L(n^D)$, and the
+interior contribution has the earlier leading upper bound
+$c_d\mu(K)$ on negative log probability. This proves the claim.
+As above, auxiliary independent truncated coefficients allow any
+fixed set of all-even positions to be replaced by larger positive
+values without harming positivity.
+
+\paragraph{Sharp threshold.}
+The closed-set lower probability bound gives the upper bound $c_dV$
+on the negative-log rate. If $\lambda_*<\beta<c_d\omega_d$ then
+along some $t_l\to\infty$ the tail is at least $e^{-\beta t_l^D}$.
+Choose a small interior entropy ball of parameter $a$ and choose
+$\eta>0$ so $\beta(a+\eta)^D<c_d\mu(B)$. At the largest even degree
+not exceeding $t_l/(a+\eta)$ put a positive coefficient larger than
+$e^{t_l}$ at its approximating all-even index and use the closed-set
+lower bound on the complement. This monomial dominates on the ball.
+The resulting subsequential upper bound for the negative-log rate
+is strictly below $c_dV$, proving necessity.
+
+For $d\ge3$ the exponential moment in the blocking upper bound
+only needs an upper tail $e^{-\beta' u^D}$ with
+$\beta<\beta'<\lambda_*$ and $D>1$. The sharp volume bound then gives
+the lower bound $V\min(c_d,\beta/\omega_d)$ and one takes
+$\beta\uparrow\lambda_*$. For $d\le2$, put $T_n=\log a_n$, set
+$v_j=u_j-T_n$ at the large positions, and use $w_j=v_j+s_n$ with
+$s_n\to\infty$ slowly. The padded moment estimate now is
+\[
+ \log\mathbb E\exp\!\left(\beta\sum_{u_j>T_n}w_j^D\right)=o(n^D)
+       \quad(0<\beta<\lambda_*).
+\]
+Indeed for $d=1$, $e^{\beta\sqrt v}\le C_\beta e^{2v}$ and
+$\lambda_*=\infty$. For $d=2$ and $\beta\le2$ use
+$e^{\beta v}\le e^{2v}$. The one-site contribution before padding is
+at most $C_\beta n^{-D}b_n^2
+\mathbb E[|\xi|^2{\bf1}_{|\xi|>a_n}]$; choose $b_n$ and $s_n$
+slowly to retain the little-oh bound after padding, using
+$(v+s_n)^D\le v^D+s_n^D$. For $d=2$ and $2<\beta<\lambda_*$
+integrating an upper tail with $\beta<\beta'<\lambda_*$ gives
+$O(e^{-\beta'T_n})=o(n^{-D})$ before padding. The same Stirling
+gain as in the finite-variance blocks gives the outside-of-ball
+bounds with radii $(1+\epsilon)w_j/n$; the minimum padding
+$s_n$ makes the collar, number and aggregate-tail exceptions
+negligible. Apply the sharp volume bound and take
+$\beta\uparrow\lambda_*$. Finally if $d=2$, $\lambda_*=2$ is a
+true tail-ratio limit, the finite-ball lower construction off
+their union is now available via the closed-set bound and the tail
+limit. Optimizing gives the indicated constant without a
+claim of a conditional large-deviation principle in that case.
+
+\begin{thebibliography}{9}
+\bibitem{BS} K. J. B\"or\"oczky and A. Sagmeister,
+\emph{The isodiametric problem on the sphere and in the hyperbolic
+space}, \href{https://arxiv.org/abs/1812.09753v2}{arXiv:1812.09753v2}.
+\bibitem{DM} A. Dembo and S. Mukherjee,
+\emph{No zero-crossings for random polynomials and the heat equation},
+\href{https://arxiv.org/abs/1208.2382}{arXiv:1208.2382}.
+\bibitem{DPSZ} A. Dembo, B. Poonen, Q.-M. Shao and O. Zeitouni,
+\emph{Random polynomials having few or no real zeros},
+\href{https://math.mit.edu/~poonen/papers/fewzeros.pdf}{author copy}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

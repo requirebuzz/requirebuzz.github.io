@@ -1,0 +1,196 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=28mm}
+\hypersetup{hidelinks,pdfauthor={requirebuzz},pdftitle={Fractal uncertainty and Fourier extension under smooth changes of variables}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbf R}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\E}{\mathbf E}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ee}{\mathrm e}
+\title{Fractal uncertainty and Fourier extension\\ under smooth changes of variables}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study random Cantor measures obtained by choosing a prescribed number of children independently at each parent in a fixed integer grid. On one probability-one event, the support obeys the sharp power in the fractal uncertainty principle, up to an arbitrarily small power loss, for every regular partner and every smooth phase with nondegenerate mixed Hessian. On the same event all smooth diffeomorphic images of the measure obey Fourier extension for \(p>2d/s\), where \(s\) is the dimension. For constant nontrivial branching and for a full-or-single branching construction realizing each real dimension \(0<s<d\), the critical weak-type estimate fails for every such image.
+\end{abstract}
+
+\section{Model and results}
+Fix integers \(M\ge2\), \(d\ge1\). At level \(j\) select \(a_j\in\{1,\ldots,M^d\}\) children uniformly without replacement from each surviving parent, independently across parents and generations; the deterministic sequence \(a_j\) is fixed. Write \(P_j=\prod_{i=1}^j a_i\), \(P_0=1\), and assume \(P_j\asymp M^{js}\) for some \(0<s<d\). All cubes are axis-parallel. Let \(X_j\) be the level-\(j\) survivors and
+\[
+ \mu_j=\frac{M^{jd}}{P_j}1_{X_j}\,dx,\qquad \mu=\lim_j\mu_j,\qquad X=\supp\mu .
+\]
+The limit assigns mass \(P_j^{-1}\) to each surviving level-\(j\) branch, pushed forward by the nested-cube map. Coupling on branches gives weak convergence. It also gives \(s\)-Ahlfors regularity: for a radius comparable to \(M^{-j}\) only a bounded number of level-\(j\) grid cubes meet a ball, and a sufficiently deep cube containing its center along a branch lies inside the ball. This proof works even if multiple branches meet on boundaries.
+Write \(\ee(u)=e^{2\pi i u}\) and \(X(h)=\{x:\operatorname{dist}(x,X)<h\}\), with the same thickening convention for other sets.
+
+\begin{theorem}\label{th:fup}
+With probability one, simultaneously for every compact \(t\)-Ahlfors regular \(Y\subset[0,1]^d\), \(0\le t\le d\), every smooth real phase \(\Phi(x,y)\), and every smooth compactly supported amplitude \(a(x,y)\) with \(\partial_x\partial_y\Phi\) invertible on its support, one has, for every \(\varepsilon>0\) and \(h\in(0,1]\),
+\[
+ \left\|1_{X(h)}h^{-d/2}\!
+ \int \ee(\Phi(x,y)/h)a(x,y)1_{Y(h)}f(y)\,dy\right\|_2
+ \le C_\varepsilon h^{(d-\max(s,t))/2-\varepsilon}\|f\|_2.
+\]
+The constant depends on the realization, regularity constants and finitely many bounds for the phase, amplitude and local nondegeneracy. If \(a\) is nonzero at a point of \(X\times Y\), the power \((d-\max(s,t))/2\) cannot be improved. Smoothness need only hold on neighborhoods of the relevant compact sets; one may localize there.
+\end{theorem}
+\begin{theorem}\label{th:ext}
+On a common probability-one event, every smooth diffeomorphism \(\Psi\) defined near \(X\), with \(\sigma=\Psi_\#\mu\), satisfies
+\[
+ \|\widehat{g\sigma}\|_{L^p(\R^d)}
+   \le C_{\Psi,p}\|g\|_{L^2(\sigma)}\qquad (p>2d/s).
+\]
+No \(p<2d/s\) is possible. The weak estimate into \(L^{2d/s,\infty}\) fails for every \(\Psi\) if either \(a_j=A\) is constant with \(1<A<M^d\), or \(a_j=M^d\) when \(\lfloor js/d\rfloor\) increases and \(a_j=1\) otherwise. The latter construction realizes each \(s\in(0,d)\).
+\end{theorem}
+
+The range \(p>2d/s\) itself occurs in earlier work of \L aba--Wang \cite[Theorem 2]{LW}. Our assertions concern the fixed-grid model, the simultaneous conclusion for all smooth images (even when chosen after observing the tree), and failure of the critical weak estimate in the specified models. The same simultaneous quantifier applies to the phase and partner in Theorem~\ref{th:fup}. For a related random-Cantor uncertainty principle, see Han--Salekani \cite{HS}. Neither result is an input to the proofs.
+
+Smith \cite[Theorems~1.2--1.3]{Smith} established the optimal continuous power in the linear phase with constant-branching recursive Cantor partners of the same dimension and base, as well as for a node-wise random self-pair. That overlap is not counted as a new result here. The independent scope here concerns arbitrary regular partners, unequal dimensions and nondegenerate smooth phases.
+
+\section{Smooth weights and uniform finite point bounds}
+Fix an even, nonnegative smooth probability density \(\varphi\) supported in \([-1/2,1/2]\), and write \(\varphi_r(x)=r^{-1}\varphi(x/r)\). For an interval \(I\) of length \(\ell\) and fixed integer \(m\ge1\), set
+\[
+ w_I=\frac1m\sum_{q=1}^m 1_I*\varphi_{\ell M^{-q}},
+ \qquad w_Q=\prod_{\nu=1}^d w_{I_\nu},\qquad
+ d\widetilde\mu_j=\frac{B^d}{P_j}\sum_{Q\ {\rm alive}}w_Q\,dx,
+ \quad B=M^j.
+\]
+These are probability measures, \(w_I\ge1/2\) on \(I\), and all derivatives of \(w_Q\) of order \(r\) are \(O_{m,r}(B^r)\). The sum of weights of all children of \(I\) is the same average with \(q=2,\ldots,m+1\), at the parent scale. Outside \(I\), narrowing the kernel cannot increase mass entering \(I\) (at a point left of \(I\) only the left endpoint bounds the integral, since all widths are smaller than \(\ell\)); inside \(I\) the sum can increase by at most \(1/m\). Thus
+\begin{equation}\label{eq:dom}
+ \sum_{Q'\ {\rm child\ of}\ Q} w_{Q'}\le\rho w_Q,\qquad
+ \E_{j-1}\widetilde\mu_j\le\rho\widetilde\mu_{j-1},
+ \qquad \rho=(1+2/m)^d .
+\end{equation}
+
+Localize in both variables to fixed small boxes, with the phase defined on slightly larger boxes. For \(x\) on the \(x\)-support of the amplitude and \(y,y'\) in the fixed \(y\)-box, require
+\begin{equation}\label{eq:sep}
+ |\nabla_x\Phi(x,y)-\nabla_x\Phi(x,y')|\ge c|y-y'|.
+\end{equation}
+This localization follows from invertibility at each point: on a small rectangle the mixed derivative matrix remains within less than half the least singular value of the matrix there. Use a finite smooth partition of unity on the compact support. The derivative bounds used below are on the larger rectangles. Set \(N=M^k\). For distinct points \(y\) in a finite set \(S\) in the \(y\)-box, define
+\[
+ F(x)=\sum_{y\in S} c_y a(x,y)\ee(N\Phi(x,y)),\qquad
+ \sum_{y\in S}|c_y|^2\le1 .
+\]
+In the general case assume that for \(R\ge1\) every box of side \(R/N\) contains at most \(H R^t\) points of \(S\). In the integer-frequency case assume only the grid bound with \(t=d\), and additionally \(\#S\le n\). Write \(Z_j\) for the supremum of \(\|F\|_{L^2(\widetilde\mu_j)}^2\) in a fixed bounded phase/amplitude class satisfying \eqref{eq:sep} and the specified point condition. All histories at fixed \(j\) form a finite probability space, so these suprema are measurable. At \(j=0\), nonstationary phase on the smooth weight gives the Gram entries \(O_L((1+N|y-y'|)^{-L})\). With \(L>d\) the row sums are bounded by the point condition, hence \(Z_0\lesssim1\).
+
+\subsection{The centered increment}
+Write
+\[
+ {\cal D}_j(F,G)=
+ \int F\overline{G}\,d(\widetilde\mu_j-\E_{j-1}\widetilde\mu_j).
+\]
+Integration by parts in each child, after rescaling to side \(1/B\), bounds the entry for a pair of columns by \(C_{L,m}(1+N|y-y'|/B)^{-L}\). Indeed the gradient lower bound is \eqref{eq:sep}, and all higher \(x\)-derivatives of the phase difference are \(O_L(|y-y'|)\). A child's smooth weight and the amplitude have uniformly bounded derivatives in the rescaled variable; summing normalized weights over all children of surviving parents costs at most \(M^d\). Fix a small rational \(\eta>0\). Partition the \(y\)-box into boxes of side \(BN^\eta/N\). Pairs of boxes whose index vectors differ by at least 2 in sup norm have separation at least this side length, and all their contributions together are \(O(N^{-4})\), using \(\#S\lesssim N^d\), Cauchy--Schwarz for the coefficient \(\ell^1\) norms, and \(L>(d+4)/\eta\). The remaining adjacent pairs have uniformly bounded adjacency degree. Each box uses at most
+\begin{equation}\label{eq:u}
+ u=\lceil C H(BN^\eta)^t\rceil
+ \quad\text{or}\quad
+ u=\min\{n,\lceil C(BN^\eta)^d\rceil\}
+\end{equation}
+columns, respectively; one may also cap \(u\) by the overall \(O(N^d)\) count. If the partition is coarser than the domain, combine the points in one box. It is enough to bound each adjacent block for coefficient unit vectors: summing over blocks against the actual block \(\ell^2\) norms costs only the adjacency bound.
+
+For fixed \(\Phi,a\) and an adjacent pair of boxes, the increments of \({\cal D}_j\), indexed by pairs of such column sums \(F,G\), are conditionally subgaussian in the metric
+\begin{equation}\label{eq:metric}
+ C_{m,M,d}\sqrt{Z_{j-1}/P_j}
+ \big(\|F-F'\|_\infty+\|G-G'\|_\infty\big).
+\end{equation}
+To prove it, write the difference as the sum of the two differences in the separate arguments. Cauchy--Schwarz in the child probability measure \(B^dw_Q\,dx\) bounds each difference by its sup norm factor times the square root of the integral of the remaining factor squared. The contribution of a parent, before dividing by \(P_j\), is a sum of at most \(M^d\) such terms with bounded centered selection indicators. The sum of squares of the parent bounds is controlled by the sum of the child integrals, which by \eqref{eq:dom} is at most \(C P_j Z_{j-1}\) times the squared sup norm difference. Apply conditional Hoeffding to the independent parent contributions, separately for real and imaginary parts. No independence among children of one parent is used.
+
+\subsection{Chaining and the smooth function class}
+The sup norm covering numbers for the column-sum class above satisfy, for \(0<\delta\le C\sqrt u\),
+\begin{equation}\label{eq:entropy}
+ \log{\cal N}(\delta)\ \lesssim\
+ \min\{u\log(CN^C/\delta),\
+           u\delta^{-2}\log^2(CN^C/\delta)\}.
+\end{equation}
+For the first bound, round at most \(u\) points on a grid of mesh \(c\delta/(N\sqrt u)\), then cover the coefficient sphere. For the second, express the sum as an average in expectation of single columns times real or imaginary signs with magnitude \(C\sqrt u\), using \(\sum |c_y|\le\sqrt u\) and including the zero atom. Averages of \(O(u\delta^{-2}\log(CN^C/\delta))\) independent copies can approximate the sum uniformly within \(\delta/2\) on an \(x\)-grid of that same mesh, by Hoeffding and a union bound. The derivative bound \(O(N\sqrt u)\) on the original and sampled sums extends this to the whole box. Then round the atom positions on a \(y\)-grid of the same mesh and count all finite samples. The exponent \(C\) absorbs grid cardinalities since \(u\lesssim N^{2d}\). Each nonempty ball can be recentered at a point of the admissible class, at cost a factor two in the radius. Thus the random variables in the chaining all remain subject to the hypotheses of \eqref{eq:metric}.
+
+Fix \(D>2d+10\) and take \(r\) large enough for the part of the nonstationary phase proof just used and for \(2dD/r<\eta/2\). A bounded \(C^r\) family of functions on a fixed \(2d\)-dimensional rectangle has a uniform-distance \(N^{-D}\) net with log cardinality \(O_{D,r}(N^{2dD/r}\log N)\). Subdivide the rectangle into cubes of side \(cN^{-D/r}\), use Taylor polynomials of degree \(r-1\) there, and quantize the finitely many coefficients per cube at error at most \(c_rN^{-D}\); the Taylor remainder and quantization give the estimate. Choose one admissible representative per nonempty class to retain derivative and separation bounds. Apply this to \(\Phi\) and to the real and imaginary parts of \(a\). Thus the phase/amplitude net has log cardinality at most \(N^\eta\) for large \(N\). Its uniform approximation changes each column sum by \(O(N^{1-D}\sqrt{\#S})\), and changes its centered increment by \(O(N^{-4})\); the last estimate uses that both measures in the increment are probability measures.
+
+Use dyadic radii \(\delta_l=C\sqrt u\,2^{-l}\) with a zero anchor, and join nearest net points in successive nets. For each potential close pair the subgaussian threshold from \eqref{eq:metric} may be multiplied by
+\(C\sqrt{\log{\cal N}(\delta_{l+1})+N^\eta+l}\).
+A union bound first across pairs and then the phase/amplitude net leaves probability \(O(\exp(-2N^\eta))\) of any failure, increasing the numerical \(C\) if necessary. The entropy sum
+\[
+ \sum_{l\ge0}\delta_l
+ \sqrt{\log{\cal N}(\delta_{l+1})+N^\eta+l}
+ \lesssim \sqrt u\,(\log^2(2N)+N^{\eta/2})
+\]
+follows by using the second bound of \eqref{eq:entropy} for \(\delta_l\ge1\) (only \(O(\log N)\) terms), and the first with geometric decay for \(\delta_l<1\). Both the number of blocks and the number of \(n\)'s in the grid case grow only as fixed powers of \(N\), and the generation range will be \(j\le C_0 k\). The union over these and then Borel--Cantelli over \(k\) are valid with conditional bounds integrated over past histories. Absorbing powers of \(\log N\) into \(C_\eta N^{\eta/2}\), we obtain
+\begin{equation}\label{eq:recur}
+ Z_j\le\rho Z_{j-1}
+       + C_\eta N^\eta\sqrt{u/P_j}\sqrt{Z_{j-1}}
+       + C_\eta N^{-4}.
+\end{equation}
+Since the argument holds for countably many rational rectangles, rational parameters \(t,\eta\), integer norm and count bounds, rational positive lower separation bounds, integers \(m\), and generation multiples \(C_0\), their intersection still has probability one. Any individual smooth phase and amplitude belongs, after finitely many localizations, to some such class. Real \(t\) can be increased to a rational \(t'\) arbitrarily nearby, except that \(t=d\) can be kept as is. This construction justifies postselection and also families varying with \(N\) with uniformly bounded defining parameters.
+
+Taking square roots in \eqref{eq:recur} and iterating bounds \(\sqrt{Z_J}\) by
+\[
+ C\rho^{J/2}
+ \left(1+N^\eta\sum_{j=1}^J\sqrt{u/P_j}+J N^{-2}\right).
+\]
+For \(J=k\), the first bound in \eqref{eq:u} and a geometric sum (or \(k\) at equality) give, choosing \(m\) large and \(\eta\) small after \(\varepsilon\),
+\begin{equation}\label{eq:points}
+ \|F\|_{L^2(\widetilde\mu_k)}
+ \le C_\varepsilon N^{(t-s)_+/2+\varepsilon}.
+\end{equation}
+Finitely many exceptional \(k\) are absorbed by the uniform deterministic sup norm bound.
+
+\section{From finite point sets to uncertainty}
+Take \(N=M^k\le1/h<MN\) and absorb the bounded factor \(1/(hN)\) into \(\Phi\). In each grid cell \(Q\) of side \(1/N\) meeting \(Y(h)\), sample \(y_Q\) uniformly in \(Q\cap Y(h)\), omitting null cells. The number of such samples in a box of side \(R/N\) is \(O(R^t)\) for \(R\ge1\), by packing separated points in \(Y\) and using its regularity; each ball of radius \(C/N\) meets only \(O(1)\) cells. Use coefficients \(|Q\cap Y(h)|f(y_Q)\) in \eqref{eq:points}. Their expected squared norm is at most \(N^{-d}\|f\|_2^2\). Taking the auxiliary expectation of the sum reproduces the integral, so Jensen gives the same operator bound with this extra factor \(N^{-d/2}\). The bound is uniform in the sample, so no randomness is imposed on \(Y\). Local boxes may be intersected before sampling.
+
+Since \(w_Q\ge 2^{-d}\) on \(Q\), the passage to Lebesgue measure on \(X_k\) contributes \(O(N^{(s-d)/2})\). The set \(X(h)\) is covered by finitely many translates of \(X_k\) by grid vectors of size \(O(1/N)\); their only effect is to translate phase and amplitude, allowed uniformly on slightly larger boxes. Including the normalization \(h^{-d/2}\asymp N^{d/2}\) gives exactly the bound in Theorem~\ref{th:fup}. To verify sharpness, localize at a nonzero pair \((x_0,y_0)\). Take input on the intersection of \(Y(h)\) and a fixed sufficiently small \(y\)-ball and cancel the phase at \(x_0\). Test output in a ball of radius \(c h\) about \(x_0\) contained in \(X(h)\). The localized amplitude and remaining phase stay in a fixed complex half-plane bounded away from zero after rotation, so this gives \(c' h^{(d-t)/2}\) by regularity. The same argument for the adjoint gives \(c' h^{(d-s)/2}\). These lower bounds assert optimality of the power, not absence of losses at the exact exponent.
+
+\section{Extension bounds for all smooth images}
+Let \(\Psi\) be a smooth diffeomorphism near \(X\), and \(\sigma=\Psi_\#\mu\). Consider \(n\) distinct integer frequencies in a box of side \(N=M^k\). Translate their box to bounded size \(N\) about the origin, which only modulates the resulting sum by a function of modulus one. Then set \(y=\xi/N\), \(\Phi(x,y)=\Psi(x)\cdot y\). Smooth cutoffs in finitely many \(x\)-boxes covering \(X\) ensure \eqref{eq:sep} by invertibility of \(D\Psi\). Bounds for all such localizations follow from the countable-class construction above. Here we use the grid form of \eqref{eq:u}, with \(J=\lceil(d+4)k\rceil\). For \(j>k\) there is only one relevant large-scale block. Writing \(B=M^j\) and splitting the sum at \(B^d\asymp n\) gives
+\[
+ \sum_{j=1}^J M^{-js/2}\sqrt u
+ \ \lesssim\
+ N^{d\eta/2}
+ \sum_{j\ge0}M^{-js/2}\min(\sqrt n,M^{jd/2})
+ \ \lesssim\ N^{d\eta/2}n^{(1-s/d)/2}.
+\]
+Transfer from \(\widetilde\mu_J\) to \(\mu_J\) by \(w_Q\ge2^{-d}\); transfer from \(\mu_J\) to \(\mu\) by coupling within a level-\(J\) cube. For unit coefficient norm the squared modulus of each localized sum has Lipschitz constant \(O_\Psi(N n)\) on that cube, and the squared-norm error is \(O_\Psi(N n M^{-J})=O_\Psi(N^{-3})\). Consequently for every \(\varepsilon>0\),
+\begin{equation}\label{eq:box}
+ \left\|\sum_{\xi\in S} c_\xi\ee(\xi\cdot\Psi)\right\|_{L^2(\mu)}
+   \le C_{\Psi,\varepsilon}
+       N^\varepsilon n^{(1-s/d)/2}\|c\|_2 .
+\end{equation}
+
+\subsection{Positive Fourier decay}
+For \(N\le|\xi|<MN\), put \(\psi(x)=(\xi/N)\cdot\Psi(x)\) and localize smoothly on \(x\)-boxes where \(|\nabla\psi|\ge c>0\). At generation \(j_0=\lfloor k/2\rfloor\), direct integration by parts on every cube of the unsmoothed \(\mu_{j_0}\), using the boundary faces as well, gives \(O(M^{j_0}/N)=O(N^{-1/2})\). For \(j_0<j\le J\), the increments of these unsmoothed integrals are conditionally centered. The independent parent summands have absolute value \(O(P_{j-1}^{-1})\). Hence the threshold \(N^\tau P_{j-1}^{-1/2}\) fails with probability \(O(\exp(-cN^{2\tau}))\) for a fixed localized phase. Choose \(0<\tau<s/8\). Use the same \(N^{-D}\) uniform nets for phases and cutoffs as before, choosing \(r\) large so their log cardinality is at most \(N^\tau\). Approximation changes each increment by \(O(N^{1-D})\). The union of the exceptional events is summable after including all these generations. The sum of bounds for the retained increments is \(O(N^{\tau-s/4}+kN^{1-D})\). The tail beyond \(J\) is \(O(N M^{-J})\) by coupling. This proves simultaneously
+\begin{equation}\label{eq:decay}
+ |\widehat{\sigma}(\xi)|\le C_\Psi(1+|\xi|)^{-\gamma},
+ \qquad \gamma=\min\{1/4,s/8\},
+\end{equation}
+with all smooth images included by the same countable class procedure.
+
+\subsection{Removing the diameter}
+For any set of \(n\ge2\) integer frequencies, join pairs at distance at most \(n^A\), where \(A>2/\gamma\) is fixed. Distinct connected components have Gram cross-entry row sums \(O_\Psi(n^{1-A\gamma})\) by \eqref{eq:decay}. A component has diameter at most \(n^{A+1}\), so \eqref{eq:box} with loss \(\varepsilon/(A+2)\) bounds the operator there by \(C n^{(1-s/d)/2+\varepsilon}\) (using the enclosing box and the number of frequencies at most \(n\)). Summing diagonally and using the off-diagonal Schur bound gives that estimate for the whole set, independent of diameter. Duality gives the \(n\)-th largest integer-grid value of \(|\widehat{g\sigma}|\) at most \(C n^{-s/(2d)+\varepsilon}\|g\|_2\); this can also be phrased for every finite frequency set. A translated grid has the same estimate by modulating \(g\). For \(p>2d/s\), choose \(\varepsilon\) small enough for summability and integrate the \(p\)-th power of the grid bound over the translate in \([0,1)^d\). This proves the first part of Theorem~\ref{th:ext}. For \(p<2d/s\) a normalized indicator of a ball of radius \(r\) about a point of \(\supp\sigma\) has Fourier amplitude at least \(c r^{s/2}\) on a frequency ball of radius \(c/r\), by regularity, so the estimate fails as \(r\to0\).
+
+\section{Critical weak-type failure}
+In the constant-branching case, fix an \(A\)-digit alphabet and let \(\lambda\) be the deterministic measure obtained by repeating it in every parent. Its dimension is \(s<d\), so periodized \(\lambda\) is not Haar measure. The uniqueness of Fourier coefficients gives \(v\in\Z^d\setminus\{0\}\) with \(\widehat\lambda(v)\ne0\). Self-similarity in the integer grid gives \(\widehat\lambda(M^jv)=\widehat\lambda(v)\). For each fixed depth \(L\) the event that a particular surviving branch has exactly this repeated alphabet in its next \(L\) generations has probability bounded below by a positive constant depending only on \(L\). At any depth \(h_0\) the \(P_{h_0}\) tests in its distinct branches are independent conditional on the past. Since \(P_{h_0}\asymp M^{h_0s}\), the probability of no successful branch at depth \(h_0\) is summable. Thus almost surely these prefixes occur arbitrarily deep for every integer \(L\). The rescaled normalized branch measure \(\lambda_Q\) shares its first \(L\) digits with \(\lambda\) and can be coupled at distance \(O(M^{-L})\); its Fourier values differ by \(O(|\xi|M^{-L})\).
+
+In the full-or-single case, choose a prefix of length \(L\) in which every single child is the zero digit, and all full levels are unchanged. Its probability again has a positive lower bound depending only on \(L\), uniformly in the starting depth. At every index \(0\le j\le L/2\) for which the next level is single, test the rescaled branch at \(M^j e_1\), where \(e_1\) is the first coordinate vector. Digits through level \(j\) give phase 1 and the next is zero. Each later full level at relative position \(n\ge2\) after \(j\) gives the mask magnitude \(|\sin(\pi M^{1-n})/(M\sin(\pi M^{-n}))|\). Their product is at least the product over all \(n\ge2\), which is positive because no factor is zero and their losses are \(O(M^{-2n})\). The tail changes the Fourier value by \(O(M^{-L/2})\). The number of available single levels is at least \(c_s L-O(1)\) by the floor-function rule.
+
+In both cases fix \(L\) large and choose such a prefix in a cube \(Q\) of arbitrarily small side \(r=M^{-h_0}\) with corner \(x_Q\). The branch has mass \(\asymp r^s\); write its submeasure as \(\mu_Q\le\mu\). Take \(g\) after pushforward to be \(r^{-s/2}\) times the Radon--Nikodym density of the pushed-forward branch measure relative to \(\sigma\). Then \(\|g\|_2\lesssim1\) without assuming distinct branch supports on boundaries. On the branch, Taylor's formula gives
+\[
+ \Psi(x_Q+r z)=\Psi(x_Q)+r D\Psi(x_Q)z+O_\Psi(r^2).
+\]
+The corner belongs to the domain for all sufficiently deep branches since it is \(O(r)\) from \(X\). For each useful vector \(w=M^jv\) or \(M^je_1\) above, evaluate at
+\(\xi=r^{-1}D\Psi(x_Q)^{-T}w\). The Taylor error in phase is \(O_\Psi(rM^{L/2})\), made uniformly small by deep choice. The amplitudes remain bounded below by \(c_\Psi r^{s/2}\) on disjoint balls of radius \(c_\Psi/r\) about the test frequencies, by the same normalized branch comparison and uniform bounds on \(D\Psi\) and its inverse. For \(p_0=2d/s\), the weak norm is therefore at least
+\[
+ c_\Psi r^{s/2}(L r^{-d})^{1/p_0}=c_\Psi L^{1/p_0}.
+\]
+Letting \(L\) tend to infinity proves failure. The property of the tree used here is countable and makes no reference to \(\Psi\), so there is no union of null sets over diffeomorphisms.
+
+\begin{thebibliography}{9}
+\bibitem{LW} I. \L aba and H. Wang, Decoupling and near-optimal restriction estimates for Cantor sets,
+\href{https://arxiv.org/abs/1607.08302}{arXiv:1607.08302}.
+\bibitem{HS} X. Han and P. Salekani, Fractal uncertainty principle for random Cantor sets,
+\href{https://arxiv.org/abs/2404.15434}{arXiv:2404.15434}.
+\bibitem{Smith} A. Smith, \emph{Maximal Continuous Fractal Uncertainty for Independent Random Recursive Cantor Pairs}, \href{https://zenodo.org/records/22008393}{Zenodo, version 4 (2026)}.
+\end{thebibliography}
+\par\medskip
+AI assistance was used.
+\end{document}

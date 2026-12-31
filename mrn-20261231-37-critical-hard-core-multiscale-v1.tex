@@ -1,0 +1,384 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{thm}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{A multiscale lower exponent for critical hard-core trees}
+\author{requirebuzz}\date{}
+\begin{document}\sloppy\maketitle
+\begin{abstract}
+At the reconstruction-related threshold for the hard-core model
+with branching five, finite connected free-boundary trees can
+have relaxation at least $n(\log n)^{b_*-o(1)}$ in random-site
+discrete time, where $b_*=2.2969438964\ldots$ is determined by a
+Gamma function identity. An independent product-block argument
+transfers this lower estimate to a mixing exponent $1+b_*$.
+The comparison is one-sided and does not identify the true
+optimal exponent.
+\end{abstract}
+\section{Statement and broadcast model}
+Set $p=1/\sqrt5$, $\Lambda=p/(1-p)^6$, and let $0<a_*<1/2$ satisfy
+\[
+ \frac{\Gamma(1-a_*)^2}{\Gamma(1-2a_*)}
+         =\frac{(1-p)^2}{2p},\qquad b_*=\frac1{a_*}.
+\]
+The existence and uniqueness follow since
+$G(a)=\Gamma(1-2a)/\Gamma(1-a)^2$ increases strictly from
+one to infinity. Its logarithmic derivative is
+$2(\psi(1-a)-\psi(1-2a))>0$.
+\begin{thm}
+For all sufficiently large $n$, connected $n$-vertex trees of maximum
+degree six, with common activity $\Lambda$ and no fixed spins, attain
+the discrete single-site heat-bath bounds
+\[
+ t_{\rm rel}\ge c\,\frac{n(\log n)^{b_*}}{(1+\log\log n)^{110}},
+ \qquad
+ t_{\rm mix}(1/4)\ge c'\,\frac{n(\log n)^{1+b_*}}{(1+\log\log n)^{110}} .
+\]
+The trees for the two assertions may be different.
+\end{thm}
+In continuous time each site updates at rate one; the discrete
+relaxation is exactly $n$ times the continuous one.
+
+We first work with the stationary hard-core broadcast on complete
+$d$-ary trees with $d=5$, transition from empty parent to occupied
+child of probability $p$ and from occupied parent to occupied child
+of probability zero. For the standardized spin $Z$ at any vertex
+write $\theta=-p$, $\chi=(1-p)/\sqrt p$; then
+$Z^2=1+\chi Z$ and $\E(Z_{\rm child}\mid Z)=\theta Z$.
+Write $P=\binom d2$, $A=1-1/d$, $B=(P\chi\theta^2)^{-1}$
+and $C_0=PB^2$. We have $AC_0=2/\chi^2>1$.
+
+For mean-zero multilinear spin polynomials define
+\[
+\begin{aligned}
+ V(f,g)&=\E(fg),& D(f,g)&=\E\sum_x\partial_x f\partial_xg,\\
+ W(f,g)&=\E(Zfg),& U(f,g)&=\E Z\sum_x\partial_x f\partial_xg,\qquad
+ r(f)=\E(Zf).
+\end{aligned}
+\]
+Here $Z$ is the root and the derivatives of the polynomial are
+formal, before imposing admissibility. The heat-bath energy is at
+most a fixed constant times $D$: condition on all other variables
+and use the square of the two possible values' difference times the
+conditional Bernoulli variance. This also handles deterministic
+conditionals.
+
+\section{Iterating a space of linear and pair tests}
+Fix small $\delta>0$, let $\rho=c_1\delta$, $b=c_2\rho^2$
+for sufficiently small fixed positive $c_1,c_2$. Select two
+vertices $x,y$ at depth $l$ in different, symmetrically situated
+first branches, and take $l=O(\log(1/\delta))$ large enough that
+$|\theta|^l\le\delta^2$. Set
+\[
+       J=bZ+\frac{Z_x-Z_y}{\sqrt{2(1-\theta^{2l})}}.
+\]
+Start with $\mathcal H_0=0$. For a $V$-orthonormal basis of
+$\mathcal H_j$, denote its evaluation on child subtree $i$ by the
+column $Y_i$ and its vector of root signals by $r$.
+Let $\mathcal H_{j+1}$ be the span of $J$ and of
+\[
+ L(f)=\frac{1}{d\theta}\sum_i f^{\mathsf T}Y_i,\qquad
+ Q(R)=B\sum_{i<k}(Y_i^{\mathsf T}RY_k-\theta^2r^{\mathsf T}Rr),
+\]
+with $R$ symmetric. The spaces are basis-independent and nested,
+since all previous constructions remain available in an enlarged
+child space; they use depth at most $l+j-1$ at stage $j\ge1$.
+
+We verify the uniform invariants
+\begin{equation}\label{inv}
+ \|r\|_{V^{-1}}\le\rho,\qquad |W|\le\delta V,\quad |U|\le\delta D,
+ \qquad V,D\text{ positive definite on }\mathcal H_j .
+\end{equation}
+The absolute-form inequalities here mean both signs.
+In the child basis put $V=I$ and write $D,W,U$ for their matrices.
+Conditional on parent value $z$, the first moment, second moment,
+and derivative Gram matrix are
+\[
+ m_z=\theta z r,\quad M_z=I+\theta z W,\quad D_z=D+\theta z U.
+\]
+The conditional signals of $L(f),Q(R),J$ are respectively
+$z\,r^{\mathsf T}f$, $z\,r^{\mathsf T}Rr$, and $bz$.
+Put $|R|^2=\operatorname{tr}R^2$,
+$|R|_D^2=2\operatorname{tr}(RDR)$, $h=\theta^2r^{\mathsf T}Rr$.
+For $L$ the exact forms are
+\[
+ V_L=I+Arr^{\mathsf T},\quad D_L=D,\qquad
+ W_L=\theta W+A\chi rr^{\mathsf T},\quad U_L=\theta U.
+\]
+For $Q$, divide its conditional square by $C_0$ and sum pairs of
+pairs that coincide, overlap in one branch, or are disjoint:
+\[
+ \operatorname{tr}(RMRM)+c
+ +2(d-2)(m^{\mathsf T}RMRm+c)
+ +\binom{d-2}2(m^{\mathsf T}Rm-h)^2,
+ \qquad c=-2hm^{\mathsf T}Rm+h^2 ,
+\]
+where $m=m_z$ and $M=M_z$. The corresponding derivative square is
+$2\operatorname{tr}(RD_zRM)+2(d-2)m^{\mathsf T}RD_z Rm$;
+a derivative contributes only when the two pairs share its branch.
+Average using $\E z=0$ and $\E z^2=1$. This yields
+\[
+\begin{aligned}
+ V_Q&=C_0(1+O(\delta^2+\rho^2))|R|^2,\quad
+ D_Q=C_0(1+O(\delta^2+\rho^2))|R|_D^2,\\
+ |W_Q|&\le C_0(2|\theta|\delta+O(\delta^2+\rho^2))|R|^2,\quad
+ |U_Q|\le C_0(2|\theta|\delta+O(\delta^2+\rho^2))|R|_D^2 .
+\end{aligned}
+\]
+For example sandwich $U$ between the two square roots of $D$ and
+use the Hilbert--Schmidt norm of $D^{1/2}R$; no bound depends on
+dimension of the test space. There are two linear perturbations of
+the equal-pair term in each signed form, giving the displayed factor
+two.
+
+From the same conditional moments the mixed forms are exactly
+\[
+ V(L(f),Q(R))=\frac{2}{d\chi\theta} W(f,Rr)
+           +\frac{d-2}{d}(r^{\mathsf T}f)r^{\mathsf T}Rr,\quad
+ D(L(f),Q(R))=\frac{2}{d\chi\theta}U(f,Rr).
+\]
+Indeed before averaging the first cross term is
+$PB(2 f^{\mathsf T}MRm+(d-2) f^{\mathsf T}m\,m^{\mathsf T}Rm
+-dh f^{\mathsf T}m)/(d\theta)$; the derivative cross term is
+$2PB f^{\mathsf T}D_zRm/(d\theta)$.
+They cost $O(\delta\rho+\rho^3)$ and $O(\delta\rho)$ in
+their respective reference norms, and multiplying the conditional
+expressions by $z$ gives $O(\rho)$ for the signed forms.
+Use $\|Rr\|_D\le\rho |R|_D/\sqrt2$.
+The antisymmetric part $N=J-bZ$ is orthogonal in all four forms
+to the symmetric functions $L,Q,Z$. Also
+$V(J,J)=1+b^2$, $D(J,J)=b^2+(1-\theta^{2l})^{-1}$,
+$U(J,J)=0$ and
+$\E(ZN^2)=\chi(\theta^l-\theta^{2l})/(1-\theta^{2l})$.
+The mixed derivatives with $bZ$ vanish because the $L,Q$
+do not use the root variable; its other cross terms are $b$ times
+each signal and $\chi b$ times each signal, respectively.
+
+It follows that $V,D$ differ multiplicatively from the corresponding
+block diagonal reference forms on $tJ+L(f)+Q(R)$, with blocks
+$(1,I,C_0)$ and $(D(J,J),D,C_0)$ in the norms above, by
+$1+O(\delta^2+\rho^2)$. The absolute signed forms have bound
+$2|\theta|\delta+O(\delta^2+\rho)$ relative to these. As
+$2|\theta|<1$, take $c_1$ small and then $\delta$ small to get
+the signed bounds in \eqref{inv}. To control the signal use the exact
+positive rank-one correction of $V_L$ before Schur elimination.
+Write $x=\|r\|^2\le\rho^2$. Removing $L$ contributes
+$x/(1+Ax)$ to the squared dual signal, and the residual signals
+on $J,Q$ are $b+O(bx)$ and $rr^{\mathsf T}+O((\delta+x)x)$
+in scalar and Hilbert--Schmidt norms, by the exact cross formulas.
+The residual Schur form is comparable to $t^2+C_0|R|^2$ with
+relative error $O(\delta^2+\rho^2)$ by minimizing the two form
+bounds over $f$. Thus the new signal squared is at most
+\[
+ \frac{x}{1+Ax}+(C_0^{-1}+O(\delta+\rho^2))x^2+O(b^2)
+       \le x-cx^2+O(b^2)
+\]
+because $A>C_0^{-1}$. For small $c_2$ this remains at most
+$\rho^2$ on $0\le x\le\rho^2$ (the upper bound is increasing on
+that interval). This proves \eqref{inv} by induction.
+
+\section{Stieltjes comparison}
+Diagonalize $D$ in the child $V$-orthonormal basis, with eigenvalues
+$x_i>0$. At stage $j$ let
+\[
+ F_j(z)=\sum_i\frac{r_i^2}{x_i+z}
+      =\sup_{g\in\mathcal H_j}(2r(g)-D(g,g)-zV(g,g)),\quad z\ge0 .
+\]
+The functions are increasing in $j$, $zF_j(z)\le\rho^2$, and
+$F_j(z)\ge c b^2/(1+z)$ for $j\ge1$ by the generator $J$.
+Put $f=(D+zI)^{-1}r$ and use $L(f)+Q(R)$ as a test at the next
+stage. Its linear-only value is $F_j(z)-AzF_j(z)^2$.
+The signal for $R$ after cross costs is $G^{\mathsf T}Rr$ with
+\[
+ G=\left(1-\frac{d-2}{d}zF_j(z)\right)r
+                   -\frac{2}{d\chi\theta}(U+zW)f .
+\]
+By \eqref{inv},
+$\|(D+zI)^{-1/2}(G-r)\|\le C\delta\sqrt{F_j(z)}$.
+Optimizing the symmetric matrix against the upper cost
+$C_0(1+C\delta^2)\sum_{i,k}(x_i+x_k+z)R_{ik}^2$
+gives a gain at least the sum with numerator
+$(G_i r_k+G_k r_i)^2/[4C_0(1+C\delta^2)]$.
+Take $\sigma_i=\max(0,r_iG_i)$; when both products are positive
+the numerator's symmetrized square bounds $\sigma_i\sigma_k$.
+Hence
+\begin{equation}\label{step}
+ F_{j+1}(z)\ge F_j(z)-AzF_j(z)^2+
+  \frac{1-C\delta}{C_0}\sum_{i,k}\frac{\sigma_i\sigma_k}{x_i+x_k+z},
+ \qquad
+ \sum_i\frac{\sigma_i}{x_i+y}\ge F_j(y)-C\delta F_j(z)
+ \quad(y\ge z).
+\end{equation}
+The latter follows by weighted Cauchy--Schwarz and is uniform in
+$y$; the same nonnegative weights work for all $y$.
+
+Fix $a=a_*+\eta<.44$, $\delta=\eta^8$, $c=\eta^{42}$,
+$N=\lceil\eta^{-45}\rceil$, with $\eta>0$ sufficiently small.
+We claim, for $0\le z\le1$ and all finite stages,
+\begin{equation}\label{lower}
+ F_j(z)\ge c\left(z+(N/j)^{1/a}\right)^{a-1}.
+\end{equation}
+Put $R=\eta^{-12}$, $w=z+(N/j)^{1/a}$,
+$h=z/w$ and $f_*=cw^{a-1}$. The next target grows by at most
+$1+C/j$. The initial estimate from $J$ suffices at $j=1$
+and whenever $w>1/(1+R)$: its size is $\gtrsim\eta^{32}$
+while the next target is $O(\eta^{42}(1+R)^{1-a})$.
+For the remaining case $j\ge N$ and $w\le1/(1+R)$.
+If $F_j(z)$ exceeds the next target use monotonicity; otherwise
+$f_*\le F_j(z)\le(1+C/j)f_*$. Introduce the finite positive
+measure $\mu_*=\sum_i \sigma_i\delta_{x_i/w}/(w f_*)$ and
+let $\nu_h$ be the translate by $1-h$ of
+$(\sin(\pi a)/\pi)u^{a-1}du$ on $u>0$.
+For $K_h(x,y)=(x+y+h)^{-1}$, from \eqref{step}
+and the inductive estimate applied to $z+wy\le1$,
+\[
+   K_h[\mu_*,\delta_y]
+       \ge (1+y)^{a-1}-C'\delta
+       =K_h[\nu_h,\delta_y]-C'\delta\qquad(0\le y\le R).
+\]
+The Laplace representation
+$K_h=\int_0^\infty e^{-th}e^{-tx}e^{-ty}\,dt$
+makes it positive semidefinite on signed measures with finite energy.
+All atoms of $\mu_*$ are positive, and when $h=0$ the comparison
+measure starts at 1, so this also works at zero regulator.
+Compare $\mu_*$ with $\nu_h$ restricted to $[0,R]$ by that
+positive definiteness and the last inequality:
+\[
+ K_h[\mu_*,\mu_*]\ge
+ K_h[\nu_h,\nu_h]-O(R^{2a-1}+\delta R^a)
+ =(2-h)^{2a-1}G(a)-o(\eta).
+\]
+The tail estimate uses $K_h[\nu_h,\delta_y]=(1+y)^{a-1}$,
+and the equality uses the Laplace transform of the unshifted measure
+$t^{-a}/\Gamma(1-a)$. The exponents in the choices of $R,\delta$
+give the uniform little-oh because $a<.44$.
+The sum in \eqref{step} is $wf_*^2K_h[\mu_*,\mu_*]$.
+Since $(2-h)^{2a-1}\ge(2-h)^{-1}\ge h$ and it is at least
+$1/2$, and $G(a)-G(a_*)\gtrsim\eta$, the gain minus the
+$AzF_j(z)^2$ term is at least $c'\eta w f_*^2$,
+absorbing $O(\delta+1/j)wf_*^2$ as well.
+Now $wf_*=cw^a\ge cN/j$ and $\eta cN\to\infty$.
+Hence the increment is larger than the required $Cf_*/j$,
+closing finite induction. No infinite-volume resolvent is used.
+
+\section{From signal to relaxation and free boundary}
+Choose a test at stage $j$ of root signal one and energy $1/F_j(0)$,
+by scaling the variational maximizer. For an additional $j$ levels
+use only the linear operation $L$. Its energy is unchanged and its
+variance increases by $A$ at each level, by the linear form identity.
+Thus on height $l+2j-1$ the relaxation is at least $c j F_j(0)$.
+Take $j=\lfloor c_0\log n\rfloor$ and $\eta=1/\log\log n$ for large $n$.
+Then $l=O(\log\log\log n)$, and \eqref{lower} gives
+\[
+ jF_j(0)\gtrsim j^{1/a}(\log j)^{-42-45(1/a-1)}
+            \gtrsim (\log n)^{b_*}(1+\log\log n)^{-110}.
+\]
+The middle exponent tends to $42+45(b_*-1)<101$; the substitution
+$a=a_*+1/\log\log n$ changes the power by only a constant factor.
+
+For completeness realize the ideal broadcast approximately with
+common activity and exactly $n$ vertices. The leaf odds must be
+$x=p/(1-p)$. A singleton and the center of a five-leaf star bracket
+this value. Use two finite child types on a five-child parent,
+successively replace one type by the other, and retain the adjacent
+outputs bracketing $x$. The log-odds width contracts by at most
+$r_0=\Lambda/(1+\Lambda)<1$, because each step changes one child
+and the derivative of $\log(1+u)$ in $\log u$ is at most $r_0$.
+This yields two fixed close types with log offsets $a_1\le0\le b_1$
+around $x$; if an endpoint equals zero retain distinct adjacent types.
+Let $g(z)=\log(1-p+pe^z)$ and $\Delta=g(b_1)-g(a_1)>0$.
+With one variable child and four fixed children chosen from the
+two types the parent log offset is one of
+$f_k(z)=-4g(a_1)-k\Delta-g(z)$, $0\le k\le4$.
+These maps preserve a small interval containing zero, since they
+have derivative modulus $<1$ and the fixed types can be arbitrarily
+close to zero. Iterating the convex hull of their image from $\{0\}$
+gives an increasing sequence of compact intervals (the first
+contains zero). Its limiting interval $[l_1,u_1]$ has length
+$4\Delta+g(u_1)-g(l_1)$. Since $g'$ is bounded below by a constant
+larger than $1/5$ on the small interval, the five image intervals
+overlap or touch: $g(u_1)-g(l_1)\ge\Delta$. Thus the images cover
+the full interval. Take successive preimages of zero to depth
+$O(h)$; replace the last input by the root of an arbitrary finite
+path. Its odds lie in $[\Lambda/(1+\Lambda),\Lambda]$ and the global
+contraction $r_0$ makes the final error in log odds at most $5^{-2h}$.
+This realizes the target at each leaf of the height-$h$ core with
+$O(h)$ decoration size. Attach another such decoration on one extra
+edge above the core root; it changes the effective root odds by
+a factor approximately $(1+x)^{-1}$, giving the stationary root law.
+Padding this top decoration's terminal path makes the size exactly
+$n$. Total cost before padding is $O((h+1)5^h)$; choose $c_0$ small.
+Maximum degree is six and all boundary conditions are free.
+
+After marginalizing decorations the core occupation densities
+are within ratio $1+O(5^{-h})$ of the ideal broadcast
+by summing the leaf and root log errors. Variance comparability
+follows by minimizing over constants. The full conditional
+heat-bath energy of a core function is no greater than its energy
+computed by conditioning only on other core variables, by
+the total-variance law. The latter energy is comparably bounded
+by the ideal form using density ratios and the conditional-variance
+variational formula. Thus relaxation transfers to the decorated
+finite tree with a fixed multiplicative loss.
+
+\section{A mixing lower bound without a slow eigenvector norm bound}
+Take $m=\lfloor\sqrt n\rfloor$ and a slow $m$-vertex tree from
+the relaxation result. Choose a mean-zero variance-one gap
+eigenfunction $f$ on it. Join two copies to a common hub via
+a leaf of each copy, and use the antisymmetric difference
+$F=f^{(1)}-f^{(2)}$. Conditional on hub vacancy the copies are
+independent and have their original laws. Conditional on occupation
+they are conditioned only on their attached leaves being vacant;
+each such event has probability at least $(1+\Lambda)^{-1}$.
+The hub vacancy also has that lower bound, yielding
+$\E F^2\gtrsim1$ and $\mathcal E(F,F)\lesssim 1/T(m)$ where
+$T(m)$ is the continuous relaxation of the chosen slow tree.
+These energy upper bounds follow by conditioning on the hub,
+noting that its own updates do not change the test.
+
+For integers $k$ set $F_k=\operatorname{sgn}(F)
+\min(2^k,(|F|-2^k)_+)$. Pointwise
+$\sum_kF_k^2\ge F^2/16$, $\sum_k2^k|F_k|\le2F^2$,
+and the squared differences of the cuts sum to at most the squared
+difference of $F$, since cuts are nondecreasing and sum to $F$.
+After summing Dirichlet terms, a nonzero cut satisfies
+\[
+ |G|\le1,\qquad \E |G|\le C \E G^2,\qquad
+ \mathcal E(G,G)\le C\E G^2/T(m),\qquad G=2^{-k}F_k
+\]
+for some $k$. It is still antisymmetric. By spectral Jensen,
+$\langle G,P_tG\rangle/\E|G|\ge c e^{-Ct/T(m)}$.
+This is the expectation of $G(X_t)$ from the density proportional
+to $G_+$, using branch-swap symmetry. A deterministic initial
+configuration attains at least that expectation.
+
+Connect $r\asymp\sqrt{n/m}$ hubs by paths of length of order
+$L=\lfloor\sqrt{nm}\rfloor$ to distinct locations on a backbone,
+choosing the constants to fit $n$ and padding along the backbone.
+Keep the hub copies identical and use the slow starting
+configurations on their separate components; initialize the
+backbone side vacant. If the links are cut at their backbone ends,
+the independent component conclusions apply also with the link
+paths retained: the hub-conditional branch estimates and
+antisymmetry are unchanged (choose the maximizing deterministic
+state for this component). The sum of the $r$ observations has
+mean at least $cr e^{-Ct/T(m)}$ and variance at most $r$ under
+the cut dynamics. Under stationarity of the joined tree its mean
+is zero and variance at most $r$, since independent branch swaps
+annihilate cross terms. In a common-clock coupling the first time a
+difference reaches a hub must include ordered clock rings along its
+unique path of length at least $L$. The union bound for \(r\) such
+paths gives $r t^L/L!$. At
+$t=c_0\min\{L,T(m)\log(n/m)\}$ with $c_0$ small, the coupling error
+is negligible and the separation of means is a large multiple of
+$\sqrt r$. Chebyshev gives continuous worst-case total variation
+greater than $1/2$. If the discrete distance were already at most
+$1/4$ by half the Poisson mean $nt$, its Poisson mixture would
+have distance at most $1/4+o(1)$ by monotonicity and a Poisson
+tail. This yields the discrete lower bound, since $L$ is polynomial
+and the available relaxation lower bound is polylogarithmic.
+The construction retains degree at most six and free boundary.
+\par\medskip
+\noindent AI assistance was used.
+\end{document}

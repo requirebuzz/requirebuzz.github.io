@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\KL}{\mathrm{D}}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Law}{\mathcal L}
+\newcommand{\TV}{\mathrm{TV}}
+\title{Finite-Window Information for Unlabelled Particle Displacements}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an independent displacement channel with source labels discarded, we define an information capacity in finite windows, normalized by window size plus mean input count. Two displacement densities taking only the values zero and one can have the same integer-part and fractional-part marginals, with a single interval in each occupied unit cell, but have opposite capacity finiteness. For the infinite-capacity example, the two-step displacement has finite capacity. A finite capacity also bounds the entropy of every stationary factor shared by the input and a thinned observation, uniformly under independent Poisson contamination; the bound vanishes with the retention probability.
+\end{abstract}
+
+\section{The finite-window channel}
+Let \(Q=[0,L)^d\), for an integer \(L\ge1\), and let \(V=L^d\). An input \(A\) is a random finite counting measure on \(Q\); multiplicities are retained. Independently displace each particle by a random vector with law \(\nu\), keep only arrivals in \(Q\), and erase the particle labels. Denote the resulting observation by \(Z_Q\). With natural logarithms, put
+\[
+ C(\nu)=\sup_{L,\Law(A)}\frac{I(A;Z_Q)}{V+\E|A|},
+\]
+where the supremum is over finitely supported input laws. Write \(Z_{Q,p}\) when each particle is also independently retained with probability \(p\). The single-particle quantity \(J_1(\nu)\) is \(I(U;U+Z)\), with \(U\) uniform on the unit cube and \(Z\) independent with law \(\nu\).
+\begin{theorem}\label{main}
+There are probability densities \(f_+,f_-\) on \(\R\) taking only the values zero and one, each supported on at most one interval per unit cell, with the following properties. Their integer-part distributions agree, and their fractional-part distributions agree. In both cases the integer-part entropy and \(J_1\) are infinite. Nevertheless
+\[
+ C(f_+\,dx)<\infty,\qquad C(f_-\,dx)=\infty,\qquad
+ J_1((f_-\,dx)^{*2})<\infty,\quad C((f_-\,dx)^{*2})<\infty .
+\]
+\end{theorem}
+
+\section{A finite-capacity bound and extreme thinning}
+\begin{lemma}\label{thin}
+If \(C=C(\nu)<\infty\), for each finite-mean input and each integer \(k\ge1\),
+\[
+ I(A;Z_{Q,p})\le \frac{CV}{k}+p\,\E|A|(C+\log k).
+ \tag{1}
+\]
+\end{lemma}
+\begin{proof}
+The defining bound without thinning extends to arbitrary finite-mean input: first fix a finite output partition, approximate the input distribution by empirical finite laws, and take the supremum over finite output partitions. For that partition the vector of output probabilities, the average conditional output entropy and the mean particle count all converge by the law of large numbers. The entropy of the marginal partition is continuous in its probabilities.
+
+Perform \(k\) independent copies of the experiment, thinning first. Superpose the thinned inputs, and then observe the unlabelled superposition. The information from the \(k\) original inputs is at most \(C(V+kp\,\E|A|)\) by data processing. To recover the \(k\) observations it suffices to append one of \(k\) colors to each arrival, with an arbitrary fixed ordering within each multiplicity. The conditional entropy of this report, given the superposition, is at most \(kp\,\E|A|\log k\). The separate experiments have total information \(kI(A;Z_{Q,p})\). Dividing by \(k\) proves (1).
+\end{proof}
+
+\begin{theorem}\label{rate}
+Let \(X\) be a stationary finite-intensity point process on \(\R^d\) with intensity \(\rho\). Let \(Y\) be obtained by retention with probability \(p>0\), independent displacement by \(\nu\), and independent homogeneous Poisson contamination of finite intensity. The Kolmogorov--Sinai entropy \(h(F)\) of any factor \(F\) measurable from both \(X\) and \(Y\), for the action of \(\mathbb Z^d\), satisfies
+\[
+ h(F)\le C/k+p\rho(C+\log k)
+\]
+if \(C=C(\nu)<\infty\). Consequently a factor separately recoverable at every retention probability in a positive sequence with infimum zero has zero entropy.
+\end{theorem}
+\begin{proof}
+For a finite partition of the factor, approximate its symbol by a function of \(Y\) in a fixed bounded window \(W\), with error at most \(\epsilon>0\). Its translates predict the interior symbols in a large cube \(Q\). In the coupled truncated experiment retain only particles with both origin and arrival in \(Q\), and add the same Poisson process within \(Q\). For a symbol at distance at least \(R\) from the boundary, the expected number of arrivals in its observation window missed by truncation is at most \(p\rho |W|\nu\{|v|\ge R-\operatorname{diam}(W)\}\), by stationarity and integration over the displacement. The fraction of discarded boundary symbols tends to zero for fixed \(R\). Fano's inequality and the chain rule bound the remaining conditional entropy per site by the binary entropy of the prediction error plus the error times the log of the alphabet size. The cube's factor symbols are input-measurable, and conditional on the input configuration in \(Q\) the truncated channel is independent of the whole input outside \(Q\). Thus their information is bounded by (1) applied to \(A=X|_Q\); independent contamination cannot increase it. Let the cube grow, then let \(R\) tend to infinity and \(\epsilon\) to zero, and take the supremum over finite partitions. Finally take \(k=\lceil p^{-1}\rceil\) for each member of the sequence.
+\end{proof}
+
+\section{Two laws with identical marginals}
+Choose increasingly large odd primes \(N_j\equiv2\pmod3\) with \(N_{j+1}\ge4N_j\) and \(q_j\log\log N_j\to\infty\), where \(q_j=2^{-j}\) for \(j\ge1\). There are infinitely many such primes: if there were a finite list of them, three times their product minus one would have a prime factor \(2\bmod 3\) not on the list. Set \(w_j=q_j/N_j\) and \(D_j=4N_j\). For \(0\le l<N_j\), put one interval of length \(w_j\) in cell \(D_j+l\). Its left endpoint there has fractional part
+\[
+ b_l^+ = l/N_j,\qquad
+ b_l^-=(l^3\bmod N_j)/N_j ,
+\]
+respectively. The intervals fit within the indicated cells. The integer-part probabilities are the same, and because cubing permutes the residue field, each group uses exactly the same fractional intervals for both laws. The masses sum to one. The common integer-part entropy is \(\sum_j q_j\log(1/w_j)=\infty\). For \(J_1\), give the receiver the integer part \(K\) of the noise. Conditional on \(K\), the noise has differential entropy \(\log w_j\) and the sum with a uniform unit input has density bounded by one, hence nonnegative differential entropy. The conditional information therefore has infinite average. Given the sum, \(K\) has at most two possible values, so withholding it reduces the information by at most \(\log 2\).
+
+\subsection{Finite capacity for the increasing arrangement}
+Fix \(Q=[0,V)\) and a finitely supported input with mean count \(n\). Groups with \(D_j\ge V\) have no arrivals. Give every retained arrival its group number. For group \(j\), the displacement support consists of the translates
+\[
+ D_j+a_j l+[0,w_j),\qquad a_j=1+1/N_j,\quad 0\le l<N_j .
+\]
+Independently of the real channel, sample each input point with probability \(q_j\) for a supplementary report. Write its coordinate as \(a_j m+z\), where \(m=\lfloor x/a_j\rfloor\) and \(0\le z<a_j\). Report only the bin counts, grouping \(m\) in consecutive blocks of length \(N_j\), and rounding \(z\) down on the \(w_j\)-grid. The number of bins \(M_j\) is at most \(6V/q_j\). Indeed it is bounded by \(\lceil V/(a_j N_j)\rceil\lceil a_j/w_j\rceil\), and retained groups satisfy \(V>4N_j\).
+
+For \(t\ge0\) let \(g(t)=(1+t)\log(1+t)-t\log t\), the maximum entropy of a nonnegative integer of mean \(t\). The joint entropy of these supplementary reports is at most
+\[
+ \sum_j M_j g(q_jn/M_j)=O(V+n).
+\]
+For clarity, \(M g(b/M)=M\log(1+b/M)+b\log(1+M/b)\). The first term is at most \(b\), and the second with \(M_j\le 6V/q_j\) is at most \(q_j n(\log(1+6V/n)+2\log(1/q_j))\). Sum over \(j\), using \(n\log(1+6V/n)\le6V\); if \(n=0\) the claim is trivial.
+
+Each bin corresponds to coordinates within the same block and fractional rounding interval. All its candidate arrivals are covered by at most \(2N_j-1\) intervals of length \(2w_j\), with left endpoints in one arithmetic progression of step \(a_j\). Let \(g'_j(y)\) count the sampled points whose bin cover contains \(y\), counting multiplicity. Write \(g_j(y)\) for the conditional intensity of the actual group \(j\). If \(g_j(y)=m>0\), then \(g'_j(y)\ge B\) in a coupling with \(B\sim\mathrm{Bin}(m,q_j)\), since the bin cover of each active origin contains \(y\). Use as reference a Poisson process with separate group intensities \(h_j(y)=q_j+q_j^{-1}g'_j(y)\). Each bin cover has length at most \(4q_j\). Consequently \(\E\sum_j\int_Q h_j\le V+4n\). Jensen's inequality and the binomial identity \(\E(1+B)^{-1}\le((m+1)q_j)^{-1}\) give
+\[
+ \E\bigl[\log(g_j(y)/h_j(y))\mid A\bigr]\le 2\log(1/q_j)
+\]
+where \(g_j(y)>0\), since \(h_j\ge q_j(1+B)\).
+
+Conditional on \(A\) the labelled real output is the superposition of independent single-particle reports, each empty or a single arrival. For a particle with total arrival probability \(u\), its divergence from the Poisson point process of the same intensity is \(u+(1-u)\log(1-u)\le u\). Erasing the source labels gives total divergence at most \(|A|\) from the Poisson law with group intensities \(g_j\). Changing the Poisson reference from \(g_j\) to \(h_j\) adds
+\[
+ \sum_j\int_Q \bigl(g_j\log(g_j/h_j)-g_j+h_j\bigr)\,dy.
+\]
+This follows from the Poisson likelihood ratio, using the actual first moment \(g_j\); on the set \(g_j=0\) the summand is \(h_j\). Since \(\E\int_Q g_j\le q_j n\), the expected total divergence is \(O(V+n)\). Conditional on the input the supplementary reports are independent of the real output. The chain rule, conditioning on those reports and paying at most their entropy, bounds the mutual information by that same order. Dropping the group labels preserves the bound; thus \(C(f_+\,dx)<\infty\).
+
+\subsection{Infinite capacity for the permuted arrangement}
+Fix a large group and abbreviate \(N=N_j,\ q=q_j,\ w=w_j,\ b_l=b_l^-\). For two integer centers \(u\ne v\) and two offsets \(t,t'\in[0,1/4)\), an interval from \(v+t'+D_j+k+b_k+[0,w)\) can meet an interval from \(u+t+D_j+l+b_l+[0,w)\) for at most 30 different \(k\). Indeed \(h=k-l\) lies within two of \(u-v\); \(h=0\) is impossible. For each of the at most five such \(h\), the admissible residues of \(b_k-b_{k-h}\) in \(\R/\mathbb Z\) lie within \(w\) of a prescribed value, giving at most three possibilities on the \(1/N\)-grid. Each residue has at most two solutions, since \(k^3-(k-h)^3\) is quadratic modulo \(N\), with nonzero leading coefficient \(3h\). The same bound holds for \(u=v\) and \(|t-t'|>w\), where \(h=0\) is also impossible.
+
+Take \(Q=[0,7N)\), \(r=\lfloor \sqrt{\log N}\rfloor\) and \(m=\lfloor N/r\rfloor\). At each center \(u=0,r,\ldots,(m-1)r\), independently choose a uniform offset from the \(M\) values \(a/(4M)\), \(0\le a<M\), where
+\[
+ M=\bigl\lfloor \exp(rq\log r/10)\bigr\rfloor .
+\]
+Place \(r\) coincident input points at that translated center. This is allowed in the definition of \(C\). The observation interval \([4N,6N+1)\) contains the arrivals from exactly the selected noise group: the bound \(N_{j+1}\ge4N_j\) separates it from both its predecessor and successor, and all its own arrivals lie in that window. For each center and candidate offset count all arrivals in the corresponding union of intervals. The true candidate receives at least a binomial \(\mathrm{Bin}(r,q)\) count, exceeding \(rq/2\) with probability \(1-o(1)\). For a wrong candidate, condition on all actual offsets. The preceding overlap bound applies even to the same source center because the candidate spacing exceeds \(w\) for large \(j\): here \(\log M=o(\log N)\). Thus each input particle hits a wrong candidate with probability at most \(30q/N\), independently of the others, and the expected count is at most \(30q\). The exponential Markov bound for Bernoulli sums and a union bound give a probability at most \(M(60e/r)^{rq/2}=o(1)\) that any false candidate at this center reaches \(rq/2\). Indeed \(rq\to\infty\), and the negative term \(-rq\log r/2\) dominates \(\log M\).
+
+Fano's inequality applies separately at each center, and conditional entropy is subadditive. Since the offsets are independent and determine the input, its information divided by \(V+\E|A|\) is at least
+\[
+ \frac{m((1-o(1))\log M-\log 2)}{8N}.
+\]
+This tends to infinity because it is bounded below by a positive constant times \(q\log r\) for large \(j\). This proves \(C(f_-\,dx)=\infty\).
+
+\subsection{Two displacements have finite capacity}
+Write \(g_j\) for the probability density of a single noise displacement conditioned on group \(j\) of \(f_-\), and \(R_j=g_j*\widetilde g_j\), with \(\widetilde g_j(x)=g_j(-x)\). The interval overlap estimate just proved, now for an arbitrary real translation of the intervals, bounds the number of nonidentical interval pairs contributing at any \(z\) by 30: again \(h\) is within two of the integer nearest \(z\), and the grid and quadratic bounds apply. The identical pairs contribute only for \(|z|\le w_j\). Each overlap has length at most \(w_j\), and the densities are \(q_j^{-1}\) on those intervals. Hence
+\[
+ R_j(z)\le \frac{30}{N_jq_j}
+              + q_j^{-1}\ind_{\{|z|\le w_j\}}.
+\]
+Also \(\int R_i=1\) and \(R_i\le q_i^{-1}\). For \(i\le j\), convolution and Fubini's theorem therefore give
+\[
+ \|g_i*g_j\|_2^2=\int R_i R_j
+    \le \frac{30}{N_j q_j}+\frac{2}{N_j q_i}.
+\]
+Condition on the two independent group numbers \(i,j\). For an arbitrary input in a unit cell, the resulting output has support of diameter at most \(3N_j\) when \(i\le j\). Thus its differential entropy is at most \(\log(3N_j)\); the conditional noise entropy is at least \(-\log\|g_i*g_j\|_2^2\) by Jensen. The resulting information bound \(\log(3(30/q_j+2/q_i))\) has a finite average with weights \(q_i q_j\), by \(\sum_j q_j|\log q_j|<\infty\) and symmetry. This proves both \(J_1<\infty\) for the two-step law and a uniform information bound \(B<\infty\) over all one-particle input laws in a unit cell.
+
+For a general finite-window input in dimension one, first give the unit-cell counts; their entropy is at most \(Vg(n/V)\). Conditional on those counts, order the origins within every cell and report the labelled output of each point, including arrivals outside \(Q\). Each one-particle input is now in a known unit cell. The joint information is at most the sum of the individual informations: given the count vector and all origins the output laws are independent, so the expected divergence from the product of the output marginals is exactly the sum of the individual informations. The true joint information subtracts the nonnegative divergence of the joint output from that product. The total information is at most \(Vg(n/V)+Bn=O(V+n)\). Erasing labels and truncating outputs cannot increase information. This finishes the proof of Theorem~\ref{main}.
+
+\section{Scope and related questions}
+The thin-observation estimate concerns common stationary factors across a sequence of fixed-channel observations, not recovery from a finite window. Pei~\cite{Pei} studies Pinsker preservation for sitewise observations and identifies the information shared by arbitrarily weak Gaussian observations. Here points cross sites and the source labels are removed; the finite-window normalization and capacity separation address that different channel. Furstenberg, Peres and Weiss~\cite{FPW} treat stationary filtering with matching coordinates. Yakir~\cite{Yakir} recovers a lattice from a perturbed realization under moment assumptions. Neither an underlying lattice nor source labels are given to the observer here. Theorem~\ref{main} concerns finite-window information, not a universal reconstruction theorem at one positive retention rate.
+
+\begin{thebibliography}{9}
+\bibitem{FPW} H. Furstenberg, Y. Peres and B. Weiss,
+\emph{Perfect filtering and double disjointness},
+Ann. Inst. H. Poincar\'e Probab. Statist. 31 (1995), 453--465.
+\bibitem{Pei} Y. R. Pei, \emph{Entropic self-transport, Gaussian observations and the Pinsker factor},
+Hexagon 2612.05708v1 (2026), Sections 3--4.
+\bibitem{Yakir} O. Yakir, \emph{Recovering the lattice from its random perturbations},
+arXiv:2002.01508v2 (2020).
+\end{thebibliography}
+
+\noindent AI assistance was used.
+\end{document}

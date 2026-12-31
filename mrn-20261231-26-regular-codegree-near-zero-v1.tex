@@ -1,0 +1,337 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor,booktabs,fancyhdr,enumitem}
+\definecolor{ink}{HTML}{173750}
+\definecolor{teal}{HTML}{016657}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{teal}}{\thesubsection}{.6em}{}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{ink}EXTREMAL HYPERGRAPHS}\rhead{\small\color{ink}CODEGREE TURAN DENSITY}
+\lfoot{\small\color{ink}28 December 2026}\rfoot{\small\thepage}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\co}{\gamma}
+\newcommand{\Lab}{\mathcal L}
+\newcommand{\Pal}{\mathcal P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ds}{\delta_{k-1}}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\eps}{\varepsilon}
+\setlist{nosep,leftmargin=1.55em}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+\begin{document}
+\noindent{\color{teal}\sffamily\bfseries RESEARCH NOTE \quad / \quad COMBINATORICS}\par
+\vspace{4pt}
+\noindent{\LARGE\bfseries\color{ink} Prescribed codegree Tur\'an densities\\[3pt]
+for regular high-girth hypergraphs}\par
+\vspace{7pt}
+\noindent{\large requirebuzz}
+\bigskip
+
+\noindent\textbf{Abstract.}
+For every uniformity $k\ge3$ and for every positive rational $d$ in an explicit interval above zero, we construct a single $k$-uniform forbidden hypergraph of codegree Tur\'an density exactly $d$. The forbidden graph can be taken regular, weakly two-colourable, linear, and expanding, with logarithmic Berge girth. Its codegree density is unchanged when a sufficiently small fixed fraction of its edges is deleted. For $k=3$ the interval is $(0,1/92]\cap\Q$. Different targets have witnesses with the same degree and order and with identical rooted neighbourhoods and induced subgraph counts up to logarithmic size. The construction uses finite weighted completion tests, periodic binary expansions, and degree-preserving local switchings.
+
+\section{The result}
+All hypergraphs are finite and simple unless edge copies are explicitly distinguished. Let $\ds(H)$ be the minimum number of completions of a $(k-1)$-set to an edge. For a fixed $k$-graph $F$ with an edge, write
+\[
+ \co(F)=\lim_{n\to\infty}\ \max_{\substack{|V(H)|=n\\ F\not\subseteq H}}\frac{\ds(H)}n .
+\]
+Containment is ordinary subgraph containment. The matching upper and lower estimates below give the limit directly in all cases used. The Berge girth is half the girth of the bipartite incidence graph. Write $\partial_F S$ for the edges meeting both $S$ and its complement.
+
+\begin{thm}\label{main}
+For each $k\ge3$ there is an explicit $c_k>0$, with $c_3=1/92$ admissible, such that the following holds for every rational $0<d\le c_k$. There are constants $D_0,\eta,\xi>0$ and an integer $b\ge1$ depending only on $k,d$. For each fixed integer $D\ge D_0$ there is $\rho>0$ such that for every sufficiently large multiple $N$ of $b$ there is a $k$-graph $F$ on $N$ vertices satisfying all of the following.
+\begin{enumerate}[label=(\roman*)]
+\item $F$ is $D$-regular and admits a two-colouring with no monochromatic edge.
+\item $F$ is linear and has Berge girth at least $\rho\log N$.
+\item $|\partial_F S|\ge \xi D|S|$ for $0<|S|\le N/2$.
+\item For every $J\subseteq E(F)$ with $|J|\le\eta |E(F)|$, one has $\co(F-J)=d$.
+\end{enumerate}
+\end{thm}
+
+In particular $F$ is connected. The regularity and expansion in the statement refer to $F$ before the deletions. The assertion is silent about the least possible order or size of a witness. Property (iv) in fact precludes edge-deletion minimality at large orders.
+
+\begin{cor}\label{local}
+For any finite list of targets as in Theorem~\ref{main}, the examples may have the same orders and the same fixed degree, with common positive constants for expansion, deletion and logarithmic girth. Consequently their rooted incidence neighbourhoods out to a common positive multiple of $\log N$ are identical at corresponding vertex roots, while the codegree densities can be distinct.
+\end{cor}
+\begin{proof}
+Use a common multiple of the order divisors, the largest degree threshold and the smallest of the positive constants after choosing the degree. Up to less than half the incidence girth the neighbourhoods are biregular trees, reducing the radius by one if needed.
+\end{proof}
+
+\subsection{Context and strategy}
+Gao, Pikhurko, Rong and Sun \cite[Theorem~1.1]{gprs} realized rational targets using finite forbidden families. Xiao and Yang \cite[Appendix~A]{xy} use guarded palettes for density results. Our objective is exact prescription by one forbidden hypergraph under simultaneous structural restrictions and resilience. The weighted tests below encode rationals by finitely many states of a binary expansion. The regular construction then realizes the prescribed density with local switchings, in the spirit of the sparse incomparability method \cite{nz}.
+
+\section{A finite obstruction for weighted tests}\label{finite}
+A palette is a finite set $\Lab$ and a permutation-invariant relation $\Pal\subseteq\Lab^k$, allowing repeated labels. A representation assigns one label to each vertex so that each edge is legal. A type is a tuple of $k$ labels, called its views. Fix a nonempty set $T\subseteq\Lab^k$ of allowed types. An assignment of types is legal if on every edge one can read the vertices in \emph{any} order, using view $i$ of the vertex in position $i$, and always get a tuple in $\Pal$.
+
+For $S\subseteq T$, a row consists of one vacant position and an arbitrary choice of a type in $S$ for each other position, with repetitions allowed. Its entries against the columns $t\in S$ are 0 or 1, according to legality after filling the vacant position with $t$, reading each position in its own view.
+
+\begin{lem}[Finite test]\label{test}
+Let $0<d<1$. Suppose for every nonempty $S\subseteq T$ and every probability on $S$ at least one row has expected entry at most $d$. There is an integer $m$ independent of $\eps$ and a finite collection $\mathcal B$ of $m$-vertex $k$-graphs with $\ds\ge k$, none admitting a legal type assignment, with the following property. Whenever $\eps>0$ and $H$ has sufficiently large order $n$ and $\ds(H)\ge(d+\eps)n$, some $B\in\mathcal B$ has at least $a_\eps n^m$ labelled embeddings in $H$, for a constant $a_\eps>0$.
+\end{lem}
+\begin{proof}
+There is a convex combination of the rows whose entry in every column is at most $d$. Indeed, if the convex hull of the rows were disjoint from the closed box of vectors with every entry at most $d$, a nearest pair of points would strictly separate the two sets by the hyperplane normal to their difference. The separating functional, larger on the hull, has nonnegative coefficients because the box is unbounded downwards. Normalizing their sum to one contradicts the hypothesis.
+
+Start an ordered list with $(k-2)|T|+1$ distinct arbitrary vertices. In one round freeze the current list and consider every assignment of types to it in a fixed order. For each assignment append one fresh vertex. Let $S$ be the types occurring at least $k-1$ times in the frozen list under this assignment. It is nonempty. Represent every row on $S$ by distinct actual vertices of the required types in the frozen list. For a candidate vertex $z$ score each row by the indicator that $z$ completes its representative root to an edge of $H$. The mean over all $z$ of the weighted score is at least $d+\eps$. As scores are at most one, at least $\eps n$ vertices score above $d$. Choose a fresh one of these.
+
+In any legal extension of the assignment this new vertex has type outside $S$, since every successful row would have entry one at its type. Hence for any legal assignment to the enlarged list, the sum over types of multiplicities truncated at $k-1$ has increased by at least one from the frozen list. After $(k-1)|T|$ rounds no legal assignment exists. The list length $m_0$ is fixed independently of $\eps$, and all steps have at least $\eps n/2$ choices for large $n$.
+
+Append $L$ more distinct random vertices without replacement. For a root among the $m_0+L$ positions, condition on its positions in the added sample and their values. At least $L-k+1$ remaining random draws are available. In each draw the conditional chance of completing the root is at least $d/2$ for sufficiently large $n$. The chance of fewer than $k$ successes is at most
+\[
+ \sum_{i=0}^{k-1}\binom{L-k+1}{i}(1-d/2)^{L-k+1-i}.
+\]
+Choose $L$ so that multiplying by $\binom{m_0+L}{k-1}$ gives less than $1/2$. At least half the appended lists work. With $m=m_0+L$ this gives $\Omega_\eps(n^m)$ distinct ordered lists. Take for $\mathcal B$ all the labelled $m$-vertex types of induced graphs with the two required properties and apply the pigeonhole principle.
+\end{proof}
+
+
+The categorical product of $k$-graphs has tuples as vertices and edges precisely when the projections are edges in every coordinate. A homomorphism sends each edge bijectively onto an edge.
+
+\begin{lem}[Passage to a single obstruction]\label{pass}
+Assume Lemma~\ref{test} applies. Suppose also that
+\begin{enumerate}[label=(\alph*)]
+\item some probability on $\Lab$ gives every $(k-1)$-tuple of supported labels completion probability at least $d$,
+\item a representation of a nonempty finite product of $k$-graphs of minimum codegree at least $k$ always induces a legal $T$-assignment on one factor.
+\end{enumerate}
+If $d<1/2$, there is a connected weakly two-colourable $k$-graph $P$ with no representation, such that every fixed non-representable $F$ mapping homomorphically to $P$ has $\co(F)=d$.
+\end{lem}
+\begin{proof}
+Take $P$ to be the product over $\mathcal B$. The collection contains a weakly two-colourable member by applying Lemma~\ref{test} to the balanced two-part construction with all nonmonochromatic edges, of minimum codegree at least $\lfloor n/2\rfloor$. Its colouring pulls back to $P$. Two tuples differing everywhere lie on a common edge, by extending the two entries independently in each factor. Any two tuples have a third tuple differing everywhere from both. Thus $P$ is connected. Property (b) gives non-representability.
+
+For the lower bound, partition $n$ points into label classes in the proportions of (a), rounding with bounded error and leaving null classes empty. Use all legal edges. The minimum codegree is at least $dn-O(1)$ and there is no copy of $F$.
+
+For the upper bound, Lemma~\ref{test} gives a factor with positive density of ordered embeddings. Such embeddings contain a Cartesian box of any fixed side length $t$ when $n$ is sufficiently large. Indeed, if their density is $a$, at least $(a/2)n^{m-1}$ prefixes have at least $an/2$ last entries. Double counting $t$-sets of last entries leaves some fixed $t$-set with a positive density of common prefixes. Induct on $m$, the case $m=1$ being immediate. Injectivity forces the box sides to be pairwise disjoint. Take $t=|V(F)|$. Projection of the homomorphism to this factor embeds $F$ into the box by selecting different clones. This works for every fixed $\eps>0$.
+\end{proof}
+
+\section{Forcing the common labels in a product}\label{coarse}
+Fix a prime $p\mid k$ and put $h=1-k$. Choose an odd $Q\ge5$ and a prime $\ell\ge5$ such that
+\[
+ \gcd(Q,k!(h^p-1))=1,\qquad
+ \ell\nmid(k-1),\qquad h^{pQ}\not\equiv1\pmod\ell .
+\]
+The first three components of a label are a primary colour $i\in\F_p$, a secondary colour $a\in\Z/Q\Z$ and a shade $g\in\F_\ell$. Call $D=(i,a)$ its coarse colour. Choose shifts $\theta_i$ with sum one modulo $Q$. Write
+\[
+ \tau(i,a)=(i+1,a+\theta_i)
+\]
+and choose shifts $t_D$ with sum one modulo $\ell$. We impose the following rules.
+\begin{enumerate}[label=(\roman*)]
+\item The primary sum on an edge is one.
+\item On primary multiset $i^{k-1}(i+1)$ the secondary colour at the singleton equals the mean of the other $k-1$ secondary colours plus $\theta_i$.
+\item On coarse multiset $D^{k-1}\tau(D)$ the singleton shade equals the mean of the other $k-1$ shades plus $t_D$.
+\end{enumerate}
+The means are in the respective residue rings. Rule (i) uniquely determines the missing primary colour. On the indicated multisets the next rule uniquely determines its corresponding component in any missing position. The map $\tau$ is a cycle of length $pQ$, and its lift sending $g$ to $g+t_D$ is a cycle of length $pQ\ell$.
+
+\begin{lem}[Common labels]\label{rigid}
+In a product as in Lemma~\ref{pass}(b) obeying (i)--(iii), all three components depend on one common factor. This remains true with any further restrictions. Thus property (b) holds for the type set consisting of all $k$-tuples of labels agreeing in these three components.
+\end{lem}
+\begin{proof}
+For clarity we give the generalization of the argument of \cite[Lemma A.2]{xy}. Number the factors $1,\ldots,r$. Swapping two entries in one coordinate of an ordered product edge preserves the primary sum. Any two tuples differing everywhere can be extended to such an edge. Consequently the difference in primary colour when changing one coordinate from $x$ to $y$ is independent of the other coordinates. First compare contexts differing everywhere, and then use a third context differing everywhere from both. Telescoping gives the primary colour as $\sum_j c_j(v_j)$. On each factor edge the sum of $c_j$ is a constant $s_j$ and $\sum_j s_j=1$.
+
+Each occupied primary class in a factor has size at least $k$, by completing the other vertices of an edge containing one of its members. Thus its support is closed under completion of any list of $k-1$ supported colours, with repetitions. Translate the support to contain zero. By padding with zeros it is closed under $x,y\mapsto s_j-x-y$ and $x\mapsto s_j-x$, hence under addition. Here the translation preserves the edge sum since $p\mid k$. Each support is a singleton or all of $\F_p$. At least one is full.
+
+Write $f$ for the secondary colour. A profile $a=(a_j)$ specifies the factor primary colours, and $U=\sum a_j$. On its Cartesian fibre,
+\[
+ f(v)=g(a)+\sum_j u_{j,a_j,U}(v_j).
+\]
+To see this, repeat the swap argument between two tuples of profile $a$, filling the other $k-3$ repeated positions with the same profile and then completing the edge. There are enough distinct entries in every factor class. The singleton has primary colour $U+1$, and the two swapped slots have equal coefficients in (ii). Normalize each summand to vanish at a fixed reference point of its factor class. For two profiles with the same sum and the same $j$th entry, use those profiles in the two swapped positions, filling the other repeated positions with the first profile. The difference in coordinate $j$ is identical on both fibres. This proves the asserted parameter dependence.
+
+Suppose at least two supports are full. Choose the first $k-1$ profiles independently uniformly among profiles of sum $U$, and prescribe the last by the factor edge sums. This last profile is uniform on the slice of sum $U+1$, since these slices are translates of the same subgroup. In any fixed factor the law of its ordered colour list is independent of $U$ and invariant under all permutations. Indeed, in a full factor the first $k-1$ entries are independent uniform elements since a different full factor can absorb the sum constraint. In a constant factor the assertion is immediate. For each unordered legal factor colour multiset fix one realizing edge, which exists by completion. Order it uniformly subject to the specified colour list. Each factor vertex marginal is independent of $U$ and position. All averages are valid modulo $Q$, since the denominators divide products of powers of $p$ and factors of $k!$.
+
+By the displayed splitting, the expectation in a slot of sum $U$ is a function $L(U)$ of that sum alone. Indeed the profile term uses the uniform slice, and each summand uses just its own vertex marginal and the sum. Taking expectations in (ii) gives $L(U+1)-L(U)=\theta_U$. Summing gives $0=1$ modulo $Q$, a contradiction.
+
+Absorb the constant primary contributions into the sole active factor. For a passive factor $j$, its normalized secondary summand $u_{j,i}$ now depends on the active primary colour $i$. In an edge of primary type $i^{k-1}(i+1)$ interchange one repeated and the singleton entry in this passive factor. By (ii), $u_{j,i}+(k-1)u_{j,i+1}$ is constant on pairs in a factor edge, hence constant everywhere and zero by normalization. Iteration yields $u_{j,i}=h^p u_{j,i}$, so the summand vanishes.
+
+In the active factor every occupied coarse class has at least $k$ vertices. Include a given vertex in a root of its primary colour and complete it. Removing that vertex from the resulting edge forces both its components on all replacements. Repeating an occupied coarse colour $k-1$ times now forces its successor. Thus all coarse colours occur. Split the shade function on each coarse fibre by the same equal-slot swaps using (iii). The passive summands satisfy $u_{j,D}=h u_{j,\tau(D)}$ by the singleton swap, and vanish by the choice of $\ell$. The one-factor case requires no swaps.
+
+Finally fix an ordered edge in each passive factor. At an active vertex use its full labels obtained by adjoining the passive entries in slot $1,\ldots,k$ as its $k$ views. Every ordering of an active edge gives a product edge. These are the required legal types, using identical views if there are no passive factors.
+\end{proof}
+
+
+\section{Encoding a rational cost}\label{digits}
+We construct the remaining label components. It is convenient to use unnormalized masses and to require that each tested completion set have mass at least one. Fix a rational $q\in[0,1]$. Choose finitely many digits $b_i\in\{0,1\}$, indexed by $0\le i<L$, and a successor $\sigma$ which moves forward by one except that it returns from $L-1$ to an earlier or the same state. The infinite binary expansion starting at $0$ reads $q$. Equivalently the tails $q_i$ satisfy
+\[
+ q_0=q,\qquad 2q_i=b_i+q_{\sigma(i)},\qquad 0\le q_i\le1.
+\]
+Such a representation follows by repeated doubling of the remainder, using the all-ones expansion at one. Put $J=L-1$.
+
+Every nonzero shade of every coarse colour has one label. For shade zero designate one coarse colour as the target and all others as anchors. We describe tests inside these shade-zero classes. Each test specifies a subset of the class required to have mass at least one. All sets below are finite. Where we specify subsets by real intervals of a unit region in an equality construction, use the finite partition at all their endpoints and take one label for each nonempty half-open atom. This fixes all memberships before any other weighting is considered. Extra regions can be single labels, including a label of weight zero.
+
+\subsection{Anchors and their cost of losing a level}
+An anchor is split into $U,V$ and $r_D$ separate extra regions, $0\le r_D\le6$. Test each of these regions. Split $U$ into $A_1,\ldots,A_J$ and a final remainder. Write $R_0=U$ and $R_j=R_{j-1}\setminus A_j$. At level $j=1,\ldots,J$ compare each of $A_j,R_j$ with the same subset $B_j$ of $V$. For $C=A_j,R_j$ the two tests are
+\[
+ (U\setminus C)\cup B_j,\qquad (V\setminus B_j)\cup C .
+\]
+These four tests can be met at unit masses on $U,V$ by taking $A_j$ to be the first half of the preceding remainder and $B_j=[0,2^{-j})$ in $V$.
+
+Write $w$ for mass and $E=w(U)+w(V)-2$. If the tests hold through level $j$, then
+\[
+ |w(A_i)-w(R_i)|\le E\quad(1\le i\le j),\qquad
+ |w(A_j)-2^{-j}|\le E .
+\]
+Indeed the first two comparisons place both masses between $w(B_i)-(w(V)-1)$ and $w(B_i)+(w(U)-1)$. Each half differs from half of the previous remainder by at most $E/2$. Induction starting from $|w(U)-1|\le E$ gives the second bound, also for each remainder. Missing $A_j$ therefore costs at least $2^{-j}$ in excess mass.
+
+\subsection{The target}
+Use disjoint regions $U_1,V_1,U_2,V_2,W$. Test each of the first four regions for mass at least one. In the following description use each pair $U,V$ separately. Inside it choose $X_i\subseteq U$ and disjoint $Y_i,Z_i\subseteq V$ for each state $i$, with no disjointness condition across states. Test $W\cup X_0$ for each copy. The three tests at state $i$ in one copy are listed below. Set $i'=\sigma(i)$.
+\[
+\begin{array}{c|c|c}
+ & b_i=0 & b_i=1\\ \hline
+1 &(U\setminus X_i)\cup Y_i &(U\setminus X_i)\cup(V\setminus Y_i)\\
+2 &(U\setminus X_i)\cup Z_i &(U\setminus X_i)\cup(V\setminus Z_i)\\
+3 &(V\setminus(Y_i\cup Z_i))\cup X_{i'} &(Y_i\cup Z_i)\cup X_{i'}
+\end{array}
+\]
+At equality take unit intervals for $U,V$, $X_i=[0,q_i)$ and consecutive disjoint intervals $Y_i,Z_i$ of lengths $q_i$ each for digit zero and $1-q_i$ each for digit one. These fit since $2q_i=b_i+q_{i'}$. Give $W$ mass $1-q$. Every test has mass at least one.
+
+For arbitrary masses put $x_i=w(X_i)$ and $E=w(U)+w(V)-2$. Whenever the three tests for $i$ hold,
+\begin{equation}\label{binary}
+ 2x_i\le b_i+x_{i'}+2E .
+\end{equation}
+For digit zero the first two tests imply $w(Y_i)+w(Z_i)\ge 2x_i-2(w(U)-1)$, and the last bounds the sum by $x_{i'}+w(V)-1$. For digit one each of the two masses is at most $1+E-x_i$, and their sum is at least $1-x_{i'}$.
+
+If the tests hold for the first $j$ digits, $1\le j<L$, iteration, using $x_j\le1+E$, gives
+\[
+ x_0\le q+2(1-2^{-j})E+2^{-j}(1+E)
+ \le q+2E+2^{-j}.
+\]
+If all tests hold, follow the cycle indefinitely to drop $2^{-j}$. Taking the copy with smaller excess, twice its excess is at most the sum of the two excesses. By $w(W)+x_0\ge1$ the target has total mass at least $5-q-2^{-j}$ in the truncated case and $5-q$ in the full case. This is why the two copies share $W$.
+
+\subsection{Realizing the tests by symmetric edges}
+Each class has fixed tests and at most six series of conditional tests. At an anchor the fixed tests are its $2+r_D$ regions and the four comparisons at level one if present. The four conditional series, indexed by $j\ge1$, compare level $j+1$ if present. At the target the fixed tests are its four unit regions, two tests involving $W$ and the six tests at position $i=0$ using its actual digit $b_0$. The six conditional series test positions $j=1,\ldots,J$. Thus there are at most twelve fixed tests and six conditional series per class.
+
+For a destination coarse colour $(i+1,a+\theta_i)$ use source multisets of $k-1$ coarse colours of primary colour $i$ with secondary entries
+\[
+ a+t,\quad a-t,\quad \underbrace{a,\ldots,a}_{k-3}.
+\]
+There are $(Q-1)/2\ge2$ choices up to sign, taking $t\ne0$. The displayed first two colours are distinct, so their roles can be fixed by choosing the sign once. At most one choice has the target among those first two colours. Reserve a choice with two anchors there for the conditional series, and a different choice for the fixed tests. All $k-3$ remaining sources, when present, must have shade zero for a test to apply.
+
+For the fixed tests use distinct ordered shade pairs in $\{0,1,2,3\}^2$ at the first two sources. For the conditional series use the six pairs
+\[
+ (0,s),\ (s,0)\qquad (s=1,2,3).
+\]
+The index $j$ of the test is read from membership of the shade-zero source of this pair in $A_j$ of its own anchor. If no such test applies, impose no further rule. When a test applies, require the singleton to have shade zero and its label to lie in the tested subset. This specifies a symmetric relation since the primary singleton, the multiset and both distinguished roles are determined by the labels. The all-equal coarse source case governed by (iii) is disjoint from these tests. In particular, no ordering or designation of vertices is needed in the host graph.
+
+\begin{lem}[Exact cost]\label{cost}
+Put $R=\sum_D r_D$ over the anchors and
+\[
+ B=pQ(\ell+1)+2+R+1-q .
+\]
+The palette just constructed satisfies (a) in Lemma~\ref{pass} for $d=1/B$. For any probability on the common-label types of Lemma~\ref{rigid}, some row on the support has expected entry at most $1/B$.
+\end{lem}
+\begin{proof}
+Use the equality weights described above, with unit masses on all nonzero shades and on the extra regions. The sum is
+\[
+ pQ(\ell-1)+2(pQ-1)+R+5-q=B .
+\]
+For any root, complete the primary sum. On a primary multiset outside rule (ii) everything further is free. In rule (ii) the missing secondary entry is unique. If (iii) applies, its prescribed shade has mass at least one. Otherwise, if the missing position is the singleton, it is unrestricted or has a tested subset of mass at least one. If the missing position is a source, choosing shade $4$ prevents every test, even for a missing undistinguished source. This proves (a) after normalization.
+
+For the upper bound, take a probability on a nonempty support of types agreeing in coarse colour and shade across views. Suppose every row has probability at least $\lambda>0$. Divide all masses by $\lambda$, so each row has mass at least one. Repeating any supported type in the $k-1$ occupied positions forces at least unit mass at the successor coarse colour and shade by (i)--(iii). Following the full cycle forces all $pQ\ell$ shades. Their masses agree across all views.
+
+For each vacant view the fixed tests now hold in that view. The source positions can be filled from the support independently, since repetition of types is permitted. If $A_j$ has positive mass at every anchor in every view, the conditional tests indexed by $j$ hold in every destination view as well. Take the least $j$ for which $A_j$ has zero mass somewhere, if such a $j$ exists. The anchor comparisons through level $j$ and the target tests at positions $0,\ldots,j-1$ all hold. In the offending view the deficient anchor costs at least $2+r_D+2^{-j}$, while the target costs at least $5-q-2^{-j}$. The other anchors cost at least $2+r_D$ each with their respective indices. If no $j$ is missing, the full bounds apply. In both cases $1/\lambda\ge B$. A distribution on a larger set $S$ may be restricted to its positive support, whose rows are among the rows on $S$.
+\end{proof}
+
+\subsection{Covering the rational interval}
+Choose a prime $\ell\ge5$ not dividing $k!(h^p-1)$ and let
+\[
+ M=k!\,|h^p-1|\,(\ell-1),\qquad Q=1+jM .
+\]
+Then the conditions of Section~\ref{coarse} hold. Take $Q_0$ the first such $Q\ge5$ with $6(pQ-1)\ge pM(\ell+1)$. For a fixed $Q$ the integer $R$ runs from zero to $6(pQ-1)$, and $1-q$ realizes every rational in $[0,1]$. Consecutive ranges overlap. Thus one can take
+\[
+ c_k=\frac{1}{pQ_0(\ell+1)+2}.
+\]
+For $k=3$ take $p=3$, $\ell=5$ and all $Q\ge5$ coprime to six. Indeed $h=-2$ has order four modulo five, and $3Q$ is odd. Successive $Q$ differ by at most four. The step of the starting cost is at most $72$, while $6(3Q-1)\ge84$. The initial cost is $18\cdot5+2=92$. Lemmas~\ref{test}--\ref{cost} now give the connected obstruction $P$ at every claimed target.
+
+
+\section{Regular sparse realizations}\label{sparse}
+The following step is independent of the arithmetic. We give quantitative details because a usual deletion of short cycles would change degrees.
+
+\begin{lem}\label{spar}
+Let $P$ be a fixed connected $k$-graph with at least one edge and with no representation in a fixed finite palette $\Pal$ on $\Lab$. There are positive $\eta,\xi$ and $D_0$ such that for every fixed integer $D\ge D_0$ and all sufficiently large integers $m$ there exists a $D$-regular $k$-graph $F$ on $N=km|E(P)|$ vertices with a homomorphism to $P$, Berge girth at least $\rho_D\log N$, and
+\[
+ |\partial_F S|\ge\xi D|S|\qquad(0<|S|\le N/2).
+\]
+Every labelling of $F$ violates more than $\eta |E(F)|$ edges.
+\end{lem}
+
+\begin{proof}
+Write $a=|E(P)|$, $r_v=\deg_P(v)$ and $L_*=|\Lab|$. Replace $v$ by a fibre of $mr_v$ points. Give each point $D$ sockets and create $Dm$ copies of each base edge, with a slot for each of its vertices. Independently at each $v$ match the $Dmr_v$ slots to its sockets by a uniform bijection. The resulting incidence graph has degrees $D,k$, and the projection to $P$ is preserved. Temporarily count edge copies with multiplicity.
+
+We use the following elementary concentration estimate. A count $Z$ of copies satisfying a property depending only on their incident points changes by at most two under a transposition within a bijection. Expose all $DN$ assignments sequentially. The conditional means from two choices of the next socket differ by at most two by coupling completions by a swap. Hence the martingale differences have mean zero and absolute value at most two. For such a difference $X$, convexity on $[-2,2]$ gives $\mathbb E[\exp(uX)\mid\text{past}]\le\cosh(2u)\le\exp(2u^2)$. Multiplying the bounds and optimizing the exponential Markov estimate gives
+\begin{equation}\label{conc}
+ \Pr(Z<\mathbb EZ-t)\le\exp\bigl(-t^2/(8DN)\bigr).
+\end{equation}
+
+\paragraph{Violations.}
+For each fixed labelling, choose a most common label in every fibre. Some edge of $P$ has an illegal tuple of these labels. A given copy of that edge receives this tuple with probability at least $L_*^{-k}$ by independence across its distinct fibres. The expected number of violations is at least $DmL_*^{-k}=\beta DN$, where $\beta=1/(kaL_*^k)$. Equation~\eqref{conc} and a union bound over $L_*^N$ labellings give at least $\beta DN/2$ violations simultaneously with probability tending to one for all sufficiently large fixed $D$.
+
+\paragraph{Expansion for small sets.}
+For a fixed set of $s$ points, the probability that $t$ specified edge copies are all internal is at most $(s/m)^{kt}$ when $s\le m$. In each fibre the required sockets are sampled without replacement, and at most the fraction $s/m$ is in the set. If fewer than $Ds/(2k)$ edges cross the cut then at least $t=\lceil Ds/(2k)\rceil$ copies are internal, by counting incidences in the set. Thus, writing $x=s/N$ and $C=2\e(ka)^k$, the chance of such a set of size $s$ is at most
+\[
+ \binom Ns\binom{DN/k}{t}(s/m)^{kt}
+ \le (\e/x)^s(Cx^{k-1})^t .
+\]
+Choose $\delta\in(0,1/(ka))$ so small that $Cx^{k-1}\le x^{(k-1)/2}$ for $x\le\delta$. Increasing $D_0$ if necessary, the last expression is at most $x^{2s}$ for $x\le\delta$. The sum tends to zero, splitting the range at $\sqrt N$.
+
+\paragraph{Expansion for larger sets.}
+For a fixed set taking fraction $x_v$ of each fibre, the expected crossing count is $Dm$ times
+\[
+ \Phi(x)=\sum_{e\in E(P)}
+ \left(1-\prod_{v\in e}x_v-\prod_{v\in e}(1-x_v)\right).
+\]
+On the compact region $\delta ka\le \sum_v r_v x_v\le ka/2$ in the unit cube this has positive minimum. Indeed each summand is the crossing probability for independent Bernoulli marks. Vanishing forces identical deterministic marks along each edge and then throughout $P$, by connectedness. Thus the expectation is at least $\beta' DN$ for a fixed $\beta'>0$. Use \eqref{conc} and a union bound over $2^N$ sets. For sufficiently large $D$ we get, together with the small-set estimate, at least $cD|S|$ crossing copies on every relevant cut, with $c=\min\{1/(2k),\beta'\}>0$.
+
+\paragraph{Separation of short cycles.}
+Take $\Delta=\max\{D,k,3\}$ and $g=\lfloor(\log N)/(100\log\Delta)\rfloor$. Work in the incidence graph, calling cycles of length less than $g$ short. From any given node explore by breadth first search to distance $3g+6$, exposing all incidences at nodes up to that distance. This uses at most $T=\Delta^{3g+10}$ fresh pairings. Conditional on any history a new pairing is uniform in its remaining pool of size at least $Dm-T$. The probability that its other endpoint is already discovered is at most $\Delta(T+1)/(Dm-T)$. An already exposed pairing need not be queried again. Thus the probabilities of at least one and at least two collisions from this start are respectively $O(T^2/N)$ and $O(T^4/N^2)$, with $D,P$ fixed.
+
+There are $N+DN/k$ possible starts. Since $T=O_D(N^{3/100})$, with probability tending to one no exploration sees two collisions, and at most $N^{1/3}$ starts see even one, by Markov's inequality. Two distinct short cycles at distance at most four would be fully explored from a node of one cycle and force at least two non-tree edges. Hence short cycles are farther apart than four, and there are at most $N^{1/3}$ of them. Fix a configuration satisfying these and all previous bounds.
+
+\paragraph{Switching.}
+On each short cycle select an incidence $xA$ of a point $x$ and an edge node $A$. All selected edge nodes have disjoint original point sets by the separation property. Eliminate the cycles in any order. For $xA$ choose an incidence $yB$ with $y$ in the same fibre as $x$, such that $B$ has no point in any original selected edge or any already chosen donor edge. Require the endpoints of $yB$ to be at distance greater than $2g$ from both endpoints of $xA$ in the current graph. There are $\Omega_D(N)$ candidate incidences in the fibre. The disjointness condition discards $O_{D,k}(N^{1/3})$ incidences, and the distance condition discards $O_D(\Delta^{2g+4})=o(N)$. In imposing disjointness one can discard all previously touched edge nodes outright. Also discard every edge node on any remaining short cycle, costing at most $O_{D,k}(gN^{1/3})$ incidences.
+
+Replace $xA,yB$ by $xB,yA$. Degrees and projection are preserved. A new short cycle using just one new incidence contradicts the distance condition. A cycle using both would, on deleting them, either connect across the two distant endpoint sets or give an old path from $y$ to $B$ avoiding $yB$ of length less than $g-1$. The latter contradicts the exclusion of short cycles through the donor incidence. No short cycle is created and the selected one is destroyed. All as-yet unprocessed cycles are untouched.
+
+At most $2N^{1/3}$ copies changed, so the violation bound survives with at least $\beta DN/3$ violations. Across a cut the losses are at most $|S|$, because all changed copies had mutually disjoint original point sets and a lost crossing copy used a point of $S$. Taking $D_0\ge2/c$ gives $\xi=c/2$ and we can take $\eta=k\beta/4$. The new incidence graph has girth at least $g$. For sufficiently large $N$ this excludes repeated hyperedges and intersections of size at least two, and gives the assertion with $\rho_D=1/(300\log\Delta)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the palette and $P$ from Sections~\ref{finite}--\ref{digits} and apply Lemma~\ref{spar}, with $b=k|E(P)|$. The weak two-colouring pulls back. After any allowed deletions the resulting graph still maps to $P$ and has no representation. Lemma~\ref{pass} now gives exactly $d$ for every such graph.
+\end{proof}
+
+
+\section{Indistinguishable small subgraphs}
+\begin{cor}
+For a finite list of targets as in Theorem~\ref{main}, the witnesses can be chosen on the same $N$ points and with the same fixed degree such that all induced subgraph counts for at most $c\log N$ vertices agree, where $c>0$ does not depend on $N$.
+\end{cor}
+\begin{proof}
+Take the common parameters of Corollary~\ref{local}. If $L$ is connected with at most $t$ vertices, any homomorphism of $L$ with a fixed root sent to $v$ has all image vertices at incidence distance at most $2t$ from $v$. This ball is a fixed biregular tree if $c$ is sufficiently small. Thus the rooted count is independent of the witness. Sum over the $N$ possible images, and multiply over connected components for a general $L$. The homomorphism count is a sum over vertex kernels: a kernel that collapses two vertices of some edge contributes zero, and any other kernel contributes the injective count of its quotient, merging repeated edges. Induction on the order therefore recovers the injective count. Inclusion--exclusion over the missing $k$-sets recovers the induced count.
+\end{proof}
+
+\section{Scope and a numerical example}
+For $k=3$ and $d=3/280$, take $Q=5$, $R=1$ and $q=2/3$. The two states have tails $2/3,1/3$ and digits $1,0$ returning to the first state. The cost is $92+1+1/3=280/3$. If an anchor loses the only tested level, its excess is at least $1/2$, which covers the maximal missing-tail error of $1/2$. In the labelling used by the accompanying check, the 130 labels yield 8,515 unordered roots with repetition. In units of $1/6$ the total mass is 560 and 2,347 roots attain the minimum of six units. The exact arithmetic check concerns the lower-bound example only.
+
+The order of the finite obstruction and the degree threshold may grow very quickly with the denominator. Only the initial interval is considered here. It also does not assert a threshold uniform in the order of a growing forbidden graph. Each $F$ is fixed before the host order goes to infinity.
+
+\begin{thebibliography}{9}
+\bibitem{gprs} J. Gao, O. Pikhurko, M. Rong and S. Sun.
+\emph{Rational codegree Tur\'an density of hypergraphs}.
+Bull. Lond. Math. Soc. (2026).
+\href{https://doi.org/10.1112/blms.70577}{doi:10.1112/blms.70577}.
+\bibitem{nz} J. Ne\v{s}et\v{r}il and X. Zhu.
+\emph{On sparse graphs with given colorings and homomorphisms}.
+J. Combin. Theory Ser. B 90 (2004), 161--172.
+\href{https://doi.org/10.1016/j.jctb.2003.06.001}{doi:10.1016/j.jctb.2003.06.001}.
+\bibitem{xy} Y. Xiao and H. Yang.
+\emph{Denseness of single degree Tur\'an spectra}.
+\href{https://arxiv.org/abs/2612.20082v1}{arXiv:2612.20082v1}, 12 December 2026.
+\end{thebibliography}
+\par\medskip\noindent AI assistance was used.
+\end{document}
+

@@ -1,0 +1,177 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\sect}[2]{\section*{#1.\ #2}}
+\newcommand{\hd}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\citep}[2]{\hyperlink{#1}{[#1, #2]}}
+\newcommand{\refitem}[3]{\par\smallskip\noindent\hypertarget{#1}{\textbf{#1}}\enspace\href{#2}{#3}}
+\newcommand{\bQ}{\overline{\mathbb Q}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\CH}{\mathrm{CH}}
+\newcommand{\V}{\mathcal V}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Isom}{Isom}
+\DeclareMathOperator{\Ext}{Ext}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title{Mixed derivatives of higher Green functions along cyclic isogenies}
+\author{requirebuzz}\date{}
+\maketitle
+\begin{abstract}
+In symmetric degrees \(2,4,6,8\), a normalized diagonal-residue lift gives a higher Green kernel and a rational-unit formula for a weighted sum of opposite mixed derivatives along each cyclic isogeny curve. We describe arithmetic tests, the interior orders and the cusp orders, and give the degree-two rational functions explicitly.
+\end{abstract}
+We use the normalized averaged lift for the equal-\(j\) divisor from the companion diagonal-residue construction. On a full level cover the two central signs coincide after projection in the even degrees in question; taking half their sum normalizes each smooth branch to a single projected graph. The lift exists by localization since the graph sum is killed by the projector; the low even-degree Chow generation input is Canning--Larson, \S5.2, also used by Du, proof of Corollary 3.4. The real regulator is normalized by \((Z,c)\mapsto\log|c|\,[Z]\). At a good point its logarithmic coefficient along a branch is its Betti residue, seen by comparing an admissible canonical lift with a flat lift.
+\setcounter{equation}{5}
+\sect{10}{Recovering the scalar Green function}
+Take $b=2a$ with $1\le a\le4$ and the averaged lift described in the introduction. Use a marking $e,f$ of $H^1(E_z)$ with $\int e\wedge f=1$, $\omega_z=e+zf$ and $y=\Im z$. For $-a\le h\le a$ put
+\[
+ U_h(z)=y^{-a}\omega_z^{a+h}\bar\omega_z^{a-h},\qquad
+ c_h=\int_{E_z^b}U_h U_{-h}=\frac{(-1)^{a+h}4^a}{\binom{2a}{a+h}} .
+\]
+This follows by matching complementary slots in the averaged tensors with the product Koszul sign. Write $R(z,w)$ for the projected fibre regulator and put
+\[
+ G_h(z,w)=c_0^{-1}\int R(z,w)\wedge(U_h(z)\boxtimes U_{-h}(w)).
+\]
+Then $G_0$ is separately modular away from equal $j$. The other $G_h$ depend on the markings.
+
+\hd{Hodge-theoretic input.} Over the open base the class gives an admissible extension of $\Q(0)$ by $\V=(T_b\boxtimes T_b)(b+1)$, of weight $-2$ in the subobject. Indeed $P$ leaves just one relative cohomology degree. Applying the absolute Hodge cycle class and adjunction, the projected direct image is the variation in that degree, so the class lies in $\Ext^1$ of smooth mixed Hodge modules and restricts to the fibre regulator. See \citep{Sa}{\S\S1--2}, \citep{BPS}{p.~2}. Locally the difference of a holomorphic filtration lift of $1$ and a real flat lift gives a holomorphic vector $v$ in flat coordinates. Untwisting, $\partial v$ lies in $F^b$ by transversality. Pairing against middle type, $R$ is represented by a fixed real-linear combination of $v,\bar v$ with the Tate normalization.
+
+At a good puncture the canonical extension has a holomorphic filtration lift. Passing to flat coordinates adds a logarithm times the local translation of the lift, with bounded remainder. Thus the scalar singularity at a general diagonal point is $\log|w-z|+O(1)$ by the good-point residue formula and $\int U_0^2=c_0$. This also follows directly by the Betti boundary formula with sign fixed by the stated regulator normalization.
+
+\sect{10.1}{The cusp and uniqueness}
+Keep $z$ fixed. At a cusp the logarithm $N$ of monodromy of $\V$ has blocks of length $b+1$, centred at weight $-2$. For the admissible extension choose a rational lift $l$ of $1$ in level zero of the relative monodromy filtration $M$. Then $\widetilde Nl\in M_{-2}\V\subseteq N\V$ since the top of each block has weight $b-2>-2$. Correcting $l$ by a vector in $\V$ gives an invariant lift.
+
+At infinity in the variable $w$, take $N_0 e=f$, $N_0 f=0$ on the moving marked plane, with the induced action on the symmetric power. Admissibility now writes the holomorphic difference as $\exp(wN_0)u(q)$ with $u$ bounded, using a cusp parameter $q$ adjusted for width. The pairing stays bounded since
+\[
+ \exp(-wN_0)U_0(w)=(\Im w)^{-a}e^a(e-2i\Im(w) f)^a .
+\]
+For the conjugate term use the conjugate expression. At the cusp under consideration the canonical filtration is locally free and extends strictly over the one-dimensional disk, giving the filtration lift used here.
+
+Write $Y=\Im w$. Direct differentiation gives
+\[
+ \partial_{\bar w}U_0=\frac{a}{2iY}U_1,\qquad
+ \partial_w\partial_{\bar w}U_0=\frac{a(a+1)}{4Y^2}U_0.
+\]
+The cross term vanishes since $\partial_w v\in F^b$ pairs trivially with total first index $b+1$, and likewise after conjugation. Hence $\Delta_w G_0=-a(a+1)G_0$ for $\Delta_w=-4Y^2\partial_w\partial_{\bar w}$. It follows that
+\begin{equation}
+ G_0(z,w)=-\sum_{\gamma\in{\rm PSL}_2(\Z)}
+ Q_a\left(1+\frac{|w-\gamma z|^2}{2Y\Im(\gamma z)}\right).
+\end{equation}
+Indeed the Legendre function $Q_a$ has leading term $-\frac12\log(x-1)$ and decays as $O(x^{-a-1})$. Summing translations at large $Y$ gives $O(Y^{-a}(\Im\gamma z)^{a+1})$ per coset, summable by the Eisenstein series. The same estimate for small $\Im\gamma z$ gives local convergence off the orbit. The difference has removable bounded singularities and is $L^2$, hence zero by nonnegativity of the Laplacian. Continuity away from equal $j$ includes elliptic $z$.
+
+
+\sect{11}{Hecke restrictions of mixed derivatives}
+Differentiating both variables, now for $0\le h<a$, gives
+\begin{equation}
+ (2i\Im z\,\partial_{\bar z}-h)(2i\Im w\,\partial_w+h)G_h
+                 =-(a-h)^2G_{h+1},\qquad G_{-h}=\overline{G_h}.
+\end{equation}
+In fact on $U_h$ the first operator gives $(a-h)U_{h+1}$ and on $U_{-h}$ the second gives $-(a-h)U_{-h-1}$. A derivative of $v$ pairs against first index $b+1$ after the opposite derivative on the tensor, and vanishes as before. For $\bar v$ use second index $b+1$. Thus every entry here is determined by (6).
+
+\hd{Theorem 4.} On the open of $X_0(m)$ parametrizing cyclic isogenies $\phi:E_z\to E_w$ of degree $m>1$ with distinct $j$ and no cusps, there exist an integer $M>0$ and an invertible rational function $f$ over $\Q$ on that open such that
+\begin{equation}
+ m^a\sum_{h=-a}^a \frac{c_0}{c_h} e^{2ih\theta}G_h(z,w)
+              =\frac1M\log|f(\phi)|,\qquad \theta=\arg(\phi').
+\end{equation}
+Here the derivative is in the usual uniformizing coordinates. Poles or zeros at interior coincidences are allowed.
+
+\hd{Proof.} Pull the lift to the curve with both full levels, intersect with the graph of $\phi^b$, and push to the curve. The result is in $\CH^1(-,1)=\mathcal O^\times\otimes\Q$. Its regulator is the pairing with the graph. Indeed $\phi^*U_h(w)=m^a e^{2ih\theta}U_h(z)$ by the area ratio, and if $R=\sum u_h U_h\boxtimes U_{-h}$, then $G_h=u_{-h}c_h^2/c_0$. This proves the formula on the cover.
+
+Take the norm down, dividing by the degree, including conjugates over a finite field of definition. Each conjugate lift has the same normalized boundary, so (6)--(7) give identical pairings. The resulting rational unit descends to $\Q$ after clearing denominators. Equivalently take the field norm on smooth completions, which has no other zeros or poles. This proves (8).
+
+\sect{12}{Arithmetic tests and comparison}
+\hd{Same-field CM.} At distinct $j$ with CM by orders in the same imaginary quadratic field $K$, all $G_h$ belong to
+\[
+ K\text{-span}\{\log|\alpha|:\alpha\in\bQ^\times\}.
+\]
+In fact choose a nonzero isogeny $\phi$ and compose it with $n+\lambda$ in the source order for $\lambda\notin\R$. Divide each resulting isogeny by its positive integer content in the lattice matrix to make the kernel cyclic. This preserves its phase by Smith normal form. The numbers $e^{2i\theta}$ are distinct elements of $K$ since the derivative carries $1$ into the target lattice and the lines of $n+\lambda$ are distinct. Choose $2a+1$ of them and invert the Laurent Vandermonde system (8). The points of the modular curve are algebraic by CM and finiteness of the level choices. This proves the assertion for the mixed derivatives in (7).
+
+\hd{Scalar check for arbitrary CM fields.} If $Az^2+Bz+C=0$ is primitive, $A>0$, $D_z=B^2-4AC<0$, then $\sqrt{|D_z|}\,y^{-1}\omega_z\bar\omega_z$ is algebraic as a cycle class with rational coefficients. Indeed $[Az]^*$ sends $e,f$ to $-Cf,Ae-Bf$ respectively. The symmetric mixed part of its graph equals $Ae^2-Bef+Cf^2$, half the displayed tensor. Taking products and symmetrizing gives $|D_z|^{a/2}U_0(z)$. All these cycles exist over $\bQ$. Pair the lift at distinct CM $j$ with the two cycles and push to the point. We recover
+\[
+ |D_zD_w|^{a/2}G_0(z,w)\ \in\ \log|\bQ^\times|.
+\]
+Rational coefficients are absorbed by taking algebraic roots. This is a consistency check against known scalar results.
+
+\hd{Prior results.} See \citep{DK}{weight four}, \citep{BF}{\S10.5}, and \citep{Sr}{\S8.2}. The conventional sum with an extra factor two counts both central signs. The scalar CM algebraicity theorem predates this argument. The derivatives in (7) act on the real scalar function in opposite variables. They do not specify the imaginary part of a complex enhancement. No assertion about the noncentral derivatives at unrelated CM fields follows here.
+
+
+\sect{12.1}{Orders at interior CM points}
+There is a local form of (8) independent of a choice of unit. For a noncuspidal point $x$ of $X_0(m)$, write $e_x$ for the stabilizer order in the effective modular group of the curve. With $\phi:E\to F$ representing $x$ we obtain
+\begin{equation}
+ \frac{\operatorname{ord}_x f}{M}
+ =\frac{1}{e_x}
+ \sum_{\beta\in\operatorname{Isom}(E,F)/\{\pm1\}}
+  \operatorname{Tr}\!\left(\Sym^{2a}((\beta^{-1}\phi)^*|_{V_E})\right).
+\end{equation}
+Isomorphisms preserve the origins. The sum vanishes if the curves have distinct $j$. In the other case the endomorphism cannot be scalar, since $m>1$ and the kernel is cyclic.
+
+\hd{Proof.} Use a small disk upstairs with both levels and the indicated isogeny. In the smooth product of the marked bases the equal-$j$ branches through the image point are indexed by the displayed isomorphisms modulo sign. Their local equations compare the period on the second side with a modular transformation of the first. The isogeny disk intersects each with multiplicity one. In fact two real positive fractional linear transformations with the same value and derivative at an interior point agree everywhere, by the disk stabilizer description. Agreement would make the isogeny matrix proportional to a unimodular one, impossible for a primitive integral matrix of determinant $m>1$.
+
+The localization boundary along the disk is the sum of these graph classes. To see that no intersection term intervenes, take the Betti class over a small ball with those branches removed. The ambient family is topologically trivial there and the meridian of the disk is homologous to the sum of branch meridians by their intersection numbers. Equivalently, perturb the disk relative to its boundary to meet only smooth branch points. Each translation is the projected graph by the construction of the normalized averaged lift.
+
+Pair with the class of the isogeny graph. On identifying the two fibres by $\beta$, the projected diagonal acts as the identity on $T_b$ and zero on the complement. The intersection is the alternating trace of the remaining graph on that summand, with sign $(-1)^b=1$. The good-point residue formula now computes the coefficient of the logarithm in the disk parameter. The coarse parameter has order $e_x$ there, proving (9). We compute the cusp orders separately below.
+
+
+\sect{12.2}{Cusp orders and the constant}
+In adapted markings at a cusp, write $w=(Az+B)/D$ with a primitive integral matrix, $A,D>0$, $AD=m$. Here $\phi'=A$ and the cusp width is $L=D/\gcd(A,D)$, since the smallest translation by $L$ must give an integral translation on the other side. Then
+\begin{equation}
+ \frac{\operatorname{ord}_{\rm cusp} f}{M}
+       =\frac{\min(A,D)^{2a+1}}{\gcd(A,D)} .
+\end{equation}
+At the standard cusp $w=mz$ we may normalize $f$ to have leading coefficient $1$ in $q=e^{2\pi i z}$.
+
+\hd{Proof.} In (6) take images of $w$ instead of $z$. Terms with lower-left entry $c\ne0$ give $O(y^{-2a})$, also after (7), when $Y/y$ is fixed. Indeed the scaled derivatives of a single term at large argument $x$ are $O(x^{-s})$ for $s=a+1$, by differentiating the distance expression and $Q_a^{(k)}(x)=O(x^{-s-k})$. For each bottom row $(c,d)$ sum the translates first, obtaining $O(y^{1-s}(Y/|cw+d|^2)^s)$. The sum over $d$ and $c>0$ is $O(y^{1-s}Y^{1-s})$.
+
+For the translation part integrate the single negative kernel over the horizontal displacement. Its integral is
+\[
+ I_0(y,Y)=-\frac{2\pi}{2a+1}\min(y,Y)^{a+1}\max(y,Y)^{-a}.
+\]
+Indeed it solves $I_0''=a(a+1)I_0/Y^2$ off $Y=y$, with derivative jump $2\pi$ by the logarithmic singularity, and decays at both ends. For $Y\ne y$, integrating (7) kills horizontal derivatives. On the two powers with exponents $a+1,-a$, the ratio $I_{h+1}/I_h$ is $-(a+1+h)/(a-h)$. Hence $I_h=c_h I_0/c_0$.
+
+Under dilation by $y$ the translation sum divided by $y$ is a Riemann sum of mesh $1/y$. For $Y/y\ne1$ its error is $O(y^{-2})$ by integrating the second derivative bound for the trapezoidal rule. Thus substituting the integrals in (8) gives its linear term and zero constant there.
+
+\sect{12.3}{The equal-height case and degree two}
+When $A=D$ the horizontal shift is nonintegral by primitivity and $m>1$. Each single differentiated kernel has at worst logarithmic growth at collision: this follows from the good-point canonical lift of Section 10, subtracting the other smooth terms in (6)--(7) near a generic diagonal point. Translation and dilation preserve the operators and move that point to any prescribed height. Thus the integrals are continuous at equal heights by domination. The shifted Riemann sums still converge since the contribution within distance $\epsilon$ is $O(\epsilon(1+|\log\epsilon|)+y^{-1}\log y)$ by summing the logarithms. In all cases the leading term of (8) is therefore
+\[
+ -2\pi m^a\min(y,Y)^{a+1}\max(y,Y)^{-a}.
+\]
+Comparing with $-2\pi y/L$ proves (10). At $w=mz$ the constant vanishes, so the rational leading coefficient has absolute value one. A sign fixes it.
+
+\hd{Example.} Let $T=(\eta(z)/\eta(2z))^{24}=q^{-1}+O(1)$. Denote the left side of (8) for $w=2z$ by $B_a(z)$. Then
+\begin{equation}
+ B_a(z)=\log\left|T(T-64)^u(T+64)^v(T^2+47T+4096)^\ell\right|,
+\end{equation}
+where the triples $(u,v,\ell)$ for $a=1,2,3,4$ in that order are
+\[
+ (-2,2,-1),\quad (4,-4,-1),\quad (-8,-8,7),\quad (16,16,-17).
+\]
+Indeed $j(z)=(T+256)^3/T^2$ and $j(2z)=(T+16)^3/T$ by the classical level-two parametrization. Compare the two cusp expansions via $T(-1/(2z))=4096/T(z)$ and the constant term at infinity. Thus $T$ has a single simple pole and is a coordinate. Equating the two expressions gives the three displayed factors, with $j=8000,1728,-3375$ respectively.
+
+The absolute traces of the norm-two endomorphisms are $0,2,1$.
+Their discriminants are $-8,-4,-7$, respectively.
+
+At $j=1728$, the two terms in (9) agree and $e_x=2$.
+
+For the symmetric traces, at $k=2a$ use the recurrence
+\[
+s_0=1,\qquad s_1=t,\qquad s_k=t s_{k-1}-2s_{k-2}.
+\]
+The cusp orders are both one. The divisor and leading coefficient now prove (11).
+
+
+\section*{References}
+\refitem{CL}{https://ems.press/content/serial-article-files/53096?nt=1}{S. Canning and H. Larson, \emph{On the Chow and cohomology rings of moduli spaces of stable curves}, JEMS 28 (2026), 3869--3918.} See Definition 3.1, Lemma 4.1 and \S5.2, especially p.~3887. This is the published generation input.
+\refitem{Du}{https://arxiv.org/abs/2611.31153v1}{T. Du, \emph{Modularity of Heegner Cycles and Arithmetic Inner Products on Kuga-Sato Varieties}, arXiv:2611.31153v1.} Preprint. Compare pp.~22--24 for $H_b(n)$ and pp.~43--50 for the stronger graph assertions. Only the latter would be needed for the conditional all-even statement.
+\refitem{Sa}{https://arxiv.org/pdf/math/9910113}{M. Saito, \emph{Bloch's Conjecture, Deligne Cohomology and Higher Chow Groups}.} Use (1.1.2), \S\S1.5--1.6, 2.6--2.7 and (4.4.4). For mixed Hodge modules see also \href{https://www.numdam.org/item/AST_1989__179-180__145_0.pdf}{\emph{Introduction to mixed Hodge modules}}, \S2.
+\refitem{BPS}{https://math.umd.edu/~pbrosnan/Papers/bps.pdf}{P. Brosnan, G. Pearlstein and C. Schnell, \emph{The locus of Hodge classes in an admissible variation of mixed Hodge structure}.} See p.~2 on higher normal functions.
+\refitem{BF}{https://arxiv.org/pdf/2508.04844}{F. Brown and T. J. Fonseca, \emph{Single-valued periods of meromorphic modular forms and a motivic interpretation of the Gross-Zagier conjecture}.} See \S10.5.1 and Theorem 10.13.
+\refitem{DK}{https://arxiv.org/pdf/2509.02382}{C. F. Doran and M. Kerr, \emph{A note on higher Green's functions}.} Cycle-theoretic treatment of weight four.
+\refitem{Sr}{https://arxiv.org/pdf/2502.04608}{R. Sreekantan, \emph{Algebraic cycles and values of Green's functions -- Products of Elliptic Curves}, appendix by K. Sampath.} The work listed there as in preparation is not used.
+
+AI assistance was used.
+\end{document}
+

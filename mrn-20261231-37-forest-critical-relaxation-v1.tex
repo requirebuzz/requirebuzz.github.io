@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\crit}{\lambda_*}
+\setlength{\emergencystretch}{2em}
+\title{The Critical Activity for Single-Site Relaxation on Forests}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We locate the threshold for linear worst-case relaxation of the discrete-time single-site hard-core heat bath over finite forests. The threshold is
+\(\lambda_*=p/(1-p)^6=15.67367648\ldots\), where \(p=1/\sqrt5\).
+The critical worst case has a polylogarithmic slowdown, and above the threshold a polynomial slowdown occurs already on connected free-boundary trees of maximum degree six with constant activity. Upper bounds allow unbounded degree and activities varying from vertex to vertex. The proof uses random partial revelation to bound root reconstruction, followed by an overlap argument for relaxation.
+\end{abstract}
+
+\section{Statement}
+An independent set \(I\) in a forest has probability proportional to
+\(\prod_{v\in I}\lambda_v\), where every activity \(\lambda_v\) is positive.
+In continuous time each vertex has an independent rate-one clock and resamples its occupation conditionally on the other vertices. Write \(R_n(\Lambda)\) for the supremum of the inverse positive spectral gap over forests on \(n\) vertices with activities at most \(\Lambda\). In discrete time a uniformly chosen vertex is resampled, so the relaxation time is \(n\) times the continuous-time value.
+
+\begin{theorem}\label{main}
+Set \(p=1/\sqrt5\) and \(\crit=p/(1-p)^6\).
+There are positive constants \(c,C,b,\tau_0\) such that, for \(\Lambda=\crit e^\tau\), \(|\tau|\le\tau_0\), and all sufficiently large \(n\),
+\[
+ c(1+K_n)^2e^{c\tau_+\log n}
+ \le R_n(\Lambda)\le
+ C(1+K_n)^b e^{C\tau_+\log n},
+ \qquad K_n=\min\{\log(2+n),1/\tau_-\},
+\]
+where \(\tau_+=\max(\tau,0)\), \(\tau_-=\max(-\tau,0)\) and \(1/0=\infty\).
+The lower bound is realized by a connected free-boundary tree of maximum degree six with every activity equal to \(\Lambda\).
+For every fixed \(\Lambda<\crit\), \(R_n(\Lambda)\) is bounded above and below by positive constants. For every fixed \(\Lambda>\crit\), even the restricted class in the lower bound has \(R_n\ge n^{c(\Lambda)}\) for all large \(n\).
+\end{theorem}
+
+Chen, Yang, Yin and Zhang proved linear discrete relaxation on arbitrary trees for fixed common activity below \(e^2\) \cite[Theorem 7]{chen}. Restrepo et al.\ considered regular rooted trees and demonstrated a relaxation transition with suitable boundary conditions in a large-branching regime \cite{restrepo}. Neither restriction is imposed on our upper bound, and the slow examples below have no spins fixed. Our threshold is not the infinite regular tree's Gibbs uniqueness threshold. The optimal logarithmic power at equality is not determined here.
+
+\section{The weighted row inequality}
+For a rooted tree, \(q_v\) denotes the probability of occupation at \(v\) when its parent is empty; at the root this denotes its marginal. Write \(a=p/(1+p)\) and \(\beta=2-2a\).
+The elementary message equation is
+\[
+ \frac{q_u}{1-q_u}=\lambda_u\prod_{v:\,u\to v}(1-q_v).
+\]
+If \(v/(1-v)\le\crit\prod_i(1-u_i)\) with \(u_i\in[0,1)\), then
+\begin{equation}\label{row}
+ v^{2a}\sum_i u_i^\beta\le1.
+\end{equation}
+Equality requires \(v=p\) and exactly five positive \(u_i\), all equal to \(p\).
+
+Here is a proof including the unbounded-degree issue. At fixed \(\sum_i-\log(1-u_i)\), maximize the sum over the compact simplex in the negative logarithms. At a maximum any two distinct positive values have equal derivatives, hence
+\(u_i^{\beta-1}(1-u_i)=u_j^{\beta-1}(1-u_j)\).
+If \(u_j/u_i=e^{2t}>1\), this gives
+\[
+ u_i^{-1}+u_j^{-1}=
+ 2\cosh t\,\frac{\sinh(\beta t)}{\sinh((\beta-1)t)}
+ >\frac{2\beta}{\beta-1}.
+\]
+The derivative of the logarithm of the first derivative in a simplex coordinate is \((\beta-1)/u_i-\beta\). Thus the second derivative along an exchange is positive, contrary to maximality. The positive entries are equal. For \(k\) of them set \(v_k(u)=\crit(1-u)^k/[1+\crit(1-u)^k]\). The maximum \(M_k\) of \(kv_k(u)^{2a}u^\beta\) occurs uniquely at \(u_k\) solving \(\sqrt5(1-u)=ku(1-v_k(u))\). With \(k>0\) allowed to vary, \(u_k\) decreases, and
+\[
+ \frac{d\log M_k}{d\log k}
+ =1-\beta\,\frac{-(1-u_k)\log(1-u_k)}{u_k}
+\]
+decreases as well. Substitution gives \(u_5=p\), \(M_5=1\). At \(k=4\), substituting the rational endpoints gives \(.5127<u_4<.513\) and \(v_4(u_4)<.4695\). The derivative there is positive since \(-\log(.4873)<.73\) and the fraction is less than \(.7\). Also
+\(\sqrt{M_4}\le2[av_4(u_4)+(1-a)u_4]<2(.513-.308\cdot.0435)<1\).
+At \(k=5\) the derivative is negative: the first four terms of the series for \(-\log(1-p)\) already give \(\beta\,[-(1-p)\log(1-p)/p]>1\).
+Thus the maximum over positive integers is uniquely at five.
+
+Near equality in \eqref{row} forces \(v\) arbitrarily close to \(p\), uniformly over all degrees. Indeed, the row sum is \(O(v^{2a}\log(\crit/v))\) for small \(v\). Otherwise the simplex mass is bounded. Sorting the simplex coordinates in decreasing order gives a power-sum tail \(O(k^{1-\beta})\). Extract a coordinatewise convergent subsequence and pass the constraint by Fatou's lemma. The limit has the same row sum, and equality in the infinite sequence still forces finitely many positive coordinates: otherwise two distinct positive coordinates violate the same local exchange test. To justify applying the bound to this limit, apply the finite bound to its truncations with the same \(v\). This proves the asserted rigidity.
+
+\section{An estimate for root information}\label{info}
+Let \(I_\Lambda(h)\) be the supremum of
+\(\Var(\E[X_o\mid X_{|v|=h}])/\Var(X_o)\) over rooted finite trees with activities at most \(\Lambda\). We will show, uniformly for small \(|\tau|\), that
+\begin{equation}\label{Ineq}
+ I_\Lambda(h)\le C(h^{-1}+\tau_+),\qquad
+ I_\Lambda(h)\le Ch^{-1}e^{-c\tau_-h}\quad(\tau\le0).
+\end{equation}
+The bounds remain valid with observations farther away, by the Markov property on trees. Feasible fixed occupations reduce to the same model after removing fixed sites and neighbours of occupied fixed sites.
+
+First take \(\Lambda=\crit\). Choose a layer \(S\) at depth \(m\ge3\), reveal each site independently with probability \(t\), and set \(M(t)=\Var(\E[X_o\mid\text{revelation}])/V_*\), where \(V_*=\Var(X_o)\). In each conditional component of the root, let \(\pi_u,V_u\) be the marginal and variance, and put
+\[
+ P_{uv}=\prod_{u<w\le v}q_w^2,\quad P_u=P_{ou},\quad
+ D_u=\sum_{i\ge u,\,i\in S_{\rm rem}}P_{ui}/V_i .
+\]
+Here \(S_{\rm rem}\) is the unrevealed part of \(S\) in that component. Always \(q_u\le r=\crit/(1+\crit)<1\), and
+\(V_u\ge(1-r)^2q_u\). Differentiate the finite Bernoulli polynomial in \(t\). The first derivative sums one-site improvements over unrevealed sites and divides by \(1-t\); the second sums ordered pair mixed differences and divides by \((1-t)^2\). By two-state regression, the first identity is
+\begin{equation}\label{first}
+ M'(t)=\E[V_o^2D_o]/[(1-t)V_*].
+\end{equation}
+Write \(u\) for the common ancestor where two distinct unrevealed sites \(i,j\) split, \(v=V_u\) and \(c_u=1-2\pi_u\). Let \(\theta_{ui}=\prod_{u<w\le i}(-q_w)\) and \(x=\theta_{ui}(X_i-\pi_i)/V_i\), with \(y\) defined analogously at \(j\). Under the product of the two marginal laws, \(x,y\) have mean zero. For prescribed \(X_u\), the two conditional densities are \(1+(X_u-\pi_u)x\) and \(1+(X_u-\pi_u)y\). Their unconditional joint density is \(1+vxy\). The resulting mixed gain at the root is \(V_o^2P_u\) times the product-law expectation of
+\[
+ \frac{(x+y+c_u xy)^2}{1+vxy}-x^2-y^2.
+\]
+Subtracting the mean-zero polynomial \(xy[2+2c_u(x+y)-v(x^2+y^2)]\) turns that integrand into \(x^2y^2 B_u(x,y)\), where
+\[
+ B_u(x,y)=\frac{1-6v-2vc_u(x+y)+v^2(x^2+y^2)}{1+vxy}.
+\]
+The contribution \(X_u=0\) shows the denominator is at least \((1-r)^3\): in each downward channel the conditional probabilities of either state, given \(X_u=0\), are at least \(1-r\) times their marginals. Also \(|x|,|y|\le(1-r)^{-2}r^{m-|u|-1}\). Thus \(B_u\) is uniformly bounded and differs from \(1-6V_u\) by \(O(r^{m-|u|-1})\). The total of \(\E[x^2y^2]\) over the ordered pairs splitting at \(u\) is
+\(H_u=D_u^2-\sum_{u\to v}q_v^4D_v^2\ge0\).
+
+Put \(G_u=q_u^{2a}D_u\) and \(w_u=P_u q_o^{2a}/q_u^{2a}\).
+For each internal parent above the last internal layer,
+\(G_u=\sum_{u\to v}b_{uv}G_v,\ w_v=w_u b_{uv}\), with \(b_{uv}=q_u^{2a}q_v^\beta\).
+Each row has sum at most one by \eqref{row}. At depth \(m-1\), the variance bound gives
+\(D_u\le C\sum_{u\to i}q_i\le C\log(\crit/q_u)\).
+Therefore \(G_u\) is uniformly bounded there and hence throughout the interior. Since \(\beta>1\), the same logarithmic bound on \(D_u\) follows everywhere above that layer using the recursion. In particular,
+\[
+ P_uD_u^2\le C q_o^{-2a}w_u \quad (|u|\le m-1).
+\]
+For a row deficit \(\delta_u=1-\sum b_{uv}\), the sum of \(w_u\delta_u\) over interior levels is at most one, by telescoping. Also each layer has total weight at most one. If all of the preceding \(k\) rows, including the current one, have small deficit, their messages are close to \(p\); since \(\pi_v=q_v(1-\pi_{\mathrm{par}(v)})\) contracts with ratio at most \(r\), \(\pi_u\) is then close to \(a\) for any fixed sufficiently large \(k\). As \(a(1-a)>1/6\), and away from the last fixed number of layers, \(B_u\le-\eta\) for some \(\eta>0\). The exceptions have total \(w_u\) weight \(O(1)\): they lie within a fixed number of levels of the top or bottom or within bounded distance below a row with deficit bounded away from zero. The weight below any row at a given distance is at most that row's weight.
+
+For every \(j\le m-1\), conservation gives \(\sum_{|u|=j}w_uG_u=G_o\). Cauchy--Schwarz and telescoping the \(H_u\) yield
+\[
+ \sum_{|u|<m}P_u H_u
+ \ge(1-r^2)\sum_{|u|\le m-2}P_uD_u^2
+       -\sum_{|u|=m-1}P_uD_u^2
+ \ge q_o^{-2a}(c m G_o^2-C).
+\]
+With \(Z=V_o^2q_o^{-2a}\), one has \(\E Z\le\E q_o\le V_*/(1-r)\), since \(\E q_o\) is the original root marginal. Averaging the mixed differences, using \((\E ZG_o)^2\le\E Z\,\E[ZG_o^2]\) and \eqref{first}, proves \(M'(0)\le C\) and \(M''(t)\le C-cmM'(t)^2\) for \(0\le t\le r\). An upper solution for \(M'\) is a constant times \(m^{-1/2}+(1+cm t)^{-1}\), giving
+\begin{equation}\label{log-bound}
+ M(T)\le Cm^{-1}\log(1+CmT)+CT/\sqrt m.
+\end{equation}
+
+To relate this to a full layer at depth \(h=m+j\), take \(j=\lceil h/2\rceil\). Condition on all observations except those in one branch rooted at a vertex of depth \(m\). Its prior \(\rho\) is between \((1-r)q\) and \(q\), where \(q\) is its parent-empty probability. A two-state channel with conditional densities \(f_0,f_1\) has normalized squared information
+\[
+ J(\rho)=\rho(1-\rho)\int\frac{(f_1-f_0)^2}{(1-\rho)f_0+\rho f_1}.
+\]
+Thus \(J(\rho)\le(1-r)^{-2}J(q)\le(1-r)^{-2}I_\Lambda(j)\).
+Also \(J(\rho)\le(r-\rho)/(1-\rho)\le r\), because the posterior occupation of the branch root is at most \(r\) (the root itself is not revealed). Replace the branch experiment by revealing the root with probability \(T=\min(r,(1-r)^{-2}I_\Lambda(j))\), and giving no information otherwise. The new normalized information is exactly \(T\), independent of the prior. Regression and total variance then show that the information at \(o\) cannot decrease. Replace the channels one at a time, conditioning on the other channels at each step. Now \eqref{log-bound} gives for \(y_h=h I_\Lambda(h)\) the inequality
+\[
+ y_h\le C\log(1+C y_j)+C h^{-1/2}y_j .
+\]
+Strong induction gives a uniform bound on \(y_h\), since the second multiplier is eventually at most \(1/2\) and the first term grows only logarithmically.
+
+For small \(|\tau|\), choose a uniform larger \(r<1\). Holding the child messages fixed, compare the parent to a virtual activity \(\crit\); the logarithmic derivative of the parent message is \(1-q\in[1-r,1]\). Thus the row sum is at most \(e^{2a\tau_+-2a(1-r)\tau_-}\). For \(\tau>0\) and \(h\tau\le1\), divide each row by \(e^{2a\tau}\) when charging deficits. The resulting weights are \(w_u e^{-2a\tau|u|}\) and are uniformly comparable to \(w_u\) over the layers in question. If the normalized row has small deficit, then both its virtual-row factor and its ratio-of-parent-messages factor are close to one, since both are at most one. Virtual rigidity and small \(\tau\) give the same strict sign near \(a\). The \(G_u\) bounds lose at most \(e^{2a\tau m}\), and the identities \(\sum w_uG_u=G_o\) remain exact in the original weights. This proves the same induction below height \(1/\tau\); data processing handles larger heights. For \(\tau<0\), monotonicity of the supremum in the activity cap gives \(I_\Lambda(j)\le C/j\). The stronger row sum gives \(G_o\le C e^{-c\tau_-m}\) in every conditional component, hence \(M'(t)\le C e^{-c\tau_-m}\) on \(0\le t\le r\). Integrating only up to \(T\le C/j\) proves \eqref{Ineq}.
+
+\section{From information to relaxation}
+For sets \(U,V\), let \(\rho\) denote their maximal correlation, i.e. the operator norm of conditional expectation from mean-zero \(V\)-functions to mean-zero \(U\)-functions. The two orthogonal projections give
+\begin{equation}\label{proj}
+ (1-\rho)\Var f\le \E\Var(f\mid U)+\E\Var(f\mid V).
+\end{equation}
+Indeed the addition map from the direct sum of their mean-zero ranges has squared norm at most \(1+\rho\), and its adjoint is the pair of projections. Maximal correlation tensorizes as the maximum for independent pairs, by the tensor product decomposition into constant and centered coordinates.
+
+For a height cap \(H\) let \(T_H\) be the worst continuous relaxation. A basic bound at every fixed height, without any degree or minimum-activity assumption, follows by taking \(U\) the root and \(V\) the rest. The conditional root occupancy is at most \(r\), so \(\rho^2\le r\) by the same posterior argument as above. Conditional on \(U\), the remaining components have height at most \(H-1\). Consequently \(T_0=1\) and \(T_H\le(1-\sqrt r)^{-1}\max(1,T_{H-1})\). We used the continuous Dirichlet form \(\cE(f,f)=\sum_x\E\Var(f\mid X_{\ne x})\); the projected conditional forms below use exactly its corresponding summands.
+
+Now set \(U=\{|v|\le t\}\) and \(V=\{|v|>m\}\) with \(m=\lfloor H/2\rfloor\) and \(t\) a sufficiently small constant times \(H\).
+For a \(V\)-function, reveal \(U\) layer by layer. Conditional on previous layers, the remaining branches are independent, and \eqref{Ineq} and tensorization bound the squared maximal correlation of layer \(j\) with \(V\) by \(I_\Lambda(m+1-j)\). The squared norm of the resulting martingale difference is at most this factor times the expected conditional variance of the function, which is at most its initial variance. Summing therefore bounds \(\rho^2\) by \(\sum_{j=0}^{t}I_\Lambda(m+1-j)\). At criticality, and for \(H\le1/\tau\) when \(\tau>0\), one can choose \(t\) so that this sum is at most \(1/4\). Applying \eqref{proj} and bounding the union with multiplicity two gives
+\(T_H\le4\max(T_m,T_{H-t-1})\), hence \(T_H\le C(1+H)^b\) in that range. Above it, use \(m,t\) in a fixed ratio with \(\lfloor1/\tau\rfloor\) instead of \(H\). The same recurrence then gives \(T_H\le C(1+H)^b e^{C\tau H}\).
+
+When \(\tau<0\) and \(H\tau_-\) is large, choose an integer \(s\) uniformly from \([H/3,H/2]\) and set \(l=\lceil\sqrt{H/\tau_-}\rceil\). Use \(U=\{|v|\le s\}\) and \(V=\{|v|>s+l\}\). The same martingale proof gives \(\rho^2\le\sum_{i\ge l}(C/i)e^{-c\tau_- i}\le C'e^{-c'\sqrt{H\tau_-}}\).
+The two updated regions have heights at most \(\lfloor3H/4\rfloor\) once \(H\tau_-\) exceeds a large absolute constant. When averaging \eqref{proj} in \(s\), any vertex is counted twice with probability at most \(C l/H\). Therefore
+\[
+ T_H\le \left(1+C/\sqrt{H\tau_-}\right)T_{\lfloor3H/4\rfloor}.
+\]
+The product of these factors down to \(H=O(1/\tau_-)\) is bounded, by geometric growth of \(H\) in reverse order. Applying the critical height bound at that cutoff proves \(T_H\le C(1+\min(H,1/\tau_-))^b\).
+
+Finally reduce an arbitrary \(n\)-vertex forest to logarithmic height. Choose a common \(r<1\) bounding all single-edge message coefficients in the given activity range, and set
+\[
+ L=\left\lceil\frac{\log(8n^2)}{-\log r}\right\rceil .
+\]
+Use as \(U,V\) the union of layers congruent to \(0,L\) modulo \(2L\), respectively. A difference at one fixed vertex changes any free vertex marginal at distance \(d\) by at most \(r^d\): on a tree, eliminate off-path components and multiply the two-state contraction coefficients along the unique path. If the path is interrupted by a common fixing then the change is zero. To compare two feasible boundaries on \(V\), turn occupations off then on one at a time (also feasible with any common partial \(U\) fixing). Expose \(U\) one site at a time by maximal coupling, conditioning on the agreed values, and use a union bound. The total variation contraction of the kernel from \(V\) to \(U\) is at most \(2n^2r^L\le1/4\). Its composition with the reverse kernel has second eigenvalue \(\rho^2\); the oscillation bound for this composition is no larger than \(1/4\). Removing either fixed set leaves components of height at most \(2L\). Thus \eqref{proj} gives \(R_n(\Lambda)\le4T_{2L}\), proving the upper bound in Theorem~\ref{main}. For fixed smaller activities, inclusion of classes gives the asserted upper bound, and testing a single nonconstant coordinate gives \(R_n\ge1\).
+
+\section{Free-boundary examples}
+Let \(q/(1-q)^6=\Lambda\) and \(s=5q^2\). At criticality \(s=1\), and near it \(\log s\) has the sign of \(\tau\) and magnitude comparable to \(|\tau|\), since its \(\tau\)-derivative is \(2(1-q)/(1+5q)\). On the complete five-branching tree of height \(h\), initially give the leaves the activity \(q/(1-q)\) and all other vertices activity \(\Lambda\). Each parent-empty occupation probability equals \(q\). For this computation take the root marginal to be \(q/(1+q)\), so the law is the stationary two-state broadcast with edge eigenvalue \(-q\). The root-marginal adjustment affects the density by a fixed bounded factor, with a bounded inverse. Set \(Z_v\) equal to the standardized spin and \(S_j=(-1)^j5^{-j/2}\sum_{|v|=j} Z_v\). Then \(S_0\) and \(S_j-\sqrt s\,S_{j-1}\) for \(j\ge1\) are orthogonal; their variances are \(1\) and \(1-q^2\), respectively, by conditional independence within layers. For \(\sum_j b_jS_j\), the Dirichlet form is at most \(C\sum_jb_j^2\), from the squared change of the statistic at each site. With \(k=\min(h,\lfloor1/\tau_-\rfloor)\) for \(\tau<0\), use \(\sum_{j=0}^kS_j\). Its innovation coefficients are at least \(c(k-i+1)\) at layer \(i\), so its variance is at least \(c(k+1)^3\). At \(\tau\ge0\) take \(k=h\); for \(i\le h/4\) the last quarter of the terms give a coefficient at least \(ch s^{h/4}\), yielding a relaxation lower bound of \(c h^2 s^{h/2}\).
+
+To remove the special leaf activities, write \(x=q/(1-q)\). A single vertex of activity \(\Lambda\) has root odds \(\Lambda>x\), and the centre of a five-leaf star has odds \(\Lambda/(1+\Lambda)^5<x\), since \(x=\Lambda/(1+x)^5\). If two rooted gadgets bracket \(x\), use five children of these two types, replacing one child at a time. The resulting parent odds again have adjacent values bracketing \(x\), and their logarithmic width is multiplied by at most a fixed factor in \((0,1)\), since the derivative of \(\log(1+R)\) with respect to \(\log R\) is at most \(\Lambda/(1+\Lambda)\). Iterating \(O(h)\) times makes the error in each leaf log-odds at most \(5^{-2h}\), with only \(\exp(O(h))\) vertices and degree at most six. Identify each target leaf with a gadget root. After eliminating the gadgets the density on the original tree is comparable above and below to the ideal law, because the sum of log-odds errors is at most \(5^{-h}\). Changes at noncore sites do not affect the trial function, and the same squared-change bound applies to core sites. Thus the relaxation lower bound survives. Choose \(h=\lfloor c_0\log n\rfloor\) with \(c_0\) sufficiently small and attach a path at the core root to fill out exactly \(n\) vertices. This only changes the core law by a bounded density factor and preserves the degree limit. It yields the lower bound in Theorem~\ref{main}. For fixed \(\Lambda>\crit\) outside the small neighbourhood, the same construction (with constants depending on \(\Lambda\)) has \(s>1\) and gives a genuine polynomial slowdown.
+
+\begin{thebibliography}{9}
+\bibitem{chen} X. Chen, X. Yang, Y. Yin, and X. Zhang,
+\emph{Spectral independence beyond total influence on trees and related graphs},
+arXiv:2404.04668; Proc.\ ACM--SIAM Symposium on Discrete Algorithms, 2025.
+\bibitem{restrepo} R. Restrepo, D. \v{S}tefankovi\v{c}, J. C. Vera, E. Vigoda, and L. Yang,
+\emph{Phase transition for Glauber dynamics for independent sets on regular trees},
+SIAM Journal on Discrete Mathematics 28 (2014); arXiv:1007.2255.
+\end{thebibliography}
+\par\medskip
+\noindent AI assistance was used.
+\end{document}
+

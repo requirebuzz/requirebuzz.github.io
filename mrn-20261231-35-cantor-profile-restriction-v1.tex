@@ -1,0 +1,428 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}\newcommand{\E}{\mathbb E}
+\title{Frequency-profile restriction for Cantor measures\\and common-alphabet uncertainty bounds}
+\author{requirebuzz}\date{}
+\begin{document}\sloppy\maketitle
+\begin{abstract}
+For a fixed-grid random Cantor measure we bound restrictions of
+exponential sums by the spatial counting profile of their frequencies,
+with no frequency cutoff and uniformity over profiles chosen after the
+tree. This gives Bessel and separated Riesz systems below the dimension
+threshold, a critical Bessel obstruction in the constant-branching
+model, and a logarithmic-loss Fourier uncertainty estimate.
+There is an explicit deterministic selection procedure. Separately,
+one random alphabet shared by all parents, either fixed or refreshed
+independently by generation, gives a near-optimal continuous
+self-uncertainty exponent for large base.
+\end{abstract}
+\section{Uniform integer frequency profiles}
+Fix integers $M\ge2,d\ge1$ and a deterministic sequence
+$1\le a_j\le M^d$. At each parent on level $j-1$ choose uniformly
+$a_j$ distinct children independently across parents and past choices.
+Let $P_j=\prod_{i\le j}a_i$, $P_0=1$, and let $\mu_j$ be normalized
+Lebesgue measure on the surviving level-$j$ cubes. Equivalently each
+branch gets equal mass at a given depth. These measures converge
+weakly to a probability measure $\mu$, by the uniform modulus of
+continuity of each continuous test on the common prefixes.
+
+Write $e(u)=e^{2\pi i u}$ and $F_c(x)=\sum_{\xi\in\Z^d}c_\xi e(\xi\cdot x)$.
+A profile consists of nondecreasing integers $m_i$, $1\le m_i\le M^{id}$,
+such that each standard half-open $M$-adic box of side $M^i$ contains
+at most $m_i$ frequencies in the support of $c$.
+\begin{thm}\label{a}
+On one probability-one event, for all profiles, finite coefficient
+supports of that profile, and $J\ge0$,
+\[
+ \|F_c\|_{L^2(\mu_J)}
+ \le\left(1+C_\omega\sum_{j=1}^J(1+j)^{d+3}
+                    \sqrt{m_j/P_j}\right)\|c\|_2 .
+\]
+The same holds for $\mu$ with the infinite sum.
+There is also a deterministic algorithm selecting the children at every
+stage to satisfy these inequalities with one constant depending on
+$M,d$. No efficiency of this algorithm is asserted.
+\end{thm}
+\subsection*{A finite random form.}
+Fix $j$, $B=M^j$, $R=\{0,\ldots,B-1\}^d$ and $D_0=B^d$.
+Write $U$ for the union of allowed residue-support unit balls on $R$.
+Let $Z_i$ be the supremum of $\int |F_c|^2d\mu_i$ over all allowed
+finite supports of unit coefficients for the given profile. It is finite
+at finite levels by the density bound. Let $l/B$ be a child's left
+endpoint, with $w_l$ its indicator of selection minus $a_j/M^d$
+on surviving parents and zero otherwise. Consider the random form
+\[
+ T(u,v)=P_j^{-1}\sum_l w_lF_u(l/B)\overline{F_v(l/B)} .
+\]
+For $u\in U$ one has $\sum_{l:\,\mathrm{parent\ survives}}
+|F_u(l/B)|^2\le C_{M,d}P_j Z_{j-1}$. Indeed reproduce a polynomial
+on $R$ with a smooth Fourier cutoff at $O(B)$; by Cauchy--Schwarz
+the sampled square is at most its convolution with a positive
+periodized kernel bounded by $CB^d(1+B|x|)^{-2d-2}$ before periodization.
+Moving the sample within its child cell changes this upper kernel by
+a bounded factor. Integrate in each cell and sum on the surviving
+parents. Translations of the input merely change coefficient phases,
+so the parent integral is bounded by $Z_{j-1}$. In tail
+probability estimates one can first use the finite analogue of
+$Z_{j-1}$ over $U$ only.
+
+For $\|u\|_*=\max_l|F_u(l/B)|$ the increments of $T$ on $U^2$ are
+conditionally sub-Gaussian on scale
+$C\sqrt{Z_{j-1}/P_j}(\|u-u'\|_*+\|v-v'\|_*)$.
+Apply Hoeffding to independent parent blocks (each block has
+at most $M^d$ bounded summands), separate real and imaginary parts,
+and use the square-sum estimate on the unchanged factor of each
+difference. If $m=m_j$, for radii $r\le\sqrt m$,
+\[
+ \log N_U(r)\le C\min\{m\log(CD_0\sqrt m/r),
+                             mr^{-2}\log^2(2D_0)\}.
+\]
+For the first bound enumerate supports and Euclidean nets.
+For the second, express $u$ of $\ell^1$ norm at most $\sqrt m$
+as the expectation of a signed real or imaginary coordinate vector
+scaled by $\sqrt{2m}$, or zero. Averaging
+$O(mr^{-2}\log(2D_0))$ copies gives a possible sample mean within
+$r/2$ at all grid points, by Hoeffding and a union bound.
+Count such means and make the net internal by doubling the radius.
+
+Link internal dyadic nets of radii $2^{-h}\sqrt m$ in $U^2$.
+At each stage use the increment bound and union bound with
+threshold multiplier $C\sqrt{\log N_U(2^{-h}\sqrt m)+(j+1)^2+h}$.
+Summing the increments for radii at least one with the second
+entropy bound costs $O((1+j)^2\sqrt m)$, and at smaller radii
+the first bound gives the same or less by geometric summation.
+There are $\exp(O_{M,d}(j^2))$ truncated profiles. Increasing the
+threshold constant makes their failure probabilities summable,
+independently of past choices. Absorb finitely many failures into
+a random constant to obtain
+\begin{equation}\label{finite}
+ \sup_{u,v\in U}|T(u,v)|
+   \le C_\omega(1+j)^2\sqrt{m_j Z_{j-1}/P_j}.
+\end{equation}
+
+\subsection*{Convexification and the infinite blocks.}
+For vectors on $R$ put
+\[
+ \|u\|_E^2=\sum_{i=0}^j m_i^{-1}\!\!
+        \sum_{Q:\,\mathrm{side}(Q)=M^i}
+                  \left(\sum_{r\in Q}|u_r|\right)^2 .
+\]
+Allowed vectors have $\|u\|_E\le\sqrt{j+1}\|u\|_2$.
+Conversely define selection lengths
+$p_r=\min_{Q\ni r}m_{i(Q)}|u_r|/\sum_{s\in Q}|u_s|$ for nonzero
+entries, zero otherwise. Each length is at most one and each
+subtree has total length at most its size constraint.
+List them consecutively in depth-first order and select intervals
+hit by $V+\Z$ for uniform $V\in[0,1)$. Every subtree is contiguous
+and a half-open interval of length at most integer $m_i$ meets
+at most $m_i$ points. With weight $u_r/p_r$ on selected entries
+the expectation is $u$, and its expected squared Euclidean norm
+is $\sum |u_r|^2/p_r\le\|u\|_E^2$ by bounding a maximum by
+the sum over ancestor levels. Thus \eqref{finite} extends bilinearly
+with factors $\|u\|_E\|v\|_E$ by independent randomizations.
+
+Now write $\xi=Bk+r$ and $c_k=(c_{Bk+r})_{r\in R}$.
+With $G(z)=\sum_kc_ke(k\cdot z)$ and diagonal
+$D(z)_{rr}=e(r\cdot z/B)$, changing variables $x=(l+z)/B$ gives
+the exact identity
+\begin{equation}\label{block}
+ \int |F_c|^2\,d(\mu_j-\mu_{j-1})
+         =\int_{[0,1]^d}T(D(z)G(z),D(z)G(z))\,dz.
+\end{equation}
+The Taylor diagonals have $E$-norm bounded by
+$(2\pi)^{|\alpha|}/\alpha!$. The Fourier multiplier
+$z^{\alpha+\beta}$ has convolution norm at most
+$C_d(1+|\alpha+\beta|)^d\log^d(2D_0)$ on $\ell^2(\Z^d;E)$.
+Here are details of the finite-dimensional factor. For a positive
+integer power $z^n$, integrate twice by parts on $[0,1]$:
+nonzero coefficients are $-1/(2\pi i h)+O(n/h^2)$.
+The summable part and the zeroth coefficient are immediate.
+The discrete Hilbert transform with kernel $1/h$ has
+$\ell^2(\Z;\ell^1_b)$ bound $C\log(2b)$.
+Indeed its scalar $\ell^2$ bound follows from the sawtooth multiplier;
+its scalar weak $(1,1)$ bound is given by a dyadic decomposition
+and the summable kernel difference off triple bad intervals.
+Distribution integration and duality give scalar $\ell^q$ bound
+$Cq$ for $q\ge4$, hence the same bound for outer $\ell^q$ with
+inner $\ell^q_b$ by Fubini. Normalize by $Cq$.
+The dyadic decomposition on vector norms gives weak $(1,1)$
+uniformly in $q$: the good part has norm at most $2\lambda$ and
+the bad averages cancel off the triple intervals by the same kernel
+difference. Testing the good part at $4\lambda$ absorbs its
+$q$-power. To get the outer $\ell^2$ bound use weak $(1,1)$
+on the portion with input norm $>\lambda$ and the strong $q$ bound
+on the rest, at output level $2\lambda$, and integrate distributions.
+The latter coefficient is $O(1/(q-2))$, so the bound is uniform.
+By duality choose inner $\ell^{q'}_b$, then
+$q=\max(4,\log(2b))$ makes that norm uniformly comparable to
+$\ell^1_b$, giving the claimed loss before normalization.
+The space $E$ embeds isometrically in a weighted $\ell^2$ sum of
+such $\ell^1$ blocks, and the convolution acts diagonally on
+those blocks. Apply the estimate one coordinate at a time.
+
+Expand both diagonals in \eqref{block}, move the convolution to one
+side after expanding, and use Cauchy--Schwarz in the block index.
+The factorials give absolute summability. Thus the absolute integral
+is bounded by the right side of \eqref{finite} times
+$C(1+j)^d\sum_k\|c_k\|_E^2$. Each block inherits the side-$M^i$
+counts since $Bk$ is aligned with every grid at $i\le j$.
+Therefore
+$Z_j\le Z_{j-1}+C_\omega(1+j)^{d+3}
+        \sqrt{m_j/P_j}\sqrt{Z_{j-1}}$.
+Take square roots, telescope from $Z_0=1$, and use weak convergence.
+For deterministic selection, the conditional finite proof ensures
+at every stage an admissible placement with uniformly bounded
+maximum of the normalized right sides of \eqref{finite}, simultaneously
+for its finite profiles. Enumerate all placements and all support pairs
+in $R$. Their objective values are norms of finite matrices, and
+the finite parent bounds are maximal Gram eigenvalues of integrals of
+exponentials on rational boxes. These quantities can be approximated
+with certified absolute error $1/4$ (denominators are bounded below
+for fixed stage). Minimize the approximated normalized worst bound,
+breaking ties lexicographically. This stays within $1/2$ of the
+true minimum at every stage and gives the same conclusion.
+
+\section{Consequences and the critical counting obstruction}
+Suppose $P_j\asymp M^{js}$, $0<s<d$. The branch masses and the
+bounded number of intersecting grid cubes at each scale give
+$s$-Ahlfors regularity. For the lower bound take a deep enough
+prefix containing the point whose cube diameter is at most the
+test radius. Any real $s$ is achieved by taking full branching
+when $\lfloor js/d\rfloor$ increases and a single child otherwise.
+
+Frequency sets with $\#(\Lambda\cap Q)\le C\ell(Q)^t$ for
+$\ell(Q)\ge1$ and $t<s$ give Bessel systems. Moreover for fixed
+$C,t$ and sufficiently large minimum separation they give Riesz
+systems with bounds arbitrarily close to one. First choose a
+finite level making the tail of the absolute increments in
+\eqref{block} uniformly small, using the already bounded $Z_i$.
+At that level bracket the step density by smooth nonnegative
+minorants and majorants whose integrals are within the desired
+amount of one. Their Fourier transforms decay rapidly, and the
+off-diagonal row sums tend uniformly to zero with separation by
+Euclidean packing. The order of these choices matters. This
+strengthens an existence-only interpretation of Riesz frequency
+sets such as those in \cite[Theorem 5.8]{DEL}, not the construction of a complete Fourier frame.
+For $n$ arbitrary frequency points the profile
+$m_j\le\min(M^{jd},n)$ gives restriction bound
+$C_\omega(\log(2n))^{d+3}n^{(1-s/d)/2}$.
+Duality on $n$ largest coefficients and translation of the
+frequency grid by modulation yield Fourier extension
+$L^2(\mu)\to L^p(\R^d)$ for $p>2d/s$ by summing $p$-th powers.
+The supercritical range occurs in earlier work \cite[Theorem 2]{LW}; here it is a consequence of the uniform counting estimate. Below this range a normalized function on one shrinking
+spatial ball violates the estimate.
+
+For constant $1<A<M^d$, the endpoint counting exponent $s$ does
+not ensure Bessel-family membership. Repeat a deterministic
+$A$-digit alphabet and call its measure $\lambda$.
+Some $v\in\Z^d\setminus\{0\}$ has $\widehat\lambda(v)\ne0$ since
+its periodization is singular, and
+$\widehat\lambda(M^jv)=\widehat\lambda(v)$.
+A repeated depth-$L$ alphabet occurs almost surely at arbitrarily
+deep surviving branches, for each $L$, by conditionally independent
+trials numbering $A^h$ at depth $h$.
+In a chosen branch of side $r=M^{-h}$ the normalized rescaled measure
+matches the model to Fourier error $O(|\xi|M^{-L})$ by
+prefix coupling. Thus for a suitable unit-$L^2(\mu)$ test supported
+on the branch (use the branch density divided by $r^{s/2}$),
+$|\widehat{f\mu}|\ge c r^{s/2}$ on disjoint balls of radius $c/r$
+centered at $r^{-1}M^jv$ for $0\le j\le L/2$.
+Inside each ball pack $\gtrsim r^{-s}$ integers satisfying a uniform
+$s$-count bound: scale a compact $s$-regular set and take a
+fixed-large-separation net then round. Small boxes meet boundedly many
+balls; for $R\ge1/r$ a box meets at most $C(1+\log(2+Rr))$
+of the geometrically separated balls. Thus the finite chosen set
+satisfies the same $s$-count bound uniformly, but has squared sampling
+norm at least $cL$. Place the finite groups successively far apart by
+integer translations, with each gap at least the $1/s$ power of the
+total earlier point count. A box meeting several groups pays for
+all but its last group from that gap. Each unit test can be modulated
+to its translated group. This builds a single $s$-count set that is
+not Bessel almost surely.
+
+\section{Real frequency measures and thickened uncertainty}
+Let $\sigma$ be a finite positive frequency measure and let $H_i$
+be the supremum of its mass on boxes of side $M^i$.
+Partition by unit boxes and expand $e(x\cdot z)$ at $\xi=k+z$ in
+a Taylor series. On the layer of unit boxes of masses in
+$(2^{-\ell-1}H_0,2^{-\ell}H_0]$ the integer coefficient vector
+has norm at most $(2^{-\ell}H_0)^{1/2}\|f\|_{L^2(\sigma)}$
+by Cauchy--Schwarz, and its counting profile obeys
+$m_j\le\min(M^{jd},2^{\ell+1}H_j/H_0)$, taking integer floors,
+and restricting to nonempty layers. Summing the layer estimates
+costs an additional $O(1+j)$ at level $j$: use the second bound
+until $\ell=jd+1$ and geometric summation with the first thereafter.
+The Taylor series is absolutely summable. Consequently, for
+$\nu=\mu_J$ (or $\mu$ and $J=\infty$),
+\[
+ \left\|\int e(x\cdot\xi)f(\xi)d\sigma(\xi)\right\|_{L^2(\nu)}
+  \le C_\omega\left(\sqrt{H_0}
+       +\sum_{j=1}^J (1+j)^{d+4}\sqrt{H_j/P_j}\right)
+                 \|f\|_{L^2(\sigma)}.
+\]
+Approximation by finite sums or truncated frequency regions justifies
+the estimate for arbitrary $f\in L^2(\sigma)$. The zero-measure
+case is automatic.
+
+For $Y$ an arbitrary $t$-regular compact partner in the unit box,
+use $\sigma$ Lebesgue on $h^{-1}Y(h)$, where $Y(h)$ is the
+$h$-neighborhood. Packing gives $H_j\lesssim M^{jt}$ for
+$M^j\lesssim h^{-1}$. Choose $M^J\le h^{-1}<M^{J+1}$.
+The neighborhood of the random support is covered by a uniformly
+bounded number of translates of its level-$J$ cubes, and a
+translation is absorbed by input modulation. Return to Lebesgue
+on those cubes using $\sqrt{P_J/M^{Jd}}$. After unitary scaling
+of the input the semiclassical Fourier operator consequently has
+norm at most $C_\omega(\log(2/h))^{d+5} h^{(d-\max(s,t))/2}$.
+There is no log loss when $t<s$, and power $d+4$ of the log
+suffices when $t>s$ by terminal-scale domination.
+A concentrated input on one $ch$-ball gives the reverse power
+bound; exchange sides to obtain the optimal obstruction.
+This is a claim about the power and an explicit upper loss, not
+a uniform bound without the log in the equal-dimension case.
+For regular probability $\sigma$ on $Y$ dilated by $N$, similarly
+$H_j\lesssim\min(1,(M^j/N)^t)$ and split the infinite sum
+at $M^J\asymp N$ to get the norm
+$O_\omega((1+\log N)^{d+5}N^{-\min(s,t)/2})$ for the kernel
+$e(Nx\cdot y)$ between the two probability spaces.
+
+Smith \cite[Theorems~1.2--1.3]{Smith} established the optimal continuous power in the linear phase with constant-branching recursive Cantor partners of the same dimension and base, as well as for a node-wise random self-pair. That overlap is not counted as a new result here. The independent scope here concerns frequency profiles, general regular partners and different common-alphabet ensembles.
+
+\section{Two common-alphabet models in one dimension}
+For $1<A<M$, let $X$ be the Cantor support obtained by choosing
+one uniform $A$-element alphabet for use at every parent and
+generation, or by choosing one such alphabet independently per
+generation for use at all parents of that generation. These are
+the common and levelwise common models in \cite[Section 1.1]{HS}.
+Put $s=\log_M A$. In the common model, with probability
+$1-O_D(M^{-D})$, and in the independent levelwise model, almost
+surely at fixed $M$, the continuous self-FUP exponent is at least
+\[
+       (1-s)/2-O_D(\log\log(3M)/\log M).
+\]
+The constant may depend on the realization and $M$. When the
+right side is nonpositive the statement is automatic. The
+assertion concerns all real scales and is an asymptotic in the
+base, not fixed-base optimality. The discrete common-alphabet
+estimate of \cite{EH} and the parent-independent estimate of
+\cite{HS} do not give this statement.
+
+\subsection*{One-scale sparse columns.}
+With probability $1-O_D(M^{-D})$ a uniform row alphabet $U$
+obeys, simultaneously for all column sets $V$ of size
+$\le C_D A\log(2M)$,
+\begin{equation}\label{one}
+        \|(e(ab/M))_{a\in U,b\in V}\|
+                   \le C'_D\sqrt A\,\log^3(2M).
+\end{equation}
+First sample rows by independent Bernoulli variables of mean $A/M$.
+Let $m=\min(M,\lceil C_D A\log(2M)\rceil)$, $R^2$ the supremum
+of the sampled squared norm on $m$-sparse unit vectors, and $Z$
+the supremum of its absolute deviation from $A\|u\|_2^2$.
+Symmetrization with an independent copy and Rademacher signs
+bounds $\|Z\|_q$ by twice the norm of the signed supremum.
+Conditioning on rows, signed increments have scale at most
+$2R\|u-v\|_*$ by Cauchy--Schwarz. The finite entropy calculation
+above, now with base complexity $\log(2M)$, gives tail bound
+$CR\sqrt m(\log^2(2M)+z)$ with conditional failure at most
+$2e^{-z^2}$. Integrating moments and $R^2\le A+Z$ give
+\[
+ \|Z\|_q\le C\sqrt m(\log^2(2M)+\sqrt q)\sqrt{A+\|Z\|_q}.
+\]
+Thus $R$ has $L^{2q}$ norm bounded by
+$\sqrt A+C\sqrt m(\log^2(2M)+\sqrt q)$.
+Take $q=(D+4)\log(2M)$ and Markov. Conditioning on exactly
+$A$ rows costs at most a factor $M+1$, since the mean is an integer
+mode of this binomial distribution. A Chernoff bound and union
+over the $O(M^2)$ contiguous digit intervals $J$ likewise give
+$\#(U\cap J)\le C_D(A|J|/M+\log(2M))$ on the same good event.
+
+\subsection*{Continuous propagation.}
+Write $\lambda=cM^k$, $1\le c<M$, and use the level-$k$
+normalized interval measure $\mu_k$ on both sides.
+At stage $j$, use an output cylinder $X$ of width $R_j=M^{-j}$
+and an input grid cell $Y$ of width $L_j=M^j/\lambda$.
+With left endpoints $x_X,y_Y$, let
+\[
+ F_{X,Y}(t)=\int_Y e\!\left(\lambda(x_X+R_jt)(y-y_Y)\right)
+                f(y)d\mu_k(y),\qquad
+ \|F\|_*=\sum_{n\ge0}3^n|[t^n]F| .
+\]
+At the next stage $X_a$ are the children of $X$, and the previous
+$Y_b$ assemble to make the larger $Y$. Using the new $Y$ width
+$L_j$ and old $X$ width $R_{j-1}$ gives the exact relation
+\[
+ F_{X_a,Y}(t)=\sum_b e(\lambda x_X bL_j/M)e(ab/M)e(tb/M)
+                        F_{X,Y_b}((a+t)/M).
+\]
+Terms from empty input cells vanish. If $E=(e(ab/M))$ is the matrix
+of these row and column indices, then
+\[
+ \left(\sum_a\|F_{X_a,Y}\|_*^2\right)^{1/2}
+       \le C\|E\|\left(\sum_b\|F_{X,Y_b}\|_*^2\right)^{1/2}.
+\]
+Expand $(a+t)^n/M^n$ by the binomial theorem and the last exponential
+by its Taylor series. At fixed coefficient the extra row or column
+diagonals after normalizing powers have modulus at most one.
+The weighted coefficient sum of the exponential is at most $e^{6\pi}$;
+degree $n$ from the old series costs $(1+3/M)^n$, which is at most
+$3^n(5/6)^n$. Bound the corresponding coefficient vectors by
+$3^{-n}$ times the last norm and sum the geometric series.
+Taking squared sums over the independent coarse cell labels finishes
+one step without dependence on their counts.
+
+At step $j$ put $\ell=k-j$. A new input cell $Y$ of width
+$M^{-\ell}/c$ meets at most two level-$\ell$ cells and
+$O_D(A/c+\log(2M))$ of their children if the level-$\ell+1$
+alphabet has the interval-count bound. Inside each such child there
+are $O(\min(A,c))$ possible nonempty $Y_b$: use either the ratio
+of lengths or count its $A$ descendants at the next depth, each
+meeting a bounded number of cells. The first step $j=1$ may not
+have that next depth and is paid for by the trivial $\|E\|\le M$.
+At other good steps the column count is $O_D(A\log(2M))$,
+so \eqref{one} applies, regardless of any correlation between
+the output row and input alphabets.
+
+At stage zero each input cell has mass at most $2A^{-k}$,
+and the Taylor sum has bounded arguments. Thus the initial
+squared-sum norm costs $O(A^{-k/2})\|f\|_2$.
+At the end multiply by $A^{-k/2}$ for output-cube mass and sum
+over at most $M+1$ input cells by Cauchy--Schwarz.
+The resulting two-measure operator norm is at most
+\[
+ C\sqrt{M+1}\, A^{-k}\prod_{j=1}^k C\max\|E_j\|.
+\]
+In the fixed model all but the first step are good on the good
+alphabet event. In the levelwise model, the fraction of bad
+steps is at most twice the empirical fraction of bad
+alphabets plus $1/k$, because the conditions at step $j$ use
+levels $j$ and $k-j+1$. The strong law bounds its asymptotic value
+by $O_D(M^{-D})$ (one may increase the exponent in the good event).
+Each bad step costs at most $CM$. Replacing each measure by
+Lebesgue measure on its union of depth-$k$ cylinders and multiplying
+the kernel by $\sqrt\lambda$ gives the claimed exponent.
+Finally the $1/\lambda$-neighborhoods are controlled by bounded
+numbers of grid translates of these cylinders. Translate each
+side independently and absorb the resulting separable phases in
+unitary modulations. This verifies the same bound at real scales.
+\begin{thebibliography}{9}
+\bibitem{HS} X. Han and P. Salekani, \emph{Fractal uncertainty principle
+for random Cantor sets}, \href{https://arxiv.org/abs/2404.15434v2}{arXiv:2404.15434v2}.
+\bibitem{EH} S. Eswarathasan and X. Han, \emph{Fractal uncertainty
+principle for discrete Cantor sets with random alphabets},
+\href{https://arxiv.org/abs/2107.08276}{arXiv:2107.08276}.
+\bibitem{LW} I. \L aba and H. Wang, \emph{Decoupling and near-optimal
+restriction estimates for Cantor sets},
+\href{https://arxiv.org/abs/1607.08302}{arXiv:1607.08302}.
+\bibitem{DEL} D. Dutkay, Z. Emami and C.-K. Lai, \emph{Existence and
+exactness of exponential Riesz sequences and frames for fractal
+measures}, \href{https://arxiv.org/abs/1809.06541}{arXiv:1809.06541}.
+\bibitem{Smith} A. Smith, \emph{Maximal Continuous Fractal Uncertainty for Independent Random Recursive Cantor Pairs}, \href{https://zenodo.org/records/22008393}{Zenodo, version 4 (2026)}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

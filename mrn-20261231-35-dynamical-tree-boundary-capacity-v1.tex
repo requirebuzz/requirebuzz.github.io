@@ -1,0 +1,409 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf1}
+\title{Capacity of survival boundaries in dynamical tree percolation}
+\author{requirebuzz}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+For spherically symmetric trees with uniform ellipticity and locally comparable
+polynomial expected level sizes, we identify the hitting capacity of the
+non-refresh boundary of the root survival set, including simultaneous hits
+for independent copies. This gives an exact test for boundary times with a
+prescribed finite number of infinite rays. It also identifies the logarithmic
+threshold for local finiteness of the connected components of the survival set.
+\end{abstract}
+\section{Setting and results}
+At depth \(i\) every vertex has \(d_i\) children, and edges to depth \(i+1\)
+have opening probability \(p_{i+1}\in[\delta,1-\delta]\). Independently
+for each edge a rate-one Poisson clock resamples its state under the two-sided
+stationary law. Include both endpoints of open spells; almost surely no two
+clocks coincide. Let \(Z_v\) be the times when an infinite open descending
+ray starts at \(v\), and let \(B_v=\partial Z_v\setminus\mathcal C\)
+where \(\mathcal C\) is the union of all refresh times. The finite-depth
+connection sets are closed, so \(Z_v\) is closed by local finiteness.
+Write \(w_0=1,\ w_{i+1}=d_ip_{i+1}w_i\). Assume that for \(k\ge i\ge0\)
+\[
+ c\left(\frac{k+1}{i+1}\right)^{1+\varepsilon}
+ \le\frac{w_k}{w_i}
+ \le C\left(\frac{k+1}{i+1}\right)^A,
+ \qquad \varepsilon>0,\quad A<\infty.
+ \tag{1}
+\]
+With \(L_i=w_i/(i+1)^2\), put
+\(K(r)=w_{\lceil1/r\rceil}/(\lceil1/r\rceil+1)\) for \(0<r\le1\)
+and \(K(0)=+\infty\). Write \(B^{(m)}\) for the intersection of
+the root boundaries of \(m\) independent copies.
+\begin{theorem}
+For each nonempty compact \(E\subset[0,1]\),
+\[
+ \PP(B^{(m)}\cap E\ne\varnothing)\asymp
+ \left[\inf_{\pi\in\mathcal P(E)}
+   \iint K(|t-u|)^m\,d\pi(t)\,d\pi(u)\right]^{-1}.
+ \tag{2}
+\]
+There is a non-refresh root boundary time with exactly \(m\) infinite rays
+in \([0,1]\) with positive probability if and only if
+\[
+ \sum_{j\ge0}2^{-j}\left(\frac{w_{2^j}}{2^j}\right)^m<\infty.
+ \tag{3}
+\]
+For \(m=1\), divergence implies almost surely only finitely many
+components of \(Z_{\rm root}\) in any bounded closed interval; convergence
+gives infinitely many components with positive probability in \([0,1]\).
+\end{theorem}
+Constants may depend on (1), ellipticity and \(m\). Hitting events are
+taken in the completed probability space: the trajectory-time conditions
+are Borel, so their projections are universally measurable.
+Ordinary dynamical percolation capacity concerns survival itself, not
+the boundary \cite{hps,kho}. Peres--Schramm--Steif
+\cite[Theorems 1.3 and 5.2, Question 1]{pss} established component
+results in separated growth regimes. Their criteria already give the
+finite conclusion for \(w_n\asymp n^2(\log n)^\beta\) when \(\beta>1\)
+and the infinite conclusion when \(\beta<-1\).
+D'Ambrosio \cite[Section 3]{da} proved finiteness for \(w_n\asymp n^2\)
+and obtained a short-time robustness estimate there. We do not
+count those cases as new. The capacity comparison and multiplicity
+test, and finiteness for the remaining logarithmic exponents
+\(-1\le\beta\le1\), are the contributions here.
+
+\section{Static derivative and short intervals}
+The degrees are bounded by the one-step upper bound in (1).
+Every sufficiently long interval has a positive fraction of branching
+levels: the product of degrees over \(\ell\) steps is
+at least \(c(1-\delta)^{-\ell}\). At depth \(i\) let \(q_i\)
+be the static survival probability, with recursion
+\(q_i=f_i(q_{i+1})\), \(f_i(x)=1-(1-p_{i+1}x)^{d_i}\).
+For \(0<x\le1\), \(1/f_i(x)-1/(d_ip_{i+1}x)\) is bounded above and
+below by positive constants at branching levels, and vanishes otherwise.
+Backward iteration from depth \(k\) with value \(x\) thus gives reciprocal
+\[
+ \frac{w_i}{w_kx}
+   +\Theta\left(\sum_{\substack{i\le h<k\\d_h\ge2}}w_i/w_h\right).
+\]
+Using (1) and the branching fraction gives \(q_i\asymp(i+1)^{-1}\),
+and the same estimate for reaching depth \(2i\) from depth \(i\ge1\).
+The first-order terms in \(x\) agree in the derivative identity
+\[
+ f_i'(x)= (d_ip_{i+1})^{-1}\bigl(f_i(x)/x\bigr)^2\exp(O(x^2)).
+\]
+The remainder is uniform by bounded degree and ellipticity.
+Consequently, defining \(D_{i,k}=\prod_{h=i}^{k-1}f_h'(q_{h+1})\),
+\[
+ D_{i,k}\asymp L_i/L_k,\qquad
+ \sum_{i=0}^{k}D_{i,k}\le C'(k+1).
+ \tag{4}
+\]
+The sum follows from \(L_i/L_k\le C'[(k+1)/(i+1)]^{1-\varepsilon}\).
+
+There are \(a,c'>0\) such that at any depth \(k\ge1\) a single
+vertex survives throughout an interval of length \(a/k\) with
+probability at least \(c'/k\); the ray can depend on time. Start instead
+with \(Hk\) vertices. At stage \(h\), with \(\ell=2^hk\), divide the
+time interval into \(2^h\) cells; from every available vertex at depth
+\(\ell\) use edges open throughout the current cell to reach \(2\ell\).
+Available vertices in the previous cell are inherited by both children
+of that cell. For one vertex the mean number reached is at least
+\(e^{-a}w_{2\ell}/w_{\ell}\), since an edge stays open with probability
+\(p\exp[-(1-p)a/\ell]\). Its second moment is \(O(\ell)\): the static
+normalized population has conditional variance increments of expected
+size \(O(w_\ell/w_i)\), and all intermediate ratios are bounded on
+\([\ell,2\ell]\). Choose \(2^{-\varepsilon}<\rho<e^{-a}\).
+For \(N\) independent starting vertices the probability of fewer than
+\(\rho Nw_{2\ell}/w_\ell\) descendants is at most \(\exp(-c'N/\ell)\),
+using \(e^{-x}\le1-x+x^2/2\) with parameter \(c''/\ell\).
+After previous successes \(N/\ell\ge c'H(2^\varepsilon\rho)^h\).
+A union bound over all cells and stages is less than \(1/2\) for large
+\(H\); no independence across cells is needed. All-time access to
+arbitrary depths implies all-time survival. Finally a single vertex at
+depth \(n\) reaches \(D n\) on an interval of length \(a/(D n)\)
+with expected number at least \(c'D^{1+\varepsilon}\), second moment
+\(O_D(n)\), and probability of any reach \(O(1/n)\), by the static
+bound at depth \(2n\). Hence the expected contribution from at most
+\(H Dn\) vertices is at most \(C'HD\), less than half the mean for
+large fixed integer \(D\). Cauchy--Schwarz gives at least \(HDn\)
+vertices with probability \(\gtrsim_D 1/n\). Shrink \(a\) by \(D\)
+to get the asserted single-vertex estimate.
+
+Fix a cell \(I\) of length \(b/n\) for a sufficiently small \(b\).
+Let \(p^-\) and \(p^+\) be the probabilities of being open throughout
+\(I\) and at some time in \(I\), respectively. Each differs from
+\(p\) by \(O(1/n)\). To bound all-time survival below, use the
+persistent-edge recursion \(p^-\) and terminal value \(c'/(3n)\)
+at depth \(3n\). To bound any-time survival above, use \(p^+\)
+and at depth \(3n\) the probability of reaching \(6n\) using
+the same any-time edges. Denote the two recursion values by \(r_i^\pm\).
+These bound the desired probabilities (one uses a persistent ray
+only until depth \(3n\)); the same holds if \(3n\) is replaced by
+\(4n\) after shrinking \(b\). Each is \(\asymp(i+1)^{-1}\)
+and the corresponding derivative products are comparable to (4);
+all weight ratios over at most \(8n\) levels change by bounded factors.
+Concavity bounds the difference from the static recursion by
+linearizing at the smaller input. The parameter difference at depth
+\(k\) is \(O(1/[n(k+1)])\). Thus, for \(\ell=3n\) or \(4n\),
+\[
+ |r_i^\pm-q_i|\le C'\frac{D_{i,\ell}}n+
+       \frac{C'}n\sum_{k=i}^{\ell-1}\frac{D_{i,k}}{k+1},\qquad
+ \sum_{i\le\ell}|r_i^\pm-q_i|\le C'.
+ \tag{5}
+\]
+For a fixed depth the right side tends to zero by (1) and (4).
+In particular no fixed deterministic time lies on a survival boundary
+with positive probability: bracket the probability of a hit in a
+shrinking deterministic interval between any-time and all-time survival.
+Independent clocks outside the subtree can therefore be added to
+the excluded set without changing its boundary almost surely.
+
+\section{Separated hits and the capacity upper bound}
+If a non-refresh boundary time has a living ray, every vertex of that
+ray is itself on a boundary. Otherwise interior survival there,
+together with stability of the finite prefix, would give interior
+survival at the root. Conversely an open stable prefix with all
+competitor branches inactive at the time lifts its terminal boundary
+to the root: the inactive events persist locally since survival sets
+are closed.
+Write \(p(F)=\PP(B^{(m)}\cap F\ne\varnothing)\) and \(p_*(F)\)
+for the same event in \(m\) independent subtrees rooted at depth
+\(3n\). For each prefix of length \(k\le 3n\) leading to a boundary hit
+in \(I\), all prefix edges are open somewhere, and no competitor
+branch stays active throughout \(I\). Summing the corresponding
+independent products over prefixes gives
+\[
+ \prod_{i<k}d_i p^+_{i+1}
+     (1-p^-_{i+1}r^-_{i+1})^{d_i-1}\ \lesssim D_{0,k}.
+\]
+Use (5) and uniform lower bounds on the factors. In the opposite
+direction require prefix edges to stay open and competitors never
+to be active anywhere in the cell. The product with the signs
+exchanged is a lower bound comparable to \(D_{0,k}\). The same
+comparisons hold with any starting depth. Disjointness for this
+latter use follows after imposing a terminal hit. For every Borel
+\(F\subset I\) the first comparison yields
+\[
+ p(F)\lesssim L_n^{-m}p_*(F),\qquad
+ p(I)\lesssim(n L_n)^{-m}.
+ \tag{6}
+\]
+For the second inequality bound any-time survival at each
+terminal by \(O(1/n)\).
+
+Let \(F,G\subset I\) be ordered from left to right with gap
+at least \(\zeta b/n\). In each tree choose a branching depth
+\(n\le h\le2n\). Impose a persistent prefix to the branch point,
+persistent left and right tails to depth \(3n\) except for one
+opening flip on the right and one closing flip on the left,
+both in the gap. Require all other competitors to be inactive
+throughout \(I\). Each tail has at least \(n-1\) eligible edges;
+forcing just one specified opening or closing costs a factor
+\(\gtrsim_\zeta 1/n\) compared to persistence, uniformly by
+ellipticity and the Poisson law. For large \(n\) the sum over the
+flip locations saves this factor on each tail. The branching layer
+factor differs from the corresponding one-path factor by bounded
+positive ratios (two distinct children are selected at a branching
+layer of bounded degree). The prefix cost summed over its labels
+is \(\gtrsim1/L_n\), and the two remaining product costs are
+\(\gtrsim1\) by (4), since their depths lie between \(n\) and \(3n\).
+There are \(\gtrsim n\) branching positions; configurations
+are disjoint because the late and early surviving prefixes and their
+divergence can be read off at hits, and each required switch location
+is unique along its tail. At the \(m\) left ends impose a joint hit
+in \(F\); at the \(m\) right ends impose one in \(G\). These depend on
+independent untouched subtrees. Stable uniqueness of the designated
+prefix on each side lifts the terminal boundaries to the roots.
+Thus
+\[
+ \PP(\text{both hits})\gtrsim_\zeta
+       (n/L_n)^m p_*(F)p_*(G)
+       \gtrsim_\zeta(nL_n)^m p(F)p(G).
+ \tag{7}
+\]
+
+For the upper bound in (2), first restrict to a cell of length \(b\)
+and its half-open dyadic subdivisions (assign the final endpoint
+arbitrarily). Deterministic endpoints can be ignored for hitting
+probabilities. Set \(K_j=(2^j L_{2^j})^m\) and \(p_I=p(E\cap I)\).
+Assume the initial hit probability \(p_0>0\). Assign total mass one at
+the root and split each mass among its two children proportionally
+to the \(p_I\)'s, omitting zero branches. Put
+\(\alpha_I=\pi(I)/p_I\) and \(s_I=\sum_{\rm child}p\).
+The union inequalities give \(p_I\le s_I\le 2p_I\) so that
+the new ratios lie between \(\alpha_I/2\) and \(\alpha_I\).
+By (6) the assigned masses converge to an atomless measure on \(E\):
+use the probability on nested cells and map to their unique limiting
+point; compactness keeps the point in \(E\), and possible dyadic
+boundary ambiguities have measure zero. Define
+\(T_j=\sum_I\pi(I)^2/p_I\), \(M_j=\sum_I\pi(I)^2\),
+with summation restricted to cells at level \(j\) of positive mass.
+The single-step drop over \(I\) is
+\[
+  \alpha_I^2 p_I(s_I-p_I)/s_I
+     \ \ge\ \tfrac12\alpha_I^2(s_I-p_I).
+\]
+Summing \(D\) levels within \(I\) gives at least
+\(2^{-2D-1}\alpha_I^2(\sum_{\text{depth }D}p-p_I)\);
+the parenthesis dominates the intersection probability of any
+two of its descendants. For distinct non-neighboring descendants,
+(7), with \(\zeta\) bounded below in terms of \(D\), therefore controls
+\(K_j\) times the product of their assigned masses by a constant
+times this drop. There are boundedly many pairs for fixed \(D\).
+The diagonal and adjacent contributions are at most \(3M_{j+D}\),
+by \(2uv\le u^2+v^2\). Thus
+\[
+ K_j M_j\le3K_j M_{j+D}+C_D(T_j-T_{j+D}).
+\]
+By (1) choose a fixed \(D\) with \(3K_j/K_{j+D}\le1/2\)
+for every \(j\). Sum the inequality over a finite range: the
+\(T_j\) differences telescope in each residue class, and
+\(K_jM_j\lesssim T_j\le T_0=1/p_0\) by (6), so the \(D\) terminal
+terms are bounded. Absorb the common part and let the range grow to
+obtain \(\sum_j K_j M_j\lesssim 1/p_0\).
+At distances at most the cell width each pair lies in equal or
+adjacent cells, whose squared-mass bound controls its contribution.
+Dyadic comparability from (1) gives the claimed energy bound.
+A fixed finite cover by cells of length \(b\) proves the upper bound
+on \([0,1]\); one can start with compact intersections with the closed
+cells and then omit their deterministic endpoints.
+
+\section{The capacity lower bound, multiplicity and components}
+At time \(t\) let \(U_n(t)\) mean that exactly one depth-\(n\)
+vertex lies on an infinite ray from the root. Its probability
+\(u_n=D_{0,n}q_n\asymp1/(nL_n)\) follows by summing the
+single surviving prefix. For distinct times at distance \(r\le1\),
+if the two prefixes share \(k<n\) edges their common edges
+must be open at both times, at cost at most \(p_i e^{-c'r}\) each.
+Keep the competitor restrictions at one of those times in the
+common part, discard restrictions at the split, and use independent
+tails after it. This gives the bound
+\(C'D_{0,k}e^{-c'kr}(D_{k+1,n}q_n)^2\);
+the identical-prefix case is bounded by \(C'u_ne^{-c'nr}\).
+Dividing by \(u_n^2\), summing and using (4) at the scale
+\(\lceil1/r\rceil\), then (1) for the exponential tail, gives
+\[
+ \frac{\PP(U_n(t)\cap U_n(u))}{u_n^2}
+   \lesssim \sum_{k<n} L_k e^{-c'kr}+n L_n e^{-c'nr}
+   \lesssim K(r).
+ \tag{8}
+\]
+For the last single term when \(n<1/r\), use the lower bound in
+(1) for \(w_{\lceil1/r\rceil}/w_n\).
+
+Take \(\pi\) with finite energy in (2). Under a marked law \(Q\)
+sample \(t\sim\pi\) and an independent uniform ray in each of the
+\(m\) trees. Force its edges open at \(t\), and sample each side
+branch independently conditioned not to give a competing ray
+at \(t\). The resulting marked time has a unique ray in each tree.
+For the observed trajectories through depth \(n\), the density
+of the unmarked \(Q\)-law is the conditional expectation of
+\[
+ \int \prod_{a=1}^{m}
+   \frac{\ind_{U_n^{(a)}(t)}}{u_n}\,d\pi(t).
+\]
+Indeed conditioning on \(U_n\) makes the unique prefix uniform.
+Given that prefix, the restrictions before depth \(n\) match the
+marked construction; the survival condition below the terminal
+vertex disappears when projected to the observed levels. Thus
+these are consistent projected densities. By (8), their second
+moments are bounded by a constant times the energy. The resulting
+bounded \(L^2\) martingale gives a density on the entire trajectory
+space with that same second-moment bound.
+
+Condition on the marked time and rays. At \(t+b/n\) some edge of
+the first \(n\) closes with probability bounded below, because of
+independent increments and ellipticity. All competitors along those
+levels remain inactive at that time with probability bounded below.
+Indeed their conditional activation probabilities have bounded sum:
+for a competitor of depth \(i+1\) this probability is at most
+\((p_{i+1}q_{i+1}-p^-_{i+1}r^-_{i+1})/
+ (1-p_{i+1}q_{i+1})\); both-active includes persistent activity.
+Use (5) and bounded degrees. Each inactive conditional probability
+is individually bounded below, using the possibility that its
+opening edge is closed at both times. Independence across competitors
+and path edges gives a positive probability of simultaneous
+extinction in all trees at the displaced time, uniformly in \(n\).
+The limsup of these events has positive probability. It is also a
+tail event of the independent data along the marked rays: each
+finite prefix is stable at \(t\) under \(Q\), as are its inactive
+competitors. Hence the limsup has conditional probability one.
+No refresh occurs exactly at \(t\) under \(Q\), and \(t\in B^{(m)}\).
+Cauchy--Schwarz for the unmarked density proves the lower bound
+in (2).
+
+For \(E=[0,1]\), the uniform law and dyadic bounds from (1) give
+finite energy if (3) converges. Conversely, for any \(\pi\),
+the pairs at distance at most \(2^{-j}\) have mass at least
+\(\sum_I\pi(I)^2\ge 2^{-j}\). The sum over \(j\) of the
+kernels \(K_j\ind_{\{|t-u|\le2^{-j}\}}\) is bounded by \(C'K(|t-u|)^m\),
+because \(K_j\) grows geometrically along suitably spaced indices
+by (1). This proves necessity. Fixed-depth descendant models have
+the same convergence criterion, by the bounded-shift comparability
+of (1). If there are at least \(m\) infinite rays at a non-refresh
+boundary time, choose a depth where \(m\) of the rays meet \(m\)
+distinct vertices. Each has a boundary hit then; these subtrees
+are independent, so divergence excludes this by a countable union.
+If (3) converges, choose \(m\) vertices at a fixed depth and keep
+only the prefixes needed to reach them open up to that depth
+throughout the observation interval. Take independent marked laws
+in the \(m\) subtrees sharing the same marked time, and use the
+simultaneous extinction sequence above. The corresponding unmarked
+event has positive probability by absolute continuity and it lifts
+to the root, with exactly \(m\) rays. The case \(m=1\) applies at
+every vertex and every bounded interval. The growth lower bound also
+implies that some sufficiently large \(m\) has a divergent series,
+so the number of rays at non-refresh boundary times is almost surely
+uniformly bounded.
+
+If (3) diverges for \(m=1\), just-proved absence of all non-refresh
+boundaries leaves only refresh times. At each such time, every subtree
+not containing that edge avoids its own boundary at that time
+almost surely, by independence and absence of fixed boundary atoms.
+Decompose the root event along the finite path to that edge, using
+only these other subtrees and finitely many path edges. The outcome
+is constant just to either side of the time. Thus any boundary at
+a refresh is isolated, and the closed boundary is locally finite.
+
+For the reverse direction, use \(Q\) with a time sampled from the
+uniform law on a compact subinterval of \((0,1)\), of finite energy.
+In addition to extinction, survival times accumulate from the right.
+At \(t+b/n\) all of the first \(2n\) marked edges stay open with
+probability uniformly bounded below. At a positive fraction of
+depths \(h\in[n,2n]\) choose one competitor branch. At the shifted
+time the unconditional chance it is open and has a unique
+surviving prefix of length \(n\) below its top edge is
+\[
+       p_{h+1}D_{h+1,h+1+n}q_{h+1+n}\asymp 1/n.
+\]
+Given that event, the chance the competitor is inactive at \(t\)
+is uniformly positive: apply the preceding closure and inactive
+competitor argument in reverse time to its first \(n\) prefix edges,
+using (5) through depth \(4n\). The stationary edge process is
+reversible, and conditioning on a surviving prefix behind the
+unique terminal does not affect those prefix edges or side branches.
+Thus given inactivity at \(t\), each candidate branch has chance
+\(\gtrsim 1/n\) of survival at the shifted time. Across independent
+branches and the designated prefix this yields survival with
+uniformly positive probability. The same tail argument makes the
+limsup certain under \(Q\). Alternating sequences of survival and
+extinction near the marked time produce infinitely many components.
+Absolute continuity transfers positive probability to the original law.
+
+\begin{thebibliography}{9}
+\bibitem{da} I. D'Ambrosio, \emph{Answers to six questions of
+Peres, Schramm and Steif on dynamical percolation on trees},
+December 28, 2026, \href{https://hexagonmath.org/2612.09988v1}{Hexagon v1}.
+\bibitem{hps} O. H\"aggstr\"om, Y. Peres and J. E. Steif,
+\emph{Dynamical percolation}, Ann. Inst. H. Poincar\'e Probab.
+Statist. 33 (1997), 497--528.
+\bibitem{kho} D. Khoshnevisan, \emph{Dynamical percolation on general trees},
+\href{https://arxiv.org/abs/0705.0140}{arXiv:0705.0140}.
+\bibitem{pss} Y. Peres, O. Schramm and J. E. Steif,
+\emph{Dynamical sensitivity of the infinite cluster in critical percolation},
+Ann. Inst. H. Poincar\'e Probab. Statist. 45 (2009), 491--514;
+\href{https://arxiv.org/abs/0708.4287v2}{arXiv:0708.4287v2}.
+\end{thebibliography}
+\par\medskip\noindent AI assistance was used.
+\end{document}
+

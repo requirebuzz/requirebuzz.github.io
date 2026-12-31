@@ -1,0 +1,236 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr}
+\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=25pt,headsep=9mm,footskip=13mm]{geometry}
+\definecolor{ink}{HTML}{15394B}
+\definecolor{sea}{HTML}{006C65}
+\definecolor{slate}{HTML}{496476}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Diagonal residues and real regulators on powers of elliptic curves},pdfauthor={requirebuzz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{ink}MOTIVIC COHOMOLOGY\enspace / \enspace HIGHER REGULATORS}
+\fancyhead[R]{\sffamily\small\color{sea}RESEARCH ARTICLE}
+\fancyfoot[L]{\sffamily\small\color{slate}December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\linespread{1.19}\raggedbottom
+\newcommand{\sect}[2]{\par\noindent{\color{sea}\large\sffamily\bfseries #1\quad}{\color{ink}\LARGE\sffamily\bfseries #2}\par\medskip}
+\newcommand{\hd}[1]{\par\smallskip{\sffamily\bfseries\color{ink}#1}\enspace}
+\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}\newcommand{\HH}{\mathbb{H}}
+\newcommand{\CH}{\mathrm{CH}}\newcommand{\AH}{\mathcal{H}}
+\newcommand{\im}{\operatorname{im}}\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\Ext}{\operatorname{Ext}}\newcommand{\Sp}{\operatorname{Sp}}\newcommand{\SL}{\operatorname{SL}}\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\AJ}{\operatorname{AJ}}\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\MHS}{\mathrm{MHS}_{\Q}}
+\newcommand{\cl}{\operatorname{cl}}\newcommand{\Div}{\operatorname{div}}
+\newcommand{\V}{\mathcal V}\newcommand{\M}{\mathcal M}\newcommand{\A}{\mathcal A}
+\newcommand{\citep}[2]{\hyperlink{#1}{[#1, #2]}}
+\newcommand{\refitem}[3]{\par\smallskip\hangindent=13mm\noindent\makebox[13mm][l]{\hypertarget{#1}{\textbf{\color{ink}#1}}}\href{#2}{#3}}
+
+
+\newcommand{\bQ}{\overline{\mathbb Q}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\reg}{\operatorname{reg}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Bset}{\{1,2,3,4,6,8\}}
+\begin{document}
+{\color{sea}\sffamily\bfseries requirebuzz\par}
+{\color{ink}\huge\bfseries Diagonal residues and real regulators\\[3pt] on powers of elliptic curves\par}
+\medskip
+For a smooth projective complex variety $X$, write $R^r(X)$ for the image of
+\[
+ \CH^{r+1}(X,1)\otimes\R \ \xrightarrow{\ \reg\ }\ H^{r,r}(X,\R).
+\]
+The target is the real part of the indicated Hodge type in Betti cohomology. The normalization sends $(Z,c)$ to $\log|c|\,[Z]$. Chow groups have rational coefficients unless specified. Write $V_E=H^1(E,\Q)$ and $T_b(E)=\Sym^b V_E\subset H^b(E^b,\Q)$, using the symmetrized tensor inclusion.
+
+\hd{Theorem 1.} For every pair of complex elliptic curves $E,F$ and each $b\in\Bset$ we have
+\begin{equation}
+  \big(T_b(E)\otimes T_b(F)\big)^{b,b}_{\R}
+  \ \subseteq\ R^b(E^b\times F^b).
+\end{equation}
+The left side has real dimension $b+1$. There is no genericity or non-isogeny requirement. In particular,
+\begin{equation}
+ R^r(E^n)=H^{r,r}(E^n,\R)\qquad \text{if }\min(r,n-r)\le 8 .
+\end{equation}
+This covers every degree through $n=17$. Surjectivity in every degree also holds for $E^2\times F^2$.
+
+\hd{Method.} We lift a projected graph by localization. A logarithmic limit extracts every character of a circle from its residue. Independent isogenies transport these limits into a single real regulator image. Sections 1--6 prove the theorem, including the marked odd case. Sections 7--9 give an exact rank formula and a surjectivity criterion for products with repetitions from at least two algebraically independent moduli.
+
+\hd{Prior input.} The low even graph vanishing is already in \citep{Du}{p.~24}. We reproduce its short argument from published input. No all-weight graph theorem is assumed in (1)--(2). 
+
+
+\newpage\sect{1}{A lifting problem in ordinary Chow}
+Let $Y$ be a smooth curve with an elliptic scheme $\cE\to Y$. Put $W=\cE^b_Y$ and $X=W\times W$ over $Y\times Y$, where the superscript denotes the fibre power. The following operators act by relative correspondences, also on the total spaces:
+\[
+ p_b=\frac{1}{b!}\sum_{\sigma\in S_b}\sgn(\sigma)\,\sigma
+       \prod_{i=1}^b\frac{1-[-1]_i}{2},\qquad P=p_b\boxtimes p_b .
+\]
+The product of odd projections commutes with permutations. Each odd projection keeps just $H^1$ in its slot. On such tensors a geometric permutation contributes the Koszul sign, so the alternating operator gives $T_b$. Both projectors are self-adjoint on the fibres.
+
+Let $Z$ be a reduced divisor of the base, $D=X|_Z$, $U=X\setminus D$, and $i:D\hookrightarrow X$. For a class $\delta=P\delta$ of codimension $b$ on $D$, the condition
+\begin{equation}
+                        i_*\delta=0\quad\text{in }\CH^{b+1}(X)
+\end{equation}
+gives a class $\xi=P\xi$ by the localization sequence
+\[
+ \CH^{b+1}(U,1)\xrightarrow{\ \partial\ }\CH^b(D)
+                \xrightarrow{\ i_*\ }\CH^{b+1}(X).
+\]
+Indeed, apply $P$ to any lift. This works with components meeting each other, using homological indexing on $D$. See \citep{Sa}{\S2.7}. At a smooth point of $Z$ a transverse base change pulls this boundary back by refined intersection. Generic flat slicing suffices here.
+
+\hd{What the residue must do.} Over an open part of one branch we seek the projection of a graph of an isogeny on all $b$ coordinates, with a nonzero coefficient. In the fibre, its pairing on the two $T_b$ factors identifies them up to the pullback by the isogeny and Poincar\'e duality. Its component in each complementary pair of one-dimensional Hodge summands is nonzero. This last property is precisely what will be used in Section 5.
+
+All the constructions of Sections 2 and 3 can be made over $\bQ$. Betti classes and local analytic estimates will be taken after a fixed complex embedding.
+
+\newpage\sect{2}{Even powers and the level cover}
+Let $\M_{1,s}$ classify smooth genus-one curves with $s$ ordered, distinct markings. Let $\mathcal U_b$ be the $b$-fold universal power over $\M_{1,1}$. For $b=2,4,6,8$ use the Chow--K\"unneth generation property and $\CH^*(\M_{1,b+1})=\Q$ from \citep{CL}{\S5.2}. All Chow classes on a product of this open stack with a smooth scheme $L$ are sums of exterior products with its fundamental class.
+
+\hd{The graph calculation.} We recall \citep{Du}{proof of Cor.~3.4}. The open where all $b$ coordinates are nonzero and distinct is $\M_{1,b+1}$. Thus a class on $L\times\mathcal U_b$ restricts there to the restriction of $\alpha\boxtimes[\mathcal U_b]$. This lift is killed by inversion in the odd projector. The difference is supported on the omitted loci by localization. Each cycle there lies on some zero section or pair diagonal. Inversion in that zero coordinate or the corresponding transposition fixes it pointwise and acts with negative character. Hence $1\boxtimes p_b$ annihilates the whole Chow group.
+
+Choose a full symplectic level $N\ge3$ over $\bQ$, with curve $Y=Y(N)$ and group $G=\SL_2(\Z/N)$. The map $W\to\mathcal U_b$ is a finite \'etale $G$-torsor as a map to a stack. Apply the calculation with $L=W$ to the graph of this map and pull back in the second factor. Its inverse image is the sum of the graphs $\Gamma_\gamma$ of the deck transformations on $W$. Thus
+\[
+ P\sum_{\gamma\in G}[\Gamma_\gamma]=0\quad\text{in }\CH^{b+1}(W\times W).
+\]
+Take $Z$ to be the equal-$j$ divisor and $\delta$ half the projected sum on $D$. Over a general point of a branch the two lifts differ by $-I$, which acts by $(-1)^b=1$ after projection. The residue is one projected graph. The factor $1/2$ removes precisely the generic automorphism multiplicity. The graphs are summed before restriction at branch intersections.
+
+Equation (3) gives $\xi$. Averaging over $G\times G$ preserves $\delta$ and gives an invariant choice of lift. For odd $b$ the two signs would cancel. The next construction avoids that cancellation.
+
+
+\newpage\sect{3}{Order three and the odd projector}
+For $b=1,3$ take $Y=\mathbb G_m\setminus\{-1/27\}$ and the plane cubics
+\[
+ XY(X+Y+Z)+t Z^3=0,\qquad O=[1:0:0],\quad T=[0:1:0].
+\]
+Here $X,Y,Z$ are plane coordinates. The change $[-tZ:-tX:Y]$ gives $y^2+xy-ty=x^3$ with discriminant $-t^3(1+27t)$ and $c_4=1+24t$. In particular $j$ is nonconstant. The three points at infinity are $O,T,-T$, with $T$ of order three by the flex tangents.
+
+\hd{Claim.} For every smooth $L$, $(1\boxtimes p_b)\CH^*(L\times W)=0$.
+
+First allow the cubic to be $XY(AX+BY+CZ)+Z^3=0$ with $ABC\ne0$ and smooth. Rescaling $X,Y$ by $C/A,C/B$ gives the original equation at $t=AB/C^3$. The framed family is the product with $\mathbb G_m^2$ and admits a section of this parameter projection. Thus it suffices to prove the claim in the framed family.
+
+Stratify by the slots at the three special sections and the equality partition of the remaining torus points. For $k$ distinct torus points the incidence equations are
+\[
+ A x_i+B y_i+C=-1/(x_i y_i),\qquad 1\le i\le k.
+\]
+For $k\le2$ or a noncollinear triple these have rank $k$. Before the open conditions on parameters, the incidence is an affine bundle over an open in affine space. For a collinear triple the last point is $-Q_1-Q_2$ on the cubic. This stratum is an open of the two-point incidence. Hence on every stratum, even after product with $L$, Chow is generated from $L$ by homotopy invariance and localization.
+
+Successive localization (first special slots, then coincidences, then collinearity) gives generators from the closures. A repeated slot or a zero is killed as in Section 2. With at least two free slots the closure is invariant under their transposition, including on the collinear stratum. With both $T,-T$, swap them and invert both slots, a negative character fixing the locus. For $b=1$ the unrestricted closure is killed by inversion and $[T]-[-T]=0$ rationally by the tangent ratio. This proves the claim.
+
+Take $Z=\Delta_Y$. Then $i_*P[\Delta_{W/Y}]=P[\Delta_W]=0$. The lift has the projected identity residue, with no averaging.
+
+
+\newpage\sect{4}{The logarithmic coefficient}
+Restrict to a transverse smooth curve at a general point of the chosen branch. Write $t$ for a parameter with $t=0$ at this point. The ambient family is smooth projective across $0$. In a flat marking,
+\begin{equation}
+ \lim_{t\to0}\frac{\reg(\xi_t)}{\log|t|}=\cl(\partial\xi)_0.
+\end{equation}
+Here the right side is the ordinary cycle class on the special fibre of this one-parameter family. We give a direct verification, so the spanning argument needs no Green-function identity.
+
+Represent the higher class by a sum of pairs $(A,f)$ on the punctured family with cancelling total divisor. Shrink away other exceptional parameters so that restriction is given by the pairs on the fibres. Resolve each proper closure with both the special fibre and the divisor of $f$ in normal crossings. The pushed vertical divisors compute the localization boundary, with the sign fixed by the pair $(A,t)$. For smooth varying complementary test forms $\psi_t$ the contribution on the smooth fibres is $\int_{A_t}\log|f|\,\psi_t$ by \citep{Sa}{(4.4.4)}, with pullback to the resolution understood.
+
+In a relatively compact chart, absorb a unit into one coordinate and write
+\[
+ t=\prod_i x_i^{m_i},\qquad f=u\prod_i x_i^{n_i}\prod_j y_j^{a_j}
+\]
+with $m_i>0$, $u$ a unit and coordinates in the unit disk. Use a partition of unity. The fibre integration currents converge to $\sum m_i[x_i=0]$ by the divisor formula and local $L^1$ continuity of the logarithms of the defining functions. Off the crossings, near the $i$th component, the vertical logarithm divided by $\log|t|$ tends to $n_i/m_i$. This quotient is uniformly bounded by $\max_i|n_i/m_i|$. The limiting volume gives the crossings zero mass, so removing small neighborhoods of them justifies passage to the limit.
+
+The horizontal logarithms have uniformly bounded absolute integrals. Partition the fibre according to a largest $|\partial t/\partial x_i|$, and project away that $x_i$. Each sheet has bounded slope and the number of sheets is at most $m_i$. Integrability of $|\log|y_j||$ in the remaining coordinates gives the bound. Thus only $\sum n_i[x_i=0]$ survives. Testing with invariant forms of complementary Hodge type on our abelian fibres determines the real class and proves (4).
+
+\newpage\sect{5}{Transport into one fixed image}
+Choose a point on the diagonal at which the period map is unramified and the slice computation applies. We may prescribe its elliptic curve $E_0$ to be isogenous to any given $E$: its isogeny orbit is dense and the good first parameters contain a nonempty open. Indeed, in marked real homology the space of positive complex structures is homogeneous under $\GL_2^+(\R)$, and rational matrices are dense there. Clearing denominators realizes the rational changes by isogenies.
+
+Fix such an isogeny $E\to E_0$. On the other side let $F$ be arbitrary and $L$ a complex-linear isomorphism of the real marked planes of $F$ and $E_0$. For any rotation $R_\theta$ on the source complex line choose rational matrices $L_\nu\to L R_\theta$ of positive determinant. The conjugates $L_\nu J_F L_\nu^{-1}$ of its complex structure approach the marked point of $E_0$. Choose them off that point by density. Lift locally to parameters $t_\nu\to0$ on the second curve. If a period map is ramified, a local inverse branch on a sector suffices, since the map is open.
+
+Let $d_\nu L_\nu$ be integral, giving an isogeny $F\to F_\nu$. Pull the regulator at $(E_0,F_\nu)$ back by the two isogenies in each of the $b$ slots, and divide by $d_\nu^b\log|t_\nu|$. All these vectors belong to the same $R^b(E^b\times F^b)$. It is a real subspace of a finite-dimensional space and hence closed. By (4) it contains the pullback of the identity tensor under the first isogeny and $L R_\theta$, for every $\theta$.
+
+\hd{Spanning.} On the symmetric power of degree $b$ on the second side the weights of this circle are $b-2j$, $0\le j\le b$. The complexified $(b,b)$ space has one line for each weight, paired with the complementary line on the first side. The transported graph has a nonzero coordinate on every line. Fourier projection onto each character puts the full line in the complexified span. This proves (1), also for CM and coincident inputs.
+
+The proof works unchanged with any nonzero multiple of an isogeny graph in place of the identity. It needs just one such puncture for a fixed first target isogenous to $E$, with nonconstant second period map.
+
+
+\newpage\sect{6}{From a pair to a single power}
+Take $F=E$ and $b=8$. With $V=V_E$, Clebsch--Gordan gives
+\[
+ T_8(E)\otimes T_8(E)\simeq
+ \bigoplus_{j=0}^{8}T_{16-2j}(E)(-j).
+\]
+The map to the $j$th summand contracts $j$ disjoint pairs across the two blocks by the cup form and symmetrizes the remaining slots. It is nonzero: on $u^8\otimes v^8$ for a symplectic basis it gives, up to sign, $u^{8-j}v^{8-j}$. Each contraction is pullback by the diagonal into the two slots followed by integration on the resulting elliptic curve. It lowers Chow codimension by one. All permutations and symmetrizations, with the Koszul correction, are algebraic.
+
+It follows from (1) and the projection formula that $R^k(E^{2k})$ contains the middle real line of $T_{2k}(E)$ for every $0\le k\le8$. Indeed the given map is surjective on the Hodge component, and the operations are compatible with the higher cycle class. The case of zero slots also follows from a constant unit.
+
+Now decompose $H^{2r}(E^n)$ into K\"unneth terms with $s$ degree-one factors and $h$ degree-two factors. We have
+\[
+ s+2h=2r,\qquad s+h\le n,\qquad s\le 2\min(r,n-r).
+\]
+The even tensor power $V^{\otimes s}$ is spanned by the images of $\Sym^{s-2j} V$ with $j$ cup-dual pairs inserted in all possible positions, with the indicated Tate factors. This follows by iterating the two summands of $V\otimes\Sym^m V$ (the second inclusion inserts the alternating tensor and symmetrizes). The pair is the mixed component of the diagonal class up to sign. Point classes give the $h$ remaining factors. All insertions are exterior products with algebraic classes. Taking the $(r,r)$ part proves (2).
+
+For $E^2\times F^2$, remove Tate pairs within each block first. The positive symmetric degrees are at most two. Two active degrees must have the same parity, hence agree. They are covered by (1). A single active degree must be two and is covered by the preceding contraction. This proves Theorem 1. In middle degree the real dimension is $\binom42^2=36$, including the three directions of $T_2(E)\otimes T_2(F)$.
+
+\newpage\sect{7}{An exact rank with repetitions}
+Let $X=\prod_i E_i^{n_i}$ with the distinct $j(E_i)$ algebraically independent over $\bQ$. Index the summands of $H^{2r}(X)$ by integers $a_i,h_i\ge0$ with $a_i+h_i\le n_i$ and $\sum_i(a_i+2h_i)=2r$. Each is a sum of copies of $(\bigotimes_i T_{a_i}(E_i))(-\sum h_i)$, with the twist applied once to the whole tensor. Its multiplicity is $\prod_i m_i$, where
+\[
+ m_i=\binom{n_i}{a_i+h_i}\binom{n_i}{h_i}
+       -\binom{n_i}{a_i+h_i+1}\binom{n_i}{h_i-1}.
+\]
+Use zero outside the binomial range. This subtracts consecutive weight multiplicities in the exterior algebra of $n_i$ copies of $V_{E_i}$, at fixed degree. The splittings are algebraic by the slot operations of Section 6 and the K\"unneth projectors of a pointed curve.
+
+\hd{Theorem 2.} If all $n_i\le17$ and at most one exceeds four, then
+\begin{equation}
+ \dim R^r(X)=\sum_{a,h}\Big(\prod_i m_i\Big)
+ \begin{cases}
+ 1&\text{zero or one positive }a_i,\\
+ b+1&\text{two positive }a_i,\ \text{both }b,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The first two cases follow from Theorem 1. For the last we recall the varying-factor argument, valid without size restrictions. Remove Tate factors, let $d=\sum a_i$, $q=d/2+1$ and move a smallest positive degree $b$. The tensor $T$ of the remaining factors is simple by the product Hodge group \citep{KSV}{Prop.~7.13}. Here $d>2b$.
+
+Spread a projected rational higher cycle over a smooth base dominant over a fine modular curve, keeping all other elliptic curves fixed. Let $S$ be the moving $b$-fold total space. In absolute Hodge degree $2q-1$ the Betti term is
+\[
+ \Hom_{\MHS}(T^\vee(-q),H^{b+1}(S,\Q))=0.
+\]
+Indeed the source is simple with $F^q\ne0$ and $q>b+1$. The remaining extension term uses $H^b(S)$, whose restriction after $p_b$ is zero by monodromy. This proves the vanishing by naturality, as detailed next.
+
+
+\newpage\sect{8}{The varying-factor vanishing argument}
+\hd{Spread and restriction.} Work over the algebraic closure in $\C$ of the field generated by the fixed moduli over $\bQ$. Choose models there. The moving level point is generic over that field. Include all additional coefficients of a cycle presentation in a finite type field extension and take a smooth model $B$ of it. Spreading the cycle, the proper face conditions and the boundary equality requires only shrinking this model. The complex point induced by the field embedding survives each such shrinking, and the map to the level curve is smooth there after shrinking, by dominance in characteristic zero. Over $\C$ take a smooth affine curve $C$ through this point transverse to the modular fibres. This procedure allows arbitrary transcendental coefficients.
+
+The image of $\pi_1(C)$ has finite index in the level group, by deleting branch and missing values to get a finite cover. Hence $H^0(C,T_b)=0$ for $b>0$. For the fixed product times the moving total space, the absolute Hodge exact sequence \citep{Sa}{(1.1.2), \S2.6} has left term $\Ext^1_{\MHS}(\Q,T\otimes H^b(S)(q))$ after fixed projection. Restriction factors through invariants on the moving side. This completes Section 7. For example the ranks in middle degree for exponents $(3,3)$ and $(4,4)$ are $368$ and $4170$, against targets $400$ and $4900$.
+
+\newpage\sect{9}{Surjectivity with arbitrary repetitions}
+\hd{Corollary 3.} Let $n=\sum n_i$ in Section 7, with at least two distinct moduli and no size bounds. For $0\le r\le n$ the real regulator is surjective exactly when
+\[
+             \min(r,n-r)\le1\quad\text{or}\quad (n_i)_i=(2,2)
+\]
+up to order. Isogenous replacements of individual copies give the same answer. The distinct isogeny classes must still have algebraically independent representatives.
+
+\hd{Proof.} In the outer degrees there are at most two degree-one slots. Section 6 and (1) for $b=1$ cover all of them. The exceptional product was handled in Section 6. Otherwise, for $2\le r\le n-2$, select four slots as follows. If some block has size at least three, take three there and one elsewhere. Otherwise take two, one, one if a pair exists and there are at least three blocks. In the remaining possible case take four singletons.
+
+Project to the symmetric part within each selected group, and occupy $r-2$ other slots with point classes. The middle Hodge subspace is nonzero: among the four degree-one slots assign two holomorphic and two antiholomorphic entries, then symmetrize within each group. The corresponding symmetric tensor monomials do not vanish. Every selected pattern is in the vanishing case of Section 7. Isogenies induce Hodge isomorphisms and their pullbacks and transfers preserve regulator images, as asserted.
+
+\newpage\sect{}{Sources and dependency notes}
+\small
+\refitem{CL}{https://ems.press/content/serial-article-files/53096?nt=1}{S. Canning and H. Larson, \emph{On the Chow and cohomology rings of moduli spaces of stable curves}, JEMS 28 (2026), 3869--3918.} See Definition 3.1, Lemma 4.1 and \S5.2, especially p.~3887. This is the published generation input.
+
+\refitem{Du}{https://arxiv.org/abs/2611.31153v1}{T. Du, \emph{Modularity of Heegner Cycles and Arithmetic Inner Products on Kuga-Sato Varieties}, arXiv:2611.31153v1.} Preprint. Compare pp.~22--24 and Corollary 3.4 for the low even graph relations.
+
+\refitem{Sa}{https://arxiv.org/pdf/math/9910113}{M. Saito, \emph{Bloch's Conjecture, Deligne Cohomology and Higher Chow Groups}.} Use (1.1.2), \S\S1.5--1.6, 2.6--2.7 and (4.4.4). For mixed Hodge modules see also \href{https://www.numdam.org/item/AST_1989__179-180__145_0.pdf}{\emph{Introduction to mixed Hodge modules}}, \S2.
+
+
+
+\refitem{KSV}{https://www.math.uni-bielefeld.de/~vial/dRBclasses.pdf}{T. Kreutz, M. Shen and C. Vial, \emph{Around the de Rham--Betti conjecture}.} Proposition 7.13 is the classical Hodge group statement over $\C$.
+
+\refitem{ChL}{https://www.ms.u-tokyo.ac.jp/journal/30-3-3.pdf}{X. Chen and J. D. Lewis, \emph{Real Regulators for Products of Elliptic Curves}, J. Math. Sci. Univ. Tokyo 30 (2023).} Conjecture 1.1 concerns very general independent factors. The repeated-block calculation here uses the varying-factor upper bound recalled in Sections 7--8.
+
+
+
+
+
+\par\medskip
+\normalsize AI assistance was used.
+\end{document}
+

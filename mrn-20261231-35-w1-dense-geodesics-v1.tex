@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\W}{W_1}
+\title{Wasserstein--1 rigidity from densely unique geodesics}
+\author{requirebuzz}\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(X,Y\) be nonempty complete separable geodesic spaces. If uniquely
+joined pairs are dense in \(X^2\) and \(X\) is not a nontrivial compact
+interval, every surjective isometry between their one-Wasserstein spaces
+is the push-forward of a unique base-space isometry. In particular this
+applies to uniquely geodesic spaces, such as complete separable real
+trees or CAT(0) spaces, apart from the interval exception. The proof
+detects Dirac masses through intersections of metric intervals.
+\end{abstract}
+\begin{theorem}
+Let \(X,Y\) be nonempty geodesic Polish spaces. Assume that the ordered
+pairs having a unique constant-speed shortest geodesic are dense in
+\(X^2\). If \(X\) is not isometric to a nondegenerate compact interval,
+every surjective isometry \(F:\W(X)\to\W(Y)\) is \(f_\#\) for a unique
+surjective isometry \(f:X\to Y\). Here measures are probabilities of
+finite first moment.
+\end{theorem}
+The assumption includes nonbranching spaces: truncate each minimizing
+segment just before its end. Another segment to the truncation point,
+concatenated with the common final portion, would give branching after
+reversal. The compact interval exception is necessary by
+\cite[Theorem 2.5]{line}. The Hilbert case and rigidity for the strict
+triangle inequality are established in \cite[Section 4]{hilbert};
+strict triangle inequalities do not hold on a nontrivial geodesic space.
+The half-line is also known \cite{ray}. Rigidity for the maximum metric
+on the plane is known by a different argument \cite{max}; its geodesic
+structure is not covered by the dense unique-pair hypothesis.
+
+\section{Metric intervals and the location of mass}
+For any metric space let \(I(a,b)=\{v:d(a,v)+d(v,b)=d(a,b)\}\).
+Give the oriented pair \((a,b)\) property \(P\) if for all
+\(u,v\in I(a,b)\setminus\{a\}\) the sets \(I(a,u)\) and \(I(a,v)\)
+meet at a point other than \(a\).
+If \(x,y\in X\) are uniquely joined then
+\(I(\delta_x,\delta_y)\) consists of all measures supported on their
+segment, by the distance formula to Dirac masses. Identify the segment
+with \([0,L]\). For any two measures other than \(\delta_0\), find
+\(\ell>0\) and \(p>0\) so that each assigns at least \(p\) to
+\([\ell,L]\). The point \((1-p)\delta_0+p\delta_\ell\) lies between
+\(\delta_0\) and both measures: move the corresponding submass through
+\(\ell\), with equality in the transport distance by the coordinate
+function. Thus \(P\) holds in both directions.
+
+\begin{lemma}
+If \((\mu,\nu)\) has property \(P\), the positive part of
+\(\mu-\nu\) is supported on at most one point.
+\end{lemma}
+\begin{proof}
+Otherwise select balls of radius \(r>0\) at two distinct support points
+whose centers are more than \(20r\) apart. An optimal plan from
+\((\mu-\nu)^+\) to \((\mu-\nu)^-\), with common mass added diagonally,
+is optimal for \(\mu,\nu\): the dual objective depends only on
+\(\mu-\nu\). These are standard consequences of the transport
+existence and Kantorovich--Rubinstein duality theorems.
+The residual plan has no diagonal mass by mutual singularity.
+From each ball \(B_i\) restrict the plan to transports starting in
+the ball of length at least a common \(\ell>0\), of positive mass.
+Move that submass a distance \(\min(r,\ell/2)\) along minimizing
+geodesics, keeping the rest fixed, to obtain \(\eta_i\ne\mu\) in
+\(I(\mu,\nu)\). Measurable intermediate points are obtained by
+universally measurable selection on the closed relation of triples
+satisfying the two distance equalities. Equality of all costs
+follows from the original optimal plan and the triangle inequality.
+The signed measure \(\eta_i-\mu\) is supported in the closed ball of
+radius \(2r\) at the center \(o_i\).
+
+A dual optimal potential for \(\mu,\eta_i\), normalized to zero at
+\(o_i\), can be kept on that ball and prescribed to be zero off
+the ball of radius \(6r\). Indeed these prescriptions are jointly
+1-Lipschitz, and extend by McShane's formula. Its optimality is
+unchanged, since the signed difference is supported on the smaller
+ball. Write this potential as \(\phi\). We may also add or subtract
+a small multiple of any bounded Lipschitz function \(h\) supported
+outside the ball of radius \(7r\), without altering optimality. For
+a cross pair with one point at distance at most \(6r\) and one at
+distance at least \(7r\) from \(o_i\), use
+\(\lvert\phi(x)\rvert\le 6r-d(x,o_i)\); the triangle inequality
+leaves a margin of at least \(r\). For a pair with both points
+outside the \(6r\)-ball only the perturbation acts.
+The same optimal potentials attain the dual equality for
+\(\mu,\zeta\) whenever \(\zeta\in I(\mu,\eta_i)\), by additivity
+of the distances and the two separate dual upper bounds.
+Subtracting shows that \(\zeta-\mu\) is supported in the closed
+\(7r\)-ball at \(o_i\). The two such balls are disjoint, so
+\(I(\mu,\eta_1)\cap I(\mu,\eta_2)=\{\mu\}\), a contradiction.
+\end{proof}
+
+\section{Images of Dirac masses}
+The lemma and density show that for any \(x\ne y\) the difference
+\(F\delta_x-F\delta_y\) is a nonzero scalar times a difference of
+two Dirac measures. The assertion is closed under the convergence
+in question: if the limiting signed measure has two positive
+support points, disjoint nonnegative bounded Lipschitz test functions
+can detect two positive integrals. To see this using Jordan
+decomposition, first take positive-mass compact sets of zero negative
+mass in the two disjoint balls, then approximate their indicators
+from surrounding open sets with Lipschitz cutoffs. At most one of
+the integrals can be positive for a measure whose positive part
+is concentrated at a point. The negative part is analogous.
+
+Fix \(x_0\) and consider all differences with \(F\delta_{x_0}\).
+If all are supported on the same two points \(u,v\), the coefficients
+give an isometric embedding of \(X\) in the line, after multiplication
+by \(d(u,v)\). The coefficient range is bounded, because the measures
+are probabilities. Completeness makes the image closed, and
+geodesicity makes it an interval. This case is excluded, apart from
+the trivial point case. Otherwise choose two differences with
+different supports. They must cancel at their common endpoint in
+their difference (which again has two-point support and total mass
+zero). Thus they share exactly one endpoint with the same signed
+coefficient. Every third difference shares this endpoint with that
+coefficient. A difference lacking the common endpoint would have
+to cancel the two other endpoints, which have the same sign and
+are distinct, contrary to total mass zero. If it has the common
+endpoint but with the wrong coefficient, comparison with the one
+of the two supports different from its own also fails to cancel.
+This proves that
+\[
+      F\delta_x=\rho+c\delta_{f(x)}\qquad (x\in X)
+\]
+for a finite signed measure \(\rho\), a nonzero constant \(c\), and
+an injective \(f\). As \(X\) is an infinite geodesic space, the image
+of \(f\) is infinite. If \(c<0\), positivity would force infinitely
+many atoms of \(\rho\) of mass at least \(-c\). Hence \(c>0\).
+Positivity of each \(F\delta_x\) with distinct distinguished points
+also implies \(\rho\ge0\). Isometry gives
+\(c\,d_Y(f(x),f(z))=d_X(x,z)\), by transport duality.
+
+For \(\eta=F^{-1}\delta_{f(x)}\), subtract the distances of
+\(\eta\) to \(\delta_z\) and to \(\delta_x\). The representation just
+obtained and \(c>0\) give
+\[
+ \int [d_X(z,w)-d_X(x,w)]\,d\eta(w)
+       =c\,d_Y(f(z),f(x))=d_X(x,z).
+\]
+The integrand never exceeds this value. For each \(z\) equality
+therefore holds throughout the support, by continuity. For a support
+point \(w\), take \(z=w\) to deduce \(w=x\).
+Thus \(\eta=\delta_x\), so \(F\delta_x=\delta_{f(x)}\), and \(f\)
+is an isometric embedding.
+
+\section{Recovering all measures}
+For a uniquely joined pair \(x,z\), pull a mixture of
+\(\delta_{f(x)},\delta_{f(z)}\) back by \(F\). It lies on the original
+segment in the sense of support. Its average distance to each
+segment point agrees with the average distance for the corresponding
+endpoint mixture, since \(f\) preserves all distances along the
+segment. Average absolute distance determines a measure on an
+interval by one-sided differentiation. Consequently \(F\) carries all
+two-point mixtures to their \(f\)-images, first for uniquely joined
+pairs, then for every pair by density.
+
+For completeness, let \(\eta\) be any probability and write
+\(D(w)=d(x,w)-d(z,w)\). For \(u\in\mathbb R\) the distance curve
+to the two-point mixtures satisfies
+\[
+\begin{split}
+\inf_{0\le t\le1}\bigl\{&
+ W_1(\eta,t\delta_x+(1-t)\delta_z)
+       -\textstyle\int d(z,w)\,d\eta(w)-ut\bigr\}\\
+ &=\int\min\{D(w)-u,0\}\,d\eta(w).
+\end{split}
+\]
+Indeed the minimization now allows an unrestricted assignment of each
+point to the cheaper destination, with its total assigned mass
+determining \(t\). The right-hand function determines the distribution
+of \(D\), again by one-sided derivatives. For \(\eta=F^{-1}\delta_y\)
+the distance curve is affine for every pair \(x,z\): its image curve
+has that property by the Dirac formula. An affine curve in the
+display implies that \(D\) has a point distribution, by comparison
+with the same display for a constant random variable. Two distinct
+support points are impossible, since choosing them as \(x,z\)
+gives distinct values of \(D\). Therefore \(f\) is onto.
+
+Identify \(X,Y\) via \(f\). Then \(F\) preserves the distance curves
+to all two-point mixtures and hence the laws of all distance
+differences. For finitely supported \(\eta\), suppose
+\(\eta-F\eta\ne0\) and let \(A,B\) be the supports of its positive
+and negative parts. The set \(A\) is finite. For any \(u,v\in A\cup B\),
+the extrema \(\pm d(u,v)\) of \(D_{u,v}=d(u,\cdot)-d(v,\cdot)\)
+belong to the union of supports of the two image measures: this
+uses continuity and \(u,v\in A\cup B\). The two image measures
+are equal, so both extrema are attained already on \(A\).
+As \(D_{u,v}\) is 2-Lipschitz, \(d(u,v)\le\operatorname{diam}A\).
+For a diameter pair \(a,b\in A\) with positive distance,
+the value \(-d(a,b)\) of \(D_{a,b}\) on \(A\cup B\) is attained
+only at \(a\): another point of equality would be farther from
+\(b\) than the diameter. Thus the common image mass at that value
+would force the negative part to charge \(a\), a contradiction.
+If the diameter is zero the two supports are a single common
+point and mutual singularity is already impossible. Hence
+\(F\eta=\eta\). Finite supported measures are dense for \(W_1\),
+which proves the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{line} G. P. Geh\'er, T. Titkos and D. Virosztek,
+\emph{Isometric study of Wasserstein spaces--the real line},
+Trans. Amer. Math. Soc. 373 (2020), 5855--5883.
+\bibitem{hilbert} G. P. Geh\'er, T. Titkos and D. Virosztek,
+\emph{The isometry group of Wasserstein spaces: the Hilbertian case},
+J. London Math. Soc., \href{https://doi.org/10.1112/jlms.12676}{DOI}.
+\bibitem{ray} M. Che, F. Galaz-Garc\'ia, M. Kerin and J. Santos-Rodr\'iguez,
+\emph{Isometric rigidity of metric constructions with respect to Wasserstein spaces},
+\href{https://arxiv.org/abs/2410.14648}{arXiv:2410.14648}.
+\bibitem{max} Z. M. Balogh, G. Kiss, T. Titkos and D. Virosztek,
+\emph{Isometric rigidity of the Wasserstein space over the plane with
+the maximum metric}, \href{https://arxiv.org/abs/2411.07051}{arXiv:2411.07051}.
+\end{thebibliography}
+\par\medskip\noindent AI assistance was used.
+\end{document}
+

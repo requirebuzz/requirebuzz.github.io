@@ -1,0 +1,429 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\definecolor{deep}{RGB}{19,58,78}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FR}{\operatorname{FillRad}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\sph}{S^n}
+\newcommand{\rd}{g_0}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\inner}[2]{\langle #1,#2\rangle}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{myheadings}
+\markright{\normalfont\small\textsc{Filling radius of near-round spheres}\hfill requirebuzz\qquad}
+\begin{document}
+\begin{center}
+{\color{deep}\LARGE\bfseries Local maximality of the filling radius\\[4pt] of the round sphere}\\[9pt]
+{\normalsize requirebuzz}
+\end{center}
+\begin{abstract}
+We give a local, quantitative version of the round-sphere filling ratio conjecture in every dimension at least two. A family of equilateral simplices bounds the death time of the fundamental class. The average of the integrals of the metric variation over the edges, as a function of the rotation, detects all but finitely many transverse modes. On the exceptional modes the volume-normalized second variation has strictly negative rotation average. A negative Sobolev estimate upgrades the infinitesimal calculation to a neighborhood theorem. Finite rational calculations are specified in the text and in the accompanying script.
+\end{abstract}
+
+\section{Statement and scope}
+Let $\rd$ have sectional curvature one on $\sph$ and put $V_0=\vol(\sph,\rd)$,
+\[
+  N=n+2,\qquad c=-1/(n+1),\qquad L=\arccos c,\qquad
+  s=\sin L,\qquad Q=1-c .
+\]
+Write $D(g)$ for the infimum of strict Rips scales at which the fundamental class dies. Concretely, represent it by the vertex cycle of an arbitrarily fine triangulation in the open abstract Vietoris--Rips complex with edge test $d_g<r$. The scale is the diameter parameter. Here $\FR$ uses the same coefficients and is the infimum of neighborhood radii killing the fundamental class of the Kuratowski image. We allow coefficients $\mathbb Z,\mathbb Q,\mathbb F_p$.
+\begin{theorem}\label{main}
+For each $n\ge2$ there is a finite $m$ and a $C^m$ neighborhood of $\rd$ such that for every smooth metric $g$ in it
+\[
+  D(g)=2\FR(g),\qquad
+  \left(\frac{V_0}{\vol(g)}\right)^{1/n}D(g)\le L .
+\]
+Equality holds precisely for a pullback of a constant multiple of $\rd$. More precisely, after a diffeomorphism and constant scaling put
+$g=(1+u)^2\rd+2h$ as in Section~\ref{gauge}. The deficit on the right is at least $b_n(\|u\|_2^2+\|h\|_2^2)$ for some $b_n>0$. In fact, with $z=(u,h)$ and the edge transform defined below, this deficit is comparable, with constants depending only on $n$, to
+\[
+  \|z\|_{C^6}^2-\min_{A\in O(n+1)}\mathcal A z(A).
+\]
+All round integrals defining norms use probability measure.
+\end{theorem}
+Brunnbauer \cite[Sec.~5]{Br} discusses maximization of the filling ratio. The theorem addresses the local question on spheres. It gives the large-radius, near-round case of Guth's Conjecture 1 \cite{Gu} by scaling to equal filling radius and taking a ball containing the manifold. No claim is made for general metrics far from round or for the full ball-volume comparison. The round value is due to Katz \cite{Ka}. For the persistence interpretation and curvature-normalized comparison see \cite[Sec.~9]{LMO}. We include the local geometric argument to avoid any dependence on a choice of barcode convention.
+
+\section{A finite formula for the death time}
+Regard $\sph$ as a fixed subset of $\R^{n+1}$. Define
+\[
+ B(g)=\min\{\max_{i,j}d_g(x_i,x_j): x_1,\dots,x_N\in\sph,\ 
+                     0\in\operatorname{conv}(x_1,\dots,x_N)\}.
+\]
+The condition is closed. Any finite set enclosing zero has such a subset, by eliminating an affine dependence from barycentric coefficients. At $\rd$ a convex combination $\sum a_i x_i=0$ with all distinct inner products at least $c$ gives
+$0\ge c+Q\sum a_i^2\ge c+Q/N=0$ (use the inequality also for repeated entries). Equality forces a regular simplex. Compactness now puts every minimizer close to a regular simplex for uniformly close metrics.
+
+\begin{lemma}\label{top}
+In a neighborhood of $\rd$ one has $D(g)=2\FR(g)=B(g)$.
+\end{lemma}
+\begin{proof}
+For $0<r<B(g)$ radial normalization of affine interpolation defines a map on the abstract Rips realization to $\sph$. On a fine triangulation it is homotopic to the identity by short straight interpolation followed by normalization. For the Kuratowski image $K(x)=d_g(x,\cdot)$ use the open $r/2$-neighborhood in the supremum norm. A partition of unity subordinate to balls about $K(x)$ gives the same construction, since simultaneously active centers have pairwise distances $<r$. On $K(\sph)$ each active $x$ is at round distance $<\pi/2$ from the argument, by uniform metric comparison and $L/2<\pi/2$. This proves both lower bounds.
+
+For $r>B(g)$ choose a minimizing simplex. Its boundary maps by radial projection homeomorphically to the sphere and bounds the formal full simplex at scale $r$. Insert for every proper face its normalized vertex sum. At the regular simplex the dot product of the sum for a nonempty face $I$ with that for a proper face $J\supset I$ is $|I|(1+(|J|-1)c)>0$. Hence nested centers are at distance $<r$, with a fixed margin. The barycentric subdivision gives the same boundary class. Indeed for each face cone the subdivision of its boundary to its center, and inductively cone the difference of the old and new face chains, corrected by the already constructed boundary homotopy, to this same center. Every vertex used inside the face is joined to that center. Each resulting flag simplex lies in the normalized positive span of a set with pairwise positive dot products. That span on the sphere has round diameter $<\pi/2$ by compactness. Further subdivisions therefore preserve the class and give arbitrarily small mesh. This also explains independence of sufficiently fine triangulations by subdivision or the same small-simplex chain homotopy.
+
+For clarity, any finite Rips filling so obtained transfers to the open $r/2$-neighborhood. On barycentric subdivision send a face to the pointwise midrange of its Kuratowski vertices (half the sum of maximum and minimum). Interpolate affinely along flags. The entire flag lies in the ball of any vertex of its smallest face. On a sufficiently fine boundary this map is uniformly close to the original Kuratowski map, so straight interpolation stays in the neighborhood. Taking infima proves the assertion.
+\end{proof}
+
+\section{Equalizing the edges}
+Fix a regular simplex $v_1,\ldots,v_N$. Then $\sum v_i=0$ and $\sum v_iv_i^t=Q I$. Write $M=\binom N2$. At each rotation $A\in O(n+1)$ move the vertices by the round exponential in the orthogonal complement of the infinitesimal rotations. Suppress $A$ in formulas. The edge derivative is
+\[
+ (DX)_{ij}=-(X_i\cdot v_j+X_j\cdot v_i)/s .
+\]
+Its image is the zero-sum edge space. In fact $DX=0$ gives $\sum X_i=0$ by testing against each $v_j$, and the linear map taking $v_i$ to $X_i$ is then well defined and skew. Counting dimensions proves the assertion. For zero-sum data $F$, $DX=-F$ has normal solution
+\begin{equation}\label{lift}
+ X_i=\frac{s}{2Q}\left(\sum_{j\ne i} F_{ij}v_j+\frac1N\sum_j r_j v_j\right),
+ \qquad r_j=\sum_{k\ne j} F_{jk}.
+\end{equation}
+Dot products verify the equation and tangency. The matrix $\sum X_iv_i^t$ is symmetric, giving normality.
+
+Project the perturbed length vector onto the zero-sum edge space. By the implicit function theorem there is a unique small normal displacement making this projection zero, with common length $\lambda_A(g)$. The geodesics used here are short continuations of the round arcs. Indeed their endpoint exponential differential is invertible since $L<\pi$, and any competing minimizing geodesics for convergent data subconverge by the geodesic equation to the unique short arc. ODE dependence and the implicit function theorem give uniformly bounded derivatives through order three for $C^6$ perturbations by compactness of the rotation group. The displacements still enclose zero.
+In fact
+\begin{equation}\label{min}
+ D(g)=\min_A\lambda_A(g).
+\end{equation}
+A neighborhood of the regular orbit has these normal coordinates by the tubular neighborhood theorem. At fixed $A$, use the projected length vector $y$ as coordinates and write the mean length as $m_A(y)$. At the round simplex $\partial_y m_A=0$. Since $\max y_i\ge b|y|$ on the zero-sum subspace for some $b>0$, shrinking the neighborhood gives $m_A(y)+\max y_i\ge m_A(0)+b|y|/2$. Apply Lemma~\ref{top}. Only the upper bound in \eqref{min} will be needed for the inequality.
+
+\section{A slice and its orthogonal summands}\label{gauge}
+Use a pullback and a homothety to impose
+\[
+ g=(1+u)^2\rd+2h,\qquad
+ u\perp\HH_0\oplus\HH_1,\quad \tr h=0,\quad \diver h=0,
+\]
+where $\HH_j$ denotes scalar spherical harmonics of degree $j$. Here and below all linear operations use $\rd$. We give details to specify regularity. For $k=10n+60$ work with $C^{k,\alpha}$, $\alpha=1/2$. For $g$ of class $C^{k+3}$ and $\phi(x)=\exp_x X(x)$ with $X$ small in $C^{k+1,\alpha}$, take the divergence of the trace-free part of $\phi^*g$ and the degree-one projection of the positive square root of its trace divided by $n$ (the square root is taken after division). This is a $C^1$ map to $C^{k-1,\alpha}$ and a finite-dimensional factor, by the chain rule. The first factor is orthogonal to conformal Killing fields by integration by parts. Its derivative in $X$ is $\diver \mathcal L_0 X$, where $\mathcal L_0$ is the trace-free Lie derivative of $\rd$. The negative principal symbol is $|\xi|^2I+(1-2/n)\xi\otimes\xi$. Integration by parts identifies the kernel with $\ker\mathcal L_0$, and the self-adjoint elliptic Fredholm alternative and Schauder estimates give an isomorphism on the orthogonal complements on this closed manifold. The gradients of linear harmonics lie in the kernel because $\nabla^2 u=-u\rd$ there. On these gradients the second component has derivative $\diver(\nabla u)/n=-u$. Restrict $X$ to the complement plus these gradients and apply the implicit function theorem. Finally scale so the square root has mean one. This proves the required smallness in $C^{k,\alpha}$, with $m=k+3$ sufficient. All subsequent estimates use only this finite regularity. In the equality case an isometry between smooth metrics is smooth, as is seen by expressing it in exponential coordinates.
+
+View $h$ as an ambient symmetric matrix annihilating the radius. Write $\TT_l$ for the restrictions of homogeneous polynomial matrices $H(x)$ of degree $l$, harmonic componentwise, satisfying $H(x)x=0$ and $\tr H=0$. Each is divergence-free by applying the Laplacian to $H(x)x$. Conversely the spherical harmonic projections of our $h$ belong to these spaces. To see this, extend it radially with degree zero. Its ambient divergence vanishes, since its tangential part is the intrinsic divergence and its normal part is minus the trace at unit radius. Thus $x\cdot\Delta h=0$ as well. In scalar harmonic degree $j$ of $x\cdot h$ only components $l=j\pm1$ can occur by harmonic decomposition of multiplication by a coordinate. The corresponding equation for $x\cdot\Delta h$ gives the same two terms weighted by $-l(l+n-1)$, forcing both to vanish. Trace commutes with projection. Degrees zero and one vanish by tangency and symmetry. For $n=2$ a trace-free divergence-free tensor is Codazzi (check the two components in an orthonormal frame), so commuting derivatives on the unit sphere gives $\nabla^i\nabla_i h_{jk}=2h_{jk}$ and integration gives zero.
+
+
+We record why invariant quadratic forms are diagonal and scalar on these summands. Orthogonal invariant multilinear forms are spanned by contractions with Kronecker deltas. One elementary proof averages a basis tensor over a random orthonormal frame, integrating the last column conditionally on the earlier ones, then proceeding backwards. Odd moments vanish and even moments of a uniform unit vector in a subspace are sums of pairings of its projector times a constant, by polarization of the moment of one linear functional. Each projector is $I$ minus the earlier rank-one projectors. This proves the assertion also in low dimensions. Apply it to the coefficient arrays, extending forms by equivariant orthogonal projection. All internal contractions vanish (harmonicity, trace and divergence). A scalar array paired against a tensor gives zero by full symmetrization, using $H(x)x=0$. Two tensor arrays must have the same degree. Their pairings depend only on whether zero, one or two indices of the symmetric pair are exchanged with polynomial indices. If those contractions are $C_0,C_1,C_2$, symmetrizing one pair index with all polynomial indices gives
+$C_0+lC_1=0$ and $2C_1+(l-1)C_2=0$ (in the second identity start with one crossed index and symmetrize the uncrossed pair index). Thus the only invariant bilinear form up to scale is the usual inner product. This proves the asserted orthogonality and also irreducibility by applying the result to an invariant orthogonal projector.
+
+\section{Detection by the rotated edge integrals}
+Let $z=(u,h)$ temporarily denote the metric data and $g_t=(1+tu)^2\rd+2th$. Write
+\[
+ \Lambda_A(t)=\left(V_0/\vol(g_t)\right)^{1/n}\lambda_A(g_t),\quad
+ F_{ij}=\int_0^L (u(\gamma)+h_\gamma(T,T))\,dt',\qquad
+ \mathcal A z(A)=M^{-1}\sum_{i<j}F_{ij}.
+\]
+Here $\gamma$ is the oriented unit-speed round arc for the rotated edge, $T=\dot\gamma$, and $t'$ is its time. The first variation of volume is zero. Differentiating the length with fixed endpoints gives the integrand, and $\sum DX=0$ yields $\Lambda_A'(0)=\mathcal A z(A)$. This function has Haar mean zero.
+
+\begin{proposition}\label{detect}
+On the slice the kernel of $\mathcal A$ is the sum of the following spaces, omitting nonexistent summands:
+\[
+ \HH_2,\qquad \HH_5\ (n=2),\qquad
+ \TT_2,\ \TT_3,\qquad \TT_5\ (n=3).
+\]
+On its orthogonal complement,
+$\|\mathcal A z\|_{L^2(O(n+1))}\ge b_n\|z\|_{H^{-(n+2)}}$.
+\end{proposition}
+\begin{proof}
+All assertions reduce to single summands by the preceding invariant-form argument. For this proof only, let $z,w$ (the latter only for tensor tests) denote complex vectors with $z^2=w^2=z\cdot w=0$ for the bilinear dot product. Use the test polynomials
+\[
+  (z\cdot x)^l,\qquad
+  (z\cdot x)^{l-2}
+       \big((z\cdot x)(w\cdot T)-(w\cdot x)(z\cdot T)\big)^2 .
+\]
+Harmonicity and the tensor conditions follow by differentiation. Set $z_i=z\cdot v_i$ and similarly for $w$. Zero-sum lists with the indicated vanishing quadratic products are realizable, since the analysis map $z\mapsto(z_i)$ is a scaled isometry onto the zero-sum space. Put $a=\sin(L-t)/s$, $b=\sin t/s$, and $I_k(i,j)=\int_0^L(az_i+bz_j)^k\,dt$. The tests give $\sum I_l$ and $s^{-2}\sum (z_iw_j-z_jw_i)^2 I_{l-2}$ before averaging, since the determinant along a great circle is constant.
+
+\paragraph{The tail.}
+Take $p=\cos(L/2), q=\sin(L/2)$ and
+\[
+ (z_i)=(p,p,-2p/(N-2)+iq,-2p/(N-2)-iq,-2p/(N-2),\ldots),
+\]
+where $i$ in an imaginary term denotes $\sqrt{-1}$. For tensor tests use
+\[
+(w_i)=q(1,-1,i/\sqrt3,i/\sqrt3,-2i/\sqrt3,0,\ldots).
+\]
+The real and imaginary vectors employed are orthonormal by the frame identity. The tests have bounded norm. On edge 12 the determinant squared is $s^2$ and $az_1+bz_2=\cos(t-L/2)$, so $I_k\ge 5/(3\sqrt k)$ for $k\ge2$, by integrating $1-kt^2/2$ for $|t|\le1/\sqrt k$ about the midpoint. All normalized determinant weights have modulus at most one by the complex two-dimensional determinant bound applied to the orthonormal edge frame.
+
+On each other edge put $y=az_i+bz_j$, $D_*=y^2+(y')^2$. Then
+\begin{equation}\label{rec}
+ k I_k=y(0)^{k-1}y'(0)-y(L)^{k-1}y'(L)+(k-1)D_* I_{k-2}.
+\end{equation}
+This is the integral of a derivative. We have $|D_*|<1$: the squared lengths of the projections of the real and imaginary vectors of $z$ on the edge plane are the diagonal entries of a two-by-two Gram matrix whose eigenvalue difference equals $|D_*|$. Equality would require the plane to contain one real direction in their span and be orthogonal to the other. If the endpoint values are linearly independent over $\R$ this is impossible. For real endpoint values the plane would have to contain the midpoint direction $v_1+v_2$, which no other such edge does by simplex independence. For $N=4$ the edge 34 instead has $D_*=0$. Consequently $I_k=O_N(1/k)$ there by iteration, using $|y|,|y'|\le1$. Evaluation of the functional at the identity thus has norm $\gtrsim_n l^{-1/2}$ for large $l$. The Haar mean square on a unit vector is its dual norm squared divided by the dimension, by taking the trace of the invariant form. Dimensions are $O_n((1+l)^n)$ by monomial counting. This suffices for the stated weak norm.
+
+\paragraph{Low dimensions, including a finite check.}
+For $4\le N\le7$ use precisely the preceding test. For $N=4$ adjacent edges have $|D_*|=3/4$ and endpoint moduli $p,1$, with derivative modulus $1/2$ at the latter (from the endpoint formula). Thus $|I_k|\le3/k$ for $k\ge15$ on all other edges, by the base cases 15 and 16 below and \eqref{rec}, since $p^{k-1}+1/2+(3/4)3(k-1)/(k-2)<3$ for $k\ge17$. On edge 34 the direct bound is $2/k$ since $D_*=0$. For $5\le N\le7$ on other edges $|D_*|\le.89$ and $|z_i|\le.9$. Iterating $r=\lfloor k/4\rfloor$ times yields
+\[
+ |I_k|\le 2(.89)^r+\frac{4(.9)^{k/2-1}}{.11 k}.
+\]
+For $k\ge256$ the sum of at most 20 such bounds is $<5/(3\sqrt k)$ (bound $\sqrt k$ in the first term by $\sqrt{4r+3}$ and check $r=64$, then use monotonicity). The $N=4$ bound also suffices there.
+
+Here is the finite calculation for $2\le k\le255$. The zero lists for the scalar sum are $\{2,5\}$ for $N=4$ and $\{2\}$ for $N=5,6,7$. For the weighted sum they are $\{3\}$ for $N=5$ and empty for $N=6,7$. To reproduce these exact checks set $X_i=z_i/p$, $J_k=sI_k/p^k$, $A=X_j-cX_i$, $B=X_i-cX_j$. Start with $J_0=sL,\ J_1=A+B$ and iterate
+\[
+ J_k=\frac{X_i^{k-1}A+X_j^{k-1}B+
+ (k-1)(X_i B+X_j A)J_{k-2}/s^2}{k}.
+\]
+In the tensor sum write $w/q=C+iE/\sqrt3$ and use weights
+$(X_i C_j-X_j C_i)^2-(X_i E_j-X_j E_i)^2/3$ by the symmetry swapping 1 and 2. The sums are real affine forms in $sL$. Test both endpoints of $10^{-8}[m,m+1]$ for
+$m=180136229,176557360,173634946,171393209$ respectively. Cosine Taylor bounds through degrees 22 and 24 at those endpoints divided by $s$ certify the brackets. For the base cases 15,16 bound the squared modulus by convexity at these same endpoints. This is the first part of the accompanying exact verification script.
+
+
+\paragraph{All $N\ge8$.}
+For the scalar sum in degrees $3,4,5$ the result is
+$(N\int a^l-\tfrac12\int(a+b)^l)\sum z_i^l$ by the vanishing first two power sums. Write $t=1/(N-1)$. By \eqref{rec} the factors are respectively
+\[
+ \frac{2\sqrt{1+t}(1-2t)}{3t(1-t)^{3/2}},\quad
+ \frac{3[L(1-2t-2t^2)-s(t+2t^2)]}{8t(1-t)^2(1+t)},\quad
+ \frac{4s(2t^2-11t+2)}{15t(1-t)^3}.
+\]
+All are positive for $0<t\le1/7$. Take the $l$th roots of unity padded by zeros. For $l\ge6$ take two disjoint groups of coordinates, a triple of cube roots of unity scaled by a parameter $v$ and four roots of $x^4-x-1$. Their power sums on the second group are positive for exponents $3a+4b>0$ with $a,b$ nonnegative integers, by Newton's identities or $x^4=x+1$, and the first two vanish. The $v^3$ coefficient is positive when $l-3$ has this form, covering all but $l=8$. For 8 take two scaled groups of fourth roots, one variable and the other fixed, and use $v^4$.
+
+For the tensor sum let $m=l-2$ and $c_j=\binom mj\int a^jb^{m-j}>0$. With $S_j=\sum z_i^j,\ U_j=\sum z_i^j w_i^2,\ V_j=\sum z_i^j w_i$, the unnormalized weighted sum is
+\[
+ \sum_{j=0}^m c_j(S_{j+2}U_{m-j}-V_{j+1}V_{m-j+1}).
+\]
+For $l\ge4$ with $3\nmid l$ take $(z_i)=(1,1,\omega,\omega,\omega^2,\omega^2)$ and $(w_i)=(1,-1,i,-i,0,0)$ padded with zeros, $\omega$ a primitive cube root. All $V_j$ vanish. The surviving terms, including $j=1$, have $S_{j+2}=6$ and $U_{m-j}=2(1-\omega^l)\ne0$. For $3\mid l,\ l\ge6$ put $\rho=(1,\omega,\omega^2)$, $(z_i)=(\rho,v\rho,0,0)$ and
+$(w_i)=(1,1,1,-1,-1,-1,i\sqrt3,-i\sqrt3)$, padding as needed. Only edges between triples contribute to the $v^3$ coefficient. The determinant square on them is $(z_i+z_j)^2$ and both exponents $3,l-3$ are multiples of three, giving a positive coefficient.
+
+\paragraph{Vanishing.}
+The scalar quadratic sum vanishes by the tight frame identity and $\sum v_i=0$. For the scalar quintic on $S^2$, the covariance calculation in Section~\ref{scalar} gives zero variance for the sum. For tensors of degrees 2 and 3 the tests give zero by the power-sum formula, since $S_2=U_0=V_1=0$. Their rotations span the complexified spaces by the invariant-form argument (equivalently use the real and imaginary parts and their real spans). For degree 5 on $S^3$ the zero variance is checked in Section~\ref{five}. This proves the proposition.
+\end{proof}
+
+\section{Second variation on the kernel}
+Use $\E$ for Haar averaging, and also average over edges when summing endpoint formulas. On the kernel $\sum F_{ij}=0$ at every rotation. Use \eqref{lift} or any other lift with $DX=-F$. The difference is a rotation and has no effect on the second derivative of the mean: the round sum has zero differential along the entire regular orbit, and the first variation sum is identically zero there. The mean kills endpoint accelerations by the same criticality.
+
+For each edge let $J$ denote the normal Jacobi field along the round arc interpolating the normal projections of its endpoint velocities, using coefficients $a,b$ above. The second derivative of the unperturbed length from the endpoint motion is
+\[
+ I(J)=\int_0^L(|J'|^2-|J|^2)
+ =\frac{c(|J(0)|^2+|J(L)|^2)-2J(0)\cdot J(L)}s .
+\]
+For the full sum there is a useful identity
+\begin{equation}\label{std}
+ \sum I(J)=-\left(\left|\sum_iX_i\right|^2+c\sum F_{ij}^2\right)/s.
+\end{equation}
+Indeed differentiate $\sum_{i<j}\cos d_{ij}=(|\sum x_i|^2-N)/2$ twice for the round distances. The mixed contribution is twice the derivative $dF_{ij}(X)$ of the integral along the moving round arc. Its tangential part before doubling is
+$[f\,\xi]_0^L$, where $f=u+h(T,T)$ and $\xi$ is the signed tangential velocity. Its normal part is
+\begin{equation}\label{mix}
+ \int_0^L(G\cdot J+2H\cdot J'),\qquad
+ G=\nabla_\perp u+(\nabla_\perp h)(T,T),\quad H=h(T,\cdot)_\perp .
+\end{equation}
+These formulas follow by differentiating the integrand, speed and unit tangent. In the scalar case the tangential terms sum to zero because the outgoing tangents sum to zero at each vertex.
+
+For a pure scalar perturbation the fixed-arc length is linear in the parameter. Using the moving round arcs as competitors therefore bounds the second derivative from above by the mean of $I(J)+2dF(X)$ plus the volume correction $-(n-1)L\|u\|_2^2$. This comparison is legitimate with the actual equalized endpoints because first derivatives agree. For a pure TT variation normalize $\E f^2=1$ on unit frames. Then $\|h\|_2^2=n(n+2)/2$ by the fourth moment of a unit tangent. The volume correction is $2L\|h\|_2^2/n$ from the determinant, while the fixed-arc second derivative averages to $-L$. There is an additional saving by bending the arcs. With
+$R=G-2H'$ and $\mathcal G=(-\partial_t^2-1)^{-1}$ for Dirichlet data on $[0,L]$, the resulting upper bound is
+\begin{equation}\label{TTbound}
+ (n+1)L+\E\av_{\rm edges}\{I(J)+2dF(X)\}
+       -\E\int_0^L R\cdot\mathcal G R .
+\end{equation}
+Indeed add the normal field $Y=-\mathcal G R$ to the velocity with zero endpoints. It is realized by exponentiating along the moving round arcs using a smooth extension of this field. The extra terms are $I(Y)+2\int R\cdot Y$ because $J''+J=0$. The length index form here follows directly by expanding the speed of the round exponential variation to second order, or by integrating the second variation of arc length on the unit sphere. Positivity for zero endpoints follows from $L<\pi$.
+
+\section{The scalar exceptional spaces}\label{scalar}
+For $u(x)=x^t A x$ with symmetric trace-free $A$ and $\|u\|_2=1$ write
+\[
+ p_i=u(v_i),\quad W=Q^{-1}\sum p_i v_i,\quad
+ \alpha=(s-cL)/(2s),\quad \beta=Ls/(2Q).
+\]
+Take $X_i=\alpha(Av_i-p_i v_i)+\beta(W-p_i v_i)$. Since $W\cdot v_i=p_i$, direct integration of $(av_i+bv_j)^t A(av_i+bv_j)$ gives $DX=-F$. For a parallel unit normal $\nu$ put $x=\nu^tAv_i,\ y=\nu^t Av_j,\ w=\nu\cdot W$ and $K=1/[2(1+c)]$. Polarizing the covariance
+$\E u(v)u(v')=((n+1)(v\cdot v')^2-1)/n$ gives
+\[
+ \E x^2=\E y^2=K,\quad \E xy=cK,\quad
+ \E wx=\E wy=2Kc,\quad \E w^2=2K(1+c).
+\]
+In the last two identities use $\sum (\nu\cdot v_i)^2=Q$. The endpoint sum and difference in this normal direction are $\alpha(x+y)+2\beta w$ and $\alpha(x-y)$. Thus per normal the mean index form and the doubled mixed term are respectively
+\[
+ -4KQ(2\alpha\beta c+\beta^2(1+c))/s,\qquad
+ 4K\alpha L+8K\beta c(L+s)/(1+c).
+\]
+For the second expression use $G_\nu=2(ax+by)$ and $\int(a\pm b)^2=(L\pm s)/(1\pm c)$. Subtracting $L$ per normal for the volume yields the upper bound
+$-(n-1)QL^2/(2s)<0$.
+
+
+For $n=2$, take a unit quintic harmonic. Its rotation covariance is $P_5(x\cdot y)$ with $P_5(t)=(63t^5-70t^3+15t)/8$ by the zonal harmonic equation and normalization. For clarity the following matrix calculation specifies the finite arithmetic. Order edges lexicographically. Let $U$ take the two endpoint normal components for each oriented edge with $\nu_{ij}=v_i\times v_j/s$ and set
+\[
+ P=-UD^t(DD^t+\mathbf1\mathbf1^t/6)^{-1},\qquad
+ B_0=I_6\otimes\frac1s\begin{pmatrix}c&-1\\-1&c\end{pmatrix}.
+\]
+With $b_1=a,b_2=b$ and $Z=\gamma_e(t)\cdot\gamma_j(v)$ define
+\[
+ A_{ej}=\iint P_5(Z)\,dt\,dv,\quad
+ B_{e,jr}=\iint P'_5(Z)(\gamma_e(t)\cdot\nu_j)b_r(v)\,dt\,dv .
+\]
+All integrations are on $[0,L]$. Expanding gives $A$ entries for identical, adjacent and opposite edges
+$4328/6075,-112/405,2392/6075$; hence the row sum is zero. Using vertices $(1,1,1),(1,-1,-1),(-1,1,-1),(-1,-1,1)$ divided by $\sqrt3$, the entries of row 12 of $B$ at edge 13 are $\sqrt6(38,206)/405$. Direct matrix multiplication gives
+\[
+ \tr(B_0PAP^t)/6=38\sqrt2/2025,\qquad
+ 2\tr(PB)/6=-44\sqrt2/45 .
+\]
+Indeed $PF$ is the normal endpoint velocity vector, $B$ pairs integrated values with their normal endpoint derivatives, and $B_0$ is the index form. For every monomial $\cos^p t\sin^q t$ here $p+q$ is odd. Integrate by substituting $\cos t$ when $q$ is odd and $\sin t$ otherwise. This yields the stated rational radical calculation without quadrature error. The upper bound after normalization is $-L-1942\sqrt2/2025$.
+
+\section{Along an edge in a tensor mode}
+For a pure tensor of degree $l$ normalized as above, let $P(t)=\E f(0)f(t)$. Along the oriented great circle $f$ is a homogeneous polynomial of degree $l-2$ in its sine and cosine. Indeed, on the two-plane a symmetric polynomial matrix annihilating $(x,y)$ is a polynomial multiple of $(-y,x)^{\otimes2}$, by divisibility. This gives $P=1,\cos t$ for $l=2,3$. In the remaining case $l=5,n=3$ one has
+\[
+ P(t)=(10\cos^3 t-3\cos t)/7 .
+\]
+To see this, fix the initial frame $(x,T)$. The polynomial $\E f(0)h_y(x,x)$ is harmonic homogeneous of degree five in $y$ and annihilates radial components at $y$. For $y=x\cos t+U\sin t$, it equals $\sin^2 t\,P(t)$ times the normalized degree-two zonal harmonic in $U$ about $T$: it depends linearly on the trace-free quadratic input in $T$, and is invariant under simultaneous rotations fixing $x$. The harmonic equation for the factor after the degree-two term in $x^\perp$ is $(1-z^2)p''-(n+4)zp'+(l-2)(l+n+1)p=0$, $z=\cos t$, $p(1)=1$, giving the expression.
+
+Use the same normal vectors along the edge. Define $B(t)=\E H(0)\cdot H(t)$, $C(t)=\E H(0)\cdot G(t)$, $D_1(t)=\E G(0)\cdot G(t)$. Then
+\begin{align*}
+ 2B&=n\cos t\,P+\sin t\,P',& C&=n\sin t\,P-\cos t\,P',\\
+ D_1&=\cos t\{(l(l+n-1)-2)P+P''\}-(n+1)\sin t\,P'.
+\end{align*}
+Here are details of differentiation. For each normal $\nu$ write $A_\nu,B_\nu$ for skew-adjoint frame derivatives rotating $x$ toward $\nu$ or $T$ toward $\nu$ respectively, transporting the entire frame. At zero they give $G_\nu,2H_\nu$ on $f$. The corresponding local generators at $t$ are $\cos t\,A_\nu+\sin t\,B_\nu$ and $-\sin t\,A_\nu+\cos t\,B_\nu$. At the starting frame the sums of
+$B_\nu^2 f,A_\nu B_\nu f,B_\nu A_\nu f,A_\nu^2 f$ are respectively
+\[
+ -2nf,\quad -2f',\quad -(n+1)f',\quad
+ -[l(l+n-1)-2]f-f'' .
+\]
+The first is the tangent-sphere Laplacian. For the second, differentiate $2h(T,\nu)$ in the base direction and use zero divergence. In the third, varying the derivative direction normal to $T$ introduces $-(n-1)f'$ in addition to $-2f'$. For the fourth, the full scalar spherical Laplacian on $h_x(T,T)$ with ambient $T$ fixed gives $-l(l+n-1)f$; the omitted great-circle term is $f''-2f$ by tangency. Moving derivatives by Haar invariance and using $\E f'(0)f(t)=-P'(t)$ proves the formulas.
+
+Stationarity and reversal give $\E R(0)\cdot R(t)=D_1+4C'-4B''$. Substitution gives, in the three respective cases,
+\begin{equation}\label{covs}
+ 8n\cos t,\qquad (n+1)(2+9\cos 2t),\qquad
+ (81+252\cos 2t+375\cos 4t)/7 .
+\end{equation}
+A covariance term $\cos jt$ contributes to the expected Green integral the factor
+\[
+ I_j=\frac{L-2(c-\cos(jL))/(s(j^2-1))}{j^2-1},
+ \quad I_1=\frac{L-L^2c/s}{4}.
+\]
+Indeed solve with right side $e^{ijt}$ by subtracting its endpoint Jacobi interpolation and dividing by $j^2-1$, then integrate against $e^{-ijt}$ and take real parts, using a limit at 1.
+
+\section{Tensor degrees two and three}
+Write $T_{ij}=(v_j-cv_i)/s,\ A_{ij}=h_{v_i}(T_{ij},T_{ij}),\ k_0=Q/s$. Each row of $A$ sums to zero since the outgoing directions form a tight frame. In degree two $F_{ij}=LA_{ij}$ and $A_{ij}=A_{ji}$. In degree three $F_{ij}=k_0(A_{ij}+A_{ji})$ by sine interpolation. Suitable velocities are
+\[
+ X_i=\eta\sum_{j\ne i} A_{ij}v_j,\qquad
+ \eta=L/(2k_0)\quad\text{or}\quad 1
+\]
+respectively. They are tangent and $X_i\cdot v_j=\eta Q A_{ij}$ for $i\ne j$. The doubled tangential contribution is $-4\eta k_0$ after averaging. By \eqref{std} the round contribution is at most $-cL^2/s$ or $-2ck_0$, respectively, since the degree-three variance is $2k_0^2(1+c)=2Q$.
+
+For edge $ij$, condition on its initial frame, keeping the tensor fixed and rotating the other vertices. The conditional mean of the initial normal velocity is $K H(0)$ with
+\[
+ K=\eta\,\frac{2cQ}{s(1+c)}<0.
+\]
+Indeed $v_a=cv_i+ck_0 T_{ij}+w_a$ for a remaining vertex, with $\sum w_a w_a^t=Q I$ on the normal space. In $\sum A_{ia}w_a$ the cubic and linear terms average to zero by reflection, and the cross term gives the expression. The terminal mean is $-K H(L)$.
+
+For normal motion of the initial vertex the derivative of $F$ is represented in degrees two and three by
+\[
+ L(G(0)-2cH(0)/s),\qquad
+ k_0\big(G(0)-2(cH(0)+H(L))/s\big).
+\]
+These follow by differentiating the endpoint formulas. In the second formula the outgoing direction at the terminal vertex is $-T(L)$. Since $C(0)=0$, $B(0)=n/2$ and in degree three $B(L)=cn/2$, the expected normal contribution is nonpositive in both degrees, including the terminal derivative by symmetry.
+
+In degree two the Green saving is $2nL(1-Lc/s)>(n+1)L$. In degree three it is
+$(n+1)(2I_0+9I_2)=(n+1)[L+2k_0(1-2c)]>(n+1)L$.
+The tangential contributions strictly outweigh the respective round upper bounds, proving negativity in \eqref{TTbound}.
+
+
+\section{Tensor degree five on the three-sphere}\label{five}
+In this section only let $\begin{pmatrix} a&b\\c'&d\end{pmatrix}$ be the cross Gram matrix of two orthonormal frames $(X,T),(Y,V)$ in $\R^4$. Write $r=c'$. The covariance of the two values of $f$ is $\mathcal K$, where
+\begin{align*}
+14\mathcal K={}&210a^5d^2-105a^5-420a^4brd+210a^3b^2r^2\\
+ &-105a^3(b^2+r^2)-240a^3d^2+125a^3+180a^2brd\\
+ &-45ab^2r^2+30a(b^2+r^2)+51ad^2-27a-6brd .
+\end{align*}
+We specify a linear system certifying this polynomial. Fix $Y,V$. Before orthonormalizing $X,T$, include $e=X^2,f_*=X\cdot T,g=T^2$. Invariance under the orthogonal group of $\{Y,V\}^\perp$ gives a polynomial in these seven variables by the pairing argument above. Use all 36 monomials
+\[
+ a^i b^j r^k d^m e^u f_*^w g^z,\qquad
+ i+j+2u+w=5,\quad k+m+w+2z=2,\quad j+m\text{ even}.
+\]
+Impose $X\cdot\partial_T=0,\ \Delta_T=0,\ \Delta_X=0$ on this polynomial and value one for coincident orthonormal frames. At $e=g=1,f_*=0$, coefficients with $j+m>2$ vanish because of degree two in $V$ (apply the pairing argument also with the other frame fixed). These are polynomial identities since the Gram variables range over an open set with the indicated orthonormality constraints. Equating coefficients gives rank 36 with the displayed restriction; the script implements this elimination.
+
+Here is an exact evaluation of the needed correlations. On an edge $f$ is cubic in sine and cosine. With $p=\cos(L/2),q=\sin(L/2)$ the integral is
+\[
+ \frac{q}{3p}\{f(0)+f(L)\}+\frac{4q}{3}f(L/2).
+\]
+Check the two even functions $\cos t,\cos^3 t$ centered at the midpoint; odd functions integrate to zero. If $e_1,e_2$ denote the endpoint basis, the frame matrices in that basis are
+\[
+ P_1=[e_1,(e_2-ce_1)/s],\quad
+ P_2=[e_2,(e_1-ce_2)/s],\quad
+ P_3=[(e_1+e_2)/(2p),(e_2-e_1)/(2q)].
+\]
+Reversing the tangent at the second endpoint leaves $f$ unchanged. For an endpoint cross Gram matrix $M_*$ define $U(M_*)=\sum_{i,j}\mu_i\mu_j\mathcal K(P_i^t M_* P_j)$ with the three quadrature weights $\mu_i$. The covariances of $F$ on identical, adjacent and disjoint edges are
+\[
+ 235/144,\qquad -10895/40824,\qquad -835/81648.
+\]
+The first plus six times the second plus three times the third is zero, proving the kernel assertion.
+
+For the initial normal derivative on edge 12, the coefficient of $F_{ij}$ in $X_1$ from \eqref{lift} is
+\[
+ Z_{ij}=\frac{s}{2Q}\left(\frac{v_i+v_j}{5}
+                       +\mathbf 1_{i=1}v_j\right),\qquad i<j .
+\]
+Project it orthogonally to the complement of $v_1,v_2$, obtaining $Z^\perp_{ij}$. In differentiating the first integral only, the angle and quadrature data have zero first derivative. The direction of variation in $M_*$ has first row $(Z^\perp_{ij}\cdot v_i,Z^\perp_{ij}\cdot v_j)$ and second row zero. Applying $dU$ in this direction is precisely the covariance with the initial normal derivative, since the second edge stays fixed even for a shared vertex. In units of $\sqrt{15}$, the answers for $12,1a,2a,ab$ with $a,b>2$ are
+\[
+ 0,\quad 251/102060,\quad -5417/1224720,\quad 54937/979776 .
+\]
+Summing with multiplicities $1,3,3,3$ and multiplying by four (two endpoints and the mixed factor) yields $17671\sqrt{15}/27216<3$.
+
+For completeness $DD^t$ has diagonal 2, adjacent entries $-1/n$ and disjoint entries zero. On zero-sum edges its least eigenvalue is $(n+2)/n$, by using the unsigned vertex-edge incidence matrix $B$ with $BB^t=(N-2)I+\mathbf1\mathbf1^t$ and $B^tB$ equal to twice the identity plus edge adjacency. Thus the minimum-norm lift satisfies
+$\E|X_1|^2\le(6/5)(235/144)$ for $n=3$. Cauchy--Schwarz bounds the doubled tangential term by $4\sqrt{(6/5)(235/144)}<6$. The round term is at most $-c(235/144)/s<1$. From \eqref{covs} the Green saving is $(81 I_0+252 I_2+375 I_4)/7>32$ (use $1.823<L<1.824$, certified by the cosine series). Since $4L<8$, \eqref{TTbound} is strictly negative.
+
+\section{From the kernel to a neighborhood}
+Write $z=z_0+z_1$ in the slice for the kernel and its orthogonal complement. Set $A=\|z_0\|_2$, $B=\|z_1\|_{C^6}$, $\delta=\|z\|_{C^k}$, $k=10n+60$. The averaged second derivative is an invariant quadratic form, so there are no cross terms between distinct summands. The preceding upper bounds give
+\[
+ \int\Lambda_\Omega(1)\,d\Omega_{\rm Haar}
+ \le L-b A^2+C B^2+C(A+B)^3
+\]
+where $\Omega$ ranges over the orthogonal group. This follows from the uniform Taylor bound in Section 3 and bounded projection to a finite-dimensional kernel. The first derivative has zero integral.
+
+Suppose the normalized minimum is at least $L-\eta(A+B)^2$ with $0<\eta\le1$. Then $(\mathcal A z_1)_-\le C(A+B)^2$ pointwise. Since its integral equals that of the positive part and $\|\mathcal A z_1\|_\infty\le CB$, Proposition~\ref{detect} implies
+\[
+ W^2:=\|z_1\|_{H^{-(n+2)}}^2\le C B(A+B)^2 .
+\]
+Using componentwise round Sobolev norms, embedding $H^{n+7}\hookrightarrow C^6$ and interpolation give
+\[
+ B\le C W^\theta\delta^{1-\theta},\qquad
+ \theta=\frac{k-n-7}{k+n+2}>\frac23 .
+\]
+If $B>0$, substitution and division by $B^{\theta/2}$ yield
+$B\le C(A+B)^{2\theta/(2-\theta)}\delta^{2(1-\theta)/(2-\theta)}
+\le C(A+B)\delta^{\theta/(2-\theta)}$.
+Thus for small $\delta$, $B=o(A)$ uniformly whenever $z\ne0$ under the supposition. The average is then $\le L-bA^2/2$, contradicting the minimum bound for a fixed sufficiently small $\eta>0$. For $z=0$ the equality is immediate. Since $A+B$ is equivalent to $\|z\|_{C^6}$, we have the asserted quadratic lower bound even in that norm. Finally \eqref{min} and the uniform Taylor bound show that the deficit differs from $-\min\mathcal A z$ by at most $C\|z\|_{C^6}^2$. Absorbing that error using the lower bound proves the two-sided comparison. This proves Theorem~\ref{main}.
+
+\paragraph{Order of the deficit.}
+For a nonzero trace-free quadratic scalar mode, the first variation vanishes for every rotation. Equation \eqref{min} and a uniform Taylor estimate give an upper bound $O(t^2)$ for the deficit, while the theorem gives a lower bound of order $t^2$. Thus the power two in this slice cannot be decreased. In contrast, if $\mathcal A z\ne0$, the right derivative of the normalized death time is $\min\mathcal A z<0$ by \eqref{min} and zero mean.
+
+\section{A local scalar curvature consequence}
+\begin{proposition}
+In a sufficiently small neighborhood as in Theorem~\ref{main}, if $\operatorname{Scal}_g\ge n(n-1)$, then
+$\FR(g)\le L/2$, with equality only for a unit round metric up to isometry.
+Consequently, for any nonround metric normalized to have filling radius $L/2$ in this neighborhood, a single center has strictly larger balls than the unit sphere for all sufficiently small positive radii. The small-radius threshold may depend on the metric.
+\end{proposition}
+\begin{proof}
+The volume comparison needed here is known under the weaker assumption of $C^2$ closeness, see Yuan \cite[Corollary B]{Yu} for $n\ge3$. To make the implication self-contained in our range, we give the argument. For $n=2$ use Gauss--Bonnet. For $n\ge3$ assume $\vol(g)\ge V_0$ and write the pulled back metric as $b^2\widehat g$ where $\widehat g$ is in the slice, with data $z=(u,h)$. Since $\vol(\widehat g)/V_0=1+O(\|z\|_2^2)$ we have $b^2\ge1-C\|z\|_2^2$. Put $R_0=n(n-1)$. The linearization
+$R'(j)=\diver\diver j-\Delta\tr j-(n-1)\tr j$ at the sphere gives
+\[
+ -2(n-1)(\Delta+n)u\ge -C\|z\|_{C^2}^2
+\]
+by $R(\widehat g)\ge b^2R_0$. The left side has zero integral and supremum norm $O(\|z\|_{C^2})$. By the spectral gap off degree one,
+\[
+ \|u\|_{H^2}^2\le C\|z\|_{C^2}^3\le C\delta\|z\|_2^2.
+\]
+The last inequality follows by interpolating $H^{n+3}$ between $L^2$ and $H^k$.
+
+The normalized action $E(g)=\vol(g)^{2/n-1}\int R(g)\,dV_g$ is scale invariant and critical at $\rd$. Its TT Hessian on $j$ is
+\[
+ -\tfrac12 V_0^{2/n-1}\int (|\nabla j|^2+2|j|^2)\,dV_0.
+\]
+Indeed differentiating the Christoffel symbols gives
+$2\operatorname{Ric}'_{ab}=\nabla^i\nabla_a j_{ib}+\nabla^i\nabla_b j_{ia}-\Delta j_{ab}-\nabla_a\nabla_b\tr j$.
+Each of the first two terms is $nj_{ab}$ by the unit curvature commutator on TT fields. Differentiating the first variation, whose tensor after removing the volume factor is $-\operatorname{Ric}+(R/2-(n-2)\bar R/(2n))g$ with $\bar R$ the average scalar curvature, gives the assertion and zero mixed term with a pure trace field. The trace Hessian is bounded by $C\|u\|_{H^2}^2$ by the same formula. Taylor's remainder is bounded by $C\|z\|_{C^2}^3$. Hence unless $z=0$, for small $\delta$ we obtain $E(g)<E(\rd)$, impossible under the two lower bounds on curvature and volume. If $z=0$, they force $b=1$. This proves $\vol(g)\le V_0$ and the first conclusion follows from Theorem~\ref{main}.
+
+For the last conclusion a metric as stated has a point with scalar curvature $<R_0$. There the relative volume of a ball compared with a Euclidean ball is $1-R(g)r^2/(6(n+2))+O(r^3)$ by integrating the normal-coordinate volume density $1-\operatorname{Ric}_{ij}x^ix^j/6+O(|x|^3)$. This gives the strict inequality.
+\end{proof}
+
+\paragraph{Checks and limitations.}
+The accompanying file \texttt{Sphere-FillRad-check.py} uses Python 3 and SymPy. It checks the small-dimension moment table, the scalar quintic matrices, and the tensor quintic covariance and endpoint calculation. It is not a formalization of the proof. The analytic argument uses the classical implicit function theorem, elliptic Fredholm theory, spherical harmonic expansion and elementary Sobolev estimates. It does not assume an unpublished geometric comparison theorem.
+
+\begin{thebibliography}{9}
+\bibitem{Br} M. Brunnbauer, \emph{Filling inequalities do not depend on topology}, \href{https://arxiv.org/abs/0706.2790v3}{arXiv:0706.2790v3} (2008), especially p.~12.
+\bibitem{Gu} L. Guth, \emph{Volumes of balls in large Riemannian manifolds}, Ann. of Math. (2) \textbf{173} (2011), 51--76, \href{https://annals.math.princeton.edu/2011/173-1/p02}{Conjecture 1}.
+\bibitem{Ka} M. Katz, \emph{The filling radius of two-point homogeneous spaces}, J. Differential Geom. \textbf{18} (1983), 505--511.
+\bibitem{LMO} S. Lim, F. M\'emoli, O. B. Okutan, \emph{Vietoris--Rips persistent homology, injective metric spaces, and the filling radius}, \href{https://arxiv.org/abs/2001.07588v8}{arXiv:2001.07588v8}.
+\bibitem{Yu} W. Yuan, \emph{Volume comparison with respect to scalar curvature}, \href{https://arxiv.org/abs/1609.08849v3}{arXiv:1609.08849v3}, Corollary B.
+\end{thebibliography}
+
+\noindent AI assistance was used.
+\end{document}

@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{theorem}{Theorem}
+\title{A simultaneous Fourier amplitude lower bound for Brownian graph measures}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Almost surely, every probability measure on a standard \(m\)-dimensional Brownian graph with finite normalized Fourier limsup has an \(L^2\) time density. Its limsup is at least \(\sqrt{m/2}\) times the norm of that density. The bound holds for measures chosen after the complete path is known. No such probability measure attains the value \(\sqrt{m/2}\).
+\end{abstract}
+\begin{theorem}
+Let \(B:[0,1]\to\mathbb R^m\) be standard Brownian motion and \(Z_t=(t,B_t)\). With probability one, simultaneously for every probability \(\mu\) on the graph, if
+\[
+ L(\mu)=\limsup_{|q|\to\infty}\sqrt{|q|/\log|q|}\,|\widehat\mu(q)|<\infty,
+\]
+then its time projection \(\nu\) equals \(w\,dt\) and \(L(\mu)\ge\sqrt{m/2}\|w\|_2\). In particular \(L(\mu)>\sqrt{m/2}\) for every probability measure on the graph.
+\end{theorem}
+We use angular Fourier frequencies. Related work of Fraser and Sahlsten \cite{FS} treats the Fourier dimension and natural graph measure. Our conclusion concerns the amplitude, and its simultaneous quantifier allows arbitrary path dependence.
+\section{Frequency probes and conditional estimates}
+Let \(\phi_p(t)=e^{ip\cdot Z_t}\), \(p=(u,v)\), \(D(p)=\max(1,|u|,|v|^2)\), and \(n=1+m/2\). The lattice \((2\pi\mathbb Z)^{1+m}\) has \(O(R^n)\) points with \(D(p)\le R\). Fix a real dyadic step \(g\) of unit \(L^2\) norm. For dyadic \(T\), take a small rectangular window in the normalized frequencies \((u/T,v/\sqrt T)\) about \((1,\sqrt2 e_1)\), and put
+\[
+ \sigma_p^2=\frac{T|v|^2}{u^2+|v|^4/4},\qquad
+ X_p=\frac{\sqrt T}{\sigma_p}\int_0^1g(t)\phi_p(t)\,dt.
+\]
+The smooth weights \(b_p\) are obtained by evaluating a fixed nonnegative smooth nonzero function of compact support in the window and dividing by the sum. They have sum one, each \(O(T^{-n})\). Choose the window small enough to ensure all signed sums of three of its vertical frequencies, repetitions allowed, have norm bounded below by a positive multiple of \(\sqrt T\); the same holds for one vertical frequency.
+
+We give the conditional estimates used below. It\^o's identity, on any interval with constant weight, is a sum of a stochastic integral and an endpoint difference:
+\[
+ \sqrt{D(p)}\int_I\phi_p(t)\,dt
+ =\frac{-i\sqrt{D(p)}v}{iu-|v|^2/2}\cdot\int_I\phi_p(t)\,dB_t
+   +\frac{\sqrt{D(p)}}{iu-|v|^2/2}(\phi_p(\sup I)-\phi_p(\inf I)).
+\]
+It implies fixed moment bounds \(O_r(\sqrt{|I|}+D(p)^{-1/2})\), and the fixed-lattice Fourier bound \[O\!\left(D(p)^{-1/2}\sqrt{\log(2+D(p))}\right)\] almost surely, with the same bound in arbitrary high-probability polynomial-size tests by the exponential martingale inequality. Finite step weights merely introduce finitely many endpoints. All high-probability bounds below allow an arbitrarily small fixed power \(T^\epsilon\) loss and an exceptional probability \(O(T^{-A})\) for any specified \(A\), by taking sufficiently high fixed moments and applying a union bound.
+
+First use a coarse dyadic skeleton of mesh \(\ell\asymp T^{-1/8}\). Conditional on it, intervals are independent Brownian bridges. Their normalized increments in \(X_p\) have conditional fixed moments \(O(T^\epsilon\sqrt\ell)\) by the unconditional It\^o bound and conditional Markov. Each interval mean is \(O(T^{-1/2})\): the absolute bridge characteristic factor has integral \(O(T^{-1})\), since \(|v|^2\asymp T\) and its exponent is \(-|v|^2 s(\ell-s)/(2\ell)\). Summing gives a negative-power mean. Covariance to leading order is the integral of the product of the integrands in the stochastic terms, by the It\^o isometry. Specifically, replace the conditional bridge second products by those conditioned on the left endpoint: their differences form a skeleton martingale sum, with each term \(L^r=O_r(\ell)\), so the sum is \(O(T^\epsilon\sqrt\ell)\). The endpoint cross errors in this step are \(O((T\ell)^{-1/2}+(T\ell)^{-1})\) by Cauchy--Schwarz. The corresponding martingale replacement restores the realized integrand product. Subtracting the conditional means incurs at most \(O((T\ell)^{-1})\). Hence each diagonal complex covariance tends to one, pseudo-covariances vanish, and cross covariances are negative-power small for \(D(p-r)\ge T^\eta\) for each fixed \(\eta>0\); use the Fourier bound on \(g^2\phi_{p-r}\) and \(g^2\phi_{p+r}\).
+
+Here is the expansion rule used with this coarse skeleton. For any fixed number of frequencies and finite-dimensional smooth test supported in \(|X|\le\log^2T\), with all its fixed-order derivatives bounded by a fixed power \(T^C\) times logarithmic powers, its conditional expectation is that under the matching Gaussian plus a finite sum of Gaussian expectations of derivatives with negative-power coefficients and a remainder \(O(T^{-A})\) for any prescribed \(A\). Expand the interval characteristic functions and their logarithms on \(|\theta|\le T^{1/160}\). Each degree \(k\) remainder scales as \((T^{1/160+\epsilon}\sqrt\ell)^k\), with only \(O(\ell^{-1})\) intervals. After taking out the exact mean and covariance the first term is degree three and is a negative power uniformly on this ball. Expand its exponential to fixed sufficiently high order, and use integration by parts in Fourier inversion outside the ball to make the tail \(O(T^{-A})\). This does not require a lower covariance eigenvalue. One can insert any bounded random variable of one bridge by replacing just that interval factor and dividing by its original characteristic function; this is bounded away from zero on the Taylor ball. Expanding that ratio to the same required accuracy results in another finite derivative sum with coefficients bounded by powers of \(T\), with nonconstant coefficients negative powers. This includes a phase \(\phi_{p-r}(t)\) at a fixed time \(t\); outside its bridge the factor is skeleton measurable. For any prescribed remainder order, all derivative orders are fixed first, independently of the logarithmic powers of the test function.
+
+For weakly correlated groups, Taylor expansion in the cross covariance gives the independent-group derivative expectations plus a remainder of arbitrary prescribed negative-power order. This uses the Gaussian differentiation identity, with one derivative in each of the two corresponding groups, along the positive-semidefinite convex interpolation from the independent law. Errors use finitely many derivatives and powers of the small cross covariance. In particular, if a function has zero Gaussian derivative expectations up to a sufficiently large finite degree, all terms involving that group at independent covariance vanish. Cutoffs of polynomials at radius \(\log^2T\) change these cancellations only by superpolynomially small amounts. The same cutoff is harmless for the actual \(X_p\) by the lattice martingale bound.
+\section{A smoothed rare shell and its high-order errors}
+Fix \(0<\beta<m/2\), \(s=\beta\log T\), and a nonnegative nonzero smooth \(\chi\) compactly supported in \((0,1)\). For a standard circular complex normal \(G\) of complex variance one put
+\[
+ h_T(z)=\frac{\bar z\chi(|z|^2-s)}{a_s},
+ \qquad a_s=\EE[|G|^2\chi(|G|^2-s)]\asymp s e^{-s}.
+\]
+Thus \(\EE[h_T(G)G]=1\) and \(\EE|h_T(G)|\sim s^{-1/2}\).
+Almost surely along dyadic \(T\),
+\[
+ \sqrt s\sum_p b_p |h_T(X_p)|\longrightarrow1.
+\]
+Indeed the one-point and separated two-point Gaussian densities on the shell differ from the respective independent standard densities by a factor \(1+O(T^{-c})\), since the means and covariance errors are negative powers and the shell radius is logarithmic. Apply the preceding expansion to \(\sqrt{s}|h_T|\) and its product in two coordinates: each derivative has amplitude \(O(T^\beta\log^C T)\) and the shell probabilities cancel the powers, leaving negative errors in the expansion. Nearby pairs have product expectation \(O(T^{\beta+\epsilon})\) by Cauchy--Schwarz and the one-point second moment. Their total weight is \(O(T^{-n+n\eta})\). Choose \(\eta\) small, apply Chebyshev and sum over dyadic \(T\).
+
+Expand \(h_T\) into its Gaussian Wick polynomial \(P_J\) through degree \(J\) for each coarse-skeleton marginal and remainder \(R_p\). In real coordinates, if mean and covariance are \(m_p,C_p\), the degree \(k\) tensor is the contraction of \(\EE D^k h_T(G_p)/k!\) with the coefficient tensors of \(e^{t\cdot(z-m_p)-t^\top C_p t/2}\) (with the usual factorial normalization of the Wick tensor). Hence \(\EE D^kR_p(G_p)=0\) through degree \(J\). These coefficients have only logarithmic growth by the shell estimate.
+
+For a fixed \(t\), compute the expected squared modulus of \(\sqrt T\sum b_p\sigma_p^{-1}R_p(X_p)\phi_p(t)\) under the coarse skeleton, inserting the single phase in the two-point expansion. At separated pairs use independent-group expansion; choose \(J\) after the finite Taylor and interpolation orders so that all the terms vanish. At nearby pairs, the second moment bound is \(O(T^{\beta+\epsilon})\) and there are at most \(O(T^{n+n\eta})\) pairs; the insertion is bounded by one. Integrate in \(t\). This gives a bound \(O(T^{\beta-m/2+n\eta+\epsilon})\) for the squared norm, negative power for small \(\eta,\epsilon\). Conditional Markov and dyadic summability give a negative-power pathwise \(L^2(dt)\) bound.
+
+Replace the Wick Gaussian marginals by standard circular ones. Their coefficients differ by negative powers, by differentiating the Gaussian density on the shell and using the polynomial dependence of the Wick tensors on mean and covariance. Such pointwise uniform coefficient errors, multiplied by logarithmically bounded values of \(X_p\), give a negative-power error in the summed \(L^2\) kernel: fix \(v\), use orthogonality in \(u\) after cancelling \(e^{iv\cdot B_t}\), and then sum over the \(O(T^{m/2})\) choices of \(v\). The \(\sqrt T\) outside cancels since there are \(O(T)\) orthogonal frequencies carrying coefficients \(O(T^{-n})\). The standard polynomial has only odd degrees by symmetry and linear term exactly \(\bar z\).
+\section{Fine-skeleton cubic gain}
+Use a finer dyadic skeleton with \(M\asymp T^{3/4}\) intervals of length \(\ell'=1/M\), after the Wick coefficients have been made deterministic. Interval moments are \(O(T^\epsilon\sqrt{\ell'})\) and means \(O(T^{-1/2})\). The total mean is \(O(T^{-1/8+\epsilon})\), the third conditional cumulants are \(O(T^{-3/4+\epsilon})\), and cumulants of order \(k\ge4\) are \(O(T^{-3(k-2)/8+\epsilon})\). For the first and third orders expand into the phase and its conjugate. Each term is \(g(t_i)^j\phi_d(t_i)H(\Delta_i)\), with \(j=1,3\), signed frequency sum \(d\), standardized independent increment \(\Delta_i\), and fixed moment bounds on \(H\) of \(O(T^{-1/2})\), \(O((\ell')^{3/2})\) respectively, by the bridge mean and conditional moment estimates. The centered increment functions form a martingale sum. For the constant term use the same bound after centering \(\phi_d(t_i)\) one time step earlier; its predictable term after the first interval has absolute value \(e^{-cT\ell'}\), by the restriction on vertical frequency sums. For order at least four sum the absolute interval bounds.
+
+Write \(C_{pr}\) for the largest absolute real conditional cross-covariance of the two variables. Then
+\[
+ \sum_{p,r}b_pb_r C_{pr}^3=O(T^{-9/8+4\epsilon}).
+\]
+The bridge-to-left-endpoint martingale comparison contributes \(O(T^{-3/8+\epsilon})\) per pair. To improve the endpoint covariance bound, their normalized coefficients are \(O(T^{-1/2})\), and the right endpoint phase is its conditional mean plus an It\^o integral with integrand bounded by \(C\sqrt T e^{-cT(t_{i+1}-t)}\). The conditional cross product of one such endpoint and a stochastic integral is \(O(T^{-1})\); the endpoint--endpoint term has the same bound. Upon taking out the starting phase \(\phi_{p\pm r}(t_i)\), these are deterministic and independent of the interval index, apart from the fixed step weight. Conditional mean products have the same property after replacing their increment function by its mean, with centered error \(O(T^{-1+\epsilon}\sqrt M)\). For each sign the cross bound is therefore
+\[
+ O\big(T^{-3/8+\epsilon}+T^\epsilon D(p\pm r)^{-1/2}
+  +T^{-1/4}|\Gamma(p\pm r)|\big),\quad
+ \Gamma(d)=M^{-1}\sum_i g(t_i)^2\phi_d(t_i).
+\]
+The first diagonal conjugate variance is \(1+O(T^{-1/4+\epsilon})\); the pseudo-variance has the same error bound. The pair-averaged cube of \(D(p\pm r)^{-1/2}\) is \(O(T^{-3/2}\log T)\) by parabolic lattice counts. The cube of \(\Gamma\) is bounded by a constant times its square; the horizontal average of that square is \(O(M^{-1})\) by discrete orthogonality over successive periods of \(M\) lattice frequencies, with any truncated period bounded by a full one. Multiplying by \(T^{-3/4}\) leaves \(O(T^{-3/2})\), proving the gain.
+
+Reorder the standard Wick terms of degree at least three with the fine conditional marginal parameters. Coefficients differ by negative powers; the same horizontal orthogonality controls their error in \(L^2\). For the square of the summed reordered kernel, put \(V=(X_p,X_r)\) in real coordinates, let \(m'\) be its conditional mean and \(C_0\) its block diagonal marginal covariance. For a phase \(Y=\phi_{p-r}(t)\) from the single bridge at time \(t\), with contribution \(V_i\), the formal generating function is
+\[
+ \EE_{\rm fine}[Y e^{z\cdot(V-m')-z^\top C_0z/2}]
+ =\frac{\EE_{\rm fine}[Y e^{z\cdot V_i}]}{\EE_{\rm fine}[e^{z\cdot V_i}]}
+   \exp\left(z_p^\top C'_{pr}z_r+\sum_{k\ge3}\kappa_k[z^k]/k!\right).
+\]
+The first factor has degree-\(k\) coefficient \(O(T^{-3k/8+\epsilon})\) by the bridge moment estimates. Quadratic terms gain \(3/8\) each in the pair average by the cubic estimate up to three terms; cubic and quartic cumulants each gain \(3/4\), and higher cumulants at least \(9/8\). Since both degrees are at least three, total degree is at least six. Whether this uses at least three quadratic factors, a higher cumulant, or a mixture of low-degree and insertion factors, the total gain is at least \(9/8\) before arbitrarily small power losses. The outside factor \(T\) leaves a negative power. Integrate over time, sum finitely many Wick terms, and apply conditional Markov and dyadic summability. With the coarse errors this gives pathwise, for some \(\zeta>0\),
+\[
+ \left\|\sqrt T\sum_p b_p\sigma_p^{-1}h_T(X_p)\phi_p-K_T\right\|_2
+ =O(T^{-\zeta}),\qquad
+ K_T(t)=T\sum_p b_p\sigma_p^{-2}\int_0^1g(s)\phi_p(t)\overline{\phi_p(s)}\,ds .
+\]
+The two skeletons estimate separate errors and need not be used simultaneously.
+\section{Testing arbitrary time measures}
+Finite limsup gives \(|\widehat\nu(u)|\lesssim_\mu\sqrt{\log(2+|u|)/(1+|u|)}\) along horizontal frequencies, including the full real line. Gaussian Fourier inversion bounds the close-pair mass at distance \(r\) by \(O_\mu(r\log^2(2/r))\). Hence \(\nu\) has finite \(s\)-energy for every \(s<1\), and gives no mass to sets of dimension below one, by restriction to bounded potential and the ball-covering estimate. Mollification at width \(T^{-A}\) gives \(L^2\) norm \(O_\mu(1+\log T)\) by Plancherel. Reflect the two kernels across the endpoints: their difference retains its negative-power \(L^2\) bound and their \(1/3\)-H\"older constants are polynomial in \(T\) pathwise. With fixed sufficiently large \(A\), testing the difference against the mollification and removing it shows that the difference has \(\nu\)-integral \(o(1)\).
+
+The dyadic Ces\'{a}ro mean of \(K_T(t)\) tends to \(g(t)\) outside a countable union of sets of dimension less than one. For this, horizontal summation by parts in the smooth weights gives for all \(x\)
+\[
+ \left|T\sum_p b_p\sigma_p^{-2}e^{i(u(t-s)+v\cdot x)}\right|
+ \le C_A T(1+T\operatorname{dist}(t-s,\mathbb Z))^{-A}.
+\]
+It implies uniform boundedness. On compact sets avoiding endpoints and step jumps, the expectation tends uniformly to \(g(t)\), since the expected phase is \(e^{iu(t-s)-|v|^2|t-s|/2}\) whose line integral is \(\sigma_p^2/T\). Truncate to \(r/T\le|t-s|\le R/T\) with fixed small \(r\) and large \(R\), at arbitrarily small error. Freeze \(B_t\) at \(B_{t\pm r/T}\) on the respective side. The resulting bounded variables use only the increments in the two annular intervals; the error is at most \(C\sqrt T\sum_\pm|B_{t\pm r/T}-B_t|\), by differentiating the vertical factor and using the same summation-by-parts bound. On a dyadic block \(J/2<j\le J\), the annular variables are independent within residue classes of stride \(k\) when \(2^k>R/r\). Their bounded means concentrate with exponential probability in \(J\). The freezing errors do too at any fixed accuracy when \(r\) is sufficiently small: the scaled increments have covariance at most \(r2^{-|j-j'|/2}\) on each side and zero across sides, so their square sum is dominated by \(Cr\) times a chi-square variable of \(O_m(J)\) degrees of freedom.
+
+The block kernels have pathwise \(1/3\)-H\"older constant \(O(2^{2J})\), so time nets of mesh \(2^{-10J}\) capture their errors to \(o(1)\). For fixed accuracy and compact time set the expected number of bad centers is \(O(2^{10J}e^{-cJ})\). The expected sum of the covering costs is finite in a dimension sufficiently close to but below one. The limsup bad set has at most that dimension. Take countably many accuracies and compact sets and apply the conclusion to successively halved blocks to obtain convergence of full means. The exceptional union is \(\nu\)-null, and bounded convergence gives the limit \(\int g\,d\nu\) for the integrated means.
+
+Finally the absolute integral of the probe kernel is bounded by \[(L(\mu)+o(1))\beta^{-1/2}\max_p\frac{\sqrt T}{\sigma_p\sqrt{|p|}}\,(1+o(1)),\] by inserting \(\widehat\mu(p)\) and using the shell-weight estimate. Shrink the window and let \(\beta\uparrow m/2\). Then \(|\int g\,d\nu|\le L(\mu)/\sqrt{m/2}\) on a countable dense family of unit dyadic steps and hence on all such steps by finite-dimensional continuity. Riesz representation and uniqueness on dyadic intervals give the density and the bound. Equality at \(\sqrt{m/2}\) forces \(w=1\) by Cauchy--Schwarz. For this natural measure the dyadic-step formula in \cite{step} gives \(\sqrt{1+m/2}\), excluding equality.
+\begin{thebibliography}{9}
+\bibitem{FS} J. M. Fraser and T. Sahlsten, \emph{On the Fourier analytic structure of the Brownian graph}, \href{https://arxiv.org/abs/1506.03773}{arXiv:1506.03773}.
+\bibitem{step} requirebuzz, \emph{A logarithmic regularity threshold for Fourier maxima on Brownian graphs}, companion manuscript.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

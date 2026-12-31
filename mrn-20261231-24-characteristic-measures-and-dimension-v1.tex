@@ -1,0 +1,909 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm,top=25mm,bottom=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,tikz,microtype}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{20,48,74}
+\definecolor{sea}{RGB}{0,112,111}
+\definecolor{rust}{RGB}{179,78,36}
+\hypersetup{colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=ink,
+pdftitle={Characteristic measures, expansivity, and the dimension of a shift}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Aut}{\operatorname{Aut}}
+
+
+\newcommand{\bb}{\{0,1\}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\MI}{\mathsf I}
+
+\newcommand{\oo}{\mathbb N_0}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\setlength{\parindent}{1.1em}
+\setlength{\emergencystretch}{1em}
+\pagestyle{myheadings}
+\markboth{}{\small\textcolor{ink}{Characteristic measures, expansivity, and dimension\quad}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{sea} SYMBOLIC DYNAMICS}
+\par\medskip\hrule\bigskip
+{\LARGE\bfseries\color{ink}\noindent Characteristic measures, expansivity,\\[3pt] and the dimension of a shift\par}
+\medskip\noindent{\large requirebuzz\par}
+\bigskip
+\noindent\textbf{Abstract.}
+For an expansive homeomorphism of a compact metric space, every invariant
+probability stationary under a finitely supported random walk on the centralizer
+is fixed by every step of the walk. In particular a characteristic measure of
+maximal entropy exists. In the plane we construct a zero-entropy subshift
+without a characteristic measure, of square pattern complexity $\exp(\Theta(n))$
+for side length $n$. It has no countable-to-one planar cover by a shift of finite type (SFT).
+In three dimensions we construct a zero-entropy SFT without a characteristic measure. Both counterexamples are conjugate to two
+disjoint copies of themselves. For countable abelian groups, all subshifts
+admit characteristic measures exactly in torsion-free rank at most one.
+
+\section{Statements and scope}
+All spaces are nonempty. A probability is Borel. A \emph{characteristic}
+measure is invariant under every homeomorphism commuting with the action.
+Write $\M_T(X)$ for the invariant probabilities of a homeomorphism $T$,
+and $\Aut(X,T)$ for its centralizer in the homeomorphism group.
+Maximal entropy means maximal among invariant probabilities. Logs are natural.
+
+\begin{theorem}\label{thm:rigidity}
+Let $T$ be an expansive homeomorphism of a compact metric space $X$.
+Suppose $\mu\in\M_T(X)$ and $p$ is a finitely supported probability on
+$\Aut(X,T)$. Then
+\[
+ \mu=\sum_g p(g)g_*\mu
+ \quad\Longrightarrow\quad g_*\mu=\mu\quad(g\in\operatorname{supp}p).
+\]
+Every nonempty compact convex centralizer-invariant subset of $\M_T(X)$
+contains a characteristic measure. In particular one can take a measure
+of maximal entropy.
+\end{theorem}
+
+For a group $G$ we use the left shift $(s x)(t)=x(s^{-1}t)$ on a finite
+alphabet. A subshift is a closed invariant subset. A shift of finite type
+(SFT) is defined by finitely many forbidden patterns and all their translates.
+Write $N_X(n)$ for the number of patterns in an $n$-cube.
+
+\begin{theorem}\label{thm:negative}
+There are subshifts $X_d$ for $d=2,3$ with
+\[
+ X_d\ \cong\ \bb_{\rm triv}\times X_d,\qquad
+ \log N_{X_2}(n)=\Theta(n),\qquad \log N_{X_3}(n)=O(n^2),
+\]
+where the two-point factor has trivial action. The shift $X_3$ is of finite
+type. Both have zero topological entropy and lack a characteristic measure.
+\end{theorem}
+
+Constant extension in the remaining coordinates gives SFT counterexamples for
+every $d\ge3$. The two-dimensional SFT case is left open here. Section~\ref{sec:collar} gives a necessary boundary information condition and excludes countable-to-one planar SFT covers of $X_2$.
+The self-copy property concerns actual conjugacies. It gives a continuous
+action by prefix substitutions and a contradiction using just three involutions.
+
+\head{Relation to earlier work.}
+Frisch and Tamuz \cite[Theorems 1.2 and 1.4, Question 1.3]{FT} proved the
+one-dimensional zero-entropy result and, for finitely generated groups, a
+sufficient condition $\liminf_r r^{-1}\log N_X(B_r)=0$ using word balls.
+Immediately after Question 1.3 they also asked about failure for any countable
+group. The planar example has the least possible order of log complexity for
+such a failure. Frisch, Seward and Zucker \cite[Theorem 0.1]{FSZ} constructed
+minimal flows without characteristic measures. Their statement does not
+require a finite-alphabet subshift for the acting group. Our examples have
+a nonconstant shift-invariant continuous bit and are not minimal.
+
+An important priority qualification concerns mere existence on all integer
+subshifts. The public Open Math Agents repository already contains that
+statement and a Lean proof file \cite{OMA}, with a related argument in
+\cite{OMA2}. The former raises entropy rates by a uniform gain under an
+assumption of nonexistence. We do not claim priority for that existence
+statement or the idea of using entropy gain and inverse windows. We use
+neither submission as a lemma. The proof below concerns each stationary law,
+works beyond symbolic systems, and also acts on laws of invariant measures.
+
+Cyr, Kra and Petite \cite[Question 4.16]{CKP} ask for a characteristic
+measure of maximal entropy for every subshift factor of a language stable
+shift. Theorem~\ref{thm:rigidity} gives this for all integer subshifts.
+It makes no assertion about every limit of prescribed SFT approximants in
+their Question 4.17. See also \cite{CCKP} for stability criteria and
+\cite[Theorem A]{WZ} for finiteness and structure theorems under a strict
+generating-forbidden-word entropy gap. We assert neither finiteness nor
+Bernoulli structure for general maximizing measures.
+
+\section{A stationary random walk and a single terminal window}
+\subsection{An exact estimate for subshifts}
+Let $X\subset A^{\Z}$, $T$ the shift, and $\mu,p$ as in the stationarity
+hypothesis. Let $X_0$ have law $\mu$ independently of iid operations $G_j$
+of law $p$. Write $X_j=G_jX_{j-1}$. Each $X_j$ has law $\mu$.
+For an invariant $\nu$, let $H_m(\nu)$ denote its block entropy of length $m$.
+By subadditivity $h(\nu)=\lim_m H_m(\nu)/m=\inf_m H_m(\nu)/m$.
+Fix a common radius $r$ for the inverses of the allowed steps. Such radii
+exist since the output symbol at zero is continuous into a finite set on a
+compact space and the maps commute with shifts.
+
+\begin{proposition}\label{prop:information}
+For $K=[1,k]\cap\Z$, $B=[1-rN,k+rN]\cap\Z$ and $m=k+2rN$,
+\[
+ N\MI(G_1;(X_1)_K)
+ \ \le\ \MI(G_1,\ldots,G_N;(X_N)_B)
+ \ \le\ H_m(\mu)-m h(\mu).
+\]
+\end{proposition}
+\begin{proof}
+Read the chain rule in reverse chronological order. Given
+$G_{j+1},\ldots,G_N$, the last observation determines $(X_j)_K$
+by successive inversions, losing at most $r$ sites at either end at each
+step. The suffix of operations is independent of $(G_j,X_j)$.
+Conditional data processing therefore contributes at least
+$\MI(G_j;(X_j)_K)=\MI(G_1;(X_1)_K)$ at step $j$.
+For the upper bound, condition on the entire list of operations.
+Its product $w$ sends $\mu$ to a shift-invariant measure of the same entropy
+rate. Indeed $H_\ell(w_*\mu)\le H_{\ell+2R(w)}(\mu)$, and the inverse gives
+the reverse rate inequality after passing to the limit for fixed $w$.
+Thus every conditional block entropy is at least $m h(\mu)$.
+\end{proof}
+The right side is $o(N)$, including when $r=0$. Independence for every $K$
+gives equality of all block laws of $g_*\mu$ and $\mu$, hence invariance.
+No recovery of the sequence of operations is being assumed.
+
+\head{Two consequences of the window estimate.}
+First, for integer subshifts the same rigidity applies to countably supported
+$p$ if the inverse radius $R$ has finite mean. Take $C>\mathbb E R$ and
+a terminal margin $\lceil CN\rceil$. In each term of the reverse chain
+rule, conditional on the suffix, the recovery argument works whenever
+the sum of its radii fits in the margin. The failure probability is
+bounded uniformly by $\Pr(\sum_{j=1}^N R_j>CN)=o(1)$ for iid radii.
+The lower bound thus acquires a factor $1-o(1)$. The upper bound is
+unchanged for the new window size. The terminal observation is finite,
+so conditional name entropies justify the chain rule without any
+entropy assumption on $p$.
+
+Second, suppose a subshift of a finitely generated group has no
+characteristic measure. Compactness gives finitely many automorphisms
+with no common invariant probability. Average them with positive weights
+and take a stationary probability on the space, without requiring shift
+invariance. There is a finite ball of radius $k$ on which a step changes
+the distribution, giving one-step information $c>0$. The same suffix
+argument on word balls with a common inverse memory radius $r\ge1$
+gives $Nc\le\log N_X(B_{k+rN})$, by bounding the information by the
+entropy of the observation. Monotonicity gives a linear lower bound at
+all large radii, recovering the obstruction of \cite[Theorem 1.4]{FT}.
+
+\subsection{Finite-precision recovery for expansive systems}
+Choose $a>0$ such that $d(T^i x,T^i y)\le a$ for every $i\in\Z$ implies
+$x=y$. Let $\PP$ be any finite Borel partition of mesh less than $a$.
+Write $H_m(\nu,\PP)$ for the entropy of $m$ successive names.
+For every $\epsilon>0$ some $L$ satisfies
+\begin{equation}\label{eq:close}
+ \max_{|i|\le L} d(T^i x,T^i y)\le a\ \Longrightarrow\ d(x,y)<\epsilon.
+\end{equation}
+Otherwise compactness gives a distinct pair contradicting expansivity.
+In particular the two-sided names generate the Borel sets. For completeness,
+the mesh of the two-sided joins tends to zero, so open sets are countable
+unions of atoms from these joins. For any finite partition $\mathcal Q$,
+the chain rule gives
+\[
+ h_\nu(T,\mathcal Q)\le h_\nu(T,\PP)
+  +\HH_\nu\big(\mathcal Q\mid\textstyle\bigvee_{i=-L}^L T^{-i}\PP\big).
+\]
+Indeed condition an $m$-name on the extended $(m+2L)$-name and divide by $m$.
+The last term tends to zero by finite-partition approximation in the
+generating algebra. Thus $h_\nu(T)=\inf_m H_m(\nu,\PP)/m$ for every invariant
+$\nu$. Entropy is unchanged by centralizer elements, since they simply
+transport partitions.
+
+By uniform continuity of the finitely many inverse steps and
+\eqref{eq:close}, there exists $r$ such that $a$-closeness on $[-r,r]$
+gives $d(g^{-1}x,g^{-1}y)\le a$ for each step $g$.
+Commutation with $T$ gives this implication at every position.
+Consequently, two points with the same terminal $\PP$-name on
+$[-rN-L,rN+L]$ remain $a$-close on $[-L,L]$ after any common suffix is
+undone. Their resulting points are within $\epsilon$.
+
+Suppose $g_*\mu\ne\mu$ for some step. Choose continuous $|f|\le1$
+with discrepancy $\Delta=|\int f\,d(g_*\mu-\mu)|>0$, and choose
+$\epsilon$ so its oscillation at that distance is below $\Delta/4$.
+For each fixed suffix, choose a representative of each nonempty terminal
+name and evaluate $f$ after undoing the suffix. This statistic of the name
+approximates $f(X_j)$ within $\Delta/4$. Its conditional means, given the
+suffix with and without the additional condition $G_j=g$, differ by at
+least $\Delta/2$. Thus the two name laws have total variation at least
+$\Delta/4$. The conditional information for that suffix is at least
+$p(g)\Delta^2/8$ by the elementary inequality $D(P\Vert Q)\ge
+2\|P-Q\|_{\rm TV}^2$ (group into the event of positive difference and its
+complement, then use the binary second derivative $1/[t(1-t)]\ge4$).
+The same chain rule gives
+\[
+ Np(g)\Delta^2/8\le H_m(\mu,\PP)-m h_\mu(T)=o(N),
+ \qquad m=2rN+2L+1,
+\]
+a contradiction.
+
+\head{Simultaneous invariance.}
+Given a nonempty compact convex invariant set of measures, for any finite
+set of operations average their pushforwards with positive weights. Ces\`aro
+averages of the iterates have a stationary cluster point in the set.
+Rigidity gives simultaneous invariance for that finite set. Intersect the
+closed fixed sets by compactness. To apply this to entropy maximizers, first
+obtain invariant measures by orbit averaging. At any invariant $\nu$ choose
+a partition as above with $\nu$-null boundaries by using finitely many
+small balls with null spheres and taking successive differences. Every fixed
+name entropy is continuous at $\nu$. The infimum formula gives upper
+semicontinuity there. Entropy is concave by the block formula and finite,
+so its maximizers form a nonempty compact convex invariant set.
+This proves Theorem~\ref{thm:rigidity}.
+
+\begin{corollary}\label{cor:laws}
+Every $p$-stationary probability $\lambda$ on $\M_T(X)$ is invariant under
+each step. Every nonempty compact centralizer-invariant subset of $\M_T(X)$,
+even a nonconvex one, carries an invariant probability for the centralizer.
+\end{corollary}
+\begin{proof}
+For every $m\ge1$, $\int\nu^{\otimes m}\,d\lambda(\nu)$ is stationary for
+the diagonal walk and invariant under the expansive product $T^{\times m}$.
+Thus the mixed moments of the continuous evaluations
+$\nu\mapsto\int f\,d\nu$ are invariant. Their algebra separates points, so
+Stone--Weierstrass gives the first assertion. Apply the finite-set
+averaging argument to probabilities on the compact subset for the second.
+\end{proof}
+
+\section{Splitting off a fixed bit}
+Here is the topological obstruction used for both negative results.
+Suppose $X$ admits continuous shift-equivariant maps $F_0,F_1,G$ and a
+continuous shift-invariant bit $b$ such that
+\begin{equation}\label{eq:split}
+ b(F_i x)=i,\qquad GF_i x=x,\qquad F_{b(x)}Gx=x.
+\end{equation}
+Then $x\mapsto (b(x),Gx)$ is the required conjugacy. Put
+$X_w=F_{w_1}\cdots F_{w_m}(X)$ for a binary word.
+Each $X_w$ is clopen and splits as $X_{w0}\sqcup X_{w1}$.
+For incomparable $u,v$ exchange $X_u$ with $X_v$ by dropping the specified
+prefix and adding the other one, fixing the complement. This is an involutive
+automorphism since all pieces are invariant and clopen.
+Exchanging $0$ with $1$, $10$, and $11$ in turn would force
+\[
+ \mu(X_0)=\mu(X_1)=\mu(X_{10})=\mu(X_{11})=\tfrac12,
+ \qquad X_1=X_{10}\sqcup X_{11}.
+\]
+There is no common invariant probability. In fact arbitrary finite complete
+prefix-code replacements act faithfully: a simultaneous refinement of a
+source and target pair does not change the map, and every infinite bit
+sequence is realized by nested compact sets.
+
+\subsection{A planar directed forest}
+We construct a fixed graph on a subset of $\Z^2$. Each occupied site has
+one parent $p$ at unit distance. Its children, the inverse images under $p$,
+are either absent (a leaf), a singleton, or two opposite neighbors on one
+axis. Choose the negative neighbor in the two-child case, and write $c$ for
+the chosen child at nonleaves.
+
+Let $C_k=(2^k(2\Z+1))^2$ for $k\ge0$. Each point of $C_k$ has a unique
+coordinatewise nearest center in $C_{k+1}$, at displacement
+$(\pm2^k,\pm2^k)$. Draw a path to it, first horizontally and then vertically.
+Orient toward the larger scale. Overlapping directed edges are identified.
+A center in $C_k$ has height $h_k=2(2^k-1)$ and each step increases height
+by one. Indeed the four paths into $(a,b)\in C_{k+1}$ form the letter H:
+two horizontal bars on $y=b\pm 2^k$ from $a-2^k$ to $a+2^k$ and the vertical
+bar joining their midpoints. Incoming paths first merge in pairs.
+
+\begin{center}
+\begin{tikzpicture}[scale=.49]
+\foreach \x in {-6,-2,2,6}{
+ \foreach \y in {-2,2}{
+ \draw[black!42,line width=.65pt] (\x-1,\y-1)--(\x+1,\y-1) (\x-1,\y+1)--(\x+1,\y+1) (\x,\y-1)--(\x,\y+1);
+ \foreach \i in {-1,1}{\foreach \j in {-1,1}{\fill[black!52] (\x+\i,\y+\j) circle (.096);}}
+ }}
+\foreach \x in {-4,4}{
+  \foreach \y in {-2,2}{
+    \draw[sea,thick,->] (\x-2,\y)--(\x-.1,\y);
+    \draw[sea,thick,->] (\x+2,\y)--(\x+.1,\y);
+    \draw[sea,thick,->] (\x,\y)--(\x,0);
+    \fill[sea] (\x-2,\y) circle (.14); \fill[sea] (\x+2,\y) circle (.14);
+  }
+  \fill[rust] (\x,0) circle (.18);
+  \draw[rust,very thick,->] (\x,0)--(\x*.06,0);
+}
+\draw[rust,very thick,->] (0,0)--(0,2.9);
+\node[anchor=west,text=ink] at (8,2.1) {\small $h_0=0$ \quad leaves};
+\node[anchor=west,text=sea] at (8,0) {\small $h_1=2$ \quad first centers};
+\node[anchor=west,text=rust] at (8,-2.1) {\small $h_2=6$ \quad next centers};
+\end{tikzpicture}
+
+{\small\itshape Two complete merging stages and part of the next stage.}
+\end{center}
+
+\begin{lemma}\label{lem:alignment}
+The graph is well defined with at most one vertex at a site and leaves
+exactly $C_0$. For vertices of equal height sharing coordinate $j$, their
+parents have the same displacement in coordinate $j$. They have the same
+child type (none, single, or double on the same axis). Their children can
+be paired preserving coordinate $j$: take all pairs for a split perpendicular
+to $e_j$ and equal signs for a split along $e_j$.
+\end{lemma}
+\begin{proof}
+A horizontal bar at stage $k$ has row of 2-adic valuation $k$ and abscissas
+of valuation at most $k+1$. A vertical bar at stage $\ell$ has column of
+valuation $\ell+1$ and ordinates of valuation at most $\ell+1$. The intervals
+avoid zero in these coordinates. A meeting forces $k-1\le\ell\le k$.
+At $\ell=k$ it is the bend and at $\ell=k-1$ it is a center.
+Parallel bars at a stage are disjoint apart from the prescribed merging.
+This proves the graph and height claims. At a fixed height the stage and
+position within a leg are fixed. A step parallel to $e_j$ along that leg
+points toward its unique middle coordinate, with sign determined by the
+current coordinate. A step on the other axis leaves coordinate $j$
+unchanged. At the bend or the center the two incoming signs are available,
+and the outgoing leg is fixed. This proves the stated alignment.
+\end{proof}
+
+\subsection{The planar subshift}
+Use a finite symbol recording vacancy or the local arrows, leaf flag and
+chosen child, together with a bit at each occupied site. For each
+$w\in\bb^{\oo}$ put the bit $w_h$ at height $h$.
+Take the closure of all translations of all such configurations.
+Every site sees a leaf at distance at most one in the maximum norm.
+Read $b$ at a nearby leaf. To apply $G$, copy the parent bit at every
+vertex. To apply $F_i$, put $i$ at each leaf and at every nonleaf copy
+the chosen child bit. Keep all static data unchanged.
+On the generating configurations these operations delete and prepend the
+first bit. They are local, so they preserve the closure and
+\eqref{eq:split} holds everywhere by continuity. In particular no assumption
+about finite heights on limit configurations is needed.
+
+Take $n\le2^K<2n$. Static data from stages $k<K$ are periodic with period
+$2^{K+1}$ in both directions and use only heights through $h_K$.
+For instance, the centers of the largest included parent class are
+$2^K$ times odd coordinates. Stages $k\ge K$ are supported on rows or
+columns divisible by $2^K$. Allow arbitrary symbols there and in their
+one-neighborhood, to include pointers at the interfaces. In a translated
+$n$-square there are $O(n)$ such sites, after the phase modulo $2^{K+1}$
+has been specified. This gives $\log N_{X_2}(n)=O(n)$, since no finite
+patterns are added by closure. Conversely, start near the center at a leaf
+and follow the path for $\lfloor n/3\rfloor$ steps, for $n$ sufficiently
+large. The bits there can be prescribed independently. This proves the
+matching lower bound and the planar assertion of Theorem~\ref{thm:negative}.
+
+\section{A zero-entropy SFT in dimension three}\label{sec:sft}
+The planar proof prescribed infinitely many equalities at equal heights.
+We now impose comparisons only where two planar graphs meet in three
+coordinates. Some components may have no leaves and some siblings need
+not carry equal data. A reversible correction will store the sibling
+differences. Arrows, comparison flags and turn labels are static. Four
+binary fields change.
+
+\subsection{Four planes and their meeting sites}
+Index the graphs by $i,j\in\bb$. At $(x,y,z)\in\Z^3$ store the data
+from graph $ij$ at the planar position
+\[
+ L_{ij}(x,y,z)=(x+iz,y+jz).
+\]
+To do this impose equality in direction $(-i,-j,1)$ on that graph's data.
+This direction generates the kernel and the projection is onto.
+Unit moves in $x,y$ implement planar moves.
+Put one comparison flag for each edge of the index square at each site.
+For direction $d=1$ compare $0j$ with $1j$, and for $d=2$ compare $i0$ with
+$i1$. Write $E_d(v,w)$ for a flag equal to one between the relevant vertices,
+with the graph indices understood. Comparison is possible for any
+two positions agreeing in the transverse coordinate $3-d$. They meet at a
+unique site in the three-dimensional lattice. For example positions
+$(s,t),(s',t)$ in $0j,1j$ meet at $(s,t-j(s'-s),s'-s)$.
+If they move by $(a,b),(a',b)$, the meeting site moves by
+\[
+ (a,\ b-j(a'-a),\ a'-a).
+\]
+For $d=2$ interchange the two axes and their indices.
+All the comparisons below for neighboring vertices are therefore tests
+within bounded distance.
+
+\head{Planar rules.}
+Each site is vacant or holds one vertex. Each vertex has a parent at a
+unit neighbor, and its children are exactly the vertices pointing to it.
+The allowed child types and choice $c$ are as in Section 3.
+In particular $c(p(v))$ always exists.
+In each graph the leaves form a translate of $(2\Z)^2$.
+Require agreement of the row phases for $0j,1j$ and of the column phases
+for $i0,i1$. Mark active rows and columns by bits
+constant along the row or column and alternating in the other direction.
+Leaves are exactly their intersections, and the specified transverse bits
+are compared at each meeting site.
+
+Forbid two-cycles. Write $a(v)=p(v)-v$ and give each vertex a label
+$\tau(v)\in\Z/3\Z$ satisfying
+\[
+ \tau(p(v))-\tau(v)=\operatorname{turn}\big(a(v),a(p(v))\big)\pmod 3,
+\]
+where a left quarter-turn is $1$, a right one $-1$, and straight is zero.
+No parent path can repeat a vertex. Indeed a shortest directed cycle
+would be a simple lattice polygon, whose exterior turn sum in quarter-turns
+is $4$ or $-4$, impossible modulo 3. The graph of Section 3 admits these
+labels. It is an undirected forest, since an undirected cycle with outdegree
+one and no opposite arrows would have to be directed. Integrate the prescribed
+differences from one vertex in each component.
+
+\head{Comparison rules.}
+A flag can be one only on two occupied sites. Require every meeting of two
+leaves to be flagged. For every flagged pair $(v,w)$ in direction $d$ impose
+the following rules.
+\begin{enumerate}
+\item The child types agree (none, singleton, double horizontal or double
+vertical). Prescribe child pairs as follows. For single children
+take the unique pair. At a split on axis $d$ take all four pairs. At a split
+on axis $3-d$ take the two same-sign pairs. Every prescribed pair must
+meet and be flagged on this same index edge.
+\item The parents must meet and be flagged on this edge. The original
+pair must be one of the prescribed child pairs of those parents.
+\end{enumerate}
+In particular the chosen children of a flagged nonleaf pair are paired.
+The last requirement in item 2 will control the entropy of the flags.
+
+\head{Dynamic fields.}
+Use columns over $\F_2$ at occupied sites of each graph,
+\[
+ V=(f,t)^{\top},\qquad U=(u_1,u_2)^{\top}.
+\]
+All unused entries have a fixed blank value. At every flagged pair in
+direction $d$ require equality of the four dynamic entries and impose,
+at both ends,
+\begin{equation}\label{eq:zeros}
+ t=u_d=0.
+\end{equation}
+This finishes the finite list of rules. All graph and field symbols are
+from finite alphabets. Alignment conditions are local displacement tests
+by the meeting formula.
+
+\begin{lemma}\label{lem:leaf}
+The SFT is nonempty. In any configuration each leaf participates in both
+directions of comparison. All leaves have $U=0$ and the same
+$V=(b,0)^{\top}$. The values of $f$ at their parents are also common.
+\end{lemma}
+\begin{proof}
+For existence take four copies of the forest in Section 3, putting a flag
+exactly at equal heights of occupied sites that meet. Lemma~\ref{lem:alignment}
+gives all propagation rules. At a transverse split, equal transverse
+coordinates of children with equal parent coordinates force equal signs,
+as required by item 2. Use the turn labels above, any common height word
+for $f$, and zero for all auxiliary fields.
+
+In an arbitrary configuration the row phase condition gives each leaf
+partners in the whole corresponding leaf row of the horizontally paired
+graph. The column condition does the same vertically. Two leaves on the
+same row of one graph therefore have a common partner, and likewise in
+a column. Rows and columns connect the leaf grid in each graph, and
+the four graph indices are connected. Equality and \eqref{eq:zeros}
+prove the assertions about the fields at leaves. Apply the parent rule to
+the same chains of pairs to see that their parents' $f$ values agree.
+\end{proof}
+
+\subsection{Local prefix maps}
+On functions of the vertices, acting componentwise, define
+\[
+ (PH)(v)=H(p(v)),\quad
+ (DH)(v)=\begin{cases}H(c(v))&v\text{ not a leaf},\\0&v\text{ a leaf},\end{cases}
+ \qquad Q=I-PD.
+\]
+Thus $QH(v)=H(v)-H(c(p(v)))$ is a difference within a sibling set.
+Let $L$ multiply by the leaf indicator. Let $S$ exchange the two components
+at $v$ if the children of $p(v)$ split on axis 2, and be the identity
+otherwise. This choice is constant on each sibling set. In particular
+\begin{equation}\label{eq:algebra}
+ DP=I-L,\quad PL=0,\quad QP=0,\quad Q^2=Q,\quad
+ QS=SQ,\quad S^2=I,\quad DSQ=0 .
+\end{equation}
+For the last identity observe that $QH$ vanishes on chosen children.
+Write $B_i=L(i,0)^{\top}$ for a prescribed leaf value and set
+\begin{align}
+ F_i(V,U)&=(DV+B_i,\ PU+SQV),\label{eq:push}\\
+ G(V,U)&=(PV+SQU,\ DU).\label{eq:pop}
+\end{align}
+These formulas apply on all four graphs, leaving the static data fixed.
+
+\begin{lemma}\label{lem:preserve}
+Both maps preserve the rules of the SFT.
+\end{lemma}
+\begin{proof}
+Fix a flagged pair in direction $d$. The entries read by $P$ agree across
+the pair by the parent rule, and those read by $D$ agree by the child rule.
+The same is true of $PD$ by looking at the chosen children of the parents.
+The swap decision $S$ agrees, since the parents have the same child type.
+Thus both output columns agree at the pair.
+
+For the two vanishing coordinates in \eqref{eq:zeros}, the copies by $P,D$
+and the leaf insertion already preserve the condition. If the parents have
+single children, the differences at the pair are zero. If the parents split
+on axis $d$, all four child pairs are flagged, so all siblings on each side
+agree and again the differences vanish. In the remaining case the parents
+split on axis $3-d$. On both sides the vertex and the chosen sibling have
+$t=u_d=0$ since both occur in comparisons of this direction. The swap is
+chosen precisely so that
+\[
+ (SQV)_d=Qt=0,\qquad (SQU)_2=Qu_d=0 .
+\]
+This checks every dynamic constraint, even for components on which the
+geometry never leads down to a leaf.
+\end{proof}
+
+\begin{proposition}
+The maps \eqref{eq:push}--\eqref{eq:pop} satisfy \eqref{eq:split} with
+the common leaf bit of Lemma~\ref{lem:leaf}.
+\end{proposition}
+\begin{proof}
+The bit is continuous and shift-invariant, read at a nearby leaf of graph
+$00$. Each displayed map is local and commutes with all translations.
+The inserted bit is $i$. Using \eqref{eq:algebra}, including $SQSQ=Q$,
+\begin{align*}
+ GF_i(V,U)&=(PDV+QV,(I-L)U)=(V,U),\\
+ F_iG(V,U)&=((I-L)V+B_i,PDU+QU).
+\end{align*}
+At leaves $U=0$ and $V=(b,0)^{\top}$, so the second composition is
+the identity when $i=b$. This verifies both directions without assuming
+that every vertex has a comparison partner.
+\end{proof}
+
+\subsection{Counting patterns}
+All planar data over an $n$-cube, enlarged by a fixed collar, involve only
+$O(n^2)$ planar sites, since each $L_{ij}$ has image there in a square of
+side $O(n)$. Once these are specified, each comparison bit is either forced
+to zero or equals the bit at the parent meeting. The flag must vanish if a vertex is missing, if the parents cannot meet,
+or if the proposed pair is outside their prescribed list. Otherwise the upward implication and the required
+downward implication give equality. Any forward chain of these equalities
+leaves the cube or stops because its projection to the first graph follows a
+nonrepeating parent path. The first meeting outside the cube lies within
+a fixed-width collar by the displacement formula. Thus $O(n^2)$ further
+bits determine all flags inside. This proves the entropy bound and finishes
+Theorem~\ref{thm:negative}.
+
+\section{Countable groups}
+The rank distinction extends beyond finitely generated abelian groups.
+A group is locally virtually cyclic if each of its finitely generated
+subgroups contains a cyclic subgroup of finite index.
+
+\begin{theorem}\label{thm:groups}
+Let $\Gamma$ be a countable group.
+\begin{enumerate}
+\item If $\Gamma$ is locally virtually cyclic, every $\Gamma$-subshift
+admits a characteristic probability. Every $\Gamma$-invariant probability
+stationary for a finitely supported walk on its automorphisms is fixed by
+each step.
+\item If $\Gamma$ contains a copy of $\Z^2$, some $\Gamma$-subshift has no
+characteristic probability. If it contains $\Z^3$, the example can be
+taken of finite type.
+\end{enumerate}
+Consequently for a countable abelian group all subshifts admit characteristic
+probabilities if and only if $\dim_{\mathbb Q}(\mathbb Q\otimes_\Z\Gamma)\le1$.
+\end{theorem}
+\begin{proof}
+First suppose $\Gamma$ is locally virtually cyclic. Any compact
+$\Gamma$-space supports an invariant probability. For a finitely generated
+subgroup $H$, average over a finite-index cyclic subgroup, using a cluster
+point of orbit averages if necessary, and then average its translates over
+left cosets in $H$. Intersect the resulting closed fixed sets for all $H$
+by compactness.
+
+Take a $\Gamma$-invariant stationary law on the subshift and fix an arbitrary
+finite observation set $K$. Enlarge it by the memory sets at the identity
+for every step and its inverse, and let $H$ be the subgroup generated by the
+resulting finite set. As in the integer case these memory sets exist by
+compactness. The output at $s$ reads only a left translate by $s$ of the
+memory set. Thus restriction to $H$ intertwines the steps with automorphisms
+of the compact projected $H$-subshift. The inverse relations descend by
+surjectivity of restriction onto that projection.
+
+If $H$ is finite, the projected stationary law is fixed by each step:
+permutations preserve Shannon entropy and equality in concavity for their
+mixture forces equality of the laws. Otherwise choose an infinite cyclic
+subgroup $\langle t\rangle$ of finite index. The action of $t$ on the
+projection is expansive, as one sees by observing coordinates at one
+representative of each right coset $\langle t\rangle s$ and all their
+$t$-iterates. Apply Theorem~\ref{thm:rigidity} to the projected law.
+The conclusion holds on $K$ and hence everywhere. The same compactness
+argument for finite sets of automorphisms yields a characteristic measure.
+
+For the second part, place independent copies of the example on left cosets
+of $H=\Z^2$ or $\Z^3$. Precisely, require $(x(sh))_{h\in H}\in X_d$
+for every $s\in\Gamma$. This gives a nonempty subshift since a different
+representative acts by an $H$-shift. It is of finite type if $X_d$ is,
+using the very same finite list of forbidden patterns in $H$.
+Apply each of the three obstructing involutions simultaneously on all
+cosets. This is well defined, continuous and $\Gamma$-equivariant.
+Projection of a common invariant law to the identity coset is impossible.
+Finally, in the abelian case the subgroup alternatives exhaust all groups
+by the structure theorem for finitely generated abelian groups, or by
+choosing two elements with linearly independent images over $\mathbb Q$.
+\end{proof}
+
+\begin{proposition}
+Every countable nonamenable group admits a subshift conjugate to two
+disjoint copies of itself.
+\end{proposition}
+\begin{proof}
+By the F\o lner criterion take a finite $D$ with $|AD|\ge2|A|$ for every
+finite $A\subset\Gamma$ (iterate a finite uniform right expansion).
+There are two injections $s_i:\Gamma\to\Gamma$, $i=0,1$, with disjoint
+images and $s_i(g)\in gD$. Indeed any finite set of pairs $(g,i)$
+has at least its cardinality in allowable images. Finite Hall matching
+and compactness give the injections. Store them by the finite symbols
+$g^{-1}s_i(g)$, imposing the joint injectivity rule.
+
+Let $C=\Gamma\setminus s_0(\Gamma)$. Membership is locally detectable,
+and each $gD$ meets $C$ at $s_1(g)$. Add a bit field which is constant
+on each set $s_0^k(C)$ separately, $k\ge0$, with no other requirements.
+These are closed invariant conditions, since for fixed $k$ and fixed
+sites a violation has a finite witness. The sets are disjoint by
+injectivity. The space is nonempty by using all zero bits.
+Read the common bit on $C$ locally. For $F_i$ move all bits forward along
+$s_0$ and write $i$ on $C$. For $G$ read at $s_0(g)$ for each $g$.
+The remaining sites outside the listed levels are permuted by $s_0$.
+These bounded-displacement rules commute with shifts, preserve the
+level conditions and satisfy \eqref{eq:split}.
+\end{proof}
+
+\head{Limits.}
+The first bit prevents minimality and transitivity in the counterexamples.
+The construction does not decide whether every planar SFT has a
+characteristic probability. The case of amenable groups outside the two alternatives in
+Theorem~\ref{thm:groups} is not classified here.
+
+\section{Boundary information in the plane}\label{sec:collar}
+This section gives a necessary condition for a planar SFT counterexample
+and an obstruction to presenting the planar example by a countable-to-one
+SFT cover. The image $X_2$ here is uncountable, and its soficity is
+not assumed or established. For work on covers with countably many
+configurations in total, see T\"orm\"a \cite{Torma}.
+
+For an invariant law $\nu$, write $\mathcal I$ for the sigma algebra of
+events invariant modulo null sets under both translations. Set
+$B_n=[-n,n]^2\cap\Z^2$. In a planar SFT $Y$, fix $q\ge1$ bounding the
+maximum-norm diameters of the forbidden supports. The collar
+$C_n=B_{n+q}\setminus B_n$ is split into disjoint sides $A_1,\ldots,A_4$,
+giving the corners to the horizontal sides. Use the same letters for the
+observations there. For any conditioning sigma algebra $\mathcal D$ define
+the conditional total correlation
+\[
+  J_\nu(n\mid\mathcal D)=
+  \sum_{j=1}^4\HH_\nu(A_j\mid\mathcal D)
+       -\HH_\nu(C_n\mid\mathcal D).
+\]
+Omit $\mathcal D$ for trivial conditioning. Write $h_x^{(q)},h_y^{(q)}$
+for the length entropy rates of the horizontal and vertical strips of
+width $q$ under the law in question.
+
+\begin{lemma}\label{lem:side}
+For every invariant law on a planar subshift,
+\[
+ J_\nu(n\mid\mathcal I)-J_\nu(n)
+   =\MI_\nu(C_n;\mathcal I)-o(n).
+\]
+\end{lemma}
+\begin{proof}
+Consider one strip of length $m$ and let $h$ be its length entropy rate.
+Conditioning on a finite partition in $\mathcal I$ changes its entropy by
+at most the entropy of the partition. The conditional strip process is
+stationary on each atom of positive probability. For a finite invariant partition $\mathcal D$, the weighted average of the
+strip entropy rates on its atoms is $h$: indeed for every $m$ the entropy
+change on conditioning is at most $\HH_\nu(\mathcal D)$. Subadditivity
+on each atom now gives conditional block entropy at least $mh$.
+Taking the infimum over them preserves the lower bound. The unconditional
+entropy is $mh+o(m)$, so each side has $o(n)$ information about $\mathcal I$.
+Subtracting the definitions proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:boundary}
+If a planar SFT admits no characteristic measure, there is a shift-invariant
+measure of maximal entropy $\nu$ and a constant $c>0$ such that, for all sufficiently large $n$,
+\[
+ J_\nu(n\mid\mathcal I)-J_\nu(n)\ \ge\ cn
+ .
+\]
+\end{proposition}
+\begin{proof}
+The entropy per site is the infimum of normalized square entropies,
+by tiling larger squares and discarding the negligible remainder.
+As in dimension one it is concave, upper semicontinuous and unchanged by
+automorphisms by the finite-memory bounds. Invariant laws exist by
+averaging over squares. Thus the maximizing set is nonempty, compact,
+convex and preserved by every automorphism.
+
+For any maximizing law the conditional law on $B_n$ given $C_n$ is
+uniform on the fillings compatible with that collar. Indeed every compatible
+filling can replace any other because no forbidden support meeting $B_n$
+extends past $B_{n+q}$. If the mean gap between the log number of fillings
+and the conditional entropy were $\delta>0$, partition the plane into
+translates of $B_{n+q}$ with period $l=2(n+q)+1$. Keep the collars and
+resample the interiors independently and uniformly given the collars.
+The resulting configurations are legal. On a union of $m$ whole cells
+the collar marginal is unchanged. Given all these collars the original
+interior entropy is at most the sum of the entropies conditioned on the
+respective collars, whereas the new entropy attains the sum of the mean
+log counts. This gains at least $m\delta$. In a square of side $s$,
+omitting cells cut by its boundary loses at most $O_l(s)$ in entropy.
+Average the resampled laws over the $l^2$ phases to obtain an invariant
+law. Concavity gives a rate gain of at least $\delta/l^2$, a contradiction.
+
+Take finitely many automorphisms with no common invariant probability and
+a positive walk on them. Take a stationary law $\nu$ in the maximizing
+set by averaging. For a fixed observation square $B_k$ the one-step
+information is $a>0$ if $k$ is large enough, since one step changes the
+law. For a common inverse radius $r\ge1$, take $N=\lfloor(n-k)/r\rfloor$.
+The suffix argument of Section 2 applied to $W=(G_1,\ldots,G_N)$
+gives $\MI(W;(X_N)_{B_n})\ge Na$.
+Given any $W$, the terminal law is maximizing, hence uses the same
+conditional uniform kernel from collar to interior. Therefore
+$\MI(W;(X_N)_{C_n})\ge Na$. Each conditional terminal law has an
+invariant density with respect to $\nu$, since it occurs with positive
+weight in the mixture and both laws are shift-invariant. Thus the
+posterior of $W$ given the entire terminal configuration is
+$\mathcal I$-measurable. Conditional independence given $\mathcal I$
+gives $\MI_\nu(C_n;\mathcal I)\ge Na$. Apply Lemma~\ref{lem:side}.
+\end{proof}
+
+\begin{theorem}\label{thm:cover}
+The planar shift $X_2$ of Section 3 admits no countable-to-one planar
+SFT cover. More quantitatively, for any planar SFT factor map
+$\pi:Y\to X_2$ onto that shift, any invariant lift $\nu$ of an invariant
+law whose successive bits are independent and fair satisfies
+\[
+ \liminf_{n\to\infty}
+ \frac{J_\nu(n\mid\mathcal I)-J_\nu(n)}{n}\ge\log 2,\qquad
+ h_x^{(q)}+h_y^{(q)}\ge\frac{\log 2}{4}.
+\]
+In particular $X_2$ is not itself of finite type.
+\end{theorem}
+\begin{proof}
+The successive bits $b(G^j x)$, $j\ge0$, are continuous shift-invariant
+functions. An invariant law with the specified distribution is obtained by
+putting fair iid bits on the heights of the generating forest and taking a
+cluster point of square averages of its translates. The bit law is unchanged.
+A lift exists for every onto factor by lifting finite atomic approximations
+and taking a cluster point, then averaging translates.
+
+If $\pi$ has radius $R$, the first $n-R$ bits in the image are read from
+$B_n$ in the cover for $n>R$: find a leaf within distance one, then follow
+its unit parent steps. These bits are determined even by the collar $C_n$.
+For two points agreeing there, insert the interior of the first into the
+second. The resulting point has the bits of the first through this prefix,
+and all its bits equal those of the second, because a continuous invariant
+bit cannot distinguish configurations differing on a finite set. To see this,
+translate a finite reading window away from the differences.
+Thus $\MI_\nu(C_n;\mathcal I)\ge(n-R)\log 2$. The lemma gives the first
+bound. The sum of the four side entropies is
+$4n(h_x^{(q)}+h_y^{(q)})+o(n)$ and bounds the collar entropy from above.
+This gives the second bound.
+
+We show next that every invariant law on $X_2$ has zero length entropy
+rate on each fixed-width strip along either axis. Fix stage $K$ and choose
+a finite patch large enough for all translates of a strip of length $m$
+and width $w$ by the square $\{0,\ldots,2^{K+1}-1\}^2$. For each possible
+patch choose a matching translated generating configuration. This is
+possible by the closure definition. Independently translate the strip by
+a uniform vector in that square. The observed law is unchanged. Record
+the resulting phase modulo $2^{K+1}$ and the first $h_K+1$ height bits.
+By the counting argument in Section 3 these determine the strip except at
+the one-neighborhood of the high-stage lines. This exceptional set is known
+from the phase and has expected size at most $6mw/2^K$ by uniform translation.
+Hence the strip entropy is at most
+\[
+  (2K+2+h_K+1)\log 2+6mw\,2^{-K}\log|\mathcal A|,
+\]
+where $\mathcal A$ is the planar alphabet. First let $m$ and then $K$
+tend to infinity after division by $m$.
+
+Finally suppose every fiber were countable. Under $\nu$, conditional on
+the entire image, the law is almost surely supported on a countable set.
+Indeed regular conditional probabilities on these compact metric spaces
+are supported on their fibers, as is seen on a countable cylinder basis.
+For a strip $D_m$ of length $m$ and fixed width $w$, its conditional entropy
+given the image is $o(m)$. Pointwise, a finite set of $M$ atoms of total
+mass at least $1-\epsilon$ gives the upper bound
+$\log 2+\log M+\epsilon mw\log|\mathcal A_Y|$ with $\mathcal A_Y$ the cover
+alphabet. Divide by $m$ and use bounded convergence.
+For fixed $m$ approximate the conditioning by a finite image window $D$
+within one unit of conditional entropy. Concatenate $k$ strip blocks and
+condition on the union of the $k$ corresponding translates of $D$.
+That union has entropy $o(k)$ as $k\to\infty$ by the fixed-width result
+on the image. The chain rule bounds the strip rate in the cover by
+\[
+ \frac{1+\HH_\nu(Y_{D_m}\mid \pi(Y))}{m},
+\]
+where $Y$ here denotes a configuration with law $\nu$.
+Let $m\to\infty$ in both directions, contradicting the positive lower bound.
+\end{proof}
+Theorem~\ref{thm:cover} does not exclude uncountable fibers. Nor does
+Proposition~\ref{prop:boundary} exclude a linear gain in conditional total
+correlation. The unrestricted planar SFT question remains open here.
+
+\clearpage
+\section*{Appendix. Checks on the local rules}
+A delicate case of the construction is a comparison in direction 1 when
+the two parents have vertical child pairs. The rule only compares the
+two lower children to each other, and likewise the two upper children.
+To see why the extra fields are present, let the two values in each
+graph be
+\[
+\begin{array}{c|cc}
+ & V & U\\ \hline
+ \text{lower child (chosen)} & (a,0) & (0,c)\\
+ \text{upper child} & (b,0) & (0,e)
+\end{array}
+\]
+with four arbitrary bits. At the upper child $QV=(b+a,0)$ and
+$QU=(0,e+c)$, since the fields are binary. The swap puts the first
+difference into the second coordinate of $U$ during insertion. It puts
+the second difference into the first coordinate of $V$ during deletion.
+These are precisely the two unconstrained coordinates for direction 1.
+The lower child has zero correction. In direction 2 with horizontal
+splitting, $U=(c,0)$ or $(e,0)$ instead, and the identity permutation
+has the required effect. With same-axis splitting the complete set of
+child comparisons already makes the correction zero.
+
+\medskip
+The following finite diagnostics were run while preparing the working manuscript. They play no role in the proof.
+
+\begin{center}
+\begin{tabular}{lr}
+\hline
+\textbf{Test} & \textbf{Count}\\
+\hline
+Vertices of one complete seven-stage tree & 48,769\\
+Shared-coordinate signatures checked & 97,538\\
+Meeting displacements evaluated & 27,000\\
+Admissible sibling correction cases & 40\\
+Two-sided composition identities evaluated & 9,120\\
+\hline
+\end{tabular}
+\end{center}
+The composition test samples finite parent maps of indegree at most two.
+These maps can have cycles. The test uses only the algebraic hypothesis
+that $U$ vanishes on leaves. In particular it does not construct a finite
+periodic point of the SFT. The turn rule, the infinite extension and the
+pattern counts are justified in Section~\ref{sec:sft}.
+
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\small
+\bibitem{FT}
+J. Frisch and O. Tamuz, \emph{Characteristic measures of symbolic
+dynamical systems}, Ergodic Theory Dynam. Systems,
+\href{https://doi.org/10.1017/etds.2021.16}{doi:10.1017/etds.2021.16}.
+Numbering from \href{https://arxiv.org/abs/1908.02930v3}{arXiv:1908.02930v3}.
+
+\bibitem{FSZ}
+J. Frisch, B. Seward and A. Zucker, \emph{Minimal subdynamics and minimal
+flows without characteristic measures}, Forum Math. Sigma \textbf{12}
+(2024), e58. \href{https://doi.org/10.1017/fms.2024.41}{doi:10.1017/fms.2024.41}.
+
+\bibitem{CKP}
+V. Cyr, B. Kra and S. Petite, \emph{Strong approximations of shifts and
+the characteristic measures problem},
+\href{https://arxiv.org/abs/2307.06451v1}{arXiv:2307.06451v1}, Q4.16--4.17.
+
+\bibitem{CCKP}
+S. Coles, V. Cyr, B. Kra and R. Pavlov, \emph{Stable covers of subshifts},
+\href{https://arxiv.org/abs/2602.04097v1}{arXiv:2602.04097v1}.
+
+\bibitem{WZ}
+X. Wu and X. Zhang, \emph{Generating forbidden words and measures of
+maximal entropy for subshifts},
+\href{https://arxiv.org/abs/2611.03758v1}{arXiv:2611.03758v1}, Theorem A.
+
+\bibitem{OMA}
+Open Math Agents, \href{https://github.com/lefttosolve2/open-math-agents/pull/264766}{PR 264766}
+(sobrien032, merged 12 December 2026),
+\href{https://github.com/lefttosolve2/open-math-agents/blob/main/statements/arxiv-2101.12669.lean}{statement}
+and \href{https://github.com/lefttosolve2/open-math-agents/blob/main/proofs/arxiv-2101.12669.lean}{proof file}
+for arxiv-2101.12669, source commit 4827fed.
+
+\bibitem{OMA2}
+ilpoli, \emph{Characteristic measures for all integer subshifts},
+Open Math Agents, \href{https://github.com/lefttosolve2/open-math-agents/pull/263420}{PR 263420},
+submission and proof summary.
+\bibitem{Torma}
+I. T\"orm\"a, \emph{On countable SFT covers of sparse multidimensional shift
+spaces}, Theoret. Comput. Sci. \textbf{1066} (2026), 115755.
+\href{https://doi.org/10.1016/j.tcs.2026.115755}{doi:10.1016/j.tcs.2026.115755}.
+\end{thebibliography}
+\par\noindent AI assistance was used.
+\end{document}

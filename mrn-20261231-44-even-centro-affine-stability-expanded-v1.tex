@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\title{Rigidity and stability for the even centro-affine spectral bound}
+\author{requirebuzz}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+For origin-symmetric convex bodies, equality in Milman's mixed-volume spectral upper bound holds only for ellipsoids, without a smoothness or surface-area support assumption. The Banach--Mazur deviation is bounded by the spectral deficit to the power $2/(n+5)$. For smooth strongly convex bodies we obtain sharp dimension-dependent stability moduli.
+\end{abstract}
+Let $B$ be the Euclidean unit ball, $\lambda=\lambda^C_{1,e}(K)$ the quantity in Milman \cite[Eq. (1.7)]{milman}, and $\eps=2n-\lambda$.
+\begin{theorem}\label{general}
+For every origin-symmetric convex body $K\subset\R^n$, $n\ge2$, one has $\eps\ge0$ and $d_{\rm BM}(K,B)-1\le C_n\eps^{2/(n+5)}$. In particular equality $\lambda=2n$ holds exactly for ellipsoids.
+\end{theorem}
+\begin{theorem}\label{smooth}
+If $h_K$ is smooth and $\nabla^2_{\mathbb S}h_K+h_K I>0$, then for small positive $\eps$ the following orders bound $d_{\rm BM}(K,B)-1$ and are sharp up to dimensional constants:
+\[
+ \sqrt{\eps}\quad(n=2),\qquad
+ \sqrt{\eps\log(e/\eps)}\quad(n=3),\qquad
+ \eps^{2/(n+1)}\quad(n\ge4).
+\]
+\end{theorem}
+Milman \cite[Theorems 1.1 and 1.10]{milman} proved the smooth equality result and reduced general equality to a tangential body. Theorem \ref{general} addresses his Remark 1.11 for the mixed-volume formulation, not the separate weakened geometric rigidity question in his Remark 4.3.
+\section{Variational identities and admissible tests}
+Set $d=n-1$, $h=h_K$, and $X(u)=u/h(u)$. Use the cone probability $d\mu=h\,dS_K/(nV(K))$. For support ratios $F=h_L/h$ and $G=h_{L'}/h$, define
+\[
+ \mathcal E(F,G)=d\left(\E FG-\frac{V(L,L',K[n-2])}{V(K)}\right).
+\]
+Extend it bilinearly to differences; constants are null directions. The infimum of $\mathcal E(F,F)/\Var F$ over symmetric convex bodies $L$ with positive denominator is $\lambda$. Write $Q(F,G)=\mathcal E(F,G)-\lambda\Cov(F,G)$. Then $Q(F,F)\ge0$ for permitted ratios, also if $\Var F=0$ by Minkowski's second inequality. We do not assume positivity of $Q$ on arbitrary differences for nonsmooth $K$.
+
+For unit $v$ put $Z=\langle X,v\rangle$ and $M=\|Z\|_\infty$. For even smooth convex $f$ on $[-M,M]$, the function $h(C+f(Z))$ is a support function for large $C$, since it is the supremum over $|s|\le M$ of
+\[
+ [C+f(s)-sf'(s)]h(u)+f'(s)\langle u,v\rangle .
+\]
+The coefficients of $h$ are nonnegative, and the resulting support function is positive and even. In particular $Z^2\pm tZ^{2k}$, modulo constants, are permitted for sufficiently small $t>0$.
+
+For even polynomials $f,g$ one has
+\begin{equation}\label{oned}
+ \mathcal E(f(Z),g(Z))=d\,\E\left[ Z\int_0^Z f'(s)g'(s)\,ds\right].
+\end{equation}
+First suppose $A=\nabla^2_{\mathbb S}h+hI>0$ and smooth. The spherical Codazzi identity implies the cofactor $C_A$ is divergence-free: differentiation in the alternating products cancels by symmetry of the differentiated factor. Differentiating the area density $\det A$ in direction $hG$ gives
+\[
+ nd\,V(hF,hG,K[n-2])=
+ \int hF\, C_A:[\nabla^2_{\mathbb S}(hG)+hGI]\,du .
+\]
+On the left mixed volume is extended to differences of support functions. Integrating by parts gives $\mathcal E(F,G)=(nV(K))^{-1}\int h^2\langle C_A\nabla F,\nabla G\rangle\,du$. In this smooth computation $hZ$ is linear and has vanishing spherical Hessian plus itself times $I$, so $\mathcal E(Z,H)=d\,\E ZH$. Take $H(Z)=\int_0^Z f'g'$ and use the chain rule. For general $K$, smooth by convolution over rotations and add small balls. On a common bounded interval all even polynomials considered are differences of smooth even convex functions, by adding a sufficiently large quadratic term. After adding constants, apply the support-function representation on all approximants. Uniform convergence gives mixed-volume convergence and weak cone-measure convergence \cite{schneider}, proving \eqref{oned} without invoking spectral continuity.
+
+By linear invariance take $\E XX^\top=I/n$. The cone probability is the relative volume of radial cones to boundary points; $T$ takes $X$ to $T^{-\top}X$ and preserves mixed-volume ratios. Start in John's position $B\subset K\subset\sqrt n B$ \cite{john}. If $Y$ is the associated boundary point, the divergence theorem gives $\E XY^\top=I/n$. Cauchy--Schwarz and $|Y|\le\sqrt n$ yield $n^{-3}I\le\E XX^\top\le I$, the upper bound following from $h\ge1$. Apply $T=(n\E XX^\top)^{1/2}$; the new inradius and circumradius are bounded below and above by dimensional constants.
+
+\section{Equality and stability without regularity}
+Write $R=|X|^2$, $m_k=\E Z^{2k}$. Then $\E R=1$ and $m_1=1/n$. Formula \eqref{oned} gives
+\begin{align}
+ Q(Z^2,Z^2)&=\lambda/n^2+(4d/3-\lambda)m_2,\label{q2}\\
+ Q(Z^2,Z^{2k})&=2[m_k-(1+d/(2k+1))m_{k+1}]
+                +\eps\Cov(Z^2,Z^{2k}).\label{qm}
+\end{align}
+The average of $m_2(v)$ over unit $v$ is $3\E R^2/(n(n+2))$. At $\lambda=2n$ the average of \eqref{q2} is $-2\Var R/n$; increasing $\lambda$ decreases it strictly since the averaged variance is positive for $n\ge2$. Hence $\lambda\le2n$. At equality $R=1$ almost surely and \eqref{q2}, a continuous nonnegative function, vanishes for every $v$. The permitted tests $Z^2\pm tZ^{2k}$ imply $Q(Z^2,Z^{2k})=0$ by taking the first variation in both directions. Thus $m_{k+1}=(2k+1)m_k/(n+2k)$, the moment recursion of a uniform sphere coordinate. Symmetry gives odd moments and polarization yields the mixed moments. Compact support determines the law, so $X$ is uniform on the unit sphere. Then $\mu$ is uniform and $R=1$ implies $h=1$ everywhere by continuity. Conversely the ball has its first nonconstant even harmonic at degree two with eigenvalue $2n$; affine invariance settles ellipsoids. For a nonsmooth check, on the cube a nonhomothetic box test with coordinate support ratios $a_i$ gives $\mathcal E=n\Var(a_i)$ under uniform choice of coordinate, by expanding the mixed-volume polynomial. Thus $\lambda\le n$ there.
+
+The same average bounds $\Var R$ and $\int Q(Z^2,Z^2)\,d\sigma(v)$ by $C_n\eps$, for uniform sphere probability $\sigma$. This nonnegative polynomial restriction of degree at most four satisfies $\sup_v Q(Z^2,Z^2)\le C_n\eps$ by finite-dimensional norm equivalence.
+If $\min h=1-\delta<1$ at $v$, the radial function on the cap of angle $c\sqrt\delta$ about $v$ is at most $(1-\delta)/\langle v,w\rangle\le1-\delta/2$. The cone probability is $\gtrsim_n\delta^{d/2}$ by the inradius and circumradius bounds. Each boundary point there has every supporting unit normal of support value at most $1-\delta/2$. Hence $\Var R\gtrsim_n\delta^{d/2+2}$.
+
+For the other side take a farthest point $R_*v$, $R_*>1$, and put $\Delta=1-R_*^{-2}$. Symmetry implies $|Z|\le1/R_*$ everywhere. Put $A_k=1+d/(2k+1)$. The covariance in \eqref{qm} is nonnegative since both variables are increasing functions of $Z^2$. Also $Q(Z^{2k},Z^{2k})\le4dk^2m_{2k}/(4k-1)\le C_n k m_k$ since $\lambda\ge0$ and $|Z|\le1$. For $k\le K_0$, $Z^2-tZ^{2k}$ is permitted with $t=b/(K_0 k)$ for small fixed $b>0$ (its second derivative is nonnegative on $[-1,1]$). Expanding its nonnegative $Q$ yields
+\begin{equation}\label{iter}
+ A_k m_{k+1}\ge (1-C_n b/K_0)m_k-C_n\eps K_0 k/b .
+\end{equation}
+Let $s_1=1/n$, $s_{k+1}=s_k/A_k$; thus $s_k\asymp_n k^{-d/2}$. Divide \eqref{iter} by $s_k$ and iterate to get $m_{K_0}/s_{K_0}\ge c_n-C_n\eps K_0^{3+d/2}$. Take $K_0=\lceil C'_n/\Delta\rceil$ with large $C'_n$. Either the error is already at least $c_n/2$, or $m_{K_0}\ge c'_nK_0^{-d/2}$. In the latter case insert $m_{k+1}\le(1-\Delta)m_k$ at $k=K_0$ to get $\Delta m_{K_0}\lesssim_n\eps K_0^2$. Both cases give $\eps\gtrsim_n\Delta^{3+d/2}$. Since $R_*$ is bounded, $R_*-1\lesssim_n\Delta$. Combining the two radii proves Theorem \ref{general}.
+\section{The smooth upper bound}
+Assume $A>0$ and smooth. Then $Q$ is positive semidefinite on all even smooth functions, because $h(C+F)$ is a support function for sufficiently large $C$. Also $\mathcal E(F,F)\ge d\Var F$ for arbitrary smooth $F$ by the same addition with no parity restriction and Minkowski's second inequality. Put $\Gamma(F,G)=h\langle A^{-1}\nabla F,\nabla G\rangle$ and $T_{ij}=\Gamma(X_i,X_j)$. One has $\E\Gamma=\mathcal E$ and $\E\Gamma(X_i,F)=d\E X_iF$. Apply the last identity to $F=RX_i$ and sum to obtain $\E(R\operatorname{tr}T+2X^\top TX)=d\E R^2$. The product rule gives
+\begin{equation}\label{energy}
+ \sum_{ij}Q(X_iX_j,X_iX_j)+\tfrac12\mathcal E(R,R)+2\Var R
+   =\eps(\E R^2-1/n).
+\end{equation}
+Indeed the sum of product energies is $2\E(R\operatorname{tr}T+X^\top TX)$ and $\mathcal E(R,R)=4\E X^\top TX$. Another use of the product rule yields
+\[
+ Q(X_iX_j,g)=-2\E[(T_{ij}+X_iX_j-\delta_{ij})g]
+             +\eps\Cov(X_iX_j,g).
+\]
+Taking the even part of $g$, Cauchy--Schwarz for $Q$ and the variance bound show
+\begin{equation}\label{stein}
+ |\E[(T_{ij}+X_iX_j-\delta_{ij})g]|
+   \le C_n\sqrt\eps\,\mathcal E(g,g)^{1/2}.
+\end{equation}
+
+Let $\delta=\|h-1\|_\infty>0$, small by the radii bounds just proved, and put $r=c_n\sqrt\delta$. At all cap centers $p$ and $r\le t\le\pi$,
+\begin{equation}\label{cap}
+ \int_{B_{\mathbb S}(p,t)}(1+\operatorname{tr}T)\,d\mu\le C_n t^d .
+\end{equation}
+Indeed $Y=hu+\nabla h$ has $|Y|\le1+\delta$, so $|\nabla h|\le2\sqrt\delta$. For small $t$ the corresponding boundary patch lies in an $O_n(t)$ neighborhood of $p$ and projects injectively to $p^\perp$ (it is on the upper graph in that direction); its area is bounded by a constant times projected area since the normals form a small angle with $p$. The same argument holds for $K+B$ with boundary points $Y+u$. Since $D_u X$ is bounded, $\operatorname{tr}T\,d\mu\le C_n\operatorname{tr}(\operatorname{cof}A)\,du\le C_n\det(A+I)\,du$. This proves \eqref{cap}; for large $t$ use $\E\operatorname{tr}T=d$.
+
+Choose $p$ attaining $\delta$ and a smooth nonnegative radial bump $\rho$ of $\sigma$-integral one supported in that $r$-cap, with derivatives of order $j$ bounded by $C_nr^{-d-j}$. In polar angle $\alpha$ about $p$, the tangent field
+\[
+ V=\frac{\int_0^\alpha(\rho(s)-1)\sin^{d-1}s\,ds}{\sin^{d-1}\alpha}\,\partial_\alpha
+\]
+satisfies $\operatorname{div}_{\mathbb S}V=\rho-1$. Its numerator vanishes at both poles; using $s=\alpha u$ near the first pole and integrating the tail near the other proves smoothness and the bounds $|D^j V|\le C_n(r+\alpha)^{1-d-j}$ for $j\le2$. Here the field extends homogeneously of degree zero to the annulus of values of $X$. On the circle use the outward radial direction on each semicircle, with the same smooth matching. In particular $X\cdot V=0$, $DV(X)X=0$ and $\operatorname{tr}DV(X)=h(\rho-1)$. By \eqref{cap} and summation over dyadic annuli, with $d\omega=\operatorname{tr}T\,d\mu$,
+\[
+ \|V\|_{L^2(\omega)}\lesssim_n U_d(r),\qquad
+ \|D^2V\|_{L^2(\omega)}\lesssim_n r^{-1-d/2},\qquad
+ \|DV\|_\infty\lesssim_n r^{-d},
+\]
+where $U_d(r)=1,\sqrt{\log(e/r)},r^{1-d/2}$ for $d=1,2,>2$ respectively.
+
+Use $\sum_i\E\Gamma(X_i,V_i(X))=0$ and apply \eqref{stein} to $g=\partial_j V_i(X)$. The chain rule and positivity of $T$ give $\Gamma(g(X),g(X))\le\operatorname{tr}T\,|Dg|^2$ for functions of $X$. Since the term $X^\top DV(X)X$ is zero, the result is $|\E h(\rho-1)|\lesssim_n\sqrt\eps\,r^{-1-d/2}$. If $\eps\ge c'_n r^{d+2}$ the desired bound follows immediately (in dimensions $d=1,2$ use $r$ small); otherwise choose $c'_n$ small to ensure $\E h\rho\gtrsim_n1$.
+Now use $\sum_i\E\Gamma(X_i,(R-1)V_i(X))=0$. The derivative falling on $R$ costs $C_n\sqrt\eps U_d(r)$ by \eqref{energy} and Cauchy--Schwarz. For the other derivative use \eqref{stein} with $g=(R-1)\partial_jV_i(X)$; its error is bounded by
+\[
+ C_n\sqrt\eps(\delta r^{-1-d/2}+\sqrt\eps\,r^{-d})
+ \lesssim_n \sqrt\eps U_d(r).
+\]
+Here $|R-1|\lesssim_n\delta$, $\mathcal E(R,R)\lesssim_n\eps$, and $\eps<c_n' r^{d+2}$. Moreover $\E|h(R-1)|\lesssim_n\sqrt\eps$, so $|\E[h\rho(R-1)]|\lesssim_n\sqrt\eps U_d(r)$. On the whole bump cap, $R-1$ has constant sign and size at least $c\delta$ because $|\nabla h|\le2\sqrt\delta$ and $c_n$ in $r$ can be small. It follows that $\delta\lesssim_n\sqrt\eps U_d(r)$. For $d=2$, either $\delta\le\sqrt\eps$ or $\log(e/r)\lesssim\log(e/\eps)$. This proves the upper bounds in Theorem \ref{smooth}.
+
+\section{Sharp perturbations}
+Write $h=1+f$ with $f$ even and $\|f\|_{C^2}$ small. For the form (integrated in spherical area)
+\[
+ B_h(z,w)=\int h^2\langle\operatorname{cof}A\nabla z,\nabla w\rangle
+              -2n\int zw\,h\det A ,
+\]
+let $E$ be the degree-two harmonic space. Impose that the first variation of $B_h$ at $h=1$ on $E\times E$ vanishes. By integration by parts these are orthogonality conditions to a fixed finite-dimensional smooth even space $P$, taken to contain constants and $E$. Then
+\begin{equation}\label{pert}
+ 0\le2n-\lambda\le C_n\|f\|_{H^1}^2.
+\end{equation}
+To prove it put $F=\nabla^2 f+f I$. The determinant and cofactor are sums of alternating contractions of products of $F$. A derivative landing on another $F$ vanishes under the contraction by the Codazzi identity and the alternating indices, in either the row or column slot. Thus for $z,w\in E$, after removing the linear terms, any term with an exterior $f$ and a Hessian factor integrates by parts once and is bounded by $C_n\|f\|_{H^1}^2\|z\|_2\|w\|_2$. A term with no exterior $f$ and at least two $F$ factors reduces to that case by integrating one Hessian twice onto the fixed smooth coefficient. Terms involving $fI$ follow the same bounds. For $z\in E$ and $w$ of even degrees at least four, $B_1(z,w)=0$; integrate off the derivative of $w$ in the cofactor term, using the vanishing divergence. A derivative on $h$ costs $\|\nabla f\|_2\|w\|_2$; other terms have an $f$ or an $F$, for which one integration by parts suffices. This gives the mixed bound $C_n\|f\|_{H^1}\|z\|_2\|w\|_{H^1}$. On the high harmonics $B_h(w,w)\ge c_n\|w\|_{H^1}^2$ by the sphere spectral gap and the $C^2$ closeness. Subtract the uniform spherical mean from any test and decompose it as $z+w$. Completing the square gives the lower bound $-C_n\|f\|_{H^1}^2\|z\|_2^2$. Passing from squared norm to variance only increases the form after this mean subtraction; the weighted variance is comparable to the uniform squared norm on mean-zero tests. This proves \eqref{pert}.
+
+For $d>2$ take two smooth antipodal bumps of radius $r$ and height $ar^2$ with $a>0$ sufficiently small and fixed. Their $H^1$ norm squared is $O_n(r^{d+2})$. For $d=2$ use at the two poles the radial bump
+\[
+ ar^2\chi(\alpha)\log\big((r^2+\alpha^2)^{-1/2}\big),
+\]
+with fixed smooth cutoff equal to one near the pole. Its height is $ar^2\log(1/r)$, its squared $H^1$ norm is $O(r^4\log(1/r))$ by radial integration, and its Hessian norm is $O(a)$. Subtract the $L^2$ projection to $P$ in both cases; by finite dimensionality this changes the $C^2$ norm by at most a constant times the original $L^1$ norm, lower order than the peak. The Banach--Mazur deviation is bounded below by a constant times the peak: an ellipse or ellipsoid with smaller relative approximation error in the support function would have a squared support quadratic form uniformly that close to one on a fixed open set outside the caps (apart from the lower-order projection). Finite-dimensional norm equivalence makes the entire quadratic form that close to one, contradicting the peak. For $d=1$ use a fixed nonzero smooth even function orthogonal to $P$ times a parameter tending to zero. Since it is orthogonal to all quadratic restrictions, its uniform distance from them is positive, giving the corresponding first-order lower bound for Banach--Mazur distance. All these functions give smooth strongly convex bodies. Inequality \eqref{pert}, together with the upper bounds, now proves sharpness, using monotonicity of $x\log(e/x)$ near zero in the logarithmic case.
+
+\section{Spectral variants defined by smooth approximation}
+Let \(\lambda_-(K)\) and \(\lambda_+(K)\) be the Hausdorff-approximation liminf and limsup, respectively, of the first nonconstant even eigenvalue over strongly convex \(C^2\) bodies, as in Milman \cite[Eq.~(1.6)]{milman}. The sharp moduli of Theorem~\ref{smooth} bound \(d_{\rm BM}(K,B)-1\) also with deficits \(2n-\lambda_+(K)\) and \(2n-\lambda_-(K)\), for arbitrary symmetric convex bodies. Indeed for strongly convex \(C^2\) support functions, approximation in \(C^2\) by smooth strongly convex ones preserves the eigenvalue: the Rayleigh numerator and the weighted variance compare multiplicatively by factors tending to one, uniformly in the test function, because the coefficient and measure density converge uniformly and stay positive. Apply the smooth bound along an approximating sequence achieving the limsup and use continuity of Banach--Mazur distance under Hausdorff convergence of full-dimensional bodies. The liminf version follows from \(\lambda_-\le\lambda_+\) and monotonicity of the moduli at small deficit. This argument does not substitute the same sharp rates for the general mixed-volume deficit, because \(\lambda_+\le\lambda^C_{1,e}\) is in the wrong direction.
+
+\begin{thebibliography}{9}
+\bibitem{john} F. John, Extremum problems with inequalities as subsidiary conditions, in \emph{Studies and Essays Presented to R. Courant on his 60th Birthday}, Interscience, 1948, pp. 187--204.
+\bibitem{milman} E. Milman, A sharp centro-affine isospectral inequality of Szeg\H{o}--Weinberger type and the $L^p$-Minkowski problem, \href{https://arxiv.org/abs/2103.02994v3}{arXiv:2103.02994v3}.
+\bibitem{schneider} R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, expanded second edition, Cambridge University Press, 2014.
+\end{thebibliography}
+\noindent AI tools used: ChatGPT
+\end{document}
+

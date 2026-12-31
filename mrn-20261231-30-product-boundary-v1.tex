@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ent}{\operatorname{Ent}}
+\title{One-Sided Resampling Boundaries in General Product Spaces}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For sets with small missing mass in products of arbitrary probability spaces, we determine the critical square-root boundary to bounded error in squared normalized form. The bound is uniform in the individual probability spaces, including nonatomic ones. For intermediate powers we give the sharp variational leading constant and an upper bound with a logarithmic correction, both for arbitrary products and for a fixed finite alphabet.
+\end{abstract}
+
+For a measurable set $A$ in a finite product of probability spaces let $d_A$ be zero off $A$, and on $A$ the sum, over coordinates, of the probabilities that independently resampling just that coordinate leaves $A$. Set $F=\E d_A^{1/p}$, $1<p\le2$, $t=\mathbb P(A^c)$ and $L=\log(1/t)$. Null sets are discarded in the product completion and sections are taken in the Fubini sense. Let $P_{\rm all}(t)$ be the infimum of $F$ at exact mass $t$, over all finite products. For fixed positive finite alphabet law $\pi$ let $P_\pi(t)$ be the corresponding infimum over powers of this law, allowing approximation of mass $t$, with tolerance then tending to zero. For uniform alphabets the claims also hold at exact admissible masses.
+
+\begin{theorem}
+Let $J(z)=z\log z-z+1$. At $p=2$ both squared normalized profiles equal $2L-\log L+O(1)$ as $t\downarrow0$. For $1<p<2$ put
+\[\begin{gathered}
+ K_p=\inf_{z>1}\frac{(z-1)^p}{J(z)},\\
+ K_{\pi,p}=\inf_{z>1}
+ \frac{\mu(1-\mu)(z-1)^p}
+ {\mu z\log z-(1-\mu+\mu z)\log(1-\mu+\mu z)},\quad
+ \mu=\min_i\pi_i .\end{gathered}
+\]
+For either profile, with its corresponding constant $K$,
+\[
+ KL-O(\log L)\le (P(t)/t)^p
+ \le K(L-\tfrac12\log L)+O(1).
+\]
+The arbitrary-product constants do not depend on an atomic lower bound, on the dimension, or on the coordinate laws.
+\end{theorem}
+
+\section{Recursion and a pairwise entropy estimate}
+Let $X$ be the random missing mass of a section in the last coordinate, $Y$ an independent copy, and $t=\E X$. Write $Q(x)=\E(Y-x)_+^p$. The section boundary is $F_X$. Minkowski's integral inequality (the vertical component and the horizontal components indexed by the resampled value) gives
+\begin{equation}
+ F\ge \E(F_X^p+Q(X))^{1/p}.
+ \label{eq:mink}
+\end{equation}
+In detail, for a fixed original coordinate value, the expected crossing indicator toward another value is at least the positive difference of their missing masses. Apply the triangle inequality in the mixed finite-sum/integral $\ell^p$ norm to these crossing indicators and the $p$th root of vertical degree. This argument applies directly to arbitrary laws.
+
+For a finite probability law $\pi$ and positive values $r_i$ in increasing order with mean $\bar r$, let $m_{ij}=r_i+\mu(r_j-r_i)$. The pairwise inequality is
+\begin{equation}
+ \Ent_\pi(r)\le\sum_{i<j}\frac{\pi_i\pi_j}{\mu(1-\mu)}
+       \Ent_{(1-\mu,\mu)}(r_i,r_j),
+ \label{eq:pair}
+\end{equation}
+where $\Ent(r)=\E(r\log r)-\bar r\log\bar r$. To prove it, use the integral representation of the left side with integrand
+\[
+ \frac{v}{\bar r+v}
+ \sum_{i<j}\pi_i\pi_j\frac{(r_j-r_i)^2}{(r_i+v)(r_j+v)},
+ \qquad v>0.
+\]
+The right side replaces $\bar r$ by $m_{ij}$ inside each term. Writing $\Delta_{ij}=r_j-r_i$ and
+$W_{ij}=\Delta_{ij}^2/((r_i+v)(r_j+v)(m_{ij}+v))$,
+the comparison reduces to nonnegativity of
+$\sum\pi_i\pi_jW_{ij}(\bar r-m_{ij})$. Pair terms proportional to $\pi_j-\mu$ are nonnegative, and each triple $i<j<k$ contributes, after removing the common probability product,
+$\Delta_{ik}W_{ij}+\Delta_{ij}(W_{ik}-W_{jk})\ge0$,
+since lowering the first endpoint increases $W$. The same argument with $\mu=0$ yields, by simple-function approximation on bounded positive ratios,
+\[
+ \E(r\log r)\le \E\left[\mathbf1_{r<s}\{s\log(s/r)-s+r\}\right]
+ \qquad(\E r=1),
+\]
+where $s$ is independent with the same law. Indeed the pair integral with $m_{ij}=r_i$ evaluates to $r_j\log(r_j/r_i)-r_j+r_i$.
+
+Normalize $r=X/t$ and write $\mathcal D=\E r\log r$ and
+$\mathcal H=\E((s-r)_+^p/r^{p-1})$ for positive bounded ratios. Hence $\mathcal H\ge K_p\mathcal D$ for arbitrary distributions, or $\mathcal H\ge K_{\pi,p}\mathcal D$ for fixed alphabet sections by \eqref{eq:pair}. At $p=2$ the unrestricted ratio has infimum two. Moreover on any fixed interval $0<\tau\le r\le T$,
+\begin{equation}
+ \mathcal H-2\mathcal D\ge c_{\tau,T}\E|r-1|^3.
+ \label{eq:cubic}
+\end{equation}
+Indeed $(z-1)^2-2J(z)\ge c(z-1)^3$ for $1\le z\le T/\tau$ by integration of the second derivatives, and $\E|r-s|^3\ge\E|r-1|^3$ by Jensen.
+
+\section{A uniform local supersolution inequality}
+Put $\beta=1/p$. For $p<2$ use $U(t)=t[K_p(L-M_0\log L)]^\beta$ at small $t$, and for $p=2$ use $U(t)=I(t)=\varphi(\Phi^{-1}(t))$ (Gaussian profile). Cut off at a fixed small $s_0$ by setting $U=0$ above $s_0$ and at zero. We show, for sufficiently small mean $t$, independently of the section law,
+\begin{equation}
+ \E (U(X)^p+Q(X))^\beta\ge U(t).
+ \label{eq:local}
+\end{equation}
+Set $M=U(t)/t$ and $b=M^{1-p}\asymp L^{\beta-1}$. Monotonicity of $U(t)/t$ on its small-argument branch gives $U(tr)\ge trM$ for $0\le r\le1$, and for $r\ge1$ differentiation in $L$ gives
+\begin{equation}
+ U(tr)\ge tr(M-Cb\log r).
+ \label{eq:uniform}
+\end{equation}
+For $\log r\le L/2$ use the uniform derivative bound $O(b)$, and for $\log r>L/2$ the right side is nonpositive with $C$ large. Thus the cutoff is harmless for sufficiently large $L$, even if $X$ has a finite upper bound greater than one. For $r$ in a fixed bounded interval, $U(tr)\lesssim_T tM$; at $r\le1$ this follows from $r(1+|\log r|/L)^\beta\lesssim\sqrt r$.
+
+If $\tau\le r\le T$ and $p<2$, let $y=K_p L$ and $f(y)=y-K_pM_0\log(y/K_p)$. Normalize \eqref{eq:local} by $t$ and expand the expression $(f(y-K_p\log r)+R(r))^\beta$, where $R(r)=\E_s(s-r)_+^p/r^p$, with weights $r\,d\mathbb P$. The difference from $f(y)^\beta$ divided by $\beta f(y)^{\beta-1}$ is bounded below by
+\[
+ \mathcal H-(1-K_pM_0/y)K_p\mathcal D
+   -C_{\tau,T}\mathcal D/y.
+\]
+Here the weighted sum of squared shifts and squared $R$ is $O_{\tau,T}(\mathcal D)$ by Jensen and bounded-ratio equivalence of $\E(r-1)^2$ and $\mathcal D$. Convexity of $f$ bounds the linearized term, and $M_0$ large makes the difference nonnegative. The same argument applies to fixed alphabet ratios with $K_{\pi,p}$.
+
+For $p=2$ put $V(r)=U(tr)/t$. Gaussian Mills estimates and $V''=-1/V$, $V'''=V'/V^2$ give uniformly on the bounded-ratio interval $V(r)=Mr+O_{\tau,T}(|r-1|/M)$ and $V'(r)=M+O_{\tau,T}(1/M)$. Comparing at $r=1$ through order two and bounding the third derivative difference gives
+\[
+ V(r)=M+U'(t)(r-1)-J(r)/M
+              +O_{\tau,T}(|r-1|^3/M^3).
+\]
+Let $Q_0(r)=\E_s(s-r)_+^2$. Expanding the square root then yields
+\[
+ 2M\left(\E\sqrt{V(r)^2+Q_0(r)}-M\right)
+  =\mathcal H-2\mathcal D+O_{\tau,T}(M^{-2}\E|r-1|^3).
+\]
+For the error use $\E(|r-1|Q_0+Q_0^2)\lesssim_{\tau,T}\E|r-1|^3$ by Jensen and bounded ratios. This is nonnegative by \eqref{eq:cubic} for large $M$.
+
+Next suppose $r\le T$ but allow arbitrarily small ratios. Put $G=\{r\ge\tau\}$, $\delta=\mathbb P(G^c)$ and $m=\E(X\mid G)$; then $t\le m\le Tt$. On $G$ the local bounded-ratio result applies to the conditional law, with horizontal term $Q_G$, say. Since $Q\ge(1-\delta)Q_G$, concavity of the root yields a conditional contribution at least $(1-\delta)U(m)+\delta\E(U(X)\mid G)$. We have $U(m)-\E(U(X)\mid G)\le C_T tb$ and $U(m)\ge mM-C_T\delta tb$ by \eqref{eq:uniform} and $m/t\le1/(1-\delta)$. On $G^c$ the vertical term is at least $trM$ and $Q(tr)\ge(t-tr)^p$ by Jensen. The resulting gain over $trM$ is at least $ct\min(1,\tau^{1-p}b)$; multiply by $\delta$ and absorb the loss by choosing $\tau$ small, then $L$ large. This proves \eqref{eq:local} for bounded upper ratios.
+
+Finally let $G=\{r\le T\}$, $\delta=\mathbb P(G^c)$, $m=\E(X\mid G)\le t$, $B=\E[r^p\mathbf1_{G^c}]$. On $G$ all outside ratios are larger than inside, so $Q\ge Q_G$. And for $r\le2$,
+\[
+ Q(tr)-Q_G(tr)\ge t^p((1-2/T)^pB-\delta T^{p-1})
+ \ge c_p t^pB.
+\]
+Here $Q_G\le t^pT^{p-1}$ and $B\ge\delta T^p$; choose $T$ large. Since $r\le2$ has probability at least $1/2$ and there $U(tr)^p+Q_G(tr)\lesssim t^pM^p$, this gives an average gain $\gtrsim t\min(bB,B^{1/p})$. If $m\ge t/2$, the bounded upper result just proved applies on $G$ with upper ratio $2T$, giving $\E(\text{conditional root}\mid G)\ge U(m)\ge mM$. The remaining loss by \eqref{eq:uniform} is at most $Ctb\,\E[r\log r\,\mathbf1_{G^c}]$. If $m<t/2$ use \eqref{eq:uniform} also on $G$; the extra $Ctb\log T$ is at most a constant times the same tail loss since $\E[r\mathbf1_{G^c}]\ge1/2$. For $B\le M^p$ the tail loss is absorbed by making $\sup_{r>T}\log r/r^{p-1}$ small. For $B>M^p$ use Jensen under $r\,d\mathbb P$: the tail log moment is at most $\log(1+B)/(p-1)$, and again the gain dominates for large $L$. This concludes the proof of \eqref{eq:local}. The choices are $T$, then the lower cutoff ratio, then $M_0$ if needed, then $s_0$, then the range of small $t$.
+
+\section{Induction and sharp examples}
+If \eqref{eq:local} holds at $t\le\eta$, first induct in \eqref{eq:mink} with the target $U(t)-C_*t$, where $C_*=\sup_{s>\eta}U(s)/s$. This loses at most $C_*\E X$ by the Lipschitz norm bound, giving dimension-uniform divergence of $F/t$. Next use $U_a(t)=aU(t/a)$ for fixed sufficiently small $a>0$. Homogeneity proves \eqref{eq:local} for this target at $t\le a\eta$, with the same proof even if the rescaled mean variables exceed one individually. On $a\eta<t\le as_0$, uniform divergence supplies the target, and beyond that range it vanishes. Induction thus proves $F\ge U_a(t)$. Since Gaussian Mills expansion gives $(I(t)/t)^2=2L-\log L+O(1)$, this proves the unrestricted lower bounds. For the finite alphabet and $p<2$ apply the bounded-ratio induction with $K_{\pi,p}$ rather than $K_p$: the child ratios satisfy $r\le1/\mu$, and for small $r$ its atom weight is at least $\mu$ and $Q(tr)\ge(t-tr)^p$. The same small-ratio gain absorbs the uniform $O(tb)$ vertical error; a sufficiently shifted initial band follows from the already proved uniform divergence. This gives the sharper finite-alphabet lower bound.
+
+For the upper bound in the unrestricted $p<2$ case, choose a minimizing $z_*>1$ for $K_p$ (the ratio tends to infinity at both endpoints) and put $\lambda=L/J(z_*)$. Use a Poisson tail of mean $\lambda$, approached by the count of $N$ independent binary coordinates with rare probability $\lambda/N$. For adjacent tail thresholds bracketing $t$, Stirling and geometric ratios give
+\[
+ -\log T=\lambda J(z)+\tfrac12\log\lambda+O(1),
+ \qquad (F/T)^p=\lambda(z-1)^p+O(1)
+\]
+where $z=k/\lambda=z_*+O(\log L/L)$. The boundary is concentrated in layer $k-1$, where degree tends to $\lambda$, and the layer-to-tail ratio is $z-1+O(1/\lambda)$. A vanishing derivative of the variational ratio at $z_*$ gives $K_p(L-\tfrac12\log L)+O(1)$. Use one continuous uniform coordinate to interpolate between adjacent tails at exact mass; its extra degree is at most one in the intervening layer, where the original degree on the retained side is of order $\lambda$. Hence the change is $O(t\lambda^{\beta-1})$, bounded after the normalization and $p$th power. For fixed $t$, first let $N$ be arbitrarily large to approximate the Poisson tail, adjusting its two adjacent thresholds if necessary.
+
+For fixed finite $\pi$, count the occurrences of a letter of mass $\mu$ and remove a binomial upper tail. If its threshold proportion is $q>\mu$ in a compact interior range, the same ratio computation yields
+\[
+ -\log T=nD(q\Vert\mu)+\tfrac12\log n+O(1),\qquad
+ (F/T)^p=n\frac{(q-\mu)^p}{[\mu(1-q)]^{p-1}}+O(1).
+\]
+The ratio of the two leading coefficients becomes exactly the defining ratio of $K_{\pi,p}$ after $z=q(1-\mu)/(\mu(1-q))$. For $p<2$ choose $n$ nearest $L/D(q_*\Vert\mu)$ at an interior minimizing $q_*$, giving the same logarithmic upper bound by stationarity of the ratio. For $p=2$, at each fixed $t$ take $n\to\infty$ and the binomial local central limit formula: the boundary converges to $I(t)$. Adjacent masses can be interpolated to arbitrary precision using additional $\pi$-coordinates with a lexicographic threshold. Its average degree is bounded by $\sum_{j\ge0}(\max_i\pi_i)^j$, as only prefixes agreeing with the threshold contribute. In the intervening layer the original degree on the retained side is of order $n$, so concavity gives extra cost $O(tn^{\beta-1})$ for fixed-tail large deviations, and $O(n^{\beta-3/2})$ at fixed $t$ in the Gaussian limit. For exact admissible masses in a uniform alphabet the last rounding error of size at most $m^{-N}$ with $N$ added symbols of alphabet size $m$ is removed by changing a corresponding number of individual points. Only those and their coordinate neighbors change boundary, so the cost is $O_m((n+N)^{1+\beta}m^{-N})$, tending to zero at fixed $n$.
+
+The classical sharp Gaussian comparison of Bobkov--G\"otze concerns related discrete gradients \cite{bg}; the quantity here is the one-sided moment of resampling degree, with a uniform small-mass analysis over arbitrary products. The finite-dimensional binary second-term result in the companion paper is different and is not used here.
+\begin{thebibliography}{9}
+\bibitem{bg} S. Bobkov and F. G\"otze, \emph{Discrete isoperimetric and Poincar\'e-type inequalities}, Probab. Theory Related Fields 114 (1999), 245--277.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

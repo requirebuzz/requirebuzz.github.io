@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\title{Near-ball volume reversals under iterated sections and projections}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+In every dimension \(n\ge5\), we construct smooth origin-symmetric bodies of revolution arbitrarily close to the Euclidean ball whose volume comparison reverses after every common sequence of central linear sections and orthogonal projections ending in dimension \(4\le m<n\). The same pair reverses under pure projections to dimensions 2 and 3. The construction has uniform principal-curvature bounds and a quantitative volume gap. The threshold 4 for combined operations is sharp within the rotational class.
+\end{abstract}
+
+\begin{theorem}
+Fix \(n\ge5\). For every sufficiently small \(\rho>0\) there are smooth origin-symmetric convex bodies of revolution \(K,L\subset\mathbb R^n\) with a common axis, both at Hausdorff distance at most \(\rho\) from the unit ball, such that:
+\begin{enumerate}
+ \item Their principal curvatures lie between two positive constants depending only on \(n\). They tend to the ball in \(C^{1,\alpha}\), for every \(0<\alpha<1\), as \(\rho\downarrow0\).
+ \item \(|K|/|L|\ge1+c_n\rho^{5/2}\) for some \(c_n>0\).
+ \item Apply any identical sequence of central sections and orthogonal projections to both bodies, ending in dimension \(4\le m<n\). The \(m\)-volume on the \(K\)-side is strictly smaller. For sequences consisting only of projections, this also holds for \(m=2,3\). Identical invertible linear changes of coordinates between operations are allowed.
+\end{enumerate}
+\end{theorem}
+
+Zvavitch \cite[Theorem 1.1]{Zv} gives simultaneous section and projection reversals for hyperplanes. We require one pair for all allowed compositions and final dimensions, with a near-ball construction. For an operation sequence the relevant volume is always ordinary volume in the final space, not an ambient intrinsic volume.
+
+\section{Reduction of operations}
+For \(E\subset H\subset V\), with orthogonal complements taken in \(V\),
+\[
+ P_E(C\cap H)= E\cap P_{E\oplus H^\perp}C .
+\]
+Indeed an element on the right has an antecedent in \(C\) with zero \(H^\perp\)-component. This identity swaps adjacent section and projection operations, after relabelling subspaces. Adjacent projections between nested spaces compose to the final projection, and adjacent sections compose to the final section. Invertible maps can be moved to the end: a section pulls back under such a map, and a surjection is the orthogonal projection onto the perpendicular to its kernel followed by an invertible map onto its range. A common terminal invertible map does not affect volume ratios. It suffices to treat one projection followed by one section, including the identity for either.
+
+\section{Construction near the equator}
+Write the axial coordinate as \(Z=bz\), with a small \(b>0\). Choose nonnegative smooth even bumps \(\phi_0,\phi_+,\phi_1,\phi_3\), each of integral 1 on \(z\ge0\), with respective supports there in
+\[
+ [0,w],\qquad [.94,.96],\qquad [.99,1.01],\qquad [1.32,1.34],
+ \qquad w<.01.
+\]
+Choose the first bump constant and positive near zero. Set
+\(g=-.89\phi_0+\phi_+-.01\phi_1-B_b\phi_3\).
+The first and third bumps can be narrow enough that \(g<-M\) on small neighbourhoods of 0 and 1, for any fixed \(M\); the positive bump is fixed independently of \(M\). Choose smooth nondecreasing step functions \(A_0,A_1\) on the positive half-line, rising from 0 to 1 in these two neighbourhoods. The first step is zero on a neighbourhood of zero. With a small \(\eta>0\), define
+\[
+ q(z)=\eta A_0(z)+(1-\eta)A_1(z)+\eta^2z,\quad
+ h(z)=\int_0^z q(v)\,dv,\qquad f(z)=1-b^2 h(z)
+ \quad(0\le z\le2).
+\]
+Extend \(f\) evenly. Determine \(B_b\) by \(\int g f^{n-5/2}=0\); here and below integrals in \(z\) run over the positive half-line and only the support of \(g\) is relevant. Then \(B_b=.10+O_n(b^2)>0\). On the positive bump \(h\le2\eta\); on the last negative bump \(h\ge.30\). Thus \(\int gh<-.02\) for small \(\eta,b\). Expanding the normalisation and subtracting it gives
+\begin{equation}\label{eq:profile}
+ \int g f^j=(n-5/2-j)b^2\int gh+O_n(b^4).
+\end{equation}
+This is negative for \(j=0,\ldots,n-3\) and positive for \(j=n-2\), with gaps of order \(b^2\).
+
+For \(0\le\sigma\le\tau b^2\), put \(F=f+\sigma g\) and \(Q=-F'/b^2\). The fixed positive \(\tau\) is small enough that the signs and slack in \eqref{eq:profile} persist with \(F\), and \(\tau\|g\|_{C^2}\ll\eta^2\). Then \(Q(0)=0,\ Q'\ge\eta^2/2\), \(F\le1\), and \(F=1+O_n(b^2)\) on the bumps. On the positive bump \(|Q-\eta|\le3\eta^2\), \(Q'\le2\eta^2\), and on the first bump \(Q\le2\eta\). By choosing the step transitions strictly inside the regions \(g<-M\), their \(Q\)-images in those regions include \([0,\eta/2]\) and \([2\eta,1/2]\), respectively, uniformly in \(\sigma\). For the first interval this uses the negative bump throughout a neighbourhood from the origin to beyond the transition, not just on the open transition.
+
+Use \(F\) as the rotational radius for \(0\le Z\le1.5b\). From \(1.5b\) to \(2b\), use a smooth monotone cut-off to interpolate the negative radial derivative from \(bq(Z/b)\) to \(Z/\sqrt{1-Z^2}\) and integrate it. The second function exceeds the first there; their derivatives are bounded above and below by positive constants and their difference is \(O(b)\). Thus the interpolated derivative is increasing with uniform derivative bounds, since the cut-off has derivative \(O(1/b)\). Further out the profile differs from the spherical radius by an additive constant \(O(b^2)\); remove it with a fixed smooth cut-off on \([1/4,1/2]\). This gives a strictly concave smooth radial profile with exact spherical caps. For a radius \(R(Z)\) the two principal curvature formulas are
+\[
+ \frac{-R''(Z)}{(1+R'(Z)^2)^{3/2}},\qquad
+ \frac{1}{R(Z)\sqrt{1+R'(Z)^2}}.
+\]
+They give the asserted uniform bounds (with the caps treated as spherical). The profile differs by \(O(b^2)\) in \(C^0\) and \(O(b)\) in \(C^1\) on the fixed equatorial chart with uniformly bounded second derivative; interpolation yields \(C^{1,\alpha}\) convergence. Outside that chart the boundaries agree exactly. Let \(L\) be \(\sigma=0\) and \(K\) be \(\sigma=\tau b^2\). The ambient volume derivative is \(2(n-1)\kappa_{n-1}b\int g F^{n-2}\) where \(\kappa_j\) is the unit \(j\)-ball volume. Thus \(|K|-|L|\gtrsim_n b^5\) by \eqref{eq:profile}. At the end choose \(b\) as a sufficiently small fixed multiple of \(\sqrt{\rho}\).
+
+\section{Variation after projection and section}
+Let \(t\) be the length of the projection of the initial unit axis into the projection space, and \(u\) the length of the projection of the new unit axis into the final section space. Use 1 for an identity operation. If either length is zero the output is a ball of radius \(F(0)\), strictly decreasing with \(\sigma\). Otherwise set
+\[
+ D=(1-t^2)/t^2,\qquad A=(tb)^2(1-u^2)/u^2 .
+\]
+At projected axial coordinate \(Y=tby\), the squared radius is
+\(\max_z\{F(z)^2-b^2(y-z)^2/D\}\) on its positive part. Indeed the component transverse to the old axis needed for the indicated displacement consumes length \(b|y-z|/\sqrt D\). For \(D=0\) read \(z=y\) instead. On positive radii the maximising \(z\) is unique: the positive domain is an interval and \(\sqrt{r^2-v^2}\) is concave for \(r>|v|\), increasing in \(r\); compose with the strictly concave radius and affine displacement. By symmetry \(z\ge0\) for \(y\ge0\). The stationary equation and its Jacobian are
+\[
+ y=z+D FQ,\quad U=1-Db^2Q^2,\quad
+ J=\frac{dy}{dz}=U+D FQ'.
+\]
+On the positive-radius interval \(U,J>0\). After the section the axial coordinate is \(Y/u\) and the squared radius is \(F^2U-Ay^2\). The envelope derivative at fixed \(y\) of the squared radius is \(2Fg\). Thus the derivative of final volume, up to the strictly positive factor \(2(m-1)\kappa_{m-1}tb/u\), equals
+\begin{equation}\label{eq:variation}
+ T_m=\int_{\{z\ge0,\,U>0,\,F^2U>Ay^2\}}
+      gF(F^2U-Ay^2)^{\alpha}J\,dz,\qquad \alpha=(m-3)/2.
+\end{equation}
+For \(m\ge3\) the original volume integrand vanishes at the moving endpoint and the differentiated integrand is locally bounded. For \(m=2\) only \(A=0\) is used: when \(D>0\) and \(U=0\) meets the support of \(g\), its zero is simple since \(Q'>0\) and \(Q>0\), and \(J>0\). Local translation of the zero followed by domination by a constant times inverse square-root distance justifies differentiation; if \(D=0\) there is no singular endpoint on the support. Thus no boundary term has been omitted.
+
+\section{Signs uniform in the choice of operations}
+If no positive bump contributes, the negative bump near the origin makes \(T_m<0\). Suppose otherwise.
+
+\paragraph{\(0\le D\le.01\).}
+On the bumps \(U>0\). For \(A=0\), put \(W=F^{m-2}U^\alpha J\). Then
+\[
+ \int gW=\int g F^{m-2}+O_n(Db^2)
+      +D\int g F^{m-1}U^\alpha Q'<0 .
+\]
+The first term is \eqref{eq:profile}; the last integral is at most \(-c_n M\), by the second negative step, with the positive term \(O_n(\eta^2)\). The error constant is independent of \(D,b\). For \(m\ge4,A>0\), multiply \(W\) by \(H_A(X)=(1-AX^2)_+^\alpha\) where \(X=y/(F\sqrt U)\). Then \(X\le.05\) on the first bump, \(X\ge.94\) on the positive bump, and \(X\le1.4\) on the other bumps. The unweighted mass \(P\) on the positive bump is at most \(1.01\), the mass \(N_0\) on the first negative bump at least \(.85\), and the remaining negative mass \(N_1\) satisfies \(N_0+N_1>P\).
+Set \(\lambda=(.94^2-.05^2)/(1.4^2-.05^2)\), \(\gamma=\sqrt{1-\lambda}<.75\). Then
+\[
+ H_A(.94)\le\gamma H_A(.05)+(1-\gamma)H_A(1.4).
+\]
+When \(H_A(.05)>0\), divide by it and put \(v=(1-1.4^2A)_+/(1-.05^2A)\). The left ratio is at most \(((1-\lambda)+\lambda v)^\alpha\). For \(\alpha\ge1\) use the convex chord in \(v\) before replacing its coefficients by \(\gamma,1-\gamma\). For \(1/2\le\alpha<1\), the function of \(v^\alpha\) on the right is convex (differentiate twice), so its endpoint chord has first coefficient \((1-\lambda)^\alpha\le\gamma\). The inequality is immediate if \(H_A(.05)=0\). Since \(N_0>\gamma P,\ N_0+N_1>P\), the weighted integral is negative whenever the positive bump contributes.
+
+\paragraph{\(D\ge.01\), \(m\ge4\).}
+A positive contribution requires \(A<2\) and \(Db^2(\eta/2)^2<1\). Its mass is at most \(1+2D\eta^2\). Fix a sufficiently small \(\delta>0\).
+\begin{enumerate}
+ \item If \(D\eta\ge\delta\), then \(y\ge.94+D\eta/3\) on the positive bump, so \(A\le9/(D\eta)^2\). Use the first negative step where \(Q\in[0,c_0\delta\eta]\), with \(c_0\) a small constant. There \(U\ge1-4c_0^2\delta^2\), \(Ay^2\le4w^2+18c_0^2\delta^2\), so \(F^2U-Ay^2\ge.8\). Since \(J\ge D FQ'\), its mass is at least \(c_n M D\delta\eta\). This exceeds the positive bound with \(M\) large, as \(D\delta\eta\ge\delta^2\).
+ \item If \(D\eta\le\delta\) and \(A\ge1/2\), then on the first bump \(y\le w+2\delta\), \(U\ge1-4\delta b^2\eta\). Small \(w,\delta,b\) ensure a negative mass at least \(.85\) there, by \(J\ge U\). The positive mass is at most \((1+2\delta\eta)\sqrt{1-.94^2/2}<.80\).
+ \item If \(D\eta\le\delta\) and \(A\le1/2\), use the negative step at 1 with \(2\eta\le Q\le.01/(1+D)\). When \(\eta+\delta<.002\) this interval has length at least \(.005/(1+D)\). There \(y\le1.02\) and \(F^2U-Ay^2\ge.3\), so the negative mass is at least \(c_n M D/(1+D)\). Choosing \(M\) large suffices, since \(D\ge.01\) and the positive mass is at most \(1+2\delta\eta\).
+\end{enumerate}
+
+\paragraph{\(D\ge.01\), \(m=2,3\), \(A=0\).}
+Write \(\lambda=1/(b\sqrt D)\). The positive bump can contribute only if \(\lambda\ge\eta/2\). The positive mass from the \(U\) term of \(J\) is at most 1. For its \(DFQ'\) term, change variables to \(Q\): with \(\ell=\eta-3\eta^2,\ r=\eta+3\eta^2\),
+\[
+ \int_{[\ell,r]\cap[0,\lambda)}(1-Q^2/\lambda^2)^{-1/2}\,dQ
+ \le \tfrac\pi2\sqrt{r^2-\ell^2}.
+\]
+Indeed for \(\lambda\le r\) use \(\lambda\arccos(\ell/\lambda)\le(\pi/2)\sqrt{\lambda^2-\ell^2}\); for \(\lambda\ge r\) the integrand decreases in \(\lambda\). Thus the positive mass is at most \(1+C_gD\eta^{3/2}\). On the two negative step regions retain only \(Q\le\min(1/2,\lambda/2)\). Their images contain the intersection of this interval with \([0,\eta/2]\cup[2\eta,1/2]\). Its length is at least \(\min(1,\lambda)/8\), by dividing at \(\lambda=\eta,4\eta,8\eta,1\). The negative mass is at least \(c_n M D\min(1,\lambda)\). Here \(D\min(1,\lambda)=\min(D,\sqrt D/b)\ge.01\) for small \(b\), and it is at least \(D\eta/2\). The required inequality holds for \(M\) large and then \(\eta\) sufficiently small.
+
+In these arguments choose upper bounds for \(w,\delta\) first, then \(M\), then the bumps and steps, then successively small \(\eta,\tau,b\). Every sign is strict for each allowed operation; no common quantitative margin in the angles is necessary. Integration in \(\sigma\) completes the construction.
+
+\section{The rotational threshold}
+Suppose \(K\) is origin-symmetric and rotational, \(L\) is origin-symmetric and convex, and every central 3-dimensional section of \(K\) has volume at most that of \(L\). For the absolute axial cosine \(s\in[0,1]\), write \(h(s)=\rho_K(s)^3-\overline{\rho_L^3}(s)\), where the bar is the rotation average at that latitude. Average sections whose projection of the axis has length \(t\). The absolute value of a coordinate on the uniform unit 2-sphere is uniform on \([0,1]\). Thus \(\int_0^t h(s)\,ds\le0\) for every \(0<t\le1\). By the tangent inequality for \(u^{n/3}\) at \(u=\rho_K^3\), the difference of ambient volumes is at most a positive constant times
+\[
+ \int_0^1 h(s)\left(\rho_K(s)\sqrt{1-s^2}\right)^{n-3}\,ds .
+\]
+The weight is nonnegative and nonincreasing: the distance of a boundary point from the axis is the nonincreasing radial profile in its nonnegative axial coordinate, and absolute axial cosine increases with the ratio of axial coordinate to that radius. Integration by parts against the nonpositive primitive of \(h\) makes the last display nonpositive. Therefore an opposite ambient comparison is impossible if 3-dimensional sections are included. This proves the threshold within the stated class.
+
+\begin{thebibliography}{9}
+\bibitem{Zv} A. Zvavitch, \emph{Simultaneous Busemann--Petty and Shephard volume comparisons},
+\href{https://arxiv.org/abs/2608.29505}{arXiv:2608.29505v1}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

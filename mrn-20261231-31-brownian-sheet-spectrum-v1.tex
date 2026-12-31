@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\EE}{\mathbb E}
+\title{Fourier spectra of additive and ordinary Brownian sheet graphs}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The graph of either the additive or the ordinary scalar Brownian sheet has Fourier spectrum \(\min(k+\theta/2,2+k\theta)\) in parameter dimension \(k\). The upper bounds hold for every graph measure, even one chosen after the path is known. We also provide explicit, not generally optimal, extension regions.
+\end{abstract}
+Let \(W(x)=\sum_{i=1}^k B_i(x_i)\) for independent Brownian motions, or let \(W\) be the ordinary sheet with covariance \(\prod_i\min(x_i,y_i)\). Use continuous paths on \([0,1]^k\), graph \(G\subset\mathbb R^D\), \(D=k+1\), and Fourier convention \(e^{-2\pi iz\cdot x}\). For \(0<\theta\le1\), the spectrum of a graph probability \(\nu\) is the supremum of \(s\) for which
+\[
+ J_{s,\theta}(\nu)=\int |\widehat\nu(z)|^{2/\theta}|z|^{s/\theta-D}\,dz<\infty.
+\]
+For \(\theta=0\) use pointwise decay \((1+|z|)^{-s/2}\); the set spectrum is the supremum over graph probabilities capped at \(D\), following \cite{F}.
+\begin{theorem}
+Almost surely, for all \(0\le\theta\le1\), in both models
+\(\dim_F^\theta G=\min(k+\theta/2,2+k\theta)\).
+\end{theorem}
+The additive natural-measure result of Fraser and de Orellana \cite[Theorem 2.1]{FdO} is consistent with our result: the upper bound here excludes improvements by arbitrary graph probabilities. The ordinary sheet lower bound uses a smooth interior density, not the full unweighted measure at degenerate faces.
+\section{Upper bounds for all measures}
+The Gaussian increment estimate and Kolmogorov give H\"older regularity of every order below \(1/2\). In a rectangle of horizontal widths \(T\) and vertical width \(T^{1/2-\epsilon}\), with volume \(T^b\), the squared Fourier integral of any graph probability is \(\gtrsim T^{b-k}\). In fact a product triangular window has a nonnegative product sinc-squared inverse transform; it is \(\gtrsim T^b\) for points in the same small base cube of side \(c/T\) by H\"older regularity of exponent \(1/2-\epsilon/2\). The squared cube masses sum to \(\gtrsim T^{-k}\). For \(0<\theta<1\), applying H\"older with the energy weight upper bounds this integral by \(C J_{s,\theta}(\nu)^\theta T^{(1-\theta)b+\theta D-s}\): the weight exponent \((\theta D-s)/(1-\theta)>-k\) for \(s<k+\theta\), and a negative power is bounded by the horizontal radial weight. The comparison and \(\epsilon\downarrow0\) yield \(s\le k+\theta/2\); any candidate larger exponent may first be decreased below \(k+\theta\). At \(\theta=1\) compare with the energy directly; at zero use that pointwise decay implies every lower positive energy exponent at each \(\theta>0\), then send \(\theta\downarrow0\).
+
+For the second upper bound assume a graph measure has exponent \(s>2+k\theta\). Write \((t,u,y)=(x_1,(x_2,\ldots,x_k),y)\). For a smoothly localized copy \(\tau\) of \(\nu\) or of \(y\nu\), and fixed transverse frequency \(\zeta\), one has
+\[
+ \|\widehat\tau(v,\zeta)\|_{L^2(|v|\asymp N)}
+ \lesssim N^{(1-\theta)/2}(N+|\zeta|)^{(D\theta-s)/2}.
+\]
+Include the low region in \(N=1\). At \(\theta>0\) take the \(2/\theta\) power of the localization convolution, bounded by a Schwartz convolution against the original power by Jensen. Move the energy weight by rapid decrease (the bounded low region uses boundedness of a finite measure's transform). The kernel has uniformly bounded integral along each such line; use H\"older on the length \(O(N)\) interval. At zero the estimate follows directly from decay. Choose \(1/2<a<1\), \(2a+1+k\theta<s\), then sum the squares weighted by \(N^{2a}\): the inverse transform in the first coordinate has \(H^a\)-norm \(O(\langle\zeta\rangle^{-\gamma})\) for some \(\gamma>0\). Repeat for any parameter coordinate; the marginals have continuous densities, so boundaries are null. Localize with positive mass in a compact interior cube.
+
+Disintegrate as \(dt\,\nu_t(du)\) on the graph, with nonnegative finite fiber measures. Write
+\[
+ f_n(t)=\int e^{2\pi in\cdot u}d\nu_t(u),\qquad
+ M(t)=\int W(t,u)d\nu_t(u).
+\]
+These have continuous representatives, \(\|f_n\|_{H^a}\lesssim\langle n\rangle^{-\gamma}\), \(M\in H^a\). Take a smooth product cutoff \(\psi(u)\) equal to one on the support and denote the transverse Fourier coefficients of \(\psi(u)W(t,u)\) by \(b_n(t)\). For the ordinary sheet the \(b_n\) are complex Brownian motions, possibly correlated, of variance rate \(\lesssim\prod_j\langle n_j\rangle^{-2}\): in the white-noise formula each transverse integral \(\int_v^1\psi_j(w)e^{-2\pi in_j w}dw\) is \(O(\langle n_j\rangle^{-1})\). For the additive sheet \(b_n(t)=\widehat\psi(n)B_1(t)+c_n\) and the constant term has the same squared bound by the single-axis formula with rapid decay on the other axes.
+
+Let \(V_l(g)\) be summed squared increments on the time dyadic mesh of size \(2^{-l}\). Brownian maximal and variation bounds (variance of the variation is \(2^{1-l}\) at rate one) show
+\[
+ \EE(\|b_n\|_\infty+\sup_l V_l(b_n)^{1/2})
+ \lesssim\prod_j\langle n_j\rangle^{-1}.
+\]
+For \(H^a\) functions the rescaled Sobolev bound on each mesh interval gives \(V_l(g)\le C2^{-l(2a-1)}\|g\|_{H^a}^2\), summing local Gagliardo seminorm squares. Thus the series \(\sum b_nf_n\) converges absolutely uniformly and in \(\sup_l\sqrt{V_l}\): product increments split into one supremum factor times the other's variation, and the extra \(\langle n\rangle^{-\gamma}\) makes the expectations summable. Take a probability-one event over countably many interior cutoffs and rational \(\gamma>0\), independent of the graph probability. Uniform convergence of the transverse Fej\'er means identifies the sum as \(M\).
+
+For finitely many terms the variation contributions involving increments of \(f_n\) vanish. The dyadic covariance-variation measures of all \(b_n,\bar b_r\) converge weakly to the covariance rates times \(dt\), by summable variance estimates on dyadic subintervals, polarization, and bounded total variation via Cauchy--Schwarz. Thus continuous weights can depend on the path. The finite Fej\'er covariance kernels converge uniformly to \(\psi(u)\psi(v)K(u,v)\), with \(K=\prod_{j=2}^k\min(u_j,v_j)\) for the ordinary sheet and \(K=1\) for the additive sheet, by uniform Fej\'er convergence of continuous kernels. Pass from finite sums in the variation norm to get
+\[
+ \lim_l V_l(M)=\int\iint K(u,v)d\nu_t(u)d\nu_t(v)dt>0.
+\]
+Here the localized support keeps the kernel strictly positive, and fiber mass is nonzero on a positive-measure time set. This contradicts \(M\in H^a\).
+\section{Lower bounds}
+Use a smooth density supported on \([a,b]^k\), \(0<a<b<1\), with graph measure \(\sigma\). Put \(U=1+|\eta|\), \(|\xi_1|\asymp N\ge2\). For any integer \(r\ge1\),
+\[
+ \EE|\widehat\sigma(\xi,\eta)|^{2r}\le C_r\min(U^{-2rk},N^{-2r}U^{2r(2-k)}).
+\]
+In the Gaussian moment integral with \(2r\) balanced signed points, let \(V\) be the variance of the signed field sum and \(R_j\) the largest nearest-neighbor distance between points' \(j\)-th coordinates. In one axis the step integrand jumps by one at the isolated point; at least one adjacent gap has absolute value at least one, using total sign zero at endpoints. For the ordinary sheet restrict all other white-noise coordinates to \([0,a]\) to apply the axis bound and average; the additive case simply sums. Thus \(V\gtrsim\sum_jR_j\). The axis constraint \(R_j\le h\) has volume \(O_r(h^r)\): choosing a neighbor for every point produces components of size at least two, and a spanning forest confines all nonroots. Integrating the Gaussian variance factor gives the first bound, valid for all horizontal frequencies.
+
+For the second, integrate by parts once in the first coordinate of each point. First derivatives of \(V\) are bounded, mixed second ones are bounded multiples of diagonals, and derivatives involving three distinct points vanish. Smoothing the pairwise minimum kink justifies the differentiation; first derivatives are uniformly bounded and the second derivatives are approximate diagonals on disjoint pairs, so after absolute values and uniform variance convergence one obtains the diagonal integrals. A term with \(l\) matched pairs and \(s\le2r-2l\) first derivatives costs \(O(N^{-2r}U^{2l+2s})\). Transverse coordinates contribute \(U^{-2r(k-1)}\). In the first coordinate keep matched points fixed as roots: a component with roots confines every unmatched point, and a rootless component contains at least two unmatched points and confines all but one. Thus the reduced small-radius volume is \(O(h^{r-l})\) and the factor is \(U^{-2(r-l)}\). Multiplying proves the claim.
+
+Large fixed moments, polynomial nets and the pathwise Lipschitz bound give almost surely on \(|(\xi,\eta)|\asymp N\) a pointwise bound \(O(N^\epsilon U^{-k})\) for \(U\ge\sqrt N\), and \(O(N^{-1+\epsilon}U^{2-k})\) for \(U\le\sqrt N\) using a horizontal coordinate of size comparable to \(N\). For \(p_0=2/\theta\) the first band has \(p_0\)-integral \(O(N^{k+1/2-kp_0/2+\epsilon})\). In the second, at fixed \(\xi_1,\eta\) apply Plancherel in remaining horizontal coordinates: each fixed transverse path is a scaled Brownian motion, or a Brownian motion plus a constant. The one-dimensional second estimate for \(r=1\) bounds the expected residual integral by \(O(N^{-2}U^2)\). Integrating the two held frequencies on dyadic shells and Markov summability give squared mass \(O(N^{-1+\epsilon}U^3)\). Multiply by the pointwise bound to power \(p_0-2\) and sum over vertical dyadic classes. The total is
+\[
+ O\big(N^\epsilon\max(N^{1-p_0},N^{k+1/2-kp_0/2})\big).
+\]
+The weight now gives every \(s\) below the stated minimum; the zero parameter follows from the pointwise bound directly.
+\section{Extension consequences}
+For either model, on compact interior parameter boxes, \(L^2\to L^q\) holds for \(q>2+2/k\). It also holds on the entire additive cube. Indeed the two pointwise regimes give \(\sup_\xi|\widehat\sigma(\xi,\eta)|\lesssim_\epsilon U^{-k+\epsilon}\), with high horizontal frequencies benefiting from decreasing \(N^{-1+\epsilon}\). For the full additive cube extend independently to two-sided Brownian motions and use a smooth cutoff equal to one on the cube. The variance and mixed derivative proofs are unchanged: balanced sign sums make the axis gap bound valid across zero, and mixed pair derivatives of the two-sided covariance still give precisely the diagonal. For fixed vertical difference, the horizontal convolution operator has this decay from \(L^1\) to \(L^\infty\), and bounded \(L^2\to L^2\) norm by its bounded multiplier (phase times cutoff). Interpolation gives the factor \(U^{-(k-\epsilon)(1-2/q)}\) for horizontal \(L^{q'}\to L^q\), which lies in vertical \(L^{q/2}\) for the claimed range. Apply Young and \(TT^*\).
+
+For the ordinary scalar full cube and \(p\ge2\), one also has sufficiency at \(q>\max(2+2/k,3p'/2)\), and at \(q>3\) by \cite{ext}. For the first range, split into rectangles of sides \([r_i/2,r_i]\), let \(v=\prod r_i\), and rescale to \([1/2,1]^k\). The vertical field multiplies in law by \(\sqrt v\), so the per-rectangle norm is \(C_R v^{1-1/p-3/(2q)}\). The constants have uniform finite moments by the high-moment polynomial-net proof above (with the white noise extended to \([0,2]^k\) for smooth interior cutoffs). Sum the geometric expectation when the exponent is positive. Necessary strict conditions for finite \(q\) are \(q>2+1/k\) and \(q(1-1/p)>3/2\), by the Plancherel boxes with variance bound and the degenerate slab test of \cite{ext}. In particular the range matches for \(k\ge3\) when \(3p'/2\ge2+2/k\). For the additive sheet the same Plancherel argument and the all-coordinate small cube test by Brownian cross-scale mixing give necessary conditions \(q>2+1/k\) and \(q(1-1/p)>1+1/(2k)\). The present bounds do not settle the full additive extension range.
+\begin{thebibliography}{9}
+\bibitem{F} J. M. Fraser, \emph{The Fourier spectrum and sumset type problems}, \href{https://arxiv.org/abs/2210.07019}{arXiv:2210.07019}.
+\bibitem{FdO} J. M. Fraser and A. de Orellana, \emph{Fourier restriction for the additive Brownian sheet}, \href{https://arxiv.org/html/2601.05802v1}{arXiv:2601.05802v1}.
+\bibitem{ext} requirebuzz, \emph{Sharp mixed-norm Fourier extension on fractional Brownian graphs}, companion manuscript.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

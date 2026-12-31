@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\title{A quartic critical window for shrinking-ball avoidance by long-range Gaussian fields}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a vector Gaussian field on a box with unit point variances, a uniform white-noise component and power-law covariance. When the limiting covariance kernel is Hilbert--Schmidt, we determine a critical shrinking-ball avoidance probability up to relative error \(o(1)\), with an explicit product constant. The leading covariance mode has a quartic limiting density and each fixed transverse mode has a Gaussian limit independent of it. At the continuum critical radius of the three-dimensional lattice Gaussian free field, the finite-radius correction separates the regimes \(m<8\), \(m=8\) and \(m>8\).
+\end{abstract}
+\section{Setup and main result}
+Fix integers \(d,m\ge1\). For \(D=[0,1]^d\) and \(\Lambda_N=\{1,\dots,N\}^d\), let the \(m\) components of \(X=(X_i)_{i\in\Lambda_N}\) be independent centred Gaussian vectors with common covariance \(C_N\), diagonal 1. Assume \(C_N\ge2\delta I\) for fixed \(0<\delta<1/2\) and
+\[
+ \lim_{L\to\infty}\sup_{N,i,j:\ |i-j|\ge L}
+   \big||i-j|^\beta(C_N)_{ij}-c\big|=0,
+ \qquad c>0,\quad 0<2\beta<d.
+\]
+Put \(M=N^d,\ b=N^\beta,\ \rho=b/M,\ \tau_*=(d-\beta)/m\). Use equal-volume cells in \(D\) to view discrete kernels and functions in \(L^2(D)\). Let \(K\) be the integral operator with kernel \(c|x-y|^{-\beta}\), let \(\lambda_j\) be its descending eigenvalues, and put \(\alpha_j=\lambda_j/\lambda_1\), \(\kappa_c=1/\lambda_1\). Write \(\lambda^0_{j,N}\), \(\phi_{j,N}\) for eigenvalues and orthonormal eigenfunctions of \(\rho C_N\), using the discrete inner product \(M^{-1}\sum_i\). Let \(Q=\int_D\phi_1^4\), where \(\phi_1\) is the positive \(L^2\)-normalised first eigenfunction of \(K\).
+
+Let \(r_N=R_N N^{-\tau_*}\), \(R_N\to R_c\), where \(|B_m|R_c^m(2\pi)^{-m/2}=\kappa_c\) and \(B_m\) denotes the unit ball. Use the exact quantities
+\[
+ p_N=\PP(|G|<r_N),\quad
+ a_N^0=\rho^{-1}|B_m|r_N^m(2\pi)^{-m/2}e^{-r_N^2/2},\quad
+ s_N=\sqrt b(a_N^0\lambda^0_{1,N}-1),
+\]
+where \(G\) is standard normal in \(\R^m\), and write \(\mathcal A_N=\{|X_i|\ge r_N\ \forall i\}\).
+\begin{theorem}\label{thm:main}
+If \(s_N\to s\in\R\), put
+\[
+ L_s(u)=\frac{s}{2}|u|^2-\frac{\lambda_1 Q}{8}|u|^4,\quad
+ Z_s=\int_{\R^m} e^{L_s(u)}\,du,\quad
+ \mathcal D_m=e^{-m/2}\prod_{j\ge2}
+      \left(\frac{e^{-\alpha_j}}{1-\alpha_j}\right)^{m/2}.
+\]
+These constants are finite and positive, and
+\[
+ \PP(\mathcal A_N)\sim e^{-Mp_N} b^{m/4}(2\pi)^{-m/2}\mathcal D_m Z_s.
+\]
+Conditionally on \(\mathcal A_N\), \(b^{1/4}\langle X,\phi_{1,N}\rangle/\sqrt{\lambda^0_{1,N}}\) converges to density \(Z_s^{-1}e^{L_s}\). Jointly, any fixed finite collection \(\sqrt{b/\lambda^0_{j,N}}\langle X,\phi_{j,N}\rangle\), \(j\ge2\), converges to independent centred Gaussians with covariance \((1-\alpha_j)^{-1}I_m\), independent of the first limit.
+\end{theorem}
+The centring \(s_N\) incorporates both the finite covariance eigenvalue and the finite-radius correction, and \(p_N\) is not replaced by its leading asymptotic. The derivative of the finite-radius expression for \(a_N^0\) in \(R\) is bounded below near \(R_c\); hence any prescribed \(s_N=s\) can be attained uniquely near \(R_c\) for large \(N\), and the window has width of order \(b^{-1/2}\) there. Prior work \cite{KS,Pei} treats fixed balls for two-dimensional logarithmically correlated fields; \cite{FFM} concerns positive persistence and entropic repulsion, not the shrinking-ball critical ratio. The present results require the stated Hilbert--Schmidt and independent-noise hypotheses.
+
+\section{Spectral decomposition and conditional exponent}
+Write \(X=Y+\sqrt\delta Z\) with independent standard white noise \(Z\), and covariance \(A_N=C_N-\delta I\) for each component of \(Y\). Set \(\sigma^2=1-\delta\), \(\lambda_{j,N}=\lambda^0_{j,N}-\rho\delta\). The cell kernel of \(\rho A_N\) is \(b(A_N)_{ij}\). It tends to \(K\) in Hilbert--Schmidt norm: away from the diagonal the convergence is uniform, and in distance \(\epsilon\) of the diagonal the squared integral is \(O(\epsilon^{d-2\beta}+b^2/M)\), by a lattice annulus sum. The same bound holds for each row's squared integral. Thus eigenfunctions corresponding to any fixed positive limiting eigenvalue are uniformly bounded by the eigenfunction equation and Cauchy--Schwarz. The positive definite Riesz kernel is strictly positive definite: represent it as a positive integral of Gaussian kernels, each strictly positive definite on nonzero \(L^2\) functions of compact support by Fourier transform. Its pointwise strict positivity implies a simple top eigenvalue by taking the absolute value in the Rayleigh quotient (an orthogonal real eigenfunction must change sign). Spectral convergence gives \(\phi_{1,N}\to\phi_1\) in \(L^2\), choosing its sign, and uniform boundedness gives \(L^4\) convergence. Also the eigenvalue lists converge in \(\ell^2\): termwise convergence follows by the min--max principle and the squared norm sums converge by the Hilbert--Schmidt convergence. In particular the product defining \(\mathcal D_m\) converges.
+
+Fix a large integer \(J\). Write the top \(J\) modes of \(Y\) as \(h\), with the residual field \(W\) independent of their independent standard Gaussian vectors \(z_j\):
+\[
+ h_i=b^{-1/2}\sum_{j\le J}\sqrt{\lambda_{j,N}}\phi_{j,N}(i) z_j,\qquad
+ q_i=b^{-1}\sum_{j\le J}\lambda_{j,N}\phi_{j,N}(i)^2 .
+\]
+The covariance \(B\) of a component of \(W\) annihilates \(h\), and \(B_{ii}=\sigma^2-q_i\) with \(q_i=O_J(b^{-1})\). Set
+\[
+ \begin{aligned}
+ f_N(y)&=\PP(|y+\sqrt\delta G|<r_N),&
+ V_N&=-\rho^{-1}\log(1-f_N),\\
+ H_N(y)&=\EE V_N(y+\sigma G),&
+ F_z&=-\rho\sum_iV_N(W_i+h_i).
+ \end{aligned}
+\]
+Then the conditional avoidance given \(Y\) is \(e^{F_z}\). The derivatives of \(f_N\) of any fixed order are uniformly \(O(\rho)\) by integrating Gaussian derivative bounds over the ball, and the same norm of \(V_N-f_N/\rho\) is \(O(\rho)\). Thus \(H_N\to \kappa_c e^{-|y|^2/2}\) uniformly with each fixed derivative, and
+\(bH_N(0)=Mp_N+O(b\rho)=Mp_N+o(1)\).
+If \(a_N=-\partial_{11}H_N(0)\), the divergence theorem applied to the convolution of \(f_N/\rho\) with the \(\sigma\)-Gaussian gives \(a_N=a_N^0+O(\rho)\): the integral over the ball of \(\partial_{11}\) of the standard Gaussian density is minus the density at \(r_N\) times the ball volume. Thus \(\sqrt b(a_N\lambda_{1,N}-1)\to s\).
+
+Write \(\overline F_z=\EE_WF_z\). The derivative in a Gaussian variance is one half the Laplacian; Taylor expansion in the removed variance gives, uniformly in \(z\),
+\begin{equation}\label{eq:mean}
+ \overline F_z=-b\int_D H_N(h)
+    +\frac b2\int_D q\,\Delta H_N(h)+O_J(b^{-1}).
+\end{equation}
+For \(z_1=b^{1/4}u\) and fixed \(u,z_2,\dots,z_J\), \(\|h\|_\infty=O_J(b^{-1/4})\) with constants allowed to depend on the fixed variables. Radial Taylor expansion through degree four, using the uniform sixth-derivative bound, yields
+\begin{equation}\label{eq:limit}
+ \overline F_z+Mp_N-\tfrac12\sum_{j\le J}|z_j|^2
+ \ \longrightarrow\
+ L_s(u)-\tfrac m2\sum_{j\le J}\alpha_j
+       -\tfrac12\sum_{j=2}^J(1-\alpha_j)|z_j|^2.
+\end{equation}
+Here \(b\int |h|^4\to\lambda_1^2Q|u|^4\), and the Laplacian term at zero is \(-m a_N b\int q/2\). Moreover for all \(y\) and large \(N\),
+\begin{equation}\label{eq:coercive}
+ H_N(y)-H_N(0)+a_N|y|^2/2\ge c_0 D_0(y),
+ \qquad D_0(y)=\min(|y|^4,|y|^2).
+\end{equation}
+This follows from the strictly positive quartic coefficient near zero, \(e^{-t}>1-t\) on compact annuli, and domination by the quadratic term at infinity.
+
+\section{Uniform integrability of the residual modes}
+Write \(W=(B^{1/2}\otimes I_m)\xi\) for standard normal \(\xi\), and put \(\ell=\|\rho B\|=\lambda_{J+1,N}\). Derivatives in \(\xi\) have bounds
+\[
+ \|\nabla^2 F_z\|_{\rm op}\le C\ell,\qquad
+ \|\nabla^2 F_z\|_{\rm HS}\le C\|\rho B\|_{\rm HS}\le C'.
+\]
+For the second use the Schatten 4 norm on both factors \(B^{1/2}\) and the uniform bound on the cell Hessians. Further,
+\begin{equation}\label{eq:grad}
+ \|\EE\nabla F_z\|^2\le C\ell b\int_D
+  \{\min(|h|^6,|h|^2)+q^2\}
+ \le C\ell b\int_D D_0(h)+O_J(b^{-1}).
+\end{equation}
+Indeed the averaged cell gradient differs from \(\nabla H_N(h)\) by \(O(q_i)\), and the linear part \(-a_N h\) is killed by \(B^{1/2}\). The remaining gradient is cubic near zero and at most linear outside. Squaring and applying the covariance operator bound gives the coefficient \(\rho^2 M\|B\|=b\ell\).
+
+For \(p=1,2\) and sufficiently small \(\ell\),
+\begin{equation}\label{eq:expbound}
+ \log\EE e^{p(F_z-\overline F_z)}
+ \le C_1+C_2\|\EE\nabla F_z\|^2
+\end{equation}
+with constants independent of \(J,N,z\). To see this, Jensen bounds the exponential moment by that of \(p(F_z(\xi)-F_z(\xi'))\) for an independent copy. Rotate from \(\xi'\) to \(\xi\) along the Gaussian arc \(\xi\sin t+\xi'\cos t\), \(0\le t\le\pi/2\). Jensen in \(t\), and the independent Gaussian velocity at each time, give the bound \(\EE\exp((\pi p)^2\|\nabla F_z\|^2/8)\). By the Gaussian Poincar\'e inequality the centred gradient has bounded squared mean norm. Its norm is \(C\ell\)-Lipschitz; Gaussian concentration then bounds its exponential square moment with a fixed coefficient when \(\ell\) is small. Splitting off the mean proves \eqref{eq:expbound}.
+
+Take \(J\) large and fixed so the loss from \eqref{eq:grad} in \eqref{eq:expbound} is absorbed by half the gap in \eqref{eq:coercive}, and so \(2\alpha_{J+1}<1\). The spectral gap for \(j\ge2\) and \eqref{eq:mean} then give
+\[
+ Mp_N-\tfrac12\sum_{j\le J}|z_j|^2+\log\EE_W e^{F_z}
+ \le C_J+C|u|^2-c\sum_{j=2}^J|z_j|^2-c b\int_D D_0(h).
+\]
+By convexity and monotonicity of \(t^2/(1+t)\) for \(t\ge0\), and orthogonality of \(\phi_{j,N}\), the last integral times \(b\) is at least \(c'|u|^4/(1+|u|^2/\sqrt b)\). This is quartic up to \(|u|^2=\sqrt b\), and at least a fixed multiple of \(\sqrt b\,|u|^2\) afterwards. Thus the exponential of the bound has a common integrable majorant for all sufficiently large \(N\).
+
+\section{Residual constant and mode limits}
+For fixed \(u,z_2,\ldots,z_J\), the first Gaussian chaos of \(F_z-\overline F_z\) is \(o(1)\) in \(L^2\) by the first bound in \eqref{eq:grad}. Its second chaos is
+\[
+ \frac{\kappa_c\rho}{2}\sum_i (|W_i|^2-mB_{ii})+o_{L^2}(1).
+\]
+Indeed Gaussian integration by parts gives the cell coefficient \(-\EE\nabla^2 V_N(W_i+h_i)/2\to\kappa_c I_m/2\) uniformly, and the error is bounded in variance by \(o(1)\rho^2\sum_{i,j}|B_{ij}|^2=o(1)\). After standardising each cell, the Hermite cross-covariance in degree \(k\) carries the \(k\)-th power of the cell correlation, since the components are independent. The sum of degrees at least three therefore has variance at most \(C\rho^2\sum_{i,j}|B_{ij}|^3=o(1)\), using the bounded cell functions and \(B_{ii}\) bounded away from zero. For fixed distance \(L\), near pairs contribute \(O_L(b^2/M)\); far pairs have \(|B_{ij}|\le C L^{-\beta}+O_J(b^{-1})\) and the squared terms have bounded total \(\rho^2\)-weight.
+
+Diagonalisation identifies the displayed quadratic chaos with \(\frac{\kappa_c}{2}\sum_{j>J}\lambda_{j,N}(|G_j|^2-m)\) in law, for independent standard \(m\)-normal \(G_j\). The \(\ell^2\) convergence of eigenvalues gives convergence to the corresponding series with coefficients \(\alpha_j/2\). Equation \eqref{eq:expbound} for \(p=2\) and the vanishing fixed-variable bound in \eqref{eq:grad} give uniform integrability of the exponential. Hence
+\[
+ \EE e^{F_z-\overline F_z}\to
+ \prod_{j>J}\left(\frac{e^{-\alpha_j}}{1-\alpha_j}\right)^{m/2}.
+\]
+This product is obtained first for finite sums by the Gaussian square moment; \(2\alpha_{J+1}<1\) bounds their second exponential moments and justifies the infinite limit.
+
+Integrate against the top Gaussian coefficients, substitute \(z_1=b^{1/4}u\) and use \eqref{eq:limit} and the common integrable majorant. The Jacobian is \(b^{m/4}\). Integration over \(z_2,\ldots,z_J\) supplies the factors \((1-\alpha_j)^{-m/2}\); the first-mode variance deficit contributes \(e^{-m/2}\). This yields the asserted probability with relative error \(o(1)\). Inserting arbitrary bounded continuous tests of the rescaled first mode and fixed subsequent modes gives the joint limits for \(Y\), taking \(J\) to include the tested indices. Given \(Y\) and avoidance, the \(Z_i\) have independent truncated Gaussian laws. Their mean norms are \(O(\rho)\) uniformly, by integrating \(|z|\) times the Gaussian density over the excluded ball (of volume \(O(\rho)\)); their second moments are uniformly bounded. Consequently \(\sqrt b\langle Z,\phi_{j,N}\rangle\) has mean bounded conditionally by \(O(\sqrt b\,\rho)\) and conditional variance \(O(b/M)\), both tending to zero. This verifies the same mode limits for \(X\) and concludes the proof.
+
+\section{The subcritical edge and the three-dimensional free field}
+\begin{corollary}
+Suppose \(R_N\to R_c\), \(d_N=1-a_N^0\lambda^0_{1,N}>0\) and \(\sqrt b\,d_N\to\infty\). Then
+\[
+ \PP(\mathcal A_N)\sim e^{-Mp_N}d_N^{-m/2}\mathcal D_m,\qquad
+ \sqrt{bd_N/\lambda^0_{1,N}}\langle X,\phi_{1,N}\rangle
+    \ \Longrightarrow\ \mathcal N(0,I_m)
+\]
+under avoidance for the limit statement.
+\end{corollary}
+Use \(z_1=d_N^{-1/2}u\) in place of \(b^{1/4}u\). Then \(b\int|h|^4=O((bd_N^2)^{-1})=o(1)\) at fixed variables, the first bound in \eqref{eq:grad} tends to zero, and \(\rho=o(d_N)\) ensures strict Gaussian domination \(-|u|^2/4\) in place of \(C|u|^2\). The remaining nonlinear gap still absorbs the mean-gradient cost. The argument of the preceding section gives the Gaussian integral and the Jacobian \(d_N^{-m/2}\).
+
+For a concrete example, let \(C_N(i,j)=g(i-j)/g(0)\) be the restriction of the unit-variance three-dimensional lattice free field, with \(g\) the simple random walk Green function. Its Fourier density before normalisation is \((1-\tfrac13\sum_{a=1}^3\cos t_a)^{-1}\), obtained from the geometric series by radial limiting. This density is at least \(1/2\), so the independent-noise lower bound holds after normalisation. Subtract \(6\chi(t)/|t|^2\) with a smooth radial cut-off equal to 1 near zero. The remainder has derivatives of orders \(j\le2\) bounded by \(O(|t|^{-j})\), all locally integrable; integration by parts twice gives Fourier coefficients \(O(|i-j|^{-2})\) (small-sphere boundary terms vanish). Radial integration of the singular term, using the sine integral, gives \(g(x)=3/(2\pi |x|)+O(|x|^{-2})\). Thus \(\beta=1,d=3\). In the cell kernel, pairs within a bounded number of lattice steps contribute \(O(N^{-2})\) to each row's integral in absolute value; at greater distances the pointwise approximation error is at most \(C N^{-1}|x-y|^{-2}\), using the Green-function remainder and the change from lattice to cell arguments. Schur's bound gives \(\lambda^0_{1,N}=\lambda_1+O(N^{-1})\).
+
+Fix \(R_N=R_c\). Then
+\[
+ s_N=\sqrt N\big[(1+O(N^{-1})) e^{-R_c^2 N^{-4/m}/2}-1\big].
+\]
+If \(m<8\), Theorem~\ref{thm:main} applies with \(s=0\). If \(m=8\), it applies with \(s=-R_c^2/2\). If \(m>8\), \(d_N\sim (R_c^2/2)N^{-4/m}\) and the corollary applies, giving a Gaussian leading mode of scale \(N^{-1/2+2/m}\). These are fixed-centre statements: retuning \(R_N\) yields a quartic window at any fixed \(m\).
+
+\begin{thebibliography}{9}
+\bibitem{KS} A. Korzhenkova and A. Sep\'ulveda, \emph{Vector-valued Gaussian free field conditioned to avoid a ball: Entropic repulsion of the norm and freezing of spins},
+ \href{https://arxiv.org/abs/2509.21538}{arXiv:2509.21538}.
+\bibitem{Pei} Y. R. Pei, \emph{Macroscopic freezing of a vector Gaussian free field conditioned to avoid a ball},
+ \href{https://arxiv.org/abs/2609.30330}{arXiv:2609.30330}.
+\bibitem{FFM} N. Feldheim, O. Feldheim and S. Muirhead, \emph{Persistence and entropic repulsion of stationary Gaussian fields with spectral singularity at the origin},
+ \href{https://arxiv.org/abs/2605.20587}{arXiv:2605.20587}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

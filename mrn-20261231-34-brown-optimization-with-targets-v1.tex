@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newcommand{\EE}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newtheorem{theorem}{Theorem}
+\title{Optimal Fourier amplitudes of H\"older densities on Brownian graphs}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an \(m\)-dimensional Brownian graph the infimum of the normalized Fourier limsup over positive normalized \(C^\alpha\) time densities, allowed to depend on the full path, is \(\sqrt{m/2+\min(2\alpha,1)}\). It is not achieved below \(\alpha=1/2\), including continuous densities, and the unique minimizer at or above that threshold is the natural time measure. Below threshold, nearly optimal densities can be taken arbitrarily close to one in the prescribed norm. We also compute the optimal cost of approximating any prescribed time distribution and the full range of amplitudes.
+\end{abstract}
+Let \(Z_t=(t,B_t)\) for standard Brownian motion with values in \(\mathbb R^m\) on \([0,1]\). Write \(\phi_p(t)=e^{ip\cdot Z_t}\), \(p=(u,v)\), \(D(p)=\max(1,|u|,|v|^2)\), \(n=1+m/2\), and \(F(p)=\int\phi_p\). For a finite time measure \(\nu\), set
+\[
+ L(\nu)=\limsup_{|p|\to\infty}\sqrt{|p|/\log|p|}\left|\int\phi_p\,d\nu\right|.
+\]
+The norm \(C^0\) means the uniform norm. For \(0<\alpha\le1\) use the usual H\"older condition. Denote by \(E_j\) the average on each length \(2^{-j}\) dyadic interval.
+
+\begin{theorem}
+Almost surely the following hold simultaneously. Among strictly positive probability densities of class \(C^\alpha\), \(0\le\alpha\le1\), the infimum of \(L(w\,dt)\) is \(\sqrt{m/2+\min(2\alpha,1)}\). For \(\alpha<1/2\), any strict upper target above the infimum is attained as an upper bound by densities arbitrarily close to one in \(C^\alpha\), but the infimum itself is not attained. For \(\alpha\ge1/2\) the unique minimizer is \(w=1\). In the larger class of all probability measures on the graph the infimum is \(\sqrt{m/2}\) and is not attained.
+
+More generally, if \(w\) is real, \(0<\alpha\le1/2\), and \(\sup_j2^{\alpha j}\|w-E_jw\|_2<\infty\), then \(L(w\,dt)\ge\sqrt{m/2+2\alpha}\|w\|_2\).
+\end{theorem}
+We use the independent all-measure lower bound \cite{all} at \(\alpha=0\), and the sharp step formula \cite{log} for the natural measure. Neither input assumes the adaptive construction that follows.
+\section{Conditional expansion toolkit}
+We recall the bridge calculations in \cite{all}. For any sufficiently high frequency, It\^o's identity on intervals expresses \(\sqrt{D(p)}\int_I\phi_p\) as a stochastic integral with bounded coefficient and an endpoint difference of size \(O(D(p)^{-1/2})\). In particular, on each fixed lattice, eventually
+\[
+ |F(p)|\le C_m\big(D(p)^{-1}+|v|D(p)^{-1}\sqrt{\log D(p)}\big).
+\]
+For any polynomial-size collection of points with \(D(p)\ge T^\eta\), condition on a dyadic skeleton of mesh \(\ell\asymp T^{-a}\), \(0<a<\eta/4\). Interval normalized sums have conditional fixed moments \(O(T^\epsilon\sqrt\ell)\). Their local means are \(O(D(p)^{-1/2})\): if \(|v|^2\gtrsim D(p)\) use the bridge characteristic absolute value; otherwise the conditional linear phase has derivative of size comparable to \(D(p)\) since the increment slopes are \(O(\ell^{-1/2}\log T)\). Integrate by parts using the total variation bound of two for the bridge characteristic amplitude. Consequently the total means are negative powers. The covariance comparison of \cite{all} applies: the endpoint cross errors total \(O(T^{(a-\eta)/2}+T^{a-\eta})\), the conditional-to-left-endpoint martingale error is \(O(T^{\epsilon-a/2})\), and leading conjugate and nonconjugate covariance terms are bounded multiples of the relevant weighted integrals of \(\phi_{p-r}\) and \(\phi_{p+r}\). The same estimates hold for fixed step weights or single intervals with bounded uniformly many endpoints, without any lower bound on the variance. At nearby frequencies in a fixed-size box with \(u\asymp T, |v|\asymp\sqrt T\), the conjugate covariance of \(\sqrt U F\) is \(sG\) up to negative powers, where \(U,V\) are the box center, \(s=U|V|^2/(U^2+|V|^4/4)\le1\), and \(G_{pr}=\int e^{i(p-r)\cdot Z_t^{\rm lin}}dt\) is the Gram matrix from the skeleton's linear interpolation. Nonconjugate covariance is small. All these estimates have exceptional probability \(O(T^{-A})\) for arbitrary fixed \(A\) after allowing a small power loss, by high moments and union bounds.
+
+The conditional test-function expansion follows from the interval characteristic functions as in \cite{all}; the matching Gaussian is the leading term, with finitely many derivatives times negative-power coefficients and error \(O(T^{-A})\) up to a prescribed order. The test may be smooth with fixed logarithmic derivative losses or a fixed common power loss, and may include a cutoff at \(\log^2T\). To insert at most two auxiliary linear sums, expand the product over the bridge indices on which the insertions occur; replace their factor (one or two distinct indices) by the characteristic function with the inserted local variable(s). Divide by the unchanged factors on the Taylor ball \(|\theta|\le T^{a/20}\). For local auxiliary moments \(O(T^\epsilon)\), Taylor bounds on each ratio have degree-\(j\) coefficient \(O(T^{2\epsilon} (T^{-a/2+\epsilon})^j)\), from H\"older; there are at most \(O(T^{2a})\) choices. Thus arbitrary prescribed remainder accuracy persists by expanding further. Quantitatively, each degree $j$ of an ordinary interval Taylor series on the ball carries a factor at most \(T^{-0.44aj}\) for \(\epsilon<a/100\). After summing over intervals the exponent beyond covariance is \(O(T^{-0.32a})\); arbitrarily many fixed Taylor orders therefore suffice, also after paying for the auxiliary insertions. Bounds outside the ball use arbitrarily many derivatives. Cutoffs are harmless by the martingale tail. In particular none of these error orders depends on a fixed logarithmic power in derivatives.
+
+For a smooth function \(f\) of a Gaussian block, remove its Wick expansion through degree \(J\), writing the remainder \(r\) with \(\EE D^j r(G)=0\) for \(j\le J\). This fact and the weak cross-covariance interpolation are proved in \cite{all}. In the independent expansion, a singleton block with its residual and one auxiliary linear variable still vanishes: normal integration by parts moves the auxiliary to at most one extra derivative. Polynomial cutoffs and the tiny tails preserve cancellation up to arbitrary negative-power errors. Thus one fixes the remainder and interpolation orders first and then takes \(J\) sufficiently large. This ordering will be used in the moment estimates below.
+\section{Adaptive upper bound}
+Fix \(0\le\alpha<1/2\), \(b^2>m/2+2\alpha\). Choose \(\alpha<\theta<1/2\) and \(m/2+2\theta<\beta<b_0^2<b^2\). On a fixed fine lattice of mesh \(\delta>0\), partition frequencies into boxes with \(K\) points on each side; use each of the \(K^{1+m}\) shifted partitions and average their eventual corrections. Reflect the positive-time-frequency boxes to the negative side. Label by \(T\) dyadic with \(T\le U<2T\) at the center. Correct only boxes with \(l\sqrt U\le |V|\le M\sqrt U\); for sufficiently small \(l\) and large \(M\) the displayed martingale bound makes the normalized natural-measure amplitude below \(b_0\) outside this region, eventually. Frequencies of bounded time component do not require a boundary correction near zero.
+
+In a corrected box let \(X_p=\sqrt U F(p)\). With \(0<\lambda<1\) minimize, as a function of \(c\),
+\[
+ \tfrac12c^*(G+\lambda I)c-\Re(c^*X)+b_0\sqrt{\log T}\|c\|_1.
+\]
+Strong convexity gives a \(1/\lambda\)-Lipschitz map and a unique optimizer. Smooth it in \(X\) by a nonnegative smooth unit-radius convolution; write \(c_A(X)\) for that result. The subgradient condition bounds \(\|X-(G+\lambda I)c\|_\infty\le b_0\sqrt{\log T}\), and minimal value at most zero gives \(b_0\sqrt{\log T}\|c\|_1\le X^*(G+\lambda I)^{-1}X/2\). The matching normal for \((G+\lambda I)^{-1/2}X\) has conjugate covariance at most \(I+o(1)\), negligible mean and nonconjugate covariance. Hence its fixed-dimensional radial tail above squared radius \(C_m\log T\) is \(T^{-C_m+o(1)}\). The conditional expansion with smooth cutoffs preserves this exponent, since its normal derivative expectations have the same tail times logarithmic factors. Union bounds over \(O(T^n)\) boxes, and summability, give a bound for every box eventually with \(C_m>n+3\), independent of box width and \(\lambda\) (the starting scale may depend on them). Smoothing costs \(O(1)\) in the residual and a bounded increase in the transformed radius. Since the actual Gram differs from \(G\) by negative powers, this gives
+\[
+ \|c_A(X)\|_1\le C_*\sqrt{\log T},\quad
+ \|X-G^{\rm true}c_A(X)\|_\infty
+ \le(b_0+C_*\lambda+o(1))\sqrt{\log T},
+ \qquad G^{\rm true}_{pr}=F(p-r).
+\]
+The smoothed optimizer vanishes when \(\|X\|_\infty<b_0\sqrt{\log T}-1\). Its Wick coefficients through any fixed order are \(T^{-b_0^2+o(1)}\) by this activation condition and the single-coordinate normal tail. Remove these coefficients and cut off smoothly at radius \(\log^2T\), obtaining \(r_A\). Almost surely, eventually \(r_A(X)-c_A(X)=O(T^{-\beta})\) in each fixed box. The positive-frequency correction at scale \(T\) is
+\[
+ A_T(z)=\sum_A U^{-1/2}\sum_{p\in A}r_{A,p}(X)e^{-ip\cdot z}.
+\]
+The density will subtract \(A_T(Z_t)+\overline{A_T(Z_t)}\) on each scale.
+
+Here are two simultaneous estimates for all sufficiently large scales, with some \(\gamma,\eta>0\). One has \(\sup_z|A_T(z)|\le T^{-\theta}\). For lattice \(q\), \(Q=D(q)\le T^{C_0}\), \(C_0=10000(n+5)\), the sum of terms in its Fourier correction with \(D(q-p)\ge T^\eta\) has magnitude at most \(T^{-\gamma}/\sqrt{\max(T,Q)}\). To prove both use a sufficiently large fixed even moment and expand. For each factor retain its box frequencies and, in the second estimate, its auxiliary \(\sqrt{D(q-p)}F(q-p)\). Join two factors if any sum or difference of these frequencies has \(D\le T^\rho\), for \(\rho\ll\eta\). Along an edge the next frequency has at most \(O_K(T^{n\rho})\) candidates because it is near a signed shift by \(0,q,2q\). Between different components all cross covariances are negative powers, so singleton components give arbitrary negative errors by the conditional expansion and Wick cancellation, even with one auxiliary linear variable. Every other component gains \(T^{-\beta}\) since at least one optimizer or derivative is supported on its normal activation event, plus its small polynomial component, while all other factors and derivatives carry at most logarithmic powers on the cutoff domain. Normal tails beyond that domain and the interpolation and expansion remainders are taken smaller than the total polynomial tuple count.
+
+For a component of size \(k\ge2\), the density moment cost is therefore \(O(T^{n-\beta-k/2+n\rho(k-1)})\), at most \(O(T^{-k\theta'})\) for some \(\theta'>\theta\). A lattice net of mesh \(T^{-2}\) in the fixed periodicity box and the trigonometric Bernstein inequality transfer this to the supremum. For the far estimate, multiply first by \(\sqrt{\max(T,Q)}\); if \(Q>C T\) for sufficiently large fixed \(C\), then \(D(q-p)\asymp Q\) and the same counting works. Otherwise, take the smallest \(D(q-p)\) in the component in a dyadic class \(D_*\ge T^\eta\). Start the count at this vertex and follow edges. The moment cost is
+\[
+ O\big(\min(D_*,T)^n D_*^{-k/2}T^{-\beta+n\rho(k-1)}\big).
+\]
+For \(k\le2n\) maximize at scale \(T\); for \(k>2n\) use the lower cutoff \(T^\eta\). In both cases this is \(O(T^{-k\gamma'})\) with \(\gamma'>0\) for sufficiently small \(\rho\). There are only logarithmically many distance classes. Markov with a large even moment and a union bound over the frequency cutoff and the density net are summable; choose the expansion and interpolation orders after this moment and the Wick order last.
+
+For \(Q>T^{C_0}\) we need a separate estimate on the complete scale correction:
+\[
+ \sqrt Q\left|\int A_T(Z_t)\phi_q(t)\,dt\right|
+ \le C_m T^{-\theta}\sqrt{\log Q}.
+\]
+For \(R\le Q<2R\) dyadic, refine the original skeleton to mesh comparable to \(R^{-1/8}\) and recompute \(X\) using its linear interpolation, leaving the old correction formulas and Wick parameters fixed. The path's \(1/3\)-H\"older bound gives interpolation error \(O(R^{-1/24})\). Thus the coefficient sum difference from \(A_T\) to the new polynomial \(A'_T\) is \(O(T^{n+3}R^{-1/24})\), by the fixed Lipschitz constants with logarithmic losses after cutoff. Each coefficient sum is at most \(T^{n+3}\). The lattice martingale bound transports back to the actual correction. Given the refined skeleton, consider the sum with these measurable coefficients of \(\sqrt Q F(q-p)\). Its mean is negligible by the interval mean bound. All parabolic frequencies are comparable to \(R\); the It\^o coefficient differences are \(O(TR^{-1/2})\) by direct subtraction. The covariance comparison gives the leading conjugate Gram \(|d(q)|^2 F(r-p)\), with \(d(q)=-i\sqrt Q v_q/(iu_q-|v_q|^2/2)\), and an \(O(R^{-1/32})\) error. Consequently the conditional variance is bounded by
+\[
+ C_m\int|A'_T(Z_t)|^2\,dt+O(T^{2n+6}R^{-1/32})\le C_m' T^{-2\theta}
+\]
+eventually on the good event already established; the concentration estimate is on the event of this variance bound and does not condition again on the path. Conditional local moments of the sum are \(O_r(T^{n+3}R^{-1/16+\epsilon})\); truncate independent centered interval contributions at \(R^{-1/40}\), incurring arbitrary negative-power probability and mean errors by high moments. Bernstein then gives probability \(O(R^{-n-3})\) for exceeding the claimed threshold with a sufficiently large constant. Sum over \(O(R^n\log R)\) pairs of trial frequencies and scales. The resulting bound applies to all sufficiently large scales.
+
+For the local terms \(D(q-p)<T^\eta\), there are at most a constant number of active boxes per partition meeting that neighborhood, uniformly for sufficiently large fixed \(K\) and all large scales. Choose \(\eta\) small with \(n\eta<\beta/4\) and an integer \(k\) with \(k\beta>n+(k-1)n\eta\). Color boxes by their indices modulo three in each coordinate. Distinct boxes of one color have frequency separation at least \(K\delta\), and for large \(K\) their cross-covariances are small uniformly, by the lattice bound and the fixed-box covariance formula. The joint activation of \(k\) same-color boxes is at most \(O(T^{-k\beta})\): select one activating coordinate per box, use the Gaussian squared-radius tail (the covariance is close to diagonal, with diagonal at most one), then the conditional expansion. There are \(O_K(T^{n+(k-1)n\eta})\) local tuples, so the conclusion follows by summability, taking a countable intersection over \(K\). Only boundedly many scale bands occur around any trial frequency locally.
+
+The low-Wick subtraction for the local contribution costs \(O(T^{n\eta-\beta})\) in \(\sqrt U\)-scaled units. The local leakage from lattice differences of size greater than \(R_0\) is small uniformly as \(R_0\to\infty\) by \(F\to0\), the local active-box count, and the box coefficient bound. For closer differences the fraction of partitions crossing a box boundary is \(O((1+R_0/\delta)/K)\); their possible leakage is bounded, so its average is small for large \(K\). Inside the trial-frequency box the convex residual bound applies. If it is not a corrected box, the outside-region amplitude bound applies; only the crossing shifts can add coupling to a close corrected frequency. Reflected signs and dyadic scale boundaries cause no additional contribution beyond this argument.
+
+Now subtract the sum of the scale polynomials and their conjugates along \(Z_t\), starting at large \(T_0\), averaging over the finitely many shifts. Bernstein's inequality in each variable and the path's \(s\)-H\"older property for \(s<1/2\) bound a single scale increment by
+\[
+ C T^{-\theta}\min(1,T|t-t'|+\sqrt T|t-t'|^s).
+\]
+Choose \(s\) with \(\max(\alpha,\alpha/(2s))<\theta\), so the perturbation is summable in \(C^\alpha\) and arbitrarily small by increasing \(T_0\). Normalize by the resulting integral to get a positive probability density. On the lattice its normalized limsup is at most \(b_0\) plus arbitrarily small losses: take \(\lambda\) small, then \(R_0,K,T_0\) large; the far and very high-frequency normalized sums cost \(O(\sum_{T\ge T_0}(T^{-\gamma}+T^{-\theta}))\), since \(|q|\lesssim Q\) and the logarithms are comparable.
+
+To pass from the lattice to continuous frequencies, for any finite signed measure in the compact graph choose a smooth compactly supported cutoff equal to one on a box containing that graph. Its Fourier transform \(H\) has derivative a convolution of \(H\) with the rapidly decaying transform of the cutoff times a coordinate. For \(W(q)=\sqrt{(2+|q|)/\log(2+|q|)}\), the ratio \(\min(W(q),L)/\min(W(q-y),L)\) is bounded by \(C(1+|y|)\) uniformly in \(L\). This gives a weighted derivative bound by the weighted supremum. Integrate to the nearest lattice point, absorb the term of size \(C'\delta\), and send \(L\to\infty\). Contributions from bounded domains vanish at infinity in the derivative convolution, so the same argument loses at most a factor \((1-C'\delta)^{-1}\) for the limsup. Take a countable set of fine meshes and graph boxes to ensure arbitrarily small loss, finishing the upper construction.
+\section{Positive-regularity lower bound}
+Fix a real unit dyadic test \(g\) and the frequency window and normalized \(X_p\) of \cite{all}, but use uniform weights and any \(0<\beta<m/2+2\alpha\). Put \(X_p(f)=\sqrt T\int f\phi_p/\sigma_p\), and use the same shell function \(h_T\) at \(s=\beta\log T\). Since \(\beta<n\), the coarse separated-pair proof in \cite{all} gives \(\sqrt s\,N_T^{-1}\sum_p|h_T(X_p)|\to1\), with \(N_T\asymp T^n\) the number of probes. Define \(\mathcal L_T(f)=N_T^{-1}\sum_p h_T(X_p)X_p(f)\). We show this tends to \(\int gf\) uniformly over the unit ball of the asserted approximation norm plus \(L^2\) norm.
+
+Split into the coarse Wick polynomial part \(\mathcal P_T\) and remainder \(\mathcal R_T\). For any dyadic interval of length \(h\ge T^{-L_0}\), normalize its auxiliary \(X_p(\mathbf1_I)\) by \(\min(\sqrt h,\sqrt T h)\). Fixed moments are bounded by the trivial integral bound at \(h<1/T\), and by It\^o at \(h\ge1/T\); restriction to a skeleton interval preserves the estimates. Conditional bounds incur only small power losses uniformly over the polynomial-size set of intervals. Thus the two-insertion expansion and cancellation control the separated pairs, without requiring a covariance bound on auxiliary variables when used as insertions. For nearby pairs use H\"older on the auxiliary moments and the shell tail with exponent arbitrarily close to the second moment. The resulting bound is
+\[
+ \EE_{\rm coarse}|\mathcal R_T(\mathbf1_I)|^2
+ \le C\min(h,Th^2)T^{\beta-n+n\rho+\epsilon}.
+\]
+Here the nearby fraction is \(O(T^{-n+n\rho})\), and the second-moment contribution is \(T^{\beta+\epsilon}\) since the rare shell cancels one amplitude power. Summing squared responses divided by interval length on partition \(j\) and then using Markov and summability bounds the associated operator norm by
+\[
+ C\min(2^{j/2},T^{1/2})T^{(\beta-n+n\rho)/2+2\epsilon}
+ \qquad(j\le L_0\log_2T).
+\]
+Apply this to \(E_0f\) and the increments \(E_{j+1}f-E_jf\) of norm \(O(2^{-\alpha j})\). The summed cost is at most
+\(O((1+\log T)T^{(\beta-m/2-2\alpha+n\rho)/2+2\epsilon})=o(1)\), including the logarithmic factor at \(\alpha=1/2\). Beyond the last partition the crude norm bound is \(O(T^{\beta+1/2}\log^CT)\), absorbed by taking \(L_0\) sufficiently large.
+
+For \(\mathcal P_T\), horizontal orthogonality at fixed vertical frequency bounds the full \(L^2\)-operator norm by logarithmic powers because all Wick coefficients and evaluated polynomials are so bounded. Replace \(f\) by \(E_jf\) with \(2^j\asymp T^\delta\) at small fixed \(\delta>0\). Its approximation cost tends to zero. At each interval \(I\) of this partition, the conditional expectation of \(\mathcal P_T(\mathbf1_I)\) equals \(\int_I g+O(T^{-c})\) and its variance is \(O(T^{-c})\) uniformly, with \(c\) independent of sufficiently small \(\delta\). Indeed the leading joint normal expectation depends only on the constant and linear Wick components, by regression on \(X_p\); the covariance with conjugation is \(\int_I g\) up to negative powers by the bridge covariance comparison, and without conjugation is small. The shell identity \(\EE[h_T(G)G]=1\) fixes the coefficient. All error expectations now contain only polynomials with logarithmic coefficients. For the variance of the mean, separated pairs are weakly correlated even with the two interval variables, since the covariance comparison applies uniformly with one interval indicator (at most two additional endpoints); close pairs are a negative-power fraction with logarithmic moments. This proves the claimed uniform bounds via the expansion. Sum squared errors weighted by \(|I|^{-1}\), take \(2\delta<c\), and use summability for convergence in partition operator norm.
+
+The Fourier limsup bound and the shell average now give \[\left|\int gf\right|\le L(f\,dt)\beta^{-1/2}\limsup_T\max_p\frac{\sqrt T}{\sigma_p\sqrt{|p|}}.\] Shrink the window and send \(\beta\) up to \(m/2+2\alpha\). Test a countable dense family of unit dyadic steps; their supremum is \(\|f\|_2\). The approximation property includes \(C^\alpha\) and holds at \(\alpha=1/2\) for all more regular densities. By \(\|w\|_2\ge1\), equality in any asserted probability infimum forces \(w=1\). Its step value is \(\sqrt{1+m/2}\), proving attainment precisely at and above the threshold. For arbitrary probability measures use the lower bound and nonattainment of \cite{all} and the adaptive upper bound at \(\alpha=0\). Countably many rational parameters and approximations give a single probability-one event: use slightly larger rational \(\alpha\) in the upper bound and rational exponents approaching from below in the lower bound, separately retaining the endpoint lower argument.
+\section{Prescribed limiting time distributions}
+Write \(c_\alpha=\sqrt{m/2+\min(2\alpha,1)}\), and restrict \(w_j\) below to strictly positive normalized \(C^\alpha\) densities. Then simultaneously for every probability \(\nu\) on \([0,1]\),
+\[
+ \inf_{w_j\,dt\Rightarrow\nu}\liminf_{j\to\infty}L(w_j\,dt)=
+ \begin{cases}
+ c_\alpha\|w\|_2,&\nu=w\,dt,\quad w\in L^2,\\
+ +\infty,&\text{otherwise}.
+ \end{cases}
+\]
+In the finite case the recovery sequence may be chosen to converge strongly in \(L^2\).
+
+Indeed a finite liminf bounds the norms on a subsequence by the lower bound for \(C^\alpha\), or by the all-measure theorem if \(\alpha=0\). Weak \(L^2\) compactness identifies the limiting time measure and lower semicontinuity gives the lower bound. For the reverse bound when \(\alpha<1/2\), start the construction of Section 2 at any fixed strictly positive smooth probability density \(f\), let \(d_f=\|f\|_2\), and substitute
+\[
+ X^f_p=\frac{\sqrt U}{d_f}\int_0^1 f(t)\phi_p(t)\,dt.
+\]
+Keep the original unweighted Gram matrix of the correction, and subtract \(d_f(A_T+\overline A_T)(Z_t)\) from \(f\) instead of subtracting the unscaled correction from one. The same martingale and bridge estimates apply with fixed smooth weights: apply integration by parts to the It\^o endpoint term, which replaces its bound by a constant times the supremum and total variation of the weight. The conditional bridge mean has the same order by absolute integration when the vertical frequency dominates, and by integration by parts in the linear phase otherwise. The leading covariance has weight \(f^2/d_f^2\), so its diagonal is unchanged, and its conjugate matrix in a box is dominated in positive-semidefinite order by \(s\|f\|_\infty^2G/d_f^2\). The Mahalanobis estimate and optimizer coefficient bounds remain uniform in box width with constants depending on \(f\); the normal single-coordinate activation probability retains the same exponent. Cross covariances at large differences are bounded using the same weighted It\^o Fourier bound; near boxes separated by large width again have small cross covariance. Thus the rare-event counts and the component exponents in the moment argument are unchanged. The fine-skeleton recomputation only changes its coefficient error by a fixed factor depending on \(f\). The Gram for the Fourier correction itself is still unweighted because we subtract from the density by addition of trigonometric polynomials along the path. The same normalization and amplitude comparison therefore gives densities arbitrarily close to \(f\) in \(C^\alpha\) with \(L\) arbitrarily near \(c_\alpha d_f\) from above. At or above the threshold, take \(f\) itself and use the exact formula for smooth weights from \cite{log}.
+
+Nonnegative \(L^2\) probability densities can be approximated in \(L^2\) by a countable collection of positive normalized rational polynomials: first use nonnegative continuous approximation, add a small constant, approximate uniformly by polynomials with rational coefficients preserving positivity, and normalize. Take a probability-one intersection over this collection, and diagonalize the perturbation with the approximating polynomials. This proves recovery for every target simultaneously.
+
+For completeness the full ranges of \(L(w\,dt)\) on the same density classes are
+\[
+ (c_\alpha,\infty]\quad(0\le\alpha<1/2),\qquad
+ [c_\alpha,\infty]\quad(\alpha=1/2),\qquad
+ [c_\alpha,\infty)\quad(1/2<\alpha\le1).
+\]
+All finite values at least \(\sqrt{1+m/2}\) follow from the smooth exponential densities \(e^{\lambda t}/\int_0^1 e^{\lambda s}\,ds\), whose norms range continuously from one to infinity as \(\lambda\ge0\) varies. The finite values below this are obtained along a convex segment joining a near-infimal adaptive density to one: the limsup is a seminorm when finite and so continuous along that segment. Infinite values at and below \(\alpha=1/2\) follow from the \(\delta=0\) construction of \cite{log}, and above threshold the exact amplitude formula there ensures finiteness.
+\begin{thebibliography}{9}
+\bibitem{all} requirebuzz, \emph{A simultaneous Fourier amplitude lower bound for Brownian graph measures}, companion manuscript.
+\bibitem{log} requirebuzz, \emph{A logarithmic regularity threshold for Fourier maxima on Brownian graphs}, companion manuscript.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

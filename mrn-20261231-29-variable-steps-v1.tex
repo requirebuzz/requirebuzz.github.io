@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\LL}{\mathcal L}
+\title{Sharp Variable-Step Rational Powers of Hilbert-Space Semigroups}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We extend the sharp double-logarithmic growth bound for Crank--Nicolson powers to nonconstant A-stable rational functions and steps of bounded overall ratio. We give matching dimension-dependent bounds and show that bounding only adjacent step ratios permits polynomial growth even at fixed final time. For bounded semigroups with invertible generator we also give an inverse-semigroup estimate in terms of the inverse norm.
+\end{abstract}
+
+Use the sign convention that $A$ generates $T$, $\|T(s)\|\le Me^{-\omega s}$, and put $\alpha=(2/\pi)\arccos(1/M)$ and $\LL(t)=\log\log(e^e+t)$. We use the composition estimate, positive-time transfer estimate, dyadic grouping argument, and weighted endpoint bases established in the companion article \cite{core}. We recall the specific inputs in place; its equal-step theorem is not used as a substitution for a variable-step argument.
+
+\begin{theorem}
+Let $r$ be a nonconstant rational function with no poles and modulus at most one on the closed left half-plane. Write $h_i=hv_i$ with $K^{-1}\le v_i\le K$. Uniformly in the list of steps,
+\[
+ \left\|\prod_{i=1}^m r(h_iA)\right\|\le
+ \begin{cases}
+ C_{M,r,K},& |r(\infty)|<1,\\
+ C_{M,r,K}\LL(m/(1+\omega h))^\alpha,& |r(\infty)|=1.
+ \end{cases}
+\]
+In the second case, for every $M>1$ one generator with decay rate one attains the rate up to a positive multiplicative constant for every such $r,K$ and step list. The same sharp estimate for the supremum in dimension $d$ has $\min\{d,\LL(m/(1+\omega h))\}^\alpha$ in place of $\LL(m/(1+\omega h))^\alpha$.
+\end{theorem}
+For $M=1$ the Cayley transform is contractive and von Neumann's inequality applied in the disk gives contractivity of each factor; in the boundary case scalar generators with large negative eigenvalues show that the supremum is one. We assume $M>1$ below.
+
+\section{The variable-step symbol}
+If $|r(z_0)|=1$ on the imaginary axis, $r'(z_0)/r(z_0)$ is positive real. Indeed the first nonzero term of $\log(r(z_0+w)/r(z_0))$ has nonpositive real part throughout the left half-plane directions, which forces degree one and a positive real coefficient. Applying this argument to $r(1/w)$ shows that, when $|r(\infty)|=1$,
+\begin{equation}
+ r(z)=r(\infty)\exp(b/z+O_r(z^{-2})),\qquad b>0 .
+ \label{eq:expand}
+\end{equation}
+Use $S(s)=T(hs)$ and $\Phi(f)=\int_0^\infty f(s)S(s)\,ds$, including a possible point mass at zero. Partial fractions and the Laplace resolvent representation give the product as the transfer of the symbol
+$B(\xi)=\prod_{i=1}^m r(-iv_i\xi)$. For a kernel supported on $[aD,bD]$ with $0<a<b$ fixed, the transfer bound is $\|\Phi(f)\|\lesssim_{a,b} M^2 e^{-\omega haD/2}\|\widehat f\|_\infty$ \cite{core}.
+
+On a fixed compact frequency range split with smooth cutoffs into short intervals. Uniformly in $v\in[K^{-1},K]$, on each interval either $|r(-iv\xi)|\le q<1$ or the factor stays away from zero and its negative logarithmic phase derivative lies between fixed positive constants, with all fixed-order log derivatives bounded. This follows from the boundary derivative just proved by choosing a neighborhood of the compact unit-modulus locus and then using uniform continuity and the strict modulus bound outside that neighborhood. If at least $m/2$ factors obey the first bound, two derivatives of the product have bounds $O((m+1)^2 q^{(m/2-2)_+})$, giving bounded kernel $L^1$ norm. Otherwise absorb these deficient factors into the amplitude, whose fixed-order derivatives are uniformly bounded because the exponential bound beats their polynomial count. In the inverse Fourier integral the complex exponent then has first derivative of modulus $\gtrsim m+|s|$ outside $[cm,Cm]$, with higher derivatives $O(m)$ and modulus of its exponential at most one. Successive integration by parts gives tail $O_J((m+|s|)^{-J})$. On the retained interval the transfer bound gives $O(1)$, since the full compact-cutoff symbol is bounded and its discarded kernel has bounded $L^1$ norm.
+
+For high dyadic frequency $R$ rescale to $\xi=R\eta$, $1/2\le|\eta|\le2$. If $|r(\infty)|<1$, all factors and the limit have modulus at most $q<1$ there. Subtract the limiting constant by telescoping: the $C^2$ norm on a band is $O((m+1)^3 q^{(m-3)_+}/R)$, because each individual difference is $O(R^{-1})$ up to two derivatives. The kernel $L^1$ norms sum uniformly, proving the first case. If $|r(\infty)|=1$ and $R>m$, \eqref{eq:expand} gives $O(m/R)$ for the same difference and its first two rescaled derivatives. Again sum these kernels and handle the limiting constant and the complementary smooth cutoff separately.
+
+For remaining large $R\le m$, put $\lambda=m/R$, $\tau=m/R^2$ and $b_*=b\sum_i v_i^{-1}$. The complex exponent of the inverse transform has derivative
+\[
+ iRs-i b_*/(R\eta^2)+O_{r,K}(m/R^2).
+\]
+Its higher fixed-order derivatives are $O_{r,K,J}(\lambda)$. Since $b_*\asymp_{r,K}m$, outside $[c'\tau,C'\tau]$ the first derivative has modulus $\gtrsim\lambda+R|s|$, and the exponential has modulus at most one. Thus the kernels have $O_J(R(\lambda+R|s|)^{-J})$ tails. After truncation call them $h_R^0$. These are exactly the bounds needed for the dyadic grouping from \cite{core}: the truncated kernels have bounded Fourier norms and relative positive-time supports; the discarded $L^1$ errors are $O(\lambda^{-2})$. Bands with $\omega h\,\tau>1$ have summable transfer norms. The common group averaging window $\Delta=m/(Cb_{\max}^2)$, with $b_{\max}$ the greatest frequency in the group and $C$ sufficiently large compared with $1/c'$, makes every recentering by up to $4\Delta$ stay at positive times. Thus the two frequency filters and group transfers in \cite{core} apply unchanged, with constants depending on $r,K$. The number of surviving nonempty groups is $O(\LL(m/(1+\omega h)))$ since $\lambda\le m$ and $\omega h\,\lambda^2\le m$ when $\omega>0$. The group separation and composition estimate give the second upper bound.
+
+\section{Sharpness and dimension}
+Use the single direct-sum example in \cite{core} with blocks $aD_n-I$, $a>0$ rational, where $D_n$ has eigenvalues $\lambda_j=(-1+i\pi b_j)^{-1}$ in a fixed weighted polynomial basis repeated a fixed $r_0$ times per degree. Write $d_j=1+\pi^2 b_j^2$; then $\log d_j\asymp 2^j$, $b_j$ has the parity of the degree, and the coordinate projections are uniformly bounded. Its sign multiplier $J_n$ by $(-1)^k$ on degree $k$ has norm $\gtrsim n^\alpha$. For $U=m/(1+h)$ large take $d_{r_0n}\le\sqrt U$ maximally, and approximate the scale $a=b_*/h\gtrsim U$ by rational scales in the direct sum. Then $|h_i(a\lambda_j-1)|\gtrsim m/\sqrt{d_j}$. Expansion \eqref{eq:expand} gives
+\[
+ \prod_i r(h_i(a\lambda_j-1))
+ =r(\infty)^m\exp\{\lambda_j^{-1}+O(d_j/a+d_j/m)\}.
+\]
+Indeed the summed first term is $a/(a\lambda_j-1)$; the quadratic terms are $O(d_j/m)$. Their sum over all coordinates is $O(U^{-1/2})$. Hence the block approaches $r(\infty)^m e^{-1}J_n$ to that error in norm, giving the lower bound. When $U$ is bounded the direct sum has supremum norm at least one by $a\to\infty$. For positive decay rate $\omega$ rescale the generator by $\omega$. At decay rate zero take a further direct sum over positive rational scalings of the same generator, and let the scaling tend to zero for fixed $h,m$ in the lower-bound formula.
+
+For the dimension refinement use the averaging operators $P(d)$ of \cite{core}; thus $L_j=P(X2^{-3s_j/4})-P(X2^{-5s_j/2})$ for $s_j=2^j$ and $X=m$ (or $X=t$ for the inverse symbol). The group transfers obey $\sum_j\|W_j-L_jW_jL_j\|=O(1)$ and $\sup_j\|W_j\|=O(1)$. In each residue class modulo three, put
+\[
+ H_k=P(X2^{-s_k/2})-P(X2^{-3s_k}).
+\]
+The translate bound $\|P(D)P(d)-P(D)\|\lesssim M D/d$ for $D\le d$ gives
+$\|(H_k-\mathbf1_{k=j}I)L_j\|\lesssim 2^{-s_j/4}$. In fact for $k=j$ the upper cutoff preserves both terms and the lower annihilates the difference. For $k\ge j+3$ both cutoffs annihilate it, and for $k\le j-3$ both preserve it, with the displayed errors in each case. Discard groups with $\|L_j\|\le2^{-s_j/8}$ at bounded total cost. For each remaining group choose a unit $x_j$ with $\|L_jx_j\|>2^{-s_j/8}$ and normalize $y_j=L_jx_j/\|L_jx_j\|$. After discarding finitely many small indices, the sum over $j$ of $\|H_ky_j-\mathbf1_{k=j}y_j\|$ is less than $1/2$, for every $k$. A linear relation among the $y_j$, normalized to maximum coefficient one, contradicts this inequality upon applying the corresponding $H_k$. Hence at most $d$ groups survive in each class. The composition estimate still applies to subfamilies. For the lower bound shorten the block to at most $\lfloor d/r_0\rfloor$ degrees and pad with scalar generators. For bounded $d$ or temporal parameter, the scalar large-negative generator gives the lower bound. At $\omega=0$ the upper bound also follows by applying the positive-rate estimate to $A-\varepsilon I$ and taking norm limits of the finitely many rational factors.
+
+The same group count for the inverse symbol and its original block lower bound give $\sup_A\|e^{tA^{-1}}\|\asymp_M\min\{d,\LL(t/\omega)\}^\alpha$ in dimension $d$ with $\omega>0$. In infinite dimension, if $T$ is only bounded and $A$ invertible, apply the inverse symbol proof to $A-\varepsilon I$ at decay $\varepsilon$. In its smoothing operators, integration by parts gives
+$\|P(d)\|\lesssim_M d\|A^{-1}\|$ uniformly when $\varepsilon\|A^{-1}\|\le1/2$. Therefore the low-frequency groups with $X2^{-3s_j/4}\|A^{-1}\|\le1$ have bounded total transfer by $\sum\|L_j\|^2$ and the group decomposition. The remaining count is $O(\LL(t\|A^{-1}\|))$ independently of $\varepsilon$. Taking the norm limit gives $\|e^{tA^{-1}}\|\lesssim_M\LL(t\|A^{-1}\|)^\alpha$.
+
+\section{Only adjacent ratios are insufficient}
+\begin{theorem}
+For any $M,R>1$ a single semigroup with $\|T(s)\|\le Me^{-s}$ admits nonincreasing partitions of the interval $[0,1]$ into $2m$ steps, with largest step tending to zero and adjacent ratios at most $R$, such that the Crank--Nicolson product has norm at least $c_{R,M}m^\alpha$.
+\end{theorem}
+Use $m$ steps equal to $H=(m+\sum_{i=0}^{m-1}R^{-i})^{-1}$, then use $HR^{-i}$ for $i=0,\ldots,m-1$. For $J=\lceil2\log_R(m+1)\rceil+2$, give the monomial $z^{j-J}$ eigenvalue $-\nu_j=-2R^{j-1/2}/H$, $J\le j\le m$, in the scalar weighted polynomial space of \cite{core}. Its tail projections have norms at most $M$, and so do their complements: the norms of complementary nontrivial projections coincide on a Hilbert space. Since $e^{-s\nu_j}$ decreases in $j$, the semigroup is a nonnegative combination of initial projections of total weight $e^{-s\nu_J}$. Taking the Hilbert direct sum over sufficiently large $m$ gives the stipulated semigroup.
+
+In the second half the sign of the $j$th product entry is $(-1)^j$ and its modulus is bounded below by
+\[
+ \prod_{\ell=0}^\infty
+ \left(\frac{R^{\ell+1/2}-1}{R^{\ell+1/2}+1}\right)^2>0 .
+\]
+This follows by substituting the steps and observing the geometric distances of $j-1/2-i$ from zero. The first half has common sign $(-1)^m$ and absolute multiplier at least $(1-2/(R^{J-1/2}+1))^m\to1$. Test the full product on the unweighted geometric polynomial in the weighted space. On an arc of size $c/m$ around $\pi$, after removing the common sign, the resulting terms have uniformly positive real parts, while the weight behaves like the distance to $\pi$ to power $-\alpha$. The input has squared norm $O(m^{1-\alpha})$, the output squared norm is $\gtrsim m^{1+\alpha}$, exactly as in the geometric-polynomial estimate of \cite{core}. This proves the theorem, without asserting an upper bound for arbitrary partitions.
+
+\paragraph{Two consequences.}
+For Hilbert-space Schauder bases with partial-sum projections of norm at most $M$, the companion composition estimate applied to the selected coordinate projections and their adjoints gives $O_M(N^\alpha)$ for any multiplier supported on $N$ coordinates with bounded coefficients of modulus at most one. Concatenating the weighted finite bases attains that order. Also, fixed positive-order diagonal Pad\'e functions are A-stable with modulus one at infinity. One verification uses $n$-point Gauss collocation: for the degree at most $n$ polynomial $p$ with $p(0)=1$ and $p'(c_i)=zp(c_i)$, $p(1)$ is rational of type $(n,n)$ by Cramer's rule. The expansion of $p$ agrees with $e^{zs}$ up to order $n$ at zero, and the residual $p'-zp$ is a multiple of the degree-$n$ node polynomial with coefficient $O(z^{n+1})$. Integrating against $e^{(1-s)z}$ and using orthogonality to degree $n-1$ gives agreement at $s=1$ up to error $O(z^{2n+1})$. Exact quadrature on $p'\overline p$ gives $|p(1)|^2-1=2\operatorname{Re}z\sum_i w_i|p(c_i)|^2$. Therefore poles in the closed left half-plane are removable by boundedness, and unit modulus on the imaginary axis gives unit modulus at infinity. No constants uniform in Pad\'e order are claimed.
+
+\begin{thebibliography}{9}
+\bibitem{core} requirebuzz, \emph{Sharp Growth of Inverse Semigroups and Crank--Nicolson Powers}, companion manuscript, Sections 1--5.
+\bibitem{gt} A. Gomilko and Y. Tomilov, \emph{Rational approximation of operator semigroups via the B-calculus}, arXiv:2403.14411v2.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

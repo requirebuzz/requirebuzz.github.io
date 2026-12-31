@@ -1,0 +1,451 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\sgn}{sgn}
+\title{The first possible interior critical points\\ in thin convex Neumann annuli}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider Neumann eigenfunctions between the unit circle and a convex hole
+containing the concentric disk of radius $1-d$. Optimizing over the hole, let
+$N(d)$ be the infimum of positive frequencies admitting an interior critical
+point, and $M(d)$ the infimum admitting an interior maximum strictly higher
+than the boundary. For both $F=N$ and $F=M$ we prove
+\[
+ \frac{2\pi^2}{dF(d)}
+ =\log(1/d)-\log\log(1/d)+O(1).
+\]
+The lower bound allows corners and multiple eigenvalues. For the upper bound
+the hole may be strictly convex and real analytic, the eigenvalue simple, and
+the interior maximum unique and nondegenerate.
+\end{abstract}
+
+\section{Statement and context}
+Write $B$ for the open unit disk. An admissible hole is a compact convex set
+$K$ satisfying $(1-d)\overline B\subset K\Subset B$. Its thickness parameter
+is the largest radial gap from the unit circle, not the oscillation of the
+radius of its boundary. The frequency of a Neumann eigenfunction on
+$\Omega=B\setminus K$ is $\sqrt{\mu}$, where $\mu>0$ is its eigenvalue.
+We use real eigenfunctions. The infima in the abstract are taken over all
+admissible holes and all such eigenfunctions. In particular $N(d)\le M(d)$.
+
+\begin{theorem}\label{thm:main}
+As $d\downarrow0$, writing $T=\log(1/d)$, one has
+\[
+ \frac{2\pi^2}{dN(d)}=T-\log T+O(1),
+ \qquad
+ \frac{2\pi^2}{dM(d)}=T-\log T+O(1).
+\]
+The same estimates hold if the infima are additionally restricted to real
+analytic strictly convex holes and simple eigenvalues, and if the maximum
+for $M$ is required to be unique and nondegenerate.
+\end{theorem}
+
+The one-hole hot spots examples of Burdzy~\cite{burdzy} and
+Dai--Sun--Zhang~\cite{dsz} concern the first positive mode on other classes
+of domains. The constructions used here are higher modes with a fixed
+circular outer wall. Results for thin curved strips such as~\cite{kt}
+concern low modes and do not address this optimization over all admissible
+inner walls.
+
+\section{Conformal estimates}
+Map the width-one cylinder to $\Omega$ by a conformal map $F(t+is)$, with
+the inner wall at $t=0$ and outer wall at $t=1$. We also use its periodic lift
+to the infinite strip. Put $h=|F'|$, $q=h^2$, $a=\partial_t\log h$ and
+$H(s)=h(1,s)$. In this section take the hole smooth. In the positive
+orientation around each convex body the boundary values of $a$ are
+$\kappa h\ge0$, where $\kappa$ is the curvature. Hence $a>0$ and $q_t=2aq>0$.
+The maximum principle applied to $\log|F|$ gives
+\[
+ (1-t)\log(1-d)\le \log|F(t+is)|\le0.
+\]
+At the outer wall this gives $H(s)\le-\log(1-d)$. The quotient $F'/F$ is
+positive real there. On the inner wall its argument has absolute value
+$O(\sqrt d)$: the support inequality gives
+$\nu\cdot F\ge1-d$ for the outward unit normal $\nu$ to the hole.
+The real part of $F'/F$ is positive on both walls and hence throughout the
+strip. Thus $g=\log(F'/F)$ has imaginary part $O(\sqrt d)$, zero on the
+outer wall. Reflection there and interior harmonic derivative estimates
+give
+\[
+ |(\log H)'|\le C\sqrt d,\qquad |g_t(t+is)|\le C\sqrt d/t.
+\]
+Integrating the latter from $1$ to $t$, and using
+$|F'/F|\le H(s)/(1-d)$, gives
+\begin{equation}\label{eq:quot}
+ \left|F'(t+is)/(F(t+is)H(s))-1\right|
+ \le C\sqrt d\,|\log t|.
+\end{equation}
+The last deduction uses the integral of the exponential along the segment
+between $g(t+is)$ and $g(1+is)$, whose real part is bounded above by
+$\log(H(s)/(1-d))$. In particular, for $H_0=H(0)$, $|s|\le T+2$,
+\begin{equation}\label{eq:qt}
+ \int_0^1|q(t,s)/H_0^2-1|\,dt\le CT\sqrt d .
+\end{equation}
+Also $q(t,s)\le H_0^2e^{2\eta|s|}$ and
+$\int_0^1q_t(t,s)\,dt\le H_0^2e^{2\eta|s|}$ with $\eta=C\sqrt d$.
+
+Let $\nu_0,\nu_1$ denote the boundary rotation measures on the lifted strip.
+In particular $d\nu_1(s)=H(s)\,ds$. For $i=0,1$ the strip Poisson kernels are
+\[
+ P_i(t,s)=\frac{\sin(\pi t)}
+ {2(\cosh(\pi s)-(-1)^i\cos(\pi t))},
+ \qquad a(t,s)=\sum_i\int_{\mathbb R}P_i(t,s-z)\,d\nu_i(z).
+\]
+Both measures are positive. The inner and outer normal angles at fixed $s$
+differ by $O(\sqrt d)$, because the radial angle changes by $O(d)$ across
+the strip. The outer rotation rate is $H$. Thus every unit interval has
+combined rotation measure at most $C\sqrt d$. A sharper local bound is
+needed. Let $h_0=H_0/d$ and $x=(1-h_0)_+$. Integrating the real part in
+\eqref{eq:quot} across the strip gives the inner radius
+\[
+ r_{\rm in}(s)=1-H_0+O(d^{3/2}T),\qquad |s|\le T+2 .
+\]
+The inner support inequality now bounds its angle to the radial direction
+by $C\sqrt{d(x+T\sqrt d)}$. Comparing the normal angles at the endpoints
+of a unit interval gives
+\begin{equation}\label{eq:rotation}
+ \nu_0([z,z+1])+\nu_1([z,z+1])
+ \le C\sqrt{d(x+T\sqrt d)},\qquad |z|\le T+1.
+\end{equation}
+Here the outer change and radial angular error are $O(d)$ and can be
+absorbed by the right hand side.
+
+These estimates hold for nonsmooth convex holes by symmetric-free smooth
+convex approximation. One can take the Hausdorff approximations with the
+same inradius bound, with an error tending to zero. The harmonic potentials
+with values $0,1$ on the walls converge on compact subsets, by the maximum
+principle and uniform local boundary cone barriers for a fixed hole.
+Their flux gives convergence of the cylinder periods. The harmonic conjugates,
+normalized at an interior base point, and the inverse conformal maps then
+converge locally with derivatives; at the outer wall use circle reflection.
+The positive boundary measures converge locally weakly along subsequences.
+The unit-interval bounds (by applying them on slightly wider intervals)
+and the exponential tails give the Poisson representation at the limit.
+The weak equation for a pulled-back Neumann eigenfunction is valid directly
+on this limiting cylinder: smooth periodic tests pull forward to bounded
+finite-energy functions and Dirichlet energy is conformally invariant.
+The bounded coefficient $q$ gives $W^{2,p}$ regularity for all finite $p$
+by Neumann even reflection and elliptic bootstrapping. Consequently the
+normal derivative has zero trace and the pulled-back function is $C^1$
+up to the walls. No limiting choice of eigenbasis is required.
+
+\section{A lower bound for the frequency}
+We show that no interior critical point exists if
+\begin{equation}\label{eq:condition}
+ \frac{2\pi^2}{d\sqrt{\mu}}\ge T-\log T+C_*
+\end{equation}
+for sufficiently large absolute $C_*$ and small $d$. Assume immediately
+$\sqrt{\mu}\,dT\le3\pi^2$, as follows from \eqref{eq:condition}.
+Write $U=u\circ F$ so that $-\Delta U=\mu qU$. We need only a point
+$p=(t_0,0)$ with $U_s(p)=0$, where the longitudinal origin is free.
+Write $U=m+Z$ with $m$ the transverse average. If $f=\mu qU$,
+then $m''=-\bar f$ and the nonconstant transverse cosine coefficients
+of $Z$ are obtained from the kernels
+$e^{-n\pi|s|}/(2n\pi)$, $n\ge1$. For $0<b\le1$ this gives
+\[
+ \sup e^{-b|s|}(|Z|+|\nabla Z|)
+ \le C\sup e^{-b|s|}|f|.
+\]
+For the zeroth-order estimate sum the $O(n^{-2})$ bounds, and then apply
+the local Poisson gradient estimate after even reflection. Integrating
+$m''$, using $m'(0)=-Z_s(p)$, shows that
+$\sup e^{-b|s|}|U-U(p)|\le Cb^{-2}\sup e^{-b|s|}|f|$.
+Choose $b=B_0/T$ with $B_0$ a sufficiently large fixed constant. The last
+estimate absorbs at most half the weighted norm of $U$, since
+$\mu\sup q\le C/T^2$. Thus $U(p)\ne0$; normalize it to $1$. Reapply the
+estimate with weight $b+2\eta$ to obtain
+\[
+ |U(t,s)|\le2e^{b|s|},\qquad
+ U_-(t,s)\le CT^2\mu H_0^2e^{(b+2\eta)|s|}.
+\]
+On $|s|\le T+2$, the bound for $Z$ is $O(T^{-2})$. If
+$k_0=\sqrt{\mu}H_0$, then \eqref{eq:qt} shows
+$m''+k_0^2m=O(T^{-4})$, since the errors are bounded by
+$Ck_0^2(T\sqrt d+T^{-2})$. The initial errors in $m,m'$ are $O(T^{-2})$.
+Variation of constants with $|\sin(k_0s)|/k_0\le |s|$ shows
+\begin{equation}\label{eq:cos}
+ U(t,s)=\cos(k_0s)+O(T^{-1}),\qquad |s|\le T+2.
+\end{equation}
+
+The derivative $V=U_t$ satisfies $(-\Delta-\mu q)V=\mu q_tU$ with
+Dirichlet data on both walls. Write $G$ for the infinite-strip Dirichlet
+Green kernel. It is bounded between the constant-potential kernels at
+$0$ and $m_*=\mu\sup q=O(T^{-2})$, by the positive resolvent series
+and transverse Poincar\'e's inequality. Periodizing this series gives the
+inverse on the cylinder. For nonsmooth boundaries the representation is
+valid by testing against the inverse applied to compactly supported
+smooth tests; such inverses have zero trace and can be approximated with
+wall cutoffs in $H^1$ and uniformly. The source $q_tU$ is integrable
+over a period since $q$ is bounded and monotone across the strip.
+
+Put $\tau=t(1-t)$, and define
+\[
+ K_i(t,z)=\int_{\mathbb R}\int_0^1
+ G((t,0),(r,s))P_i(r,s-z)\,q(r,s)U(r,s)\,dr\,ds .
+\]
+Then $V(t,0)=2\mu\sum_i\int K_i(t,z)\,d\nu_i(z)$. Fubini is justified
+by taking absolute values and recombining the positive Poisson measures:
+the resulting integral is proportional to that of $Gq_t|U|$, finite
+by local smoothness near the pole and the transverse integrability and
+exponential bounds away from it.
+
+We record the kernel estimates explicitly. On any fixed bounded range
+of $|z|$, $K_i\ge c\tau H_0^2$ for all sufficiently small $d$: integrate
+over $1/2\le r\le3/4,\ 1/2\le s\le1$ and use the positivity of $G_0$
+and its boundary derivative. Negative contributions outside a fixed
+large longitudinal interval are exponentially small, uniformly via the
+weighted norm bound, and on the fixed interval \eqref{eq:cos} is positive.
+For $2\le l=|z|\le T$ the estimate is
+\begin{equation}\label{eq:kernel}
+ K_i(t,z)=\frac{\sin(\pi t)}{2\pi}H_0^2 e^{-\pi l}
+ \left(\frac{\sin(k_0l)}{k_0}+O(1)\right).
+\end{equation}
+Indeed, take $z=l$ (the other sign is obtained by reversing $s$) and on
+$1\le s\le l-1$ use the first transverse modes of the two kernels.
+Their product is
+$\pi^{-1}\sin(\pi t)\sin^2(\pi r)e^{-\pi l}$
+times $1+O(T^{-1})+O(e^{-cs}+e^{-c(l-s)})$.
+For the Green kernel this follows by comparison, since the first
+decay rate at $m_*$ is $\gamma=\sqrt{\pi^2-m_*}=\pi+O(T^{-2})$;
+higher modes are bounded using $|\sin(n\pi t)|\le n\sin(\pi t)$,
+and similarly in $r$. The transverse integral with $qU/H_0^2$ is
+$\tfrac12\cos(k_0s)+O(T^{-1})$ by \eqref{eq:qt} and \eqref{eq:cos}.
+The integrated error is bounded. Near $s=0$ use that the total mass
+of $G$ is bounded by $C\tau$, by solving the comparison Dirichlet
+problem for a constant source. Near $s=l$ use the finite integral of
+$P_i$ in $r,s$ and the exponential Green bound. The exterior tails
+are bounded by multiplying the two decay factors and the available
+exponential weights. Each of these omitted parts contributes
+$O(\tau H_0^2e^{-\pi l})$, proving \eqref{eq:kernel}.
+
+On $l>T$ exactly the same division into two unit neighborhoods and their
+complement, now using the bound for $U_-$, yields
+\[
+ (K_i)_-\le C\tau H_0^4 T^2\mu(1+l)
+ e^{-(\gamma-b-4\eta)l}.
+\]
+On the complement one integrates the product
+$e^{-\gamma|s|-\pi|s-z|+(b+4\eta)|s|}$.
+Summing over unit intervals with mass $O(\sqrt d)$ makes this negative
+tail $o(\tau H_0^3)$. A positive contribution at least $c\tau H_0^3$
+comes from $d\nu_1=H(s)\,ds$ on $[-1,1]$.
+
+For the rest let $L_0=\pi/k_0$. By \eqref{eq:kernel} and
+$\sin(k_0l)/k_0\ge (2/\pi)\min(l,L_0-l)$ for $l\le L_0$,
+negative terms can occur only at $l\ge L_0-C_1$, and then are bounded
+by $C\tau H_0^2e^{-\pi l}(1+|l-L_0|)$. If this part is nonempty,
+$h_0=H_0/d\ge c>0$. Summation using \eqref{eq:rotation}, divided by
+the positive contribution, gives the bound
+\[
+ C\frac{\sqrt{d(x+T\sqrt d)}}{H_0}
+   \exp\!\left(-\frac{\pi^2}{\sqrt\mu H_0}\right).
+\]
+Since $h_0\le1+O(d)$ and $1/h_0\ge1+x-O(d)$, condition
+\eqref{eq:condition} bounds this by
+\[
+ Ce^{-C_*/2}\sqrt{T(x+T\sqrt d)}\,e^{-Tx/4},
+\]
+uniformly small when
+$C_*$ is large. Therefore $V(t,0)>0$ for every $0<t<1$. An interior
+critical point would have $U_s=V=0$, a contradiction. This proves
+$2\pi^2/(dN(d))\le T-\log T+C_*$.
+
+\section{Upper bound}
+Let $\phi$ increase smoothly from $0$ on $s\le0$ to $1$ on $s\ge1$.
+Let $\chi$ decrease smoothly from $1$ on $[0,1]$ to $0$ outside a
+compact subset of $[0,\infty)$, with $\chi'\ge-1/2$.
+Fix $\pi/12<a_*<1/\pi$ and a small $\alpha>0$. Define
+\[
+ S=\log(1/\varepsilon),\quad A=\alpha\sqrt{\varepsilon/S},\quad
+ J=\int_0^\infty e^{-\pi s}\phi(s)(s+1/(2\pi^2))\,ds .
+\]
+\[
+ 2Ae^{-\pi D}J=a_*\varepsilon,\qquad k_*=(\pi+1/S)/D .
+\]
+In particular $2\pi D=S-\log S+2\log(2\alpha J/a_*)$.
+
+In coordinates $x=\theta/\varepsilon$, $y=-\log r/\varepsilon$ use
+the domain $0<y<B(x)$. On $0\le x\le L=\pi/\varepsilon$ prescribe
+$B(0)=1$ and $B'(x)=A\phi(x-D)\chi(\varepsilon(x-D)/A)$ for $x>D$,
+and $B'=0$ below $D$. Extend evenly and periodically. We have
+$B-1=O(A^2/\varepsilon)$, $B''\ge-\varepsilon/2$, and fixed
+positive-order derivatives of $B$ are $O(A)$. The inner curve
+$r=e^{-\varepsilon B}$ has curvature
+\[
+ \frac{1+(B')^2+B''/\varepsilon}{r(1+(B')^2)^{3/2}}>0 .
+\]
+Its maximum radial gap is $\varepsilon(1+O(\alpha^2/S+\varepsilon))$.
+
+Use Neumann conditions at the ends of the half-period to obtain an even
+eigenmode. The equation and wall conditions are
+\[
+ -\Delta U=k^2 wU,\quad w=e^{-2\varepsilon y},\quad
+ U_y(x,0)=0,\quad U_y(x,B(x))=B'(x)U_x(x,B(x)).
+\]
+The frequency is $k/\varepsilon$. Changing $y$ to $B(x)t$ compares
+energy and weighted mass with the standard rectangle to a relative
+factor $1+O(A+A^2/\varepsilon+\varepsilon)$. Below the first nonconstant
+transverse mode the rectangle eigenvalues are $(n\varepsilon)^2$.
+Choose the nearest index to $k_*/\varepsilon$ by min--max. Then
+\begin{equation}\label{eq:phase}
+ k/k_*=1+O(\alpha^2/S+A+\varepsilon S),
+ \quad kD=\pi+(1+O(\alpha^2)+o(1))/S .
+\end{equation}
+The constants in the terms $O(\alpha^2)$ are uniform for small fixed
+$\alpha$; the $o(1)$ is for fixed $\alpha$.
+
+Normalize $\|U\|_\infty=1$. With $V=U_y$, local elliptic estimates
+followed by comparison with a multiple of $2-(y-1)^2$ for the Dirichlet
+equation of $V$ give $V=O(A)$. Indeed its source is
+$-2\varepsilon k^2 wU$, its lower data vanish, and its upper data
+$B'U_x$ are $O(A)$ by the uniform local Neumann estimates for $U$.
+The maximum principle follows from the transverse Dirichlet bound.
+Local Dirichlet regularity gives the same bound on its fixed-order
+derivatives, since the boundary norms of $B$ and $U$ are uniformly
+bounded.
+
+For the transverse averages $m=\langle U\rangle$, $p=\langle U_x\rangle$,
+$Q=\langle w\rangle$ and $b=B'/B$, flux cancellation gives
+\[
+ m'=p+b(U(x,B)-m),\qquad
+ p'=-k^2 Qm-bp-k^2\langle (w-Q)(U-m)\rangle .
+\]
+Thus $E=m^2+p^2/(k^2Q)$ obeys
+$E'=-2b\,p^2/(k^2Q)+\mathcal R$, with
+$|\mathcal R|\le C(bA+\varepsilon B'+k\varepsilon A)(1+E)$.
+The coefficient integrates to $O(A)$ on the half-period:
+the three integrals are $O(A^3/\varepsilon)$, $O(A^2)$, and $O(kA)$.
+Hence $E\le C$ and
+\[
+ E(x)=E(0)-2\int_0^x b\,p^2/(k^2Q)\,d\xi+O(A).
+\]
+Because $U=m+O(A)$ and $\|U\|_\infty=1$, this yields
+$|m(0)|=1-O(A)$, using $p(0)=0$. Choose the positive sign.
+In the scaled coordinate $kx$ the system for $(m,p/k)$ differs
+from the unit oscillator by $O(A/k+\varepsilon)$ on every fixed
+interval; variation of constants gives
+\begin{equation}\label{eq:ux}
+ U=\cos(kx)+O(A/k+\varepsilon),\qquad
+ U_x/k=-\sin(kx)+O(A/k+\varepsilon),\qquad 0\le kx\le2\pi .
+\end{equation}
+On $[D+\pi/(12k),D+\pi/(6k)]$, $b\ge A/2$ and $|p|/k\ge c>0$.
+After this interval the energy has dropped by at least $cA/k$
+up to $O(A)$, so $|U|<m(0)$ there. From $\pi/(4k)$ to the end
+of the interval, the cosine approximation bounds $U$ away from $1$.
+For $0\le x\le\pi/(4k)$ the equation and $V_y=O(A)$ imply
+$U_{xx}\le-ck^2$; hence $U(x,y)\le U(0,y)$ with strict inequality
+for $x>0$. Evenness gives that every global maximum is on $x=0$.
+
+On the fixed strip $0<y<1$, $(-\Delta-k^2)V=-2\varepsilon k^2wU+
+k^2(w-1)V$. Divide the source by $\varepsilon k^2$: it is uniformly
+bounded and tends locally to $-2$. The zero-wall component of
+$V/(\varepsilon k^2)$ tends locally in $C^1$ to $-y(1-y)$ by
+comparison and elliptic compactness. The bounded homogeneous solution
+with both walls zero is unique by transverse sine expansion.
+The top data at $y=1$ differ from $g(x)=B'(x)U_x(x,B(x))$ by at most
+$CA^2(|x|-D)_+$, since $B=1$ near the axis and $V_y=O(A)$.
+
+Put $\gamma_n=\sqrt{(n\pi)^2-k^2}$. The pure top-data contribution
+at the axis is the sine series
+\[
+ \sum_{n\ge1}(-1)^{n+1}\frac{n\pi}{\gamma_n}\sin(n\pi y)
+ \int_{\mathbb R}e^{-\gamma_n|x|}g(x)\,dx .
+\]
+It follows by solving the inhomogeneous ODE for each transverse
+coefficient, whose forcing is $(-1)^{n+1}2n\pi g$. The error in
+the boundary data contributes $O(A^2e^{-\gamma_1D})$ in $C^1$
+before scaling, and all $n\ge2$ terms for $g$ contribute
+$O(Ak e^{-\gamma_2D})$, by $|U_x|\le Ck$ globally from the energy
+bound and $V_x=O(A)$. Both are negligible after scaling.
+For fixed $s\ge0$, \eqref{eq:phase} and \eqref{eq:ux} give
+\[
+ \frac{g(D+s)}{Ak^2}
+ =\phi(s)\left(s+\frac{1}{2\pi^2}+O(\alpha^2)+o(1)\right).
+\]
+The integrand before exponential weighting is bounded by $C(1+s)$
+up to $\pi/(6k)$ and by $C/k$ beyond. Since
+$\gamma_1D=\pi D+o(1)$, the defining relation for $D$ yields
+\[
+ \left\|\frac{V(0,\cdot)}{\varepsilon k^2}
+  -[-y(1-y)+a_*\sin(\pi y)]\right\|_{C^1[0,1]}
+ \le C\alpha^2+o(1).
+\]
+The limiting profile has two simple interior zeros and signs
+negative, positive, negative. Indeed
+$y(1-y)/\sin(\pi y)$ decreases from $1/\pi$ to $1/4$ on $(0,1/2)$
+and increases symmetrically on the other half. The numerator of its
+derivative vanishes at the two endpoints of the half interval, and
+its derivative changes sign once from negative to positive there,
+being $(\pi^2 y(1-y)-2)\sin(\pi y)$. The integral of the profile
+on $[0,1]$ is $-1/6+2a_*/\pi>0$, so its antiderivative has a
+unique interior maximum strictly above both endpoints. The endpoint
+zeros are simple and the true derivative vanishes there. For
+$\alpha$ and then $\varepsilon$ small, the preceding $C^1$ bound
+preserves the simple zeros and both strict value gaps. At the resulting
+maximum, $U_{xx}<0$, $V_y<0$, and the mixed derivative is zero by
+reflection. This proves uniqueness and nondegeneracy of the interior
+global maximum.
+
+Taking $\varepsilon=d(1-C_3/T)$ for a large fixed $C_3$ leaves a
+strict margin in the thickness constraint. The construction proves
+\[
+ \frac{2\pi^2}{dM(d)}\ge
+ \frac{\varepsilon}{d}\frac{2\pi^2D}{kD}=T-\log T+O(1).
+\]
+The lower bound, and $N(d)\le M(d)$, finish the unrestricted estimates.
+
+\section{Simplicity and analyticity}
+The energy argument applies to every nonzero even eigenfunction in
+the constructed eigenspace and shows that $m(0)\ne0$. Thus the even
+part is simple. At the point on the inner wall along the positive
+reflection axis the even mode is nonzero and critical; all odd modes
+vanish there. A nonnegative smooth even outward normal velocity
+$b_0$ of integral one supported near that point gives the shape
+derivative form
+\[
+ {\cal H}(f)=\int_{\partial\Omega}
+ b_0\bigl(|\partial_\tau f|^2-\mu f^2\bigr)\,ds.
+\]
+On the normalized even mode it is strictly below its infimum on the
+odd unit sphere, by compactness and the pointwise strict inequality.
+For the formula, pull back the energy and mass by $I+sX$ and
+differentiate: the integrand is
+$(|\nabla f|^2-\mu f^2)\operatorname{div}X
+-2\nabla f\cdot DX\nabla f$, which gives the boundary form by the
+divergence theorem and the Neumann condition. The derivatives of
+branches in the eigenspace have these slopes: subtract the two
+pulled-back weak equations, test against the limiting normalized
+eigenfunction and divide by $s$. Compactness and the norm and energy
+identities give strong $H^1$ convergence. The slopes of the even
+and odd branches are separated, so the resulting eigenvalue is simple
+for sufficiently small positive deformation. Uniform elliptic
+regularity gives $C^2$ stability of the mode after pullback. The unique
+nondegenerate maximum and its strict boundary separation persist.
+Approximate the inner radius by even trigonometric polynomials,
+preserving the strict thickness and convexity bounds, simplicity, and
+the maximum properties. Both perturbations can be chosen with relative
+frequency error $o(1/T)$. This proves the strengthened version of
+Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{burdzy}
+K.~Burdzy, \emph{The hot spots problem in planar domains with one hole},
+\href{https://arxiv.org/abs/math/0405472}{arXiv:math/0405472}, 2004.
+\bibitem{dsz}
+G.~Dai, Y.~Sun and Y.~Zhang,
+\emph{Interior and boundary hot spots in dimensions two and higher},
+\href{https://arxiv.org/abs/2612.20350}{arXiv:2612.20350}, 2026.
+\bibitem{kt}
+D.~Krej\v{c}i\v{r}\'ik and M.~Tu\v{s}ek,
+\emph{Location of hot spots in thin curved strips},
+J.\ Differential Equations \textbf{266} (2019), 2953--2977.
+\href{https://arxiv.org/abs/1709.01279}{arXiv:1709.01279}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

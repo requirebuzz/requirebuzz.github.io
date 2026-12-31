@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm,geometry}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\title{Planarity of weighted mean-chord maximizers\\and metric rigidity in CAT(0) spaces}
+\author{requirebuzz}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+For positive continuous weights, any maximizer of a fixed-separation chord moment of exponent at least two, among closed unit-speed curves in a real Hilbert space, is planar, simple and everywhere positively curved. For the quadratic objective it is unique up to congruence and obeys a global quadratic stability estimate; every positively curved planar stationary curve for that objective is the global maximizer. In a complete geodesic CAT(0) space the deficit in a single chord moment controls all distances in a Reshetnyak majorizing disk.
+\end{abstract}
+\section{Statements}
+Write $L=2\pi$, fix $0<u\le L/2$ and $2\le p<\infty$, and let $a$ be a positive continuous function on $\R/L\mathbb Z$. For a closed unit-speed curve with tangent $T$ put
+\[
+AT(x)=\int_x^{x+u}T(s)\,ds,\qquad F(T)=\int a(x)|AT(x)|^p\,dx .
+\]
+Integrals without specified domain are over the parameter circle. Congruence below is at the same parameter, and does not include an arbitrary reparametrization.
+\begin{theorem}\label{a}
+In every real Hilbert space of dimension at least two a maximum exists. Every maximizer is a simple planar $C^2$ curve with strictly positive curvature in a suitable orientation. It is smooth if $a$ is smooth. With $w=a|AT|^{p-2}$, interpreted as $a$ at $p=2$, there is $c>0$ such that every competitor $S$ satisfies
+\[
+\int w\bigl(|AT|^2-|AS|^2\bigr)\ge c\inf_I\|S-IT\|_2^2 ,
+\]
+where $I$ ranges over isometric embeddings of the tangent plane. In particular the weighted quadratic maximizer is unique up to congruence.
+\end{theorem}
+\begin{theorem}\label{b}
+For every positive continuous weight $w$, a closed, planar, simple, positively curved $C^2$ unit-speed stationary curve for $\int w|AT|^2$ is its unique maximizer up to congruence, over all Hilbert dimensions. It satisfies the same stability estimate.
+\end{theorem}
+\begin{theorem}\label{c}
+Let $\alpha$ be a closed length-$L$ arc-length parametrized curve in a complete geodesic CAT(0) space. Let $M$ be the maximum of $F$ and set
+\[
+\Delta=M-\int a(s)d(\alpha(s),\alpha(s+u))^p\,ds.
+\]
+Then $\Delta\ge0$. For a Reshetnyak majorizing convex disk $D$ and its short map $H:D\to X$,
+\[
+\sup_{z,z'\in D}\bigl(|z-z'|-d(Hz,Hz')\bigr)
+ \le C(a,p,u)\sqrt{\Delta}.
+\]
+Equality of the chord objective with $M$ holds exactly for boundaries of isometric images of disks bounded by planar maximizers. No assertion of attainment in every CAT(0) space is made.
+\end{theorem}
+For unit weight the quadratic circle theorem is classical \cite{ehl}. The statements above concern arbitrary fixed positive weights, all finite $p\ge2$, and quantitative loss under majorization, not a universal critical exponent for circles.
+
+\section{Existence and the scalar second variation}
+Work first in separable infinite Hilbert dimension, with relaxed constraints $|T|\le1$ and $\int T=0$. An anchored maximizing sequence of primitives is compact modulo orthogonal changes of coordinates: fix a countable dense set of parameters and put the spans of the first $k$ values of each member into the first $k$ coordinates, for $k$ up to the index of that member. Diagonal selection and the common Lipschitz bound give uniform convergence of a subsequence. The limit is a relaxed competitor (Hilbert-valued Lipschitz curves are differentiable almost everywhere), and the objective is continuous in the primitives. A maximizer saturates the speed constraint: otherwise take distinct density points of a positive-measure slack set, two small neighborhoods separated by some window, and equal-measure subsets of slack in each. Add and subtract a small fixed vector with opposite signs on the two subsets. Both perturbations are admissible and their chord functions differ on an open interval of windows. Strict convexity rules out a maximum at their midpoint.
+
+Put $B=A^*wA$, $G=BT$. First variation of the relaxed problem says $T$ maximizes $\int G\cdot T$. Let $b$ minimize $\int |G-b|$ (coercivity and weak lower semicontinuity). Its directional derivative gives that the integral of the unit directions of $G-b$ off its zero set has norm at most the measure of that set. Thus the pointwise bound is attained by taking these directions and adding a suitable constant of norm at most one on the zero set. It follows that
+\[
+G=b+\lambda T,\qquad \lambda=|G-b| .
+\]
+Here $G$ and $\lambda$ are Lipschitz, since $G$ is a moving integral of the continuous function $wAT$. For every real mean-zero $g$,
+\begin{equation}\label{q}
+ Q(g)=\int\lambda g^2-\int w|Ag|^2\ge0 .
+\end{equation}
+Indeed one may adjoin an unused orthogonal coordinate without changing the infinite-dimensional optimum. For bounded $g$ use the unit tangent
+$(\sqrt{1-\epsilon^2g^2}(T+z)/|T+z|,\epsilon g)$.
+If $T$ is not line-valued, the closure derivative in $z$ is $LI-\int T\otimes T$, which is invertible by compactness of the integral operator and the strict inequality of its norm with $L$. The implicit-function theorem gives $z=O(\epsilon^2)$. The second derivative is $-pQ(g)$ by the multiplier relation and closure. Bounded mean-zero functions approximate general $L^2$ tests.
+
+For a line-valued $T=\sigma e$ with $\sigma=\pm1$, the median is on that line. Each sign has a positive-measure subset with $\lambda<\delta$ for any $\delta>0$: on nonzero values this follows from continuity at the boundary of the corresponding positivity set, and a sign absent off the zero set occurs there. Use the displayed perturbation with $z=0$ and correct its axial integral $d=O(\epsilon^2\|g\|_2^2)$ by subtracting $d$ divided by the measure of a fixed small-multiplier subset on the side $\sigma=\operatorname{sign}d$. This remains in the unit ball. The extra linear cost after closure is at most $p\delta|d|$ and the higher-order change relative to the uncorrected path is $o(\epsilon^2)$, by continuity of the second differential of $|\cdot|^p$ for $p\ge2$. Take $\epsilon\to0$ and then $\delta\to0$.
+
+The multiplier never vanishes. If $\lambda(s_0)=0$, take normalized spikes $\eta_\delta$ supported near $s_0$, proportional to $(\delta+|s-s_0|)^{-1}$. Then $\int\lambda\eta_\delta^2=o(1)$ and $A\eta_\delta\to\chi_x(s_0)$ almost everywhere, where $\chi_x$ is the window indicator. Apply \eqref{q} to $f-\eta_\delta\int f$ to obtain $\langle f,Kf\rangle\le\int\lambda f^2$, now with arbitrary $f$, where
+\[
+K(s,t)=\int w(x)(\chi_x(s)-\chi_x(s_0))
+                    (\chi_x(t)-\chi_x(s_0))\,dx\ge0 .
+\]
+Closure gives $KT=G-G(s_0)=\lambda T$. Comparison with $f=1$ yields $\iint K(s,t)|T(s)-T(t)|^2=0$. Thus for almost every window with $w(x)>0$, the arc not containing $s_0$ has constant tangent. It cannot be longer than half the perimeter by closure and the unit speed bound. If it is exactly half, the other half has constant opposite tangent by equality in the triangle inequality. In all cases $|AT(x)|=u$ on positive-weight windows, and elsewhere it is zero (the latter case cannot occur at $p=2$). By continuity the chord length is constant. Zero contradicts the circular competitor and $u$ forces constant tangent on overlapping windows, contradicting closure. Thus $\min\lambda>0$ and the relation with $G$ makes $T$ of class $C^1$.
+
+\section{An exact nodal count}
+Let $E_0=\{g:\int g=0,\ Q(g)=0\}$. Polarization gives $Bf=\lambda f+b_f$ and hence $f\in C^1$ for $f\in E_0$ (the multiplier is now $C^1$). Every tangent component belongs to $E_0$.
+\begin{lemma}\label{nodes}
+A nonzero scalar projection $f$ of $T$ with simple zeros has exactly two zeros. The same holds for each $f\in E_0$ with simple zeros if $w>0$ everywhere.
+\end{lemma}
+\begin{proof}
+The simple zeros are finite. If there are $2n\ge4$, write their alternating sign intervals as $I_i$ with signs $e_i$ and masses $x_i=\int_{I_i}|f|$, rescaling the total mass of each sign to one. For independent mean-zero, unit-variance variables $\xi_i$ let
+\[
+c_i=\xi_i/\sqrt{x_i}-\sum_{e_j=e_i}\sqrt{x_j}\xi_j .
+\]
+The same-sign covariance is $\delta_{ij}/x_i-1$, and different signs are independent. The functions $g=c_if$ and $h=(1/x_i-1)f$ on $I_i$ have mean zero. Thus $\mathbb E\int\lambda g^2=\int\lambda fh=\int w(Af)(Ah)$. In a window let $v_i$ be the included mass fraction from $I_i$, $P,N$ the included positive and negative masses, and $D_0=\sum e_iv_i$. Direct expansion gives
+\[
+R=\mathbb E(Ag)^2-(Af)(Ah)
+  =\sum_i x_i v_i^2-2PN-(P-N)D_0.
+\]
+Each square $v_i^2$ cancels in this expression, and window complementation preserves $R$ since $g,f,h$ have zero mean. A subinterval of a single sign interval has $R=0$. Otherwise round the two partially occupied end intervals independently to 0 or 1, with the fractions as means. By the separate affine dependence, $R$ before rounding is the expected $R$ after rounding. A rounded window is a consecutive block, hence $D_0=0,\pm1$, and
+\[
+R=(1-D_0)P(1-N)+(1+D_0)N(1-P)\ge0 .
+\]
+When the ends lie in the interiors of different sign intervals the inequality is strict: if there are $j$ full intervening intervals, one of $j,j+1,j+2$ is even and lies between $2$ and $2n-2$. That outcome has positive probability and both masses are strictly between 0 and 1.
+
+If a sign interval has length at least $u$, move the right window end just beyond it. On an open interval the ends then lie in consecutive sign intervals, and $(Af)'=f(x+u)-f(x)\ne0$. For a component of $T$, a nonempty open subset has $Af\ne0$ and thus $w>0$. If every interval has length less than $u$, two ends cannot be in the same sign interval except at a zero: the other route around the circle is at least $u$. Here $\int w>0$ suffices. For a general kernel function with $w>0$ no chord check is needed. In either case $\int wR>0$, contrary to \eqref{q} averaged over $g$.
+\end{proof}
+
+\section{Geometry and stability}
+If the primitive does not lie in an affine plane, four affinely independent points in circle order admit an affine functional taking values $1,-1,1,-1$. The projected tangent then has alternating integral signs along the four successive arcs, persisting under small perturbations of the direction. We can choose all zeros simple. In fact choose a finite-dimensional space of directions containing the proposed direction and a finite $1/2$-net of the normalized tangent image. Projection of the incidence hypersurface $\{(s,v):v\cdot T(s)=0\}$ onto the direction space has the same source and target dimensions, so Sard's theorem for $C^1$ maps in equal dimensions gives regular directions in every open set. This contradicts Lemma~\ref{nodes}. The argument also applies to any nonvanishing $C^1$ tangent whose scalar projections obey the lemma, whether or not it has unit speed.
+
+Lift the tangent angle to the real line on a period. Winding of absolute value at least two would cross a generic pair of antipodal angles at least four times. Winding zero requires a range wider than $\pi$ by closure and noncollinearity, so an interior antipodal pair is traversed at least twice each. For winding one orient positively; any decrease crosses some regular angle backwards, forcing three crossings of that angle and at least one of its antipode. Thus the angle is nondecreasing and turns once. Projection onto the left normal at a given point first increases then decreases; the tangent is a supporting line, and any other contact is in the same straight boundary arc. This also gives injectivity: on any such straight arc the unit tangent is constant, and its primitive is strictly monotone. The curve bounds a convex region.
+
+Writing $\nu$ for the left normal, differentiation of the multiplier equation gives
+\[
+\lambda(s)\kappa(s)=\nu(s)\cdot
+   [w(s)AT(s)-w(s-u)AT(s-u)] .
+\]
+Both terms with their indicated signs are nonnegative by support. At any point of a straight arc the $u$-step forward point is again on the supporting line: if $w(s)>0$ use the first term, and if $w(s)=0$ the chord vanishes. But the contact arc has length less than $L/2$ by closure, continuity and noncollinearity. A point just before its end has its forward point outside the contact arc because $u\le L/2$. Thus there is no straight arc. The support contact is unique, all nontrivial chords are nonzero, both contributions are positive, and $\kappa>0$. Smoothness follows by differentiating the same moving-integral equation repeatedly for smooth $a$.
+
+Now $w>0$ and the preceding four-point argument for the primitive of $(T_1,T_2,f)$, $f\in E_0$, implies that $f$ lies in the span of the two tangent coordinates. The converse is automatic. On its orthogonal complement in scalar mean-zero $L^2$, \eqref{q} has a positive spectral gap: a unit minimizing sequence has weak limit in the kernel by nonnegativity and weak lower semicontinuity, so converges weakly to zero, the compact part vanishes, and the multiplier term is bounded below by $\min\lambda$. Thus
+\[
+\int w(|AT|^2-|AS|^2)=\sum_j Q(S_j)
+ \ge c\inf_M\|S-MT\|_2^2.
+\]
+Here $M$ is linear on the tangent plane, and the equality follows by summing \eqref{q} and using both unit speeds. The least-squares $M$ is uniformly bounded. If its residual is $\varepsilon$, then $\int\big||MT|^2-1\big|\le C\varepsilon$ by Cauchy--Schwarz. The expression $H\mapsto\int|T^{\mathsf T}HT|$ is a norm on symmetric two-by-two matrices since $T$ traverses all directions. Thus $\|M^*M-\mathrm{Id}\|\le C\varepsilon$. For small $\varepsilon$ replace $M$ by its polar isometry, and for $\varepsilon$ bounded away from zero use the uniform bound on the distance of any two unit tangents. This proves stability. Finally the arbitrary-dimensional optimum was attained in a plane, so every maximizer in any fixed dimension is also a maximizer under inclusion into an infinite-dimensional ambient space. Any curve in a nonseparable Hilbert space lies in a separable translated subspace, which can be enlarged as needed. This proves Theorem~\ref{a}. The two-dimensional scalar kernel also identifies the two infinitesimal rotations in each unused normal direction.
+
+\section{Stationary quadratic curves}
+For a curve of the type in Theorem~\ref{b}, infinitesimal tangent-angle variations differentiate closure as $\phi\mapsto\int\nu\phi$, a surjection. Stationarity yields $BT=b+\lambda T$ by the multiplier rule in these variations, with $B=A^*wA$. The preceding curvature identity gives $\lambda>0$, without assuming maximality or a second-variation sign.
+
+Place the origin inside the curve and write $x$ for its position. Then with $d=\det(x,T)>0$ set $\lambda_0=1/d$ and $\rho=\kappa/d^2>0$. Direct differentiation using $d'=\kappa x\cdot T$ gives $(\lambda_0 T)'=-\rho x$, and consequently $\int \rho x=0$. For a mean-zero $g$ with periodic primitive $y$ let $\bar y_\rho=\int\rho y/\int\rho$. The quadratic form
+\[
+Q_0(g)=\int\lambda_0 g^2-\int\rho(y-\bar y_\rho)^2
+\]
+is nonnegative and its kernel is the span of the tangent coordinates. To see this, minimize the Rayleigh quotient for $y$ in weighted mean-zero $H^1$ using compact embedding. The minimizer solves $-(\lambda_0 y')'=\mu\rho y$. The coordinates of $x$ are two independent solutions at $\mu=1$. If $\mu<1$, a sign-changing periodic solution has consecutive zeros separated in polar angle by at most $\pi$ (the polar angle strictly increases by $2\pi$). On that interval take $z=c\cdot x$ vanishing at the left end and positive inside. Orient $y$ to be positive inside. The derivative of $\lambda_0(y'z-yz')$ equals $(1-\mu)\rho yz>0$, yet this expression vanishes at the left end and is nonpositive at the right. This contradiction gives $\mu=1$, and the ordinary differential equation has only two independent solutions.
+
+Consider $Q_t=(1-t)Q_0+tQ$, where $Q$ is the multiplier form for the stationary curve. Both forms annihilate the fixed tangent span by polarization. The subtracted part of $Q_0$ is a positive mixture of squared window integrals:
+\[
+ \int\rho(y-\bar y_\rho)^2
+ =\frac{1}{2\int\rho}\iint\rho(s)\rho(r)
+              \left(\int_s^r g\right)^2\,ds\,dr.
+\]
+Orient the arcs consistently; mean zero makes their squares insensitive to complementary arcs. At any $t>0$ with $Q_t$ nonnegative, its kernel functions are $C^1$ by polarization: the mixture term acts by integrating the continuous centered primitive multiplied by $\rho$, and the remaining terms have the same moving-integral regularity as before. The window argument of Lemma~\ref{nodes} works for each arc length in this mixture; strictness comes from the fixed $u$ term with $w>0$. The four-point argument for the primitive with an extra scalar direction shows that the kernel is precisely the tangent span. The positive multiplier and compact subtracted operator yield a positive gap on its orthogonal complement at any such $t$, including at 0 by the Rayleigh calculation. Hence the set of nonnegative parameters is both open relative to $[0,1]$ and closed, and it contains 0. At $t=1$, the stability argument now yields the claimed maximization and uniqueness. For a positive-curvature stationary curve of a higher-power objective, the same stationarity equation holds with $w=a|AT|^{p-2}>0$: it is the unique quadratic maximizer for this self-consistent weight, but not necessarily a nonlinear maximizer.
+
+\section{The CAT(0) estimate}
+Reshetnyak majorization \cite[Theorem 4.4]{akp} gives a convex plane disk $D$ and a short map $H$ sending its arc-length boundary $\beta$ to $\alpha$ at corresponding parameters; a doubly traced segment may occur. Hence $\Delta\ge0$. Write $\mathcal E_{ij}=|z_i-z_j|^2-d(Hz_i,Hz_j)^2\ge0$. If the plane segments $AC$ and $BD$ meet at convex weights $\alpha_i$ and $\beta_j$ respectively, then
+\begin{equation}\label{cross}
+\sum_{i=A,C;\,j=B,D}\alpha_i\beta_j\mathcal E_{ij}
+ \le \alpha_A\alpha_C\mathcal E_{AC}+\beta_B\beta_D\mathcal E_{BD}.
+\end{equation}
+Indeed in the plane the weighted cross-distance squares equal the sum of the two diagonal variances. CAT(0) convexity of squared distance, used twice, says the corresponding image cross squares minus diagonal variances are at least the squared distance between the two interpolated image points.
+
+Consider a sequence with $\Delta\to0$. After translations and subselection the planar comparison curves converge uniformly to a maximizer among relaxed plane curves, since their values converge to $M$. The existence argument and Theorem~\ref{a} give a unit-speed strictly convex limit with positive curvature; comparison disks on this subsequence are eventually nondegenerate, and orient them consistently. The planar $u$-chords are bounded below. For $E_r(s)=\mathcal E_{\beta(s),\beta(s+r)}$, the inequality $b^p-c^p\ge b^{p-2}(b^2-c^2)$ for $b\ge c\ge0$ gives $\int E_u\le C\Delta$. Each $E_r$ is uniformly Lipschitz by the length bound and the two unit-speed curves. Thus $\|E_u\|_\infty\le C\sqrt{\Delta}$.
+
+If $\|E_r\|_\infty\le K$ at a fixed $0<r\le L/2$, apply \eqref{cross} at successive parameters $s,s+\delta,s+r,s+r+\delta$ with $0<\delta<r$. For $\delta$ in a compact subinterval, strict convexity of the limit and uniform convergence bound all crossing weights below. We get loss at most $CK$ for the separations $\delta$ and $r+\delta$ (up to half the perimeter). Hence one reaches every fixed separation below $u$ first; if all separations in $(0,b)$ are reached, any $t<2b$ with $t\le L/2$ can be reached using a fixed $t/2<r<\min(t,b)$. The estimates persist over a small open neighborhood of each $t$, by varying $\delta$ in a compact subinterval. A finite covering therefore gives a common constant on separations bounded away from zero.
+
+For small $t>0$ use the cyclically ordered points at $s,s+t,s+r,s+t-r$ with $r=u/2$. Both diagonal separations are $r$. At $t=0$ the limiting two directions link a single boundary point with its two neighbors at separation $r$; they are uniformly transverse by strict convexity and compactness. The same transversality persists for this subsequence at all sufficiently small $t$. Solving the intersection equations and using $|\beta(s+t)-\beta(s)|\le t$ bounds the weights $\alpha_C,\beta_D$ by $Ct$. Thus \eqref{cross} bounds $E_t(s)$ by $Ct\sqrt{\Delta}$. The planar $t$-chord length is at least $ct$, with a uniform positive $c$: at every differentiable point the convex comparison tangent is close to the consistently oriented limit tangent at that parameter. Otherwise along a subsequence an outward supporting normal at parameters converging to $s$ limits to a different outward supporting normal of the smooth limit at $s$, which is impossible. Integrate these tangents over a short arc to obtain the claimed lower bound. Division of the squared loss by the sum of the image and planar lengths now gives a uniform $O(\sqrt\Delta)$ distance loss, even for small $t$.
+
+Extending the line through two interior points to the boundary and using the triangle inequality and both outer subsegment length bounds shows their loss is at most the boundary-endpoint loss. This proves the estimate with a subsequence-dependent constant along every sequence with $\Delta\to0$, hence with one uniform constant: otherwise apply the argument to a sequence with unbounded ratios. Deficits bounded below are handled by the diameter bound. If $\Delta=0$, the comparison curve itself is a planar maximizer, $\int E_u=0$ implies $E_u=0$ identically, and the same propagation proves exact preservation of the disk metric. The converse is immediate.
+
+The same propagation with \eqref{cross} integrated in $s$ gives, uniformly for $0<t\le L/2$, an $O(\Delta)$ bound on integrated boundary distance loss: the short-chord step contributes $O(t)$ times shifted diagonal squared losses, which compensates division by the chord length. At $p=2$ stability aligns $\beta$ to within $O(\sqrt\Delta)$ uniformly of the unique planar maximizer, by integrating the tangent difference and applying Cauchy--Schwarz. The estimate for $\alpha$ can then be compared directly with distances on that maximizer. Neither statement assumes nonlinear stability within the plane.
+
+\begin{thebibliography}{9}
+\bibitem{akp} S. Alexander, V. Kapovitch and A. Petrunin,
+\emph{An Invitation to Alexandrov Geometry: CAT(0) Spaces},
+arXiv:1701.03483, Lecture 4.
+\bibitem{ehl} P. Exner, E. M. Harrell and M. Loss,
+\emph{Inequalities for means of chords, with application to isoperimetric
+problems}, arXiv:math-ph/0508060.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

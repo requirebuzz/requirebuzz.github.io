@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{A Quantitative Deficit in the Brown--Erd\H{o}s--S\'os $(12,10)$ Problem}
+\author{requirebuzz}
+\date{}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $f(n)$ be the largest size of a triple system on $n$ vertices in which no ten triples span at most twelve vertices. We prove $f(n)\le 3n^2/16-\Omega(n^{7/4})$. A weighted decomposition into three-triple pieces and a count of three-step paths give the loss. The leading density $3/16$ is known by Camelo--Wang--Zhao. We include a packing argument for that coefficient for context. We also determine the finite extremum for the five-pair deficit up to an additive constant, prove a common-centre stability statement, and strictly improve the lower colouring coefficient for the requirement that every $K_{12}$ receive at least 57 colours. A matching bound for the ordinary deficit is not asserted.
+\end{abstract}
+
+\begin{theorem}
+There is an absolute $c>0$ such that, for all sufficiently large $n$,
+\[
+ f(n)\le \frac{3n^2}{16}-c n^{7/4},
+ \qquad \lim_{n\to\infty}\frac{f(n)}{n^2}=\frac{3}{16}.
+\]
+\end{theorem}
+
+A template is a simple triple system in which every set of $j\le9$ triples spans at least $j+2$ vertices and ten span at least thirteen. Call a nonempty set of triples tight if it spans exactly two more vertices than triples. Let $P_s$ be the set of pairs in supports of tight sets of at most $s$ triples. Write $p_s=|P_s|$, $e$ for the triple count, and $D_s=p_s-8e/3$. The shadow is $P_1$. A diamond is two triples meeting in a pair. Its tip is the pair of vertices omitted from its shadow. The basic unit is a piece
+\[
+ R(x;yz;a,b)=\{xab,ayz,byz\}
+\]
+on five distinct vertices, with centre $x$, endpoints $y,z$, and labels $a,b$. It has eight shadow pairs and omits its two gaps $xy,xz$.
+
+If one successively adds disjoint tight sets of triples, each meeting the preceding union in at least two vertices, their union spans at most two more vertices than triples. Up to nine triples each intersection must be exactly two, while a total of ten is forbidden. We abbreviate such an argument by the list of sizes of the added sets. A pair in the support of a tight $j$-set is said to have a $j$-witness.
+
+\section{A weighted decomposition}
+\begin{lemma}
+For a template, $D_5\ge0$. All but $O(D_5)$ triples can be grouped into pieces $R$ with disjoint shadows. The number of distinct gaps of these pieces is $O(D_5)$.
+\end{lemma}
+
+\begin{proof}
+Remove an inclusion-maximal family of edge-disjoint tight five-sets $Q$ obtainable by joining sizes $4,1$ or $3,2$. Their seven-vertex supports $X$ intersect pairwise in at most one vertex, by $5+5$. Let $H$ be the remainder. No such joining is possible in $H$. Put unit weight on each shadow pair of $H$.
+
+Join triples of $H$ that share a pair. A component has at most four triples, since any connected initial five would give $4+1$. Its shadow has size $2b+1$ for $b$ triples: a connected ordering adds one new vertex at each step, using an old shadow pair. Each added triple and its earlier neighbour give a distinct tip containing the new vertex. These tips remain outside the component shadow, since each later pair of old vertices is an old shadow pair. In components of size at least three each chosen tip has a three-witness as well as a two-witness.
+
+Use the following disjoint groups and additional weights.
+\begin{enumerate}
+\item In a four-triple component give weight $5/9$ to each of its three chosen tips. No external triple can cover any by $4+1$. In a three-triple component, give both chosen tips $1/2$ if neither is covered. Otherwise there is exactly one covering triple, it covers exactly one tip, and it is a singleton component: two covering triples would give $3+1+1$ with a tight $4+1$ decomposition, covering both tips meets the support in at least three points, and a covering triple in a nonsingleton component yields $3+2$. Group the unique cover with the component and give the remaining tip weight $2/3$. Call these extra charges type T.
+\item A singleton covering a two-triple component's tip forms a piece $R$ with it. The same singleton cannot cover two diamonds, by $3+2$, and two distinct singletons cannot cover the same tip, since the diamond plus the first cover would then lie in a nontrivial component only via an additional shadow overlap or, if both covers share just the tip, the covers themselves would be in a nonsingleton component. In either event they are not two singleton components. If the covering triple were in a component of size at least three, $3+2$ forbids it; a cover in a two-triple component is treated below. Leave leftover singletons alone.
+\item Join residual diamonds when their supports meet in a pair. A connected group has size $t\le4$ by the ten-triple exclusion. No tip is covered by a component of at least three triples or by a piece $R$, by $3+2$; singleton covers were dealt with above. For $t=1,2$, give one uncovered tip weight $t/3$ (type U). For $t=2$ the supports meet in exactly one pair, which is not in both shadows. If it is a common tip, use that tip; otherwise use the tip of the diamond whose shadow contains the common pair. The chosen tip has a two-witness, and for $t=2$ a four-witness.
+\item For a group of $t=3,4$ diamonds, choose two adjacent diamonds and give each of the four cross pairs between their two differences weight $t/12$ (type C). These pairs have a common four-witness, and also a six-witness and, if $t=4$, an eight-witness by extending in connected order. No triple in $H$ shadows such a pair: the witness itself does not shadow it and an outside triple gives $4+1$.
+\end{enumerate}
+
+The group weights pay $8/3$ per triple: the T totals are $9+5/3$, $7+1$ and $10+2/3$; a piece $R$ gives eight; a leftover singleton gives three; the other diamond groups give $5t+t/3$. Shadow contributions are disjoint because each shadow pair belongs to just one component, and covers used in T and $R$ were singleton components. Two T charges from different groups, or T and U, cannot coincide by $3+2$. Two U groups have disjoint support pairs of their individual diamonds. Two C groups cannot charge the same pair by $6+4$, which also excludes a C charge meeting a U charge of $2/3$. A C charge with $t=4$ cannot meet T or U by $8+2$. Thus every nonshadow pair has weight at most $11/12$ (and shadow pairs exactly one); all weighted pairs lie in $P_5$.
+
+Restore the five-sets. For a support $X$, let $W_X$ be its old weight. Making all its 21 pairs unit pairs leaves a balance of $23/3-W_X$ after paying $40/3$ for its five triples. The following bounds describe all possibilities.
+\begin{enumerate}
+\item If $X$ contains an $H$-shadow pair, at most four such pairs occur: any outside triple meets $X$ at most twice, and five distinct such triples would give $5+1+1+1+1+1$. C and two-diamond U charges on $X$ are excluded by $5+4+1$: their four-witness meets $X$ in exactly the charged pair, which is not in its shadow, so a covering triple for the $H$-shadow pair lies outside the witness. If T occurs, no other T or U group contributes by $5+3+2$. Otherwise at most one single-diamond U charge occurs by $5+1+2+2$; the shadow triple is disjoint from those witnesses since each meets $X$ only in its unshadowed tip. Hence $W_X\le4+5/3$.
+\item With no shadow pair but a T charge, no other T or U group charges $X$, by $5+3+2$. C charges avoid every tight internal four-set by $4+6$. On the support of any internal diamond there is at most one C pair: different groups would give $2+4+4$, and two from the same group would give intersection at least three with the common four-witness. If there is no internal tight four-set, the prescribed decomposition of $Q$ supplies two disjoint diamonds in triples (the tight three-set includes a diamond), meeting in exactly one vertex; two common vertices would give a tight four-set. Thus at most eleven C pairs occur in either case and $W_X\le5/3+11/3$.
+\item If there are no shadow or T pairs and $Q$ has an internal tight four-set, its fifteen pairs admit no C charge. The sum of the parameters $t$ of its U charges is at most two: otherwise choose witnesses of four or two triples from their disjoint groups to obtain six more triples meeting the accumulated support in at least two vertices each. Elsewhere in $X$ each pair has weight at most $2/3$. Hence $W_X\le 2/3+6(2/3)$.
+\item Otherwise use the two internal diamonds just described, calling their supports the two sides. On either side let $u$ be the sum of the parameters $t$ of its U charges. Then $u\le3$ by joining eight external triples to the internal diamond. If C occurs on that side then $u=0$ by $2+6+2$. Each side therefore costs at most $\max(1,u)/3$. The nine pairs outside both sides cost at most six. With zero, one or two sides having $u=3$, the resulting lower bounds on the block balance are $1/3,0,-1/3$, respectively.
+\end{enumerate}
+
+In the last case, for each side with $u=3$ let $A$ be its internal diamond. Three external diamonds from the contributing U groups are involved. There are at least two groups. Choose two of the groups, and in each choose a diamond $B$ whose tip is the charged pair. Mark, for each $B$, the four pairs between $V(A)\setminus V(B)$ and $V(B)\setminus V(A)$. All eight pairs are outside $X$ and distinct: the two chosen diamonds add disjoint new pairs of vertices to $Q$ by $5+2+2$. Each mark has four-, six- and eight-witnesses using $A$, its chosen $B$, and the other external diamonds in a connected order respecting the first member of each group. It also has seven- and nine-witnesses using $Q$, its chosen $B$, and the other chosen diamond. The initial four-witness does not shadow it, and an extension in the eight-witness adds only new vertices and one old pair already in the support of its parent diamond; this old pair cannot be the mark, because neither parent nor any chosen initial diamond contains the mark. Thus it is not shadowed inside the group. Other groups would give $9+1$, $8+2$ or $6+4$ for a shadow, T or U, or C charge, respectively. The U groups of the side charge only on the side, not on its marks. The marks consequently have zero old weight. Marks from distinct sides are distinct by $4+6$, using only the internal diamond and external groups of each side; these sets of triples are disjoint even if the sides belong to the same $Q$.
+
+A mark in another block avoids all its internal diamonds and tight four-sets by $8+2$ and $6+4$. At most nine marks enter any block. For each mark transfer $1/12$ to its originating block from the receiving block, or from its unused pair if outside the blocks. Outside, each such pair lies in $P_5$ by its four-witness. In the first three cases $W_X\le17/3$ and all transfers still leave at least $1/3$. In the last case, every incoming mark lowers the bound on old weight by $2/3$ (it is a zero-weight pair outside both sides), and every side with $u=3$ earns $8/12$. The block balance after transfers is again at least $1/3$.
+
+The accounting proves $|Q|\le3D_5$. Outside the blocks an additional positively weighted pair retains at least $1/12$ unused, because such a pair is not a mark. There are therefore at most $12D_5$ of them, and at most $21|Q|$ inside the blocks. Each is charged by at most two groups, with at most eight triples each. Leftover singletons yield surplus $1/3$ apiece. Thus all but $O(D_5)$ triples belong to pieces $R$.
+
+Let $g$ count those pieces. Their shadows are disjoint, and $p_5-8g=O(D_5)$, so only $O(D_5)$ distinct gaps are outside the shadow of $H$. Indeed every gap lies in $P_5$ by its three-witness. Both gaps of a piece cannot be shadowed in $H$: one covering triple for both would intersect its support in three points, and two would give the prohibited $4+1$ within $H$. If $f$ covers one gap, at most two pieces can have the opposite gap. Otherwise three such pieces and $f$ give $3+3+3+1$, adding $f$ after its original piece. The triple $f$ cannot belong to another of these pieces, as that piece would meet the first in at least three vertices (supports of edge-disjoint tight three-sets cannot meet in three). Thus each unshadowed gap is opposite at most two covered gaps. This proves the lemma.
+\end{proof}
+
+\section{The nine-pair deficit}
+For each centre $x$ form a graph $L_x$ with one endpoint edge $yz$ per piece centred at $x$. All endpoint edges are distinct across centres by disjointness of shadows. Every $L_x$ is triangle-free: a triangle gives nine triples on at most ten vertices. A four-cycle gives ten triples on at most twelve vertices by taking three full pieces on a path and a triple on the closing edge. Thus all these graphs have girth at least five.
+
+Let $\ell$ be the number of distinct gaps. The original sum of the nonisolated orders of these graphs is at most $2\ell$, as each vertex in $L_x$ uses a gap with endpoint $x$. Let $Z=P_9\setminus\bigcup_RP_1(R)$. The lemma gives $|Z|=p_9-8g=O(D_9)$ and $\ell=O(D_9)$. We may assume $g\ge e/6$ and $s=g/(4\ell)\ge4$, since failure of either implies a linear bound on $D_9$ (the empty case is trivial). Delete vertices of degree less than $s$ successively from all these graphs; at most $g/2$ edges are lost. There are therefore $\Omega(\sqrt g)$ distinct surviving endpoints, using the global distinctness of the edges.
+
+For each surviving vertex $z$, fix a surviving graph containing it. There are at least $s(s-1)^2$ nonbacktracking length-three paths from $z$. They are simple by triangle-freeness. For a fixed oriented last edge there is at most one such path, because two different length-two routes to its tail make a four-cycle. Three pieces along a path form a tight nine-set by successive overlaps of two vertices. For each of its two final labels, the pair joining that label to $z$ is unshadowed inside the nine-set: the final piece adds its labels as new vertices and does not contain $z$. An outside triple shadowing this pair gives a forbidden ten-set. Hence both pairs belong to $Z$. The labels on different endpoint edges in this same graph are distinct, because their centre-label pairs belong to disjoint shadows. The same unoriented last edge is counted at most twice. Consequently every such $z$ has degree in $Z$ at least $s(s-1)^2$, and
+\[
+ D_9=\Omega\bigl(\sqrt g\,(g/\ell)^3\bigr),\qquad
+ D_9=\Omega(e^{7/8}).
+\]
+In particular $p_9\le\binom n2$ gives the desired upper bound for templates, using either $e\ge n^2/10$ or the stronger trivial bound $e<n^2/10$.
+
+\section{All systems and the leading coefficient}
+If a system satisfying only the ten-triple exclusion is not a template, choose the largest $j\le9$ with $j$ triples spanning $b\le j+1$ vertices, on a set $X$. Necessarily $4\le b\le10$. Every outside triple meets $X$ at most once by maximality or the exclusion. Project the triples meeting $X$ once to pairs outside $X$. A connected set of $10-j$ projected edges would add at most $11-j$ vertices to $X$, impossible. A cycle of smaller size (including two parallel edges) adds at most as many vertices as triples, contradicting maximality of $j$. Hence the projected graph is a forest. Deleting $X$ costs at most $9+n-b$ triples. For $F(n)=3n^2/16-cn^{7/4}$ with a sufficiently small fixed $c>0$, the mean value theorem gives $F(n)-F(n-b)>9+n-b$ for all sufficiently large $n$ and $4\le b\le10$. Induction, with an additive constant for bounded $n$, transfers the template bound to $f(n)$.
+
+For the leading lower bound, take a graph $L$ of girth at least five with $m$ edges and $s$ nonisolated vertices. For each edge use one piece with fresh labels and a new centre shared by all pieces. For a set of at most ten triples, let $L'$ be the graph of pieces contributing at least one tail triple $ayz$ or $byz$, and let $a,b$ count full pieces and central-only pieces, respectively. The number of vertices minus triples is
+\[
+ \mathbf 1_{\{\text{centre used}\}}+v(L')-a+b.
+\]
+Without the centre, equality to two forces just one endpoint edge. With the centre and $L'$ nonempty, a difference at most two would require $v(L')\le a+1\le4$. The resulting forest forces equality and all contributing pieces to be full and form one tree. If $L'$ is empty, only a single central triple is tight. Thus there is no tight ten-set, and tight sets of size at most five lie in single pieces. The shadow has $8m$ pairs and the extra $P_5$ pairs are the $s$ gaps to endpoints. The supporting graph $P_5$ contains all pairs on the support of every set of $j\le5$ triples spanning at most $j+2$ vertices. Apply Glock et al.\ \cite{glock}, Theorem 3.1, with uniformity $3$, shadow order $2$ and exclusion parameter $10$. For each fixed template this gives
+\[
+ \liminf_{n\to\infty} n^{-2}f(n)\ge\frac{3m}{2(8m+s)}.
+\]
+The incidence graphs of points and lines of finite projective planes have no cycles of length three or four and $s=O(m^{2/3})$. Letting $m$ increase proves the limit.
+
+Camelo--Wang--Zhao \cite[Theorem 1.1]{cwz} established the leading density $3/16$ for every even $k\ge8$ not divisible by three, including $k=10$. The leading coefficient is therefore not a new result of this note. The quantitative shortfall here is one-sided. The use of three-edge pieces and supported pair counts is related to Wu--Peng's corresponding analysis of the different $(10,8)$ problem \cite{wu}. General existence of the Brown--Erd\H{o}s--S\'os quadratic limit was proved by Delcourt and Postle \cite{dp}; it does not give the present finite deficit.
+
+\section{The five-pair extremum and additive stability}
+Write \(E(d)=\operatorname{ex}(d,\{C_3,C_4\})\). For integers \(d\ge0\), define \(M(d)\) as the supremum of \(e\) among templates of arbitrary order with \(D_5\le d\), including the empty system.
+\begin{theorem}
+There is an absolute constant \(C\) such that \(3E(d)\le M(d)\le3E(d)+C\). For every fixed \(A\), a template with \(D_5\le d\) and \(e\ge3E(d)-A\) has all but \(O_A(1)\) of its triples in pieces with one common centre and a triangle- and quadrangle-free endpoint graph. For \(e=3m+r\), \(0\le r<3\), the minimum of \(p_5\) is \(8e/3+h(m)+O(1)\), where \(h(m)=\min\{d:E(d)\ge m\}\).
+\end{theorem}
+
+Call a gap frequent if it occurs in at least three pieces. Assign each frequent gap an object, the gap itself with capacity one if it lies outside the pair sets of the removed seven-vertex blocks, or its unique block with capacity four. Count each object once; write \(K\) for total capacity and \(L=D_5-K\).
+\begin{lemma}
+We have \(L\ge |Q|/6\). Retaining only pieces with two frequent gaps discards all but \(O(L)\) of the exceptional triples, in the sense that at most \(O(L)\) triples do not belong to the retained pieces. In each retained endpoint graph \(L_x\), assign a vertex \(y\) to the object of \(xy\). An object occurs at most 42 times over all centres and at most its capacity per centre, and two centres share at most one object.
+\end{lemma}
+\begin{proof}
+A frequent gap is outside the full shadow by \(3+3+3+1\) (the covering triple is outside the three pieces, whose shadows avoid the gap). It has no T or U charge: in the remainder a piece and a two-witness would give \(3+2\). It has no C charge or mark: take two pieces and the four-witness, whose triples are disjoint from pieces, to obtain \(3+3+4\). Thus the capacity-one objects are fully unused in the decomposition account.
+
+A block containing a frequent gap has no T or U charge: first join one piece covering the gap in its support, then the contributing two-witness; this gives \(5+3+2\). At most one \(H\)-shadow pair can lie in the block, since a piece avoiding two distinct covering triples exists among the three choices and gives \(5+3+1+1\). A shadow pair rules out C charges by the first block case in the decomposition, so then \(W_X\le1\). If there is no shadow pair and the block contains a tight internal four-set, its fifteen pairs admit neither C charges nor marks, so at most \(6-r'\) pairs are charged when \(r'\) marks enter. Otherwise each internal diamond has at most one C charge, of weight at most \(1/4\), by \(2+8\); marks avoid these diamonds. Hence \(W_X\le 1/2+(9-r')/3\) in the latter case. In all cases the block balance \(23/3-W_X-r'/12\) is at least \(4+1/6\). These blocks require no transfers of their own. Other blocks retain at least \(1/3\) each. Removing all indicated capacities proves the claimed bound on \(L\).
+
+Additional positive charge outside blocks avoids all unit objects, so the same charge accounting as above bounds the triples outside the original pieces by \(O(L)\). An infrequent gap outside both the blocks and the shadow of \(H\) has no T or U charge by \(3+2\); it retains at least \(1-1/3-1/12>1/2\), even with marks. There are at most \(21|Q|\) distinct gaps within blocks. Each gap in the \(H\)-shadow can be charged to its opposite gap in the same piece, which is unshadowed and infrequent, with at most two such opposite choices per uncovered gap by \(3+3+3+1\). Thus the infrequent gaps number \(O(L)\), each joining at most two pieces. The retained claim follows.
+
+A block contains at most 42 ordered pairs and, for a given centre \(x\) in the block, a block triple through \(x\) excludes two of its six potential neighbors since frequent pairs are unshadowed. If two centres share a block, both are in its support, and no second block can contain their pair. If two centres share a capacity-one object, it is their pair itself, which cannot lie in a block. This proves all multiplicity bounds.
+\end{proof}
+
+Two disjoint girth-at-least-five graphs of orders \(s\ge t\) can be joined by a matching of order \(c t-O(1)\), for an absolute \(c>0\), preserving that girth. Take a uniformly random size-\(k\) matching, \(k=\lfloor\delta t\rfloor\). It creates no triangle; a new four-cycle has one old edge in each graph and two matching edges. Its expected number is at most
+\[
+ E(s)E(t)\frac{2k(k-1)}{s(s-1)t(t-1)}=O(\delta^2 t),
+\]
+since \(E(s)=O(s^{3/2})\) and \(t\le s\). The upper bound is immediate by counting common-neighbor triples in a \(C_4\)-free graph; incidence graphs of projective planes of powers-of-two orders give \(E(s)\gg s^{3/2}\) for all sufficiently large \(s\) by padding with isolates. Choose \(\delta\) small and delete one matching edge per new four-cycle.
+
+Select centres greedily among qualifying ones of largest retained graph order \(s_x\), removing all its objects when selected. Write \(B_i\) for the capacity left after \(i\) selections, and split \(s_x=a_x+b_x\) into fresh and removed vertices, so \(b_x\le4i\). Qualify by \(s_x>\max(8i,\epsilon B_i)\), for a sufficiently small fixed \(\epsilon\). Each removal consumes at least \(a_x\ge s_x/2\) units of capacity, so \(B_{i+1}\le(1-\epsilon/2)B_i\). Let \(r\) be the number selected, \(B=B_r\), and \(t\) the second selected order (zero if \(r<2\)). For \(r\ge2\), \(B_1<t/\epsilon\), and the first selected graph is at least as large as the second (initially the criterion is only a lower bound on size). Thus \(r=O_\epsilon(\log(2+t))\), and summing \(a_x+b_x\) gives selected total order at most \(K-B+2r(r-1)\).
+
+In unselected graphs \(s_x\le\max(8r,\epsilon B)\), \(\sum a_x\le42B\) and \(b_x\le4r\). The total fresh--fresh edges are at most \(C\sqrt{\epsilon}B^{3/2}+O(\sqrt r B)\), by \(\sum E(a_x)\), and the mixed edges are \(O(rB)\). A removed--removed edge whose two objects have capacity one must join two former centres: each gap could only be removed by its other endpoint. By global endpoint edge distinctness there are at most \(\binom r2\) such edges. Removed vertices assigned to blocks occur at most \(42|Q|=O(L)\) times and have at most \(4r\) removed neighbors apiece. Put \(U=B+L\). Adding the exceptional triples with weight \(1/3\), the unselected count is at most
+\[
+ C\sqrt{\epsilon}U^{3/2}+O((r+1)U+r^2)
+ \le E(\lfloor U\rfloor)-c_1 U^{3/2}+O((r+1)^3).
+\]
+Indeed fix \(\epsilon\) using the projective-plane lower bound, then absorb the linear term into a fixed positive fraction of \(U^{3/2}\) plus \(O((r+1)^3)\).
+
+Take the disjoint union of the selected graphs and an extremal graph of order \(\lfloor U\rfloor\), of total order at most \(\lfloor D_5\rfloor+2r(r-1)\). For \(r\ge2\) join the first two by the matching above. For large \(t\), delete at most \(2r(r-1)\) vertices from the second graph to reach the required order, choosing vertices of minimum internal degree successively, for a cost \(O(r^2\sqrt t)\) edges (each vertex also has at most one matching edge). There are enough vertices since \(r=O(\log(2+t))\). For bounded \(t\) remove needed vertices from the later graphs at bounded cost, since the union of the first and the added extremal graph alone fits inside \(\lfloor D_5\rfloor\), and all later orders are bounded by \(B_1+4r=O_\epsilon(1)\). The gain \(ct\) dominates all deletion and \(O((r+1)^3)\) errors for large \(t\); for \(r<2\) no deletion is needed. Therefore
+\[
+ E(\lfloor D_5\rfloor)\ge e/3+c_2(t+U^{3/2})-O(1)
+\]
+with absolute \(c_2>0\). This gives the upper bound for \(M(d)\) and, within additive \(A\) of \(3E(d)\), bounds \(t,U,r\); the unselected graph estimate and the order bound on later chosen graphs give the one-centre assertion. The construction in the preceding section gives \(M(d)\ge3E(d)\). For \(3m+r\) choose a graph with \(m\) edges on \(h(m)\) vertices and append \(r\) disjoint singleton triples to its template, giving \(D_5\le h(m)+r/3\). Conversely \(m\le E(\lfloor D_5\rfloor)+O(1)\), so appending boundedly many disjoint graph edges gives \(h(m)\le D_5+O(1)\). Neither the extremal graph leading constant nor a matching order for the ordinary \(f(n)\) deficit is assumed or established.
+
+\section{A strict lower bound at the linear colouring threshold}
+Let \(c(n)\) be the fewest colours in an edge colouring of \(K_n\) in which every \(K_{12}\) has at least 57 colours.
+\begin{theorem}
+\(\displaystyle \liminf_{n\to\infty}\frac{c(n)}n
+ \ge\frac{13}{16}+\frac{9}{216912}
+ >\frac{13}{16}+\frac1{25000}.\)
+\end{theorem}
+Call a piece good if at least one of its gaps is frequent, and let \(a\) count the good pieces. With \(D=D_5\) we have \(e\le3a+813D\). For the constants, \(q=|Q|\le3D\); extra charges outside blocks total at most \(11D\), since each positive charge has weight at most eleven times its unused capacity. Extra charges within blocks total at most \(8q\) by the block bounds. Each T, U or C group contains at most six times as many triples as its extra weight. Leftover singletons number at most \(3D\). Hence at most \(5q+6(11D+8q)+3D\le228D\) triples lie outside the pieces. Outside blocks, infrequent gaps outside the \(H\)-shadow retain more than \(1/2\) of their pair capacity, as above; inside blocks they number at most \(21q\). Shadowed gaps map to unshadowed infrequent ones with multiplicity at most two, so there are at most \(3(21q+2D)\le195D\) distinct infrequent gaps. Each occurs in at most two pieces, so at most \(195D\) pieces have both gaps infrequent. This proves the estimate.
+
+A repetition is an edge beyond the number of colours in an edge set. At most nine occur on any at most twelve vertices. Every connected monochromatic component has at most ten edges, by taking eleven connected edges otherwise. Only \(O(n)\) edges lie in monochromatic components containing a cycle: at a vertex, tally \(t-1\) repetitions from such a component with \(t\) edges on at most \(t-1\) further vertices. If the tally reaches ten, in the last component use only \(u+1\) connected edges through the vertex if \(u\) repetitions are still needed. This uses at most twelve vertices (at most one extra beyond the full-component costs and the common vertex), a contradiction. Thus at most nine cyclic monochromatic components pass through each vertex.
+
+In each remaining tree component, choose a spanning tree of its line graph and record a vertex triple for each of its adjacencies \cite{bcd}. Each triple records two incident edges of that colour. Two adjacencies cannot produce the same triple: their pairs would share an edge and create a monochromatic triangle. Any set of \(j\) recorded triples forces at least \(j\) repetitions, since the adjacency equalities are a forest. Thus the ten-triple condition holds. A tree of \(t\) edges contributes \(t-1=2t-(t+1)\) triples and total tree orders are at most \(nc\). The resulting system has at least \(n(n-1)-nc-O(n)\) triples. Delete deficient sets as in the all-systems section until a template on \(m\) vertices remains. A step deleting \(b\ge4\) vertices from order \(N\) costs at most \(9+N-b\le9+(N^2-(N-b)^2)/8\). Therefore
+\[
+ n^2-nc-(n^2-m^2)/8-O(n)\le e\le3m^2/16-3D/8.
+\]
+
+Each good piece forces at least three repetitions on its eight shadow pairs. Four or more would give ten repetitions together with two additional pieces sharing its frequent gap, on at most eleven vertices. Hence each good piece uses exactly five colours on its shadow. Two good pieces meeting in a vertex cannot share a colour: they would force at least seven repetitions together on their disjoint shadows, and a third piece sharing the first frequent gap adds at least three repetitions on at most three new vertices, for a total of at most twelve vertices. Thus products of the five vertices and the five colours of good pieces are mutually disjoint, and \(25a\le nc\). With \(z=c/n,\ x=1-m^2/n^2,\ \eta=z-13/16\) the estimates give
+\[
+\begin{aligned}
+ x/16+3D/(8n^2)&\le\eta+O(1/n),\\
+ 9/100&\le(28/25)\eta+x/8+813D/n^2+O(1/n).
+\end{aligned}
+\]
+Since \(2168\cdot3/8=813\) and \(2168/16\ge1/8\), eliminating \(x,D\) proves the bound. The optimal colouring coefficient remains undetermined.
+
+
+\begin{thebibliography}{9}
+\bibitem{dp} M. Delcourt and L. Postle, \emph{The limit in the $(k+2,k)$-problem of Brown, Erd\H{o}s and S\'os exists for all $k\ge2$}, Proc. Amer. Math. Soc. 152 (2024), 1881--1891.
+\bibitem{glock} S. Glock, F. Joos, J. Kim, M. K\"uhn, L. Lichev and O. Pikhurko, \emph{On the $(6,4)$-problem of Brown, Erd\H{o}s and S\'os}, Proc. Amer. Math. Soc. Ser. B 11 (2024), arXiv:2209.14177v2.
+\bibitem{bcd} P. Bennett, R. Cushman and A. Dudek, \emph{Generalized Ramsey numbers at the linear and quadratic thresholds}, Electron. J. Combin. 32 (2025), P1.16, arXiv:2309.00182.
+\bibitem{wu} P. Wu and Q. Peng, \emph{The $(10,8)$-problem of Brown, Erd\H{o}s and S\'os}, Hexagon 2612.07701v1 (2026).
+\bibitem{cwz} C. Camelo, Y. Wang and X. Zhao, \href{https://arxiv.org/abs/2612.44353v1}{arXiv:2612.44353v1}, Theorem~1.1 (2026).
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

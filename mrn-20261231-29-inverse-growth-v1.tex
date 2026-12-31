@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\CN}{\mathsf C}
+\newcommand{\Log}{\mathcal L}
+\title{Sharp Growth of Inverse Semigroups and Crank--Nicolson Powers}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a Hilbert-space semigroup satisfying $\|T(s)\|\le Me^{-\omega s}$, the optimal growth exponent of the inverse semigroup is $(2/\pi)\arccos(1/M)$ on the double-logarithmic scale when $\omega>0$. We obtain the same exponent for equal-step Crank--Nicolson powers, and construct a single semigroup, for each fixed $M$, attaining both bounds up to constants at all times.
+\end{abstract}
+
+Put $\Log(v)=\log\log(e^e+v)$ and $\alpha=(2/\pi)\arccos(1/M)$. We use the sign convention $A$ generates $T$ and write $\CN_h(A)=(I+hA/2)(I-hA/2)^{-1}$.
+\begin{theorem}
+Suppose $T$ is a strongly continuous semigroup on a complex Hilbert space, $\|T(s)\|\le Me^{-\omega s}$, where $M\ge1$ and $\omega\ge0$. If $\omega>0$ then
+\[
+ \|e^{tA^{-1}}\|\le C_M\Log(t/\omega)^\alpha.
+\]
+For any $\omega\ge0$, $h>0$ and integer $m\ge1$,
+\[
+ \|\CN_h(A)^m\|\le C_M\Log(m/(1+\omega h))^\alpha .
+\]
+For every $M$ there is one example with $\omega=1$ attaining the two corresponding lower bounds with a positive constant $c_M$ for all $t\ge0$ and all $m,h$.
+\end{theorem}
+The inverse result answers Lorist--Meyries--Veraar's Problem 1.3 \cite{lmv}, retaining the dependence on the given semigroup constant. Their examples use conditional bases and lacunary eigenvalues, but the power supplied there is tied to a different bound on the semigroup norm. The Crank--Nicolson assertion is for a fixed step in each power and concerns growth rather than approximation error; compare the logarithmic equal-step bounds for rational approximation in \cite{gt}. For $M=1$, dissipativity and its resolvent estimate give contractions in both assertions, and the diagonal generator with entries $-j$ attains norm one in the supremum. We henceforth take $M>1$.
+
+\section{A composition estimate}
+Set $\gamma=(1-\alpha)/2$ and $\kappa=\sqrt{1-M^{-2}}=\cos(\pi\gamma)$. Suppose $L_j$ ($1\le j\le N$) are uniformly bounded and for each cut $l$ there is an operator $P_l$ of norm at most $M$ such that
+\[
+ \max_j\|(P_l-\mathbf 1_{j\le l}I)L_j\|\le e_l,\qquad\sum_l e_l=O(1).
+\]
+Then the row operator $(L_j)_j$ has norm $O_M(N^{\alpha/2})$, with the implied constant also depending on the two assumed uniform bounds. To prove this take $\sum_j\|x_j\|^2=1$ and set $F(z)=\sum_jz^jL_jx_j$, $w=\|F\|^2$ on the circle. For $0<r<1$ use $p(z)=(1-rz)^{-\gamma}$ and $q(z)=\bar z\overline{p(z)}$. The coefficients $a_l,b_l$ of degree $l$ in $pF,qF$ respectively contain only $j\le l,j>l$. Their norms, and the error factors in $P_la_l=a_l+O(e_l)$ and $P_lb_l=O(e_l)$, are uniformly bounded by Cauchy--Schwarz and $\|p\|_2=O_M(1)$. Write $a=\|a_l\|$, $b=\|b_l\|$. Applying $P_l$ to $ba_l-\kappa ab_l$ gives a squared norm at least $(ab-O(e_l)(a+b))_+^2$. Comparing it to $M^2$ times the original squared norm and using $1-M^{-2}=\kappa^2$ gives
+\[
+ \operatorname{Re}\langle a_l,b_l\rangle\le \kappa ab+O_M(e_l).
+\]
+If $ab=0$, or the cut is outside the range, there is nothing to show. Parseval and $2ab\le a^2+b^2$ now give
+\[
+ \int (\operatorname{Re}(zp^2)-\kappa|p|^2)w\le O_M(1).
+\]
+For $z=e^{i\theta}$ the weight in parentheses is bounded below by $-|\theta||p|^2\ge-O_M(1)$ using $|\arg(1-rz)|\le\pi/2$. Taking $r=1-1/N$ (the bounded $N=1$ case is immediate), it is at least $c_M N^{2\gamma}$ for $|\theta|\le c'_M/N$. Since $\int w=O(1)$, the mass on this arc is $O_M(N^{-2\gamma})$. Rotate the polynomial so that its maximum norm occurs at $1$; the same estimate holds for the rotated coefficient vectors. Bernstein's inequality applied to a supporting linear functional there keeps at least half the maximum on an arc of length comparable to $1/N$. This proves the row estimate. For commuting operators the adjoints satisfy the same hypotheses, giving the column estimate. In particular, if commuting and uniformly bounded $W_j$ satisfy $\sum\|W_j-L_jW_jL_j\|=O(1)$, their sum is $O_M((1+N)^\alpha)$ by inserting the diagonal operator with entries $W_j$ between the row and column.
+
+\section{Transfer and dyadic groups}
+For a semigroup $S$ with $\|S(s)\|\le Me^{-\sigma s}$, use $\Phi(f)=\int_0^\infty f(s)S(s)\,ds$ and its measure version, with convolution corresponding to multiplication for positive-time supports. Fourier transforms use $e^{-is\xi}$. If $f$ is supported on $[aD,bD]$ for fixed $0<a<b$, then
+\begin{equation}
+ \|\Phi(f)\|\le C_{a,b}M^2e^{-\sigma aD/2}\|\widehat f\|_\infty.
+ \label{trans}
+\end{equation}
+Average $S(u+v)=S(v)S(u)$ over $0\le u\le aD/2$ with $v=s-u$. Pair against two unit vectors. The kernel $f(u+v)$ is bounded on $L^2$ by $\|\widehat f\|_\infty$ via reflection and Plancherel; the two semigroup trajectories restricted to their intervals have $L^2$ norms $O(M\sqrt D)$ and $O(M e^{-\sigma aD/2}\sqrt D)$. Divide by the averaging length.
+
+For the inverse case rescale to $\omega=1$, use $S=T,\sigma=1,X=t\ge1$, and take symbol $b(\xi)=e^{iX/\xi}$. The case $t<1$ follows from $\|A^{-1}\|\le M$. For Crank--Nicolson use $S(s)=T(hs/2)$, $\sigma=\omega h/2$, $X=m$ and $b(\xi)=((1-i\xi)/(1+i\xi))^m$. The desired operators are $b_\infty I+\Phi((b-b_\infty)^\vee)$, where $b_\infty=1,(-1)^m$, respectively. For the inverse symbol first replace $b$ by $\exp(-t/(\varepsilon+i\xi))$. The Laplace representation of its power series yields $\exp(-t(\varepsilon I-A)^{-1})-I$ for the nonconstant part. As $\varepsilon\downarrow0$ the symbols minus one are dominated by $\min(2,t/|\xi|)$, hence converge in $L^2$; $\Phi$ is continuous on $L^2$ in the exponentially stable normalization. The rational symbol is the transform of the $m$-fold convolution of $-\delta_0+2e^{-s}\mathbf1_{s>0}ds$.
+
+Take a smooth even cutoff $\chi=1$ on $[-1,1]$ supported on $[-2,2]$, and $\varphi_R(\xi)=\chi(\xi/R)-\chi(2\xi/R)$ for dyadic $R$. For $R>X$, the inverse transforms of $\varphi_R(b-b_\infty)$ have $L^1$ norm $O(X/R)$ by rescaling and differentiating up to order two. For $R\le X$ the constant contributions telescope to a bounded single cutoff. In the rational case the pieces with $R\le1$ may be grouped as $\chi b$. The phase derivative of its inverse transform is $s-2m/(1+\xi^2)$, giving an $L^1$-bounded tail outside $[m/4,3m]$ by repeated integration by parts; apply \eqref{trans} inside this interval after using that the tail has bounded $L^1$ norm and $\chi b$ is bounded. The inverse expansion at low frequencies is interpreted initially in $L^2$.
+
+For a remaining band write $\lambda=X/R$, $\tau=X/R^2$, $h_R=(\varphi_R b)^\vee$ and $h_R^0=\mathbf1_{[\tau/8,16\tau]}h_R$. In the variable $\eta=\xi/R$, the phase derivative is $Rs-\lambda/\eta^2$ or $Rs-2\lambda/(\eta^2+R^{-2})$. On the support $1/2\le|\eta|\le2$, outside the retained time interval its magnitude is bounded below by a fixed multiple of $\lambda+R|s|$; higher derivatives are $O_j(\lambda)$. Thus
+\[
+ |h_R(s)|\le C_J R(\lambda+R|s|)^{-J}
+ \quad (s\notin[\tau/8,16\tau]).
+\]
+In particular $\|h_R-h_R^0\|_1=O(\lambda^{-2})$ and all truncation errors sum to $O(1)$. By \eqref{trans}, the bands with $\sigma\tau>1$ contribute $O_M(1)$ in total (their time scales grow geometrically); we also discard the bounded number with $\lambda<2$.
+
+Group the other bands by $2^j\le\log_2(X/R)<2^{j+1}$, and write $W_j=\sum_R\Phi(h_R^0)$ over one such group. If $a,b$ are the smallest and largest band parameters, $b^2\le Xa$. Put $\Delta=X/(128b^2)$, so $\tau\ge128\Delta$ and $a\Delta\ge1/128$. Take a smooth real even $\psi$ supported on $1/4\le|\xi|\le4$ that equals one on $1/2\le|\xi|\le2$, and let $k_R=(\psi(\cdot/R))^\vee$. For $\Delta\le u\le2\Delta$, set
+\[
+ K_{R,u}(s)=\mathbf1_{[0,3\Delta]}(s)k_R(s-u),
+ \qquad G_{R,u}(s)=h_R^0(s+2u).
+\]
+Their convolution in the order $K,G,K$ has the same symbol as $\varphi_R b$ before tails are removed, as the phases of the shifts cancel. The errors in supremum norm on the transforms are $O((R\Delta)^{-2}+\lambda^{-2})$ by the discarded $L^1$ tails. The difference from $h_R^0$ is supported in $[\tau/16,17\tau]$. Thus \eqref{trans} bounds the transferred difference by $C_M((R\Delta)^{-2}+\lambda^{-2})$, summably within the group, and bounds $\Phi(G_{R,u})$ uniformly. Finally, as a function of $u$, $\Phi(K_{R,u})x$ is a convolution of the restricted trajectory $\mathbf1_{[0,3\Delta]}S(s)x$ with $k_R$. Bounded frequency overlap and Plancherel give
+\[
+ \int_{\Delta}^{2\Delta}\sum_R\|\Phi(K_{R,u})x\|^2\,du
+ \le C M^2\Delta\|x\|^2,
+\]
+and the same for the adjoints. Average the transferred products over $u$ and use Cauchy--Schwarz on the two outer factors. This proves $\|W_j\|\le C_M$ independently of the number of bands in the group.
+
+\section{Separation of the groups}
+Let $\rho\ge0$ be smooth on $[1,2]$ with integral one and put $P(d)=\Phi(d\rho(d\,\cdot))$. It has norm at most $M$. Write $s_j=2^j$, $A_j=X2^{-3s_j/4}$, $B_j=X2^{-5s_j/2}$ and $L_j=P(A_j)-P(B_j)$. For a band $R$ in the $j$th group, multiplying its symbol (up to an $O(\lambda^{-2})$ error) by $1-\widehat\rho(\xi/A_j)$ or by $\widehat\rho(\xi/B_j)$ gives bounds $O(R/A_j+\lambda^{-2})$ and $O((B_j/R)^2+\lambda^{-2})$. The convolution time supports are comparable to $\tau$ in the first case and $\tau+B_j^{-1}$ in the second; in each case the support stays a fixed relative distance from zero. Thus \eqref{trans} applies. Geometric summation gives
+\[
+ \sum_j\|W_j-L_jW_jL_j\|=O_M(1).
+\]
+For instance the sums of $R/A_j$ and $(B_j/R)^2$ over one group are $O(2^{-s_j/4})$. All these operators commute.
+
+Separate the groups by $j\bmod3$, and order each family from low frequency to high. If a cut separates index $j$ on its high-frequency side from indices at least $j+3$ on its low-frequency side, use $P(X2^{-4s_j})$. For $d\ge D$, the inequality $\|P(D)P(d)-P(D)\|\le C M D/d$ follows by averaging translates of the $L^1$ kernel at scale $1/D$. Hence the cut annihilates $L_k$ for $k\le j$ up to $C_M2^{-3s_j/2}$, and acts as identity on $L_k$ for $k\ge j+3$ up to $C_M2^{-2s_j}$. These errors are summable. The composition estimate gives $O_M((1+N)^\alpha)$ for $N$ groups. In the inverse case $\lambda^2=X\tau\le X$; in the rational case $\lambda\le X/2$ and, if $\sigma>0$, $\lambda^2\le X/\sigma$. Thus $1+N=O(\Log(t))$ or $O(\Log(m/(1+\omega h)))$, respectively, treating $\omega h\le1$ and $\omega h>1$ separately. This proves both upper bounds.
+
+\section{An endpoint example}
+Set $c=1/M=\cos(\pi\alpha/2)$ and $\kappa=\sin(\pi\alpha/2)$. Choose $0<\delta<1-\alpha$, put $w(\theta)=|\sin\theta|^\delta$, and use the analytic function
+\[
+ q(z)=\left(\frac{1-z}{1+z}\right)^{\alpha/2}
+       \exp\bigl(\beta((1+z)^\delta-(1-z)^\delta)\bigr)
+\]
+with principal branches and a small fixed $\beta>0$. Both $q,1/q$ are in $H^2$, and $(1+|q|^2+|q|^{-2})/w$ is integrable on the circle because $\alpha+\delta<1$. On $0<\theta<\pi$, the imaginary part of the exponent is
+\[
+ \beta(2\cos(\theta/2))^\delta\sin(\delta\theta/2)
+ +\beta(2\sin(\theta/2))^\delta\sin(\delta(\pi-\theta)/2),
+\]
+comparable to $\beta w$ and positive, with opposite sign on the lower semicircle. Since the first factor has argument $-\operatorname{sgn}(\sin\theta)\pi\alpha/4$, it follows that $\cos(2\arg q)\ge c+c_1w$.
+
+Take an integer $r$ to be fixed large, $v=(1,\dots,1)/\sqrt r$, and $P$ the orthogonal projection onto $v$. For polynomials of degree below $n$ valued in $\C^r$ use the Hilbert norm $\|f\|_W=\|Qf\|_2$, where $Q=I-P+qP$. Order the basis $u_j=z^ke_i$ by $j=rk+i$; let $E_j$ be its coordinate projections. Set $D=Q^*Q^{-1}$ pointwise, which is unitary. The angle bound gives $\|D-cI\|^2\le\kappa^2-\eta w$ for some $\eta>0$ independent of $r$: the eigenvalues are $1,\bar q/q$, and $(1-c)^2<\kappa^2$.
+
+Split $x=f+p$ at coordinate $j$, with $f$ the tail starting at $j$. Put $F=Qf,H=Q^*p$. These are orthogonal in ordinary $L^2$ by their Fourier supports; at their possible common degree the coordinate supports are disjoint since $Q(0)=I$. Completing the square gives
+\begin{align*}
+ S&:=\|x\|_W^2-c^2\|f\|_W^2\\
+  &=\kappa^2\|F\|_2^2-\|(D-cI)F\|_2^2+\|H+(D-cI)F\|_2^2\\
+  &\ge\eta\int w\|F\|^2+\|H+(D-cI)F\|_2^2 .
+\end{align*}
+In particular $\int w(\|F\|^2+\|H\|^2)\lesssim S$. Integrability of $(1+|q|^2+|q|^{-2})/w$ and Cauchy--Schwarz applied to $x=Q^{-1}F+(Q^*)^{-1}H$ give
+\[
+ |x_l|+|\langle f,u_l\rangle_W|\le C\sqrt S,\qquad
+ \|u_l\|_W\le C .
+\]
+Coordinate projections are thus uniformly bounded. If $a=x_j$, the $i$th component of the degree-$k$ coefficient of $F$, for $j=rk+i$ is $a$ (using the basis ordering at degree $k$). Since $Qu_j-u_j=z^k(q-1)v/\sqrt r$, we obtain
+$\langle f,u_j\rangle_W=a+O(r^{-1/2}\sqrt S)$ and $\|u_j\|_W^2=1+O(r^{-1})$. For $|\zeta|\le1$, set $y=f+(\zeta-1)a u_j$. Expanding its norm gives $\|y\|_W^2\le\|f\|_W^2+C r^{-1/2}S$. If $R_0=\sum_l\varepsilon_l E_l$ with $\sum_l|\varepsilon_l|\le\varepsilon$, the same coefficient bounds give $\|R_0x\|_W\le C\varepsilon\sqrt S$ and $|\langle y,R_0x\rangle_W|\le C\varepsilon S$. Fix $r$ large and then $\varepsilon$ small so that the total squared-norm error is at most $c^{-2}S$. Thus
+\[
+ \left\|\sum_{l>j}E_l+\zeta E_j+R_0\right\|_W\le M .
+\]
+If all coefficients are small the same holds for $R_0$ alone by decreasing $\varepsilon$.
+
+Let $J_n$ multiply each $u_{rk+i}$ by $(-1)^k$. To see $\|J_n\|_W\gtrsim n^\alpha$, use $x=v\sum_{k=0}^{n-1}z^k$. The weight $|q(e^{i\theta})|^2$ is comparable to $|\tan(\theta/2)|^\alpha$. The original sum has squared weighted norm $O(n^{1-\alpha})$ by splitting at $|\theta|=1/n$ and using the geometric-sum formula. The sign-reversed sum is of order $n$ on an arc of radius $1/n$ around $\pi$, giving squared weighted norm $\gtrsim n^{1+\alpha}$ there.
+
+\section{One semigroup attaining both bounds}
+Choose large constants $B$ and then $L$. Let positive integers $b_j$ have parity $k$ for $j=rk+i$ and grow so that, for $d_j=1+\pi^2 b_j^2$,
+\[
+ Ld_j\le \sqrt{d_{j+1}}\le 2Ld_j .
+\]
+Choosing the least next integer of the prescribed parity above the lower threshold works for large $L$. Thus $\log d_j\asymp 2^j$. Write $\lambda_j=(-1+i\pi b_j)^{-1}$ and $D_n=\sum_{j=1}^{rn}\lambda_j E_j$. For $s\ge0$ choose the first $j$ with $s\le B d_j$. Since $\operatorname{Re}\lambda_j=-1/d_j$ and $|\lambda_j|=d_j^{-1/2}$, the sum of the coefficient deviations from zero for $l<j$ is at most $\sum_{a\ge0}e^{-B2^a}$, and from one for $l>j$ is at most $2B/L$. The latter uses $|e^{s\lambda_l}-1|\le s|\lambda_l|$ and geometric growth of $\sqrt{d_l}$. If there is no such cut all coefficients satisfy the smallness estimate. Choose $B,L$ so the sum of errors is at most $\varepsilon$. The preceding single-coordinate estimate gives $\sup_{s,n}\|e^{sD_n}\|_W\le M$.
+
+Take the Hilbert direct sum of the blocks $aD_n-I$ for all $n\ge1$ and positive rational $a$, with generator $A$. The direct-sum semigroup is strongly continuous by finite-support approximation and has norm at most $Me^{-s}$. Its inverse and its Cayley transforms are the corresponding block sums by the Laplace formula. Lower bounds can use any real $a>0$ by continuity on each block.
+
+For $t$ large choose the largest $n$ with $d_{rn}\le\sqrt t$ and take $a=t$. Then $n\asymp\log\log t$ and
+$t/(t\lambda_j-1)=\lambda_j^{-1}+O(d_j/t)$.
+The real parts are nonpositive, so exponentiation is Lipschitz on each joining segment. As $e^{\lambda_j^{-1}}=e^{-1}(-1)^k$, the block differs in norm from $e^{-1}J_n$ by at most $O_M(t^{-1/2})$ using bounded coordinate projections and the geometric sum of $d_j$.
+
+For Cayley powers put $U=m/(1+h)$ and for large $U$ choose $d_{rn}\le\sqrt U$ maximally, now with $a=4m/h\ge4U$. Write $z_j=2/(h(a\lambda_j-1))$. Then
+\[
+ z_j=(2m)^{-1}(\lambda_j^{-1}+O(d_j/a)),\qquad
+ |z_j|=O(\sqrt{d_j}/m)<1/2.
+\]
+The logarithm of $(1+z)/(1-z)$ at zero is $2z+O(|z|^3)$, so the block Cayley powers have diagonal entries
+\[
+ (-1)^m\exp\bigl(\lambda_j^{-1}
+                 +O(d_j/a+d_j^{3/2}/m^2)\bigr).
+\]
+The sum of errors in the exponents is $O(U^{-1/2})$. Bounded coordinate projections therefore give norm distance $O_M(U^{-1/2})$ from $(-1)^m e^{-1}J_n$. Since $\|J_n\|_W\gtrsim n^\alpha$, both large-parameter lower bounds follow. For bounded $t$ or $U$ the direct sum has norm at least one by letting $a\to\infty$ on any one block, completing the proof.
+
+\begin{thebibliography}{9}
+\bibitem{lmv} E. Lorist, M. Meyries and M. Veraar, \emph{A solution to the inverse generator problem and related questions}, arXiv:2608.06272v3, especially Problem 1.3.
+\bibitem{gt} A. Gomilko and Y. Tomilov, \emph{Rational approximation of operator semigroups via the B-calculus}, arXiv:2403.14411v2, Theorems 1.3--1.4.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
