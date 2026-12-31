@@ -1,0 +1,255 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry}\usepackage[hidelinks]{hyperref}
+\geometry{margin=27mm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}}
+\newcommand{\Sel}{\mathop{\mathrm{Sel}}}
+\newcommand{\Gal}{\mathop{\mathrm{Gal}}}
+\newcommand{\cR}{\mathcal R}
+\title{Heegner generation in one direction and fine Selmer groups\\ in the conductor-\(19\) towers}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the base Heegner point on \(X_0(19)\) over
+\(\Q(\sqrt{-3})\) explicitly and check that it is indivisible at \(5\) and \(11\).
+Combined with exact ordinary Selmer control, this proves vanishing of
+the primary Tate--Shafarevich group in every intermediate field whose
+anticyclotomic projection is contained in the base-change direction.
+We also give contrasting fine Selmer calculations: vanishing everywhere at
+\(11\), and a fixed part of order \(5\) at \(5\), which is the whole group
+on the cyclotomic direction.
+\end{abstract}
+
+\section{Setting and input from ordinary control}
+Let \(E:y^2+y=x^3+x^2-9x-15\), identified with \(X_0(19)\), and let
+\(K_i=\Q(\zeta_{3^i})\). Fix \(p=5\) or \(11\). Write \(L_i\) for the
+compositum of all \(\Z_p\)-extensions of \(K_i\) and \(A_i\) for its
+minus (anticyclotomic) part under complex conjugation. Put
+\(K_*=\bigcup_i K_i\), \(L_*=\bigcup_i L_i\) and \(A_*=\bigcup_i A_i\).
+The plus direction is cyclotomic; \(A_1/K_1\) is a single
+\(\Z_p\)-extension. Here \(\Sha\) over an infinite field is taken in the
+direct-limit sense, equivalently via the Kummer quotient.
+
+We use the companion paper \emph{Integral Selmer modules in every
+intermediate field of the conductor-19 towers} for the following
+ordinary inputs, not as new claims of this supplement.
+For \(K_i\subseteq F\subseteq L_i\), the dual of the ordinary
+\(p^\infty\)-Selmer group is the regular Iwasawa module of
+\(\Gal(F\cap A_i/K_i)\). In particular on a finite layer its corank is
+\([F\cap A_i:K_i]\) and the group is divisible. The restriction map
+identifies the ordinary group at \(K_i\) with the invariants at \(F\);
+the ordinary group at \(K_i\) is \(\Q_p/\Z_p\) and is entirely
+Mordell--Weil. On \(L_*\), for every intermediate \(F/\Q\), both points
+and the primary Tate--Shafarevich group descend to \(F\cap A_*\) by
+the companion's point-descent theorem. We use also \(E(L_*)[p]=0\),
+as in that proof.
+
+\section{An explicit Heegner point}
+\begin{lemma}
+With \(s=\sqrt{-3}\) of positive imaginary part and \(\infty\) as
+the origin, one choice of the conductor-one Heegner point is
+\[
+ Q=\left(\frac{3-3s}{2},\,\frac{1+9s}{2}\right).
+\]
+Choose the identification that sends the other cusp to \(T=(5,9)\).
+The point \(Q\) is not divisible by either \(5\) or \(11\) in \(E(K_1)\).
+\end{lemma}
+\begin{proof}
+Let \(h(z)=(\eta(z)/\eta(19z))^4\) and \(g=y-4x+11\). The eta quotient
+criterion applies: the exponent sum is zero, both weighted sums
+are \(0\bmod 24\), and the character is trivial since \(19^{-4}\)
+is a square. Thus \(h\) is modular of level \(19\), and its divisor
+is \(3[0]-3[\infty]\), since \(\eta\) is nonvanishing in the upper
+half-plane, the pole at \(\infty\) has order three, and the
+Fricke involution \(w_{19}\) exchanges the two cusps. In fact the
+eta inversion formula gives \(h(z)h(w_{19}z)=19^2\).
+The tangent at \(T\) is a flex: on writing \(z_0=x-5\), the curve
+equation is \(z_0^3=g(g+19+8z_0)\). Thus \(g\) has the same divisor.
+The Fricke involution sends the origin to \(T\) and has a fixed
+point, so it is \(R\mapsto T-R\). As \(T\) has order three, \(-T\)
+is fixed and \(g(-T)=-19\). It follows that \(h=\pm g\).
+The cusp convention is possible because the nonzero cusp difference
+has order three, and reduction at \(5\) bounds the rational
+\(3\)-torsion by three.
+
+Put \(\tau=(-15+s)/38\). The primitive equation
+\(19\tau^2+15\tau+3=0\) has discriminant \(-3\); so does the
+equation for \(19\tau\), namely \(u^2+15u+57=0\).
+The associated cyclic isogeny thus gives one of the two choices
+at the split prime \(19\) of a conductor-one Heegner point.
+It is rational over \(K_1\) because the class number is one.
+The matrix
+\[
+ \gamma=\begin{pmatrix}-11&-6\\2&1\end{pmatrix}
+       =\begin{pmatrix}1&-6\\0&1\end{pmatrix}
+        \begin{pmatrix}1&0\\2&1\end{pmatrix}
+\]
+sends \(\tau\) to \(19\tau\). The weight-two character of \(\eta^4\)
+on translation by one is \(\exp(\pi i/3)\); the second matrix is
+conjugate to translation by \(-2\). With
+\(\omega=(-1+s)/2\) and \(\beta=(7+3s)/2\), the transformation gives
+\(h(\tau)=\omega(2\tau+1)^{-2}=\omega(4-s)^2=\beta^2\).
+
+Writing \(u=z_0/\beta\), the equation with \(g=\beta^2\) becomes
+\(u^3-8u-7=(u+1)(u^2-u-7)=0\), with only the root \(-1\)
+in \(K_1\). With \(g=-\beta^2\), the equation becomes \(u^3+8u=3s\).
+This monic equation forces \(u=a+bs\) integral. Thus
+\(a,b\) are half-integers, and the real part gives \(a=0\) or
+\(a^2=9b^2-8\). In the first case \(b\) is integral and
+\(-3b^3+8b=3\) has no integral solution (test \(|b|\le 2\), and
+\(|b|\ge3\) is too large). In the second case
+\(b(24b^2-16)=3\), impossible for \(|b|\le 1/2\) by substitution
+and for \(|b|\ge1\) by absolute value. This proves the coordinates.
+
+Let \(P=(-2,(-1+s)/2)\), \(B=Q-\bar Q\). Exact addition gives
+\(x(B)=-112/27\), \(3B=6P\). The anti-invariant subgroups for
+the inert good primes \(11,53\) have orders \(15,66\), since
+\(a_{11}=3\) and \(a_{53}=12\). The reductions of \(3B\) at \(11\)
+and \(6B\) at \(53\) are nonzero: their \(x\)-coordinates are
+\(8\) and \(31\), respectively. If \(Q=pQ'\), then
+\(B=p(Q'-\bar Q')\) would be a \(p\)-multiple of an anti-invariant
+point. The multipliers \(3\) and \(6\) would kill its respective
+reductions for \(p=5,11\), a contradiction.
+\end{proof}
+
+\section{Vanishing along the base-change direction}
+\begin{theorem}
+For every intermediate field \(F\subseteq L_*\) satisfying
+\[
+            (FK_*)\cap A_*\ \subseteq\ K_*A_1,
+\]
+one has \(\Sha(E/F)[p^\infty]=0\). In finite degree the ordinary
+Selmer corank is consequently the Mordell--Weil rank.
+In particular, if \(K_1\subseteq F\subseteq L_1\) is finite,
+\(\operatorname{rank}E(F)=[F\cap A_1:K_1]\).
+\end{theorem}
+\begin{proof}
+First apply Matar--Nekov\'a\v r's Theorem~0.17 (Theorem~4.9 in
+\cite{MN}) over \(K_1\). The Heegner hypothesis holds since \(19\)
+splits over \(K_1\). There is no \(p\)-torsion, \(a_p=3\),
+\(\eta_{K_1}(p)=-1\), and \(c_{\rm Tam}=3\) from the split
+multiplicative fibre of type \(I_3\) at \(19\).
+Thus \(p\) does not divide \(19\cdot3\cdot2\cdot4\cdot3\).
+The rank-one and base vanishing assumptions are the ordinary
+inputs, and the remaining indivisibility hypothesis is the lemma.
+In particular all finite \(M_1\subseteq A_1\) containing \(K_1\)
+have rank \([M_1:K_1]\) and zero primary \(\Sha\). This statement
+over \(A_1\) is an application of \cite{MN}.
+
+If \(K_*\subseteq M\subseteq K_*A_1\), then
+\(M=K_*(M\cap A_1)\) because the two towers over \(K_1\) are
+Galois of coprime pro-orders. For finite \(M_1/K_1\) in \(A_1\)
+and any \(i\), exact ordinary control at \(M_1K_i\subseteq A_i\)
+gives a divisible Selmer group of corank \([M_1:K_1]\).
+Already \(E(M_1)\) has that rank. Thus the Kummer subgroup at
+\(M_1K_i\) is divisible of full corank, whose quotient is finite
+and divisible, hence zero. Direct limits show vanishing at \(M\).
+For \(M=(FK_*)\cap A_*\), descent of \(\Sha\) from \(FK_*\) to
+\(M\) gives vanishing at \(FK_*\). Restriction from \(F\) to
+\(FK_*\) on primary \(\Sha\) is injective: the extension has
+pro-order prime to \(p\), so corestriction at finite stages
+proves injectivity. The rank assertion now follows from the
+ordinary control formula. This does not address the new
+anticyclotomic directions of \(K_i\) in general.
+\end{proof}
+
+\section{Fine Selmer}
+Write \(\cR_p(E/F)\) for the kernel of localization at all places
+on \(H^1(F,E[p^\infty])\).
+\begin{theorem}
+For \(p=11\), \(\cR_{11}(E/F)=0\) for every \(F\subseteq L_*\).
+For \(p=5\) one has
+\[
+ \cR_5(E/K_i)\cong\Z/5\Z,\qquad
+ \cR_5(E/F)^{\Gal(F/K_i)}\cong\Z/5\Z
+ \quad (K_i\subseteq F\subseteq L_i).
+\]
+If additionally \(F\cap A_i=K_i\), the latter is the full fine
+Selmer group.
+\end{theorem}
+\begin{proof}
+The reductions of \(B\) in the lemma show directly it is not a
+\(p\)-multiple of an anti-invariant point. Since \(3B=6P\),
+divisibility of the anti-invariant \(P\) (or its anti-invariant
+projection from any putative divisor, using \(2^{-1}\) modulo
+\(p\)) is impossible. Indivisibility extends to \(K_i\) by the
+trace, as \([K_i:K_1]=3^{i-1}\).
+At \(p=5,11\), the field \(K_i\) has a single prime over \(p\)
+with unramified local degree \(2\cdot3^{i-1}\): the order of both
+primes modulo \(9\) is \(6\) and \(v_3(p^2-1)=1\).
+Over this residue field the reduction group has order prime to
+\(p\). Indeed the Frobenius eigenvalues modulo \(p\) are \(0,3\),
+and the orders of \(3\) modulo \(5,11\) are \(4,5\), neither
+dividing \(2\cdot3^{i-1}\).
+
+In the coordinates obtained by completing the square \(Y=y+1/2\), use the exact
+addition rule \(m=(Y_2-Y_1)/(x_2-x_1)\), or
+\(m=(3x_1^2+2x_1-9)/(2Y_1)\), followed by
+\(x_3=m^2-1-x_1-x_2\) and \(Y_3=m(x_1-x_3)-Y_1\).
+It gives the following values:
+\[
+\begin{array}{c|c|c|c}
+ p & N & v_p(x(NP)) & v_p(-x(NP)/y(NP))\\ \hline
+ 5 & 9 & -4 & 2\\
+ 11 & 15 & -2 & 1
+\end{array}
+\]
+Here \(9,15\) are the respective reduction orders of the anti-invariant subgroups
+already over the unramified quadratic field. In the displayed
+negative valuation range \(2v_p(y)=3v_p(x)\) by the curve
+equation, so the last column follows from the third. The formal
+logarithm identifies the first formal subgroup over an
+unramified \(p\)-adic field with \(p\mathcal O\), compatibly with
+the higher filtration and multiplication by \(p\).
+It follows that the local image of the primitive global point
+has divisibility exactly one at \(5\), and zero at \(11\).
+
+At \(K_i\), the ordinary Selmer group is generated by \(P\) after
+tensoring with \(\Q_p/\Z_p\) and has corank one. The local Kummer
+groups at primes away from \(p\) are zero for \(p^\infty\)
+coefficients (the local point group has an open pro-\(\ell\)
+subgroup for \(\ell\ne p\)); the archimedean places make no
+contribution at odd \(p\). At the unique prime over \(p\),
+the map from the global copy of \(\Q_p/\Z_p\) to the local
+Kummer group has kernel of order \(p^e\) when the local
+divisibility is \(e\). This proves the base claims.
+There is no local \(p\)-torsion at this prime in the base field,
+as above by good reduction and the formal logarithm. Nor does
+it appear in a finite Galois \(p\)-extension of it: if the
+\(p\)-torsion module is nonzero then the acting finite
+\(p\)-group over \(\mathbf F_p\) has nonzero fixed vectors.
+Consequently local restriction on \(H^1\) at \(p\) is injective
+by inflation--restriction, also in the limit.
+
+For \(K_i\subseteq F\subseteq L_i\), exact ordinary control and this
+local injectivity identify fine invariants with the fine group
+at \(K_i\). In particular the \(5\)-invariants have order \(5\).
+The action on the ordinary group is trivial when
+\(F\cap A_i=K_i\), so the \(5\)-fine group itself then has order \(5\).
+For \(p=11\), a nonzero fine group over \(F\) would have a
+nonzero element of order \(11\); the finite orbit of that element
+generates a nonzero finite module over \(\mathbf F_{11}\) for
+a finite \(11\)-group, so there would be nonzero invariants,
+a contradiction. The same detection at \(p\) holds on \(L_*\),
+by passage through finite \(p\)-layers over each \(K_i\) and
+the absence of local \(p\)-torsion in the intervening unramified
+\(3\)-tower. Finally restriction on global \(H^1\) from an
+arbitrary \(F\subseteq L_*\) to \(L_*\) is injective because
+\(E(L_*)[11^\infty]=0\), and preserves the fine condition.
+No assertion about the full fine group at \(5\) in general
+anticyclotomic layers is made.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{MN} A. Matar and J. Nekov\'a\v r, \emph{Kolyvagin's result on
+the vanishing of \(\Sha(E/K)[p^\infty]\) and its consequences for
+anticyclotomic Iwasawa theory}, Theorems 0.17 and 4.9,
+\url{https://webusers.imj-prg.fr/~jan.nekovar/pu/anticycl_v2.pdf}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

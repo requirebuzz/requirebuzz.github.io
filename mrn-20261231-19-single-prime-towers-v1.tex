@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.2in}\setlength{\textheight}{9in}
+\setlength{\oddsidemargin}{.15in}\setlength{\topmargin}{-.55in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\title{Infinite unramified towers after total ramification at one prime}
+\author{}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+We construct finite extensions ramified only at one prime and totally
+ramified there, above which an infinite unramified pro-$p$ extension
+exists with that prime completely split. A weighted inequality for
+quotients of free products retains the internal Hilbert polynomials
+of both finite factors. It gives a construction with prescribed
+maximal elementary abelian quotient under explicit hypotheses.
+An equivariant version gives a degree-$157^{511}$ example over
+$\Q(\mu_{157})$ inside Wingberg's rank-$27$ free tower.
+\end{abstract}
+\begin{theorem}\label{general}
+Let $p\ge11$ be prime and $F$ a number field containing $\mu_p$.
+Suppose there is a unique prime $v$ above $p$, $[v]\in p\Cl(F)$, and
+$d=[F:\Q]/2+1\ge79$. Put $r=\dim_{\mathbb F_p}\Cl(F)/p$.
+The maximum rank of an elementary abelian $p$-extension unramified
+outside $v$ and totally ramified at $v$ is $d$. Fix any one such
+extension $E_0/F$ of rank $d$.
+\begin{enumerate}
+\item If $r\ge3$, $E_0$ has an infinite unramified pro-$p$ extension
+in which the prime above $v$ splits completely.
+\item If $r=2$, there is an extension $E/F$ unramified outside $v$ and
+totally ramified at $v$, with exponent-$p$, class-two Galois group
+$Q$, maximal abelian subfield $E_0$, and
+$\dim_{\mathbb F_p}[Q,Q]=\binom d2-d-2$, with an infinite
+unramified pro-$p$ extension in which the prime above $v$ splits completely.
+\end{enumerate}
+The infinite extension can be chosen Galois over $F$.
+For $F=\Q(\mu_p)$ one can choose the finite extension (with an equivariant choice of $E_0$) Galois over
+$\Q$.
+\end{theorem}
+\begin{theorem}\label{example}
+Inside Wingberg's rank-$27$ free pro-$157$ tower over $\Q(\mu_{157})$
+there is a finite extension of degree $157^{511}$ over $\Q(\mu_{157})$,
+Galois over $\Q$, unramified outside $157$ and totally ramified there.
+Its Galois group over $\Q(\mu_{157})$ is $13$-generated, of exponent
+$157$ and nilpotency class three. It admits an infinite unramified
+pro-$157$ extension in which its unique prime above $157$ is completely
+split. The finite field lies in the fixed field of the fourth dimension
+subgroup of Wingberg's free group.
+\end{theorem}
+
+\section{The free-product inequality}
+Write $k=\mathbb F_p$. For a finite $p$-group $Q$ put
+$H_Q(z)=\sum_{n\ge0}\dim_k(I_Q^n/I_Q^{n+1})z^n$,
+where $I_Q$ is the augmentation ideal of $k[Q]$.
+\begin{lemma}\label{ineq}
+Let $Q,R$ be finite $p$-groups and let $B$ be their free pro-$p$
+product modulo finitely many relators $\rho_j$ trivial under both
+factor projections. Give the generator differences of $Q$ weight
+$a$ and those of $R$ weight $b$, with $0<a,b<1$, and extend
+multiplicatively to words. If $\rho_j-1$ is a convergent linear
+combination of mixed words of weight at most $w_j$, then finiteness of
+$B$ implies
+\[
+ H_Q(a)^{-1}+H_R(b)^{-1}-1+\sum_j w_j>0.
+\]
+One may always take $w_j=ab$.
+\end{lemma}
+\begin{proof}
+First write $a=t^u,b=t^v$ for $0<t<1$ and positive integral
+degrees $u,v$. Filter the algebras by the spans of words of at least
+each degree. Assume $B$ finite and put $A=k[B]$. Its filtration is
+finite since its augmentation ideal is nilpotent. For a filtered
+vector space write $h(V)=\sum_n\dim(\operatorname{gr}_n V)t^n$.
+This is additive on strict exact sequences, and a filtration-preserving
+surjection never increases $h$: sum the inequalities for the
+quotients below degree $n$ with weights $(1-t)t^{n-1}$.
+
+Let $U=A I_Q$ and $V=A I_R$. The retraction to $Q$ gives the filtered
+linear isomorphism
+\[
+ A\longrightarrow(A/U)\otimes k[Q],\qquad
+ g\longmapsto\bar g\otimes\pi_Q(g).
+\]
+Its inverse sends $\bar g\otimes q$ to $g\pi_Q(g)^{-1}q$.
+The forward map uses the coproduct, which does not lower degree
+since $g-1$ maps to the two single terms and their product.
+The inverse likewise uses coproduct, retraction, inversion and
+multiplication. It factors through the coset span $A/U$ because
+multiplication on the right by an element of $Q$ does not change
+$g\pi_Q(g)^{-1}$. Thus
+$h(U)=h(A)(1-H_Q(a)^{-1})$, and similarly for $V$.
+
+In $\mathcal T=k[[Q*R]]$, the augmentation ideal splits as
+$\mathcal T I_Q\oplus\mathcal T I_R$. One can construct this
+directly as the completed alternating tensor sums of the two
+augmentation ideals, multiplying by concatenation and combining
+equal boundary factors. Their nilpotence ensures the resulting
+completion is the augmentation completion: in a nonzero word each
+unbroken block of generator differences has uniformly bounded
+length. In finite truncations the elements $1+I$ form finite
+$p$-groups, giving the map from the pro-$p$ free product to this
+construction; the inverse multiplies the tensor factors. Projection
+$D_Q$ onto the $Q$-ending terms is left $\mathcal T$-linear on the
+augmentation ideal and does not lower degree. The intersection
+$U\cap V$ is generated on the left by the images of
+$D_Q(\rho_j-1)$. Indeed, lift an element of the intersection to
+both terminal spaces. The difference is in the closed two-sided
+ideal generated by $f_j=\rho_j-1$. The image of $D_Q(cf_je)$
+in $A$ equals the image of $cD_Q(f_j)\varepsilon(e)$, because
+the term with $e-\varepsilon(e)$ gives
+$c f_j D_Q(e-\varepsilon(e))$ and vanishes. Conversely
+$D_Q(f_j)=-D_R(f_j)$ in $A$. All operations are continuous,
+and in the finite quotient left spans are already closed.
+The degree shifts thus give $h(U\cap V)\le h(A)\sum_j w_j$.
+
+The addition map $U\oplus V\to I_B$ is strict since each word
+can be separated by its terminal factor. The kernel carries
+the induced filtration of $U\cap V$, so its $h$ is
+$h(U)+h(V)-h(A)+1$. Substituting the two expressions for
+$h(U),h(V)$ proves the estimate with lower bound $1/h(A)$.
+A relator trivial in both projections has only mixed terms in
+the alternating tensor expansion, so certainly has weight at
+most $ab$. Real degrees work the same way, since the positive
+degrees have only finitely many attainable word degrees below
+each bound; or approximate them by rationally proportional
+degrees and use $1/h(A)\ge1/|B|$ to retain strictness.
+\end{proof}
+
+\section{The one-prime construction}
+Let $G$ be the Galois group of the maximal pro-$p$ extension of $F$
+unramified outside $v$, and $D$ the maximal local pro-$p$ Galois
+group at $v$. The prime-to-$p$ archimedean issue is absent here:
+$F$ is totally imaginary. The global Kummer sequence gives
+$\dim H^1(G,k)=d+r$, since the $v$-units have free rank $d-1$
+and one torsion generator modulo $p$, and $[v]\in p\Cl(F)$.
+The degree-two Kummer sequence of McCallum--Sharifi
+\cite[Section 2, (9)]{MS} gives an upper bound $r$ for the
+minimal relation number. The $p$-torsion Brauer group with
+ramification allowed only at one finite place has zero invariant
+sum kernel, and the $v$-class group has mod-$p$ dimension $r$.
+Inflation from the maximal pro-$p$ quotient is injective on
+degree-two cohomology: an invariant map from its kernel to
+$k$ would otherwise give a larger pro-$p$ quotient. The local
+group $D$ is $[F_v:\Q_p]+2=2d$-generated by local Kummer theory.
+
+In $G/\Phi(G)$ the inertia image $W$ has codimension $r$ by
+unramified class field theory, hence dimension $d$. Decomposition
+has the same image as inertia because in the unramified quotient
+it is generated by $[v]$. Any complement to $W$ gives the
+claimed maximal rank; conversely total ramification forces
+surjectivity from $W$ in any elementary abelian quotient.
+
+Choose generators of $D$ whose first $d$ images $x_i$ span
+$W$ and come from inertia and whose remaining $d$ images $z_i$
+are trivial in $G/\Phi(G)$. Lift a basis of the kernel of the
+chosen quotient for $E_0$ to $y_1,\ldots,y_r$ in $G$. The $x_i$
+and $y_i$ give a minimal presentation of $G$; let $\mathcal L$
+consist of those relators and the words $z_i$. All belong to
+the Frattini subgroup of the presenting free group, and
+$\ell=|\mathcal L|\le d+r$. Set $R=k^r$ as an additive group.
+If $r\ge3$ let $Q=k^d$. If $r=2$ first take the free class-two,
+exponent-$p$ group on the $x_i$. For odd $p$ it is
+$k^d\oplus\bigwedge^2 k^d$ with cross term
+$\tfrac12 x\wedge x'$ in its product. In this quotient
+the relators after setting all $y_i=1$ are central; kill their span
+and further central directions to leave
+$z=\binom d2-d-2$ in the derived group. This is possible as
+there are at most $d+2$ such relators. Take $z=0$ in the
+elementary abelian case. The images of $\mathcal L$ in $Q*R$
+now vanish in both projections, the $R$ projection because
+$R$ is elementary abelian and the original relators Frattini.
+
+Write $B=(Q*R)/\langle\!\langle\mathcal L\rangle\!\rangle$.
+This is a quotient of $G$ and retracts to both factors.
+The decomposition group is $Q$, since the additional local
+generators were killed, and the inertia group is also $Q$,
+since the $x_i$ came from inertia. The field $E$ fixed by
+$\ker(B\to Q)$ satisfies the finite-layer assertions; the
+maximal abelian subfield is exactly the prescribed $E_0$.
+Over $E$, all primes above $v$ split because this kernel
+has trivial intersection with every conjugate of $Q$. Thus it
+remains to prove $B$ infinite.
+
+The Jennings formula \cite{J}, using weights $1$ on the
+generator differences and $2$ on the derived group of $Q$, gives
+\[
+ H_Q(a)^{-1}=\left(\frac{1-a}{1-a^p}\right)^d
+             \left(\frac{1-a^2}{1-a^{2p}}\right)^z,\qquad
+ H_R(b)^{-1}=\left(\frac{1-b}{1-b^p}\right)^r.
+\]
+These factors also follow by ordering monomials of exponents
+less than $p$: commuting two generator differences introduces
+a correction of degree at least two. For $r\ge3$ take
+$a=1/d$, $b=6/(5r)$. The $Q$ term is less than $0.36789$ and
+$r b^p<0.000126$; the $R$ term is at most
+$(1-b)^r/(1-0.000126)$. For $r=3$, $(1-b)^r=0.216$ and
+$\ell ab\le0.4+1.2/79$. For $r\ge4$ use
+$(1-b)^r\le e^{-1.2}<0.3012$ and
+$\ell ab\le0.3+1.2/79$. In either case the resulting total
+minus one is negative. For $r=2$ use $a=1/d,b=1/2$:
+\[
+ H_Q(a)^{-1}\le
+ \frac{\exp(-1.5+1.5/d+2/d^2)}{1-d^{1-p}-z d^{-2p}}<0.228,
+ \qquad H_R(b)^{-1}<0.2503 .
+\]
+Here $\ell ab\le1/2+1/79$ again gives a negative total.
+These estimates use $(1-x)^n\ge1-nx$ for the denominators and
+$1-x\le e^{-x}$ for the numerators. Lemma~\ref{ineq} implies
+infinitude, and the finite-index kernel of $B\to Q$ is infinite.
+
+For the cyclotomic assertion choose all complements and
+basis lifts equivariantly for $\Delta=\Gal(\Q(\mu_p)/\Q)$.
+A complement of order $p-1$ can be taken in the local extension
+over $\Q_p$ and mapped compatibly to the global group.
+A vector of character $\omega^j$ can be lifted to an element
+$g$ with $\sigma(g)=g^{\omega(\sigma)^j}$ for a generator
+$\sigma$ of $\Delta$. Indeed, lift along the lower $p$-central
+series, where the successive lifting fibres are affine spaces
+over central elementary abelian kernels. The transform
+$g\mapsto\sigma(g)^{\omega(\sigma)^{-j}}$ acts affinely with
+order prime to $p$, so averaging yields a fixed point.
+The same applies in a stable closed subgroup or in the fibre of
+a prescribed equivariant quotient. The successive compatible
+fixed lifts converge. Thus the closed normal subgroup generated
+by the local words $z_i$ is stable, as is the global relation
+kernel. Central quotients of chosen dimension are selected
+using the split semisimple $k[\Delta]$ decomposition.
+This proves the assertion about Galois descent to $\Q$.
+For $p=491$ the construction gives $[E:F]=491^{246}$; for
+$p=157$ one can even take $z=2258$ in the class-two construction,
+by the rational check in the appendix. These examples use
+$p$-class ranks three and two respectively, from Herbrand--Ribet,
+reflection and the verified Vandiver data of Buhler--Harvey
+\cite{BH}. There is no assertion that the displayed degrees
+are minimal.
+
+\section{The degree-$157^{511}$ example}
+Put $p=157$, $F=\Q(\mu_p)$ and let $P$ be Wingberg's free
+quotient of rank $27$ \cite[pp. 9--10]{Wi}. The characters of
+its Frattini quotient have exponents $0$ and all odd multiples
+of $3$ modulo $156$. The two unramified Frattini directions
+over $F$ have character exponents $95,47$, by the irregular
+indices $62,110$, Herbrand--Ribet and the verified Vandiver
+case. None is trivial on the order-$3$ subgroup, whereas all
+characters of $P$ are. Inertia therefore surjects on $P/\Phi(P)$,
+so the extension for $P$ is totally ramified at $v$.
+
+Quotient $G$ by the closed normal subgroup generated by the
+image of $\ker(D\to P)$, and call the result $B'$. Since the
+local map to $P$ is onto and $P$ is free, the induced map
+$B'\to P$ is split by the image of the decomposition group.
+Indeed that image factors through $D/\ker(D\to P)=P$, and
+its composite to $P$ is the identity. The splitting is
+equivariant for the chosen local complement; put
+$N=\ker(B'\to P)$. Killing the image of $P$ and passing to the
+elementary abelian quotient gives exactly the unramified
+class group modulo $p$: the decomposition group is being
+killed, and $[v]=0$ since $v$ is principal. Hence the minimal
+generators of $B'$ consist of the $P$ generators and two in
+$N$ of exponents $95,47$.
+
+For completeness, we compute the bound on the character
+multiplicities of the minimal relator module. The local
+Frattini quotient has one of each exponent and one additional
+copy each in exponents $0,1$. In local Kummer theory these
+are the valuation and $\mu_p$ in addition to the unit
+lattice whose rational representation is the local regular
+representation by the logarithm and normal basis theorem.
+Reduction of the lattice preserves multiplicities because
+$|\Delta|$ is prime to $p$ and all its characters split over
+$\Z_p$. The global Frattini quotient has exponents $0$, all
+odd exponents, and $62,110$, each once, by the global Kummer
+sequence or McCallum--Sharifi \cite[Section 8]{MS}. The
+global relator module has at most one copy each of $62,110$,
+by the degree-two Kummer calculation with the cyclotomic twist:
+the class exponents $1-62,1-110$ in $H^2(G,\mu_p)$ become
+the dual relation exponents $62,110$.
+
+The extra local relators required to pass to $B'$ have
+multiplicities at most the local generator multiplicities
+minus those of $P$. To see this, choose a local generating
+basis adapted to the free quotient. Lift its kernel vectors
+inside the actual kernel, using surjectivity of
+$\Phi(D)\to\Phi(P)$, then lift by characters as above.
+After killing those basis elements the remaining elements
+generate a group mapping to the given free basis of $P$;
+a free section is automatically surjective, so the quotient
+is $P$. Hence the stated kernel vectors normally generate
+the entire local kernel. To obtain minimal global relations,
+subtract the multiplicities of the global generator space
+minus that of $B'$. Precisely, in a free presentation the
+relation module maps onto the span of the linear relations
+in the free Frattini quotient, and the kernel of that map
+is the dual of second cohomology, by the five-term sequence.
+Semisimplicity gives the bound at each character separately.
+Substitution of the three lists gives
+\[
+ \{\text{all even exponents}\}\ \sqcup\ \{1,95,47\},
+ \tag{*}
+\]
+each with multiplicity at most one. An equivariant free
+presentation on the minimal generators exists by the
+eigen-lifting argument above; apply the same argument in
+its relation kernel to lift a character basis of the
+minimal relator module. The closed normal span of these
+lifts is the entire relation kernel, by the pro-$p$ relation
+rank interpretation (equivalently, compact Nakayama for
+the relation module in the free group).
+
+Retain the $13$ generators of $P$ of exponent $3$ modulo
+$12$ and kill the others, using their equivariant
+eigen-lifts. Quotient this free group by its fourth dimension
+subgroup (the group elements whose differences from one are
+in augmentation degree at least four). Its first three
+graded dimensions are $13,78,728$, by the Jennings--Lazard
+formula for the free group \cite{J}, or by comparing degrees
+up to three against $1/(1-13t)$. Since $p>3$, it has exponent
+$p$, class three, and the third degree is central. Take a
+$\Delta$-stable quotient of that central part of dimension
+$420$ (the action is split semisimple). Denote the resulting
+group by $Q$; it has order $p^{511}$. Use as $R$ the elementary
+abelian group on the two generators from $N$.
+Pass to $Q*R$ and impose the relators in $(*)$. They vanish
+under both projections: in $Q$ since the original projection
+to $P$ killed them, and in $R$ since they belonged to the
+Frattini subgroup. The two finite factors consequently still
+embed. The new inertia and decomposition groups are both $Q$.
+The finite field for the retraction lies in the free tower and
+in the fixed field claimed in Theorem~\ref{example}, by
+functoriality of dimension subgroups. The constructed extension
+is Galois over $\Q$ because all choices of killed subgroups and
+normal generators were equivariant.
+
+It remains to show the new group is infinite. Use $a=1/10$ and
+$b=1/5$. On the subgroup of $\Delta$ of order $12$, a mixed
+word with $u$ letters from $Q$ and $v$ from $R$ has exponent
+$3u-v\pmod{12}$. The first nonzero weighted term of a relator
+of exponent $j$ has that character: $(1+f)^s-1$ has initial
+term $sf$, and on the initial generator differences the action
+is diagonal. Although words may have relations within a
+graded piece, that piece is a quotient of the word space,
+so semisimplicity gives a representative in the same
+character. Thus its maximum possible weight is bounded by
+the maximum of $a^ub^v$ for $u,v\ge1$,
+$3u-v\equiv j\pmod{12}$. It is enough to take $u\le4$ and
+$v\le12$, as subtracting the respective periods increases
+weight. The rational computation in the appendix gives
+\[
+ \begin{array}{c|rrrrrrrr}
+ j\pmod {12}&0&2&4&6&8&10&1&11\\ \hline
+ \text{number at most}&13&13&13&13&13&13&1&2\\
+ \text{weight at most}&.0008&.02&.0004&.000008&.0002&.000032&
+ .004&.00016
+ \end{array}
+\]
+and total at most $0.28304$. The Jennings polynomial for $Q$
+has $13,78,420$ factors in degrees $1,2,3$. For $R$ it has
+two factors in degree one. Using Bernoulli's denominator
+bound, the expression in Lemma~\ref{ineq} is at most
+\[
+ \frac{(1-a)^{13}(1-a^2)^{78}(1-a^3)^{420}}{1-511a^{157}}
+       +\frac{(1-b)^2}{1-2b^{157}}-1+0.28304<-0.000716.
+\]
+The group is infinite. Its kernel of retraction onto $Q$
+is the promised infinite unramified extension with complete
+splitting, as in the proof of Theorem~\ref{general}.
+
+\paragraph{Scope.}
+Hajir--Maire--Ramakrishna \cite{HMR} construct infinite class
+field towers over number fields of prime-power discriminant,
+and their construction uses finite local quotients and splitting
+above them. The present results concern a unique totally
+ramified prime and prescribed finite quotient data under different
+hypotheses; they do not prove an unconditional result for every
+prime. The preceding constructions concern successive fields:
+total ramification is in the initial finite extension, and complete
+splitting is in the infinite extension above it.
+
+\begin{thebibliography}{9}
+\bibitem{BH} J. Buhler and D. Harvey, Irregular primes to
+163 million, arXiv:0912.2121v2.
+\bibitem{HMR} F. Hajir, C. Maire and R. Ramakrishna, Infinite
+class field towers of number fields of prime power discriminant,
+arXiv:1904.07062; doi:10.1016/j.aim.2020.107318.
+\bibitem{MS} W. McCallum and R. Sharifi, A cup product in the
+Galois cohomology of number fields, arXiv:math/0202161v3.
+\bibitem{J} J. Min\'a\v{c}, M. Rogelstad and N. D. T\^an,
+Dimensions of Zassenhaus filtration subquotients of some
+pro-$p$-groups, arXiv:1405.6980v3.
+\bibitem{Wi} K. Wingberg, Free pro-$p$ extensions of number
+fields, author version, final example, pp. 9--10.
+\end{thebibliography}
+
+\appendix
+\section{Exact rational checks}
+The Python 3 code checks the two numerical constructions, and
+computes the irregular indices using the Bernoulli recurrence
+modulo $p$. No floating-point comparisons are used.
+\footnotesize
+\begin{verbatim}
+from fractions import Fraction as f
+
+def upper(p,d,r,z,a,b):
+    q = (1-a)**d * (1-a*a)**z / (1-d*a**p-z*a**(2*p))
+    y = (1-b)**r / (1-r*b**p)
+    return q+y-1+(d+r)*a*b
+
+assert upper(157,79,2,3000,f(1,79),f(1,2)) < -f(1131,100000)
+assert upper(157,79,2,2258,f(9,1580),f(2431,3160)) < -f(81,10000000)
+assert upper(491,246,3,0,f(1,246),f(2,5)) < -f(1199,100000)
+
+def irregular(p):
+    B,C = [1],[1,1]
+    for m in range(1,p-1):
+        C = [1]+[(a+b)%p for a,b in zip(C,C[1:])]+[1]
+        B.append(-sum(a*b for a,b in zip(C,B))*pow(m+1,-1,p)%p)
+    return [m for m in range(2,p-1,2) if B[m]==0]
+
+assert irregular(157)==[62,110]
+assert irregular(491)==[292,336,338]
+
+from fractions import Fraction as f
+a,b = f(1,10),f(1,5)
+def weight(j):
+    return max(a**u*b**v for u in range(1,5) for v in range(1,13)
+               if (3*u-v)%12 == j)
+total = 13*sum(weight(j) for j in range(0,12,2))+weight(1)+2*weight(11)
+assert total == f(28304,100000)
+cost = (1-a)**13*(1-a*a)**78*(1-a**3)**420/(1-511*a**157)
+assert cost+(1-b)**2/(1-2*b**157)-1+total < -f(716,10**6)
+
+\end{verbatim}
+\normalsize
+\noindent AI assistance was used.
+\end{document}

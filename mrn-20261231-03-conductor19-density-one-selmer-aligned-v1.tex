@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=28mm}
+\hypersetup{hidelinks,pdftitle={A density-one anticyclotomic Selmer theorem for the conductor-19 curve},pdfauthor={requirebuzz}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Norm}{N}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+
+\title{A density-one anticyclotomic Selmer theorem for the conductor-\(19\) curve}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For \(E=X_0(19)\) we prove that a single set of primes of relative density one works simultaneously over \(K_i=\Q(\zeta_{3^i})\), for every \(i\ge1\): the ordinary Selmer dual over \(K_i\) is a rank-one sign module and the \(p\)-primary Tate--Shafarevich group of \(E/K_i\) is zero. Every intermediate field in the maximal anticyclotomic \(\Z_p\)-extension compositum has the completed regular Selmer module. The main input beyond simultaneous unit special values is a one-prime Euler-system argument that works character by character, without a local torsion hypothesis on all characters at 3 simultaneously.
+\end{abstract}
+\section{Statement}
+For an algebraic extension \(F/\Q\), write \(X(F)\) for the Pontryagin dual of the ordinary \(p\)-primary Selmer group, defined by the direct limit from finite fields if needed. Set \(K_i=\Q(\zeta_{3^i})\), \(i\ge1\), and \(\chi=\chi_{-3}\), the quadratic character of \(K_1/\Q\). Let \(A_i/K_i\) denote the maximal subextension of the compositum of all \(\Z_p\)-extensions on whose Galois group conjugation acts by inversion. Write \(A_*=\bigcup_i A_i\), \(K_*=\bigcup_i K_i\).
+\begin{theorem}\label{thm:main}
+There is a relative-density-one set of primes \(P\) such that, for every \(p\in P\) and every \(i\ge1\),
+\[
+ X(K_i)=\Z_p(\chi),\qquad
+ \mathrm{Sha}(E/K_i)[p^\infty]=0,\qquad
+ X(F)\simeq\Z_p[[\operatorname{Gal}(F/K_i)]]
+ \quad(K_i\subseteq F\subseteq A_i).
+\]
+The infinite-rank version is as follows. Put \(B_*=\operatorname{Gal}(A_*/K_*)\simeq\prod_{j\ge1}\Z_p\) and \(\Delta_*=\operatorname{Gal}(K_*/\Q)\). Choose a complement to \(B_*\) in \(\operatorname{Gal}(A_*/\Q)\); the Selmer dual over \(A_*\) is \(\Z_p[[B_*]]\otimes\Z_p(\chi)\), with \(B_*\) acting by translation and \(\delta\in\Delta_*\) acting by \([b]\mapsto\chi(\delta)[\delta b\delta^{-1}]\). Over every \(\Q\subseteq F\subseteq A_*\) its closed coinvariants under \(\operatorname{Gal}(A_*/F)\) give \(X(F)\).
+\end{theorem}
+In particular, this does not characterize all directions involving the cyclotomic extension for the density-one set. Only the anticyclotomic directions are asserted in Theorem~\ref{thm:main}. We also prove that restriction induces an isomorphism of Selmer groups from \(K_1^{\rm cyc}\) to every \(K_i^{\rm cyc}\).
+
+\section{The allowed primes and base rank}
+The simultaneous unit theorem \cite{units} excludes at most \(O(\sqrt{x})\) primes up to \(x\) to ensure that \(\tau(\psi^{-1})L(E,\psi,1)/\Omega^{\psi(-1)}\) is a unit at all places over \(p\) for every primitive \(\psi\) of conductor \(3^i\), \(i\ge2\). We restrict further to \(p\ge5\), \(p\ne19\), to good ordinary primes for which \(T_pE\) has full Galois image, and impose that the order of \(a_p\bmod p\) not divide \(2\cdot3^j\) for any \(j\ge0\). These restrictions remove a density-zero set. The quantitative bound from the simultaneous unit theorem does not bound these additional exclusions. Multiplicative reduction at 19 excludes CM, so full Galois image fails at only finitely many primes by Serre's open image theorem. The conditions \(a_p=0,\pm1\) each have density zero by Chebotarev using trace congruences modulo \(5^b\): the \(5\)-adic image is open, and the upper density tends to zero as \(b\to\infty\). Supersingular \(p\ge5\) have \(a_p=0\). For the order restriction at the remaining primes, put \(s=v_3(p^2-1)\). For \(s\le S\), any prime of the forbidden kind divides one of the nonzero integers
+\[
+ a^{\,2\cdot3^S}-1,\qquad 2\le |a|\le 2\sqrt{x}.
+\]
+There are \(O(\sqrt{x}\,3^S\log x)\) distinct prime divisors of their product. For \(s>S\), the congruence \(p\equiv\pm1\bmod 3^{S+1}\) gives \(O(x/3^S+1)\) possible primes. Take \(3^S\asymp x^{1/4}\). These restrictions ensure nonanomaly at every \(p\)-adic place of every \(K_i\) and in its finite \(p\)-extensions, because the residue degrees divide \(2\cdot3^{i-1}\) times a power of \(p\).
+
+For the fixed base \(K_1\), \(E/\Q\) has analytic rank zero by \(S_+(0,1)=-2\) in \cite{units}. The quadratic twist by \(\chi\) has conductor 171 and sign \(-1\) (the root-number ratio is \(\chi(-19)=-1\)). Splitting the completed Mellin integral at its symmetric point gives, for \(x_0=2\pi/\sqrt{171}\) and \(E_1(y)=\int_y^\infty e^{-t}\,dt/t\),
+\[
+ \tfrac12 L'(E\otimes\chi,1)
+   =\sum_{m\ge1}\frac{a_m\chi(m)}m E_1(mx_0).
+\]
+The first term is at least \(e^{-x_0}/(1+x_0)>0.4\) by Jensen's inequality, since \(0.48<x_0<0.49\); the terms at 2 and 3 vanish. Since \(a_4=-2\), \(E_1(y)\le e^{-y}/y\), and \(|a_m|\le\sqrt m\,\tau(m)\le2m\), the absolute remainder is at most
+\[
+  \frac{e^{-4x_0}}{8x_0}
+       +\frac{2e^{-5x_0}}{5x_0(1-e^{-x_0})}<0.29.
+\]
+Thus \(E\otimes\chi\) has analytic rank one. By Gross--Zagier and Kolyvagin, the two curves have the corresponding algebraic ranks and finite Tate--Shafarevich groups. We further exclude the finite set of primes dividing these groups' orders. Decomposition under the quadratic action gives \(X(K_1)=\Z_p(\chi)\) and \(\mathrm{Sha}(E/K_1)[p^\infty]=0\).
+
+\section{An integral Euler-system input}
+Take \(p\) in the remaining set, \(K=K_i\), and a character \(\theta\) of \(\operatorname{Gal}(K/\Q)\) of conductor at least 9. Let \(\mathcal O\) be a finite unramified coefficient ring containing its values, \(k=\mathcal O/p\), \(T=T_pE\otimes\mathcal O(\theta)\), \(W=T/p\), \(W'=W^\vee(1)\). We use the \(k\)-linear dual in this notation. The local Kummer conditions on \(W,W'\) are the corresponding character components of those on \(E[p]\) over \(K\); \([K:\Q]\) is prime to \(p\).
+
+Take the Beilinson--Kato class \(b\in H^1(\Q,T)\) with the ramified set at 3, by \cite[Theorem 6.1, (6.1), and the proof of Theorem 7.14, Step 1]{Kataoka}, projecting to the chosen component after corestriction to \(K\). For every \(q\nmid 3\cdot19\cdot p\) split in \(K\) with \(q\equiv1\bmod p\), put \(G=\operatorname{Gal}(\Q(q)/\Q)\), where \(\Q(q)\) is the maximal \(p\)-subextension of \(\Q(\mu_q)\). Step 1 and the Kato norm relation give
+\begin{equation}\label{eq:norm}
+ f_q\in H^1(\Q,T\otimes\mathcal O[G]),\qquad
+ \varepsilon(f_q)=d_q b,\qquad d_q\mathcal O=(q+1-a_q)\mathcal O.
+\end{equation}
+Here \(\varepsilon\) is augmentation, and the regular coefficient action may be put in this convention by inversion. Indeed, on the bottom character, splitness of \(q\) leaves the factor \(1-a_q/q+1/q\); multiplying this by the unit \(q\) gives the same ideal. Integrality holds over \(K(\mu_p)\) and \(K(\mu_p)\Q(q)\): the residual representation is irreducible and has no invariants over these abelian extensions, by surjectivity. We need only this integral norm relation and the explicit reciprocity law, not the Fitting result of Theorem 7.14 or its other local hypotheses.
+
+\subsection{The exact local lattice at \(p\)}
+Let \(\psi=\theta\) or \(\theta^{-1}\) as determined by the character-component convention in (6.1) of \cite{Kataoka}. In the interpolation of the dual exponential, removing the Euler factor at \(p\) multiplies the central value by
+\[
+ 1-a_p\psi(p)/p+\psi(p)^2/p .
+\]
+Its valuation is precisely \(-1\): otherwise \(a_p\bmod p=\overline{\psi}(p)\), whose order divides \(2\cdot3^{i-1}\). There is no Euler factor at 3 since \(\psi\) is ramified there. The normalized value and the Gauss sum are \(p\)-units, and the prime-to-\(p\) trace and character normalization use only unit indices. Thus the relevant character coordinate of the dual exponential has valuation \(-1\).
+
+Write \(\mathcal R=\mathcal O_{K\otimes\Q_p}\otimes_{\Z_p}\mathcal O\). The trace form on \(\mathcal R\) is perfect, since \(K\) is unramified at \(p\). The formal logarithm for the invariant N\'eron differential takes the completed group of local points isomorphically onto \(p\mathcal R\): reduction has order prime to \(p\), and at an unramified base and \(p\ge5\) the formal logarithm is integral and invertible on \(p\mathcal R\). Under the reciprocity pairing \cite[(6.4)]{Kataoka}, the trace of the product of this logarithm with the dual exponential represents the integral local Tate pairing. It follows that the latter exponential is in \(p^{-1}\mathcal R\), and its component modulo \(\mathcal R\) in the selected character line is nonzero by the computed valuation. Idempotent projection of the perfectly trace-dual lattices identifies the \(\theta\)-component with the dual of the inverse-character component. The inverse-character Kummer space at \(p\) after reduction is one-dimensional over \(k\), from the normal basis of the unramified local algebra and the logarithm isomorphism. Therefore \(\operatorname{loc}_p\bar b\) pairs nontrivially with it.
+
+At 3 the twist is nontrivial on prime-to-\(p\) inertia, acting trivially on the underlying good-reduction Tate module, so local cohomology vanishes. Away from \(p,3,19\), the integral classes are unramified: \(H^1(I,T)\) is torsion-free and Frobenius invariants vanish rationally by the Weil bounds and the inertia twist. At 19, Tate monodromy has unit coefficient 3, so \(H^1(I,T)\) is torsion-free and its rational inertia coinvariant description includes a \((-1)\)-twist with Frobenius eigenvalues of absolute value different from one. Thus these classes are unramified at 19 too. These arguments persist under any finite-order unramified coefficient twist. The Kummer local condition for \(W'\) outside \(p\) is unramified (also at 19 since the Tamagawa number 3 is a unit). Local Tate reciprocity with \(\bar b\) now forces \(\operatorname{loc}_p y=0\) for any global Selmer class \(y\) with coefficients in \(W'\).
+
+\section{An auxiliary prime and the derivative}
+Suppose \(y\ne0\). We choose \(q\) as in \eqref{eq:norm} with
+\[
+ \rho_{p^2}(\mathrm{Frob}_q)\sim
+   \begin{pmatrix}1&1\\p&1+p\end{pmatrix}\pmod{p^2},
+ \qquad
+ \operatorname{loc}_q\bar b\ne0,\qquad \operatorname{loc}_q y\ne0 .
+\]
+The division field at \(p^2\) intersects \(K\) trivially: its maximal abelian quotient is the determinant quotient, giving a \(p\)-power conductor cyclotomic field, whereas \(K\) has \(3\)-power conductor. The finite product quotient has central \((-I,1)\), acting as \(-1\) on both residual modules, so its first cohomology with either coefficient module vanishes. Thus both classes have nonzero restrictions to the absolute Galois group of the compositum. The \(k\)-span of each such restricted image is full by irreducibility. Fix a lift of the displayed matrix together with the identity on \(K\) and vary it by the kernel. On its finite elementary abelian quotient defined by the two restrictions, the condition that either unramified evaluation vanish in the appropriate Frobenius coinvariants removes at most one proper affine \(\F_p\)-subspace per class. Two such subspaces cannot cover it for \(p\ge5\). Chebotarev gives the asserted \(q\) outside the finite bad set. Its determinant and trace give \(p^2\mid q-1\) and \(v_p(q+1-a_q)=1\); residual Frobenius is nonidentity unipotent.
+
+Write \(R=\mathcal O[G]\), \(J=\ker\varepsilon\), \(m=|G|\). Adjust a representative cocycle \(f\) of \(f_q\) so that \(\varepsilon f=d_q b\) on cocycles, using surjectivity of augmentation. Modulo \(p\), \(f\) takes values in \(W\otimes J/(pJ)\). Its projection to \(W\otimes J/(pJ+J^2)\simeq W\) is a global class \(\kappa\); the isomorphism sends \(\sigma-1\) to 1 for a chosen generator \(\sigma\) of \(G\). Let \(\tau\) be a tame inertia generator at \(q\) mapping to \(\sigma\), and \(\phi\) arithmetic Frobenius chosen with trivial image in \(G\). Put \(F=\rho_T(\phi)\). Since \(b\) is unramified, \(f(\tau)=(\sigma-1)w\). Applying the cocycle law to \(\phi\tau=\tau^q\phi\) yields
+\[
+ (F-1)(\sigma-1)w=(\sigma-1)f(\phi).
+\]
+Indeed \(\sigma^q=\sigma\) and \(\sum_{j=0}^{q-1}\sigma^j\) acts as identity on \(J\), because the full group sum kills \(J\). As \(\operatorname{Ann}_R(\sigma-1)\) is generated by the group sum, augmentation gives
+\[
+ (F-1)\varepsilon(w)=d_q b(\phi)+m v,\qquad v\in T .
+\]
+Multiply by the adjugate, divide by \(\det(F-1)=q+1-a_q\), and reduce modulo \(p\). The error vanishes because \(p^2\mid m\) and the determinant has valuation one. Consequently
+\[
+ \kappa(\tau)=
+    \overline{d_q/\det(F-1)}\
+    \operatorname{adj}(\overline F-1)\bar b(\phi)\ne0.
+\]
+The adjugate of the residual rank-one matrix has kernel its image, so nonvanishing is precisely the unramified evaluation condition on \(\bar b\).
+
+At primes other than \(q,p\), the ring factor is unramified and the integral cohomology calculation above makes \(f\) unramified, including the vanishing at 3. To see that \(\kappa\) remains unramified, apply the exponent-weight map \(\sum r_j\sigma^j\mapsto\sum j\bar r_j\) to a local inertia coboundary; inertia acts trivially on \(R\) here, so the resulting restriction is again a coboundary. At \(p\) the class \(y\) has zero localization. At \(q\), the one-dimensional singular quotient and dual unramified line pair perfectly and the displayed classes on both lines are nonzero. Their sum of local pairings is therefore nonzero, contrary to global reciprocity. Hence \(y=0\).
+
+\section{Selmer modules in the tower}
+Both signs of \(\theta\) run through the same set of characters. By Shapiro and the character idempotents this proves the vanishing of every conductor-at-least-9 component of the \(p\)-Selmer group. The corresponding \(p\)-primary components vanish because \(E(K)[p]=0\) and a nonzero \(p\)-primary group has nonzero \(p\)-torsion. The remaining Selmer over \(K_i\) is that of \(K_1\) by restriction and prime-to-\(p\) descent. The rank-one Mordell--Weil part already supplied by \(K_1\) fills it, yielding the Tate--Shafarevich assertion.
+
+Put \(D=E[p^\infty]\). At a \(p\)-adic field \(B\) in a finite \(p\)-extension of \(K_i\), the ordinary filtration is \(0\to D^+\to D\to D^-\to0\). The unramified \(D^-\) has no invariants because its residual eigenvalue has order not dividing \(2\cdot3^{i-1}\) times any power of \(p\), and \(D^+[p]\) has nontrivial cyclotomic inertia: the inertia action of order \(p-1\) cannot be killed by the \(p\)-extension of an unramified base. Thus \(D(B)=0\), also implying the global vanishing. The local Kummer condition is
+\(\ker(H^1(B,D)\to H^1(B,D^-))=H^1(B,D^+)\).
+One inclusion follows by taking divisions in the formal group of a finite-index subgroup of points. For equality, the right side is divisible of corank \([B:\Q_p]\): use local Tate duality and the vanishing of invariants of \(D^-\) on the Cartier dual side, and the local Euler characteristic. The Kummer image is divisible of the same corank and hence equal. The quotient local condition embeds into \(H^1(B,D^-)\), on which restriction is injective by inflation--restriction and the same invariant vanishing.
+
+Away from \(p\) the Kummer condition is zero. For an unramified extension, the kernel of restriction on \(H^1\) is contained in the unramified subgroup. At good primes, \(\operatorname{Frob}-1\) is surjective on \(D\) by the Weil bounds; at 19 its action is surjective on inertia invariants \(\mu_{p^\infty}\), using the Tate parameter valuation 3. Thus the unramified subgroup is zero also at 19. This applies because all these \(\Z_p\)-extensions are unramified outside \(p\). Now global inflation--restriction and the local injections show that every finite restriction identifies the lower Selmer group with the upper invariants. For infinite levels the same argument uses continuous cohomology or takes direct limits of the finite-level statement: a fixed class is represented at a finite level, and injectivity of all later restrictions means it is fixed already by every element acting there. Consequently \(X(F)\) is the appropriate group of closed coinvariants, compatibly with all restrictions.
+
+Exact control implies the vanishing of the same high-conductor components over \(K_i^{\rm cyc}\): a nonzero discrete \(p\)-primary component under a pro-\(p\) group has nonzero invariant \(p\)-torsion, as seen on its finite orbit span. This also proves the cyclotomic restriction claim in the introduction. It does not, by itself, determine \(X(K_1^{\rm cyc})\).
+
+For every finite \(M/K_i\) inside \(A_i\), the extension \(M/K_i^+\) is dihedral, with possible ramification only at primes of good ordinary reduction over \(p\). The nonanomaly established above verifies the local hypothesis at the \(p\)-primes fixed by conjugation in \cite[Theorems 7.1--7.2]{MR}. The base corank is one, so \(X(M)\) has \(\Z_p\)-rank at least \([M:K_i]\). Exact control and compact Nakayama give a surjection from the regular group ring, necessarily an isomorphism by equality of ranks and torsion-freeness of its domain. Pass to finite-layer inverse limits for general \(F\) containing \(K_i\).
+
+Leopoldt gives \(\operatorname{Gal}(A_i/K_i)\simeq\Z_p^{3^{i-1}}\); the restriction maps between stages are split surjections, since \(K_{i+1}/K_i\) has degree 3. Their inverse limit is the indicated product. Choose lifts of regular-module generators compatibly, projecting each lift to the \(\chi\)-component under a fixed complement given by profinite Schur--Zassenhaus. Each finite stage uses only a finite prime-to-\(p\) quotient of the complement; projection preserves the generator at augmentation and is compatible with restriction. This proves the signed action at the top. For fields containing \(K_*\), the compatible finite-stage coinvariant descriptions give the closed coinvariants. For arbitrary \(F\subseteq A_*\), apply those descriptions to \(FK_*\), then descend along \(FK_*/F\) using restriction and corestriction on finite prime-to-\(p\) layers and passage to the direct limit. This proves Theorem~\ref{thm:main}.
+
+\paragraph{Scope.}
+The result concerns a fixed non-CM curve and the tower prime 3, with a density-one set of ordinary Selmer primes and no exceptional layers. It is related to, but is not a case in the stated range of, the non-equal-characteristic conjecture in \cite{KL}, which restricts both primes to be prime to 6. The quantitative exception bound from \cite{units} applies to the unit-value theorem, not to every exclusion used in the Selmer theorem here.
+
+\begin{thebibliography}{9}
+\bibitem{units} requirebuzz, \emph{Simultaneous unit special values in the conductor-\(19\) cubic tower}, companion manuscript, revised prime count.
+\bibitem{Kataoka} T. Kataoka, Equivariant Iwasawa theory for elliptic curves,
+\emph{Math. Z.} \textbf{298} (2021), 1653--1725; \href{https://arxiv.org/abs/2008.02422}{arXiv:2008.02422}.
+\bibitem{KL} D. Kundu and A. Lei, On a question in non-equal characteristic Iwasawa theory for elliptic curves,
+\emph{Proc. Roy. Soc. Edinburgh Sect. A}, \href{https://www.cambridge.org/core/journals/proceedings-of-the-royal-society-of-edinburgh-section-a-mathematics/article/on-a-question-in-nonequal-characteristic-iwasawa-theory-for-elliptic-curves/ED21CCBD8CDE837BC37CC5EAD9855D44}{publisher version}.
+\bibitem{MR} B. Mazur and K. Rubin, Finding large Selmer rank via an arithmetic theory of local constants,
+\emph{Ann. of Math.} \textbf{166} (2007), 579--612.
+\end{thebibliography}
+\par\medskip
+AI assistance was used.
+\end{document}

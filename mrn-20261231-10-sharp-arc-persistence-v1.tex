@@ -1,0 +1,212 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\title{Sharp Gaussian persistence on a circular spectral arc}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a real stationary Gaussian sequence whose spectrum is supported on a single symmetric circular arc separated from frequency zero, we obtain the persistence probability to relative error \(o(1)\). When the symmetric endpoint density has exponent \(\beta>-1\) and the remaining factor is positive and analytic, the power prefactor is \(n^{-1/24-\beta^2/2}\). We identify the constant at order one using a scaled inverse covariance, a variational normalisation and a Fredholm determinant. For the uniform arc, the power is \(n^{-1/24}\).
+\end{abstract}
+\section{Statement}
+Fix \(0<a<\pi\), put \(c=\cos(a/2),\,s=\sin(a/2)\), and let the finite positive spectral measure \(\mu\) of a real centred stationary Gaussian sequence be supported on \(a\le\theta\le2\pi-a\). Assume its pushforward by \(X=\cos(\theta/2)/c\) is
+\[
+    (1-X^2)^\beta w(X)\,dX,
+\]
+where \(\beta>-1\) and \(w\) is positive, even and real analytic on a neighbourhood of \([-1,1]\). Write \(N=n+1\), where \(n\) is the last index, and let \(T=(\int z^{i-j}\,d\mu(z))_{i,j=0}^n\).
+\begin{theorem}
+For finite constants \(B,C\), specified below,
+\[
+ \PP(X_0>0,\ldots,X_n>0)
+ =n^{-(1/24+\beta^2/2)}\exp\{-n^2 I-n B-C\}(1+o(1)),
+\]
+where \(I=(\pi-a)\tan(a/2)/4-\tfrac12\log c\). Here \(X_j\) denotes the Gaussian sequence, not the interval coordinate used in the spectral density.
+\end{theorem}
+The quadratic scale for processes with a spectral gap is related to the continuous-time bounds of \cite{FFJNN}; see \cite{earlier} for the earlier discrete result. We use the arc Toeplitz determinant theorem of Krasovsky \cite{Kras} as an external input. It controls only the covariance determinant; the orthant integral involves the inverse covariance in all coordinate directions.
+
+\section{Arc coordinates and the orthant integral}
+Put \(h(w)=(cw-1)/(w-c)\), \(z(w)=wh(w)\), and lift \(\mu\) to the circle by giving equal weight to the two roots over \(z\). Let \(f\,dm\) be the distribution of \(u=1/w\) under this lift, where \(dm\) is normalised arc length, and let \(D\) be the outer function with \(|D|^2=f\), \(D(0)>0\). The nondegenerate branch points give density with power \(2\beta+1\) in \(u\), so \(\log f\in L^1(dm)\). The lift is invariant under the involution \(u\mapsto 1/h(1/u)\); it is also conjugation invariant. In particular \(D>0\) on \([0,c]\).
+
+Set \(P_0=1\), \(P_j(z(w))=w^j+h(w)^j\) for \(j\ge1\), and \(b_{j,l}=[z^l]P_j\), zero outside its degree range. Put \(b_i=b_{n,i}\). For \(j>0\) the polynomial is the trace of the \(j\)-th power of \(c^{-1}\left(\begin{smallmatrix}1&sz\\s&z\end{smallmatrix}\right)\). Thus its coefficients are positive and proportional to the total weights \(s^{\#\text{changes}}\) of cyclic binary strings with prescribed weight. Define
+\[
+ L(t)=t/2+\operatorname{arcosh}(\cosh(t/2)/c),\quad
+ L'(t_x)=x,\quad H(x)=L(t_x)-xt_x,\quad r(x)=e^{-L(t_x)}.
+\]
+The endpoint values are \(r(0)=c,\ r(1)=0\); \(H(0)=H(1)=-\log c\). The variance function is
+\[
+ v(x)=L''(t_x)=x(1-x)\sqrt{1-c^2(2x-1)^2}/s .
+\]
+With \(x_i=i/n\), set \(K_{ij}=(T^{-1})_{ij}/(b_i b_j)\). We will obtain the uniform limit
+\begin{equation}\label{eq:k}
+ K_{ij}=k(x_i,x_j)+o(1),\qquad
+ k(x,y)=\{2D(r(x))D(r(y))(1-r(x)r(y))\}^{-1}.
+\end{equation}
+
+For clarity we justify this limit first. For each fixed \(\ell\), the coefficient ratio \(b_{n-\ell,i}/b_i\) tends to \(r(x)^\ell\) if \(x_i\to x\). In the interior this is the leading saddle approximation on \(|z|=e^{t_{x_i}}\); the uniform estimates used below in Section~\ref{sec:saddle} also prove it. At \(x=0,1\) use the cyclic strings: a specified site is 1 with probability \(i/n\); deleting a prescribed block of zeros changes the number of changes by at most two, and by zero if both neighbours are zero. In particular the ratio is at most \(s^{-2}c^\ell\). The bound also holds when \(n-\ell=0\) by direct evaluation.
+
+For a polynomial \(P=\sum_{j=0}^n e_jP_j\) with norm at most 1 in \(L^2(\mu)\), write \(Q_n(u)=u^n P(z(1/u))\). Its first \(n\) coefficients are \(e_n,\ldots,e_1\), and the next is \(e_0+\sum_{j\ge1} c^j e_j\). Then \(\|DQ_n\|_{H^2}\le1\). Along a weakly convergent subsequence \(DQ_n\rightharpoonup DQ\), Cauchy's estimate on radius \(\rho\in(c,1)\), including the indicated correction to the last coefficient, gives \(|e_{n-\ell}|\le C_\rho\rho^{-\ell}\). The coefficient ratio bound gives \([z^i]P/b_i\to Q(r(x))\).
+
+In fact \(2\|DQ\|_2^2\le1\). The two functions \(w^nR(1/w)\) and \(h(w)^n S(1/h(w))\) are asymptotically orthogonal for \(R,S\in L^2(fdm)\): the derivative of the phase of \(w/h(w)\) is \(1+(1-c^2)/|w-c|^2\), so the Riemann--Lebesgue lemma applies after change of variable. Pair \(P(z(w))\) with the sum of these two functions for \(R=S=Q\). The pairing and squared norm of the sum both tend to \(2\|DQ\|_2^2\), proving the bound. Conversely use \(P=\sum_{\ell=0}^p q_\ell P_{n-\ell}\) for a fixed \(Q(u)=\sum_{\ell=0}^p q_\ell u^\ell\). Its squared norm tends to \(2\|DQ\|_2^2\). The outer property gives density of polynomial multiples of \(D\) in \(H^2\): one may replace its boundary modulus by \(\max(|D|,\epsilon)\), divide by the resulting outer function and approximate the bounded analytic quotient factor first radially and then by Taylor polynomials. Thus the extremal squared norms of linear combinations of coefficient functionals converge to those of evaluation at the respective \(r(x)\) in the norm \(\sqrt2\|DQ\|_2\). The Hardy reproducing kernel and polarisation prove \eqref{eq:k}; compactness in the scaled indices proves uniformity.
+
+For large \(n\), every entry of \(K\) is bounded above and below by positive constants. The positive minimiser \(m_i^{(n)}\) of \(\Phi(m)=m^\top K m/(2N)-\sum_i\log m_i\) satisfies \(m_i^{(n)}(Km^{(n)})_i=N\); existence follows from coercivity and the boundary divergence, uniqueness from strict convexity. The entry bounds show \(m_i^{(n)}\asymp1\): compare \((Km)_i/N\) to the component average of \(m\) and average the reciprocal inequalities. Let \(M=\operatorname{diag}(m^{(n)})\), \(A=MKM/N\). Substitution of \(y_i=\sqrt N b_i X_i=m_i^{(n)}(1+\xi_i)\), with \(\xi_i\) independent mean-one exponentials minus one, rewrites the orthant integral exactly as
+\[
+ \frac{\prod_i m_i^{(n)}}{(2\pi N)^{N/2}\sqrt{\det T}\prod_i b_i}
+ e^{N/2}\EE e^{-\xi^\top A\xi/2}.
+\]
+Here the linear term in the exponent was included in the product of exponential densities. Replace \(\xi_i\) successively by standard normals. Writing \(A\) as a Gram matrix, each associated vector has norm \(O(N^{-1/2})\), and the function \(z\mapsto e^{-\|z\|^2/2}\) has uniformly bounded third directional derivative in unit directions. Taylor expansion through the common first two moments gives total error \(O(N^{-1/2})\). Jensen's inequality gives a positive lower bound since \(\operatorname{tr} A=O(1)\). Hence
+\begin{equation}\label{eq:log}
+ -\log\PP(\text{persistence})=
+ \frac N2(\log(2\pi N)-1)+\frac12\log\det T+
+ \sum_i\log b_i-\sum_i\log m_i^{(n)}
+ +\frac12\log\det(I+A)+o(1).
+\end{equation}
+
+\section{A summable saddle expansion}\label{sec:saddle}
+Set \(V=x(1-x)\), \(h_b=-x\log x-(1-x)\log(1-x)\),
+\[
+ E=H+\log c-h_b,\qquad L_0=\tfrac12\log(V/v),\qquad
+ U=\frac{L^{(4)}(t_x)}{8v^2}
+   -\frac{5L^{(3)}(t_x)^2}{24v^3}-\frac{1-1/V}{12}.
+\]
+These extend analytically across the endpoints: use \(E''=1/V-1/v\), \(v/V=1\) at the endpoints, \(L^{(3)}=vv'\) and \(L^{(4)}=v(v')^2+v^2v''\). Also \(E,L_0\) vanish at both endpoints and \(E'(0)=-E'(1)=2\log s\), by \(L(t)=-\log c+s^2 e^t+O(e^{2t})\) on the left and by symmetry. We require
+\begin{equation}\label{eq:b}
+ \sum_i\log b_i
+ =n^2\int_0^1 H-\frac n2\log n
+ +n\left[-\log c+1-\frac12\log(2\pi)+\int_0^1L_0\right]
+ -\frac13\log n+C_b+o(1),
+\end{equation}
+where \(C_b=C_{\rm bin}-\tfrac13\log s+\int_0^1 U\), and \(C_{\rm bin}\) is the constant in the corresponding asymptotic sum of \(\log\binom ni\).
+
+Here are details of the uniform error estimate. On the circle \(z=e^{t_x+i\theta}\), the two eigenvalue powers of the transfer matrix give the coefficient Cauchy integral. For \(e^{t_x}\) small, the logarithm of the dominant eigenvalue, with its constant removed, is \(s^2 z+O(z^2)\) by a convergent power series. The inequality \(1-\cos(k\theta)\le k^2(1-\cos\theta)\) gives a real-part drop \(\gtrsim e^{t_x}(1-\cos\theta)\); the other eigenvalue is exponentially negligible. Away from small or large radii, strict spectral contraction for \(\theta\ne0\) follows by bounding the absolute value of the square of the transfer matrix by the positive matrix at radius \(e^{t_x}\): each entry is a sum over two intermediate states with distinct phases. On compact radius and angle subintervals away from the saddle the contraction is uniform. Reciprocity handles large radii.
+
+Write \(q=\min(i,n-i)\), so \(nv\asymp q\). In the region \(|z_0|\le q^{1/24}\), \(\theta=z_0/\sqrt{nv}\), Taylor expansion of the saddle phase through order five gives error \(O(|z_0|^6/q^2)\); derivatives of order at least two, in a fixed neighbourhood, are \(O(v)\), by the power series at the endpoints. Outside this region the preceding bounds give stretched exponential error \(O(e^{-\epsilon q^{1/12}})\) relative to the saddle scale, for some \(\epsilon>0\). Expanding the exponential through order \(q^{-3/2}\) kills odd terms by symmetry. The integral of the remainder is \(O(q^{-2})\), by domination by a fixed polynomial times \(e^{-z_0^2/4}\). The fourth and sixth Gaussian moments are 3 and 15. Subtracting the Stirling correction of \(\binom ni\) gives
+\[
+ \log\{c^n b_i/\tbinom ni\}=n E(x_i)+L_0(x_i)+U(x_i)/n+O(q^{-2}).
+\]
+For each fixed \(i\), the error tends to zero because \(c^n b_i\sim(ns^2)^i/i!\), as follows by extracting the fixed coefficient of the same power series; the other end follows by reciprocity. Dominated summation, including the two endpoints where the error is \(O(n^{-1})\), gives total error \(o(1)\). The exact identity
+\(\sum_i\log\binom ni=2\sum_{i=1}^n i\log i-N\log(n!)\)
+and Euler--Maclaurin give
+\(n^2/2-(n/2)\log n+n(1-\tfrac12\log(2\pi))-\tfrac13\log n+C_{\rm bin}+o(1)\).
+The endpoint derivative term of \(n\sum E\) is \(-\tfrac13\log s\). This proves \eqref{eq:b}.
+
+We also need coefficients with a shift. For integers \(0\le b\le l\le n\), write
+\[
+ D_{lb}(i)=b_{n-l,i-b}/b_i,\quad P_{lb}(x)=r(x)^{l-b}r(1-x)^b,\quad
+ Q_{lb}=\tfrac12 P_{lb}
+ \left[l-\frac{(b-lx)^2}{v}+\frac{(b-lx)v'}{v}\right].
+\]
+The \(Q_{lb}\) are extended by continuity at the endpoints. For every fixed \(d>0\),
+\begin{equation}\label{eq:ratio}
+ \sum_{i,l,b}(1+l)^d\left|D_{lb}(i)-P_{lb}(x_i)-Q_{lb}(x_i)/n\right|=o(1).
+\end{equation}
+To see this, multiply the preceding integral by the analytic amplitude \(e^{bt-lL(t)}\). Here \(L(-t)=L(t)-t\). The amplitude and its fixed-order derivatives are \(O(\rho^l)\) near the saddle for any fixed \(\rho\in(c,1)\) with the neighbourhood chosen sufficiently small. This follows from factoring it as \(e^{-(l-b)L(t)}e^{-b L(-t)}\), including at small or large radii. Amplitude derivatives give the correction \(-P''(t)/(2v)+P'(t)L^{(3)}(t)/(2v^2)\), where differentiation is with respect to \(t\) before setting \(t=t_x\). This is \(Q_{lb}(x)\). Division by the unamplified saddle integral gives error \(O(\rho^l q^{-2})\) for \(l\le n/2\), using the same fifth-order phase expansion and third-order amplitude expansion; far from the saddle the degree \(n-l\ge n/2\) suffices. The deletion estimate for a prescribed block with \(b\) ones gives \(D_{lb}\le s^{-2}c^l\) and hence exponential tails for \(l>n/2\). At fixed distance from the left endpoint, the chance of a required 1 is at most \(i/n\); a prescribed all-zero block gives the earlier ratio limit. The right endpoint is analogous. Thus the residual tends to zero pointwise at each fixed end distance and fixed shift, and the displayed summable bound proves \eqref{eq:ratio}. Removable poles in \(Q_{lb}\) follow from \(r(x)\) vanishing simply at 1 and \(v\) vanishing simply at both ends. Its fixed-order \(x\)-derivatives also decay geometrically in \(l\) up to polynomial factors, by analytic continuation to a fixed small neighbourhood.
+
+\section{The Jacobi basis and the first correction of \(K\)}
+For real coefficient polynomials, decompose
+\[
+ e^{-in\theta/2}P(e^{i\theta})=A_0(X)+i\sin(\theta/2)A_1(X).
+\]
+The degrees are at most \(n,n-1\), with the respective parities, by the cosine and sine multiple-angle identities. The two parts are orthogonal for the real scalar product. Write \(\lambda=\beta+1/2\), and let \(p_k^J\) be the positive-leading orthonormal polynomials for \((1-X^2)^\beta\,dX\). For each part \(\epsilon=0,1\), use degrees \(k=n-\epsilon-2j\ge0\). Their descending Gram matrices \(G_n^\epsilon\) are the compressions of \(w_\epsilon(\mathcal J)\), where \(\mathcal J\) is the Jacobi matrix of multiplication by \(X\), and
+\(w_0=w,\ w_1=(1-c^2X^2)w\).
+Define bounded invertible operators on \(\ell^2(\mathbb N_0)\) by
+\[
+ (S_\epsilon)_{ij}=\int_0^{2\pi}
+   w_\epsilon(\cos t)e^{2(i-j)it}\frac{dt}{2\pi},\qquad R_\epsilon=S_\epsilon^{-1}.
+\]
+The Gegenbauer recurrence (the Chebyshev recurrence when \(\lambda=0\)) has zero diagonal and squared off-diagonal entries
+\(k(k+2\lambda-1)/[4(k+\lambda)(k+\lambda-1)]=1/4+O(k^{-2})\) for large \(k\).
+
+For \(i,j\le n/10\), the ascending-index positions corresponding to the descending rows and columns are at least \(n/3\). Extend \(\mathcal J\) to negative indices by direct sum and compare with the two-sided constant-coefficient matrix with off-diagonal \(1/2\). On a fixed analytic functional-calculus contour enclosing \([-1,1]\), their resolvents have exponentially decaying entries, by small exponentially weighted conjugation of the tridiagonal matrices. The resolvent identity gives \(O(n^{-2}e^{-\epsilon'|i'-j'|})\) entry errors for ascending indices \(i',j'\ge n/3\): matrix differences at indices at least \(n/6\) are \(O(n^{-2})\), and lower indices have an exponentially small contribution. Cauchy's formula transfers this to the analytic \(w_\epsilon\). Fourier transforming the constant matrix gives \(S_\epsilon\) after compression to every second index. Both Gram matrices and their Toeplitz comparison have bounded inverses since their symbols are bounded below. Exponential decay for these inverses follows by the same weighted conjugation, now using the exponential decay of matrix entries to bound the conjugation perturbation in operator norm. Extend the finite Gram matrix by the identity and apply the inverse-difference identity; split intermediate descending indices at \(n/4\). High indices are suppressed by inverse off-diagonal decay, and low indices use the \(O(n^{-2})\) bound above. Therefore
+\[
+ ((G_n^\epsilon)^{-1})_{ij}=(R_\epsilon)_{ij}+O(n^{-2})
+ \qquad(0\le i,j\le n/10).
+\]
+
+For the coefficient of \(2T_{k-2p}\) in \(p_k^J\), using \(T_0\) for the zero mode, denote it by \(a_{kp}\). The generating function
+\((1-2Xz+z^2)^{-\lambda}\) at \(X=\cos t\) and the Gegenbauer norm give, for \(k\ge1,\lambda\ne0\),
+\[
+ a_{kp}=L_k\frac{(\lambda)_p}{p!}\frac{(\lambda)_{k-p}/(k-p)!}{(\lambda)_k/k!},
+ \qquad
+ L_k^2=\frac{2^{2\lambda-1}}{\pi}
+       \frac{(k+\lambda)\Gamma(k+\lambda)^2}{\Gamma(k+1)\Gamma(k+2\lambda)}.
+\]
+Take \(L_k>0\), also when \(\lambda<0\). For \(\lambda=0\), only \(p=0\) contributes with \(L_k=1/\sqrt{2\pi}\). The constant polynomial uses its ordinary norm. With \(d_\lambda=\lambda(1-\lambda)\), \(A_p=\sqrt{2^{2\lambda-1}/\pi}\,(\lambda)_p/p!\), expansion of the gamma quotient and the product of \(p\) ratios \((k-i)/(k-i+\lambda-1)\) yields, uniformly for \(j+p\le n/10\),
+\[
+ a_{kp}=A_p\left(1+\frac{d_\lambda/2+(1-\lambda)p}{n}\right)
+    +O_\lambda((1+j+p)^{C_\lambda}/n^2).
+\]
+In the full range \(p\le k/2\), the quotients are bounded by a polynomial in \(1+p\). For each \(j,p,\epsilon\), set \(l=2(j+p)+\epsilon, b=j+p\) and define
+\([F]_0=F_{l,b}\), \([F]_1=(F_{l,b+1}-F_{l,b})/2\), using the shift arrays above. These are the coefficient maps: the even part contributes \(z^{j+p}P_k\) with \(k\) lowered by \(2p\), while the odd part has the additional factor \((z-1)/2\); in the zero mode use \(P_0=1\). Put
+\[
+ p_j^\epsilon(x)=\sum_{p\ge0}A_p[P(x)]_\epsilon,\qquad
+ q_j^\epsilon(x)=\sum_{p\ge0}A_p\{[Q(x)]_\epsilon+
+     (d_\lambda/2+(1-\lambda)p)[P(x)]_\epsilon\}.
+\]
+By \eqref{eq:ratio} the coefficient vectors divided by \(b_i\) differ from
+\(p^\epsilon(x_i)+q^\epsilon(x_i)/n\) in total entrywise absolute sum \(o(1)\) over \(i,j\). The terms \(j+p>n/10\) are geometrically small. Applying the inverse Gram bounds and the norm identity for coefficient functionals gives
+\begin{equation}\label{eq:K}
+ K_{ij}=k(x_i,x_j)+\frac{k_1(x_i,x_j)}{n}+R_{ij},
+ \qquad N^{-1}\sum_{i,j}|R_{ij}|=o(1),
+\end{equation}
+where \(k_1(x,y)=\sum_{\epsilon=0}^1
+ (q^\epsilon(x)^\top R_\epsilon p^\epsilon(y)+
+  p^\epsilon(x)^\top R_\epsilon q^\epsilon(y))\).
+Indeed the total absolute error from replacing either vector is \(o(N)\) by its summed bound and the uniform absolute sums of the other vectors; inverse entry errors contribute \(O(1)\) to the double sum. The leading kernel is identified by \eqref{eq:k}. Both kernels are smooth to the endpoints.
+
+\section{Determinant, normalisation and assembly}
+Krasovsky's arc Toeplitz theorem \cite[formulas (5), (7)]{Kras} supplies
+\[
+ \log\det T=nN\log c+N g_0+(\beta^2-1/4)\log n+C_G+o(1),\qquad
+ g_0=\log(2D(0)^2).
+\]
+For the applicability of that theorem, changing \(X\) back to \(\theta\) gives density exponent \(\beta\) at each endpoint, with positive symmetric analytic remainder. In its notation use endpoint parameters \(\alpha_1=\alpha_R=\beta/2>-1/2\), no interior singularity; the determinant uses the Fourier symbol with \(d\mu=f_{\rm arc}\,d\theta/(2\pi)\). The identification of the linear coefficient is independent of notation: the last diagonal of \eqref{eq:k} tends to \(1/(2D(0)^2)\); the Schur complement for the last row of \(T\) gives the consecutive determinant ratio \(c^{2n}/K_{nn}\). Summing its log gives the stated \(g_0\) by Ces\`aro convergence. Here \(C_G\) denotes the resulting constant from the arc determinant, equivalently the corresponding limit after subtraction of the other terms in this display.
+
+There is a unique positive continuous \(m\) on \([0,1]\) with
+\(m(x)\int_0^1 k(x,y)m(y)\,dy=1\),
+and \(m_i^{(n)}=m(x_i)+o(1)\) uniformly. Indeed the reciprocal discrete sums built with \(k(x,x_i)\) are bounded and equicontinuous, and agree with the minimisers at grid points to \(o(1)\) by \eqref{eq:k}. Subsequence limits solve the equation. For two solutions, pair their difference with its image under \(k\). This is nonnegative by positive semidefiniteness of the reproducing kernel, and strictly negative by the reciprocal equation unless they coincide. Smoothness follows from the same reciprocal equation. Set \(a_0(x,y)=m(x)k(x,y)m(y)\) and denote the integral operator with this kernel by \(\mathcal A\).
+
+We claim that
+\[
+ \sum_i\log m_i^{(n)}
+ =n\int_0^1\log m+\tfrac12\log(m(0)m(1))
+ -\tfrac12\int_0^1\!\int_0^1 m(x)k_1(x,y)m(y)\,dx\,dy+o(1).
+\]
+Indeed, at the vector \(z_i=m(x_i)\) the gradient of \(\Phi\) has \(\ell^\infty\)-norm \(o(1)\) by \eqref{eq:k}, and \(\ell^1\)-norm \(O(1)\) by \eqref{eq:K} and the uniform quadrature bound for smooth functions. Its squared \(\ell^2\)-norm is \(o(1)\). On the segment to the true minimiser the Hessian has a fixed positive lower bound, because both vectors are uniformly bounded above. Thus the difference of their objective values is \(o(1)\). Since \(m^{(n)\top}Km^{(n)}=N^2\), the claim follows by evaluating \(\Phi(z)\) with \eqref{eq:K}. In detail each row and column integral of \(a_0\) is 1, cancelling the first-order boundary quadrature corrections in the double grid average. The sum of \(\log m(x_i)\) has only its usual endpoint correction.
+
+Also \(\det(I+A)\to\det(I+\mathcal A)\), where the right side is the Fredholm series. In each fixed degree the principal-minor expansion of the discrete determinant is a Riemann sum; repeated indices contribute zero. Hadamard's inequality for the positive-semidefinite kernel matrices bounds the degree-\(p\) term by \(C^p/p!\), allowing summation. This argument also shows the limiting determinant is finite and positive.
+
+Combining all terms in \eqref{eq:log} gives
+\[
+ \begin{split}
+ I &=\int_0^1 H(x)\,dx+\tfrac12\log c,\\
+ B &=\tfrac12-\tfrac12\log c+\tfrac12g_0+\int_0^1(L_0-\log m),\\
+ C &=\tfrac12\log(2\pi)+\tfrac12(g_0+C_G)+C_b
+       -\tfrac12\log(m(0)m(1))+\tfrac12\log\det(I+\mathcal A)\\
+   &\hspace{2em}+\tfrac12\int_0^1\!\int_0^1m(x)k_1(x,y)m(y)\,dx\,dy .
+ \end{split}
+\]
+The log coefficient is \(1/2-1/3+(\beta^2-1/4)/2=1/24+\beta^2/2\).
+To evaluate \(I\), differentiate \(H=L(t_x)-xt_x\) at fixed \(x\):
+\(\partial_a H=\sqrt{1-c^2(2x-1)^2}/(2c)\).
+The integral gives \(I'(a)=(\pi-a)/(8c^2)\), and \(I(a)\to0\) as \(a\downarrow0\). This last limit follows from \(0\le H\le L(0)\to0\). Integration gives the stated value. Finally the uniform arc has \(\beta=0\) and \(w\) proportional to \((1-c^2X^2)^{-1/2}\), so its prefactor is \(n^{-1/24}\), as asserted.
+
+\begin{thebibliography}{9}
+\bibitem{FFJNN} N. Feldheim, O. Feldheim, B. Jaye, F. Nazarov, and S. Nitzan,
+On the probability that a stationary Gaussian process with spectral gap remains non-negative on a long interval,
+\href{https://arxiv.org/abs/1801.10392}{arXiv:1801.10392}.
+\bibitem{Kras} I. V. Krasovsky, Asymptotics for Toeplitz determinants on a circular arc,
+\href{https://arxiv.org/abs/math/0401256}{arXiv:math/0401256v2}.
+\bibitem{earlier} requirebuzz, Spectral-gap Gaussian persistence,
+\href{https://requirebuzz.github.io/results/spectral-gap-gaussian-persistence/}{Mathematics Research Notes}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18}{Chapter 18: Orthogonal polynomials}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

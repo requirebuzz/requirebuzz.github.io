@@ -1,0 +1,544 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\la}{\Lambda}
+\newcommand{\Om}{\Omega}
+\newcommand{\m}{\mathfrak m}
+\begin{document}
+\title{Class numbers and elementary divisors in two-dimensional semidirect Iwasawa towers}
+\author{requirebuzz}
+\date{}
+\maketitle
+\begin{abstract}
+In a finitely ramified number-field tower with Galois group
+$\Z_p\rtimes\Z_p$, let $A_n$ be the $p$-part of the ordinary class group
+in the standard layer. If the unramified Iwasawa module $X$ is finitely
+generated torsion over $\Z_p[[H]]$ for the normal factor $H$, we prove
+$\log_p|A_n|=\alpha p^n+rn+c(n)$ with $r=\rank_{\Z_p}(X/X[p^\infty])$
+and periodic $c$. We also determine the eventual form of every elementary
+divisor. Without the torsion hypothesis, the $p$-rank has an eventual formula
+$Rp^{2n}+Bp^n+f(n)$ with periodic $f$. Explicit abstract modules show that
+the periodic correction need not be constant in module coinvariants; they
+are not claimed to be realized by ordinary class groups.
+\end{abstract}
+
+Write $G=H\rtimes\Gamma$, with generators $h,\gamma$, and
+$\gamma h\gamma^{-1}=h^b$. Put $G_n=H^{p^n}\rtimes\Gamma^{p^n}$ and
+$K_n=K_\infty^{G_n}$. These are normal power subgroups; for $p=2$, the
+power filtration of the uniform group $G_1$ gives the same sequence
+with its index shifted. At $p=2$, we use ordinary class groups and
+impose splitting at real places in unramified class field theory.
+Write $\ell$ for the base-$p$ logarithm of the order of a finite group.
+
+\begin{theorem}\label{th:class}
+Suppose $X$ is finitely generated torsion over $\la(H)$, let $P=X[p^\infty]$,
+and put $r=\rank_{\Z_p}(X/P)$. For large $n$,
+\[
+ \ell(A_n)=\alpha p^n+rn+c(n),\qquad
+ 0\le\alpha\le\mu_H(X),\qquad
+ \alpha=0\ \Longleftrightarrow\ \mu_H(X)=0 .
+\]
+Here $c$ is rational-valued periodic, and constant if $\mu_H(X)=0$.
+For some fixed $a'$, the bounded-exponent factors of order $p^j$,
+$1\le j\le a'$, have multiplicities $\alpha_j p^n+c_j(n)$, with
+$\alpha_j\ge0$ rational and $c_j$ rational-valued periodic. The remaining
+factors, exactly $r$ in number, have orders $p^{n+b_i(n)}$ with
+integer-valued periodic $b_i$. No total ramification or finite decomposition
+hypothesis is imposed on the ramified primes.
+\end{theorem}
+
+\begin{theorem}\label{th:rank}
+Without the $\la(H)$-torsion or finite-generation hypothesis on $X$,
+\[
+ \dim_{\F_p} A_n/pA_n=Rp^{2n}+Bp^n+f(n)
+\]
+for large $n$, with rational coefficients and rational-valued periodic
+$f$. The coefficients and $f$ are integral when $G$ is uniform.
+\end{theorem}
+For comparison, Liang--Lim \cite{LL} establish estimates with further
+ramification hypotheses and formulate a question about the next coefficient
+in higher dimensions; Theorem~\ref{th:class} concerns the two-dimensional,
+$\la(H)$-torsion setting only. Perbet's more general estimates \cite{P}
+allow an $O(p^n)$ error in dimension two. Here the next term and the
+bounded correction are separated for semidirect-product groups.
+
+\section{Deep powers on a torsion lattice}
+Normalize $v(t)=1$ and take the minimum over matrix entries.
+\begin{lemma}\label{lem:eq}
+Let $A_j$ be integral matrices over a finite extension of $\F_p((t))$
+satisfying $v(A_{j+1}-A_j^p)\ge C p^j$. For any $L<C/p$, a fixed
+conjugation over a finite extension puts $A_j$ within $Lp^j$
+of $\operatorname{diag}(z_i^{p^j})$ for all sufficiently large $j$,
+with integral $z_i$.
+\end{lemma}
+\begin{proof}
+Set $b(A)=\sup_s v(A-sI)$, attained at the first diagonal entry.
+Then $\min(b(A_j)/p^j,C/p)$ is increasing, with limit $\beta_*$. If
+$\beta_*>L$, fix a deep $j_0$ and propagate the scalar approximation
+from $A_{j_0}$ by taking powers. Take a $p^{j_0}$-th root of the scalar.
+Otherwise fix $\eta>0$ such that $100p(r^2+1)\eta<C-pL$, where $r$
+is the matrix size, and choose $j_0$ with $\beta=b(A_{j_0})/p^{j_0}$
+within $\eta/4$ of the limit. Subtract the first diagonal scalar $s$ and
+divide by $w$ of value $\beta p^{j_0}$, propagating these choices by
+powers. The resulting $D_j=(A_{j_0+j}-s^{p^j}I)/w^{p^j}$ obeys the
+power estimate with constant $c=C-p\beta$ and scale $Q_j=p^{j_0+j}$.
+
+Not all eigenvalues of $D_0$ differ by value at least $\eta Q_0$.
+Otherwise subtract one of them and triangularize by a lattice basis
+adapted to a saturated flag. A product path uses at most $r-1$
+strictly upper-triangular steps, so the $p^j$-th power has value at
+least $(p^j-r+1)\eta Q_0$. Choose $2r\le p^j<2pr$; the propagated
+error has value at least $cQ_0$. This forces $b(A_{j_0+j})/Q_j$
+above $\beta+\eta/2$, a contradiction. Partition the eigenvalues into
+two unions of $\eta Q_0$-clusters. In an integral triangular form,
+remove the off-diagonal block by the Sylvester inverse; its determinant
+has value $h_0\le r^2\eta Q_0$ by the product of cross-block differences,
+so the conjugation and inverse lose at most $h_0$.
+
+Inductively let $U_j$ be the exact splitting, and put $a_0=r^2\eta$.
+In its coordinates $D_{j+1}$ differs from the $p$-th powers of the
+two integral blocks by $(c-2a_0)Q_j$. The Sylvester determinant
+for the powered blocks has value $ph_j$, with $h_j=p^j h_0$.
+If the off-diagonal terms have value $m$, solve the two Sylvester
+equations by $Z$ of value at least $m-ph_j$. Conjugation by $I+Z$
+leaves an error of value at least $2(m-ph_j)$:
+for block diagonal $B$ and off-diagonal $R$, use
+$[B,Z]=-R$ and the exact residual $(I+Z)^{-1}RZ$.
+The changes in the diagonal blocks exceed $ph_j$ and do not alter
+the determinant valuation. This iteration converges and produces
+$U_{j+1}$ with
+$v(U_j^{-1}U_{j+1}-I)\ge(c-(2+p)a_0)Q_j$.
+Thus $U_j$ tends to a fixed invertible matrix. Substituting this
+limit costs an error of value
+$(\beta+c-(2+p)a_0)Q_j>LQ_j$ with linear slack.
+After restoring the original scalar and scale, the two block
+sequences satisfy the hypothesis with $C-2a_0>pL$; apply
+induction in each smaller size. The slack absorbs fixed denominators.
+\end{proof}
+
+\begin{lemma}\label{lem:mixed}
+Let $S=(\Z/p^a)[[t]]$ and
+$D_0=\bigoplus_i S/(p^{a_i})$, with $1\le a_i\le a$.
+Suppose integral matrix lifts preserving the relation module satisfy
+$v(A_{j+1}-A_j^p)\ge C p^j$. Given any fixed desired precision $L$,
+if $C$ is sufficiently large depending on $p,a,L$ alone, a finite
+free extension $S'=W_a(\kappa)[[u]]$ and a fixed conjugation over
+$S'[1/u]$ preserving the relation module in both directions yield
+a diagonal approximation $\operatorname{diag}(w_i^{p^j})$ of value at
+least $Lp^j$ for large $j$.
+\end{lemma}
+\begin{proof}
+Take $B>(L+1)p^{a-1}$ and $L_0=10(a+1)(p+1)B$,
+and apply Lemma~\ref{lem:eq} modulo $p$ with precision $L_0+1$.
+The extension is $\kappa((u))$; lift the series for $t$ to Witt
+coefficients with unit leading coefficient, of degree $e$.
+Freeness follows modulo $p$ using $1,u,\ldots,u^{e-1}$ and a
+coefficient-field basis, then by lifting successive $p$-digits.
+Group eigenvalues with $v(z_i-z_j)\ge B$. The fixed flag given by
+the indices $a_i\le h$ splits across these groups. To see this,
+write each flag subspace as a graph over a coordinate subset.
+Its matrix $Y$ satisfies
+$v((z_i^{p^j}-z_l^{p^j})Y_{il})\ge (L_0+1)p^j-O(1)$
+by invariance, so cross-group entries are zero. Choose a flag-adapted
+basis in each group and lift with zeros at all forbidden positions.
+
+Here are details of lifting off-diagonal precision. Suppose
+cross-group entries modulo $p^i$ have value at least $Dp^j$;
+start with $i=1,D=L_0$. Modulo $p^{i+1}$ truncate the corresponding
+$p^i$-coefficient to that precision, writing it as $E_j$ over the
+residue field. For diagonal blocks $P_j,Q_j$ modulo $p$, set
+$\mathcal L_j(X)=P_j X-XQ_j$. It is a scalar of value $dp^j$
+plus an error of value $Bp^j-O(1)$, where $d<B$ is the valuation
+of the difference of the two cluster representatives. Its inverse
+loses at most $dp^j$ and preserves the space of entries with
+$a_{\rm row}-a_{\rm col}\le i$, by invariance and finite dimension.
+Modulo $p^{i+1}$, terms crossing twice are zero or deep; the
+single-crossing term is $\mathcal L_j^{p-1}(E_j)$ in characteristic $p$.
+Also $\mathcal L_{j+1}-\mathcal L_j^p$ has value $Dp^j-O(1)$.
+Thus $Z_j=\mathcal L_j^{-1} E_j$ satisfies
+$v(Z_{j+1}-Z_j)\ge(D-(p+1)B)p^j-O(1)$. Conjugate by
+$I-p^i\widetilde Z$ for the limit $Z$ and repeat with
+$D-(p+2)B$. Lifts use zeros where required by the relation module.
+After $a-1$ steps the surviving precision exceeds $B$.
+At stage $j-a+1$ each block is its lifted scalar plus $pF$ and error
+of value at least $Bp^{j-a+1}-O(1)$. Taking the $p^{a-1}$-th power
+kills the $pF$ perturbation, since
+$v_p\binom{p^{a-1}}k+k\ge a$ for $k>0$. All fixed denominator
+losses are bounded. This yields the required estimate.
+\end{proof}
+
+\section{Reduction to two fixed lattices}
+Choose $a$ with $p^aP=0$. The module $N=X/P$ is finite free over
+$\Z_p$, by Weierstrass preparation after removing the $p$ factor
+from an annihilator. The $(h-1)$-torsion $F$ of $P$ is finite.
+Localizing at $h-1$ gives a module over an Artin principal ideal
+ring with uniformizer $p$. A cyclic basis there can be multiplied
+by fixed denominators to give a finite-index lattice
+$\bigoplus_i(\Z/p^{a_i})[[h-1]]$ in $P/F$. It is invariant
+under a sufficiently deep power of $\gamma$ by compactness and
+continuity. Fix a deep $k$, $t=h^{p^k}-1$, and $q=p^{n-k}$.
+The lattice is of the type in Lemma~\ref{lem:mixed} over $S$:
+extension from $t$ to $h-1$ has free rank $p^k$ by the
+distinguished polynomial for $t$.
+
+The action of $\gamma^{p^n}$ is $A_{n-k}\sigma_n$, where
+$\sigma_n(t)=(1+t)^{b^{p^n}}-1$. Its difference from $t$ has
+value at least $p^{k+2-a}q$, by the binomial valuations and
+$b^{p^n}-1\in p^{n+1}\Z_p$ at deep levels.
+The semilinear product law gives the same bound for
+$A_{n+1-k}-A_{n-k}^p$. This precision can be made arbitrarily
+high, independently of the matrix size at the chosen $k$.
+Use Lemma~\ref{lem:mixed} and write $M$ for the transformed lattice of
+$P/F$ in $D[1/u]$, where $D=\bigoplus S'/(p^{a_i})$.
+Define
+\[
+ R_n(v,z)=\omega v+\operatorname{diag}(w_i^q-1)z,\qquad
+ \omega=(1+t)^q-1 .
+\]
+Here $w_i\equiv1\bmod(p,u)$ since the genuine actions converge to the
+identity and the conjugation is fixed. Moreover $t^{aq}\in(\omega)$
+because $t^q\in(\omega,p)$. Errors of valuation greater than
+$aq$ with linear slack are therefore absorbed in $\omega M$.
+In particular the two augmentation relations on $P$ have transformed
+image exactly $R_n M^2$. The semilinear error is evaluated before
+extension to $S'$; it is bounded uniformly on any fixed lattice
+of vectors with bounded denominators. No extension of $\sigma_n$
+to $S'$ is required.
+
+Let $\mathcal E$ be the Galois group over $K$ of the maximal
+unramified abelian pro-$p$ extension of $K_\infty$.
+Let $\mathcal E_n$ be the inverse image of $G_n$. The class group
+$A_n$ is $\mathcal E_n^{\rm ab}$ modulo all inertia. Indeed each
+finite-layer Hilbert $p$-class field becomes unramified and abelian
+after composition with $K_\infty$, and the converse follows from
+class field theory. Fix lifts $H_*,C_*$ of $h^{p^k},\gamma^{p^k}$,
+chosen as deep powers of fixed lifts. Present $A_n$ from
+$X\oplus\Z_p^2$, assigning the last coordinates to $H_*^q,C_*^q$.
+Use (i) the two augmentation images on $X$; (ii) the corrected
+conjugation relation, with adjoint element $x_n^*\in X$ and
+last two coordinates $1-b^{p^n},0$; and (iii) the columns of
+$g^q=x_{g,n}(H_*^q)^{a_{g,n}}(C_*^q)^{d_g}$ for inertia.
+These are all relations: before abelianization one collects words
+using the single conjugation relation to obtain normal forms over
+$X$, and then imposes every conjugate inertia subgroup.
+
+For (iii) use a fixed compact union of conjugates of deep inertia.
+Indeed inertia is isomorphic to its image $J$ in $G$, by
+unramifiedness above $K_\infty$. For large $k$ the intersection
+$J\cap G_n$ consists of the $q$-th powers of $J\cap G_k$ by
+the analytic logarithm and its Lie subspace; the choice is uniform
+over finitely many ramified primes and their conjugates.
+If the image of $g$ is $h^{p^k x}\gamma^{p^k d}$ and $z=b^{p^k d}$,
+then
+\[
+ d_g=d,\qquad a_{g,n}=x\frac{z^q-1}{q(z-1)},\qquad
+ a_g=\lim_n a_{g,n}=x\frac{\log z}{z-1},
+\]
+with the limit convention at $z=1$. The differences $a_{g,n}-a_g$
+are uniformly $O(q)$ in the $p$-adic norm.
+
+\paragraph{Characteristic-zero columns.}
+In $N\oplus\Z_p^2$ divide the first $r$ coordinates by $q$.
+For (i) restrict to lifts of a basis of $N$ after separating
+the augmentation on $P$. The normalized columns tend uniformly
+to logarithm columns: commutators with $N$ for (i), zero
+for (ii), and $\log g$ for (iii). This follows by taking logarithms
+in $\mathcal E/P$, a finite-rank, hence analytic, pro-$p$ group
+\cite{DDMS}; the product error is uniformly $O(q^2)$.
+The $\Q_p$-span $W$ of the limiting columns is an ideal since
+all conjugates were included. If $W+[\mathfrak e,\mathfrak e]$
+were proper in $\mathfrak e=\operatorname{Lie}(\mathcal E/P)$,
+a linear functional on the quotient, composed with logarithm
+on a small open normal subgroup, would give an infinite
+abelian pro-$p$ extension of its fixed number field killing
+all inertia. This contradicts finiteness of the ordinary class group.
+Solvability then gives $W=\mathfrak e$. The limit columns generate
+a full lattice $Z$. Uniform convergence makes all normalized
+columns lie in $Z$ for large $n$, and fixed basis indices stay
+a basis. Denote the corresponding basis maps by $E_n$;
+$E_n\to E_\infty$. On undoing normalization put
+$Q_n=\operatorname{diag}(q I_r,I_2)$. The image of the relations
+is $Q_n Z$, of index length $r(n-k)+O(1)$ with constant correction.
+Subtract these basis columns from every other column. The
+coefficients of subtraction stabilize modulo $p^a$ uniformly.
+The resulting columns, together with augmentation on $P$, give
+the intersection of the relation subgroup with $P$, by the
+same basis projection also on closed spans.
+
+\paragraph{Torsion columns and a fixed relation lattice.}
+The localization of $X/p^aX$ identifies with $P[1/t]$, since
+$N/p^aN$ is finite and $t$ acts nilpotently on it.
+Write $\rho:X\to P[1/t]$ for this map. It extends to a continuous
+crossed homomorphism $\eta:\mathcal E_k\to P[1/t]$:
+put $\eta(H_*)=0$ and
+$\eta(C_*)=(1-h^{p^k b^{p^k}})^{-1}\rho(x_k^*)$.
+The denominator is $t$ times a unit, and this choice precisely
+satisfies the adjusted conjugation relation. The image is bounded
+in a compact stable Laurent lattice, so the pro-$p$ presentation
+gives continuity.
+
+We verify uniformly in $g\in\mathcal E_k$ that, modulo $R_nM^2$,
+the transformed $\eta(g^q)$ equals $R_n(v_g)$ for a fixed
+bounded vector pair $v_g$. Work in a diagonal coordinate;
+put $z=(1+t)^{a_g}w_i^d$. The action of $\bar g^q$ is approximated
+by $z^q$ to arbitrary fixed linear precision $C_0q-O(1)$ by
+choosing $k$ suitably. This uses the diagonal estimate for
+$\gamma^{p^n}$, stable bounded orbits for raising it to any
+$\Z_p$ power, and $q(a_{g,n}-a_g)=O(q^2)$ for the $h$ exponent.
+The norm estimate on an integral power is independent of its
+exponent by the ultrametric inequality; then take limits.
+Thus writing $Y_q$ for the coordinate of $\eta(g^q)$,
+\[
+ Y_{pq}=(1+z^q+\cdots+z^{(p-1)q})Y_q+O_v(C_0q-O(1)).
+\]
+Take $D_*>(a+1)p^a$ and $C_0>(ap+2)D_*+2a+2$.
+If $v(\bar z-1)<D_*$ modulo $p$, then $(z^q-1)^{-1}$ loses at
+most $aD_*q$ by geometric inversion of the $p$-nilpotent terms.
+The adjacent differences of $Y_q/(z^q-1)$ have value at least
+$(C_0-apD_*)q-O(1)$. These quotients converge to $y_g$ with
+bounded denominator, uniformly: at one fixed sufficiently deep
+level their denominators are uniformly bounded by the inverse
+estimate, and all later changes are deep. The approximation
+$Y_q=(z^q-1)y_g$ is valid modulo the deep error absorbed in
+$R_nM^2$. If $v(\bar z-1)\ge D_*$, apply the recurrence $a$ times.
+Its multiplier is $\sum_{j<p^a}z^{jq/p^a}$. Substitution
+of $1+pR$ for $z^{q/p^a}$ costs value $D_*q/p^a$ and the
+resulting sum vanishes, since
+$v_p\binom{p^a}{i+1}+i\ge a$. Thus $Y_q$ itself is absorbed.
+Finally,
+$z^q-1=a_g\omega+d(w_i^q-1)$ modulo terms of the form
+$\omega R_1+(w_i^q-1)R_2$ with $v(R_i)\to\infty$ uniformly.
+This follows by binomial expansion; the two differences tend
+to zero in the $u$-adic topology. Multiplying by bounded $y_g$
+makes the extra terms belong to $R_n M^2$. Coordinatewise, the
+required fixed pair has components $(a_g y_g,d y_g)$.
+
+For the inertia columns subtract the analogous term for
+$(C_*^d)^q$: the multiplier $(1+t)^{q a_{g,n}}$ can be
+dropped modulo $\omega M$ as its difference from one is divisible
+by $\omega$ and the multiplied vector tends to zero uniformly.
+The corrected conjugation column similarly has localized component
+$(1-h^{p^n b^{p^n}})\eta(C_*^q)$ and is absorbed in $\omega M$.
+For the augmentation of a basis lift, apply the two coefficient
+operators directly to its localized image. Thus every column has the
+asserted fixed-pair form modulo $R_nM^2$. The stabilized relations
+from basis subtraction give exactly $R_nJ_0$, for an $S'$-lattice
+$J_0\supset M^2$ of bounded denominator: the underlying intersection
+with $P$ is invariant under $H$, so taking the $S'$-span adds
+nothing. The finite part $F$ misses the relation subgroup for
+large $n$ because all original $X$-components tend uniformly to
+zero. That assertion follows on each fixed finite quotient of
+$\mathcal E$ from the deep powers in its columns.
+
+\paragraph{Lengths and periodicity.}
+Simultaneously shift the lattices by a fixed power of $u$ so
+$u^sD\subset M\subset D$ and $u^sD^2\subset J_0\subset D^2$.
+Let $\varphi$ be Witt Frobenius with $u\mapsto u^p$.
+For $j=n-k-a+1\ge0$ and any $z'\in S'$,
+$(z')^q=\varphi^j((z')^{p^{a-1}})$, by raising the congruence
+$(z')^p\equiv\varphi(z')\bmod p$ repeatedly. Hence $R_n$ is a
+finite free base change by $\varphi^j$ of a single map $R_*$.
+Its kernel $K_n'$ is the corresponding base change of $\ker R_*$,
+and
+\[
+ \ell(M/R_nJ_0)
+ =p^j\ell(D/R_*D^2)
+ +\ell\bigl(D^2/(J_0+K_n')\bigr)-\ell(D/M).
+\]
+Modulo $u^s$ the kernel generators are eventually just
+Frobenius twists of their constant terms, giving a period dividing
+$[\kappa:\F_p]$. Divide this expression by the free degree
+$e[\kappa:\F_p]$ and add $\ell(F)$ and the characteristic-zero
+index to obtain the class number formula. The first coefficient
+is positive when $D\ne0$: both entries of $R_*$ are in the
+maximal ideal, whereas $R_*$ has finite colength because its
+first entry divides a power of $t$. If $D=0$ the torsion contribution
+is the constant $\ell(F)$. Comparing with the augmentation
+on $P$ alone leaves the same leading term and only changes the
+bounded correction. The $H^{p^n}$-coinvariants of $P$ have
+length $\mu_H(X)p^n+O(1)$ by the finite-index cyclic lattice
+in $h-1$, which gives the upper bound.
+
+\paragraph{All elementary divisors.}
+Use $U=N\oplus\Z_p^2$ and $B_0=X\oplus\Z_p^2$, so
+$p^aB_0\simeq p^aU$. A point $Q_n E_n x$ in the projected
+relations comes from a relation in $p^aB_0$ precisely if it
+lies in $p^aU$ and its chosen column lift has localized image in
+$R_nJ_0$. Necessity follows on subtracting a lift in $p^aB_0$,
+whose localized image is zero. Conversely subtract the corresponding
+$P$-relation and the $p^aB_0$ lift. The residue lies in $F$ and
+is zero for large $n$, uniformly, because every $X$-component
+and the lifted first-coordinate vector tend to zero. The first
+condition is eventually fixed. The second means $v(x)\in J_0+K_n'$
+for the linear combination of the fixed pairs attached to basis
+columns; testing it after finite free extension is valid by faithful
+flatness. The kernel calculation shows that the allowed coefficients
+form an eventually periodic lattice containing $p^a\Z_p^{r+2}$.
+Its image $Z_n'$ under $E_n$ is eventually periodic as well,
+because $E_n$ converges to a lattice basis. Therefore
+$p^a A_n\simeq p^aU/Q_n Z_n'$.
+On a residue class of the period, the minimum valuation among
+the $i$-minors is the minimum of finitely many linear functions
+of $n$; its eventual slope is $\max(0,i-2)$ since the two
+unscaled rows extend to independent row sets. This yields two
+bounded exponents (possibly zero) and $r$ with slope one.
+For bounded multiplicities apply the same torsion-lattice calculation
+with $X/p^jX$ and add $p^j$ times each of the last two coordinate
+vectors to the relations. This gives the exact group $A_n/p^jA_n$;
+its length is $d_jp^n+f_j(n)$ with periodic $f_j$ since $N=0$ in
+this calculation. The multiplicity of order $p^j$ is the negative
+second difference in $j$ of these lengths. Its leading coefficient
+is nonnegative. Together these establish Theorem~\ref{th:class}.
+
+\section{The $p$-rank without a torsion hypothesis}
+We first assume $G$ uniform; replacing $G$ by $G_1$ otherwise
+only shifts the original index. Put $\Om=\F_p[[G]]$, with
+augmentation ideal $\m$, and $x=h-1,y=\gamma-1$. Ordered monomials
+$ x^i y^j$ form a basis of the finite quotient for $0\le i,j<p^n$;
+they are related by a unitriangular matrix to the group coordinates.
+The commutation error has degree at least three, so reordering is
+compatible with total-degree filtration and
+$\operatorname{gr}\Om=\F_p[x,y]$.
+
+For a finitely generated left module $W$, let $T$ be its torsion
+submodule, $L=W/T$, $F_0=L^{**}$ and $D_0'=F_0/L$.
+Here $F_0$ is free and $D_0'$ is finite-dimensional.
+For the details, the filtered ring is a two-sided Noetherian domain
+and hence Ore; clearing denominators embeds $L$ in a finite free
+module. Leading-term division shows that the induced filtrations
+on submodules are good and agree with their adic filtrations up
+to a fixed shift. Lift a graded free resolution of length at most
+two using strict leading-term surjections, to obtain the analogous
+filtered resolution. For a finite presentation of $L$, the cokernel
+$C$ of its dual presentation has $L^*$ as a second syzygy and hence
+projective, thus free over the local ring. Dualizing twice gives
+$D_0'\simeq\operatorname{Ext}^2(C,\Om)$. Its graded module is a
+quotient of the corresponding graded Ext: use a strict lifted
+resolution and take the leading terms of the image of the last dual
+map. Over the polynomial ring this graded Ext vanishes in height
+at most one, hence is finite-dimensional.
+
+The associated graded of $T$ has dimension at most one by taking
+leading annihilators for the generators. After a finite scalar
+extension, a linear form $z=x+cy$ avoids the finitely many
+one-dimensional minimal primes. It acts isomorphically on
+successive graded pieces beyond some fixed depth $s$, and
+by completeness $z^j$ identifies $V=\m^sT$ with $\m^{s+j}T$
+for every $j\ge0$. Put $q=p^n$ and $I_n=I_{G_n}$. The identity
+$z^q=x^q+c^qy^q$ in the associated graded gives
+\[
+ \m^{q+s}T\subset I_nT=x^qT+y^qT\subset\m^qT.
+\]
+For $X_q=x^q$ or $y^q$, put $E_q=z^{-(q-s)}X_q:T\to V$
+and $D_q=z^{-q}X_q:V\to V$, with inverse powers understood on
+the deep subspaces. We have $[X_q,z]\in\m^{pq}$:
+use the action of $\gamma^q$ on $h$ for $X_q=y^q$,
+and that of $\gamma$ on $h^q$ for $X_q=x^q$.
+Thus moving $X_q$ past $z^j$ costs degree at least
+$pq+j-1$. Repeating $p-1$ times and using $X_q^p=X_{pq}$ yields
+$D_{pq}=D_q^p$ and $E_{pq}=D_q^{p-1}E_q$ on every fixed-depth
+truncation for all sufficiently large $q$. The two pairs of
+operators then evolve by a fixed map on a finite set, so are
+eventually periodic. Under $z^{q-s}$, the image of $I_nT$ in
+$\m^qT/\m^{q+s}T$ is the sum of the two images of $E_q$ in
+$V/\m^sV$. Since $\dim T/\m^qT=e_1(T)q+O(1)$ is exactly
+affine eventually by its Hilbert polynomial, we get
+$\dim T_{G_n}=e_1(T)q+\epsilon(n)$ with periodic $\epsilon$.
+
+For large $n$, $T\cap I_n W=I_nT$. Indeed for
+$x^q u+y^q v\in T$, the images of $u,v$ in $F_0$ either both
+vanish or have equal depth at least $q$, by coprimality of
+$x^q,y^q$ in the graded polynomial ring. By the filtered shift
+bound, take $u,v$ modulo $T$ in $\m^{q-c}W$. The relation then
+lies, modulo $I_nT$, in $\m^{2q-c-c'}T\subset I_nT$.
+For $0\to L\to F_0\to D_0'\to0$, coinvariants give
+a kernel $H_1(G_n,D_0')$ of dimension $2\dim D_0'$ since
+$F_0$ restricts to a free module and $G_n$ eventually acts trivially
+on $D_0'$. Subtract $\dim D_0'$ for the cokernel. Therefore
+\[
+ \dim W_{G_n}=(\rank_{\Om}W)q^2+e_1(T)q+\dim D_0'+\epsilon(n).
+\]
+
+To apply this to ordinary class groups, let $S$ be the set of
+ramified finite primes and $\mathcal G$ the maximal pro-$p$ Galois
+group unramified outside $S$ and split at real places. The set is
+nonempty since a $\Z_p$ quotient cannot be everywhere unramified.
+$\mathcal G$ is finitely generated by the Frattini test and class
+field theory. Write $\pi:\mathcal G\to G$ and
+$A=\la(G)\widehat\otimes_{\la(\mathcal G)}\mathfrak a_{\mathcal G}$,
+with $\mathfrak a$ the augmentation ideal. Put
+$d(g)=1\otimes(g-1)$ and $\partial d(g)=\pi(g)-1$.
+Form the kernel of $(a,z)\mapsto\partial a-\sum_{v\in S}z_v$ on
+$A\oplus\la(G)^S$, modulo the submodule generated by
+$(d(i),(\pi(i)-1)e_v)$ for $i$ in inertia $I_v$. Call the resulting
+finitely generated module $B_*$. The sum map is split surjective,
+so the kernel base changes to the same kernel at each finite quotient
+$\Delta=G/G_n$. If $J_{v,n}$ is the image of $I_v$ in $\Delta$,
+there is an exact sequence
+\[
+ 0\longrightarrow A_n\longrightarrow (B_*)_{G_n}
+ \longrightarrow\bigoplus_v\Z_p[\Delta/J_{v,n}]
+ \longrightarrow\Z_p\longrightarrow0 .
+\]
+Indeed the augmentation sequence and Shapiro identify the kernel
+of the base-changed $\partial$ with $\ker(\mathcal G\to\Delta)^{\rm ab}$.
+The middle map reduces each $z_v$ modulo its local augmentation
+ideal; its image is the kernel of the sum of augmentations.
+An element in its kernel may be put at $z=0$ using the local
+relations. After killing $d(I_v\cap\ker(\mathcal G\to\Delta))$
+the remaining local crossed homomorphism factors through $J_{v,n}$.
+The universal property of its augmentation ideal, and freeness
+of $\Z_p[\Delta]$ as right $\Z_p[J_{v,n}]$-module, then show
+there are no additional relations at $z=0$. This is the
+maximal abelian unramified quotient at level $n$ by class field theory.
+
+The augmentation kernel on the right is $\Z_p$-free, so reduction
+modulo $p$ is exact. With $W=B_*/pB_*$, subtract
+$\sum_v[G:G_nJ_v]-1$ from $\dim W_{G_n}$, where $J_v$ is the
+inertia image in $G$. Every $J_v$ has dimension $1$ or $2$.
+At deep levels its index in this expression is a fixed constant
+times $p^{(2-\dim J_v)n}$ by the logarithm intersection formula.
+In the dimension-one case the coefficient of $p^n$ is an integer
+when $G$ is uniform: the cyclic image has order at most $p^n$,
+and exactly a fixed power of $p$ times $p^n$ eventually.
+This proves Theorem~\ref{th:rank}.
+
+\section{Module example: unbounded possible periods}
+Let $p$ be odd, let $d>p+1$ be prime, and choose $\xi$ of degree
+$d$ over $\F_p$. For $V=\langle1,\xi\rangle_{\F_p}$ put
+$P_0=V+T\F_{p^d}[[T]]$. Let $h$ act by $1+T$ and $\gamma$ by
+multiplication by $1+\xi T$ followed by substitution
+$T\mapsto(1+T)^{1+p}-1$. This realizes the semidirect relation,
+and $\gamma-1$ raises degree with leading operation $\xi T$.
+Thus for $q=p^n$ the coinvariant length is
+$dq+2-\dim(V+\xi^q V)=dq-2+\mathbf1_{d\mid n}$.
+Indeed if $d\mid n$ the dimension is three. Otherwise a nonzero
+intersection would give $\xi^q$ as a fractional linear function
+of $\xi$ over $\F_p$. Iterating $d$ times gives a transformation
+fixing $\xi$, hence the identity because its degree exceeds two.
+But $d$ is coprime to $|\operatorname{PGL}_2(\F_p)|$.
+This would force the original transformation to be trivial,
+a contradiction. This is a module example, not an arithmetic
+realization assertion.
+
+\begin{thebibliography}{9}
+\bibitem{DDMS} J. D. Dixon, M. P. F. du Sautoy, A. Mann, and D. Segal,
+\emph{Analytic Pro-$p$ Groups}, second edition, Cambridge University
+Press, 1999.
+\bibitem{LL} D. Liang and M. F. Lim, On the Iwasawa asymptotic class
+number formula for $\Z_p^r\rtimes\Z_p$-extensions, \emph{Acta Arith.}
+\textbf{189} (2019), arXiv:1803.06095.
+\bibitem{P} G. Perbet, Sur les invariants d'Iwasawa dans les extensions
+de Lie $p$-adiques, \emph{Algebra Number Theory} \textbf{5} (2011),
+819--848.
+\end{thebibliography}
+AI assistance was used.
+\end{document}
+

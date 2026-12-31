@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\title{Multiscale entropy bounds for nilsystem factors\\and higher-dimensional skew-shift codings}
+\author{requirebuzz}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+For a symbolic extension of a compact nilmanifold translation, we
+obtain a summability restriction on the Shannon entropies at dyadic
+lengths for every invariant lift of Haar measure. In the opposite
+direction, an explicit hierarchy of finite symbolic codings gives
+near-sharp polynomial subsequence bounds for every triangular skew
+shift, and bounds at all lengths under mild growth of the convergents.
+\end{abstract}
+\section{Statements}
+Let $Y$ be a finite-alphabet two-sided subshift, $P_Y(n)$ its number
+of length-$n$ words, and $H_\mu(n)$ their Shannon entropy under an
+invariant measure $\mu$. Let $X=G/\Gamma$ be a compact quotient by
+a discrete subgroup of a nilpotent Lie group, not required connected.
+Write $T(x)=\tau x$ for its dynamics and $\lambda$ for Haar probability.
+A symbolic extension is a continuous onto shift-equivariant map
+$\pi:Y\to X$.
+\begin{theorem}
+For every such extension and every invariant lift $\mu$ of $\lambda$,
+put $N=\log\operatorname{Ad}(\tau)$, $b=\operatorname{rank}N>0$ and
+$p=\sum_{r\ge1}\operatorname{rank}N^r$. Then
+\[
+ \sum_{k\ge1}
+   \left(2^{kp}\exp[-H_\mu(2^k)]\right)^{2/b}<\infty.
+\]
+The same bound holds with $\exp[H_\mu(2^k)]$ replaced by $P_Y(2^k)$.
+In particular $H_\mu(n)-p\log n\to+\infty$, $P_Y(n)/n^p\to+\infty$,
+and $P_Y(n)=O(n^p(\log n)^{b/2})$ is impossible.
+\end{theorem}
+The lift exists: approximate Haar probability by finite measures,
+lift their atoms, take a weak cluster point, and take a cluster
+point of Ces\`aro averages under the shift.
+
+\begin{theorem}
+For an irrational $0<\alpha<1$ and $d\ge2$ consider
+\[
+ T(x_1,\ldots,x_d)=(x_1+\alpha,x_2+x_1,\ldots,x_d+x_{d-1})
+      \quad\text{on }\T^d.
+\]
+Let $Q_k=q_{2k}$ be the even continued-fraction convergent denominators
+of $\alpha$, with $q_0=1$. Put $p=d(d-1)/2$. For any positive
+nonincreasing summable sequence $h_k\le1$ with integer reciprocals,
+there is a minimal finite-alphabet extension $Y$ with
+\[
+       P_Y(n)\le C_d Q_k^p h_k^{-d}\qquad(1\le n\le Q_k,\ k\ge1).
+\]
+The constant is independent of the irrational and the sequence.
+Consequently one can achieve lower polynomial exponent $p$ for
+every irrational, the full order $n^{p+o(1)}$ if
+$\log q_{j+1}/\log q_j\to1$, and
+$O_{\alpha,d}(n^p(\log n)^d(\log\log n)^{2d})$ for bounded
+partial quotients (as $n\to\infty$).
+\end{theorem}
+These statements concern the symbolic-extension question of
+Host--Kra--Maass \cite[Section 1.3]{hkm}. The exponent $p$ agrees with
+their fixed-resolution orbit covering exponent, since $N$ and
+$\operatorname{Ad}(\tau)-1$ have equal images for each power.
+Their covering theorem concerns the base space; the estimate here
+is a summability bound in a symbolic extension. The separate
+two-dimensional all-length continued-fraction profile is not reproved
+here. The all-length upper bound for arbitrary irrational parameters in
+higher dimensions and optimal logarithmic factors are not claimed.
+
+\section{Coordinates and observations}
+The adjoint is unipotent: the derivative at the identity of
+$g\mapsto\tau g\tau^{-1}g^{-1}$ is $\operatorname{Ad}(\tau)-1$,
+and iterated commutators vanish in a nilpotent group. The logarithm
+$N$ is thus a finite polynomial, and $\exp(tN)$ preserves the Lie
+bracket for all real $t$ by polynomial continuation from integer $t$.
+In particular $N$ is a derivation. Choose $N^{s+1}=0$.
+
+For nearby $x,z\in X$ let $D(x,z)$ be the unique small $u$ with
+$x=\exp(u)z$. The coordinate neighborhoods are uniform by the inverse
+function theorem at the zero section and compactness, since
+stabilizers are discrete. Then $D(x,z)=-D(z,x)$, and for three
+sufficiently close points,
+$D(x,z)=\operatorname{BCH}(D(x,w),D(w,z))$.
+The Baker--Campbell--Hausdorff polynomial is finite by nilpotency.
+Shrink the neighborhoods so that if the two orbits stay close
+at times $0,\ldots,n-1$, then one-step uniqueness, applied successively, gives
+\[
+        D(T^jx,T^jz)=\exp(jN)D(x,z).
+\]
+There is a fixed finite-dimensional smooth observation $F(x)$ for which
+$D(x,z)=L_zF(x)$ locally with uniformly bounded linear maps $L_z$.
+Indeed take on each of finitely many charts centered at $o$ all the
+monomials in $D(x,o)$ appearing in
+$\operatorname{BCH}(D(x,o),-D(z,o))$, include the constant, and multiply
+by a smooth cutoff equal to one on a smaller chart. A finite inner
+cover gives the uniform radius; choose the first eligible chart
+for measurability.
+For vectors $v_0,\ldots,v_s$, the Gram matrix of $t^r/r!$
+on the discrete mesh $0,1/n,\ldots,(n-1)/n$ converges to a positive
+definite matrix. Hence, for large $n$,
+\begin{equation}\label{gram}
+ \sum_{r=0}^s n^{2r}|v_r|^2\le
+ \frac Cn\sum_{j=0}^{n-1}\left|\sum_{r=0}^s j^r v_r/r!\right|^2.
+\end{equation}
+In particular all $n^rN^rD(x,z)$ are $O(\epsilon)$ whenever
+the two orbit segments stay within the sufficiently small radius
+$\epsilon$.
+
+\section{Summing conditional variances}
+Under $\mu$ let $X_0=\pi(y)$ and $W_n=y_{[-\ell,n+\ell)}$ with
+fixed padding $\ell$. Uniform continuity of $\pi$ lets us choose
+$\ell$ so the orbit segments of points with the same $W_n$ are
+within $\epsilon$. Set
+\[
+ A_n=\frac1n\sum_{j=0}^{n-1}
+       \mathbb E\operatorname{Var}(F(T^jX_0)\mid W_n),
+ \quad |u|_n^2=\sum_{r=1}^s n^{2r}|N^r u|^2,\quad
+ B_n=\mathbb E|D(X_0,C)|_n^2 ,
+\]
+where $C$ is sampled from $X_0$ conditional on the child word $W_n$
+and independently of the whole original process given that word.
+We have $B_n=O(\epsilon^2)$ by \eqref{gram}. For integer $M\ge2$,
+each padded child in $M$ adjacent segments is a function of
+the parent $W_{Mn}$. Conditional variance and stationarity give
+\[
+ \frac1n\sum_{j=0}^{n-1}\mathbb E\left|
+    \mathbb E(F(T^jX_0)\mid W_{Mn})
+   -\mathbb E(F(T^jX_0)\mid W_n)\right|^2
+ \le M(A_n-A_{Mn});
+\]
+the left side counts only the first child. With $v=D(X_0,C)$, the
+observations on the first child have displacement
+$\exp(jN)v=L_{T^jC}F(T^jX_0)$. Conditional independence of $C$ leaves
+the two conditional means of the observations unchanged even with
+$C$ specified. Thus \eqref{gram} yields
+\[
+ \mathbb E\left|\mathbb E(v\mid W_{Mn},C)
+          -\mathbb E(v\mid W_n,C)\right|_n^2\le C M(A_n-A_{Mn}).
+\]
+For each child word, an antisymmetric kernel of independent
+identically distributed $X_0,C$ has orthogonal first-order
+projections onto the two variables, with equal squared norms.
+Applying this to $n^rN^rv$ and summing gives
+$B_n\le2\mathbb E|v-\mathbb E(v\mid W_n,C)|_n^2$.
+
+Draw $P$ from the parent-conditional distribution independently of
+$X_0,C$ given the parent. Write $w=D(X_0,P)$ and $a=D(P,C)$.
+Each term of $\operatorname{BCH}(w,a)-a$ contains $w$.
+Distribute $n^rN^r$ by the derivation rule. If a positively
+differentiated $w$ occurs, bound it by $|w|_n$; otherwise an
+undifferentiated $w$ is $O(\epsilon)$ and a positively differentiated
+$a$ is bounded by $|a|_n$. All remaining factors are uniformly
+bounded by the child orbit estimate. Hence
+\[
+ |v-D(P,C)|_n^2\le C\bigl(|w|_n^2+\epsilon^2|a|_n^2\bigr).
+\]
+The parent coupling gives $\mathbb E|w|_n^2\le M^{-2}B_{Mn}$.
+Averaging out the parent, $(P,C)$ are independent samples given
+the child; thus $\mathbb E|a|_n^2=B_n$. Combining the independent
+two-copy variance identity with the two preceding projection
+inequalities gives
+\begin{equation}\label{rec}
+ B_n\le C_1M(A_n-A_{Mn})+C_2M^{-2}B_{Mn}+C_2\epsilon^2B_n .
+\end{equation}
+The constants are uniform in $n,M,\ell$ for small $\epsilon$.
+First choose $\epsilon$ small, then fix a sufficiently large power
+of two $M$. The last term is absorbed and the resulting coefficient
+of $B_{Mn}$ is at most $1/2$. Sum over each dyadic residue class
+in the exponent modulo $\log_2 M$; the $A$ differences telescope,
+and the terminal $B$ is bounded. Thus $\sum_k B_{2^k}<\infty$.
+
+For a Jordan basis of $N$, the positive heights $a_i$ in its chains
+have total $p$ and number $b$. The weighted squared norm is bounded
+below by a fixed multiple of $\sum_{a_i>0}n^{2a_i}|u_i|^2$.
+Use this Gaussian integral and the uniform local Haar density bound
+(where the height-zero variables range over a bounded set) to obtain
+\[
+  \int_{\rm local}\exp(-|D(x,c)|_n^2/t)\,d\lambda(x)
+              \le C n^{-p}t^{b/2}.
+\]
+Conditional on a word of mass $m$, the law $\nu$ of $X_0$ obeys
+$m\nu\le\lambda$. For each $c$ in its support Jensen applied to this
+integral gives
+$m\exp(-\int |D(x,c)|_n^2\,d\nu(x)/t)\le Cn^{-p}t^{b/2}$.
+Taking logarithms and averaging over $c$ and words yields
+\[
+ H_\mu(n+2\ell)\ge p\log n-\tfrac b2\log t-\log C-B_n/t .
+\]
+If $B_n=0$, taking $t\downarrow0$ is contradictory. Take $t=B_n$
+and remove the padding at bounded entropy cost. Then the dyadic
+summands are bounded by a constant times $B_{2^k}$. Monotonicity of
+$H_\mu(n)$ gives the full-sequence divergence between dyadic lengths.
+The forbidden logarithmic bound would force dyadic summands
+bounded below by a constant times $1/k$.
+
+\section{Return tiles and compatible rounding}
+Use the rotation by $\alpha$ in the first coordinate. Put
+$\beta_0=1,\ \beta_1=\alpha$ and
+$\beta_{j+2}=\beta_j-a_{j+1}\beta_{j+1}$ with
+$a_{j+1}=\lfloor\beta_j/\beta_{j+1}\rfloor$.
+The return map to $[0,\beta_j)$ is rotation by $(-1)^j\beta_{j+1}$
+on that circle. Its two half-open return intervals are indexed by
+whether the step wraps. To verify the induction, write
+$\beta=a\theta+r$, $0<r<\theta$. For positive rotation by $\theta$
+the first return to $[0,\theta)$ takes $a$ steps for $x\ge r$
+and $a+1$ otherwise, landing at $x-r$ modulo $\theta$.
+For negative rotation it takes $a$ for $x<\theta-r$ and $a+1$
+otherwise, landing at $x+r$ modulo $\theta$. The child words
+for the two types are $0^{a-1}1,0^a1$ in the positive case and
+$10^{a-1},10^a$ in the negative case. These follow by the sole
+wrap at the last or first step respectively. This also gives the
+two return durations $q_j,q_j+q_{j-1}$ by induction; the recurrence
+gives $q_j\beta_j+q_{j-1}\beta_{j+1}=1$.
+Let level $k$ mean stage $2k$. Each tile has length
+$Q_k\le L\le2Q_k$, every parent has at least two children, and
+$Q_{k+1}\ge2Q_k$. Take $h_0=1$ and use the given $h_k$ for $k\ge1$.
+
+At a level-$k$ tile with starting input $z$, round the coordinates
+$i\le d-2$ to step $h_k/L^{d-i}$ and the last coordinate at both
+the start and end to step $h_k$. Determine $\widehat z_{d-1}$ by
+requiring the rounded end value of the last coordinate to equal
+$(T^L\widehat z)_d$, taking the nearest allowed candidate to
+$z_{d-1}$. The coefficient of $z_{d-1}$ in the last coordinate is
+$L$. The contributions of the other rounding errors are $O_d(h_k)$
+because the transition matrix entries are binomial coefficients.
+Thus the nearest candidate differs by $O_d(h_k/L)$, including
+when $d=2$ and this step sets the first coordinate.
+All errors in coordinate $i$ are $O_d(h_k/L^{d-i})$.
+
+For any finite top level $K$ round the true input at every top
+tile, then descend, supplying each child with the parent approximate
+orbit value at the appropriate offset. With a fixed tie rule,
+adjacent last-coordinate endpoints agree exactly, by induction
+including across parent boundaries. Errors from level $r$ propagate
+for at most $2Q_r$ steps to a descendant endpoint; binomial bounds
+give contribution $O_d(h_r/Q_r^{d-i})$ to coordinate $i$.
+The errors at starts and ends are therefore
+$O_d(h_k/Q_k^{d-i})$ for $i<d$ and
+$O_d(\sum_{r\ge k}h_r)$ for $i=d$, uniformly over top levels.
+
+\section{Coding, counts, and the limit}
+The type and approximate starting point are the tile datum.
+They determine its internal descendant data. There are at most
+$C_dQ_k^{p-1}h_k^{-d}$ choices: first choose the last coordinate,
+then the coordinates with step $h_k/L^{d-i}$ in increasing
+order, using the translated grid of step $h_k/L$ for $i=d-1$.
+The first coordinate lies in a circle arc of length $O_d(1/Q_k)$
+by the true return interval and the error estimate, accounting for
+the factor $Q_k^{-1}$. The next tile has at most $C_d$ choices:
+two types, the last coordinate already shared, and each other
+coordinate in an interval comparable with its grid step,
+using the endpoint error bound. The order of the count fixes
+the grid offset before it is needed.
+
+The first symbol component records the ordinary Sturmian type of
+the length-one tiles. The second has $d$ binary entries. Each level
+zero tile offers one free site. At a parent write the half-circle
+membership bits of its approximate starting point at the first
+inherited free site, reserve only the last site, and fill the others
+with zero. Each parent has at least two children. At the top fill
+unused sites with zero. A level-$k$ tile word is determined by its
+datum and the final value of a single reserved site. A word of
+length $n\le Q_k$ lies in this tile and at most its next neighbor.
+Counting first data, neighbors, each reserved site's symbol,
+and at most $2Q_k$ offsets gives the asserted bound.
+
+Take the intersection of the closures of the pairs
+(coded sequence, true point) over all top levels $K\ge m$ as
+$m\to\infty$. This compact relation is invariant in both time
+directions and projects onto the torus. Its symbolic projection
+inherits the complexity bound, since occurrence of each finite
+word is a clopen event. A common code determines the first coordinate
+by the Sturmian component: two distinct points have an iterate
+in distinct interiors of the two coding intervals. If $i\ge2$
+is the first differing coordinate of two torus points with the
+same code, their $i$th coordinates differ by a constant nonzero
+$\Delta$ at all times. Choose an open interval of values whose
+translates by $\Delta$ fall in distinct half-circles, with positive
+distance $\eta$ from both boundaries. For sufficiently large
+fixed $k$ the level-$k$ approximation error is less than $\eta/2$.
+By density there is a time when the first coordinate is inside
+the return interval of a fixed level-$k$ type and the $i$th
+coordinate is in the chosen interval. Indeed for any nonzero
+integer character of a triangular orbit the largest nonzero
+coordinate index $r$ gives highest polynomial coefficient a
+nonzero integer multiple of $\alpha/r!$; Weyl's polynomial
+equidistribution criterion gives density and minimality.
+The time and tile type persist in the approximating codes as
+they are interior conditions. The writing location within that
+tile is determined solely by type, so the two limiting codes
+must differ at that $i$th bit, a contradiction.
+
+Consequently the relation is the graph of a continuous factor
+map (compactness and Hausdorffness). Pass to any minimal subsystem,
+which still maps onto the torus by minimality of the base.
+The map is a nilmanifold translation: with $U$ the unit lower
+Jordan shear, use $G=\R^d\rtimes_U\Z$,
+$\Gamma=\Z^d\rtimes_U\Z$, and $\tau=(\alpha e_1,1)$.
+Successive commutators lie in successive images of $U-I$,
+and $\log U$ has one chain of length $d$.
+The first theorem gives the lower polynomial exponent. Set
+$h_k^{-1}=\lceil(k+2)(\log(k+3))^2\rceil$ for the upper consequences:
+$Q_k\ge2^k$, and between consecutive $Q_k$ the stated
+hypothesis on $q_j$ (respectively bounded partial quotients)
+gives $\log Q_k/\log n\to1$ (respectively $Q_k=O_\alpha(n)$).
+
+\begin{thebibliography}{9}
+\bibitem{hkm} B. Host, B. Kra and A. Maass,
+\emph{Complexity of nilsystems and systems lacking nilfactors},
+\href{https://arxiv.org/abs/1203.3778}{arXiv:1203.3778}.
+\bibitem{weyl} H. Weyl, \emph{\"Uber die Gleichverteilung von Zahlen
+mod. Eins}, Math. Ann. 77 (1916), 313--352.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\cov}{\operatorname{Cov}}
+\title{Pointwise Coding-Radius Obstructions on Doubling Groups}
+\author{requirebuzz}
+\date{}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an equal-entropy finitary factor between finite-alphabet Bernoulli shifts on a finitely generated group with doubling ball volumes, unequal information variance forces a coding-radius tail bounded below by the inverse square root of ball volume at every sufficiently large radius. More generally, a first discrepancy of order $k\ge3$ yields the lower bound $(v(r)\log v(r))^{-(k-1)/2}$. The proof couples local changes of the input density with a connected-cumulant comparison and uses no finite models of the group.
+\end{abstract}
+
+Let $G$ be an infinite group with a fixed finite symmetric generating set. Write $B(x,r)=xB(e,r)$ for word balls, and $v(r)=|B(e,r)|$. Let $p,q$ be positive probability vectors on finite alphabets, with information variables $I_p=-\log p(X)$ for $X\sim p$, and similarly $I_q$. For a finitary equivariant factor from $p^G$ to $q^G$, define $R$ to be the least integer $r$ for which the output symbol at $e$ is essentially constant on the observed input cylinder on $B(e,r)$. This definition ignores null exceptions; finite alphabets and countability make all forced assertions simultaneous outside one null event. Put $u(r)=\Prob(R>r)$.
+
+\begin{theorem}
+Suppose $v(2r)\le C v(r)$ for $r\ge1$, $\E I_p=\E I_q=h$, and $p,q$ are not permutations. Let $k\ge2$ be the first differing moment of $I_p,I_q$. For every such factor and all sufficiently large $r$,
+\[
+u(r)\ \ge\
+\begin{cases}
+c v(r)^{-1/2},&k=2,\\
+c\bigl(v(r)\log v(r)\bigr)^{-(k-1)/2},&k\ge3.
+\end{cases}
+\]
+\end{theorem}
+
+The order $k$ exists by uniqueness of finite exponential sums: the Laplace transform of the information is $\sum_i p_i^{1-z}$, and its equality determines the multiset of positive weights. The first differing moment is also the first differing cumulant, by the logarithm relation. The bounds are forward-only and do not require invertibility.
+
+\section{Local information and a covariance estimate}
+Fix $r$ and write $w=v(r)$. On the input probability space, let $I_x$ and $Y_x$ be the input and true output informations. Let $Z_x$ equal the forced output information when the input ball $B(x,r)$ forces a value and equal zero otherwise. Set $A_x=I_x-Z_x$. Equal entropy and nonnegative output information give $0\le \E A_x\le C u(r)$. For every finite $F\subset G$ and every input word on $F$,
+\begin{equation}
+ \sum_{x\in F}A_x\ge -C|\{x\in F:B(x,r)\not\subset F\}|.
+ \label{eq:ineq}
+\end{equation}
+Indeed, the input cylinder is, up to null sets, contained in the joint cylinder of all successfully forced output values for which the defining input windows are contained in $F$. The output law is iid, so its information on those sites is the sum of their individual informations. Taking negative logarithms gives the inequality after bounding the remaining boundary contributions. No factor property under a modified input law is asserted or needed.
+
+\begin{lemma}
+For bounded real $g$ depending just on the input in some ball of radius $Lr$, 
+\[
+ \left|\sum_{x\in G}\cov(A_x,g)\right|\le C_L w u(r)\|g\|_\infty.
+\]
+\end{lemma}
+\begin{proof}
+By a translation, centering and rescaling take the ball at $e$, $\E g=0$, $|g|\le1$. For fixed $r,L$ there are arbitrarily large balls $F$ with relative boundary of width $(2L+6)r$ tending to zero. Otherwise the ratios at some fixed-width increments would force exponential growth, whereas doubling gives a polynomial upper bound. In the $(L+2)r$-interior choose a maximal set of centers separated by more than $(2L+2)r$. Its cardinality $s$ is at least $c_L |F|/w$ by covering and doubling. Independently on each centered $Lr$ ball, tilt the law by the translate of $1+g$; make a second experiment using $1-g$ on all those balls. Each radius-$r$ window meets at most one tilt and all affected sites lie in $F$. Independence away from the tilted balls shows that the two expectations in \eqref{eq:ineq} are
+\[
+ |F|\E A_e\ \pm\ s\sum_x\cov(A_x,g).
+\]
+Apply \eqref{eq:ineq} for both signs, divide by $s$ and send the boundary ratio to zero. The covariance sum is finite by locality.
+\end{proof}
+
+\section{Clipped cell cumulants}
+Partition $G$ into Voronoi cells around a maximal $r$-separated set of centers, with deterministic tie-breaking. Each cell contains its radius-$\lfloor r/2\rfloor$ ball and is contained in the radius-$r$ ball. Thus every cell has size comparable to $w$. Join two distinct cells if their centers are within $4r$. This graph has bounded degree by packing and doubling, and disjoint collections with no joining edge see disjoint input $r$-neighborhoods.
+
+For a cell $C$ put
+\[
+ U_C=\sum_{x\in C}(I_x-h),\quad
+ V_C=\sum_{x\in C}(Z_x-h),\quad
+ T_C=\sum_{x\in C}(Y_x-h).
+\]
+A bar means clipping at height $H=L_0\sqrt w$ with $L_0\ge1$. Since the input and true output are iid in each marginal and the letters are bounded, Hoeffding's inequality gives tails $\Prob(|U_C|>s\sqrt w),\Prob(|T_C|>s\sqrt w)\le 2e^{-c s^2}$. Also $\E |V_C-T_C|\le C w u(r)$. Clipping and its residual are 1-Lipschitz, so
+\begin{align*}
+ \E |U_C-\bar U_C|+\E|V_C-\bar V_C|
+     &\le C\bigl(wu(r)+\sqrt w e^{-cL_0^2}\bigr),\\
+ \E|\bar V_C-\bar T_C|&\le Cwu(r).
+\end{align*}
+
+Write $\kappa(X_1,\dots,X_k)$ for the joint cumulant. Its partition formula is
+\[
+ \kappa(X_1,\ldots,X_k)
+ =\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!
+   \prod_{D\in\pi}\E\prod_{j\in D}X_j .
+\]
+It is multilinear and zero if the entries split into independent nonempty groups. For mixed tuples built from clipped $U,V$, only connected cell tuples contribute. Repeats are allowed, and there are $O_k(1)$ connected tuples through a fixed cell.
+
+Fix clipped entries $X_2,\dots,X_k$, built from $U,V$ on cells admitting a connected completion by one cell. Their joint support is in a ball of radius $O_k(r)$. Then
+\begin{equation}
+ \left|\sum_C\kappa(\bar U_C-\bar V_C,X_2,\dots,X_k)\right|
+ \le C_k H^{k-1}\bigl(wu(r)+\sqrt w e^{-cL_0^2}\bigr).
+ \label{eq:cum}
+\end{equation}
+To see this, replace the first slot by $\sum_{x\in C}A_x$. Only boundedly many connected completions matter for either first slot, so the clipping cost follows from the partition formula and the displayed estimates. Center the first slot, which does not change a cumulant of order at least two. In each partition, the block carrying that slot now contributes the covariance with the product of the other entries in its block. Sum over all $C$ before taking the absolute value and use the lemma. Each other block contributes at most the corresponding power of $H$, proving \eqref{eq:cum}.
+
+Take $s$ cells meeting a large ball along a sequence with negligible boundary of width $(10k+10)r$. Replace one slot at a time in the order-$k$ cumulant of the sum, from all-$\bar U$ to all-$\bar V$. All contributing tuples are connected. For each slot there are $O_k(s)$ possible tuples of the remaining cells. For tuples away from the boundary, all their connected completions occur in the sum, so \eqref{eq:cum} applies. There are $o(s)$ boundary tuples, with bounded cost for fixed $r,H$. Next, compare the all-$\bar V$ and all-$\bar T$ sums. Disconnected tuples vanish under each marginal law; on the connected tuples the partition formula and $\E|\bar V_C-\bar T_C|\le C w u(r)$ give total cost $O_k(s H^{k-1}wu(r))$. This step uses no independence between the true output and distant input.
+
+Finally, unclipping $\bar U,\bar T$ costs $O_k(sw^{k/2}e^{-c_k L_0^2})$. Indeed the cell sums on each side are independent over cells, and each moment of order $j\le k$ changes by at most $C_k w^{j/2}e^{-c_kL_0^2}$ by integrating the tail; the partition formula yields the claimed cumulative bound. Before clipping, the order-$k$ difference is the number of covered sites times the nonzero single-site cumulant difference. Its magnitude is at least $c_k sw$. Let $s\to\infty$ with $r$ fixed and combine the comparisons:
+\[
+ c_k w\ \le\ C_k H^{k-1}wu(r)
+       + C_k(1+L_0^{k-1})\,w^{k/2}e^{-c'_k L_0^2}.
+\]
+When $k=2$ take $L_0$ a sufficiently large constant. Otherwise take $L_0=C'_k\sqrt{\log w}$ with sufficiently large $C'_k$. The error can be absorbed in both cases, giving the theorem.
+
+\section{Scope and examples}
+For each $k\ge2$ the information data of the theorem are nonempty. On one side use the even indices $i=0,\ldots,k$ and on the other the odd indices. At each retained index give $2^i\binom{k}{i}$ letters the probability $2^{-(k-1+i)}$. Both sides are probability vectors. The difference of the $j$th moments is
+\[
+ 2^{-(k-1)}(\log 2)^j\sum_{i=0}^{k}(-1)^i
+  \binom{k}{i}(k-1+i)^j.
+\]
+The finite difference vanishes for $j<k$ and is nonzero for $j=k$. This example prescribes an information discrepancy, not a coding radius or an extremal code.
+
+Harvey--Peres \cite{hp} establish the half-moment variance obstruction on the line; Gabor \cite{gabor} extends the moment obstruction to $\mathbb Z^d$ and gives exponential-tail rigidity there. Chen \cite{chen} treats finer moment thresholds for one-dimensional Bernoulli isomorphisms and a truncated-mean lower bound for factors with a third-order discrepancy. The present result is an all-large-radii local estimate for arbitrary doubling groups and arbitrary finite first discrepancy. The logarithmic loss for higher order is not claimed sharp.
+
+\begin{thebibliography}{9}
+\bibitem{hp} N. Harvey and Y. Peres, \emph{An invariant of finitary codes with finite expected square root coding length}, Ergodic Theory Dynam. Systems 31 (2011), 77--90; arXiv:math/0309120.
+\bibitem{gabor} U. Gabor, \emph{Moments of finitary factor maps between Bernoulli processes}, arXiv:2509.06018v1.
+\bibitem{chen} S. Chen, \emph{Sharp Information-Moment Thresholds for Finitary Bernoulli Isomorphisms}, Hexagon 2612.04238v1 (2026).
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

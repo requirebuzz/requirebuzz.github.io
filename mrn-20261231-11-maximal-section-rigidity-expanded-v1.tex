@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{When Maximal Sections Force a Convex Body to Be a Ball}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer Questions 5 and 6 of Ryabogin, Yaskin and Zvavitch on maximal parallel sections. A convex body is a ball if its volume-maximizing hyperplane sections are pairwise congruent. In three dimensions, the same conclusion holds if each maximal plane section has constant width, with the width allowed to depend on the direction. We also establish rigidity from similar sections in dimension at least three and from constant-width sections of any fixed dimension at least three. The main tool is an incidence lemma for maximizing affine planes, without a continuous choice of maximizers. We also prove quantitative stability under a small variation of slice width, and an ellipsoid rigidity theorem for affinely equivalent maximal plane sections in three dimensions.
+\end{abstract}
+Throughout, $K\subset\mathbb R^n$ is a convex body and $2\le k<n$. A maximal section in a linear direction $L$ is any $K\cap(a+L)$ of maximum $k$-volume over $a\in L^\perp$. Similarities and isometries may reverse orientation.
+
+\begin{theorem}\label{main}
+The body $K$ is a Euclidean ball in the following cases.
+\begin{enumerate}
+\item For $3\le k<n$, or for $(n,k)=(3,2)$, the maximal sections are mutually similar.
+\item For $k=2$, the maximal sections are mutually congruent.
+\item For $3\le k<n$, or for $(n,k)=(3,2)$, the maximal sections have constant width within their planes. The widths may depend on the planes.
+\end{enumerate}
+In each hypothesis a single maximal section per direction suffices.
+\end{theorem}
+
+The hyperplane congruence and three-dimensional constant-width cases are Questions 5 and 6 of \cite{ryz}. For sections constrained to pass through a given common point, the setting is different; the congruence theory there goes back to Schneider and the topology of fields of sections is discussed by Montejano \cite{mont}. Equal maximal volumes, without a shape hypothesis, do not imply that the body is a ball \cite{nrz}.
+
+\section{Continuity and incidence}
+Write $A(L)\subset L^\perp$ for the set of maximizing offsets. It is nonempty, compact and convex; all the maximizing sections in the same direction are translates. To see this, upper semicontinuity of section volume follows by taking a Hausdorff-convergent subsequence of the bounded sections: its limit lies in the limiting section. After choosing convergent orthonormal frames, ordinary continuity of volume on convex compact sets in $\mathbb R^k$ applies. For lower semicontinuity of the maximal volume as a function of direction, shrink a maximizing section slightly toward any interior point of $K$, and rotate the shrunken section within the resulting positive margin to the boundary. This also gives a closed graph for $A$. Convexity and the translation assertion follow from the Brunn--Minkowski inequality and its equality case: the Minkowski average of any two maximizing sections lies in an intermediate section, and their positive volumes are the same. Finally, the maximizing shape centered at its centroid is continuous in $L$. Any subsequential limit of maximizers is contained in a limiting section with the same maximal volume, hence equals it. Centering removes the ambiguity of translation.
+
+\begin{lemma}\label{inc}
+Every affine $(k-1)$-plane lies in the affine plane of at least one maximal section.
+\end{lemma}
+\begin{proof}
+Let the specified plane be $x+V$, set $E=V^\perp$, and for $v\in S(E)$ put $L_v=V+\mathbb Rv$. The sets $B(v)=A(L_v)-P_{L_v^\perp}x$ are bounded, convex and nonempty with closed graph, satisfy $B(-v)=B(v)$, and lie in $E\cap v^\perp$. Suppose none contains zero. For each $v$, a separating vector has strictly positive inner product with every element of $B(v)$. By the closed graph and the uniform bound, it works on a neighborhood as well. A partition of unity gives a continuous family of separating vectors. Average at $v$ and $-v$, project onto $v^\perp$ in $E$, and normalize. This gives an even continuous unit tangent field $F$ on $S(E)$. The map $v\mapsto F(v)$ is homotopic to the identity through $\cos t\,v+\sin t\,F(v)$, yet it factors through the two-to-one cover of real projective space and has mod-$2$ degree zero. Since $\dim S(E)=n-k\ge1$, this is a contradiction.
+\end{proof}
+
+We will also use the following hyperplane version of an intermediate-value argument. Write $I(u)$ for the nonempty interval of maximizing heights at unit normal $u$. Then $I(-u)=-I(u)$. For a continuous odd function $b$ on a connected antipodally invariant set of normals, at some $u$ we have $b(u)\in I(u)$. Otherwise the two relatively open sets where $b$ is below and above the interval are exchanged by the antipodal map and disconnect the set.
+
+\section{Congruent and similar sections}
+We first recall, with proof, the needed fact about fields of congruent bodies (cf.\ \cite[Section 3.1]{mont}). Suppose a continuous even field of centroid-zero, mutually congruent $d$-dimensional bodies is given in $u^\perp$ over $u\in S^d$. Then every body is centrally symmetric. To see this, fix a model $C\subset\mathbb R^d$. On the closed northern hemisphere choose a continuous family of linear isometries $T_u$ carrying $C$ to the field: in a tangent frame this is the lift of the field from $O(d)/\operatorname{Stab}(C)$ along the principal bundle over this orbit, which is trivial after pullback to the contractible hemisphere. If $p\in C$ and $-p\notin C$, the unit tangent vectors $V(u)=T_up/|p|$ satisfy $V(u)\ne -V(-u)$ on the equator. For $u=(y,s)$ in a thin northern equatorial band, set $Ju=(-y,s)$ and normalize
+\[
+ V(u)+\chi(s)P_{u^\perp}V(Ju),
+\]
+where $\chi(0)=1$, $0\le\chi\le1$, and $\chi$ vanishes at and above the top of the band. Nonvanishing on a whole band follows from compactness at the equator, uniformly for coefficients in $[0,1]$. The modified field agrees at antipodal equatorial points, and even extension to the south contradicts the degree argument of Lemma \ref{inc}. If $d=2$, the field consists of disks: a non-disk has finite orthogonal stabilizer, since an infinite closed subgroup of planar rotations is the full rotation group. In that case the lifts form a covering space over $S^2$ and a global lift gives a nowhere-zero tangent field, contradicting the hairy ball theorem.
+
+For a field of similar sections first divide the centroid-zero shapes by their diameters. Restricting the directions to hyperplanes of any $(k+1)$-subspace, the preceding fact applies. Thus all maximizing sections are centrally symmetric, and when $k=2$ all are disks. If $k\ge3$, take a diameter of $K$ with endpoints $p,q$ and midpoint $c$. For every $x\in K$, Lemma \ref{inc} supplies a maximal section containing $p,q,x$. In a centrally symmetric convex body, any diameter has its midpoint at the center: the diameter is twice the maximum distance to the center, and equality in the triangle inequality gives the assertion. Hence $2c-x\in K$. Thus $K$ is centrally symmetric.
+
+Translate its center to zero. All central sections are maximal by Brunn--Minkowski. Write $R,r$ for the extrema of the radial function $\rho$ of $K$. Some $k$-subspace contains both extremal directions; its central section has circumradius-to-inradius ratio $R/r$. By similarity, this ratio holds in each central section; since each circumradius is at most $R$ and each inradius at least $r$, all sections have the same two radii and are congruent. In particular their volumes agree. Polar integration, followed by averaging over $k$-subspaces of a given hyperplane, now shows that the equatorial mean of the even function $\rho^k$ is constant. For completeness the Funk transform is injective on even continuous functions: subtract the average to obtain an even function $f$ with zero transform; self-adjointness under uniform orthogonal pairs implies its orthogonality to $(1-\langle a,v\rangle^2)^j$ for every $a\in S^{n-1}$ and $j\ge0$, by testing the transform against $\langle a,u\rangle^{2j}$. Therefore $f$ is orthogonal to all even polynomials by induction and polarization, and vanishes by polynomial density. Thus $\rho$ is constant.
+
+If $k=2$ and the sections are congruent, any maximal disk has diameter $D=\operatorname{diam}K$ since a maximal disk contains a prescribed diameter by Lemma \ref{inc}. Two $D$-chords in the same direction must have the same midpoint: the average of the squared lengths of the two cross-connections of their opposite ends is $D^2$ plus the squared distance of the midpoints. Every two independent directions occur in the same maximal disk, hence their diameter midpoints agree. Therefore all diameter midpoints agree and $K$ is a ball. If $(n,k)=(3,2)$ and the sections are similar, they are disks and the constant-width case below applies.
+
+\section{Constant width: propagation and hyperplanes}
+Let again $D=\operatorname{diam}K$. If the width in direction $v$ equals $D$, its support points must differ by $Dv$ and are unique. Denote their midpoint by $m(v)$. This is continuous on the set where the width is $D$, and is even there. If a maximal constant-width section contains a $D$-chord, its own width is $D$, hence $K$ has width $D$ in every direction parallel to it.
+
+For $k\ge3$, use Lemma \ref{inc} on a plane containing a prescribed diameter and any additional direction, to deduce $D$-width in every direction. For $(n,k)=(3,2)$, first choose a maximal section containing a diameter and write $u_0^\perp$ for its direction. For $w\notin u_0^\perp$, consider $u\in S(w^\perp)$ and let $v(u)=(u\times u_0)/|u\times u_0|$. The denominator does not vanish, and $b(u)=\langle u,m(v(u))\rangle$ is continuous and odd. For some $u$ it lies in $I(u)$. That maximizing section contains the diameter in direction $v(u)$ and is parallel to $w$, so $K$ has width $D$ also in direction $w$.
+
+Suppose now $k=n-1$. Every maximal hyperplane section contains a diameter of the now constant-width body $K$. Indeed, for unit $v\perp u$ the support of the slice at height $s$ in the direction $v$ is a concave function of $s$, maximized uniquely at $s=\langle u,m(v)\rangle$. If the maximizing volume height $t$ were outside the range of these latter heights, they would be all above or all below it, since the unit sphere in $u^\perp$ is connected. One small shift toward that range increases all slice supports strictly, by concavity and uniqueness of the support maximum. The support functions are continuous on the sphere, so this gives proper enlargement with strictly larger volume, a contradiction. The presence of a diameter and constant width then give
+\[
+ t(u)=\langle u,m(v)\rangle\qquad(v\perp u,\ |v|=1).
+\]
+The maximizing height is unique. Extend $t$ homogeneously to $\mathbb R^n$, zero at zero. Its restriction to every two-dimensional linear subspace is linear, by choosing a common perpendicular $v$, hence it is linear on the whole space. After translation, $t=0$ and $m(v)$ is parallel to $v$. The gradient on the unit sphere of the support function is the tangential part of the unique support point $m(v)+Dv/2$, and is zero. Therefore the support is constant and $K$ is a ball.
+
+\section{Constant width in larger codimension}
+It remains to handle $3\le k<n-1$. For the constant-width body obtained above let $h$ be its homogeneous support function, and extend $m$ with degree zero. Then
+\[
+ m(x)=\nabla(h(x)-D|x|/2)\quad(x\ne0).
+\]
+The two cross-connections of the diameters at unit vectors $v,w$ have lengths at most $D$, so
+\[
+ |m(v)-m(w)|^2+\tfrac{D^2}{4}|v+w|^2\le D^2 .
+\]
+Thus $m$ is Lipschitz on the sphere and locally Lipschitz away from zero. Almost everywhere its derivative is symmetric (the mixed weak derivatives of the potential commute) and kills the radial direction. This gives almost-everywhere derivatives on the sphere as well, by homogeneity and polar coordinates.
+
+If the tangential derivative is scalar almost everywhere, write $\partial_i m=\lambda\,\partial_i v$ in smooth local spherical coordinates. Commuting weak derivatives gives $(\partial_j\lambda)\partial_i v=(\partial_i\lambda)\partial_j v$. With independent tangent vectors and smooth dual frames each derivative of $\lambda$ is zero; the sphere is connected, so $m(v)=c+\lambda v$ for constant $\lambda$. Evenness gives $\lambda=0$, which implies that $K$ is a ball as before.
+
+Otherwise choose a differentiability direction $v$ where the tangential symmetric derivative $A$ is not scalar and translate $m(v)$ to zero. Given $w\in v^\perp$ and any additional $k-3$ vectors of $v^\perp$, prescribe them along with the $v$-diameter in Lemma \ref{inc}. The resulting section contains that diameter, has width $D$, and has a direction $L=\mathbb Rv+W$ where $W\subset v^\perp$, $\dim W=k-1$. It contains every $D$-diameter in $L$, so $m(L\setminus\{0\})\subset L$, and differentiation at $v$ yields $AW\subset W$. If some cyclic subspace generated by $w$ under $A$ had dimension at least three, take three independent vectors in it and choose the $k-3$ additional vectors independent of those three. Then $W$ would contain at least $k$ independent vectors. Therefore $A$ has exactly two eigenspaces $E,F$ (otherwise a sum of vectors in three distinct eigenspaces gives a cyclic subspace of dimension three).
+
+For nonzero $e\in E$, $b\in F$, take $w=e+b$. Every such invariant $W$ contains separately $e,b$. When the additional vectors are independent of these two, $W$ is exactly their joint span. Taking the intersection over these choices gives
+\[
+ m(av+e+b)\in\operatorname{span}(v,e,b)\quad(a\in\mathbb R).
+\]
+Consequently $h$ is invariant under orthogonal transformations in $E$ and $F$ of dimension at least two: on each sphere of fixed nonzero norm in the component being varied, all tangential derivatives vanish, and such a sphere is connected. No sign symmetry is asserted for a one-dimensional eigenspace. Choose $U=\mathbb Rv+E_0+F_0$ of dimension $k+1$, with $E_0\subset E$ and $F_0\subset F$ both nonzero and containing the whole eigenspace whenever it is one-dimensional. Reflection in $U$ preserves $K$.
+
+A constant-width body is strictly convex, since its support point in every direction is unique. Hence each maximal section has a unique offset: the Minkowski midpoint of two maximizing sections at distinct offsets lies strictly in the interior, and can be slightly expanded in its plane to contradict maximality. By reflection symmetry, if $L\subset U$, its unique maximizing offset is in $U$. Thus maximal hyperplane sections of $K\cap U$ are also maximal $k$-sections of $K$, and have constant width. The previous section makes $K\cap U$ a ball, centered at zero since it contains the original $v$-diameter with midpoint zero. Each point of $\mathbb R^n$ can be moved into $U$ by the component symmetries just proved (a one-dimensional component already lies there). This makes $K$ the same-radius ball and completes the proof.
+
+\section{Quantitative stability for hyperplane sections}
+Write $D=\operatorname{diam}K$ and let $w_C$ denote the directional widths of a section $C$ in its own plane.
+\begin{theorem}\label{quantitative}
+Suppose $n\ge3$ and, in each direction, $\max w_C-\min w_C\le\varepsilon D$ for a maximal hyperplane section $C$. Then for some $c$,
+\[
+d_H(K,c+(D/2)B^n)\le C_nD\varepsilon^{1/4}.
+\]
+If each support point has an interior tangent ball of radius $\beta D$ in its support direction, the right side improves to $C_{n,\beta}D\varepsilon^{1/2}$. For every fixed $0<\beta<1/2$ the exponent $1/2$ cannot be improved, even in that class.
+\end{theorem}
+\begin{proof}
+Normalize $D=1$ and take $\varepsilon>0$ small; zero is the constant-width theorem above and larger $\varepsilon$ follows by increasing the constant. For $n\ge4$ a prescribed diameter and an arbitrary independent direction fit together in a maximal hyperplane section by Lemma~\ref{inc}. Hence all widths are at least $1-\varepsilon$. For $n=3$ choose a maximal section $C$ containing a diameter. Its difference body contains the planar disk of radius $1-\varepsilon$. For $r=1-2\varepsilon$ the set $(C-rv/2)\cap(C+rv/2)$ has interior for every unit planar $v$: $rv$ is in the interior of the difference body, or one can use an interior pair and a longer pair in that direction. Its centroid gives a continuous even choice of midpoint for an $r$-chord, by dominated convergence off the boundary of the intersection. The odd-height argument in Section~3 now gives, for each direction $w$, a maximal plane parallel to $w$ containing such a chord. Thus the full widths belong to $[1-3\varepsilon,1]$.
+
+Fix a maximal slice at height $t$ with unit normal $u$. There is some unit $v\perp u$ with a full-body support point $x\in F_K(v)$ at that height. Indeed, the compact graph of the full support faces over the connected sphere in $u^\perp$ is connected (its fibers are connected), so its heights form an interval. Outside that interval the strict support increase argument of Section~3 contradicts maximal volume. Take $y\in F_K(-v)$ and $a=(x+y)/2$. Then
+\[
+(x-y)\cdot v\ge1-3\varepsilon,\qquad |y\cdot u-t|\le\sqrt{6\varepsilon},\qquad
+|z-a|^2\le1-(1-3\varepsilon)^2/4\quad(z\in K).
+\]
+The last assertion averages the squared distances to $x,y$. Since $a\cdot u=t+O(\sqrt\varepsilon)$ and the full $u$-width is at least $1-3\varepsilon$, both height extremes are at distance at least $1/20$ from $t$ for small $\varepsilon$. Interpolate $y$ with an opposite height extreme to obtain $y'$ at height $t$, with $|y'-y|\le20\sqrt{6\varepsilon}$. The slice thus has width at least $1-O(\sqrt\varepsilon)$ along $v$ and hence in all its directions by the hypothesis. Write its lower width bound as $1-\delta$ uniformly. Under the rolling-ball hypothesis, intersect the tangent ball at $y$ with the same slice instead: if the height difference is $d$, its support deficit is $\beta-\sqrt{\beta^2-d^2}=O_\beta(d^2)$. Then $\delta=O_\beta(\varepsilon)$.
+
+For any unit $u$ choose the middle maximizing height $t(u)$ and extend it homogeneously to $T$. For any unit $v\perp u$ and any $x\in F_K(v)$ choose the slice support point $y$ in direction $-v$. Then $(x-y)\cdot v\ge1-\delta$, because $x$ is a full-body support point, so $|x\cdot u-t(u)|\le\eta:=\sqrt{2\delta}$. On any two-dimensional linear subspace, $T$ is within $\eta$ times the norm of a linear function: fix an orthogonal $v$ and its support point. Thus
+\[
+|T(b+c)-T(b)-T(c)|\le\eta(|b+c|+|b|+|c|).
+\]
+Choose $c_0$ by $c_0\cdot e_i=T(e_i)$ on an orthonormal basis. Summing the orthogonal components of a unit vector gives $|T(u)-c_0\cdot u|\le 3(n-1)\eta$. The transverse component of $x-c_0$ for any $x\in F_K(v)$ is therefore bounded by $(3n-2)\eta$. The support function of $K-c_0$ restricted to a unit-speed great circle has derivative almost everywhere given by the scalar product of any support point with the tangential velocity (apply the support inequalities on both sides). Integrating along arcs of length at most $\pi$ bounds its oscillation by $O_n(\eta)$. Opposite supports sum to $1+O(\varepsilon)$; hence the support functions and the claimed Hausdorff distances differ by $O_n(\eta+\varepsilon)$.
+
+For sharpness, the support function $h_a(v)=1/2+a v_1^3$ for small $a>0$ defines a smooth constant-width body $K_a$. Indeed $h_a-\beta$ has positive spherical curvature form $\nabla_S^2(h_a-\beta)+(h_a-\beta)g_S$ for small $a$ and any $\beta<1/2$, so $\beta B^n$ is a Minkowski summand. The supporting heights in directions perpendicular to $u$ are $O(a)$ uniformly, by $x(v)=h_a(v)v+\nabla_S h_a(v)$. Every maximal slice is between their minimum and maximum by the same height argument. Intersecting the tangent balls there shows that all its widths lie in $[1-O_\beta(a^2),1]$. The odd part of $h_a$ has sup-norm distance at least $a\inf_c\|v_1^3-c\cdot v\|_\infty$ from that of any ball. The infimum is positive, since linear functions form a closed subspace. This rules out every exponent greater than $1/2$.
+\end{proof}
+
+\section{Affine equivalence in three dimensions}
+\begin{theorem}
+If in each direction a maximal plane section of a three-dimensional convex body is strictly convex and centrally symmetric, then the body is centrally symmetric. If its maximal plane sections are affinely equivalent, it is an ellipsoid.
+\end{theorem}
+\begin{proof}
+If a boundary segment lies in a maximal plane containing its line (Lemma~\ref{inc}), either that plane intersects the interior and yields a boundary segment of its slice, or it is a supporting plane. In the second case the section has positive area, so select a relative interior point of the face and apply incidence to the line through it normal to the supporting plane. The new slice intersects the face in a nontrivial segment and the face plane supports the slice there, again impossible. Thus $K$ is strictly convex. Brunn--Minkowski then gives a unique maximizing height in each direction as before. These planes vary continuously by their compact graph.
+
+In any direction $v$, the longest parallel chord is unique: if there were two, averaging their endpoints would place both new endpoints in the interior without shortening the chord. Its line depends continuously on $v$ (its length is the radial function of $K-K$). Some longest chord line lies in two distinct maximal planes. Otherwise the unique containing maximal plane would depend continuously on $v$ by compactness, and its normal line in $v^\perp$ would pull back to an oriented tangent line on the simply connected $S^2$, giving a nowhere-zero tangent vector field. This is the diametral-line argument used by Montejano \cite{shaken}, but we do not assume that all pairs of selected planes intersect inside $K$.
+
+The two plane slices have the same center $m$, the midpoint of this chord, by its uniqueness. The point $m$ lies in the interior of $K$. For any $x\ne m$ choose by incidence a maximal plane through $m,x$. If it contains the special chord line, its center is $m$. Otherwise it meets the two original planes in distinct lines through $m$, giving two nonparallel chords of its slice with midpoint $m$. If the slice center were $o\ne m$, its boundary would share the four endpoints with a translate by $2(m-o)$. In a strictly convex plane body and its nonzero translate there are at most two shared boundary points: use horizontal translation and note that a shared point occurs exactly when the horizontal chord length equals the translation length, once at that height. The chord length is strictly concave on the interior height interval by strict convexity of both endpoints under interpolation. Thus the slice center must be $m$. Every $x$ reflects into $K$ across $m$, giving central symmetry.
+
+For the affine case, put the centered slice in covariance position by the inverse positive square root of its covariance on the plane. This depends continuously on direction and turns affine equivalence into congruence, so the even tangent-field argument of Section~2 makes each normalized plane slice a disk. Thus each original slice is an ellipse. By the first assertion and Brunn--Minkowski, the central sections now are maximal and hence are ellipses. The square of the Minkowski gauge centered at $m$ restricts to a quadratic form on each plane, so it satisfies the parallelogram law and defines an inner product by polarization. This makes $K$ an ellipsoid.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{ryz} D. Ryabogin, V. Yaskin, A. Zvavitch, \emph{Harmonic analysis and uniqueness questions in convex geometry}, \href{https://www.math.kent.edu/~ryabogin/RYZ.pdf#page=7}{Section 4, Questions 5--6}.
+\bibitem{shaken} L. Montejano, \emph{Two Applications of Topology to Convex Geometry}, Proc. Steklov Inst. Math. 247 (2004), 1--4, \href{https://www.matem.unam.mx/~luis/pdfs/keldish.pdf}{Section 1}.
+\bibitem{mont} L. Montejano, \emph{Convex bodies all whose sections (projections) are equal}, European Mathematical Society, 2023, \href{https://ems.press/content/book-chapter-files/28269#page=3}{Section 3.1}.
+\bibitem{nrz} F. Nazarov, D. Ryabogin, A. Zvavitch, \emph{An asymmetric convex body with maximal sections of constant volume}, \href{https://www.math.kent.edu/~ryabogin/NRZKlee5.pdf}{author's copy}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

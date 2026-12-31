@@ -1,0 +1,772 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ord}{ord}
+\title{Spectral extremizers and zero Jordan blocks of high-girth regular digraphs}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(\nu_d\) be the Brown measure of the sum of \(d\) free Haar
+unitaries. Among weak spectral limits of \(d\)-regular directed
+graphs with asymptotically free edge colors and an atom of mass
+at least \(1-\beta\) at zero, there is a common sharp upper bound
+for all positive radial moments. Equality for any one moment
+forces the measure obtained by moving the inner \(1-\beta\) mass
+of \(\nu_d\) to zero. We attain the bound, realize all nondecreasing
+radial retention functions, and independently prescribe the normalized
+size-weighted distribution of the zero Jordan blocks. The realizing
+graphs can be taken connected and arranged along a cofinal chain
+of finite-index subgroups of a free group, not necessarily normal.
+\end{abstract}
+
+\section{Statements}
+Fix \(d\ge2\). A colored digraph on a finite vertex set is specified
+by \(d\) permutations \(P_i\), with adjacency matrix \(T=\sum_iP_i\)
+(columns are the images of standard basis vectors). Thus both
+valencies are \(d\). Write \(\mu_T\) for the empirical eigenvalue
+measure counting algebraic multiplicities. We call a sequence
+asymptotically free if every fixed nonidentity freely reduced word
+in the permutations has a fixed-point proportion tending to zero.
+Our constructions satisfy the stronger condition of no fixed point
+for any nontrivial reduced word up to a length tending to infinity.
+
+The Brown measure \(\nu_d\) is rotationally invariant and its radial
+distribution and quantile are
+\[
+ F(r)=\frac{(d-1)r^2}{d^2-r^2}\quad(0\le r\le\sqrt d),
+ \qquad R(a)=d\sqrt{\frac a{d-1+a}}\quad(0\le a\le1).
+\]
+Extend \(F\) by one for larger \(r\). For a spectral measure \(\mu\)
+on the disk of radius \(d\) set
+\[
+ G_\mu(t)=\int\log^+(e^t|z|)\,d\mu(z),\qquad B(t)=G_{\nu_d}(t),
+\]
+with integrand zero at the origin. For \(0\le\beta\le1\) set
+\[
+ \nu_\beta=(1-\beta)\delta_0+\ind_{\{|z|>R(1-\beta)\}}\nu_d,\qquad
+ B_\beta=G_{\nu_\beta}.
+\]
+
+\begin{theorem}[Sharp comparison and rigidity]\label{ext}
+If \(\mu\) is any weak spectral limit of an asymptotically free
+sequence and \(\mu(\{0\})\ge1-\beta\), then for all \(t\in\R\)
+and \(p>0\),
+\[
+ G_\mu(t)\le B_\beta(t),\qquad
+ \int |z|^p\,d\mu(z)\le\int_{1-\beta}^1 R(a)^p\,da .
+\]
+Equality in the second inequality for any one \(p>0\) holds only
+for \(\mu=\nu_\beta\). In particular the second-moment bound is
+\[
+ d^2\left(\beta-(d-1)\log\frac d{d-\beta}\right).
+\]
+\end{theorem}
+
+\begin{theorem}[Realization with Jordan freedom]\label{real}
+Let \(w:[0,1]\to[0,1]\) be measurable and nondecreasing. Write
+\[
+ b=\int_0^1w(a)\,da,\qquad
+ \mu_w=(1-b)\delta_0+w(F(|z|))\,\nu_d(dz).
+\]
+For any probability law \(\sigma\) on the compactification
+\([0,\infty]\) there are finite-index subgroups \(L_n\le F_d\)
+forming a decreasing cofinal chain, and scales \(M_n\to\infty\),
+with the following properties. The colored graphs of the
+right actions on \(L_n\backslash F_d\) are simple, strongly
+connected, and have colored girth tending to infinity. They
+can refine a prescribed finite quotient from the start.
+For their adjacency matrices \(T_n\) of dimension \(v_n\),
+\[
+ \mu_{T_n}\Rightarrow\mu_w,\qquad
+ \mu_{T_n}(\{0\})\longrightarrow 1-b,\qquad
+ \frac{\dim\ker T_n}{v_n}\longrightarrow0 .
+\]
+If \(s_J\) ranges over the sizes of the Jordan blocks at zero, then
+\[
+ \frac1{v_n}\sum_J s_J\delta_{s_J/M_n}\ \Rightarrow\ (1-b)\sigma .
+\]
+When \(1-b>0\) this is the law of the block containing a
+dimension-weighted random choice, not the law of a uniformly
+chosen block. Taking \(w=\ind_{\{a>1-\beta\}}\) attains every
+bound of Theorem~\ref{ext} on the same sequence.
+\end{theorem}
+
+The radial law and two input constructions for phased matrices are
+related to the earlier work on finite-quotient log pseudodeterminants
+\cite{J}. For completeness we give the specific needed inputs and
+their justifications. The present spectral and Jordan results concern
+a fixed sum of free generators and allow the chain to be nonnormal.
+We make no claim about realization on a normal chain or about
+classification of all spectral limits.
+
+\section{The tree potential and the upper bound}
+
+Let \(U(r)=\int\log|r-z|\,d\nu_d(z)\). On \(0\le r\le\sqrt d\)
+it is
+\[
+ U(r)=\frac12\log\left[d^d
+       \left(\frac{d-1}{d^2-r^2}\right)^{d-1}\right],
+ \qquad U(r)=\log r\quad(r\ge\sqrt d).
+ \tag{1}\label{eq:tree}
+\]
+Here is the computation used in \cite[Section 1]{J}. Hermitize
+\(r-T\). Its local model is the bipartite tree with one incident
+edge of each color \(0,\ldots,d\), with weights \(a_0=r\) and
+\(a_i=1\) otherwise; zero weights may be dropped.
+At spectral parameter \(is\), \(s>0\), let \(-ig\) be the
+diagonal resolvent and \(-ih_i\) the branch resolvent missing color
+\(i\). Schur complements give
+\[
+ g^{-1}=s+\sum_i a_i^2h_i,\qquad
+ h_i^{-1}=g^{-1}-a_i^2h_i.
+\]
+All phases can be removed on a tree. Differentiating shows that
+\(-\log g-\frac12\sum_i\log(1+a_i^2h_i^2)\) has derivative \(g\),
+so agrees with the regularized log determinant by the normalization
+at infinity. Put \(p_i=g a_i^2h_i\). Then
+\[
+ g/h_i=1-p_i,\qquad p_i(1-p_i)=g^2 a_i^2,\qquad
+ \sum_i p_i=1-sg.
+\]
+In particular \(g\le1/2\). Write \(p=p_1=\cdots=p_d\).
+For \(r>0\) a positive subsequential limit of \(p\) as \(s\downarrow0\)
+satisfies \(p=(d-r^2)/(d^2-r^2)\) by these relations, and can
+occur only when \(r<\sqrt d\). A zero limit requires \(r^2\ge d\),
+since
+\[
+ r^2 = p_0\frac{dp+sg}{p(1-p)}.
+\]
+Thus the limit is unique. Using the expression
+\(\log r+\frac12\log((1-p)^d/p_0)\) gives \eqref{eq:tree}.
+At \(r=0\), \(p_0=0\), \(p\to1/d\), and
+\(-\log g+\tfrac d2\log(1-p)\) gives the same formula.
+The logarithmic integral is finite, in particular the tree's
+singular-value law at \(r=0\) has no zero atom. The free-group
+trace is the vertex trace on this tree, so this logarithmic
+determinant is the logarithmic potential defining the Brown
+measure. Its Laplacian, or the derivative \(rU'(r)\), gives \(F\).
+
+For the finite sequence, normalized fixed moments of the squared
+singular-value law of \(zI-T_n\) converge to the tree moments:
+after free reduction, the only trace terms not \(o(1)\) are the
+identity terms. All singular values lie in a fixed bounded interval
+for fixed \(z\). Replace \(\log x\) by
+\(\log\max(x,\epsilon)\), approximate by polynomials in \(x^2\),
+and then decrease \(\epsilon\). This proves
+\[
+ \limsup_n v_n^{-1}\log|\det(zI-T_n)|\le U(|z|).
+ \tag{2}\label{eq:limsup}
+\]
+A singular finite matrix causes no difficulty, as its value is
+\(-\infty\). Pass to a weak spectral limit along any convergent
+subsequence. Average \eqref{eq:limsup} over the circle of radius
+\(\eta>0\) about any point \(z\) using reverse Fatou, since the
+potentials are uniformly bounded above on that circle. Jensen's
+formula gives the continuous kernel
+\(\log\max(\eta,|z-\lambda|)\) on the left. Take the weak limit,
+and then \(\eta\downarrow0\), to obtain
+\(V_\mu(z):=\int\log|z-\lambda|\,d\mu(\lambda)\le U(|z|)\).
+Averaging over circles centered at zero gives \(G_\mu\le B\).
+
+Moreover \(G_\mu(t)-G_\mu(u)\le\beta(t-u)\) for \(u\le t\),
+because at most a \(\beta\) fraction of the mass is off zero.
+Consequently
+\[
+ G_\mu(t)\le\inf_{u\le t}\{B(u)+\beta(t-u)\}=B_\beta(t).
+ \tag{3}\label{eq:cut}
+\]
+Indeed \(B'(u)=1-F(e^{-u})\); the infimum follows the original
+function until its slope reaches \(\beta\), and then is its
+tangent line of slope \(\beta\). The endpoint slopes yield the
+cases \(\beta=0,1\) by the same argument or a limit.
+The identity
+\[
+ |z|^p=p^2\int_{\R}e^{-pt}\log^+(e^t|z|)\,dt
+\]
+proves the moment bound. A single equality forces
+\(G_\mu=B_\beta\) everywhere, by continuity and positivity of the
+integral weight. This determines the radial law from the one-sided
+derivatives. For \(r>R(1-\beta)\) the mean of \(V_\mu\) on the
+circle of radius \(r\) now equals \(U(r)\). The pointwise bound
+forces equality almost everywhere in that open annulus and its
+unbounded continuation. Applying
+\(\Delta\log|z|=2\pi\delta_0\) to these locally integrable
+potentials gives \(\mu=\nu_d\) on the open region. The determined
+radial law leaves only the prescribed mass at zero. Finally
+integrating \(R(a)^2\) gives the displayed moment bound.
+
+\section{Two phased inputs}
+
+In the finite constructions, \(I,P_1,\ldots,P_d\) form colored
+perfect matchings in a simple bipartite graph of large girth \(g\).
+Allow arbitrary phases of modulus one on nonidentity edges.
+For the resulting adjacency matrix \(C\), the normalized potential
+at radius \(r>0\) has uniform upper bound \(U(r)+o_g(1)\).
+This repeats the moment argument for \eqref{eq:limsup}:
+closed walks shorter than \(g\) reduce by retracing and the phases
+cancel. The bound is uniform over phases and all such graphs,
+for fixed \(r\).
+
+For independent continuous uniform phases on the edges, the
+normalized expected potential is also bounded below by \(U(r)-o(1)\)
+as \(g\to\infty\) and the number \(v\) of vertices on each side
+tends to infinity. Here are the details of the bound in
+\cite[Lemma 1]{J}. Add independent phases to the identity matching,
+which leaves the determinant modulus law unchanged by rephasing its
+rows. Let \(D\) be the phased determinant and \(W\) the sum over
+matchings of squared products of the weights \(r,1,\ldots,1\).
+Matching monomials are orthogonal, so \(\E|D|^2=W\).
+The union of a pair of matchings splits into doubled edges and
+alternating cycles of length at least \(g\), so the number of
+alternative pairs with the same union is at most \(2^{2v/g}\).
+Thus \(\E|D|^4\le2^{2v/g}W^2\) and
+\(\PP(|D|^2\ge W/2)\ge 2^{-2v/g}/4\).
+
+For \(X=\log|D|\), the Doob differences obtained by revealing
+phases have conditional mean zero, an upper bound \(\log2\),
+and bounded conditional second moments. Indeed in one variable
+the determinant is affine, and after subtracting the circle
+mean the integrand has the form
+\(\log|1+\rho e^{i\theta}|\) with \(0\le\rho\le1\), up to
+rotation and reflection of the variable. Its square integral
+is uniformly bounded, for example by the Fourier-series
+bound \(\sum_{j\ge1} j^{-2}\); averaging over unrevealed
+variables preserves this estimate. Log integrability itself
+follows by iterated Jensen using a nonzero coefficient.
+The upper-sided quadratic Taylor bound for the exponential
+implies \(\E e^{u(X-\E X)}\le e^{Cv u^2}\) for \(0\le u\le1\).
+Combine with the positive-probability event and use
+\(u=\min(1,\sqrt{v^{-1}+g^{-1}})\) to obtain
+\[
+ \E X\ge\tfrac12\log W-O(v/\sqrt g+\sqrt v).
+\]
+
+To lower-bound \(W\), the multiaffine real stable
+polynomial inequality of Anari--Oveis Gharan
+\cite[Theorem 1.1]{AOG} gives, for doubly stochastic edge marginals
+\(p_e\),
+\[
+ W\ge\prod_e(a_e^2/p_e)^{p_e}(1-p_e)^{1-p_e}.
+\]
+Apply that inequality to the products of the weighted left-star
+linear forms and the right-star linear forms, in edge variables.
+Each polynomial is multiaffine because each variable belongs to
+exactly one star on its side, and is real stable because all
+coefficients are nonnegative and each factor is a nonconstant
+linear form. Their differential pairing is \(W\).
+Weighted AM--GM gives the left capacity
+\(\prod_e(a_e^2/p_e)^{p_e}\) and the right capacity
+\(\prod_e(1/p_e)^{p_e}\); the remaining factor in the pairing
+inequality is \(\prod_e p_e^{p_e}(1-p_e)^{1-p_e}\).
+For \(0<r<\sqrt d\), take the limiting tree probabilities
+\(p_i\) constant on colors. They sum to one; the bound per
+vertex pair is
+\(\sum_i\log(1-p_i)-2\log g_*\), where \(g_*\) is the limiting
+tree resolvent value, because \(p_i(1-p_i)=g_*^2a_i^2\).
+This is \(2U(r)\). For \(r\ge\sqrt d\) the identity matching
+alone gives the same bound. This proves the required lower estimate.
+
+We also need a finite product of phased sums of fixed permutations
+which is identically zero, with each phase a sixth root of unity
+\cite[Lemma 1]{J}. Start with a vector of Eisenstein integers.
+Two nonzero terms can be phased with angle within \(\pi/6\) of
+opposition, resulting in length strictly less than the larger
+length. If this produces zero and a nonzero term is required,
+use the adjacent sixth root; in the exact cancellation case the
+length then equals the previous common length. Combine terms in
+each output coordinate. One step can keep the support exactly
+the union of the images of the original support without increasing
+the maximum length. The support size cannot decrease under this
+rule. At a step where its size is unchanged, all the image
+supports coincide; every nonzero coordinate now receives \(d\)
+nonzero inputs. Permit cancellation at the last merger in each
+output coordinate. The maximum strictly decreases, since \(d\ge2\).
+Its square is a nonnegative integer, so after finitely many
+steps the vector is killed. Apply this successively to the
+current images of a basis; zero images cannot revive. This produces
+the fixed finite word of phased matrices.
+
+
+\section{Cyclic layers, rank selection, and routing}
+
+Choose a finite quotient \(K\) of \(F_d\) retaining all nontrivial
+reduced words up to a length large enough, and dominating any
+prescribed finite quotients. This is possible by residual finiteness
+and intersection of finitely many kernels. Write \(g_i\) for the
+images of the generators, \(x=g_1\), and \(p_0=\ord(x)\).
+In layer \(j\) represent a point of \(K\) as \(hx^j\);
+the transition for color \(i\) on the coordinate \(h\) is
+\[
+ h\mapsto hD_{j,i},\qquad D_{j,i}=x^jg_i x^{-j-1}.
+\]
+The subgroup \(H=\langle D_{j,i}:j,i\rangle\) is invariant under
+conjugation by \(x\), \(K=\langle H,x\rangle\), and \(D_{j,1}=1\).
+Use \(H\) as spatial coordinates, with arbitrary finite auxiliary
+coordinates. Auxiliary transitions are permutations which may
+depend on the layer, color and \(h\). A cycle of length \(N\)
+divisible by \(p_0\) gives one permutation on all the vertices
+for each color. The map to \(K\) is equivariant, so the labeled
+girth is inherited. In particular the bipartite graph of the
+colored permutations and the identity is a cover of the
+corresponding bipartite graph on \(K\). That base graph has large
+girth: a nonbacktracking bipartite cycle alternates the two
+edge orientations, and its reduced word after dropping identity
+edges is freely reduced: consecutive identical colors are forbidden,
+and deleting an isolated identity edge brings together equal
+orientations, which cannot cancel. The original cycle uses some
+nonidentity color, so the reduced word is nonempty. Likewise each individual
+layer gives a \(d\)-colored bipartite graph with large girth,
+with the identity color of the full graph omitted.
+
+For layer width \(k\), let \(C_j\) be the possibly phased
+transition matrix and \(P=C_{N-1}\cdots C_0\). The cyclic
+matrix \(C\) has characteristic determinant
+\[
+ \det(I-zC)=\det(I-z^NP),\qquad
+ G_C(t)=\frac1{kN}\sum_{\lambda\in\Spec P}
+                         \log^+(e^{Nt}|\lambda|).
+ \tag{4}\label{eq:period}
+\]
+Block elimination proves the determinant identity, and taking
+the \(N\)th roots of the nonzero eigenvalues proves the other
+one. The nonzero eigenvalue proportion of \(C\) is the
+corresponding count for \(P\) divided by \(k\).
+Jensen averaging over the argument of \(z\), together with
+the upper potential bound, gives \(G_C(t)\le B(t)+o(1)\),
+uniformly in arbitrary phases. Under independent uniform
+phases the average has matching lower bound: a common
+spectral argument can be absorbed into the random phases
+without changing their law. Both estimates apply uniformly
+on fixed compact \(t\)-intervals by the common \(1\)-Lipschitz
+bound and a finite grid. Write their common error as
+\(\epsilon_g\to0\) once the total size tends to infinity.
+The relative nullity of each layer is at most
+\(\kappa_g\to0\), uniformly in the auxiliary coordinates and
+phases: the fixed moments of the hermitized layer converge
+to those of the \(d\)-regular bipartite tree, whose singular
+value measure has no zero atom by \eqref{eq:tree} at \(r=0\).
+The upper semicontinuity of mass at zero gives this assertion
+for every such sequence, hence uniformly.
+
+Take \(A=(\Z/6)^m\) as auxiliary set, with \(k=|H|6^m\).
+Apply the sixth-root zero word from the preceding section to
+the regular permutations on \(K\). In the \(\ell\)th use
+of that word (\(1\le\ell\le m\)), encode each phase as a
+translation on the \(\ell\)th coordinate of \(A\), evaluated
+at its corresponding vertex \(hx^j\). This is an unweighted
+permutation construction. After Fourier transform on \(A\),
+every character having the designated basic character on
+coordinate \(\ell\) is killed by the \(\ell\)th word (up to the
+moving-coordinate change and restriction from \(K\)).
+Other coordinates are unchanged during that word. At most
+a \((5/6)^m\) fraction of all characters can remain after all
+words. Rank drops by at most \(k\kappa_g\) on appending one
+layer, by the inequality \(\rank(AB)\ge\rank B-\dim\ker A\).
+Consequently for any \(\beta\) one finds an integer product
+\(S\), a prefix of this construction, of rank \(r_S\) with
+\[
+ |r_S/k-\beta|\le\kappa_g+(5/6)^m.
+ \tag{5}\label{eq:rank}
+\]
+The empty product is allowed. A nonzero minor of \(S\) has
+absolute value at least one. The constructions can begin at
+any layer, with the same bounds.
+
+For routing we can arrange that, in a fixed periodic schedule,
+the spatial and auxiliary permutations together act transitively.
+Run a \(p_0\)-layer period with auxiliary coordinates unchanged,
+then for each basis direction of \(A\) run a period with that
+coordinate translated by the second color at one designated
+layer. Together with the unchanged version of that transition
+these generate the individual translations on \(A\), and the
+unchanged periods generate right translations by \(H\).
+The first color always waits in these coordinates. In the
+time-dependent graph on subsets of a fixed size \(s\), consider
+moves of a single occupied point along an available permutation
+into a vacant point. For each permutation and each state the
+number of outgoing moves equals the number of incoming moves:
+on every permutation cycle the numbers of \(10\) and \(01\)
+transitions are equal. The union of these move graphs is
+balanced, and its underlying undirected graph is connected since
+transpositions of the edges in a connected spatial graph
+generate all permutations. A finite balanced directed graph
+with connected underlying graph is strongly connected.
+Wait for each desired move to become available. Thus any
+\(s\)-set can be routed to any other without collisions in
+every length at least some fixed \(L\), uniformly in \(s\)
+and the starting time phase. For \(s=0\) no moves are needed.
+If every edge of a connection segment has its own variable,
+a family of disjoint paths determines a distinct monomial
+in the relevant exterior-power entry, of coefficient \(1\)
+or \(-1\): its edges specify every intermediate matching
+and both endpoint sets. This is the Cauchy--Binet expansion.
+
+\section{Long products and exterior-power truncation}
+
+Fix the finite data \(K,A,L\) and let \(n\) be a growing multiple
+of \(p_0\). Let \(Y\) be a product of \(n\) layers with independent
+continuous random edge phases; the auxiliary permutations may
+be identities. Set
+\[
+ f_Y(t)=\frac1{kn}\max_{0\le s\le k}
+       \{\log\|\bigwedge^sY\|+snt\}.
+\]
+The term \(s=0\) is zero. Closing the \(n\) layers directly
+and bounding the moduli of exterior eigenvalues by the operator
+norm gives \(\E f_Y(t)\ge B(t)-\epsilon_g\).
+To bound a fixed \(Y\) from above, close it using a fixed
+routing segment \(D\) of length \(L_0\ge L\), divisible by
+\(p_0\), with independent phases. A largest absolute entry
+\(a\) of \(\bigwedge^sY\) has modulus at least
+\(\|\bigwedge^sY\|/\binom ks\). By routing, \(a\) up to sign
+is a coefficient of the multiaffine trace polynomial
+\(\tr(\bigwedge^s(DY))\), since its chosen monomial specifies
+the indices of that entry. Repeatedly applying
+\(\int_{\mathbb T}\log|a+bz|=\log\max(|a|,|b|)\)
+shows that the mean logarithm of a multiaffine polynomial
+dominates the log modulus of every coefficient.
+For the eigenvalues of \(DY\) one has
+\[
+ e^{s(n+L_0)t}|\tr(\bigwedge^s(DY))|
+ \le \binom ks\prod_{\lambda\in\Spec(DY)}
+                   \max(1,e^{(n+L_0)t}|\lambda|).
+\]
+The uniform upper bound for the resulting cyclic graph yields
+\[
+ f_Y(t)\le (1+L_0/n)(B(t)+\epsilon_g)
+      +\frac{L_0|t|+2\log2}{n}.
+ \tag{6}\label{eq:fY}
+\]
+This holds for all \(Y\), and no expectation--maximum interchange
+is used. Together with the mean lower bound, it implies
+\(\E\sup_{t\in J}|f_Y(t)-B(t)|\to0\) on each compact interval \(J\),
+using the Lipschitz property and a finite grid, first taking
+large girth and then arbitrarily long products for each finite
+choice of the base parameters.
+
+Write \(f_{Y,r}\) for the same maximum over \(s\le r\). From
+the singular values in decreasing order,
+\[
+ f_{Y,r}(t)=\inf_{u\le t}\{f_Y(u)+(r/k)(t-u)\}.
+\]
+Indeed selecting the top \(r\) positive adjusted logarithms
+is the same as following the full maximum up to slope \(r/k\)
+and then using that slope. Zero singular values and the
+endpoint choices of \(r\) obey the same formula. Both the
+functions on the right involving \(f_Y\) and those involving
+\(B\) vanish for \(u\le-\log d\) before the added linear term.
+On compact intervals the truncation map is therefore
+nonexpansive in uniform norm. With \eqref{eq:cut} this yields
+\[
+ \E\max_{0\le r\le k}\sup_{t\in J}|f_{Y,r}(t)-B_{r/k}(t)|
+ \longrightarrow0 .
+ \tag{7}\label{eq:truncated}
+\]
+
+\section{Combining retention fractions}
+
+Fix \(b_0\) equal-width sectors and target fractions
+\(\beta_1,\ldots,\beta_{b_0}\). Each sector \(i\) has in order:
+a long product \(Y_i\) of length \(n\); a connection \(C_i\);
+a rank-selection segment \(S_i\) as in \eqref{eq:rank}, of
+rank \(r_i\); and a second connection \(D_i\). Arrange a common
+length, with all connections at least \(L\) and of bounded
+length as \(n\) increases. A final layer \(Z\) connects sectors:
+take an ordinary layer and in color two at one common
+spatial/auxiliary point cyclically permute the destination
+sector among the sectors. The first color still waits. The
+period \(N\) can be made divisible by \(p_0\). The unphased
+graph is strongly connected: routes within a sector can
+choose a desired vertex before \(Z\) and can advance or wait
+there; extending a route to a desired final time is possible
+by first specifying that vertex's inverse image under any
+fixed remaining color sequence. All phases other than those
+inside the (unweighted) \(S_i\)'s are independent variables.
+With \(W=b_0k\), the cyclic product is
+\[
+ P=Z\operatorname{diag}_i(D_iS_iC_iY_i).
+\]
+In particular \(\rank P\le\sum_i r_i\) at every phase choice.
+
+For fixed \(Y_i\)'s, average the cyclic \(G\) only over remaining
+free phases. The conclusion is
+\[
+ \left|\E_*G(t)-\frac n{b_0N}\sum_i f_{Y_i,r_i}(t)\right|
+ \le \frac{(N-n)(\log d+|t|)+2\log2}{N}.
+ \tag{8}\label{eq:sector}
+\]
+For the upper bound replace all exterior spectral radii
+of \(P\) by exterior norms. Before the one cross-sector
+layer the exterior power of the direct sum is an orthogonal
+sum over allocations \(s_i\) with \(\sum_i s_i=s\).
+Allocations with \(s_i>r_i\) vanish; the other norms are
+bounded by \(\prod_i\|\bigwedge^{s_i}Y_i\|\) times
+\(d^{s(N-n)}\). The final cross-sector layer is handled by
+the same norm bound, outside the direct sum. Taking into
+account the change of length in the exponent gives the upper bound.
+
+For the lower bound choose maximizing \(s_i\le r_i\).
+In each sector select a largest minor \(b_i\) of \(Y_i\) and a
+nonzero minor \(a_i\) of \(S_i\), both of degree \(s_i\).
+Use the connections to route the output of \(b_i\) to the
+input of \(a_i\) and the output of \(a_i\) to the input
+of \(b_i\). Select the waiting color in the last layer on
+these same input sets. The monomial given by these edge choices
+has coefficient \(\pm\prod_i a_i b_i\) in
+\(\tr(\bigwedge^{\sum_i s_i}P)\). Every connection monomial
+fixes its endpoint sets, and the chosen edges of \(Z\) identify
+the final set, so no other allocation or boundary indices can
+contribute to this coefficient. Degree-zero choices contribute
+one. The logarithm of its modulus is bounded below by the
+sum of the exterior log norms minus
+\(\sum_i\log\binom{k}{s_i}\), since \(|a_i|\ge1\).
+Jensen's coefficient bound and the trace bound used in
+\eqref{eq:fY} give the lower bound in \eqref{eq:sector},
+losing also at most \(\log\binom W{\sum s_i}\). These two
+losses sum to at most \(2W\log2\).
+
+Now \eqref{eq:truncated}, \eqref{eq:rank}, and \eqref{eq:sector}
+give, uniformly for \(t\) in compact intervals,
+\[
+ \E G(t)=b_0^{-1}\sum_{i=1}^{b_0} B_{\beta_i}(t)+o(1).
+ \tag{9}\label{eq:mixture}
+\]
+The error from changing a fraction \(\beta\) is at most
+\((t+\log d)_+\) times the change. The long length is chosen
+only after the other finite parameters are fixed.
+
+For each resulting finite construction, \(G(t)\) is continuous
+in the free phases by continuity of the eigenvalue multiset
+and the log-positive kernel. Its average may therefore be
+approximated by uniform \(q\)th roots of unity, for increasing
+\(q\) after the length was chosen. Replace the free phases by
+an unweighted cover with auxiliary fiber \((\Z/q)^{E}\),
+where \(E\) indexes the free variables: every edge adds the
+basis vector of its variable (or zero on a fixed edge).
+Fourier transform gives exactly the finite-phase averages for
+normalized spectra and normalized power nullities.
+The cover's weakly connected components are isomorphic by
+fiber translation: each component maps onto the connected
+base, and translation can map a lift of a fixed vertex to
+any other such lift. Each component is strongly connected
+by balance. A single component therefore gives the same
+normalized data and has the required girth and projection to \(K\).
+
+By the layer-cake representation, \(\mu_w\) is a mixture of
+\(\nu_\beta\)'s: almost every superlevel set of \(w\) is
+an upper interval. Approximate this mixture by equal-weight
+finite mixtures, with their mean \(\beta\) tending to \(b\).
+As \(N\to\infty\), \eqref{eq:period} makes every weak spectral
+limit rotationally invariant. With uniformly bounded
+support, \eqref{eq:mixture} determines the radial law, by
+the one-sided derivatives of \(G\), so the limit is \(\mu_w\).
+For the nonzero algebraic proportion, the rank bound on \(P\)
+gives a limsup at most \(b\), and the open set
+\(\C\setminus\{0\}\) under weak convergence gives a liminf
+at least \(b\). The ordinary kernel is a direct sum of layer
+kernels, so its relative size tends to zero by the uniform
+\(\kappa_g\) bound on the unweighted layer matrices.
+
+
+\section{Controlling the zero Jordan blocks}
+
+We realize first a law of the form
+\[
+ \sigma_*=\frac1{m_0}\sum_{j=1}^h a_j\,\delta_{a_j/D},
+ \qquad a_j,D\in\mathbb N,\quad m_0=\sum_j a_j .
+ \tag{10}\label{eq:gaps}
+\]
+These laws are dense in the probability laws of \([0,\infty]\).
+For a finite rational list of positive rational atom locations,
+take a common denominator \(D\) and rational weights. An atom
+with numerator \(a\) and desired weight \(p\) is repeated a number
+of times proportional to \(p/a\). Approximate zero and infinity
+by finite positive locations.
+
+In each sector of the preceding construction, repeat the same
+long product \(Y_i\), including exactly the same free variables,
+\(m_0\) times. Following each copy insert routing segments as
+before. Insert the rank-cut \(S_i\) only at the cumulative
+positions \(a_1,a_1+a_2,\ldots,m_0\); at other positions use
+the empty rank segment. Use new variables in every connection.
+Pad the short segments so that the length of each repetition
+is the same \(n+c\), divisible by \(p_0\), and so all sectors
+start their rank cuts simultaneously. Only the final repetition
+has the cross-sector layer \(Z\). Thus the cycle has length
+\(N=m_0(n+c)\) with \(c\) bounded independently of \(n\) for
+the fixed gap list and other finite data. The cuts occur at
+spacings \(a_j(n+c)\) around the cycle. Every sector has a
+connection deep enough to permit arbitrary one-particle routing,
+so strong connectivity of the base is unchanged.
+
+The proof of \eqref{eq:sector} works with \(m_0n\) in place of
+\(n\): each exterior allocation must pass through at least
+one cut per sector and hence still satisfies \(s_i\le r_i\).
+Every exterior norm for \(Y_i\) is raised to power \(m_0\).
+For the reverse inequality condition on the long products and
+select the same maximizing minor of \(Y_i\) in every repetition.
+The routing variables are distinct between repetitions, so the
+argument still isolates one coefficient of a multiaffine
+polynomial in the connection and seam variables. The isolated
+coefficient has absolute value
+\[
+ \prod_i |a'_i|^h|b_i|^{m_0},
+\]
+where \(a'_i\) is the selected nonzero integer minor of \(S_i\)
+and \(b_i\) the selected minor of \(Y_i\). The entropy loss is
+at most \((m_0+1)W\log2\), and the omitted length is \(m_0c\).
+Thus \eqref{eq:mixture} and its spectral conclusions are preserved.
+The role of the shared variables is to keep the selected long
+minor identical throughout the period; they need not be independent
+across distinct copies.
+
+Let \(M=Dn\) and \(l=\lfloor tM\rfloor\) for \(t>0\).
+For each starting position around the clock consider the product
+of its \(l\) consecutive layer matrices. The normalized average
+of their ranks equals the rank of \(C^l\) divided by the vertex
+count: distinct starting layers have distinct destinations.
+The assertion commutes with Fourier averaging in the unweighted
+cover.
+
+Mark each rank segment by a time interval containing all its
+sector cuts, of length bounded independently of \(n\) within
+the finite choice, using a single marker layer for an empty cut.
+The two endpoints of the window both avoid these intervals
+except for start positions of proportion \(O(h(c+1)/N)\),
+even when the window wraps multiple times. Every remaining
+window either contains one whole marked interval or avoids them all.
+
+A window that contains one has normalized rank, at every phase
+choice, at most \(\overline r=\sum_i r_i/W\). From below, embed
+the window in an integral number of full circuits of the clock.
+The product of these full circuits has rank at least the
+algebraic number of nonzero eigenvalues of the one-circuit
+matrix (its restriction to the nonzero spectral subspace is
+invertible). Cyclic permutations of products of square matrices
+have the same characteristic polynomial by the determinant
+identity for \(AB\) and \(BA\). Hence any such window has rank
+at least that nonzero count. After averaging over the phases
+the two normalized bounds tend to \(b\), by the already
+established upper rank and spectral lower bound, with
+\(\overline r-b\to0\).
+
+A window avoiding all marked intervals uses only free layers.
+For any individual such layer, the first color's matching
+gives a monomial of nonzero coefficient in its determinant
+with independent variables on that layer. Hence all free layers
+are invertible away from a Haar-null closed subset of the
+fixed finite phase torus. Repetitions tie variables only across
+layers and do not change that individual assertion.
+When discretizing we can additionally make the fraction of
+the grid in this closed null set arbitrarily small by weak
+convergence of the grids. This is done after choosing \(n\);
+there is no requirement uniform in the number of variables.
+Thus windows avoiding the intervals have average normalized
+rank \(1-o(1)\).
+
+Up to the endpoint error, the proportion of windows avoiding
+cuts is
+\(\sum_j(a_j(n+c)-l)_+/N\). If \(t\) is so large that the window
+wraps, this expression is zero, consistently with the criterion.
+In the limit the normalized nullity is therefore
+\[
+ (1-b)\left(1-\frac{\sum_j(a_j-tD)_+}{m_0}\right)
+   =(1-b)\int\min(1,t/s)\,d\sigma_*(s).
+ \tag{11}\label{eq:nullity}
+\]
+Under a diagonal selection the gap list may change: at each
+stage take the error on the first finitely many rational \(t>0\)
+small, choosing \(n\) large relative to all preceding finite
+parameters. The integrand in \eqref{eq:nullity} is continuous
+on \([0,\infty]\) with values one at zero and zero at infinity.
+Hence the same limits hold with the prescribed \(\sigma\).
+
+For a zero Jordan block of length \(s_J\) its contribution to
+\(\dim\ker C^l\) is \(\min(l,s_J)\). Replacing \(\lfloor tM\rfloor\)
+by \(tM\) in the expression for the normalized kernel changes it
+by at most the normalized number of blocks, equal to the
+normalized ordinary nullity, which tends to zero. On passing
+along a subsequence, any weak limit \(\tau\) of the finite
+size-weighted block measure thus has the transform
+\[
+ K_\tau(t)=\int\min(1,t/s)\,d\tau(s)
+          =(1-b)\int\min(1,t/s)\,d\sigma(s)
+ \qquad(t>0).
+\]
+The rational \(t\)'s suffice by continuity.
+The right derivative is \(\int_{(t,\infty)}s^{-1}\,d\tau(s)\).
+Differences determine the measure on positive finite intervals;
+letting \(t\downarrow0\) determines the atom at zero. The
+total mass already converges to \(1-b\), determining the atom
+at infinity as well. This proves the Jordan assertion.
+
+Finally choose the finite quotients at successive stages to
+dominate all preceding actions and the first finitely many
+finite-group quotients from a countable enumeration, in addition
+to separating the increasingly large word balls. Regard each
+resulting connected graph as the transitive right
+\(F_d\)-action on the cosets of a point stabilizer. Its stabilizer
+lies in the kernel of the map onto \(K\), hence is a subgroup of
+the preceding point stabilizer. Every finite-index subgroup
+contains its finite-index normal core, so the sequence is cofinal.
+Choosing each successive finite quotient larger than the previous
+graph makes the chain strictly decreasing.
+This completes Theorem~\ref{real}.
+
+\section*{An exact finite check}
+Let \(L(p)=I+P_p\) on six points and put
+\(a=(123)(456)\), \(b=(12)(34)(56)\), \(c=(123456)\),
+and \(e=(135)(246)\).
+Use three sectors of size six, with
+\[
+ B=\operatorname{diag}(L(a),L(a),L(a)),\qquad
+ A=\operatorname{diag}(L(c),L(b),L(e)).
+\]
+Make \(Z\) by sending the second-color edge from vertex one
+to vertex two into the next sector, for each sector, in \(B\).
+The nine layers are \(A,B,B,A,B,B,B,B,Z\).
+The exact rational ranks of \(A,B,Z\) are \(14,18,18\);
+the one-period product and its square have rank \(14\), and
+the product has zero algebraic multiplicity four.
+Direct rational elimination on the sums of all cyclic
+window nullities, at lengths \(1,\ldots,10\), gives
+\[
+ 8,\ 16,\ 24,\ 28,\ 32,\ 36,\ 36,\ 36,\ 36,\ 36 .
+\]
+Thus the 162-vertex matrix has four zero Jordan blocks of
+length three and four of length six. This finite calculation is
+a check of the window formula, not an instance of a high-girth limit.
+
+\begin{thebibliography}{9}
+\bibitem{AOG}
+N.~Anari and S.~Oveis Gharan,
+\emph{A generalization of permanent inequalities and applications
+in counting and optimization},
+\href{https://arxiv.org/abs/1702.02937}{arXiv:1702.02937}, 2017.
+
+\bibitem{J}
+requirebuzz,
+\emph{Joint limit sets for finite-quotient determinants},
+first edition, 2026.
+\href{https://requirebuzz.github.io/joint-finite-quotient-determinants-v1.pdf}{PDF};
+\href{https://raw.githubusercontent.com/requirebuzz/requirebuzz.github.io/main/joint-finite-quotient-determinants-v1.tex}{TeX}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

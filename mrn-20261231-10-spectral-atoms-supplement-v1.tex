@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\title{Spectral atoms in a gap and the conditional Gaussian orthant law}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a real stationary Gaussian sequence on a symmetric spectral arc, we determine the asymptotically optimal strengths of any fixed finite set of conjugate atom pairs in the gap. Each optimal strength has an explicit exponential scale and a universal relative profile. The entire rescaled positive orthant law is universal in total variation for a fixed arc, but stays a positive distance from its independent exponential approximation. The universality and the limiting law of extreme points also extend to rectangular observations with product spectra.
+\end{abstract}
+\section{Setting and scaled covariance}
+Fix \(0<a<\pi\) and let \(\mu\) be a finite nonzero conjugation-symmetric spectral measure supported on \(a\le\theta\le2\pi-a\). Write \(c=\cos(a/2),s=\sin(a/2)\), \(N=n+1\), and \(T=(\int z^{i-j}\,d\mu(z))_{0\le i,j\le n}\). We assume the lifted measure below has density \(f\) with \(\log f\in L^1\). In particular the positive analytic Jacobi-type densities of \cite{companion} meet this assumption.
+Put \(h(w)=(cw-1)/(w-c)\), \(z(w)=wh(w)\), and lift \(\mu\) to the circle by giving equal weight to the two roots over \(z\). Let \(f\,dm\) be the distribution of \(u=1/w\) under this lift, where \(dm\) is normalised arc length, and let \(D\) be the outer function with \(|D|^2=f\), \(D(0)>0\). The lift is invariant under the involution \(u\mapsto 1/h(1/u)\); it is also conjugation invariant. In particular \(D>0\) on \([0,c]\).
+
+Set \(P_0=1\), \(P_j(z(w))=w^j+h(w)^j\) for \(j\ge1\), and \(b_{j,l}=[z^l]P_j\), zero outside its degree range. Put \(b_i=b_{n,i}\). For \(j>0\) the polynomial is the trace of the \(j\)-th power of \(c^{-1}\left(\begin{smallmatrix}1&sz\\s&z\end{smallmatrix}\right)\). Thus its coefficients are positive and proportional to the total weights \(s^{\#\text{changes}}\) of cyclic binary strings with prescribed weight. Define
+\[
+ L(t)=t/2+\operatorname{arcosh}(\cosh(t/2)/c),\quad
+ L'(t_x)=x,\quad H(x)=L(t_x)-xt_x,\quad r(x)=e^{-L(t_x)}.
+\]
+The endpoint values are \(r(0)=c,\ r(1)=0\); \(H(0)=H(1)=-\log c\). The variance function is
+\[
+ v(x)=L''(t_x)=x(1-x)\sqrt{1-c^2(2x-1)^2}/s .
+\]
+With \(x_i=i/n\), set \(K_{ij}=(T^{-1})_{ij}/(b_i b_j)\). We will obtain the uniform limit
+\begin{equation}\label{eq:k}
+ K_{ij}=k(x_i,x_j)+o(1),\qquad
+ k(x,y)=\{2D(r(x))D(r(y))(1-r(x)r(y))\}^{-1}.
+\end{equation}
+
+For clarity we justify this limit first. For each fixed \(\ell\), the coefficient ratio \(b_{n-\ell,i}/b_i\) tends to \(r(x)^\ell\) if \(x_i\to x\). In the interior this is the leading saddle approximation on \(|z|=e^{t_{x_i}}\); the coefficient saddle argument of \cite{companion} proves this as well. At \(x=0,1\) use the cyclic strings: a specified site is 1 with probability \(i/n\); deleting a prescribed block of zeros changes the number of changes by at most two, and by zero if both neighbours are zero. In particular the ratio is at most \(s^{-2}c^\ell\). The bound also holds when \(n-\ell=0\) by direct evaluation.
+
+For a polynomial \(P=\sum_{j=0}^n e_jP_j\) with norm at most 1 in \(L^2(\mu)\), write \(Q_n(u)=u^n P(z(1/u))\). Its first \(n\) coefficients are \(e_n,\ldots,e_1\), and the next is \(e_0+\sum_{j\ge1} c^j e_j\). Then \(\|DQ_n\|_{H^2}\le1\). Along a weakly convergent subsequence \(DQ_n\rightharpoonup DQ\), Cauchy's estimate on radius \(\rho\in(c,1)\), including the indicated correction to the last coefficient, gives \(|e_{n-\ell}|\le C_\rho\rho^{-\ell}\). The coefficient ratio bound gives \([z^i]P/b_i\to Q(r(x))\).
+
+In fact \(2\|DQ\|_2^2\le1\). The two functions \(w^nR(1/w)\) and \(h(w)^n S(1/h(w))\) are asymptotically orthogonal for \(R,S\in L^2(fdm)\): the derivative of the phase of \(w/h(w)\) is \(1+(1-c^2)/|w-c|^2\), so the Riemann--Lebesgue lemma applies after change of variable. Pair \(P(z(w))\) with the sum of these two functions for \(R=S=Q\). The pairing and squared norm of the sum both tend to \(2\|DQ\|_2^2\), proving the bound. Conversely use \(P=\sum_{\ell=0}^p q_\ell P_{n-\ell}\) for a fixed \(Q(u)=\sum_{\ell=0}^p q_\ell u^\ell\). Its squared norm tends to \(2\|DQ\|_2^2\). The outer property gives density of polynomial multiples of \(D\) in \(H^2\): one may replace its boundary modulus by \(\max(|D|,\epsilon)\), divide by the resulting outer function and approximate the bounded analytic quotient factor first radially and then by Taylor polynomials. Thus the extremal squared norms of linear combinations of coefficient functionals converge to those of evaluation at the respective \(r(x)\) in the norm \(\sqrt2\|DQ\|_2\). The Hardy reproducing kernel and polarisation prove \eqref{eq:k}; compactness in the scaled indices proves uniformity.
+
+For large \(n\), every entry of \(K\) is bounded above and below by positive constants. The positive minimiser \(m_i^{(n)}\) of \(\Phi(m)=m^\top K m/(2N)-\sum_i\log m_i\) satisfies \(m_i^{(n)}(Km^{(n)})_i=N\); existence follows from coercivity and the boundary divergence, uniqueness from strict convexity. The entry bounds show \(m_i^{(n)}\asymp1\): compare \((Km)_i/N\) to the component average of \(m\) and average the reciprocal inequalities. Let \(M=\operatorname{diag}(m^{(n)})\), \(A=MKM/N\). Substitution of \(y_i=\sqrt N b_i X_i=m_i^{(n)}(1+\xi_i)\), with \(\xi_i\) independent mean-one exponentials minus one, rewrites the orthant integral exactly as
+\[
+ \frac{\prod_i m_i^{(n)}}{(2\pi N)^{N/2}\sqrt{\det T}\prod_i b_i}
+ e^{N/2}\EE e^{-\xi^\top A\xi/2}.
+\]
+Here the linear term in the exponent was included in the product of exponential densities. Replace \(\xi_i\) successively by standard normals. Writing \(A\) as a Gram matrix, each associated vector has norm \(O(N^{-1/2})\), and the function \(z\mapsto e^{-\|z\|^2/2}\) has uniformly bounded third directional derivative in unit directions. Taylor expansion through the common first two moments gives total error \(O(N^{-1/2})\). Jensen's inequality gives a positive lower bound since \(\operatorname{tr} A=O(1)\). Hence
+Let \(m\) be the positive continuous solution \(m(x)\int k(x,y)m(y)\,dy=1\). To see existence, the reciprocal discrete sums built with \(k(x,x_i)\) are bounded and equicontinuous, and agree with the minimisers at grid points to \(o(1)\) by \eqref{eq:k}. Subsequence limits solve the equation. For two solutions, pair their difference with its image under \(k\). This is nonnegative by positive semidefiniteness of the reproducing kernel, and strictly negative by the reciprocal equation unless they coincide. Smoothness follows from the same reciprocal equation. Set \(a_0(x,y)=m(x)k(x,y)m(y)\) and denote the integral operator with this kernel by \(\mathcal A\).
+
+\section{Optimally weighted atoms}
+Fix distinct frequencies \(0<b_1<\cdots<b_p<a\), and let \(P_n(\omega)\) denote the persistence probability after adding mass \(\omega_j/2\) at each of \(e^{\pm ib_j}\). Define
+\[
+ \rho_j=\operatorname{arcosh}(\cos(b_j/2)/c),\quad
+ u_j=e^{-\rho_j-ib_j/2},\quad
+ B_j(z)=\frac{(z-u_j)(z-\bar u_j)}{(1-\bar u_jz)(1-u_jz)},\quad B=\prod_j B_j.
+\]
+Let \(\ell=\int_0^1\log B(r(x))\,dx\). There exist positive constants \(a_j\), defined in the proof, such that every maximizing vector satisfies
+\[
+ \omega_{j,n}\sim Na_j e^{-2n\rho_j}.
+\]
+At coordinatewise multiples \(t_j>0\) of these scales, the ratio to the maximum tends to \(\prod_j e^{1-1/t_j}/t_j\). The maximal logarithmic gain over \(P_n(0)\), divided by \(N\), tends to \(-\ell\); for every fixed strictly positive intensity vector it tends to \(-\ell-2\sum_j\rho_j>0\).
+
+For the proof, collect the real and imaginary evaluations \(Q_n(u_j)\) in a map \(L_n\). Write \(G_n\) for its dual Gram matrix and \(U_n\) for its cross Gram with the normalized coefficients of \(P\). The compactness and approximation argument above applies to any linear combination of these evaluations and the coefficient functionals. Indeed weak convergence of \(DQ_n\) gives convergence at the fixed interior points, while the fixed-polynomial approximations have vanishing second branch, since \(|h(1/u_j)|<1\). For a fixed \(\ell\) the second-branch term is \(u_j^n h(1/u_j)^{n-\ell}\). Thus \(G_n\to G\), positive definite by real interpolation at the \(2p\) distinct points. The rows of \(U_n\) converge uniformly to \(U(x_i)\), with block \(j\) the real and imaginary parts of \([2D(r(x))D(u_j)(1-u_jr(x))]^{-1}\).
+
+Put \(\tau_j=\omega_j e^{2n\rho_j}\), \(J=\operatorname{diag}(\tau_j I_2)\).
+The new Gram norm adds \(L_n^\top J L_n\); its determinant multiplier is \(\det(I+JG_n)\).
+The Woodbury identity, including zero blocks by continuity, gives the new scaled inverse covariance as
+\[
+ K_J=K_\infty+U_n G_n^{-1}(G_n^{-1}+J)^{-1}G_n^{-1}U_n^\top,
+ \quad K_\infty=K-U_nG_n^{-1}U_n^\top .
+\]
+Here \(K_\infty\) converges uniformly to \(B(r(x))k(x,y)B(r(y))\), because the projected Hardy functions vanish at the conjugate points and division by \(B\) is an isometry of that vanishing subspace onto \(H^2\). Each factor is positive on \([0,c]\), so the limiting saddle is \(m_\infty=m/B(r)\) and both limiting and finite kernels have positive entry bounds for large \(n\). In particular the orthant integral is finite even at the semidefinite \(K_\infty\), since on the orthant its quadratic form dominates a positive multiple of \((\sum y_i)^2\).
+
+Write \(Z_J\) for the positive-orthant integral with exponent \(-y^\top K_Jy/(2N)\). The exact exponential tilt and saddle convergence give \(N^{-1}\log(Z_\infty/Z_0)\to-\ell\). Under the law with normalizer \(Z_\infty\), the vector \(W_n=G_n^{-1}U_n^\top y/N\) concentrates exponentially at \(w=G^{-1}\int U(x)^\top m_\infty(x)\,dx\), in the sense that each fixed error has an exponentially small probability. Indeed the density relative to independent saddle-scaled exponentials is uniformly bounded (use Jensen), and bounded summands' coefficients times centered exponentials admit Chernoff bounds from their moment generating function near zero.
+
+Set \(a_j=\|w_j\|^2/2\). The right side in the block Schur complement for \(w_j\) is the integrated cross Gram after removing all other evaluations. If \(B_{-j}=B/B_j\), in complex form it equals
+\[
+ \frac{B_{-j}(u_j)}{2D(u_j)}
+ \int_0^1 \frac{B_{-j}(r(x))m_\infty(x)}
+ {D(r(x))(1-u_jr(x))}\,dx .
+\]
+The integral has strictly positive real part and the prefactor is nonzero. In particular all \(a_j>0\).
+Now
+\[
+ \frac{P_n(\omega)}{P_n(0)}
+ =\frac{Z_\infty}{Z_0}\,
+ \frac{\EE_\infty \exp[-NW_n^\top(G_n^{-1}+J)^{-1}W_n/2]}
+ {\sqrt{\det(I+JG_n)}}.
+\]
+If \(\tau_j/N\to v_j\in(0,\infty)\), this last factor multiplied by \(N^p\sqrt{\det G_n}\) tends to \(\prod_j e^{-a_j/v_j}/v_j\). To exclude escape, use comparability of the determinant square root with \(\prod_j(1+\tau_j)\), and the inverse matrix lower bound by a fixed multiple of \(\operatorname{diag}((1+\tau_j)^{-1}I_2)\). On the event all \(\|W_{n,j}\|\) are bounded below, these give a bound by \(C\prod_j z_j(e^{-c_1\sum_j z_j}+e^{-c_2N})\), where \(z_j=N/(1+\tau_j)\); the second term covers the exponentially small complement. This tends to zero if any \(z_j\) vanishes or escapes to infinity. At fixed large \(n\) the objective is continuous and tends to zero as any \(\tau_j\to\infty\), so it attains its maximum; the limiting product has its unique maximum at \(v_j=a_j\). For fixed positive \(\omega\) the expectation tends to one and the determinant accounts for \(2\sum\rho_j\) in the gain. Finally, with \(d_j=|u_j|\) one has \(2\Re u_j=c(1+d_j^2)\), and
+\[
+ B_j(r)-d_j^2=\frac{(1-d_j^4)r(r-c)}{|1-u_jr|^2}<0\quad(0<r<c).
+\]
+This proves the claimed strict sign.
+\section{Universality and extremes}
+Compare any two arcs with the same \(a\), allowing different densities and different fixed atom configurations (including none). Use the separate finite saddles for each. The conditional laws of \(y_i/m_i^{(n)}\) have total variation distance tending to zero. For each law its total variation distance to the independent mean-one exponential product tends to
+\[
+ \frac12\EE\left|\frac{e^{-Q/2}}{\EE e^{-Q/2}}-1\right|>0,
+ \qquad Q=\sum_{j\ge1}\lambda_j Z_j^2,
+\]
+where \(Z_j\) are independent standard normals and \(\lambda_j\) are the eigenvalues of the limiting integral kernel \(a_0\) below.
+
+To prove this, after projecting off the atoms write \(b(x)=B(r(x))\), with \(b=1\) if there are none. Since the atoms have fixed positive mass, the limiting covariance kernel is \(b(x)k(x,y)b(y)\); multiplying the saddle by \(b\) cancels those factors. For different densities, write \(f_0(x)=\sqrt{2}D(r(x))\). Then \(q(x)=m(x)/f_0(x)\) uniquely solves the saddle equation for \((1-r(x)r(y))^{-1}\); multiplying the original saddle equation out proves this. Thus every normalized \(NA_{ij}\) converges uniformly to \(a_0(x,y)=q(x)q(y)/(1-r(x)r(y))\), independently of the density and the atom data. For the difference \(\Delta\) of two such \(A\)'s, \(\operatorname{tr}\Delta\to0\) and \(\|\Delta\|_{\rm HS}\to0\). Independence and the finite fourth moment give \(\EE(\xi^\top\Delta\xi)^2\le(\operatorname{tr}\Delta)^2+C\|\Delta\|_{\rm HS}^2\). The two quadratic forms are nonnegative, so the weights differ by \(o(1)\) in \(L^1\); their normalizers are bounded below. This proves the first comparison.
+
+For each fixed \(t>0\) the earlier Gaussian replacement applies to \(tA\). The principal-minor expansion and Hadamard bound \(C_t^k/k!\) give \(\det(I+tA)\to\det(I+t\mathcal A)\) by Riemann sums. The geometric-series expansion of \(a_0\) into rank-one positive kernels has summable traces, since \(r\le c<1\). The Laplace transforms identify \(Q\). Its law is not concentrated at a point, since the row integral of \(a_0\) is one and hence the constant function is an eigenfunction of eigenvalue one. Applying bounded continuous functions to the converging quadratic forms now gives the stated positive total variation limit.
+
+For a fixed number of factors, rectangular observations of product spectra satisfy the same statements when every side length tends to infinity. The Gram matrices and normalized inverses tensorize, as do the finite saddles (the product solves the row equations and the solution is unique). The limit is the product kernel, which is positive, has summable trace and row integral one. To describe extremes, put \(H_{*,j}=L_j(0)\) and \(v_{*,j}=L_j''(0)=1/(4s_j)\). Scale the location in direction \(j\) by \((i_j-n_j/2)/\sqrt{n_j}\), and the original positive heights by \(\sqrt N\exp(\sum_jn_j H_{*,j})\) with \(N=\prod_j(n_j+1)\). The limit is a Poisson point process on \(\mathbb R^p\times[0,\infty)\) with intensity
+\[
+ \frac{\prod_j\varphi_{v_{*,j}}(z_j)}{\prod_jm_j(1/2)}\,dz\,dt,
+\]
+where each saddle includes the atom correction if present.
+
+Indeed a fixed central location box uses \(O(\sqrt N)\) coordinates. Deleting those coordinates from the Gram sum in the exponential tilt changes the weight in \(L^1\) by at most \(C\sqrt{\sum_{i\text{ in box}}A_{ii}}=o(1)\), by the Lipschitz bound and independence. The remaining tilt is independent of the selected coordinates. For the resulting exponential product the rates of the scaled heights equal the product of \(b_{n_j,i_j}e^{-n_j H_{*,j}}\) divided by the corresponding finite saddle. Each one-dimensional coefficient array has sum \(1+e^{-2n_j H_{*,j}}\) by the two roots of \(P_{n_j}(1)\); the moment generating function of its normalized location converges to \(e^{v_{*,j}t^2/2}\) by the second-order expansion of \(L_j\). Thus its maximal mass tends to zero, and the rate measures converge locally to the displayed Gaussian density divided by the center saddle. For compactly supported nonnegative tests, expanding the exponential Laplace factor at each coordinate to first order in its rate, with an error bounded by a constant times its squared rate, proves Poisson convergence. The uniform bound on the full tilt density also bounds the expected number of low points outside the box by a constant times the tails of the coefficient arrays. The location and height of the lowest point therefore obey the corresponding Poisson limit.
+\begin{thebibliography}{9}
+\bibitem{companion} requirebuzz, \emph{Sharp Gaussian persistence on a circular spectral arc}, companion manuscript.
+\bibitem{FFM} N. Feldheim, O. Feldheim and S. Mukherjee, \emph{Persistence and ball exponents for Gaussian stationary processes}, \href{https://arxiv.org/abs/2112.04820}{arXiv:2112.04820}. The finite nonzero frequencies studied here lie in the gap, and the renormalized probability ratios concern the order following the quadratic rate, rather than a finite persistence exponent.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

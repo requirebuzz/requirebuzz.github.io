@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.13in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\title{Mixing Binary Subshifts of Topological Rank Two\\with Slow Recurrence}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive function \(g(q)\) diverging to infinity, there is an infinite minimal uniquely ergodic binary subshift of topological rank exactly two whose recurrence function is \(o(qg(q))\). Its invariant measure has rank one and is strongly mixing. Mixing of all orders and minimal self-joinings of all orders then follow from Ryzhikov's theorem. The construction alternates long and unit positional shifts, using the unit shifts at the preceding stage to control the correlations at the long step.
+\end{abstract}
+\section{Statement}
+For a minimal subshift \(X\), denote by \(R_X(q)\) the least \(L\) such that every word of length \(L\) in the language contains every word of length \(q\) in the language.
+\begin{theorem}\label{thm}
+Let \(g:\mathbb N\to(0,\infty)\) tend to infinity. There exists an infinite minimal uniquely ergodic subshift on two symbols with topological rank exactly two and
+\[
+ R_X(q)=o(qg(q)).
+\]
+The invariant measure has measure-theoretic rank one. It is strongly mixing, hence mixing of all orders, with minimal self-joinings of all orders.
+\end{theorem}
+
+\section{Two nested concatenations}
+Choose integers \(M_n\) starting sufficiently large, nondecreasing with increments at most one, tending to infinity, and satisfying
+\begin{equation}\label{growth}
+ M_n^{12}=o\bigl(\inf_{q\ge 2^n}g(q)\bigr).
+\end{equation}
+For example, eventually require the next value to stay at most the thirteenth root of the tail infimum, increasing by one whenever allowed; a finite initial segment causes no restriction. The two level-\(n\) words \(A_n,B_n\) have lengths \(h_n,b_n\) satisfying \(h_n=M_n b_n+1\). Initially \(B_0=110\) and \(A_0=11\,0^{3M_0-1}\). At step \(n\) abbreviate
+\[
+ \begin{gathered}
+ M=M_n,\quad N=M_{n+1},\quad R=N-1,\quad S=N-2,\\
+ r=1+MS,\qquad m=\lfloor M^{1/8}\rfloor,\quad c=2m,\\
+ (A,B)=(A_n,B_n),\quad h=h_n,\quad b=b_n,\quad D=h+cb.
+ \end{gathered}
+\]
+Take two lists \((\delta_j)_{j=0}^{r-1}\) and \((\eta_j)_{j=0}^{R-1}\) in \(\{0,\ldots,m\}\), each with zero endpoints. The lists will satisfy the difference condition proved below.
+
+First join \(r\) copies of \(A\) using the intervening words \(B^{c+\delta_{j+1}-\delta_j}\). Call the resulting word \(P\), of length \(p=h+MSD\). Its copies of \(A\) begin at \(jD+b\delta_j\). Next join \(R\) copies of \(P\) using the intervening words
+\begin{equation}\label{connector}
+ V_j=A^{M-e_j} B^{M(c+e_j)},\qquad
+ e_j=\eta_{j+1}-\eta_j-\ind_{\{j=R-2\}}
+ \quad(0\le j<R-1).
+\end{equation}
+Append a final \(A\), call the result \(A_{n+1}\), and put \(B_{n+1}=P\). The length of \(V_j\) is \(MD-e_j\) because \(h-Mb=1\). With \(E=p+MD\), the starts of \(P\) are \(jE-\eta_j\), with an additional \(1\) for the last copy. Since \(\sum_j e_j=-1\), we have
+\[
+ h_{n+1}=Rp+SMD+1+h=Np+1,\qquad b_{n+1}=p.
+\]
+All exponents used here are positive for \(M_0\) sufficiently large. The height ratio \(h_{n+1}/h_n\) is bounded above and below by positive absolute constants times \(M_n^3\), and in particular \(h_n\ge2^n\). Also \(cb/h=O(m/M)\) and \(MD/p=O(M^{-1})\).
+
+\begin{lemma}\label{diff}
+Let \(\nu_m\) be the difference distribution of two independent uniforms on \(\{0,\ldots,m\}\). Both lists can be chosen so that, for length \(s=r\) or \(s=R\) and the corresponding list \(\xi\), uniformly over \(1\le k<s\),
+\begin{equation}\label{d}
+ \left\|\frac1s\sum_{j=0}^{s-k-1}
+       \delta_{\xi_{j+k}-\xi_j}-(1-k/s)\nu_m\right\|_1=o(1)
+ \quad(n\to\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use independent uniform entries except for the prescribed endpoints. For each mass of a fixed difference, its expected error is at most \(2/s\). Changing one entry changes the normalized mass by at most \(2/s\). The bounded differences inequality therefore bounds the probability of a deviation greater than \(s^{-1/4}\) by \(2\exp(-\sqrt s/2)\). Sum over the at most \(s(2m+1)\) choices of lag and difference. A successful choice exists, since \(s\) is at least a positive constant times \(M\). Its total \(\ell^1\) error is at most \((2m+1)(2/s+s^{-1/4})\), which tends to zero. Negating the list preserves the conclusion because \(\nu_m\) is symmetric.
+\end{proof}
+
+\section{Recognition, recurrence and ranks}
+Let \(X\) be the set of two-sided sequences all of whose factors occur in the constructed words. Each word at a fixed level occurs arbitrarily far from both ends of sufficiently high-level words, since each next-level word contains both types and there are arbitrarily many repeated long words. Thus each such word belongs to the language of \(X\), by compactness. Every point admits a nested tiling at any finitely many levels, by taking a limit of the inherited tilings of larger and larger factors.
+
+At level zero the marker \(11\) occurs at exactly the starts of the two words, and lengths distinguish them. Work inductively in level-\(n\) tile symbols. In \(P\) the maximal \(B\)-runs have lengths in \([m,3m]\), whereas the \(B\)-runs from the connectors have lengths at least \(M(m-1)>3m\). Each maximal chain of short \(B\)-runs separated by single \(A\)'s, with one \(A\) prefixed and one appended, is exactly one \(P\). At a boundary between distinct copies the short runs cannot be separated by a single \(A\), since every \(P\) starts and ends with \(A\). Consecutive \(P\)'s are joined within \(A_{n+1}\) precisely when their intervening segment contains a long \(B\)-run. Each maximal such group consists of \(R\) copies and its following \(A\) belongs to the same \(A_{n+1}\). Isolated \(P\)'s are the \(B_{n+1}\) words. This gives unique recognition by a finite window at every fixed level.
+
+All four adjacent pairs of level-\(n\) tile symbols occur internally in \(A_{n+1}\): short runs realize \(AB,BA\), a run of at least two \(B\)'s realizes \(BB\), and the connector supplies \(AA\). Each word at level \(n+2\) contains \(A_{n+1}\), so it contains all these adjacent pairs. If \(h_k\le q<h_{k+1}\), every level-\((k+2)\) tile has length greater than \(q\); hence any \(q\)-word occurs in a pair of these tiles. Therefore it occurs in each level-\((k+4)\) tile. Every word of length \(2h_{k+4}\) contains a full tile at that level, so
+\[
+ R_X(q)\le 2h_{k+4}=O(q M_k^{12})=o(qg(q)).
+\]
+In the last step use the bound on height ratios, \(M_{k+i}\le M_k+i\), \(q\ge2^k\), and \eqref{growth}. In particular \(X\) is minimal.
+
+For a fixed finite word, use occurrence frequencies internal to the two level-\(n\) tile types. In either next-level word the total length occupied by copies of \(A_n\) is a fraction \(1-O(m/M)\) of its length. This follows in \(P\) from \(cb/h=O(m/M)\); in \(A_{n+1}\) the fraction outside the copies of \(P\) is \(O(1/M)\). Boundary windows give error \(O(1/b_n)\) for each fixed word. If the diameter of the two frequencies is \(d_n\), it follows that \(d_{n+1}\le O(m/M)d_n+O(1/b_n)\), and each frequency changes by at most \(d_n+O(1/b_n)\). The \(b_n\) grow at least geometrically and \(m/M\to0\), so these errors are summable and both frequencies approach the same limit. Tile a long interval at a fixed level and discard the boundary windows; this proves uniform convergence of frequencies in \(X\). Thus \(X\) is uniquely ergodic with invariant measure \(\mu\).
+
+The recognized starts of the two words are clopen tower bases; their shifts partition \(X\) into two towers, and the partitions refine with \(n\). The nested unions of the bases shrink to a singleton, because both words have common prefix and suffix \(A_{n-1}\), with length tending to infinity. The partitions generate the topology: fixed cylinders are determined at interior levels of a tile, and near an endpoint the common prefix or suffix of the adjacent tile supplies any missing window once \(n\) is large. These partitions give topological rank at most two. The measure of the short tower tends to zero, by the level-\((n+1)\) length fraction estimate in each tile. The long tower levels determine every cylinder up to its two fixed-width endpoint strips and the short tower, of total measure tending to zero. Hence the measure-preserving system has rank one.
+
+\section{Correlation bounds at both step sizes}
+For bounded local functions \(f,g_0\) with norms at most one and \(\int g_0\,d\mu=0\), evaluate each on a word \(W\) at points where its fixed local window fits. Write the resulting arrays, extended by zero, as \(F_W,G_W\), and set
+\[
+ K_W(t)=\frac1{|W|}\sum_{x\in\mathbb Z}F_W(x)G_W(x+t).
+\]
+A word of length \(a\) occurring in the language has the following uniform local-mean property. If \(m\to\infty\), the normalized sum of a centered fixed local function over any internal interval of length \(m+1\) tends uniformly to zero; the same bound holds for a subinterval of length at most \(m+1\) when divided by \(m+1\). This follows from the uniform frequencies by separating intervals below a fixed length from the others.
+
+We record a correlation transfer. Suppose \(Z\) contains \(s\) disjoint copies of \(W\), with starts \(jH+u\xi_j\), \(0\le j<s\), \(H\ge a=|W|\), and \(\xi_j\in[-m,m]\), satisfying \eqref{d}. Assume the length outside the copies is \(o(|Z|)\), \(mu=o(a)\), and
+\begin{equation}\label{m}
+ \frac1a\sum_{x\in\mathbb Z}\left|
+   \frac1{m+1}\sum_{\ell=0}^{m}G_W(x+\ell u)\right|^2=o(1).
+\end{equation}
+Suppose in addition the span of the values of \(\xi_j\) is at most \(m\), as is the case for either of the two lists or their negatives. Then, uniformly in \(t\ge0\),
+\begin{equation}\label{t}
+ K_Z(t)=\frac{s a}{|Z|}\,K_W(t)+o(1).
+\end{equation}
+To see this, discard sites where either window meets a gap or a fixed-width strip at the edge of a copy. The normalized error is \(o(1)+O(1/a)\), independent of the translate. Pairs in the same copy give the displayed term. For positive copy-index difference \(k\), the other contribution is \(sa/|Z|\) times the average over pairs in \eqref{d} of \(K_W(t-kH-u(\xi_{j+k}-\xi_j))\), with denominator \(s\). A term can be nonzero only when \(|t-kH|<a+mu\), so there are at most three possible \(k\) for large \(a\). Negative copy-index differences cannot contribute for \(t\ge0\). By \eqref{d}, each average differs by \(o(1)\) from the corresponding weighted average against \(\nu_m\). The latter is uniformly \(o(1)\): average first in one of the two independent uniform variables and use Cauchy--Schwarz and \eqref{m}, translating the array as needed, then average in the other variable. This proves \eqref{t}. A single exceptional copy may be ignored when \(s\to\infty\): deleting its correlations costs \(O(a/|Z|)=O(1/s)\). In the model with all regular starts one may delete the same copy before comparing pair sums, again at this cost.
+
+Apply \eqref{t} first from \(W=P\) to \(Z=A_{n+1}\) using \(u=1\), \(H=E\) and the list \(-\eta\), with the last copy exceptional. The uniform local-mean property proves \eqref{m}: every average is over a consecutive internal segment (or a truncated such segment), and only \(O(p+m)\) starting positions can contribute. The overhead is \(O(M^{-1})\) and \(m=o(p)\). Thus
+\begin{equation}\label{u}
+ \sup_{t\ge p}|K_{A_{n+1}}(t)|=o(1),
+\end{equation}
+because \(K_P(t)=0\) for \(t\ge p\). This step does not use mixing or step-\(b\) averaging within \(P\).
+
+Now take \(W=A_{n+1}\), \(u=b_{n+1}=p\), and \(m'=\lfloor M_{n+1}^{1/8}\rfloor\) in \eqref{m}. Expanding the square, its diagonal terms contribute at most \(1/(m'+1)\). Each off-diagonal term is a normalized autocorrelation of \(G_{A_{n+1}}\) at a nonzero multiple of \(p\). Its absolute value is uniformly \(o(1)\) by \eqref{u}, applied to \(f=\overline{g_0}\); negative lags follow by conjugation. This proves long-step averaging at level \(n+1\), and hence at level \(n\) as \(n\to\infty\). Apply \eqref{t} from \(A_n\) to \(P\), with \(u=b_n\) and \(H=D\), using that averaging. Its overhead is \(O(m/M)\), and \(m b_n=o(h_n)\). Composing the two transfers yields
+\begin{equation}\label{mixword}
+ \sup_{t\ge h_n}|K_{A_{n+1}}(t)|=o(1).
+\end{equation}
+
+For \(h_n\le t<h_{n+1}\), tile long sampling intervals at level \(n+3\). The copies of \(A_{n+2}\) occupy a fraction \(1-o(1)\) in each such tile. In passing from \(\int f\,(g_0\circ T^t)\,d\mu\) to the internal correlation of \(A_{n+2}\), the omitted portion is at most the short-word fraction, the sampling-interval boundary, and a proportion \(O((t+1)/h_{n+2})=o(1)\) from the ends of the long tiles. Here the shift is \(T\), and the sampling-interval limit is justified by unique ergodicity for the fixed local function at that \(t\). A two-step transfer from level \(n+1\) to \(n+2\) bounds this correlation by \(|K_{A_{n+1}}(t)|+o(1)\), which tends to zero by \eqref{mixword}. Density of local functions now gives strong mixing.
+
+Both symbols occur, and minimality gives full support of \(\mu\). A finite minimal system of period greater than one cannot be mixing, so \(X\) is infinite and its invariant measure is nonatomic. A minimal Cantor system of topological rank one is an odometer (its defining single-tower partitions give an inverse limit of finite cyclic permutations), and an infinite odometer cannot be mixing. Thus the topological rank is exactly two. The shift is invertible on a standard probability space. Ryzhikov's theorem for mixing rank-one transformations \cite{Ryz} now gives the two all-orders assertions in Theorem~\ref{thm}.
+
+\section{Relation to prior results}
+The recurrence function is a uniform occurrence-gap quantity, not just the word-count function. Creutz's construction \cite{Creutz} controls word complexity near the linear threshold. Espinoza \cite{Espinoza} gives a finite-topological-rank minimal model for mixing rank-one transformations with topological rank at most three. The present conclusion is the simultaneous specification of topological rank two and a prescribed asymptotically superlinear upper bound on recurrence in a binary uniquely ergodic model. The difference averaging is of the Ornstein type used in earlier rank-one mixing work \cite{CS}; the two stages here are used to move between the unit and long averaging steps. The existence conclusion concerns particular directing sequences, not a characterization of all finite-alphabet directing sequences in the question of Donoso, Maass and Radi\'c \cite{DMR}.
+
+\begin{thebibliography}{9}
+\bibitem{Creutz} D. Creutz, \emph{Measure-theoretically mixing subshifts of minimal word complexity}, arXiv:2206.10047v5, \url{https://doi.org/10.1090/tran/9634}.
+\bibitem{CS} D. Creutz and C. E. Silva, \emph{Mixing on a class of rank-one transformations}, Ergodic Theory Dynam. Systems 24 (2004), 407--440.
+\bibitem{DMR} S. Donoso, A. Maass and T. Radi\'c, \emph{On partial rigidity of S-adic subshifts}, Ergodic Theory Dynam. Systems (2025), Question 5.22, \url{https://doi.org/10.1017/etds.2025.4}.
+\bibitem{Espinoza} B. Espinoza, manuscript on symbolic models of rank-one systems, author's research page, Proposition 4.6 and Theorem 5.1, \url{https://sites.google.com/ug.uchile.cl/espinoza/research}.
+\bibitem{Ryz} V. V. Ryzhikov, \emph{Mixing, rank, and minimal self-joining of actions with an invariant measure}, Russian Acad. Sci. Sb. Math. 75 (1993), 405--427, \url{https://doi.org/10.1070/SM1993v075n02ABEH003391}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

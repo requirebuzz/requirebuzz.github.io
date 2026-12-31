@@ -1,0 +1,872 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=26mm,bottom=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,tikz,microtype,hyperref}
+\definecolor{ink}{RGB}{22,42,74}
+\definecolor{jade}{RGB}{0,103,104}
+\definecolor{brick}{RGB}{161,66,34}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=ink,citecolor=jade,pdftitle={Prescribing the Parry measures of finite-type approximations}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\head}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\opn}{\mathrm{[}}
+\newcommand{\cls}{\mathrm{]}}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parindent}{1.1em}
+\pagestyle{myheadings}
+\markboth{}{\small\textcolor{ink}{Parry measures of finite-type approximations\hfill 28 December 2026\quad}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\small\color{jade}SYMBOLIC DYNAMICS \quad / \quad RESEARCH NOTE\hfill 28 DECEMBER 2026}
+\par\medskip\hrule\bigskip
+{\LARGE\bfseries\color{ink}\noindent Prescribing the Parry measures\\[3pt] of finite-type approximations\par}
+\bigskip
+\noindent{\large requirebuzz}\par\medskip
+\noindent\textbf{Abstract.}
+Given countably many sequences in a metrizable Choquet simplex $K$, we
+construct a single mixing zero-entropy subshift with invariant-measure
+simplex $K$ and a conjugate presentation for each sequence. At every large
+order $n$, the Parry measure of the canonical $n$-word approximation in that
+presentation approaches the prescribed $n$th target in the weak star metric.
+The realization respects a prescribed finite group action on $K$. All
+presentations agree on a common subsystem supporting every invariant
+probability. In particular the entire sequence can converge to an ergodic
+measure moved to a mutually singular measure by a radius-one involution.
+This gives a negative answer to Question 4.17 of Cyr, Kra and Petite.
+A second construction preserves this behavior with dense periodic points.
+
+\section{Statement}
+All shifts below are two-sided and have finite alphabets. For a nonempty
+subshift $U\subset A^{\ZZ}$ put
+\[
+ U^{[n]}=\{z\in A^{\ZZ}: z_{[i,i+n)}\in\LL_n(U)\ \text{for every }i\in\ZZ\}.
+\]
+When $U$ is topologically mixing, $U^{[n]}$ is a mixing shift of finite
+type (SFT). Write $\pi_n(U)$ for its unique measure of maximal entropy,
+viewed on the ambient full shift, and $\MM(U)$ for the shift-invariant
+Borel probabilities on $U$. By a metrizable Choquet simplex we mean a
+nonempty compact metrizable convex set in a locally convex space with a
+unique representing probability on its extreme points for each point.
+Affine actions are by homeomorphisms. Take any metric $D$ inducing the
+weak star topology on ambient probabilities.
+
+\begin{thm}\label{main}
+Let a finite group $G$ act affinely on a metrizable Choquet simplex $K$.
+Fix any array $x_{j,n}\in K$, $j,n\ge1$. There are a mixing subshift $X$
+of zero topological entropy, an action of $G$ by letter permutations on $X$,
+a closed invariant subsystem $Y\subset X$, and an equivariant affine
+homeomorphism
+\[
+ \Theta:K\longrightarrow\MM(X)=\MM(Y).
+\]
+There are conjugacies $\Phi_j:X\to X_j$ with one-block inverses, all
+mapping $Y$ identically to the same copy of $Y$, for which
+\[
+ \lim_{n\to\infty}D\big(\pi_n(X_j),\Theta(x_{j,n})\big)=0
+ \quad(j\ge 1).
+\]
+The $X_j$ use one common finite alphabet. For a finite list of rows,
+all $\Phi_j$ may have radius one.
+\end{thm}
+We identify measures on $Y$ with their images under the inclusion appending
+a blank track. The array is specified before constructing $X$.
+
+\begin{cor}\label{negative}
+There is a mixing zero-entropy shift $U$ with a radius-one involution
+$\varphi\in\Aut(U)$ such that $\pi_n(U)$ converges to an ergodic $\mu$
+and $\varphi_*\mu$ is mutually singular with $\mu$.
+The same holds at entropy $\log q$ for every integer $q\ge2$.
+\end{cor}
+\begin{proof}
+Take the interval with reflection, a single row constant at one endpoint,
+and the two constant configurations as $Y$ as allowed in Section~\ref{core}.
+On $U=X_1$ take the conjugate of the reflection. Its radius is at most one
+since the inverse presentation is one-block. The two endpoint measures
+are distinct point masses. For the product with a full $q$-shift, canonical
+approximations commute with products. Their maximizing laws are products
+with the uniform Bernoulli law by uniqueness and additivity. The limit is
+again ergodic and is carried by the corresponding single phase.
+\end{proof}
+
+\begin{cor}\label{compact}
+Given countably many nonempty compact subsets $F_j\subset K$, the
+accumulation sets of the full sequences can be made exactly $\Theta(F_j)$.
+More generally the joint accumulation set can be prescribed as any
+nonempty compact subset of $K^{\NN}$ under coordinatewise identification.
+\end{cor}
+\begin{proof}
+Concatenate successive finite $1/r$-nets in the chosen compact metric
+space, using a product metric in the joint assertion. Apply
+Theorem~\ref{main}. Coordinatewise errors tending to zero give an error
+tending to zero in a bounded summable product metric.
+\end{proof}
+
+\head{Context.}
+In their definition of the SFT cover and Question 4.17,
+Cyr, Kra and Petite \cite{ckp} ask whether every limit point for a mixing
+shift is fixed by a given automorphism. Corollary~\ref{negative} answers
+this even when there is only one limit point. Existence of a characteristic
+probability on zero-entropy integer shifts \cite{ft} is entirely compatible
+with the example. See \cite{stable} for positive results from stability
+of covers. Realization of arbitrary simplices by low-complexity subshifts
+is known in strong forms without the finite action, for instance \cite{cd}.
+We give the equivariant construction needed here. The selection concerns
+the specific approximants of a presentation with no varying potentials.
+
+\head{The finite-type measures.}
+Mixing of cylinders makes the graph on length $n-1$ words with edges the
+$n$-words primitive. For $n=1$ use a single vertex. This graph presents
+$U^{[n]}$ by overlapping words. If $\lambda$ and $v>0$ are the Perron
+eigenvalue and a right eigenvector, give each edge from $a$ to $b$
+probability $v_b/(\lambda v_a)$ given $a$. The unique stationary Markov
+law has entropy $\log\lambda$. For any stationary law the conditional
+entropy of an edge given its past is at most the mean negative log of these
+probabilities, equal to $\log\lambda$ by stationarity. Equality forces
+these probabilities given the whole past by the relative entropy inequality.
+This proves uniqueness. Path counts have rate $\log\lambda$ by the
+eigenvector bounds. Logs are natural.
+
+\section{An equivariant system of polynomial complexity}\label{core}
+For Corollary~\ref{negative} alone one may skip this section and use
+$Y=\{0^{\ZZ},1^{\ZZ}\}$ with the letter exchange. Sections 3--6 work for
+any polynomial-complexity subshift $Y$ with a letter action of $G$.
+
+\begin{lem}\label{finite}
+For any finite list $F$ of real continuous affine functions on $K$ and
+$\epsilon>0$ there are equivariant continuous affine maps
+$P:K\to\Delta(S)$ and $R:\Delta(S)\to K$ for a finite free $G$-set $S$
+with $\|F(RP(x))-F(x)\|_\infty<\epsilon$ uniformly in $x$.
+\end{lem}
+\begin{proof}
+Write $A$ for the Banach space of continuous affine functions, and
+$F=(f_1,\ldots,f_b)$. First ignore $G$. We claim that $(1,F)$ lies in
+the norm closure in $A^{b+1}$ of the cone of finite sums
+$\sum_i p_i(1,F(z_i))$ for $p_i\in A$ nonnegative and $z_i\in K$.
+Otherwise take a separating functional nonnegative on the cone and
+strictly negative at $(1,F)$. Each component is represented on $A$ by
+a signed measure $\lambda_i$ carried by the extreme points. Indeed extend
+to $C(K)$, take the positive and negative parts of the Riesz measure, and
+represent the barycenter of each normalized nonzero part by its extreme-point
+measure. Moreover any such signed measure inducing a positive functional
+on $A$ is nonnegative. A positive functional has a positive extreme-point
+representative by the same argument using a norm-preserving extension
+(its norm is its value at one). Uniqueness for signed representatives follows
+by comparing positive measures of equal mass and barycenter.
+
+For every $z\in K$ the signed measure $\lambda_0+\sum_{i=1}^b f_i(z)\lambda_i$
+is consequently nonnegative. Take densities relative to
+$\sum_{i=0}^b|\lambda_i|$. Using a countable dense set of $z$ and continuity,
+the density inequality holds simultaneously for all $z$ off one null set.
+At a point $u$ outside it take $z=u$ and integrate. This contradicts
+strict separation. If the approximating sum has first coordinate within
+$\eta$ of $1$, divide its coefficients by $1+\eta$ and put the remaining
+weight on one point. The additional error tends to zero with $\eta$.
+
+Apply the approximation to all translates of $F$. Replace $i$ by $(g,i)$,
+its coefficient by $p_i(g^{-1}x)/|G|$ and its point by $gz_i$. The resulting
+coefficient and barycenter maps are equivariant and satisfy the estimate.
+Duplicate indices if needed to have at least two labels.
+\end{proof}
+
+\begin{prop}\label{base}
+There is a subshift $Y$ with a letter action of $G$ and
+$\MM(Y)$ equivariantly affinely homeomorphic to $K$. Its word count
+can be taken $O(m\psi(m))$ for any given nondecreasing function
+$\psi(m)\to\infty$.
+\end{prop}
+\begin{proof}
+\emph{Finite levels.}
+Use a metric on $K$ from a countable separating sequence of bounded
+affine functions of norm at most one, weighted by $2^{-i}$. Such a sequence
+exists by separability and separation. By Lemma~\ref{finite} choose
+$(P_k,R_k,S_k)$ so $R_kP_k$ tends uniformly to the identity and
+\[
+ \sup_{x\in K}\|P_kR_{k+1}P_{k+1}(x)-P_k(x)\|_1\le 2^{-k}.
+\]
+At step $k+1$ include all coordinate functions of $P_k$ with sufficient
+accuracy. Approximate $P_kR_{k+1}$ within $2^{-k}$ in column $\ell^1$
+norm by a positive column-stochastic equivariant dyadic matrix $A_k$.
+Round one column per orbit, after a tiny mixture with the uniform law,
+and translate. The column labels form a free $G$-set. Denominators $m_k$
+can be arbitrarily large powers of two with each integer entry of $m_k A_k$
+as large as desired.
+
+For $k<r$ put $A_{k,r}=A_k\cdots A_{r-1}$, and $A_{k,k}=I$.
+The maps $F_k(x)=\lim_{r\to\infty}A_{k,r}P_r(x)$ exist uniformly by
+$\ell^1$ contraction and summable successive errors. We have
+$\sup_x\|F_k(x)-P_k(x)\|_1\le\sum_{r\ge k}2^{1-r}$.
+They give a continuous equivariant affine injection into the inverse
+limit since $R_kF_k$ converges uniformly to the identity (each $R_k$ is
+$1$-Lipschitz for the chosen metric). Given a compatible point $z=(z_k)$,
+take a cluster point $x$ of $R_r z_r$. For fixed $k<r$,
+\[
+ \|F_k(R_rz_r)-z_k\|_1
+ \le \sup_y\|F_{r-1}(y)-P_{r-1}(y)\|_1+2^{-(r-1)}.
+\]
+Indeed project from level $r-1$ and compare $P_{r-1}R_r$ with $A_{r-1}$.
+Thus $F_k(x)=z_k$ for all $k$.
+
+\emph{Words and recognition.}
+Start with distinct one-letter words $W_{1,s}=s$ on $S_1$. Put $N_1=1$
+and $N_{k+1}=m_kN_k$. Each $W_{k+1,t}$ concatenates $m_k$ level-$k$ words
+with multiplicities given by column $t$ of $m_kA_k$. For one representative
+of each $G$-orbit of $t$, start with the same fixed label $s_0$ repeated
+a different positive number of times for each orbit. Follow with one
+copy of a different fixed label, then put the remaining copies in groups
+by label. The counts allow this by our choice of denominators.
+Translate to other columns by the action of $G$. The first label determines
+the translating group element, and the first run length determines the orbit.
+Thus all the words at a level are distinct and there are at most
+$|S_k|+2$ runs of level-$k$ labels in each word.
+
+Add a binary track. Require a phase $\alpha$ in the dyadic integers,
+with track value $v_2(i-\alpha)\bmod 2$ at each integer $i\ne\alpha$.
+At a possible exceptional integer allow either bit. Require a level-$k$
+word on every block starting at $i\equiv\alpha\bmod N_k$ for every $k$.
+These are closed joint conditions with the phase, and they are consistent
+by nesting and compactness. Translation shifts the phase. If two phases
+differ with valuation $a$, choose an integer at valuation $a+1$ from
+the first. It has valuation $a$ from the second. Thus the track determines
+the phase uniquely, and compactness makes each residue a continuous
+function. The label at each block is now uniquely recognizable. Let $Y$
+be the resulting subshift, with $G$ acting trivially on the binary track.
+
+\emph{Measures.}
+Under an invariant law the phase is uniform modulo each $N_k$.
+Conditional on a block starting at zero, write $z_k$ for its label law.
+A uniform origin in a level-$(k+1)$ block gives $z_k=A_kz_{k+1}$.
+Conversely for any compatible vector take level-$r$ words with probabilities
+$z_r$, repeat the chosen word in both directions and average the origin
+uniformly modulo $N_r$. Use the matching dyadic track with the remaining
+higher phase digits uniform. These laws are shift invariant: the phase
+can equivalently be chosen uniformly in the dyadic integers, and the
+word boundaries align with it modulo $N_r$. Their cluster points satisfy
+all levels. At fixed $k\le r$ they have the required label probabilities
+by the matrix product. These constraints pass to the limit in the joint
+space with phases. Finally a length-$l$ observation is determined in
+distribution by the level-$k$ label and uniform offset except at a boundary
+or an undetermined phase symbol, of total probability at most $2l/N_k$.
+This proves uniqueness. The correspondence is affine, continuous in the
+forward direction by recognition, and equivariant, hence a homeomorphism.
+
+\emph{Complexity.}
+For $N_k\le m<N_{k+1}$ an $m$-word crosses at most one higher boundary.
+Count words crossing such a boundary or a change of level-$k$ labels
+by choosing two neighboring higher labels, a boundary or a change, and
+its position in the window. This costs $O(m|S_k||S_{k+1}|^2)$ choices.
+The offset modulo $N_{k+1}$ is then known, so at most one track bit is
+undetermined. Without a change the lower label suffices together with the
+phase modulo the smallest power of two at least $m$ and at most one
+extra bit. This costs $O(m|S_k|)$. Since the sets $S_k$ can all be
+chosen before rounding, arrange $\psi(N_k)\ge |S_k||S_{k+1}|^2$ for
+$k\ge2$. This proves the bound.
+\end{proof}
+
+\section{Periodic words and finite islands}
+Fix $Y$ as above of polynomial complexity, for instance with
+$\psi(m)=m$. Denote the law corresponding to $x_{j,L}$ by $\nu_{j,L}$.
+The following construction uses only the polynomial bound, the targets
+and the letter action. We use periods $L\ge L_0$, where $L_0$ is a
+sufficiently large absolute integer.
+
+\subsection{The information in one period}
+Put $d=\lfloor\sqrt L\rfloor$, $L=d^2+ad+r$, $0\le r<d$,
+$0\le a\le2$. Split one period into $d$ cells numbered $i=0,\ldots,d-1$,
+of lengths $d+a+{\bf1}_{i<r}$. A template also chooses
+\[
+ 1\le h\le\lfloor\log_2 L\rfloor,\qquad g\in G.
+\]
+These are the row and the group element. The following data are kept
+on separate finite tracks. Inactive entries are blank.
+
+\begin{enumerate}
+\item Mark the cell start, carrying $g,a$ and the length increment
+$a+{\bf1}_{i<r}$. Mark offsets $r$ and $i$ from that start on two
+separate tracks. On a third track put a tag $h$ sites \emph{before}
+each start. This is a single unlabelled mark in the preceding cell.
+From two successive starts and the intervening cell one reads $d,r,i,a,h,g$
+and hence $L$ and the position modulo $L$. In particular no integer of
+unbounded size is stored in a symbol.
+\item On the base track put a chosen cyclic word $w_{h,L}$ of length $L$
+whose subword on each cell is a word of $Y$. Apply $g$ to the word.
+The choice approximates $\nu_{h,L}$ as specified below.
+\item Put one binary digit on each start of index $0,3,\ldots,3(b_L-1)$,
+where $b_L=\lfloor d/3\rfloor$. Choose the $b_L$ digits arbitrarily
+and repeat them identically every period. Call these the repeated digits.
+\item Independently in each period choose one of
+\[
+ T_L=\left\lfloor L^4\,2^{\sqrt L/3-b_L}\right\rfloor
+ \quad\text{words of length}\quad t_L=\lceil\log_2 T_L\rceil
+\]
+over two symbols. For definiteness take the first $T_L$ words in lexicographic
+order. Place their digits on a separate track at starts $0,\ldots,t_L-1$.
+Only these adjustment words can vary from period to period.
+\end{enumerate}
+Here $t_L<d$ and the row tag lies strictly inside its cell for $L_0$
+large. For finitely many rows we may instead put the row label directly
+at each start and use every row at every period. Left multiplication on
+$g$ and the letter action on the base track implement $G$.
+
+\begin{lem}\label{empirical}
+One can choose the words $w_{h,L}$ so that on every fixed cylinder their
+cyclic frequencies differ from $\nu_{h,L}$ by $o(1)$, uniformly in
+the available rows as $L\to\infty$.
+\end{lem}
+\begin{proof}
+Sample the cells independently from the corresponding marginals of
+$\nu_{h,L}$. For a fixed length $l$ the starts affected by boundaries
+have fraction $O(l/d)$. The normalized count of occurrences within cells
+has variance $O(1/d)$ since a cell contributes at most $(d+2)/L$.
+This gives the assertion for any fixed finite family of cylinders by
+Chebyshev's inequality. Increase the size of the family sufficiently
+slowly, with tolerance tending to zero. The estimates are uniform in
+the law and a separate word is chosen for each row.
+\end{proof}
+
+Set
+\begin{equation}\label{rate}
+ c=\frac{\log 2}{3},\qquad a_L=\frac{b_L\log 2+\log T_L}{L}
+       =\frac{c}{\sqrt L}+\frac{4\log L}{L}+O(L^{-5}).
+\end{equation}
+Consequently $a_n-a_{n+1}\ge 2\delta_n$ for all sufficiently large $n$,
+where $\delta_n=(c/10)n^{-3/2}$. This follows by differentiating the
+two displayed main terms and bounding the two rounding errors separately.
+The adjustment words avoid rounding the main entropy contribution to
+a whole number of bits. The repeated digits themselves must allow all
+binary tuples to accommodate every cut through a period.
+
+\subsection{A mixing shift with no additional invariant laws}
+An island is a nonempty contiguous part of a template of period $L$,
+of length at most $3L$, enclosed by the special letters $\opn,\cls$.
+These two letters are counted separately from its interior. Use
+configurations with finitely many islands, separated by words of $Y$,
+called guards. A guard between interiors of lengths $u,v$ has length at
+least $\max(u^2,v^2)$. The two outer tails are one-sided restrictions
+of points of $Y$. Allow also all of $Y$, and impose in every interval
+of length $m$ the bound
+\begin{equation}\label{sparse}
+ \#\{\text{brackets}\}\le B(m)=10\lceil\log_2(m+1)\rceil .
+\end{equation}
+Take the closure and call it $X$. All extra tracks on $Y$ are blank.
+Any single island of allowed length occurs by taking arbitrary outer
+tails. Every finite word of $X$ already occurs before closure.
+
+\begin{lem}\label{mix}
+The shift $X$ is mixing and $\MM(X)=\MM(Y)$. In particular $X$ has zero
+topological entropy.
+\end{lem}
+\begin{proof}
+Take occurrences of two prescribed words in finite-island configurations.
+Keep the entire island collections, with the prescribed origins separated
+by any sufficiently large distance. In the gap insert a single one-letter
+island with its brackets, using the facing tails up to that island on
+both sides. The new finite guards are words of $Y$ and can be made
+arbitrarily long. If one collection is empty use the corresponding
+point of $Y$ up to the inserted island. Intervals meeting brackets from
+two different collections, counting the inserted island as a collection,
+are eventually so long that $B(m)$ dominates the fixed total bracket
+count. This gives mixing at every sufficiently large separation.
+
+The bracket density vanishes by \eqref{sparse}, so any invariant law
+is supported on configurations without brackets. A length-$m$ word
+without brackets comes from $Y$ or a single island of period $L\ge m/3$.
+In the latter at most $O(1+\sqrt m)$ sites have marks or digits, and for
+fixed $l$ at most $O(l(1+\sqrt m))$ starts of length-$l$ words cross
+a cell boundary. Consequently by invariance almost surely there are
+no marks and no forbidden base words. This gives the claimed equality
+and zero entropy by the variational principle, or by the word estimates below.
+\end{proof}
+
+\section{What an approximation can see}
+Fix a row $j$. The conjugacy $\Phi_j$ appends a track taking values blank,
+zero or one. Immediately before a repeated digit at $s$, if $s-1$ and $s$
+are in the same island, copy the digit to $s-1$ unless both of the following
+conditions hold:
+\begin{itemize}
+\item the group label at $s$ is the identity,
+\item the tag for row $j$ is seen at $s-j$, with no bracket or other start
+in $[s-j,s)$.
+\end{itemize}
+Use blank elsewhere. This is a local rule: in the bracket-free pair
+$s-1,s$ the presence of a repeated digit at $s$ is enough to make the
+copy eligible. A missing tag gives no exemption. On a complete preceding
+cell the tag condition tests exactly $h=j$. For a finite list of rows
+test the row label at $s$ directly. In all cases the inverse just discards
+the track. Write $U=\Phi_j(X)$ and fix $n$ sufficiently large depending on $j$.
+Every word of length at most $n$ in $U^{[n]}$ has an actual witness in $U$.
+
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.66cm]
+ \draw[ink,thick] (0,0)--(12,0);
+ \foreach \i in {0,...,12} {\draw[ink] (\i,-.09)--(\i,.09);}
+ \draw[jade,very thick] (0,.52)--(0,.87)--(11,.87)--(11,.52);
+ \node[jade,above] at (5.5,.87) {\small observed window of length $n$};
+ \fill[ink] (0,0) circle (.115) (12,0) circle (.115);
+ \fill[brick] (11,0) circle (.115);
+ \draw[brick,thick,->] (12,.18) to[bend right=42] (11,.18);
+ \node[below] at (0,-.15) {\small $s$};
+ \node[below] at (12.3,-.15) {\small $s+n$};
+ \node[brick,below] at (10.25,-.15) {\small $s+n-1$};
+ \node[below,ink] at (5.5,-.76) {\small The copy, when present, reveals the next occurrence.};
+\end{tikzpicture}
+\end{center}
+
+\begin{lem}\label{lower}
+The entropy of $U^{[n]}$ is at least $a_n$.
+\end{lem}
+\begin{proof}
+Take the template with $(L,h,g)=(n,j,e)$ and now allow every period to
+choose its own repeated digits independently, as well as its own adjustment
+word. The new track is blank. Any $n$ consecutive positions see exactly
+one copy of each repeated digit position. Put those values into a single
+tuple and repeat it. Adjustment words on the two sides of a cut were
+already independently allowed. Realize the window in the middle of an
+island of length $3n$, with the same starting phase and a full tag margin.
+The new track is indeed blank there. Thus all these sequences lie in
+$U^{[n]}$. Independent choices in successive periods give the asserted rate.
+\end{proof}
+
+\head{Recognition in bracket-free words.}
+Call a template fast at order $n$ if $d\le n/20$.
+A bracket-free word of length $n-1$ coming from a fast template
+contains a complete cell and its next start, in fact many such pairs.
+By construction any witness in $X$ must have the same period, row,
+group label and phase. A guard has no such marks. Hence in a bracket-free
+interval of length $l\ge n$ either every $n$-window is fast with consistent
+data by overlap, or none is fast. Call the interval preferred if it is
+fast with $(L,h,g)=(n,j,e)$. The same definition applies to individual
+$n$-windows. In a fast interval the base letters are determined by the
+data. The copy track is determined by the other tracks except within
+a fixed distance depending on $j$ of the endpoints. This follows by
+checking the local rule in windows of size at most $n$.
+
+\begin{lem}\label{words}
+The following are upper bounds on the log number of bracket-free
+length-$l$ words in $U^{[n]}$, with constants uniform in $l,n$ for fixed $j$.
+\begin{enumerate}
+\item For $1\le l\le n$ the bound is $c\sqrt l+O(\log(l+2))$.
+\item For $l\ge n$ the preferred words have bound $a_n l+O(\log n)$.
+All other words have bound $(a_n-\delta_n)l+O(\log n)$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For the first assertion use a witness in $U$. If $d>l$, there are at most
+two cells meeting the word, so only boundedly many auxiliary symbols
+and a bounded number of base words of $Y$. There are only polynomially
+many possibilities. When $d\le l$ the parameters and starting phase cost
+$O(\log(l+2))$ in log count, since $l/3\le L<(l+1)^2$.
+At most four periods need be considered for adjustment words, also at
+logarithmic cost. The number of independent repeated digits is at most
+\[
+ \min\{b_L,l/(3d)+O(1)\}\le \sqrt l/3+O(1).
+\]
+Indeed there is at most one such digit every three cells, including
+across the join. This proves the first bound.
+
+For $l\ge n$, if no window is fast, each $n$-window has polynomially
+many possibilities because it meets a bounded number of cells or lies
+in a guard. Cover by $\lceil l/n\rceil$ windows, allowing an overlap at
+the end. The log count is $O((l/n+1)\log n)$, giving the desired bound.
+For fast intervals the number of choices of parameters and phase is
+polynomial in $n$, and $L\ge n/3$ by the length cap. We give the counts
+with these parameters fixed.
+
+\emph{Visible repetition.}
+For $L<n$ every pair of corresponding digits at distance $L$ is seen in
+a single window, so they agree. For $L=n$ outside the preferred case
+consider any pair at $s,s+n$ in the interval. The copy at $s+n-1$ is
+present and equals the second digit, as is checked by the local rule in
+a window ending at $s+n$. The preceding cell and tag are available.
+In a witness of the window $[s,s+n)$ this nonblank copy requires a digit
+at the very next site in the same island. The witness has period parameter
+$n$ by recognition, so this copy equals the first digit. This uses the
+distinction between absence and a copied zero. Thus there are at most
+$b_L$ independent repeated digits for these cases. The log count is at most
+\[
+ c\sqrt n+O((l/n+1)\log n).
+\]
+For $l=n$ the excess over $(a_n-\delta_n)n$ is $O(\log n)$, and the
+slope of the error bound, $O((\log n)/n)$, is less than $a_n-\delta_n$.
+
+\emph{Repetition possibly invisible.}
+For $L=n$ preferred or $L>n$, allow arbitrary repeated digits. The number
+of their positions is at most $lb_L/L+O(1)$. To see the uniform error,
+remove full periods and note for $u<L$ that
+$u/(3d)-ub_L/L=O(1)$, since $L=d^2+O(d)$. If $L\le2n$, the span of
+each adjustment word is $O(\sqrt n\log n)<n$. Every complete adjustment
+word is thus checked in one window. Allowing arbitrary bits in at most
+two incomplete words costs $O(\log n)$. This gives the bound
+$a_L l+O(\log n)$, sufficient by \eqref{rate}. If $L>2n$, allowing
+all adjustment bits yields slope at most
+$c/\sqrt L+O((\log L)/L)<a_n-\delta_n$ with $O(\log n)$ endpoint
+cost since $L=O(n^2)$. This completes the count.
+\end{proof}
+
+\section{The entropy cost of inserting brackets}
+The difficulty is to retain the gap $\delta_n$ when using the full
+mixing approximation instead of an isolated template. We give a count
+conditional on the arrangement of brackets.
+
+Fix $m=\lfloor .45 n\rfloor$. In any word, a gap between consecutive
+brackets has length $l$ excluding the brackets. Write its type as the
+ordered pair of brackets. Immediately after $\cls$ and immediately before
+$\opn$, up to $m$ sites without brackets form words of $Y$. This follows
+from actual witnesses in $U$. Define a central interval in each gap as
+follows.
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Type & Guaranteed guard sites removed & Central length\\
+\hline
+$\opn\cls$ & none & $l$\\
+$\cls\opn$, $l<2m$ & whole gap & $0$\\
+$\cls\opn$, $l\ge2m$ & $m$ at each end & $l-2m$\\
+$\opn\opn$ or $\cls\cls$ & $m$ on the guard side & $l-m$\\
+\hline
+\end{tabular}
+\end{center}
+In the second row there is a witness for the two brackets and everything
+between. In the last row $l\ge n-1$ because actual consecutive brackets
+alternate. Treat the bracket-free prefix and suffix as central intervals
+without removing any sites. With no bracket take one central interval.
+For a word $w$ let $r(w)$ be the number of brackets. Let $b(w)$ be the
+total length of central intervals of length at least $n$ that are not
+preferred.
+
+\begin{prop}\label{count}
+There is $\kappa>0$ such that for all sufficiently large $n$ the following
+holds. Fix the bracket positions and types in a length-$N$ word and the
+preferred or nonpreferred status of each long central interval.
+The log number of words with these data is at most
+\begin{equation}\label{charged}
+ a_n N-\delta_n b(w)-P_n r(w)+C_n,\qquad
+ P_n=\kappa\sqrt n/\log n ,
+\end{equation}
+where $C_n$ may depend on $j,n$ but not on $N$.
+\end{prop}
+\begin{proof}
+Count the portions independently. The prefix and suffix satisfy
+Lemma~\ref{words} up to a fixed cost depending on $n$. Each removed
+guard piece costs $O(\log n)$ in log count. Relative to the allowance
+$a_n$ per site and after subtracting $\delta_n$ for the specified
+nonpreferred lengths, a long central interval costs $O(\log n)$ extra.
+A short central interval of length $u<n$ costs at most
+\[
+ c(\sqrt u-u/\sqrt n)+O(\log n)
+ \le c\sqrt n/4+O(\log n).
+\]
+For $u<\lceil\sqrt n\rceil$ this is only $O(n^{1/4}+\log n)$.
+
+Ignore a uniform $O(n^{1/4}+\log n)$ per gap until the end.
+A $\cls\opn$ gap of length at least $2m$ saves at least
+$.64c\sqrt n$ since $2m/n-1/4>.64$ for large $n$. A same-type gap
+saves at least $.19c\sqrt n$. A shorter $\cls\opn$ saves at least
+$cl/\sqrt n$ before the ignored error.
+
+Each $\opn\cls$ gap of length at least $\lceil\sqrt n\rceil$ has, on
+either side where another gap exists, an adjacent gap of length at least
+$2m$. Indeed a shorter one would have to be of type $\cls\opn$.
+Its two brackets and the nearest $\lceil\sqrt n\rceil$ interior sites
+of the island fit in a word of length at most
+$2m+\lceil\sqrt n\rceil+3\le n$. In a witness the required guard length
+is at least $n$, a contradiction. Transfer half the possible
+$c\sqrt n/4$ cost of the island to each adjacent gap, charging missing
+neighbors to $C_n$. A long $\cls\opn$ can receive two charges and a
+same-type gap at most one. All such saving gaps therefore retain at least
+$.06c\sqrt n$. This accounting is done across the whole word first.
+
+Now split consecutive complete gaps into groups of $B(n)+1$,
+with a final remainder. Every full group has total gap length at least
+$n-O(B(n))$ by \eqref{sparse} on $n$-windows. If there is any long
+$\cls\opn$ or same-type gap, its retained saving suffices. Otherwise all
+$\opn\cls$ gaps of the group are shorter than $\lceil\sqrt n\rceil$,
+since even at an end of the group one neighbor lies in the group.
+They use $O(\sqrt n\log n)$ sites. The short $\cls\opn$ gaps together
+then use at least $n/2$ sites. In either case the saving is bounded below
+by a positive constant times $\sqrt n$. The ignored errors total
+$O((n^{1/4}+\log n)\log n)=o(\sqrt n)$ per group. The final remainder
+and the two ends have cost bounded solely in terms of $j,n$.
+This proves \eqref{charged}.
+\end{proof}
+
+\section{Selection of the prescribed measures}
+Let $\pi=\pi_n(U)$ and $W$ be its length-$N$ observation. Write
+$\rho=\pi\{z_0\text{ is a bracket}\}$. The entropy of the bracket
+indicator vector is at most $N H_2(\rho)$ with $H_2$ binary entropy
+in nats. Given this vector, labels of brackets and central interval
+statuses cost at most $(2r(W)+1)\log 2$ in conditional log count.
+By Proposition~\ref{count}, subadditivity and Lemma~\ref{lower},
+\[
+\begin{split}
+ a_n\le h(\pi)\le \HH(W)/N
+ &\le a_n+H_2(\rho)+(2\log 2-P_n)\rho\\
+ &\quad-\delta_n\,\mathbb E b(W)/N+(C_n+\log 2)/N .
+\end{split}
+\]
+The maximum of $H_2(t)-ut$ on $[0,1]$ is $\log(1+e^{-u})$.
+Absorb $2\log 2$ and use half of $P_n$ to obtain
+\begin{equation}\label{rare}
+ \frac{P_n}2\rho+\delta_n\limsup_{N\to\infty}\frac{\mathbb E b(W)}N
+ \le \log(1+4e^{-P_n/2}).
+\end{equation}
+In particular $n\rho\to0$ and the second density without its coefficient
+also tends to zero. The same estimate gives
+\[
+ 0\le h(U^{[n]})-a_n\le \log(1+4e^{-P_n/2}).
+\]
+Here entropy $h$ of an SFT equals the entropy of its Parry measure.
+This also proves zero entropy of $X$ by inclusion and conjugacy.
+
+Every $n$-window lying in a preferred central interval is preferred by
+recognition. Starts not accounted for this way number at most
+$b(W)+O(n(r(W)+1))$, allowing removed pieces, short intervals and
+end effects. Divide by $N$, take expectations, let $N\to\infty$ and use
+stationarity. By \eqref{rare},
+\[
+ \pi_n(U)\{z_{[0,n)}\text{ is preferred}\}\longrightarrow 1.
+\]
+On that event the base letters are a cyclic rotation of $w_{j,n}$.
+Only $O(\sqrt n)$ sites have nonblank additional entries, uniformly in
+the phase. The within-window frequencies of any fixed length-$l$ cylinder
+thus differ from $\nu_{j,n}$ by $o(1)$ by Lemma~\ref{empirical}, including
+the $O(l/n)$ error of the cut. The expectation of the frequency over the
+$n-l+1$ internal starts is precisely the cylinder probability under
+$\pi_n(U)$. This proves convergence of the difference on every fixed
+cylinder, hence the metric assertion by compactness. Lemma~\ref{mix}
+and Proposition~\ref{base} give the remaining assertions of
+Theorem~\ref{main}.
+
+\head{Additional consequences.}
+The entropy excess is asymptotic to $c/\sqrt n$ at every large order,
+independently of the targets. In particular the entropy drops strictly
+from $n$ to $n+1$ eventually by \eqref{rate} and \eqref{rare}. The
+constructed presentations therefore have no eventual plateaux.
+For a single nonconvergent example take the two-point base and alternate
+the two endpoints, giving a disconnected two-point limit set.
+One can also use a second row constantly equal to the midpoint in the
+same system.
+
+For the whole simplex in positive entropy take the product with the full
+$q$-shift. Every maximizing law projects to some invariant $\nu$ on the
+zero-entropy factor. If $A_m,B_m$ are the two length-$m$ names, then
+$\HH(B_m\mid A_m)$ is subadditive by the chain rule and stationarity.
+Its rate is $\log q$, hence it equals $m\log q$ for every $m$.
+Thus the second process is uniform iid and independent of the first
+in every finite window. This identifies the entire maximizing simplex
+with $K$ and proves the same selection conclusion for it.
+
+\clearpage
+\section{Dense periodic points}\label{dense}
+We can preserve the entire selection assertion under an enlargement
+in which the original shift need no longer carry every invariant law.
+
+\begin{thm}\label{full}
+In Theorem~\ref{main} one can require dense periodic points if one
+replaces $\MM(X)=\MM(Y)$ by the conclusion that $\Theta(K)=\MM(Y)$
+is a closed face of $\MM(X)$. The new shift has an invariant probability
+of full support. In particular Corollary~\ref{negative} holds with dense
+periodic points, both at zero entropy and at $\log q$.
+\end{thm}
+
+\begin{proof}
+\emph{Endpoint accounting.}
+We need an explicit bound for the endpoint cost in
+Proposition~\ref{count}. In that proposition one may take, for large $n$,
+\begin{equation}\label{endpoint}
+ C_n=.78c\sqrt n
+\end{equation}
+after a possible decrease of $\kappa$. Indeed the two exterior intervals
+together cost at most $.50c\sqrt n+O(\log n)$ by the short-interval
+bound, and the two missing neighbors together cost at most
+$.25c\sqrt n$. After transferring charges, all remaining gaps have
+nonnegative savings before the ignored errors, including those in the
+last incomplete group. The errors of this remainder are $o(\sqrt n)$. To pay the penalty
+for the remaining brackets choose $\kappa$ so that
+$(B(n)+2)P_n\le .01c\sqrt n$, then take $n$ so large that the errors
+are at most $.01c\sqrt n$. This gives \eqref{endpoint}.
+
+Call an original word one over the alphabet of $U=X_j$ satisfying all
+the local tests of size at most $n$ from $U$. The counting arguments
+above use just these tests. For length at least $n$ such a word also
+extends to $U^{[n]}$ by the overlap graph. Shorter words occur in $U$
+because the tests include the entire word. For an original word $v$
+let $b(v)$ have its earlier meaning. By summing over brackets and statuses,
+\begin{equation}\label{tilt}
+ \sum_{|v|=l}\exp\big(\delta_n[b(v)+n r(v)]\big)
+ \le \exp\big((a_n+\eta_n)l+.79c\sqrt n\big),\qquad
+ \eta_n=\log(1+4e^{-P_n/2}).
+\end{equation}
+Indeed $n\delta_n<P_n/2$, and for $r$ brackets there are at most
+$\binom lr 2^{2r+1}$ specifications. The fixed factor two fits in the
+extra $.01c\sqrt n$.
+
+\emph{Enlargement.}
+Introduce a new letter $\star$. As initial blocks take segments of
+finite-island configurations including all their islands, with at least
+one tail site on either side, and also arbitrary nonempty words of $Y$.
+For $f(s)=\lfloor s^{1/4}\rfloor$ close this family under the two finite
+operations
+\[
+ A\star^s B,\qquad (A\star^s)^k A,\qquad
+ k\ge1,\quad s\ge1,\quad |A|,|B|\le f(s)
+\]
+(with just $A$ needed in the second operation). Take the shift $Z$ whose
+language consists of factors of the resulting finite blocks. Every such
+block is extendible by taking arbitrarily many repeats at a sufficiently
+large spacing, so this language description is exact. In fact periodic
+points are dense. Joining two blocks at all sufficiently large spacings
+gives mixing. Choose a countable dense set of periodic points and mix their
+orbit laws with positive weights summing to one. The resulting invariant
+probability has full support.
+
+Extend the letter action by fixing $\star$. Extend each presentation
+by treating $\star$ as a barrier like a bracket, mapping it to a single
+new symbol still denoted by $\star$. The images of initial blocks are
+independent of their surroundings. The tail sites protect the final
+position from copying a digit outside, and the opening bracket blocks
+any test from inside an island that would read beyond the left end.
+Thus the recoded blocks obey the same two operations. Every word without
+$\star$ comes from $U$ and every word of $U$ occurs. Write $V$ for
+the extended presentation of $Z$. In particular $U^{[n]}\subset V^{[n]}$.
+
+\emph{Short separators.}
+Put $M=\lfloor .9n\rfloor$. In a length-$N$ word from $V^{[n]}$ remove
+maximal runs of $\star$ of length at least $M$. For each remaining
+nonempty interval $I$, of length $l$, there are two possibilities.
+If it has no run of stars flanked on both sides by nonstars in $I$, it
+is an original word $v$ with possibly fewer than $M$ extra stars at
+each end (use $v$ empty for an all-star interval). Set
+$D(I)=b(v)+nr(v)$. Otherwise set $D(I)=l$. We claim
+\begin{equation}\label{chunk}
+ \sum_{|I|=l}\exp(\delta_n D(I))
+ \le \exp\big((a_n+\eta_n)l+.82c\sqrt n\big).
+\end{equation}
+The first case follows from \eqref{tilt} with a polynomial factor for the
+ends. In the second case each maximal nonstar segment has length at most
+$f(M)$. Indeed it is adjacent to an internal run of $s<M$ stars.
+In a true block, the operation creating this run has adjacent children
+of length at most $f(s)$, and the children start and end in nonstars.
+Any violation is visible in $s+f(s)+2\le n$ positions, including a
+nonstar across the run.
+
+In this second case a subword of length at most $n$ has log count
+$O(f(M)+\log n)$. To see this, trim exterior stars. With no internal
+separator the trimmed length is at most $f(M)$. Otherwise take an actual
+witness for the subword and descend its finite construction until the
+trimmed word first spans two or more children in one operation. Their
+separating run has length $s<M$. In the first operation the two words
+of length at most $f(M)$ suffice along with the cut positions. In the
+second, a subword of the periodic repetition of $A\star^s$ is determined
+by $A,s$, the phase and the length. The trimmed ends cost only polynomial
+factors. Splitting $I$ into $\lceil l/n\rceil$ such subwords gives an
+upper bound on the log count of
+$O((l/n+1)(n^{1/4}+\log n))$. Its slope plus $\delta_n$ is smaller than
+$a_n$ for large $n$, proving \eqref{chunk}.
+
+\emph{Control of separators.}
+Write $D_*(w)$ for the sum of $D(I)$ plus the number of removed sites.
+If there are $k$ removed runs with total length $p$, then $p\ge Mk$.
+For fixed positions of the runs, the logarithm of the sum of
+$\exp(\delta_n D_*(w))$ over all such words is bounded by
+\[
+ (a_n+\eta_n)(N-p)+\delta_n p+.82c\sqrt n(k+1)
+ \le (a_n+\eta_n)N+.82c\sqrt n-.05c\sqrt n\,k.
+\]
+This uses $(a_n-\delta_n)M\ge .87c\sqrt n$ for large $n$. There are
+at most $\binom{N+1}{2k}$ choices of endpoints. Sum over $k$ and use
+the binomial theorem. For $W$ distributed according to the length-$N$
+marginal of the Parry law on $V^{[n]}$, the finite relative entropy
+inequality gives
+\[
+ \HH(W)+\delta_n\mathbb E D_*(W)
+ \le (a_n+\eta_n)N+.82c\sqrt n+
+ (N+1)\log(1+e^{-.025c\sqrt n}).
+\]
+Since the entropy rate is at least $a_n$, the upper limit of
+$\mathbb E D_*(W)/N$ as $N\to\infty$ tends to zero with $n$. Also the
+entropy rate tends to zero, proving zero entropy of $Z$.
+
+Outside preferred windows the number of starts is at most
+$O(D_*(W)+n(k+1))$. Indeed the second kind of interval and the removed
+sites are fully counted, the first kind uses the estimate at the end
+of Section~6, and trimming costs $O(n)$ per interval. As $Mk\le D_*(W)$,
+the preferred-window probability still tends to one. This proves the
+same tracking assertion. The probabilities supported on $Y$ form a
+closed face by positivity and closedness of $Y$. Finally products with
+a full shift preserve density of periodic points by taking common
+multiples of periods.
+\end{proof}
+
+\clearpage
+\section{Scope and checks}
+
+\head{The same invariant laws, different limits.}
+For a concrete comparison take $Y=\{0^{\ZZ},1^{\ZZ}\}$ with the exchange,
+and use just two rows. In the first prescribe the mass at $0^{\ZZ}$ at
+every order. In the second prescribe the mass at $1^{\ZZ}$ at every order.
+Take the finite-row version of Theorem~\ref{main}. The conjugacy from
+$X_1$ to $X_2$ has radius at most one in both directions and fixes every
+point of $Y$. Thus it fixes every invariant probability under the common
+identification. Nevertheless the two Parry limits are mutually singular.
+Moreover, for some $\gamma>0$,
+\[
+ \big|h(X_1^{[n]})-h(X_2^{[n]})\big|
+ \le \exp(-\gamma\sqrt n/\log n)
+\]
+for all large $n$, by \eqref{rare} and the common lower bound.
+In the presentation $X$ before the copies are added, the exchange acts
+by a letter permutation and preserves every approximating measure by
+uniqueness. All limit points are supported on $X$, since every forbidden
+cylinder eventually has probability zero. They are therefore supported on
+$Y$. Symmetry forces convergence to the midpoint in this presentation.
+These three presentations have the same invariant laws, and the two
+recodings out of $X$ are identical on the support of every such law.
+
+\head{Quantifiers.}
+The compact sets in Corollary~\ref{compact} are specified as a countable
+list in advance. The theorem does not supply uncountably many presentations
+of a fixed subshift. For each fixed system there are only countably many
+finite-alphabet presentations by sliding block codes, up to renaming
+letters. In Theorem~\ref{main} a proper subsystem carries all invariant
+probabilities. Theorem~\ref{full} allows full support at the cost of
+additional invariant measures. Neither gives minimality or a full-support
+ergodic limit moved by an automorphism.
+
+\head{Finite diagnostics.}
+The companion program \emph{Parry-check.py} checks cyclic cuts against independent adjustment
+words in a small model, verifies the effect of the preceding digit copy,
+and tests the integer rounding and the transfer of costs. These are
+diagnostics only. With a twelve-site period and five adjustment words,
+the program checks 38,400 cuts with 2,400 exclusions. It also compares
+5,597 adjacent rates numerically. The large-order estimates and the quantifiers over
+simplices and arrays use the proofs above.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{ckp}
+V. Cyr, B. Kra and S. Petite,
+\emph{Strong approximations of shifts and the characteristic measures problem},
+\href{https://arxiv.org/abs/2307.06451v1}{arXiv:2307.06451v1},
+Sections 2.2 and 4.4, Question 4.17.
+\bibitem{ft}
+J. Frisch and O. Tamuz, \emph{Characteristic measures of symbolic
+dynamical systems}, Ergodic Theory Dynam. Systems,
+\href{https://doi.org/10.1017/etds.2021.16}{doi:10.1017/etds.2021.16}.
+\bibitem{stable}
+S. Coles, V. Cyr, B. Kra and R. Pavlov, \emph{Stable covers of subshifts},
+\href{https://arxiv.org/abs/2602.04097v1}{arXiv:2602.04097v1}.
+\bibitem{cd}
+P. Cecchi Bernales and S. Donoso, \emph{Strong orbit equivalence and
+superlinear complexity},
+\href{https://arxiv.org/abs/2009.13654v2}{arXiv:2009.13654v2}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

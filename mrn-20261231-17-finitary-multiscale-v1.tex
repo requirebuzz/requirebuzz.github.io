@@ -1,0 +1,115 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\title{A Multiscale Coding-Radius Obstruction for Bernoulli and Markov Fields}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For equal-entropy finitary factors, a first discrepancy of order $k$ in information pressure forces a reciprocal-tail bound averaged over dyadic scales. The result applies to Bernoulli shifts with small locally faithful finite actions and to products of independent Markov chains on coordinate lines. It gives a divergent logarithmically weighted critical moment.
+\end{abstract}
+
+Consider either setting below. The coding radius $R$ is the least radius for which the output symbol at the origin is essentially constant on the observed input cylinder, and $u(r)=\mathbb P(R>r)$.
+\begin{enumerate}
+\item Bernoulli processes with positive weights $p,q$ on finite alphabets over an infinite finitely generated group, with ball sizes $v(r)\asymp r^D$. For each sufficiently large dyadic $N$, suppose there is a finite right action on a set $T$ with volume $V\le CN^D$ such that $g\mapsto zg$ is injective on $B(e,10N)$ for every $z\in T$. The pressure is $F_p(t)=\log\sum p_i^t$ and similarly for $q$.
+\item On $\Z^D$ with cube radii, use a product of finitely many independent layers. One layer consists of independent stationary copies of a primitive finite-state Markov chain on each line parallel to one coordinate direction, read in that direction. Input and output may use different lists of layers. The pressure is $F_P(t)=\sum_i\log\rho(P_i^{[t]})$, where $P_i^{[t]}$ is the entrywise $t$-power on the positive support and $\rho$ is the Perron root.
+\end{enumerate}
+In both settings write $F_P,F_Q$ for the two pressures. Assume $-F_P'(1)=-F_Q'(1)=h$ and the pressures differ. Let $k\ge2$ be their first differing derivative at $1$, and set $\alpha=D(k-1)/2$, $A_i=2^{\alpha i}u(2^i)$.
+\begin{theorem}
+There are constants $b,C>0$ such that for every $J\ge1$,
+\[
+ \sum_{i=1}^J (b/A_i)^{1/\alpha}(1+\log^+(b/A_i))\le C(1+J).
+\]
+Consequently $\E(R\wedge t)^\alpha\gtrsim\log t$, and
+$u(t)\gtrsim t^{-\alpha}(\log\log t/\log t)^\alpha$ for large $t$, improved to $u(t)\gtrsim t^{-D/2}$ if $k=2$. If $W>0$ is nondecreasing and slowly varying with $\sum_i1/W(2^i)=\infty$, then $\E[R^\alpha/W(2+R)]=\infty$.
+\end{theorem}
+
+\section{Information on finite models}
+In the Bernoulli case put iid labels on $T$. In the Markov case take $T=(\Z/N\Z)^D$ and independently on each line use the loop law with density proportional to $\prod_j P_{x_jx_{j+1}}$, divided by $\operatorname{tr}(P^N)$. In both cases $V\asymp N^D$. Let $S_P,S_Q$ be the sums of letter information or of negative log transition weights, assigning an edge to its initial site. In the latter case we omit the trace normalization. A primitive chain has uniform exponential convergence of its transition powers to the stationary rank-one matrix. Thus a contiguous loop arc whose complementary gap has $g$ transitions has density $1+O(e^{-cg})$ relative to the stationary segment: the quotient is $(P^g)_{ba}/(\pi_a\operatorname{tr}P^N)$ for endpoints $a,b$. This holds on the positive support.
+
+In a small complex disk about $t=1$, the simple leading eigenvalue of $P^{[t]}$ is uniformly separated in modulus from the rest. The loop trace and independence over layers and lines give
+\[
+ \E e^{z(S_P-hV)}
+ =\exp\{V(F_P(1-z)-hz)+O(Ve^{-cN})\}.
+\]
+The formula is exact without the error in the Bernoulli case. The common derivative gives the mean entropy rate by differentiating the simple leading eigenvalue with the stationary and constant eigenvectors. It follows at $z=i/\sqrt V$ that
+\begin{equation}
+ \left|\E e^{i(S_P-hV)/\sqrt V}-\E e^{i(S_Q-hV)/\sqrt V}\right|
+ \ge c V^{1-k/2}.
+ \label{eq:diff}
+\end{equation}
+For $k=2$ the limits are distinct and positive; otherwise Taylor expansion gives a nonzero leading difference of order $V^{1-k/2}$ multiplied by the common nonzero Gaussian limit.
+
+For $r\le N/8$, let $Z_x^r$ be the forced output information in the finite input model, zero on failure. In the Markov case an outgoing edge is counted only if both endpoints are forced. Put $S_r=\sum_x Z_x^r$. Pointwise $S_r\le S_P$. For the Bernoulli case, pull an array back by each map $g\mapsto zg$, take an input cylinder on a large ball, and count all forced output symbols whose windows are included. Inclusion of cylinders bounds output information by input information. Average over $z$ and send the relative boundary to zero along a sequence of balls, which exists by polynomial volume growth. For the Markov case repeat the array over a large lattice box. The negative log input mass is the number of copies times $S_P$ up to a surface-order error. The probability of all prescribed output edges is at most the product of their transition weights: along each line restrict the transition matrix at a prescribed edge to its single chosen entry, and multiply the maximum row sums. Sending the box size to infinity proves the same comparison without evaluating a factor on periodic null points. In either case expected erasure cost is at most $CV(u(r)+e^{-cN})$, by the loop-arc estimate or exact iid windows and equality of mean information. Hence
+\begin{equation}
+ \E|S_P-S_r|\le CV(u(r)+e^{-cN}).
+ \label{eq:sum}
+\end{equation}
+
+\section{Nested deletions and product decay}
+For each dyadic $m$ put $\ell=N/m$, $r_m=N/(16m)$. The range of interest has $m\le(\log N)^2$. For the Markov model take one family of $m$ coordinate slabs of width $\ell$ for each axis. For the finite action, in its generator graph choose a maximal set of centers separated by more than $N$; there are $O(1)$ by disjoint radius-$N/2$ balls. For each center use $m$ annuli partitioning the distances $[N,2N)$ into intervals of length $\ell$. Write $\mathcal S_{a,m}$ for either family. Operations on masks $U\subset T$ are $O_S f(U)=f(U\setminus S)$, and
+\[
+ D_{a,m}=\prod_{S\in\mathcal S_{a,m}}(I-O_S),\qquad
+ J_m=I-\prod_a(I-D_{a,m}).
+\]
+They commute, and every parent deletion annihilates its children's difference, yielding $J_{2m}J_m=J_{2m}$. In $J_m-J_{2m}=J_m\prod_a(I-D_{a,2m})$, every expanded mask has a deleted child in every family.
+
+For a local information array $Z$, set $f_Z(U)=\exp(i\sum_{x\in U}(Z_x-h)/\sqrt V)$, and write $f_r,f_Q$ for forced and true-output versions. A single intact family satisfies
+\[
+ D_{a,m} f_Z(U)=f_Z(U\cap S_0)
+   \prod_{S\in\mathcal S_{a,m}}\bigl(f_Z(U\cap S)-1\bigr)
+\]
+with $S_0$ its complement. Expanding all other families produces at most $C^m$ terms of this form for $J_m$ or its difference with $J_{2m}$.
+
+When a child gap is present in every direction, the Markov masks and their radius-$(r_m+1)$ windows lie in a box after cutting at the middle of the gaps. The loop-arc estimate gives total variation error $O(Ve^{-c\ell})$ to the lattice law, for both marginals. In the finite-action case partition points by inside/outside choices for all deleted annuli. Distinct parts are at least $\ell/2$ apart. A part is contained within $2N$ of some center, because radius-$N$ balls cover and any other point in the part has the same inside choice as a point in that ball. It and its windows lift into one chart by the assumed injectivity. Translate the charts into disjoint parts of the group; the iid marginals are exact. In either model one can then use the actual infinite-space coupling.
+
+For bounds even with no gaps in other families, use pairwise nonadjacent slabs or annuli of one family, enlarged by radius $2r_m+1$. In the iid case the neighborhoods are disjoint and exactly independent. In the Markov case transverse lines are disjoint across the slabs, while lines parallel to the separation direction use transition gaps of order $\ell$. The same loop-arc comparison on each gap bounds their joint density relative to the product by $\exp(Cm N^{D-1}e^{-c\ell})\le2$. This also applies on a lift of any mask with gaps by comparing full cut boxes and then marginals. In the annular case the neighborhood of $S_0$ misses all but the first and last annuli.
+
+Write $\Delta_r(K)=\E(Kf_r)(T)-\E(Kf_Q)(T)$. For suitable fixed constants put $B_m=C_0^m m^{-c_0m}$ and $\varepsilon_N=e^{-c_1 N/(\log N)^2}$. The preceding facts imply
+\begin{align}
+ |\Delta_r(J_m-J_{2m})|&\le B_m\sqrt V u(r)+\varepsilon_N,\label{eq:a}\\
+ |\Delta_{r_m}(J_m)-\Delta_{2r_m}(J_m)|&\le B_m\sqrt V u(r_m)+\varepsilon_N,\label{eq:b}\\
+ |\Delta_r(J_m)|&\le B_m+\varepsilon_N. \label{eq:c}
+\end{align}
+For the first and third take $r\le r_m$ and $\sqrt V u(r)\le1$, and for the second assume $\sqrt V u(r_m)\le1$. Here is the product estimate in detail. For each unchanged factor use the local input majorant
+\[
+ W_S=|f_r(U\cap S)-1|+C H_S/\sqrt V
+\]
+where $H_S$ counts erased symbols or edges at the smaller radius. The second term bounds the change of the factor when comparing to true output on a lift or increasing the radius on the same array. In a piece of size $s$, true centered information has variance $O(s)$ by iid independence or exponential covariance decay along Markov lines. Thus for $|S|\le4V/m$,
+$\E W_S\lesssim m^{-1/2}+\sqrt V u(r)/m+O(V^2e^{-c\ell})$.
+For a full torus slab that wraps transversely, first intersect with the $2^D$ half-side boxes and use the segment comparison separately, then sum the square-root bounds. The same estimate without erasures holds for the true-output model.
+
+For \eqref{eq:a} lift the masked difference and telescope the product; for \eqref{eq:b} telescope on the original input. A changed factor is charged $C H_S/\sqrt V$; this includes a possible changed phase on $S_0$. Exclude the changed member and its neighbors, the end members, and the at most $m/4$ oversized members. Among the remaining choose at least $m/4-O(1)$ pairwise nonadjacent ones. The changed factor and these chosen majorants are local functions of separated arrays, so the expected product is bounded by the product of their expected values times a fixed constant. Every chosen factor costs $O(m^{-1/2})$, all others at most two in the telescoping bound. Sum charges, whose total expectation is $O(\sqrt V(u(r)+e^{-c\ell}))$, and absorb the number of terms into $B_m$. For \eqref{eq:c}, estimate both models separately without the changed factor. All transfer errors, even with the term counts and absolute product bounds, fit $\varepsilon_N$ after reducing $c_1$. The initial $I-J_1$ has gaps and costs $O(\sqrt V u(r)+\varepsilon_N)$ directly. These estimates never assume that true outputs are independent of remote input erasures.
+
+\section{The reciprocal estimate}
+Take a large fixed dyadic $M$ for $k=2$, and otherwise the least dyadic $M\ge K\log N/\log\log N$, with $K$ large enough that $B_M$ is smaller than one quarter of the lower bound in \eqref{eq:diff}. First use radius $r_M$ in every term of the decomposition $I=(I-J_1)+\sum_{m<M}(J_m-J_{2m})+J_M$, where $m$ runs over dyadic values. Use \eqref{eq:sum} to replace the input total by the forced total. If $\sqrt V u(r_M)\le1$, summing \eqref{eq:a} and using \eqref{eq:c} gives $u(r_M)\gtrsim N^{-\alpha}$. This also holds if the condition fails. For large $t$ take a dyadic $N$ with $r_M\ge t$ and $N\asymp t$ for $k=2$ or $N\asymp t\log t/\log\log t$ otherwise. Monotonicity proves the stated pointwise bounds.
+
+For $k>2$ now use radius $r_m$ at scale $m$, changing the remainder from $r_m$ to $r_{2m}$ at each step by \eqref{eq:b}. Put $N=2^n$. If $\sqrt V u(r_m)\le1$ at every stage, summing the estimates and dividing by $V^{1-k/2}$ gives
+\[
+ c\le C\sum_{j=0}^{\log_2M} B_{2^j}\,2^{(4+j)\alpha}A_{n-4-j}.
+\]
+The superexponential decay of $B_{2^j}$ gives some $j\le\log_2 M$ with
+\begin{equation}
+ A_{n-4-j}\ge b\exp(\eta\,2^j(1+j)) .\label{eq:hit}
+\end{equation}
+If the condition fails at $m=2^j$, the same bound follows from $A_{n-4-j}\gtrsim N^{\alpha-D/2}(16m)^{-\alpha}$, since $\alpha>D/2$ and $M\log M=O_K(\log N)$; decrease $\eta$ as needed. For $k=2$ take $j=0$ using the pointwise estimate.
+
+To deduce the theorem from \eqref{eq:hit}, call $i$ good if $A_i\ge b$. For a large bad $i$ put $l=\lfloor \alpha^{-1}\log_2(b/A_i)\rfloor$ and apply \eqref{eq:hit} at $n=i+4+l$. Since $A_{i+1}\le2^\alpha A_i$, the chosen $j$ must exceed $l$. With $h_0=j-l$, at index $i-h_0$ there is a run of at least $c2^j(1+j)$ good indices ending there: stepping backward loses at most a factor $2^\alpha$ per step, and $A_s\le2^{\alpha s}$ ensures room before the initial index after reducing $c$. If the maximal good interval containing this run has length $L$ and right endpoint $e$, then $i-h_0\le e<i$. The cost of the bad $i$ in the claimed sum is $O(2^l(1+l))=O(L2^{-(i-e)})$. Summing first over charges to each interval, using its geometric payment and disjointness of good intervals, proves the estimate. All finitely many initial costs are finite by the pointwise bound.
+
+The reciprocal bound implies $\sum_{i\le J}A_i\gtrsim J-O(1)$, since a fixed sufficiently small threshold can contain only a bounded fraction of bad indices. Integrating over dyadic intervals proves the truncated moment. Summation by parts using the nonincreasing weights $1/W(2^i)$ shows $\sum_i A_i/W(2^i)=\infty$. By slow variation the ratios $W(2^{i+1})/W(2^i)$ are eventually at most $2^{\alpha/2}$, so $\sum_{2^i<R}2^{\alpha i}/W(2^i)\lesssim 1+R^\alpha/W(2+R)$; take expectations.
+
+\paragraph{Example and relation to prior work.}
+For the discrete Heisenberg group, write its law as $(x,y,z)(x',y',z')=(x+x',y+y',z+z'+xy')$. The ball volume is $\asymp r^4$: horizontal coordinates are $O(r)$ and the central coordinate is $O(r^2)$, and conversely a bounded number of rectangular commutators and horizontal segments realize such a box at radius $O(r)$. The subgroup with horizontal coordinates divisible by $L=100N$ and center divisible by $L^2$ has index $L^4$. Every nonidentity element in each conjugate has length at least $L$: conjugation preserves horizontal coordinates and fixes central elements. The right action on left cosets has the required injectivity on $B(e,10N)$. At $k=3$ the theorem gives $\E[R^4/\log(2+R)]=\infty$.
+
+The variance-obstruction precedents are Harvey--Peres \cite{hp} and Gabor \cite{ga}. Chen \cite{chen} obtains the one-dimensional iid third-order truncated-mean obstruction; the general group and product-Markov lift and the scale-averaged reciprocal bound above are distinct. No sharpness of the logarithmic factors is asserted.
+\begin{thebibliography}{9}
+\bibitem{hp} N. Harvey and Y. Peres, \emph{An invariant of finitary codes with finite expected square root coding length}, Ergodic Theory Dynam. Systems 31 (2011), 77--90.
+\bibitem{ga} U. Gabor, \emph{Moments of finitary factor maps between Bernoulli processes}, arXiv:2509.06018v1.
+\bibitem{chen} S. Chen, \emph{Sharp Information-Moment Thresholds for Finitary Bernoulli Isomorphisms}, Hexagon 2612.04238v1.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=1in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\T}{\mathbb T}
+\title{Arithmetic word complexity of symbolic extensions of the skew shift}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the irrational two-dimensional skew shift, the least possible growth of word complexity in a finite-alphabet topological extension depends on successive continued-fraction denominators. Between \(q_j\) and \(q_{j+1}\) the scale is \(\min(n^2/q_j,q_{j+1})\), up to logarithmic factors. One minimal subshift attains the upper estimates simultaneously at all lengths. The resulting optimal lower and upper polynomial exponents are \(1\) and \(2\omega/(1+\omega)\), where \(\omega=\limsup_j\log q_{j+1}/\log q_j\).
+\end{abstract}
+
+\section{Statement}
+Let \(T(x,y)=(x+\alpha,y+x)\) on \(\T^2\), for irrational \(0<\alpha<1\), and let \(q_j\) be the continued-fraction denominators. For a finite-alphabet two-sided subshift \(Y\), denote the number of length-\(n\) words by \(P_Y(n)\). An extension here means a continuous surjection intertwining the shift and \(T\). Set, for \(q=q_j\le n<q_{j+1}=q'\),
+\[
+ B_\alpha(n)=\min(n^2/q,q'),\qquad
+ \omega=\limsup_{j\to\infty}\frac{\log q_{j+1}}{\log q_j}.
+\]
+Use the last denominator in case of an initial repetition.
+\begin{theorem}
+Every such extension satisfies \(P_Y(n)\ge c B_\alpha(n)\) for all sufficiently large \(n\). There is a single minimal extension with
+\[
+ P_Y(n)\le C B_\alpha(n)(\log n)^2(\log\log n)^4
+\]
+for all sufficiently large \(n\). Consequently the minimum possible \(\liminf\) of \(\log P_Y(n)/\log n\) is \(1\), and the minimum possible \(\limsup\) is \(2\omega/(1+\omega)\), interpreted as \(2\) for \(\omega=\infty\). The same minimal extension attains both minima.
+\end{theorem}
+
+This addresses the symbolic-extension question of Host, Kra and Maass \cite[Section 1.3, Question 2]{HKM} for the two-dimensional skew shift, at the level of polynomial exponents and with explicit two-sided bounds. Fixed-resolution orbit covering of the nilsystem itself, as in their Theorem 4.2, or exclusion of bounded linear word complexity in their Proposition 6.1, does not provide the continued-fraction profile. The optimal logarithmic factors are not determined here.
+
+\section{The lower bound}
+\begin{lemma}
+In a finite word of length \(L\ge4n\) having at most \(n\) distinct length-\(n\) subwords, deletion of \(n\) letters at each end leaves a word with a period \(k\le n\).
+\end{lemma}
+\begin{proof}
+For \(n=1\) the word is constant. Otherwise form the directed graph of its length-\(n\) words, edges directed from prefix to suffix of length \(n-1\). The traversed path uses at most \(n\) vertices with an outgoing edge and at most \(n\) with an incoming edge. Its first \(n+1\) vertices have outgoing edges, so they contain a repeat; its last \(n+1\) have incoming edges and also contain a repeat. Repeat the first loop indefinitely on the left and the last indefinitely on the right, keeping the middle path. The first repeat starts no later than position \(n-1\) (starting at 0). The later vertex of the last repeat is at least \(L-2n+2\), and its label includes \(n-1\) characters, so all letters of the stated central word are preserved. The two-sided sequence so obtained uses only the original \(n\)-edges. Since the word counts are nondecreasing and the empty word has count 1, equality occurs between some consecutive lengths \(k_0,k_0+1\) with \(k_0<n\). At that length all extensions on both sides are unique. The shift acts by a permutation on the at most \(n\) occurring length-\(k_0\) words, so this sequence has period at most \(n\). The empty-word equality gives the constant case.
+\end{proof}
+
+Fix \(\eta=10^{-4}\). Uniform continuity of the factor map gives \(\ell\) such that an agreed window of radius \(\ell\) makes the two image coordinates \(\eta\)-close. If length-\(n\) words coincide, the first-coordinate difference \(a\) of the two orbits has
+\begin{equation}\label{eq:close}
+ \|a\|_{\T}\le 4\eta/n
+\end{equation}
+for all sufficiently large \(n\). Indeed their second-coordinate differences over the \(n-2\ell\) internal times are all in \((-\eta,\eta)\) modulo 1. Adjacent differences between these short lifts lie in \((-2\eta,2\eta)\) and are congruent to \(a\), hence are all equal. The span of the lifts bounds this common difference.
+
+For \(q=q_j\), \(q'=q_{j+1}\), set \(H=|\alpha-p_j/q|^{-1/2}\); the complete-quotient identity gives \(qq'<H^2<q(q'+q)\). First suppose \(q\le n\le H/100\). In every segment of \(\lceil2H\rceil\) consecutive letters of an extension orbit there are at least \(n+1\) words of length \(n\). Otherwise the lemma gives a \(k\)-periodic middle, \(k\le n\), and two equal length-\(n\) words \(k\) apart. Equation \eqref{eq:close} implies
+\(\|kp_j/q\|_{\T}\le4\eta/n+n/H^2<1/q\);
+therefore \(q\mid k\). Take a multiple \(h\) of \(k\) in \([H/4,H/4+k]\). The middle segment contains three same-phase times \(t,t+h,t+2h\), all at least \(\ell\) from the middle's ends: its length is at least \(2H-2n\), whereas \(2h\le .52H\). Their second coordinates are pairwise \(\eta\)-close. But the second difference of their second coordinates is \(h^2\alpha\) modulo 1, whose distance to 0 is \(h^2/H^2\ge1/16\), since \(q\mid h\) and \(h/H\le.26\). Pairwise \(\eta\)-closeness contradicts this.
+
+Now choose \(\lfloor n/q\rfloor\) initial first coordinates on the circle of circumference \(1/q\), separated there by at least \(1/n\). Surjectivity supplies a symbolic lift for each orbit. Over \(\lceil2H\rceil\) steps its first coordinate lies within \(3/H\) of its initial coset of \(q^{-1}\mathbb Z\). The segments from any two distinct cosets cannot share a length-\(n\) word, by \eqref{eq:close} and \(6/H+4\eta/n<1/n\). Thus \(P_Y(n)\ge n^2/(2q)\). If \(H/100\ge2q\), apply this at \(\lfloor H/100\rfloor\) and monotonicity to get \(P_Y(n)\gtrsim q'\) at all larger \(n\) in the denominator interval. If \(H/100<2q\), then \(q'<40000q\) and \(P_Y(n)\ge n+1\) suffices (a periodic subshift cannot map onto the skew shift). This proves the lower bound.
+
+\section{A nested hierarchy for the rotation}
+Let \(\beta_0=1,\beta_1=\alpha\), with
+\(\beta_{j+2}=\beta_j-a_{j+1}\beta_{j+1}\),
+\(a_{j+1}=\lfloor\beta_j/\beta_{j+1}\rfloor\). Use the nested intervals \(I_j=[0,\beta_j)\) for the first-coordinate rotation. Their return maps are rotations on circles of length \(\beta_j\) by \((-1)^j\beta_{j+1}\). The return tiles, intervals in integer time from one visit to the next, have types 0 and 1 according to whether the induced step wraps. Their lengths are \(q_j\) and \(q_j+q_{j-1}\), respectively, with \(q_{-1}=0,q_0=1\). For completeness, for a circle of length \(\beta=a\theta+r\) and step \(+\theta\), the return to \([0,\theta)\) takes \(a\) steps for \(x\ge r\) and \(a+1\) otherwise, inducing \(x\mapsto x-r\bmod\theta\). Precisely one wrap occurs, at the last step. For step \(-\theta\) the corresponding cut is \(x=\theta-r\), with \(a\) steps below it, \(a+1\) above, inducing \(x\mapsto x+r\bmod\theta\); the unique wrap is first. Therefore each parent has \(a_{j+1}\) or \(a_{j+1}+1\) children with one type 1 at the appropriate end, and otherwise only type 0. The lengths now follow by the denominator recursion. The same recursion gives \(q_j\beta_j+q_{j-1}\beta_{j+1}=1\), so \(|I_j|\le1/q_j\). Level zero tiles have length one, and their types are the usual binary coding by \([1-\alpha,1)\).
+
+To fill large gaps in scales, put \(a=a_{j+1}\). Bisect each list of children into contiguous blocks as equally as possible, shorter block on the left when odd, then iterate through depths \(1\le r\le\lfloor\log_2 a\rfloor\); a singleton need not split until the original child level. Assign scale \(q_{j+1}/2^r\) to the inserted level and \(q_j\) to the original level. At each depth the block cardinalities are the floor or ceiling of the original list length divided by \(2^r\). Thus, using \(a q_j\le q_{j+1}\le(a+1)q_j\), all tile lengths are between \(S/4\) and \(6S\) at their assigned scale \(S\). Each stage has boundedly many types, specified by the number of children and presence of the exceptional end child (its side is fixed by the stage). This type determines all the refinements below it. Starts of the inserted tiles lie in \(I_j\); the types that occur are realised on open subintervals of \(I_j\). Indeed the original type fixes the list; each constituent block starts at a fixed time after the parent's start, so an interior start interval for the parent translates to an interior start interval for the block. The original two-type intervals likewise have nonempty interiors; rotations of them use the same half-open convention throughout.
+
+Read scales in nondecreasing order upwards, allowing duplicates. Ratios of successive scales are at most 3: inserted neighbours differ by 2, and the smallest inserted scale lies between \(q_j\) and \(3q_j\). From level 0 select each next stage by taking the first scale more than 64 times the preceding selected one. Then
+\[
+ 64S_l<S_{l+1}\le192S_l.
+\]
+The maximum child length is less than the minimum parent length since \(6S_l<64S_l/4\). Thus each selected parent contains at least two selected children; its type determines their ordered types and lengths even after skipping levels.
+
+\section{Finite symbolic coding and complexity}
+Put \(h_l^{-1}=\lceil(l+2)(\log(l+3))^2\rceil\), a nondecreasing integer sequence; \(\sum_l h_l<\infty\). A level-\(l\) tile of length \(L\) is assigned an approximate initial state \(\widehat z\) from an input state \(z\). Round both the initial and time-\(L\) second coordinates to the grid of spacing \(h_l\), with a fixed tie rule; choose the first coordinate of \(\widehat z\) closest to that of \(z\) so \(T^L\widehat z\) has the specified rounded second coordinate. Since the coefficient of the first coordinate in \(T^L\)'s second coordinate is \(L\), the new initial errors are \(O(h_l/L),O(h_l)\). Indeed the endpoint residual after rounding the initial second coordinate is \(O(h_l)\) modulo 1, and a real lift of that size can be divided by \(L\).
+
+At a finite top level \(K\) use the true start at each top tile as input. Descend by taking the child's input on the parent's approximate orbit, at its known offset. Neighbouring tiles at the same level share their approximate second coordinate at the common boundary: if their parents agree there this persists after the same deterministic rounding; inside a parent both inputs were already the same boundary value. The true and approximate first coordinates at starts or ends at level \(l\) differ by \(O(h_l/S_l)\), and the second coordinates by \(O(\sum_{r\ge l}h_r)\). To verify, propagate each ancestor rounding error for at most \(6S_r\) steps: \(T^t\) preserves first-coordinate differences and adds \(t\) times that difference to the second. Sum the first errors using geometric increase of \(S_r\) and the decreasing mesh, and sum the second errors using summability. These bounds are independent of the finite top level.
+
+Each tile's data are its type and its approximate start, determining all lower data. If its scale \(S_l\) has base denominator \(q_j\) (the original level or a level inserted between \(j\) and \(j+1\)), the true first coordinate lies in \(I_j\), so the approximate one lies within \(O(h_l/S_l)\) of that interval. The second coordinate has \(h_l^{-1}\) possibilities. For each one, the first coordinate belongs to a translate of the lattice of mesh \(h_l/L\), because the terminal second coordinate lies on the grid. Since \(S_l\ge q_j\), counting gives at most \(C(S_l/q_j)h_l^{-2}\) data. Given the data of one tile, those of its neighbour to the right have only \(O(1)\) choices: finitely many types, second coordinate fixed by the common endpoint, and first coordinate within \(O(h_l/S_l)\) of the preceding approximate endpoint's first coordinate.
+
+Use a fixed alphabet consisting of the base binary symbol and one additional bit. Initially leave the extra bit on each level-zero tile unfilled. At each selected higher level write the bit \(\mathbf 1_{[0,1/2)}(\widehat z_2)\) in the first position inherited as unfilled from its children, fill the others with zero except for the last, and reserve that last position for higher levels. There are at least two children. At the finite top fill the final reserve with zero. Each tile's word is determined by its data and the value in its single reserved position; all lower written positions are predetermined. Thus, for \(n\le S_l/4\) every word of length \(n\) lies in one tile and possibly its right neighbour. Counting their data, two bits and at most \(6S_l\) offsets gives
+\begin{equation}\label{eq:count}
+ P(n)\le C S_l^2\,q_j^{-1}h_l^{-2},
+\end{equation}
+uniformly over all true orbits and all top levels \(K\ge l\).
+
+\section{Limit system and estimates at every length}
+Let \(y_K(z)\) be the finite-top coding of the full orbit of \(z\). Take the closed relation of limits of \((y_K(z),z)\) as \(K\to\infty\) in the product of the full shift and \(\T^2\). Equivalently intersect the closures of its tails in \(K\). This relation is compact, projects onto the entire torus, and is invariant under the product of the shift with \(T\) and its inverse, since the rules are equivariant. Its symbolic projection \(Y_0\) inherits \eqref{eq:count}, since occurrences of finite words are determined by clopen cylinder sets.
+
+A common symbolic limit cannot encode distinct first coordinates: the base binary rotation code separates two different points at an iterate avoiding the cuts for both, and the two different symbols persist under passage to the approximating sequences. If the first coordinates agree but the second differ by \(\Delta\ne0\) in \(\T\), their second-coordinate difference remains \(\Delta\) on the whole orbit. Choose an open interval \(J\) of second coordinates for which \(v,v+\Delta\) are on opposite sides of the bit partition, both a fixed positive distance from its boundary. Fix a selected level \(l\) so large that the uniform second-coordinate errors are smaller than half that distance. Choose an open interval of first coordinates that guarantee a start of one fixed selected-level type. There is an iterate in the product of this interval with \(J\): by Weyl's criterion \((x+t\alpha,y+t x+\binom t2\alpha)\) is equidistributed, since each nonzero integer character gives a polynomial with irrational leading coefficient (quadratic if the second coefficient is nonzero; otherwise linear). This also proves minimality of \(T\). The chosen same tile start and type persist for both approximating sequences, since the start interval is open. Its bit is written at the same determinate position but with opposite values. This contradicts the common symbolic limit. The relation is therefore the graph of a continuous map on \(Y_0\) (compact-to-Hausdorff inversion). Any minimal subset \(Y\subset Y_0\) still maps onto the torus by minimality of \(T\).
+
+Finally take \(q\le n<q'\) as before. The first selected \(S_l\ge4n\) is at most \(768n\), and its base denominator is at least \(q\). Since \(l=O(\log S_l)\), \eqref{eq:count} gives the upper bound with \(n^2/q\). If \(n^2/q\ge q'\), use the first selected \(S_l\ge4q'\) instead, with base denominator at least \(q'\) and scale at most \(768q'\). Here \(\log q'\le2\log n\), so the same \(Y\) supplies the upper bound with \(q'\). On each denominator interval the exponent of \(B_\alpha\) is 1 at \(q\), increases up to \(n\approx\sqrt{qq'}\), then decreases. Its peak is \(2\log q'/(\log q+\log q')+o(1)\) even when the switch point is rounded to an integer. The proved bounds and their subpolynomial ratio give the two claimed optimum exponents, attained simultaneously.
+
+\begin{thebibliography}{9}
+\bibitem{HKM} B. Host, B. Kra and A. Maass, \emph{Complexity of nilsystems and systems lacking nilfactors},
+\href{https://arxiv.org/abs/1203.3778}{arXiv:1203.3778}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
+

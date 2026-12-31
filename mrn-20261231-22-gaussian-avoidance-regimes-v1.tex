@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1in}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\title{Ball avoidance and direction selection in long-range Gaussian fields}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For vector Gaussian arrays with a uniform independent noise floor and covariances asymptotic to a power kernel, we identify three regimes for avoiding a shrinking ball. At the critical decay exponent, a nonlinear variational problem gives the logarithmic rate and has a sharp threshold for choosing a common direction. We identify the joint local and empirical limits. Slower shrinkage, including a fixed ball, gives a rate and limiting aligned profile determined by Riesz capacity. Faster shrinkage gives the independent leading rate.
+\end{abstract}
+\section{Model and results}
+Fix integers \(d,m\ge1\), \(D=[0,1]^d\), \(\Lambda_N=\{1,\ldots,N\}^d\), and \(x_i=i/N\). Identify a grid function with its cellwise extension of cell volume \(N^{-d}\). The \(m\) components of \(X\) are independent centered Gaussian arrays with the same real covariance \(C_N\). Assume \((C_N)_{ii}=1\), \(C_N\ge2\delta I\) for a fixed \(0<\delta<1/2\), and for fixed \(0<\beta<d\), \(c>0\),
+\[
+ \lim_{L\to\infty}\sup_{N,\,|i-j|\ge L}
+ \bigl||i-j|^\beta(C_N)_{ij}-c\bigr|=0 .
+\]
+For fixed \(R>0,\tau\ge0\), let \(\mathcal A_N=\{\forall i:\ |X_i|\ge RN^{-\tau}\}\),
+\(b_N=N^\beta\), \(\ell_N=N^{d-m\tau}\), \(\tau_*=(d-\beta)/m\), and
+\(\kappa=|B_m|R^m(2\pi)^{-m/2}\), where \(B_m\) is the unit ball.
+Let \(K(x,y)=c|x-y|^{-\beta}\), also denoting its integral operator on \(D\), and endow \(H=\operatorname{Ran}K^{1/2}\) with norm \(\|h\|_H=\|K^{-1/2}h\|_2\). Vector norms are componentwise sums of squares. Write \(U\) for a uniform unit direction, including the two signs when \(m=1\).
+
+\paragraph{Critical regime, \(\tau=\tau_*\).}
+The limit of \(-b_N^{-1}\log\PP(\mathcal A_N)\) equals
+\[
+ F(\kappa)=\min_{h\in H^m}\left\{\tfrac12\|h\|_H^2+
+                   \kappa\int_D e^{-|h|^2/2}\right\}.
+\]
+With \(\lambda_1=\|K\|_{2\to2}\), put \(\kappa_c=\lambda_1^{-1}\). For \(\kappa\le\kappa_c\), the sole minimizer is zero and \(F=\kappa\). Otherwise \(F<\kappa\), and the minimizers are \(v_\kappa e\), \(|e|=1\), where \(v_\kappa>0\) is the unique continuous positive solution of \(v=\kappa K(ve^{-v^2/2})\). Write \(v_\kappa=0\) below and at threshold. If \(\phi_1\) is the positive \(L^2\)-unit first eigenfunction and \(Q=\int\phi_1^4\), then as \(\kappa\downarrow\kappa_c\) from above,
+\[
+ v_\kappa/\sqrt{\kappa-\kappa_c}\to\sqrt{2/(\kappa_cQ)}\,\phi_1
+ \text{ in }C(D),\qquad
+ \kappa-F(\kappa)\sim(\kappa-\kappa_c)^2/(2\kappa_cQ).
+\]
+Under avoidance, the empirical measure \(N^{-d}\sum_i\delta_{(x_i,X_i)}\) converges in law to \(dx\,\mathcal N(v_\kappa(x)U,I_m)(dz)\). Jointly, for any finite list of grid sites \(i_p(N)\) with \(x_{i_p}\to x^p\) and \((C_N)_{i_pi_q}\to L_{pq}\), the field values converge to \((v_\kappa(x^p)U+G_p)_p\), with \(G\) an independent centered normal of covariance \(L\otimes I_m\).
+\paragraph{Fast regime, \(\tau>\tau_*\).}
+One has \(-\log\PP(\mathcal A_N)\sim\kappa\ell_N\), including when \(\ell_N\) stays bounded or vanishes. The local and empirical statements hold with \(v_\kappa=0\).
+\paragraph{Slow regime, \(0\le\tau<\tau_*\).}
+Put \(a=d-m\tau-\beta>0\), \(T=\sqrt{2\log N}\), and
+\[
+ E=\min_{\mu\in\mathcal P(D)}\iint K\,d\mu\,d\mu,\qquad v=K\mu_*/E
+\]
+for any minimizer. Then \(-\log\PP(\mathcal A_N)\sim (a/E)b_N\log N\) and \(X/T\), conditioned on avoidance, converges in law in strong \(L^2\) to \(\sqrt a\,vU\). Here \(v\ge1\) almost everywhere and the norm of the empirical mean of unit spins tends to one in conditional probability.
+
+These results concern ball avoidance; the capacity role is related to the scalar one-sided persistence of \cite{FFM}. The planar logarithmically correlated Dirichlet field in \cite{KS} is outside the present covariance assumptions.
+\section{Covariance scaling and Gaussian tools}
+Set \(A_N=C_N-\delta I\) and split \(X=Y+\sqrt\delta Z\) with \(Y\) of componentwise covariance \(A_N\) and \(Z_i\) independent standard normal vectors. For \(M_N=A_N\) or \(C_N\), view \(K_N^M=N^{\beta-d}M_N\) as an operator on cellwise constant functions and zero on their orthogonal complement. Its kernel has entries \(N^\beta (M_N)_{ij}\). Uniform covariance decay bounds the absolute near-diagonal row integral at scale \(s\) by \(C(s+N^{-1})^{d-\beta}\). Off this diagonal band the kernels converge uniformly, so Schur's bound gives operator norm convergence to \(K\); polynomial approximation gives the same for square roots. The truncated kernels show compactness. The identity
+\[
+ |x-y|^{-\beta}=\Gamma(\beta/2)^{-1}
+ \int_0^\infty t^{\beta/2-1}e^{-t|x-y|^2}\,dt
+\]
+and the strictly positive Fourier transform of each Gaussian, applied to zero extensions, give strict positivity on nonzero functions. Absolute integrability for the exchange follows from the row bound.
+
+In covariance norm \(\|h_N\|_{M_N}^2=\sum_k(h_N^k)^\top M_N^{-1}h_N^k\), if \(h_N=(K_N^M)^{1/2}f_N\) then
+\[
+ b_N^{-1}\|h_N\|_{M_N}^2=\|f_N\|_2^2.
+\]
+Bounded cost therefore gives relative compactness in strong \(L^2\), and weak convergence of a subsequence of \(f_N\) proves lower semicontinuity of the limiting \(H\)-norm. Conversely use cell averages of \(f=K^{-1/2}h\) for a recovery sequence, including convergence of costs.
+
+For any \(L\)-Lipschitz function of standard Gaussian coordinates, its centered moment generating function is bounded by \(\exp(s^2L^2/2)\). This follows by realizing it via the time-one Brownian motion heat-semigroup martingale, whose quadratic variation is at most \(L^2\) since convolution preserves the Lipschitz constant. Smooth approximation gives the general case. Thus the \(A_N\)-distance \(D_N\) of \(Y\) to any typical set of probability at least \(1/2\) satisfies
+\[
+ \PP(D_N\ge s)\le \exp[-(s-\sqrt{2\log2})_+^2/2].
+\]
+Indeed the distance is 1-Lipschitz in standard coordinates, and the mass at zero bounds its mean by \(\sqrt{2\log2}\).
+
+Let \(p_N(y)=\PP(|y+\sqrt\delta Z_1|<RN^{-\tau})\), \(V_N=-\log(1-p_N)\). The conditional avoidance probability is \(e^{-\sum_i V_N(Y_i)}\). Uniformly \(p_N\le\rho<1\) (use the fixed radius \(R\), continuity in the center and decay at infinity), hence \(p_N\le V_N\le p_N/(1-\rho)\). For \(\tau>0\), \(N^{m\tau}V_N\) and its first derivative tend uniformly to those of \(V(y)=|B_m|R^m\varphi_\delta(y)\); this follows by integrating the Gaussian density and gradient on the small ball, and using \(p_N=O(N^{-m\tau})\). For \(Y_i\) of variance \(1-\delta\), Gaussian convolution gives \(\EE V(Y_i+h)=\kappa e^{-|h|^2/2}\).
+\section{Critical and fast regimes}
+For bounded Lipschitz tests of \((x_i,Y_i+h_i)\), the empirical average has standard-coordinate Lipschitz constant \(O(N^{-d/2}\|A_N\|^{1/2})=O(b_N^{-1/2})\), uniformly in deterministic shifts. Its dependence and its mean's dependence on the shift are uniformly Lipschitz in cellwise \(L^2\). The compactness of each bounded normalized cost ball, finite nets and Gaussian concentration give typical sets of probability tending to one on which all bounded-cost shifts are tracked. Explicitly, for every sequence \(y_N\) in those sets and shift \(h_N\to h\) of bounded normalized cost, the empirical limit is \(dx\,\mathcal N(h(x),(1-\delta)I_m)\), and \(\ell_N^{-1}\sum_iV_N(y_{N,i}+h_{N,i})\to P(h):=\kappa\int e^{-|h|^2/2}\). To form one set, take successively finer nets for integer cost bounds and a countable family of tests determining weak convergence, and diagonalize; the means converge by the Riemann cell comparison and the strong \(L^2\) limit.
+
+At \(\ell_N=b_N\), shifting the Gaussian by a recovery sequence for \(h\) and applying Jensen costs \(\tfrac12\|h_N\|_{A_N}^2\) plus the expectation of the shifted potential sum. This provides the upper bound on the negative log. Conversely, on a distance band \(D_N/\sqrt{b_N}\in[t,t+\eta)\), represent each point to arbitrary distance accuracy as a typical point plus a shift. Compactness and the preceding tracking imply a potential cost at least \(b_N(\inf_{\|h\|_H\le t+\eta}P(h)-o(1))\). Concentration gives the band cost \(t^2/2\) at speed \(b_N\). The sum of costs is bounded below by \(F-t\eta-\eta^2/2\). Use finitely many bands on \([0,M)\), bound the tail by the distance estimate with \(M^2/2>\kappa\), and let \(\eta\downarrow0\). The same argument restricted to a closed set of empirical measures concentrates the conditional empirical law on the measures from minimizers: within each band the limiting shifts must produce measures in that closed set. Sublevel sets of the cost are compact in \(L^2\), giving a strict cost gap off every neighborhood of the minimizing orbit.
+
+The maximum eigenvalue of \(K\) is simple with a strictly positive eigenfunction by absolute-value improvement of the Rayleigh quotient, strict positivity of the kernel, and orthogonality. The inequality \(1-e^{-z}\le z\), strict off zero, gives the below-threshold conclusion, and small multiples of the first eigenfunction give a strict gain above threshold. For vector \(h\) and any nonnegative \(g\in L^2\), let \(b=h/|h|\) off its zero set and zero on it. Then
+\[
+ \int g|h|\le\|h\|_H\langle bg,K(bg)\rangle^{1/2}
+                 \le\|h\|_H\langle g,Kg\rangle^{1/2}.
+\]
+By separation this implies domination by a scalar \(u\in H\) of no larger norm: the compact scalar \(H\)-ball minus the closed positive cone is closed convex, with just the displayed support bounds on nonnegative tests and infinite support on other tests. Thus there is a nonnegative scalar minimizer. Differentiation gives its stated equation; \(x\mapsto x e^{-x^2/2}\) is bounded, and \(K\) maps bounded functions to continuous functions by diagonal truncation, so a nonzero nonnegative solution is continuous and strictly positive.
+
+For any such solution \(v\), put \(w=\kappa e^{-v^2/2}\). The positive eigenfunction \(\sqrt w v\) makes 1 the simple top eigenvalue of \(\sqrt wK\sqrt w\). Comparing the two products of \(\sqrt wK^{1/2}\) and its adjoint gives \(\int w|h|^2\le\|h\|_H^2\), with equality only if all components are proportional to \(v\). The convex tangent inequality for \(s\mapsto\kappa e^{-s/2}\) at \(s=v^2\) gives the variational minimum, and equality also requires \(|h|=v\). This proves all uniqueness assertions.
+
+As \(\kappa\downarrow\kappa_c\), compactness and the threshold uniqueness give \(t=\|v\|_2\to0\). The normalized \(u=v/t\) satisfies \(u\le\kappa Ku\); cutting the operator into a small near-diagonal part in supremum norm and a bounded map from \(L^2\) gives a uniform supremum bound by absorption. Its equation then gives equicontinuity and the only limit \(\phi_1\). Projection of the equation on \(\phi_1\) gives \((\kappa-\kappa_c)\langle u,\phi_1\rangle=(\kappa/2)t^2\langle u^3,\phi_1\rangle+O(t^4)\). Testing the equation with \(v\) in the \(H\) inner product gives
+\[
+ \kappa-F=\kappa\int[1-(1+v^2/2)e^{-v^2/2}]
+       \sim \kappa_c t^4Q/8.
+\]
+This yields both critical expansions.
+
+Conditional on \(Y\) and avoidance, the noises are independent truncated normals at total variation distance \(p_N(Y_i)=O(N^{-m\tau})\) from their unconditioned marginals. Hence the empirical measure converges to the Gaussian convolution of the empirical limit for \(Y\), using conditional variance \(O(N^{-d})\). Rotation invariance and the unique invariant probability on the minimizing orbit give the uniform \(U\).
+
+For fixed sites, put \(s_N=-N^{m\tau}\nabla V_N\) and \(B_i=N^{-m\tau}\sum_j(A_N)_{ij}s_N(Y_j)\). Under the tilted law, Gaussian integration by parts in component \(k\) gives
+\[
+ \EE_*[Y_i^kf]=\EE_*\left[\sum_j(A_N)_{ij}\partial_{j,k}f+B_i^kf\right].
+\]
+The drift is uniformly bounded in the critical regime, giving bounded second moments with \(f=Y_i^k\). The near-diagonal row bound and empirical convergence, using a continuous cutoff, give \(B_i\Rightarrow v_\kappa(x)U\) when \(x_i\to x\); convolution of the limiting negative gradient of \(V\) gives \(\kappa v_\kappa e^{-v_\kappa^2/2}\) before applying \(K\). Apply the identity to a smooth bounded function of the selected sites times a smooth function of finitely many bounded smooth empirical tests. Derivatives of the empirical factor contribute only \(O(N^{-\beta})\) by the row bound. Pass to subsequential limits to obtain the normal integration-by-parts identities conditional on the empirical limiting measure; the latter determines \(U\) when \(v_\kappa\ne0\). Characteristic functions solve the resulting radial first-order equations and identify the conditional Gaussian law with drift as above and selected covariance the limit for \(A_N\). On subsequences the equality pattern of sites can be fixed. Removing the finite marginal truncations and returning the independent noises, shared at repeated sites, restores the claimed covariance \(L\) in all cases.
+
+In the fast regime, \(S_N=\sum V_N(Y_i)\) has mean asymptotic to \(\kappa\ell_N\) and squared standard-coordinate Lipschitz constant \(O(\ell_N^2/b_N)\). The Gaussian bound and Jensen sandwich the negative logarithm within this error of the mean, which works even for vanishing \(\ell_N\). Unshifted empirical deviations have probability at most \(\exp(-c b_N)\), so they still vanish under conditioning. The drift above is now \(O(\ell_N/b_N)=o(1)\), proving the fast-regime local limits by the same identity.
+\section{Capacity and sparse witnesses in the slow regime}
+Let \(E_N^M=\min\{N^\beta p^\top M_Np:p\ge0,\sum p_i=1\}\).
+The equilibrium energy \(E\) exists by lower semicontinuity and compactness; uniform Lebesgue measure has finite energy and the positive kernel has a positive lower bound. To prove \(E_N^M\to E\) even with negative short-distance covariances, for grid probabilities \(p\Rightarrow\mu\) test positive definiteness against \(p-u\), \(u_i=N^{-d}g(x_i)\) for continuous \(g\). The row estimates give uniform convergence of \(N^\beta M_Nu\) to \(Kg\) on grid points. Thus the lower energy limit is at least \(2\int Kg\,d\mu-\int gKg\). Smooth \(\mu\) into \(\mu_r\) by the law of \((1-r)X+rU'\), where \(X\sim\mu\) and \(U'\) has a smooth compactly supported density in the interior. The mixed energy \(A_r=\int K\mu_r\,d\mu\) and self-energy \(B_r=\int\mu_r K\mu_r\) are each comparable, with uniform constants, to \(\iint(|x-y|+r)^{-\beta}d\mu(x)d\mu(y)\). For distances greater than a sufficiently large multiple of \(r\) this is pointwise; for smaller distances use the smoothing density bound \(O(r^{-d})\), the local kernel integral \(O(r^{d-\beta})\) and the maximum displacement \(O(r)\). The same estimates hold for two smoothings with the larger radius. Optimizing the continuous test \(g=t\mu_r\) gives the lower bound \(A_r^2/B_r\), so a finite lower limit forces \(\mu\) to have finite energy. Dominated convergence then gives \(A_r,B_r\to I_K(\mu)\) and the desired lower bound. For the upper bound discretize and renormalize the smooth equilibrium density at fixed \(r\), then send \(r\downarrow0\).
+
+The mixed-energy convergence shows \(K^{1/2}\mu_r\) is Cauchy with limiting squared norm \(E\) for an equilibrium measure \(\mu\). Pairing with continuous tests identifies the resulting potential \(K\mu\). Variations toward smooth densities give \(K\mu\ge E\) almost everywhere. For a vector \(h\in H^m\) with \(|h|\ge1\), put \(b=h/|h|\), defined arbitrarily as zero on a null zero set. Then
+\[
+ 1\le \int |h|\mu_r\le \|h\|_H\langle b\mu_r,K(b\mu_r)\rangle^{1/2}
+ \le \|h\|_H\sqrt{B_r}.
+\]
+The minimum cost is therefore \(1/E\), attained by \(ve\), \(v=K\mu/E\). Equality forces all deficits to vanish, so the positive lower bound of \(K\) gives \(1-|\int b\mu_r|^2\to0\). Along a subsequence \(\int b\mu_r\to e\), \(|e|=1\), and thus \(b\mu_r\Rightarrow e\mu\) by the corresponding weighted square error. Equality in Cauchy--Schwarz in the limit also gives \(\|K^{1/2}(b\mu_r)-EK^{-1/2}h\|_2\to0\). Applying \(K^{1/2}\) and testing gives \(Eh=eK\mu\), proving the full characterization and the independence of \(v\) from the minimizing \(\mu\). For a minimizing grid \(p_N\), set \(v_N=N^\beta M_Np_N/E_N^M\). Variations toward grid point masses give \(v_N\ge1\), and \(\|v_N\|_{M_N}^2=b_N/E_N^M\). Compactness and the equality characterization imply \(v_N\to v\) strongly.
+
+For each rational vector \(q\) with \(|q|^2<a\), define \(I_i=\mathbf1_{\{|Y_i+(1-\delta)Tq|\le1\}}\), \(\pi=\EE I_i=N^{-(1-\delta)|q|^2+o(1)}\), \(\nu_i=N^{-d}I_i/\pi\), and \(W_{ij}=N^\beta(1+|i-j|)^{-\beta}\). On typical sets of probability tending to one, \(\nu\Rightarrow dx\) and \(\nu^\top W\nu\to\iint|x-y|^{-\beta}dx\,dy\) simultaneously for all fixed such rational \(q\). Indeed, pairs at distance at most \(N^\epsilon\) have expected energy at most \(O(N^{\beta-d+\epsilon d}/\pi)=o(1)\), using \(\EE I_iI_j\le\pi\). For other pairs the two-site Gaussian density ratio to the product equals \(1+o(1)\) uniformly in the two defining balls: the correlation is \(O(N^{-\epsilon\beta})\) and the squared positions are \(O(1+T^2)\). This gives vanishing variance of weak integrals and convergence of the expected energy by diagonal truncation. The weak convergence yields the energy away from the diagonal, and Markov's inequality bounds the nonnegative remainder, yielding convergence in probability. Diagonalize to obtain the stated sets and vanishing near-diagonal energy on every sequence of points in them.
+
+These weighted samples track even adaptive bounded-cost shifts \(h_N\to h\) in strong \(L^2\):
+\[
+ \sum_i\nu_i\delta_{(x_i,h_N(i))}\Rightarrow dx\,\delta_{h(x)}.
+\]
+To see this, for vector weights \(|\sigma_i|\le\nu_i\), along subsequences their measures converge weakly to \(\psi\,dx\), \(|\psi|\le1\). Subtract the cell integrals \(\psi_i\), obtaining weakly null \(d_i'=\sigma_i-\psi_i\). Then \(N^\beta\sum_{ij}(A_N)_{ij}d_i'\cdot d_j'\to0\). Away from the diagonal use weak convergence and uniform kernel limits; near the diagonal dominate by \(CW_{ij}(\nu_i+N^{-d})(\nu_j+N^{-d})\) and the preceding vanishing energy and row estimates. Covariance Cauchy--Schwarz makes the pairing of \(d'\) with any bounded-cost shift \(o(1)\). Given continuous \(g\), choose \(\sigma_i\) to be \(\nu_i\) times the unit direction of \(h_N(i)-g(x_i)\) (zero when equal). The resulting weighted mean difference has limsup at most \(\int|h-g|\); approximate \(h\) in \(L^1\) by such \(g\) to conclude.
+\section{Proof of the slow-regime claims}
+Enforce also \(\|y_N/T\|_2\to0\) on the typical sets by the uniform second moment. If \(h_N\to h\) has bounded normalized shift cost and \(\sum V_N(y_{N,i}+Th_N(i))\le L b_N\log N\) for fixed \(L\), then \(|h|\ge\sqrt a\) almost everywhere. Otherwise some ball \(|h-q|<\epsilon\) has positive measure for a rational \(q\) and an \(\epsilon>0\) satisfying \(|q|^2+2\epsilon|q|+\epsilon^2/\delta<a\); these balls cover \(\{|h|<\sqrt a\}\). Sparse sample convergence gives at least \(c'N^d\pi\) points with \(I_i=1\) and \(|h_N(i)-q|<\epsilon\). There the shifted means have norms at most \(1+T(\delta|q|+\epsilon)\). A lower Gaussian density bound on each excluded ball gives
+\[
+ p_N(y_{N,i}+Th_N(i))\ge N^{-m\tau-(\delta|q|+\epsilon)^2/\delta-o(1)}.
+\]
+The total exceeds \(N^{d-m\tau-|q|^2-2\epsilon|q|-\epsilon^2/\delta-o(1)}\), contradicting the assumed potential bound.
+
+Hence the distance in \(A_N\)-norm from the typical set to \(\{\sum V_N(Y_i)\le Lb_N\log N\}\), divided by \(T\sqrt{b_N}\), has liminf at least \(\sqrt{a/E}\): take nearly realizing point pairs, use compactness for their scaled differences, and apply the just-proved necessity and the capacity bound. Gaussian concentration and the potential bound on the complementary event give \(\PP(\mathcal A_N)\le\exp(-(a/E-o(1))b_N\log N)+\exp(-Lb_N\log N)\). Choose \(L>a/E\). For the lower probability bound shift by \(T\sqrt{a'}v_N e\) for fixed \(a'>a\), using \(M_N=A_N\). Jensen after the shift costs \((a'/E_N^A)b_N\log N\) plus at most \((1-\rho)^{-1}\) times the sum of single-site hit probabilities under full variance one. Since \(v_N\ge1\), that sum is \(O(N^{d-m\tau-a'+o(1)})=o(b_N)\) by the ball volume and maximal density there, including fixed radius where the logarithmic error is \(O(T+1)\). Send \(a'\downarrow a\).
+
+If additionally \(Y/T\) is restricted to stay a fixed positive \(L^2\) distance from \(\{\sqrt a\,ve:|e|=1\}\), the normalized distance bound is strictly larger than \(\sqrt{a/E}\), or a cost-minimizing subsequential limit would violate the equality characterization. Dividing the resulting probability bound by the avoidance probability proves concentration near the orbit. Returning the white noise does not change the limit in strong \(L^2\): under its conditional law given \(Y\), the per-site exponential moment of \(s|Z_i|^2\), for \(0<s<1/2\), is bounded by \((1-\rho)^{-1}(1-2s)^{-m/2}\). Conditional independence yields an \(\exp(-cN^d\log N)\) tail for any fixed positive \(\|Z/T\|_2\) threshold. Rotation invariance fixes the limit on the orbit. Finally \(|z/|z|-w/|w||\le2|z-w|/|w|\) for nonzero vectors, and the limiting profile is bounded below by \(\sqrt a\). The empirical mean spin therefore aligns in norm as claimed.
+\begin{thebibliography}{9}
+\bibitem{FFM} N. Feldheim, O. Feldheim and S. Muirhead, \emph{Persistence and entropic repulsion of stationary Gaussian fields with spectral singularity at the origin}, \href{https://arxiv.org/abs/2605.20587}{arXiv:2605.20587}.
+\bibitem{KS} A. Korzhenkova and A. Sep\'ulveda, \emph{Vector-valued Gaussian free field conditioned to avoid a ball: Entropic repulsion of the norm and Freezing of spins}, \href{https://doi.org/10.1093/imrn/rnag072}{IMRN (2026), rnag072}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

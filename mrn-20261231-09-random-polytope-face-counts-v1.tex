@@ -1,0 +1,820 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\conv}{conv}
+\title{Face-number fluctuations of random polytopes in arbitrary convex bodies}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(P_n\) be the convex hull of \(n\) independent uniform points in a
+unit-volume convex body \(K\subset\R^d\). We prove that the variance of
+each face count is of order \(n w_K(1/n)\), where \(w_K\) is the wet-part
+volume, with constants depending only on dimension. We also prove a
+joint lattice local central limit theorem for the independent face
+coordinates, using the actual covariance of the body and sample size.
+In dimension at least six, fixing both the vertex and the facet counts
+in their central ranges leaves \(\lfloor d/2\rfloor-2\) integer degrees
+of freedom and gives a conditional local Gaussian law for them. The
+results are uniform over convex bodies and also hold for Poisson input.
+\end{abstract}
+
+\section{Results and notation}
+We fix \(d\ge2\). Throughout, implicit constants depend on \(d\) unless an
+additional parameter is indicated. All volumes are Lebesgue volumes.
+Let \(K\subset\R^d\) be compact, convex, and of volume one, and let \(P\)
+be the convex hull of either \(n\) independent uniform points in \(K\)
+or a Poisson process on \(K\) of intensity \(n\). Write \(v(x)\) for
+the least volume of a closed cap of \(K\) containing \(x\), and put
+\[
+ W_s=\{x\in K:v(x)\le s\},\qquad w(s)=\vol W_s,\qquad
+ t=n^{-1},\qquad m=nw(t).
+\]
+Here a cap is the intersection of \(K\) with a closed halfspace.
+Let \(r=\lfloor d/2\rfloor\) and define the free face vector
+\[ X=(f_0(P),\ldots,f_{r-1}(P)). \]
+The hull is almost surely simplicial whenever it has full dimension.
+In the Poisson model, on the event that the hull fails to have full
+dimension, set the face vector equal to that of a \(d\)-simplex. This
+event is exponentially small and the convention does not affect the stated local limits or covariance
+estimates (face counts are bounded by fixed powers of the point count).
+For a positive definite covariance matrix \(G\), write \(g_G\) for
+the centered Gaussian density with covariance \(G\).
+
+\begin{theorem}\label{main}
+There are positive constants \(c,C,\eta\), depending only on \(d\), such
+that for all sufficiently large \(n\), uniformly over \(K\), the
+covariance \(\Sigma=\Cov X\) satisfies
+\[
+ c m I_r\preceq \Sigma\preceq C m I_r .
+\]
+Moreover,
+\[
+ \sup_{z\in\Z^r}\left|
+ m^{r/2}\PP\{X=z\}
+ -g_{\Sigma/m}\!\left(\frac{z-\E X}{\sqrt m}\right)
+ \right|\le C m^{-\eta}.
+ \tag{1}\label{eq:lclt}
+\]
+Both conclusions hold in the fixed-size and Poisson models.
+\end{theorem}
+
+For the simplicial \(f\)-vector, put \(f_{-1}=1\). Its \(h\)-vector
+satisfies
+\[
+ \sum_{k=0}^d f_{k-1}z^k(1-z)^{d-k}
+   =\sum_{j=0}^d h_jz^j,\qquad h_j=h_{d-j}.
+\]
+The transformation on indices up to \(r\) is triangular with diagonal
+one. Hence all face counts are integral affine functions of \(X\).
+None of their linear rows is zero: stacking a vertex on a simplex
+facet increases each face count for \(0\le j\le d-1\)
+(the increase is \(\binom d j\) for \(j<d-1\) and \(d-1\) for \(j=d-1\)).
+The theorem therefore gives \(\Var(f_j(P))\asymp_d m\) for each such
+\(j\). More generally it controls every linear contrast modulo the
+Dehn--Sommerville relations. B\'ar\'any--Reitzner
+\cite[Theorem 1.3]{BR} established the general lower bounds and asked
+for the matching upper order. Pardon's uniform central limit
+theorems \cite{Pardon} cover the planar vertex count and area.
+Rangineeni \cite{Rangineeni} studies the volume statistic, which is not
+a conclusion of this paper.
+
+\begin{theorem}\label{conditional}
+Let \(d\ge6\), let \(F_*=f_{d-1}\) in even dimension and
+\(F_*=f_{d-1}/2\) in odd dimension, and set
+\[
+ D=(f_0,F_*),\qquad Y=(f_1,\ldots,f_{r-2}).
+\]
+Use \(\Sigma_{AB}\) for covariance blocks in the coordinates \((Y,D)\),
+and define
+\[
+ b(a)=\E Y+\Sigma_{YD}\Sigma_{DD}^{-1}(a-\E D),
+ \quad S=\Sigma_{YY}-\Sigma_{YD}\Sigma_{DD}^{-1}\Sigma_{DY}.
+\]
+For each fixed \(L<\infty\), uniformly over \(a\in\Z^2\) with
+\(\|a-\E D\|\le L\sqrt m\) and \(y\in\Z^{r-2}\),
+\[
+ m^{(r-2)/2}\PP\{Y=y\mid D=a\}
+ =g_{S/m}\!\left(\frac{y-b(a)}{\sqrt m}\right)
+   +O_{d,L}(m^{-\eta}).
+ \tag{2}\label{eq:cond}
+\]
+The conditioning events in this range have positive probability for
+large \(n\). The conditional lattice in these coordinates has spacing
+one in each direction.
+\end{theorem}
+
+\section{A one-dimensional operator}
+\begin{lemma}\label{oneD}
+Let \(f\) be a closed convex function finite on a bounded closed
+interval and extended by \(+\infty\) off it. Let \(f^*\) be its convex
+conjugate and let \(D(x,y)=f(x)+f^*(y)-xy\). The kernel
+\(\ind_{\{D\le1\}}\) gives an operator of bounded norm
+\(L^2(dx)\to L^2(dy)\) with an absolute bound. Set
+\(I(y)=\{x:D(x,y)\le3\}\). If the kernel is further restricted to
+within distance \(\delta|I(y)|\) of an endpoint of \(I(y)\), its norm is
+\(O(\delta^c)\) for an absolute \(c>0\).
+\end{lemma}
+
+\begin{proof}
+A singleton interval has zero input measure. Otherwise partition the
+monotone graph \(y\in\partial f(x)\) starting at an interior point. In
+each direction take successive endpoints \((a_i,b_i)\) so that the
+successive horizontal and vertical lengths \(L_i\) and \(1/L_i\)
+have product one. Parametrize the graph by \(x+y\), using the
+minimizer of \(f(x)+(x-s)^2/2\) at parameter \(s\); the two coordinates
+are continuous and nondecreasing. An endpoint can always be reached
+because eventually the vertical coordinate is unbounded while the
+horizontal change from the starting interior point is positive.
+A remaining vertical ray at either endpoint has zero horizontal
+length. This partition has no finite accumulation and gives
+intervals \(I_i=[a_i,a_{i+1}]\) and \(J_i=[b_i,b_{i+1}]\) covering the
+two axes up to null sets, with the endpoint rays included.
+
+A diagonal block has Hilbert--Schmidt norm at most one. For \(i<j\)
+put \(u=a_{i+1}-x\) and \(v=y-b_j\) within the \(ij\) block.
+Convexity gives \(D\ge uv\). The operator with kernel
+\(\ind_{\{uv\le H\}}\) on the positive quadrant has norm at most
+\(2\sqrt H\), by Schur's test with weights \(u^{-1/2}\) and
+\(v^{-1/2}\). For the separated blocks let \(p=i+1\) and \(q=j-1\).
+Integrating \(y-f'\) from \(x\) to \(a_j\), and using the right-end
+subgradient on every intervening interval, gives
+\[
+ D\ge u\sum_{k=p}^q L_k^{-1}
+       +v\sum_{k=p}^q L_k
+       +\sum_{k=p}^{q-1} L_k/L_{k+1}.
+\]
+Bound the indicator by \(e^{1-D}\) and integrate its square over
+\(u,v\ge0\). The block norm is at most
+\[
+ \frac e2 \sqrt{L_p/L_q}\,
+       \exp\!\left(-\sum_{k=p}^{q-1}L_k/L_{k+1}\right)
+ \le \frac e2(2e)^{-(q-p)/2}.
+\]
+The endpoint rays cause no difficulty: a finite block next to a
+vertical ray uses Schur's test, and a separated block uses the
+intervening finite intervals. Reflection handles \(i>j\); summing
+operator norms along diagonals proves the first assertion.
+
+For the endpoint bound, discard differences \(|i-j|>R\) at
+exponentially small cost. Off the block diagonal discard \(uv\le h\)
+at cost \(O(R\sqrt h)\). The remainder is covered by dyadic rectangles
+\(u\in[a,2a],v\in[b,2b]\) with \(h/4\le ab\le1\). For each block, each
+row or column of rectangles has \(O(1+\log(1/h))\) nonempty partners.
+On the diagonal use a single rectangle of area one with horizontal
+length \(a=L_i\). Fix a rectangle and take \(A\ge8\).
+The endpoint subset for which \(|I(y)|\le Aa\) has area
+\(O(\delta Aab)\). For \(|I(y)|>Aa\), any contributing \(x\) has an
+extension inside \(I(y)\) of at least \(Aa/2\) in one direction.
+In the right-extension case take two contributing values \(y<y'\).
+If \(z\) is the right endpoint for \(y\) and \(x'\) contributes for
+\(y'\), then
+\[
+ (z-x')(y'-y)
+ =D(z,y)+D(x',y')-D(z,y')-D(x',y)\le4 .
+\]
+Thus the \(y\)-set has diameter \(O((Aa)^{-1})\). Reflection gives
+the left-extension bound. The area in the long-interval case is
+\(O(A^{-1})\). Take \(A=\delta^{-1/2}\), \(h=\delta\), and
+\(R\asymp 1+|\log\delta|\). Each retained rectangle has
+Hilbert--Schmidt norm \(O(\delta^{1/4})\); summing using the row and
+column bounds gives a fixed positive power saving.
+\end{proof}
+
+\section{An overlap bound for caps}
+\begin{lemma}\label{caps}
+Let \(C_i\) be caps of \(K\) of volumes comparable to \(u\), each with
+a core of volume \(\gtrsim u\), with pairwise disjoint cores.
+For some \(\beta>0\) depending on dimension,
+\[
+ \int_{W_s}\left(\sum_i |a_i|\ind_{C_i}\right)^2dx
+ \ \lesssim\ u\,\min\{1,(s/u)^\beta\}\sum_i|a_i|^2 .
+ \tag{3}\label{eq:caps}
+\]
+Constants also depend on the stated comparison constants.
+\end{lemma}
+
+\begin{proof}
+Let \(H(y)=\max_{x\in K}x\cdot y\). For fixed \(x_{\le i},y_{>i}\)
+let \(F_i\) be the minimum of \(-x_{>i}\cdot y_{>i}\) on the remaining
+coordinate section; set it equal to \(+\infty\) when infeasible.
+With the obvious parameter lists suppressed,
+\[
+ D_i=F_i-x_i y_i-F_{i-1}\ge0,\qquad
+ \sum_i D_i=H(y)-x\cdot y.
+\]
+For fixed \(x_{<i},y_{>i}\), \(D_i\) is the gap of Lemma~\ref{oneD}.
+Empty or singleton sections give zero integration contributions.
+Successively replacing \(x_d,\ldots,x_1\) by \(y_d,\ldots,y_1\) by
+Fubini shows that the kernel \(\ind_{\{x\in K,\ H(y)-x\cdot y\le1\}}\)
+has uniformly bounded \(L^2\) norm. The piece in which any step
+occurs in the \(\delta\)-endpoint region of Lemma~\ref{oneD} has norm
+\(O_d(\delta^c)\).
+
+Here is the resulting shallow-point estimate. Set
+\(E_y=\{x\in K:H(y)-x\cdot y\le3\}\). On the kernel support, the
+\(i\)-th coordinate projection of \(E_y\) with \(x_{<i}\) fixed is
+\(\{D_i\le 3-\sum_{j<i}D_j\}\). Its threshold is at least two, and
+it contains the half-scale copy of \(\{D_i\le3\}\) about \(x_i\).
+If no step is in its bad endpoint region, \(x_i\) is at least a
+\(\delta/2\) fraction of the projection length from either endpoint.
+For any nonnegative affine functional on \(E_y\), start at a
+maximizer and adjust coordinates in order by convex combinations
+with the opposite endpoint in the current section. At each step
+one retains at least a \(\delta/2\) fraction of the previous value.
+Consequently \(L(x)\ge(\delta/2)^d\max_{E_y}L\) for all such
+functionals, hence
+\(x-(\delta/2)^d(E_y-x)\subset E_y\).
+The resulting centrally symmetric part has volume at least
+\((\delta/2)^{d^2}\vol(E_y)\); each halfspace containing \(x\)
+contains at least half of it. Taking
+\(\delta=2(3\epsilon)^{1/d^2}\) for small \(\epsilon\) shows that
+restriction to \(v(x)\le\epsilon\vol(E_y)\) decreases the operator
+norm by a positive power of \(\epsilon\).
+
+Write \(C_i=\{\ell_i\le1\}\cap K\), with \(\ell_i=b_i-u_i\cdot x\)
+nonnegative on \(K\) and of minimum zero. Let \(c_i\) be the center
+of a John ellipsoid of \(C_i\) and set
+\[
+ Y_i=\{(u_i+w)/2:\sup_{x\in C_i}|w\cdot(x-c_i)|\le 1/8\}.
+\]
+John's theorem gives \(\vol Y_i\asymp 1/u\).
+Put \(q(x)=w\cdot(x-c_i)\). Interpolating from a point of minimum
+\(\ell_i\) to an outside point at level \(\ell_i=1\) shows
+\(|q(x)|\le(2\ell_i(x)-1)/8\) when \(\ell_i(x)>1\).
+For \(y\in Y_i\) the gap is
+\(\big((\ell_i-q)(x)-\min_K(\ell_i-q)\big)/2\).
+It is at most one on \(C_i\), and its sublevel set at height
+three lies in the cap \(\ell_i\le10\).
+Indeed the minimum of \(\ell_i-q\) lies between \(-1/8\) and
+\(1/8\), and outside \(C_i\) the lower bound is
+\(3\ell_i/4+1/8\). Thus that sublevel set has volume \(O(u)\);
+a cap of width multiplied by ten has volume at most \(10^d\)
+times the original by shrinking about its tip.
+All caps with the same \(y\in Y_i\) lie in this sublevel set and
+have disjoint cores, so the \(Y_i\)'s have bounded overlap.
+Apply the transpose of the support-gap operator to
+\(u\sum_i |a_i|\ind_{Y_i}\), whose squared norm is
+\(O(u\sum_i|a_i|^2)\). On \(W_s\cap C_i\) the input indexed by
+\(i\) contributes at least a fixed multiple of \(|a_i|\), and
+\(v(x)\le s\lesssim(s/u)\vol(E_y)\). The shallow-point operator
+estimate now proves \eqref{eq:caps}.
+\end{proof}
+
+
+\section{Cap covers and the covariance upper bound}
+
+For \(u\) below a dimensional constant, the economic cap-covering
+theorem \cite[Theorem 3.2 and (3.3)]{BR} supplies \(N(u)\asymp w(u)/u\)
+caps \(B_i\), each of volume comparable to \(u\), with pairwise
+disjoint cores of comparable volume. Each cap of volume at most
+\(u\) is contained in some \(B_i\). More precisely, choose a maximal
+packing of half-size Macbeath regions centered at points \(z_i\)
+with \(v(z_i)=u\). The cover uses fixed width enlargements of the
+minimum caps of \(z_i\), and the cores are the intersections of
+the half-size regions with those minimum caps. Here
+\[
+ M(x,\lambda)=x+\lambda\big((K-x)\cap(x-K)\big).
+\]
+The core contains only points of depth at least \(c u\). Indeed,
+it lies in \(M(z_i,1/2)\) and each such point is the center of a
+translate of half of the symmetric body defining \(M(z_i,1)\).
+That body has volume \(\gtrsim u\) by the core lower bound.
+Also \(\vol M(x,1)\asymp v(x)\) for small positive \(v(x)\):
+the upper bound follows by cutting the symmetric body in half,
+and the lower bound by extending \(x\) to a maximal packing at
+its level and applying the same core bound.
+
+We record two consequences used below. First,
+\(w(Au)\lesssim A^d w(u)\) for \(A\ge1\) and \(u\) small.
+A cap of volume between \(u\) and \(Au\) has width within
+\(O_d(A)\) of its parallel truncation to volume \(u\).
+To see this, let \(S\) be the area of the section at the smaller
+width \(h\) and let \(H\ge2h\) be the larger width. The larger
+cap contains the cone from that section towards a point at depth
+\(H\), of volume \(S(H-h)/d\).
+The smaller cap has volume at most \(2^{d-1}hS\), by comparison
+of its parallel sections with the section at depth \(h\) using
+the same point at depth \(H\).
+Its enlargement is therefore contained in an \(O_d(A)\)-width
+enlargement of a cover cap: use the affine height function of
+a \(B_i\) containing the smaller cap and the homothety toward
+the tip of the larger cap. The resulting enlarged cover proves
+the doubling bound by volume. The wet-part estimates
+\cite[Corollary 11.4]{B} in particular give
+\(m\gtrsim (\log n)^{d-1}\) and \(w(u)\lesssim u^{1/d}\).
+
+Second, two cover caps at scale \(u\) sharing a point \(x\) of
+depth at least \(s>0\) are each contained in an
+\(O_d(1+u/s)\)-width enlargement of the other. Their double-width
+enlargements contain \(M(x,1)\) by symmetry about \(x\). In
+coordinates normalizing this symmetric body by John's theorem,
+the enlargements contain the unit ball and have volume
+\(O_d(1+u/s)\). A cone based on a disk in the unit ball bounds
+their outer radii by \(O_d(1+u/s)\). On the unit ball each
+enlargement's height function lies in \([0,2]\), so it is bounded
+by \(O_d(1+u/s)\) on that larger ball. Counting disjoint cores in
+the resulting enlargement shows that each cap has
+\(O_d((1+u/s)^d)\) neighbors sharing a point of depth at least \(s\).
+The argument works also between scales if the maximum scale is
+used for the enlargement and the smaller core volume for packing.
+
+Now take a John center of \(K\) as the origin. The event that
+\(0\in\operatorname{int}P\) fails with probability \(O(e^{-cn})\):
+one can prescribe points in suitably small balls about the
+vertices of a fixed simplex in a John ellipsoid, with the
+balls themselves of dimensional lower-bounded volume.
+On the event in question \(P^\circ\) is simple.
+Choose a fixed generic linear functional on the polar. Allocate
+a face of \(P\) to the vertex of its dual face maximizing the
+functional. A maximizer is almost surely unique, by choosing the
+functional independently and applying Fubini. A polar vertex
+comes from exactly \(d\) sample constraints. Its tangent cone
+and the tangent cone of every dual face incident there are
+determined by subsets of these constraints. Local maximality
+on a polytope is global, so the choice is decided by testing the
+edge directions of that tangent cone. The contribution of a
+facet to each count is a bounded function of its \(d\) points
+alone. This represents a count as a sum over \(d\)-tuples with
+empty outer cap, oriented to exclude the origin. Define this
+same sum on exceptional configurations. Its difference from the
+actual count is exponentially small in every fixed \(L^p\), by
+the polynomial bound in the total number of points.
+
+Group the contributing caps by volume into the first band
+\(V\le t\) and successive bands \(u/2<V\le u\) for \(u=2^jt\).
+In a band use the first cover cap \(B_i\) containing the entire
+contributing cap. This assignment is a function of the \(d\)-tuple
+alone and makes each local sum \(Y_{i,u}\) a function of the
+points in \(B_i\). Contributions above the cap-covering cutoff
+are exponentially small in each fixed \(L^p\), by conditioning on
+the defining \(d\) points and requiring an empty cap. For \(L=nu\),
+the add-one difference on a Poisson process or on \(n-1\) points
+satisfies
+\[
+ \|D_xY_{i,u}\|_2\le C(1+L)^Ce^{-cL}\ind_{B_i}(x).
+ \tag{4}\label{eq:add}
+\]
+Indeed, a change either adds a tuple containing \(x\) or destroys
+a previous empty cap containing \(x\). The number of affected
+tuples is bounded by a fixed power of \(1+N(B_i)\).
+For \(j\ge1\), condition on the \(d-1\) new tuple points or the
+\(d\) old tuple points and use emptiness of a cap of volume
+at least \(u/2\); the union bound costs only a polynomial in \(L\).
+The point-count moments and Cauchy--Schwarz give
+\eqref{eq:add}; the first band costs a constant only.
+The same integrations can be made using the Poisson factorial
+moment formula.
+
+Poisson Poincar\'e, or Efron--Stein with replacement split into
+two independent additions to the same \(n-1\) points, bounds
+variance by \(C n\int\|D_xY\|_2^2\,dx\).
+Apply \eqref{eq:add}, add within a band by Minkowski, and then
+apply Lemma~\ref{caps}. The resulting bound on the band's
+variance is
+\[
+ C(1+L)^Ce^{-cL} n w(u)\le C(1+L)^{C+d}e^{-cL} m.
+\]
+Adding the centered bands in \(L^2\) proves the upper covariance
+bound for \(X\). The argument also applies to any fixed unit
+linear direction in its coordinate space.
+
+\section{Gaussian approximation at small frequencies}
+Truncate the sum at \(nu\le T\) and suppress all points of
+\(W_{\epsilon t}\), writing \(X'\) for the resulting vector.
+Using \eqref{eq:add} and \eqref{eq:caps} as in the upper bound gives
+\[
+ \|\overline X-\overline{X'}\|_2
+ \le C\sqrt m\big(e^{-cT}+T^C\epsilon^c\big)+Ce^{-cn},
+ \tag{5}\label{eq:trunc}
+\]
+where bars denote centering in the corresponding model.
+For clarity, an added point in the deleted region is handled by
+the restriction in \eqref{eq:caps}, using Minkowski and the original
+add-one bound. If the added point is not deleted, the two local
+differences can disagree only if the original configuration in
+the same cap contains a deleted point. The probability of this
+event is \(O(L\epsilon^\beta)\) by \eqref{eq:caps} for a single
+cap. Point-count moments then bound the \(L^2\) norm of the
+difference by \(CT^C\epsilon^{\beta/4}\ind_{B_i}\).
+Poincar\'e or Efron--Stein gives \eqref{eq:trunc}.
+
+In the Poisson model, the truncated sums have a dependency
+graph joining caps that meet at depth above \(\epsilon t\).
+The packing bounds give at most \(CmT^C\) nodes and maximum
+degree at most \(C(T/\epsilon)^C\). All fixed moments of each
+unscaled node variable are at most a polynomial in \(T\).
+Set \(T=C_0\log m\) and \(\epsilon=m^{-\lambda}\), where
+\(\lambda>0\) is sufficiently small. For any unit direction,
+write the centered projected sum divided by \(\sqrt m\) as
+\(S=\sum_i\xi_i\) and let \(R_i\) be its closed-neighborhood
+sum. The variable \(\xi_i\) is independent of \(S-R_i\).
+Expand \(e^{ibS}-e^{ib(S-R_i)}\) to linear order in \(R_i\),
+with remainder bounded by \(b^2 R_i^2/2\).
+In the linear term replace
+\(\E(\xi_iR_i e^{ibS})\) by \(\E(\xi_iR_i)\E e^{ibS}\)
+using independence of \(\xi_i R_i\) and the sum outside its
+distance-two neighborhood. The replacement costs at most
+\(|b|\) times a sum of third moments of nearby terms.
+If \(\phi(b)=\E e^{ibS}\), the resulting bound is
+\[
+ |\phi'(b)+b\,\Var(S)\phi(b)|
+ \le Cb^2 m^{-1/2}(T/\epsilon)^C.
+\]
+An integrating factor yields a Gaussian approximation with
+error \(C|b|^3 m^{-1/2}(T/\epsilon)^C\).
+The fourth moment of \(S\) is bounded: singleton indices vanish,
+pair components contribute at most three times the squared
+variance up to the connected terms, and the connected
+quadruples contribute \(O(m^{-1}(T/\epsilon)^C)\).
+Choose \(\lambda\) small enough for both resulting powers.
+
+For fixed size, the same local calculation is restricted to
+a deterministic region of volume \(p\lesssim w(CT/n)\) and thus
+\(p\lesssim(T/n)^{1/d}\). Conditioning the Poisson sample to
+have total count \(n\) changes the region's law by a weight
+depending only on its count \(k\):
+\[
+ R(k)=
+ \frac{\PP\{\operatorname{Pois}(n(1-p))=n-k\}}
+      {\PP\{\operatorname{Pois}(n)=n\}} .
+\]
+Stirling's formula and the largest mass of a Poisson variable
+give \(\sup R(k)\le1+C(p+n^{-1})\). Also \(\E R=1\), so
+\(\E(R-1)^2\le C(p+n^{-1})\).
+The bounded fourth moment transfers the mean, covariance, and
+characteristic function of the scaled truncated sum with
+errors bounded by a fixed positive power of \(m^{-1}\), using
+\(m\le n\). Coupling each model to its own truncated sum via
+\eqref{eq:trunc} and using the already established variance
+upper bound yields, for some \(\gamma>0\), in either model,
+\[
+ \left|\E \exp(i b\cdot\overline X/\sqrt m)
+       -\exp(-b^\top\Sigma b/(2m))\right|
+ \le C m^{-\gamma}(1+\|b\|^3).
+ \tag{6}\label{eq:low}
+\]
+Here the difference of Gaussian terms at the two scaled
+covariances is bounded by a constant times
+\(\|b\|^2\) times their operator-norm distance.
+
+
+\section{Independent local changes and the full lattice}
+Take a cap \(G\) of volume comparable to \(t\), and apply an
+affine map sending its John ellipsoid to the unit ball.
+Let \(z\) be its height, normalized to zero at the tip and one
+at the cut plane. The ball center has height a dimensional
+positive distance below the cut plane. A point \(p\in K\setminus G\)
+has norm \(O_d(1+z(p))\) in the normalized coordinates: take a
+segment to a cap tip and use its intersection with the cut plane
+to estimate the deviation from that tip.
+Put a small regular \((d-1)\)-simplex \(B\) horizontally about
+the ball center. Place a point \(a\) slightly towards the tip
+above its center on the outer side of \(B\). For each exterior
+\(p\) the segment from \(a\) to \(p\) crosses the relative
+interior of \(B\), because the angle of the segment to the
+height direction is bounded and \(a\) is sufficiently close to
+the plane of \(B\). This remains true uniformly under
+sufficiently small perturbations of the bottom vertices and the
+top point: the plane of the perturbed base still separates the
+top ball from \(K\setminus G\) with signed exterior height
+\(\gtrsim_d1+z(p)\) if its tilt is small enough. Use disjoint
+small balls about the \(d\) bottom vertices and one about the
+top point. Every one lies at depth \(\gtrsim t\) because its
+position is uniformly inside the John ball in the normalized
+coordinates.
+
+Call \(G\) successful if there is exactly one point in each
+bottom ball, two in the top ball, and no other point in \(G\).
+Assuming there is a point outside \(G\), the full hull is
+obtained by attaching the simplex-based hull of the two top
+points and the bottom vertices along \(B\) to the hull of the
+bottom and exterior points. All segments between the top hull
+and the exterior hull cross through \(B\), so the union of the
+two local hulls is convex. All changes are those of the top hull
+relative to the simplex with one top point. Label the two top
+points \(a,b\) randomly. One can arrange that, in the barycentric
+coordinates of \(b\) relative to \([B,a]\), the coefficient of
+\(a\) is positive and exactly \(j\) of the bottom coefficients
+are negative, for each \(j=0,\ldots,r\). Indeed choose \(a\)
+near the center of the top ball, give the bottom vertices small
+stipulated coefficients of the required signs, and give \(a\)
+the remaining coefficient. The choices are open and have
+probability bounded below uniformly over all permitted bottom
+points.
+
+The case \(j=0\) does not change any faces. Otherwise the visible
+facets of \([B,a]\) are precisely those omitting one of the
+\(j\) negative vertices. All lost faces contain every positive
+vertex, hence have more than \(r\) vertices. A new face with
+\(k\le r\) vertices consists of \(b\) and a \((k-1)\)-set of old
+vertices which misses at least one negative vertex: this is
+the condition that the set lie in a visible facet. It also lies
+in an invisible facet, since it has too few vertices to contain
+all positive vertices. Thus its old face is on the horizon
+and is joined to \(b\). The resulting increments are
+\[
+ (v_j)_k=\binom{d+1}{k-1}-\binom{d+1-j}{k-1-j},\qquad
+ (v_j-v_{j-1})_k=\binom{d+1-j}{k-j},
+ \quad k=1,\ldots,r .
+\]
+Binomial coefficients with negative bottom index are zero.
+The consecutive differences form a unit triangular integral
+matrix, so \(v_1,\ldots,v_r\) form a basis of \(\Z^r\).
+In particular the lattice change \(\zeta\), when the top
+positions of a success are unrevealed, obeys
+\[
+ \Cov\zeta\succeq cI,\qquad
+ |\E e^{i\xi\cdot\zeta}|\le e^{-c\|\xi\|^2},\
+ \xi\in[-\pi,\pi]^r .
+ \tag{7}\label{eq:gadget}
+\]
+For the first conclusion use the positive mass at \(0,v_1,\ldots,v_r\)
+and the variance identity with two independent copies. For
+the second, that identity for the phases bounds
+\(1-|\phi(\xi)|^2\) below by a constant times
+\(\sum_j |1-e^{i\xi\cdot v_j}|^2\).
+The matrix is unimodular, so this expression vanishes on the
+torus only at zero and is quadratically bounded below near
+zero by an invertible linear change of coordinates. Compactness
+treats the rest of the displayed cube.
+
+Use the cover caps at scale \(t\). Their deep-intersection
+graph has bounded degree, so select \(\gtrsim m\) independent
+caps. No top ball of one candidate meets any other cap selected.
+Reveal all positions except those in the selected top balls;
+reveal their counts, success status, and also reveal the
+positions in unsuccessful balls. Successful top positions
+are conditionally independent, in both point-process models.
+With probability \(1-O(e^{-cn})\) there is a sample point in a
+fixed deep internal ball; impose this event using only revealed
+points. Such an interior ball is outside all the scale-\(t\)
+caps and ensures the requisite exterior point for every success.
+Local changes add because each selected top ball lies outside
+the other selected caps. Each success has probability
+\(\gtrsim1\) by the multinomial or Poisson formula. The expected
+number of successes on the interior-point event is thus
+\(\gtrsim m\), and total covariance with \eqref{eq:gadget}
+proves the covariance lower bound. Ordinary Gaussian convergence
+already follows from \eqref{eq:low}; we next need a much stronger
+probability bound for finding sufficiently many successes.
+
+\section{Caps avoiding a small set of points}
+Fix a sufficiently small constant \(a_0>0\) so that every core
+of the original scale-\(t\) cover has depth above \(a_0t\).
+Construct a family \(\mathcal G\) of \(O(m)\) caps of volume
+comparable to \(t\) such that every cap of volume \(a_0 t\)
+contains a member of \(\mathcal G\).
+Use the cover at scale \(a_0t\). In each cover cap consider the
+normalized affine height functions of all contained caps of
+volume \(a_0t\). The coefficients are uniformly bounded in
+John coordinates for the cover cap: a height function
+between zero and one on a subset of volume bounded below
+must have bounded gradient (use a slab estimate in the
+bounded John coordinates), and then bounded constant term.
+Take a finite \(1/4\)-net with centers in this family in the
+supremum norm on the cover cap. Cut each representative height
+at \(1/2\); its half-width cap has comparable volume, lies
+in its parent, and lies inside each target it represents.
+The net cardinality for a parent is bounded in dimension.
+Apply the preceding gadget construction to each member of
+\(\mathcal G\), and choose as its representative the center of
+its normalized John ball. These representatives have depth
+\(\gtrsim t\). Cap multiplicities of repeated construction
+members are counted by labels. For every subfamily
+\(\mathcal H\subset\mathcal G\),
+\[
+ \int_K \left(\sum_{G\in\mathcal H}\ind_G\right)^2
+ \lesssim t|\mathcal H|.
+ \tag{8}\label{eq:readk}
+\]
+This follows by assigning each child to the parent cover cap
+and using Lemma~\ref{caps} with at most a bounded number of
+children per parent. In the same way, with integration restricted
+to \(W_s\), the bound gains \((s/t)^\beta\) when \(s<t\).
+The deep-intersection graph has bounded degree, and any cap of
+volume \(O(t)\) contains only \(O(1)\) representatives. The
+second assertion follows from the common deep-point expansion
+bound for that cap and each parent, and packing of parent cores.
+
+\begin{lemma}\label{avoid}
+Fix \(A>0\). If \(Q\) has \(s\le (1+\log m)^2\) points of
+depth at least \(tm^{-A}\), then at least
+\(c_{A,d}m/(1+\log m)^{C_d}\) members of \(\mathcal G\) avoid \(Q\).
+\end{lemma}
+\begin{proof}
+Write \(h\) for the number of avoiding members. Let \(R\) be
+the convex hull of \(Q\) and the representatives of those
+members. Every cap of volume \(a_0t\) contains either a point
+of \(Q\) or one of these representatives, so
+\(\{v>a_0t\}\subset R\) by separation. An exterior cap of any
+facet of \(R\) has volume at most \(a_0t\): otherwise it could be
+slightly reduced to obtain a cap of volume \(a_0t\) disjoint
+from \(R\). In particular \(R\) has full dimension.
+
+A representative at a facet of \(R\) specifies only a bounded
+number of possibilities for the other representatives at that
+facet. The exterior cap of the facet lies in a cover cap at
+scale \(a_0t\), and only a bounded number of such cover caps
+contain the specified deep representative. Each contains a
+bounded number of representatives. Triangulate the boundary
+of \(R\) with its own vertices (for example by a pulling
+triangulation) and cone the simplices to an interior point.
+Every boundary simplex using a representative can be counted
+by specifying one such label and choosing the remaining
+vertices from a bounded set of representatives and \(Q\).
+Counting separately simplices using only \(Q\) gives
+\(O_d((h+1)(s+1)^d)\) simplices in the coned triangulation.
+
+An original scale-\(t\) cover cap avoiding \(Q\) contains an
+avoiding member of \(\mathcal G\) and so its deep
+representative. Each representative lies in a bounded number
+of original cover caps, giving \(O(h)\) such original caps.
+For each \(q\in Q\), the original caps containing \(q\) all lie
+inside a single box of volume \(O_d(t m^{A(d-1)})\).
+To see this normalize \(M(q,1)\), as in the packing argument.
+Its volume in the original coordinates is comparable to
+\(v(q)\); the normalized radius occupied by the enlarged caps
+is \(O_d(t/v(q))\) when there is an original cap through \(q\).
+
+Clip each simplex of \(R\) by this box and triangulate the
+intersection into \(O_d(1)\) simplices, possible because it has
+a bounded number of facets. For a simplex of volume \(V\),
+the points with depth at most \(O(t)\) within that simplex
+have volume
+\[
+ O_d\bigl(t(1+\log_+(V/t))^{d-1}\bigr).
+\]
+Indeed, drop a largest barycentric coordinate and vary the
+remaining \(d\) coordinates in symmetric intervals of radii
+their values divided by \(2d\). This box stays in the simplex,
+and every halfspace through the point meets at least half of
+the box. The corresponding depth lower bound is
+\(c_d V\) times the product of the \(d\) retained coordinates.
+On \([0,1]^d\) the measure where the product is at most \(b\)
+is \(O_d(b(1+|\log b|)^{d-1})\) for \(0<b\le1\), by using
+negative logarithms and the gamma tail.
+The disjoint cores of original caps containing \(q\) lie in
+\(R\) and inside the box, and their points have depth at most
+\(t\) in \(K\), hence in any of the clipped simplices containing
+them. Since \(V/t\lesssim m^{A(d-1)}\), the shallow-volume bound
+and the core lower volume show
+\[
+ m\lesssim h+C_{A,d}\,s(h+1)(s+1)^d(1+\log m)^{d-1}.
+\]
+This implies the asserted bound as \(m\to\infty\).
+\end{proof}
+
+
+\section{Fourier decay and inversion}
+Let \(M(x)=\sum_{G\in\mathcal G}\ind_G(x)\) and first reveal
+the points in the deterministic set \(A_m=\{M\ge m^{3/4}\}\).
+There are no gadget balls in this set for all large \(m\), since
+the balls are deep and deep overlap is bounded. Equation
+\eqref{eq:readk} gives \(n\vol(A_m)\lesssim m^{-1/2}\).
+Write \(Q\) for its points. For any \(B_0>0\), with failure
+probability \(O_{B_0}(m^{-B_0})\) we have
+\[
+ |Q|\le(1+\log m)^2,\qquad v(q)\ge t m^{-A}\quad(q\in Q),
+\]
+where \(A=A(B_0,d)\). For the size bound use factorial moments
+of the point count; for depth use the overlap estimate
+\eqref{eq:readk} restricted to \(W_{tm^{-A}}\), which gives
+\(n\vol(A_m\cap W_{tm^{-A}})\lesssim m^{-1/2-A\beta}\).
+
+From the surviving caps of Lemma~\ref{avoid}, use a fixed
+rule to select an independent set in the deep-intersection
+graph, with \(b\gtrsim m/(1+\log m)^{C_d}\) labels.
+In the Poisson model, conditional on the revealed positions,
+each selected cap has success probability at least \(p_d>0\).
+Indeed it contains no revealed points, no gadget ball was
+affected by revelation, and the required emptiness is on a
+set of volume \(O(t)\).
+Partition the complement of \(A_m\) according to membership in
+the selected caps. Poisson configurations in these cells are
+independent, and each cell affects at most
+\(k=\lceil m^{3/4}\rceil\) success indicators \(J_i\).
+Iterated H\"older on the independent inputs gives
+\[
+ \E \exp\Big(-k^{-1}\sum_i J_i\Big)
+ \le\prod_i(\E e^{-J_i})^{1/k}
+ \le \exp(-(1-e^{-1})p_d b/k).
+\]
+At each input at most \(k\) factors depend on it, so
+H\"older with exponent \(k\) applies, with a factor one for
+unused exponents. Markov's inequality bounds the probability of
+fewer than \(p_db/2\) successes by \(e^{-c b/k}\).
+Failure of this selection-and-success event is measurable
+from the union of the scale-\(O(t)\) caps, a deterministic
+region of volume \(O(w(Ct))\). The same Poisson-to-binomial
+weight used above, now merely with bounded supremum,
+transfers the \(O_{B_0}(m^{-B_0})\) failure bound. The
+additional requirement of an exterior point in the fixed
+deep internal ball has exponentially small failure in either
+model and can be imposed separately.
+
+Next reveal all but the successful top positions, as before.
+The selection and success count are determined by the revealed
+positions and the top counts, since no top ball meets another
+selected cap or \(A_m\). The conditional independent changes
+give, for each \(B_0\),
+\[
+ \left|\E e^{i\xi\cdot X}\right|
+ \le C_{B_0}m^{-B_0}
+      +\exp\!\left(
+       -\frac{c_{B_0}m}{(1+\log m)^{C_d}}\|\xi\|^2\right),
+ \qquad \xi\in[-\pi,\pi]^r .
+ \tag{9}\label{eq:high}
+\]
+Use lattice inversion and the change of variables
+\(b=\sqrt m\,\xi\). On \(\|b\|\le m^\alpha\) apply
+\eqref{eq:low}; the integrated error is
+\(O(m^{-\gamma+\alpha(r+3)})\) for \(\alpha>0\) sufficiently
+small. Off this range \eqref{eq:high} is negligible after
+integration, by choosing \(B_0>r+2\), and the Gaussian integral
+is negligible by the covariance lower bound. This yields
+\eqref{eq:lclt} independently of the value of the target
+lattice point.
+
+The same proof gives local limits for full-rank integral
+linear images of \(X\) on their image lattices. In lattice
+coordinates the map \(A:\Z^r\to\Z^\ell\) is surjective.
+Its transpose embeds the dual torus and has distance from the
+origin at least a fixed multiple of the original torus
+distance. Apply \eqref{eq:high} to this transpose, with
+\eqref{eq:low} for the image covariance. The constant
+depends on the fixed map. An affine translation of the
+coordinates just translates the point probabilities.
+
+\section{Conditioning at both ends of the face vector}
+Dehn--Sommerville gives
+\[
+ F_*=\begin{cases}
+ 2(1+h_1+\cdots+h_{r-1})+h_r, & d=2r,\\
+ 1+h_1+\cdots+h_{r-1}+h_r,   & d=2r+1 .
+ \end{cases}
+\]
+The second case shows the required parity in odd dimension.
+In either case the coefficient of \(f_{r-1}\) is one and all
+other coefficients are integral. Hence the transformation
+\(X\mapsto(D,Y)\) is an integral affine isomorphism.
+In dimension four \(f_1=f_0+f_3\); in dimension five
+\(f_1=3f_0+f_4/2-6\). In those dimensions fixing both ends
+therefore leaves no free coordinate. For \(d\ge6\) the
+remaining \(r-2\) coordinates are precisely \(Y\).
+The joint local limit and the image local limit for \(D\)
+can be divided in the stated central range: the Gaussian
+density of \(D\) there is bounded below by a constant
+depending only on \(d,L\), so the denominator is positive
+for large \(n\). Gaussian block factorization gives
+\eqref{eq:cond}; the Schur complement is comparable to \(mI\)
+by the joint covariance bounds. This proves
+Theorem~\ref{conditional}. In particular a central choice of
+\(D\) and a central choice of \(Y\) about its regression mean
+occur jointly for all large \(n\). The affine change of
+coordinates and covariance bounds also show that the covariance
+of the full \(f\)-vector has rank exactly \(r\) under the
+full-dimensional convention.
+
+\begin{thebibliography}{9}
+\bibitem{BR}
+I. B\'ar\'any and M. Reitzner,
+\emph{On the variance of random polytopes},
+Adv. Math. \textbf{225} (2010), 1986--2001.
+\href{https://www.renyi.hu/~barany/cikkek/var-aim.pdf}{Author version}.
+
+\bibitem{B}
+I. B\'ar\'any,
+\emph{Random points and lattice points in convex bodies},
+Bull. Amer. Math. Soc. \textbf{45} (2008), 339--365.
+\href{https://www.renyi.hu/~barany/cikkek/lect.pdf}{Author version}.
+
+\bibitem{Pardon}
+J. Pardon, \emph{Central limit theorems for random polygons in an
+arbitrary convex set}, Ann. Probab. \textbf{39} (2011), 881--903.
+\href{https://arxiv.org/abs/1003.4209}{arXiv:1003.4209}.
+
+\bibitem{Rangineeni}
+S. S. Rangineeni, \emph{A uniform central limit theorem for the
+volume of random polytopes in arbitrary convex bodies}, Zenodo,
+2026, \href{https://zenodo.org/records/25731404}{version 1},
+\href{https://zenodo.org/records/25750064}{version 2}.
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

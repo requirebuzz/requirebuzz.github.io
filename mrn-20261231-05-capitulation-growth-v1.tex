@@ -1,0 +1,112 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\setlength{\textwidth}{6.25in}\setlength{\oddsidemargin}{.125in}
+\setlength{\textheight}{8.75in}\setlength{\topmargin}{-.3in}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\RHom}{\mathbf R\!\operatorname{Hom}}
+\newcommand{\Lt}{\otimes^{\mathbf L}}
+\begin{document}
+\title{Growth of fixed-exponent capitulation kernels}
+\date{}
+\maketitle
+\begin{abstract}
+For an Iwasawa module with finite coinvariants and trace transition maps, the size of each fixed-exponent slice of the capitulation kernel has a positive leading term. Its growth exponent is precisely the dimension of the nonfree locus of a transpose module on the special fiber. The proof uses the group-power endomorphism in mixed characteristic.
+\end{abstract}
+\section{Statement and the transpose}
+Fix a prime $p$, let $\Gamma=\ZZ_p^d$ with $d\ge 1$, and put $\Lambda=\ZZ_p[[\Gamma]]$. For each open subgroup $U$ write $I_U=(u-1:u\in U)$ and $M_U=M/I_UM$. Let $M$ be a finitely generated $\Lambda$-module with every $M_U$ finite; use group-ring traces for the maps from $M_U$ to $M_V$, $V\subset U$. Let $C_U$ be the kernel of the map to their direct limit. Arithmetic applications require this exact coinvariant and trace description.
+
+\begin{theorem}
+Suppose $\operatorname{pd}_{\Lambda}M\ge2$. Let $t$ be the dimension of the locus of primes $P$ containing $p$ with $\operatorname{pd}_{\Lambda_P}M_P\ge2$. Then $0\le t\le d-1$ and, for every fixed $s\ge1$,
+\[
+ \log_p|C_{p^n\Gamma}[p^s]|=e_s p^{tn}+O_s(p^{(t-1)n}),
+ \qquad 0<e_1\le e_s\le s e_1.
+\]
+For $t=0$ the left hand side is eventually constant. There is no assertion of uniformity as $s$ varies with $n$.
+\end{theorem}
+
+Write $F_\bullet$ for a finite free resolution of $M$, with differential $d_i:F_i\to F_{i-1}$; use $\ast$ for $\Lambda$-linear duality. Set $B=\operatorname{coker}(d_1^\ast)$ and $Q=\operatorname{im}(d_2^\ast)$. We recall why $C_U^\vee=(Q_U)_{\mathrm{tors}}$, where the dual uses $\mathbb Q_p/\ZZ_p$. The coefficient-of-identity pairing on $\Lambda/I_U$ identifies the transpose with the adjoint and the trace with the adjoint of quotient. Smith normal form identifies the dual of $M_U$ with $(B_U)_{\mathrm{tors}}$, compatibly with these transitions: one pairs a representative $x$ with $y$ by solving $d_1 z=x$ rationally and taking the coefficient of the identity in $z^{\mathsf t}y$ modulo $\ZZ_p$. Thus the annihilator of $C_U$ is the image of $\varprojlim_V(B_V)_{\mathrm{tors}}$ there. By compactness $B=\varprojlim B_V$; rational character decomposition identifies the indicated sublimit with the common kernel of evaluations at finite-order characters. That common kernel is $\ker(B\to Q)$: at each finite-order character the resolution splits after localizing over $\Lambda[1/p]$, since the localized module is zero by Nakayama and finiteness of the appropriate $M_V$. Conversely an element in the common kernel maps to an element of the free module $F_2^\ast$ vanishing at every finite-order character, hence at every rational finite-group-ring quotient and therefore identically. The kernel of $B_U\to Q_U$ is the image of this sublimit and is torsion. Taking torsion is consequently surjective here. This proves the formula for $C_U^\vee$. The same rational character argument gives $\rk_{\ZZ_p}Q_U=[\Gamma:U]\rk_\Lambda Q$.
+
+The module $Q$ is $p$-torsion-free. Put $S=\Lambda/p$, $Z=Q/pQ$, $\rho=\rk_\Lambda Q=\rk_S Z$. For a prime $P$ containing $p$, $Q_P$ is free if and only if the corresponding $Z_P$ is free over $S_P$: lift a basis and apply Nakayama to the relation module, using $p$-torsion-freeness. Moreover $Q_P$ is free if and only if $\operatorname{pd}M_P\le1$. Indeed a localized resolution splits into its minimal resolution and contractible two-term complexes. The latter change the image of the second dual differential only by free summands. In the minimal resolution a nonzero free such image would split off from $F_1^\ast$ as its quotient. Dualizing would put a nonzero free direct summand of $F_1$ inside $\ker d_1=\operatorname{im}d_2$, contrary to minimality. Thus $t$ is the dimension of the nonfree locus of $Z$; it is nonempty by considering the maximal ideal, and proper by generic freeness.
+
+\section{A length estimate in mixed characteristic}
+Choose topological generators $\gamma_i$ of $\Gamma$. Put $q=p^n$ and $R_n=\Lambda/(\gamma_1^q-1,\ldots,\gamma_d^q-1)$.
+
+\begin{lemma}
+If a perfect $\Lambda$-complex $D$ has cohomology killed by a fixed power of $p$, with support of dimension at most $t$, then for each $i$ there is a $b_i\ge0$ with
+\[
+ \len_{\ZZ_p} H^i(D\Lt_\Lambda R_n)=b_i p^{tn}+O(p^{(t-1)n}).
+\]
+If $t=0$, these lengths are eventually constant.
+\end{lemma}
+\begin{proof}
+First, for support dimension at most $u$ we have the rough bound $O(p^{un})$. Using truncation triangles and a filtration by powers of $p$, it suffices to consider one finite $S$-module tensored with the Koszul complex on $T_1^q,\ldots,T_d^q$, $T_i=\gamma_i-1$. A prime filtration reduces this bound to domains $A=S/P$ of dimension at most $u$. For dimension zero all lengths are bounded. In dimension $v>0$, the finite restriction of scalars $F_*A$ along Frobenius has rank $p^v$: pass to fraction fields using a finite Noether normalization over $\FF_p[[x_1,\ldots,x_v]]$, whose fraction field has $p$-degree $p^v$. Inject $A^{p^v}$ generically isomorphically into $F_*A$. The cokernel has support of dimension at most $v-1$. Since applying the Koszul complex to $F_*A$ raises the powers by a further factor $p$, and $F_*$ preserves lengths at the closed point, the long exact sequence gives
+\[
+ |b(n+1)-p^v b(n)|=O(p^{(v-1)n})
+\]
+for each Koszul cohomology length $b(n)$. Summing the normalized recurrence proves the rough bound by induction on $v$.
+
+Let $\varphi$ be the finite free endomorphism $\gamma\mapsto\gamma^p$, and let $\varphi_*$ denote restriction. We prove at a dimension-$t$ generic support prime $P$, for large fixed $a$, the local isomorphism
+\begin{equation}
+ (\varphi_*^{a+1}D)_P\simeq
+ \big((\varphi_*^a D)_P\big)^{\oplus p^t}.                 \tag{1}
+\end{equation}
+As $p\in P$, Frobenius modulo $p$ shows that $P$ is its own inverse image and is the unique prime over itself. Thus localization and then completion commute with this finite restriction (the extended and original maximal-ideal filtrations are cofinal). The completed local ring is $A=C[[z_1,\ldots,z_{d-t}]]$, with $C$ a complete Cohen discrete valuation ring of uniformizer $p$ and residue field $k=\operatorname{Frac}(\Lambda/P)$. Indeed $p$ is part of a regular system of parameters because $\Lambda_P/p$ is regular. Let $\pi:A\to C$ be evaluation at $z=0$, and $\iota:C\to A$ inclusion.
+
+For any fixed $N$, uniformly in $x\in A$, large $a$ gives
+\begin{equation}
+ \varphi^a(x)\equiv\iota\pi\varphi^a(x)\pmod{\mathfrak m_A^N}. \tag{2}
+\end{equation}
+To see this, write $\varphi^a(x)=\sum_{j=0}^a p^j b_j^{p^{a-j}}$ by induction starting at $a=0$. Applying $\varphi$ once and replacing $\varphi(b_j)$ by $b_j^p$ creates errors divisible by $p^{a+1}$ after including $p^j$, since a $p$-th power improves each congruence modulo $p^m$, $m\ge1$, by one step. Absorb this error as the last coefficient. Terms with $j\ge N$ can be discarded; in the others replace $b_j$ by $\iota\pi(b_j)$, since each $p$-th power likewise improves congruences modulo positive powers of $\mathfrak m_A$. This proves (2). Write $\theta_a=\pi\varphi^a$, $\sigma=\pi\varphi\iota$. It follows that $\theta_{a+1}\equiv\sigma\theta_a\bmod p^N$. The $C$-module $\sigma_*C$ is free of rank $p^t=[k:k^p]$: lift a basis over $k^p$, then use successive $p$-adic approximation for spanning and reduction of a relation at its smallest $p$-valuation for independence. In particular $\sigma_*(C/p^j)$ is free of this same rank over $C/p^j$.
+
+At $P$ the cohomology of $D_A$ has finite length. Choose $m$ so that $p^m,z_i^m$ act by zero as derived endomorphisms of $D_A$. For this, take a power killing all cohomology; its action lowers the truncation filtration and repeating it as many times as there are nonvanishing degrees makes the action zero. The Koszul complex on $p^m,z_1^m,\ldots,z_{d-t}^m$ is the resolution of their quotient $A/J$. Taking its successive cones shows $D_A$ is a direct summand of $D_A\Lt_A A/J$: each parameter acts by zero on each shift of $D_A$ after the preceding cones have split. Represent this tensor by a complex of free $A/J$-modules. Choose $N$ with $\mathfrak m_A^N\subset J$; after restriction by large $\varphi^a$ the action on this complex factors through $\theta_a$ by (2). A bounded complex of finite $C$-modules splits in the derived category into its cohomology shifts because $C$ is a discrete valuation ring. Its direct summand over $A$ also splits: the connecting maps for the truncation triangles of a summand are summands of those for the whole complex. Thus $\varphi_*^a D_A$ splits. Its original cohomology modules are finite length over $C$, and the new $A$-action is through $\theta_a$ (enlarge $N$ if needed). Passing to $a+1$ changes this to restriction along $\sigma\theta_a$ modulo the annihilating $p$-power. Decomposing these $C$-modules into cyclic modules proves the completed form of (1). An isomorphism descends to the localization: the derived Hom of the perfect complexes is finite and commutes with completion, so approximate the completed isomorphism modulo the maximal ideal. It stays an isomorphism on derived reduction to $k$, hence is an isomorphism by derived Nakayama.
+
+If there are no dimension-$t$ support primes, the rough bound suffices. Otherwise take one $a$ working at all of them. Clear denominators in the localized morphisms (1). Multiply each resulting global morphism by an element outside its own prime and inside all the other dimension-$t$ support primes, using their incomparability. The sum is an isomorphism at each such prime after derived reduction to its residue field, hence locally an isomorphism. Its cone has support dimension at most $t-1$. Finally restriction is exact, preserves $\ZZ_p$-length of finite groups, and sends the Koszul calculation at level $n+a$ to that at level $n$ because $\varphi^a(\gamma_i^{p^n}-1)=\gamma_i^{p^{n+a}}-1$. The rough bound for the cone proves the recurrence with $v=t$ for the lengths in the lemma, now starting at a fixed shifted level. The tail of the normalized recurrence is $O(p^{-n})$. For $t=0$ the cone is zero, and the lengths are eventually constant.
+\end{proof}
+
+\section{The formula and its positivity}
+Put $S_s=\Lambda/p^s$ and $Q_s=Q/p^sQ$. By the transpose and free-rank formulas above,
+\begin{equation}
+ h_{n,s}:=\log_p|C_{p^n\Gamma}[p^s]|
+   =\len_{\ZZ_p}(Q_s/I_{p^n\Gamma}Q_s)-s\rho q^d.       \tag{3}
+\end{equation}
+The reduction of a finite free resolution of $Q$ is a resolution of $Q_s$ over $S_s$, since $p$ acts injectively on $Q$. Define
+\[
+ D_s=\tau_{\ge1}\RHom_{S_s}(Q_s,S_s).
+\]
+This is bounded with finite cohomology, hence perfect over the regular ring $\Lambda$. Its cohomology is supported on the nonfree locus of $Z$, and is killed by $p^s$. The alternating sum of lengths in the resolution reduced modulo $I_{p^n\Gamma}$ is $s\rho q^d$. The ring $R_n/p^s$ is self-injective and its duality preserves lengths: use the coefficient-of-identity pairing on the group ring and the exact duality over $\ZZ/p^s$. Accordingly the difference in (3) is the alternating sum over positive degrees of the dualized resolution:
+\begin{equation}
+ h_{n,s}=\sum_{i\ge1}(-1)^{i-1}
+       \len_{\ZZ_p}H^i(D_s\Lt_\Lambda R_n).               \tag{4}
+\end{equation}
+Here removing the degree-zero cohomology from the dual complex does not affect positive degrees after derived tensoring. Also $S_s\Lt_\Lambda R_n=R_n/p^s$ because $R_n$ is $\ZZ_p$-free; base change in the free resolution therefore gives the asserted dual complex. The lemma proves the expansion.
+
+For positivity, set $s=1$. The difference (3) becomes the difference between the minimal number of generators and rank of $F_*^n Z$ over $S$. Localize at a dimension-$t$ generic point of the nonfree locus. This only decreases the minimal number of generators and preserves rank. In the regular local ring $A=S_P$, let $h=d-t$, $k=\kappa(P)$, and $E^j=\Ext_A^j(Z_P,A)$ for $j\ge1$. These modules have finite length by the choice of $P$. The local difference is the alternating sum of positive Betti numbers. The Betti numbers of $F_*^n Z_P$ are computed by its Koszul complex on a regular system of parameters; after moving restriction outside, this is the Koszul complex on their $q$-th powers for $Z_P$. The quotient by these powers is Artin Gorenstein. Its duality, applied to a free resolution as in (4), identifies each positive Betti number with
+\[
+ \dim_k H^i\big((F_*^n (D_1)_P)\Lt_A k\big).
+\]
+In this notation $(D_1)_P$ is regarded over $S_P$ before restriction. The characteristic-$p$ version of the local splitting argument above applies: after completion, Frobenius to large powers factors modulo any fixed power of the maximal ideal through the coefficient field, and restriction multiplies the dimension of each finite-length layer by $[k:k^{p^n}]=q^t$. Using the same Koszul direct-summand argument, $F_*^n (D_1)_P$ is the derived sum, in each degree $j$, of $q^t\len_A E^j$ copies of $k$. Derived reduction to $k$ and the Koszul resolution of $k$ now yield the local difference exactly as
+\[
+ q^t\sum_{j=1}^h\binom{h-1}{j-1}\len_A E^j
+\]
+for all large $n$. Indeed the coefficient is the alternating sum
+$\sum_{i=1}^j(-1)^{i-1}\binom{h}{j-i}$.
+At least one $E^j$ is nonzero, by the top differential in a minimal free resolution at the nonfree point. The formula proves $e_1>0$, and $h_{n,1}\le h_{n,s}\le s h_{n,1}$ for finite abelian groups proves the other inequalities.
+
+\paragraph{Sharp test family.}
+For $M=\Lambda/(p,\gamma_1-1)$, all coinvariants are finite and every element dies upon taking a trace to the subgroup obtained by deepening all directions once: the sum in the first direction is $p$, hence zero on $M$. The nonfree locus in the statement has dimension $d-1$, and
+$h_{n,s}=p^{(d-1)n}$ for all $s\ge1$; for $d=1$ this equals $1$ at every layer.
+
+\paragraph{Scope.}
+The characteristic-$p$ Koszul estimates are of Hilbert--Kunz type. The assertion here uses bounded $p$-power torsion, the actual mixed-characteristic group-power endomorphism, and the transpose/trace description; it is not an asymptotic for untruncated class numbers. In an arithmetic tower no claim is made without the exact control hypotheses of the theorem.
+
+\bigskip\noindent AI assistance was used.
+\end{document}
+

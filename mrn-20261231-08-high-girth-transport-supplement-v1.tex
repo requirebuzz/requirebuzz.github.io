@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title{Subharmonic comparison and transport stability\\for high-girth regular digraphs}
+\author{requirebuzz}\date{}
+\begin{document}\maketitle
+\begin{abstract}
+The outer-quantile extremizer for a weak spectral limit of high-girth
+regular digraphs also maximizes all continuous subharmonic tests.
+Its squared Wasserstein distance to any competitor is at most the
+competitor's second-moment deficit, with sharp coefficient one.
+At finite colored girth $g$ these potential and transportation
+inequalities hold with additive error $O_d(1/g)$.
+\end{abstract}
+\section{Spectral setup and tree input}
+Let $T$ be the sum of $d\ge2$ permutation matrices, and let $\mu_T$
+count its eigenvalues with algebraic multiplicity divided by the matrix size.
+It is supported on $|z|\le d$. A sequence is asymptotically free
+if each fixed nonidentity reduced word in the permutations has
+proportion of fixed vertices tending to zero. Colored girth at least $g$
+means that no nonidentity freely reduced word of length less than $g$
+fixes a vertex. Let $\nu_d$ be the rotationally invariant probability law
+of radial distribution
+\[
+ F(r)=\frac{(d-1)r^2}{d^2-r^2}\quad(0\le r\le\sqrt d),\qquad
+ R(a)=d\sqrt{\frac a{d-1+a}}\quad(0\le a\le1),
+\]
+extended by $F(r)=1$ for $r\ge\sqrt d$. For $0\le\beta\le1$ set
+\[
+ \nu_\beta=(1-\beta)\delta_0+
+            {\bf1}_{\{|z|>R(1-\beta)\}}\nu_d,\qquad
+ G_\mu(t)=\int\log^+(e^t|z|)\,d\mu(z).
+\]
+The logarithmic potential $V_\mu(z)$ is $\int\log|z-\lambda|\,d\mu(\lambda)$.
+The free-group input \cite[Section 1]{tree} gives the radial
+tree potential $U=V_{\nu_d}$:
+\[
+ U(r)=\tfrac12\log[d^d((d-1)/(d^2-r^2))^{d-1}]
+          \quad(0\le r\le\sqrt d),\qquad U(r)=\log r\quad(r\ge\sqrt d).
+\]
+For clarity the bound on the regularized derivative used below comes
+from hermitizing $z-T$: on the bipartite tree with incident colors
+$0,1,\ldots,d$ of weights $|z|,1,\ldots,1$, the diagonal and branch
+resolvents at $is$, written $-ih_*(s)$ and $-ih_i(s)$, obey
+\[
+ h_*^{-1}=s+\sum_i a_i^2h_i,\qquad h_i^{-1}=h_*^{-1}-a_i^2h_i .
+\]
+Thus $p_i=h_*a_i^2h_i$ lies in $[0,1]$, with
+$p_i(1-p_i)=h_*^2a_i^2$, so $h_*(s)\le1/2$ using a weight-one edge.
+Here $h_*=\int s/(x^2+s^2)\,d\rho_*(x)$ for the tree singular law.
+These equations also yield the displayed $U$: the regularized
+determinant is $-\log h_*-\frac12\sum_i\log(1+a_i^2h_i^2)$ by
+differentiation and normalization at infinity. At zero regulator the
+common ordinary branch parameter $p=p_1=\dots=p_d$ is
+$(d-r^2)/(d^2-r^2)$ below $\sqrt d$ and zero above; this follows from
+$p_0+dp+sh_*=1$ and $r^2=p_0(dp+sh_*)/[p(1-p)]$. For $r=0$ the
+same equations give $p\to1/d$. Substitution gives $U$, including at the
+boundary by the same limit. Tree phases can be removed by diagonal
+unitaries.
+
+\section{Sharp comparison for weak limits}
+\begin{theorem}
+Let $\mu$ be a weak spectral limit of an asymptotically free sequence
+with $\mu(\{0\})\ge1-\beta$. For every continuous subharmonic
+function defined near the closed disk of radius $d$,
+\[
+ \int\phi\,d\mu\le\int\phi\,d\nu_\beta .
+\]
+Moreover
+\[
+ W_2(\mu,\nu_\beta)^2\le
+ d^2\left(\beta-(d-1)\log\frac d{d-\beta}\right)
+                   -\int |z|^2\,d\mu.
+\]
+The coefficient one is sharp for $\beta>0$ in this class with a lower
+bound on the mass at zero.
+\end{theorem}
+\begin{proof}
+The squared singular moments of $z-T$ of every fixed order converge
+to the tree moments, by expanding and freely reducing words.
+Truncating the logarithm below and approximating by polynomials
+of the squared singular value shows that
+$\limsup V_{\mu_T}(z)\le U(|z|)$. To transfer to the weak eigenvalue
+limit, average about $z$ on a circle of radius $\eta$ and use reverse
+Fatou (the potentials are bounded above there). On the left the
+averaging kernel is the continuous function
+$\log\max(\eta,|z-\lambda|)$; then let $\eta\downarrow0$.
+Thus $V_\mu\le U$ pointwise.
+
+Put $\alpha=1-\beta$ and $r_*=R(\alpha)$. Outside $r_*$ the potential
+of $\nu_\beta$ equals $U$. Inside it is
+$\alpha\log|z|+U(r_*)-\alpha\log r_*$, for $r_*>0$.
+The potential of the positive measure $\mu-\alpha\delta_0$ is
+subharmonic and bounded above at the circle by
+$U(r_*)-\alpha\log r_*$. The maximum principle gives
+$V_\mu\le V_{\nu_\beta}$ there as well, treating the origin by
+the positive measure before subtracting logs. For $\alpha=0$ the
+original bound suffices. All complex moments of positive integer order
+of $\mu$ vanish by the normalized trace limit. Both potentials are
+therefore $\log|z|$ for $|z|>d$ by the exterior power series.
+By $\Delta\log|z|=2\pi\delta_0$ in distributions, a smooth test
+multiplied by a cutoff equal to one near this disk gives
+\[
+ \int\phi\,d(\nu_\beta-\mu)=
+ \frac1{2\pi}\int (V_{\nu_\beta}-V_\mu)\Delta\phi\,dA\ge0
+\]
+for smooth subharmonic tests; mollification handles continuous ones.
+
+Here is a coupling argument that will also yield the finite error.
+Write $K=\{|z|\le d\}$ and $\eta=\nu_\beta$. Among couplings
+with first marginal $\mu$, collect the pair consisting of the second
+marginal and the vector measure $b(dx)=\int(y-x)\,\pi(dx,dy)$
+on $K$. This set is compact convex in the weak topology.
+If disjoint from the compact convex target
+$\{\eta\}\times\{\|b\|_{\rm TV}\le\varepsilon\}$, strict separation
+by a continuous function $f$ and continuous vector field $h$ gives
+\[
+ \int f\,d\eta+\varepsilon\|h\|_\infty<
+       \int m(x)\,d\mu(x),\qquad
+ m(x)=\min_{y\in K}\{f(y)+h(x)\cdot(y-x)\}.
+\]
+The right side is the infimum over couplings with first marginal fixed,
+as is seen by uniformly approximating the inner minimum by a finite net
+and choosing the first minimizer. The function
+$\psi(y)=\sup_{x\in K}\{m(x)-h(x)\cdot(y-x)\}$ is globally convex and
+$\|h\|_\infty$-Lipschitz. It satisfies $\psi\le f$ on $K$ and
+$\psi(x)\ge m(x)$. The strict inequality is impossible whenever
+$\int\psi\,d\mu\le\int\psi\,d\eta+\varepsilon\operatorname{Lip}(\psi)$.
+Here $\varepsilon=0$ by subharmonic comparison, so the resulting
+coupling is a martingale. Its squared cost is just the second-moment
+difference. Integration of $R(a)^2$ over $[1-\beta,1]$ gives the
+formula. For sharpness use the high-girth realization of $\delta_0$
+in the companion spectral realization theorem, at zero retention;
+for this competitor the only transport coupling moves the origin to
+$\nu_\beta$, with cost exactly the displayed deficit. No normal-chain
+realization is used.
+\end{proof}
+
+\section{The finite-girth estimate}
+\begin{theorem}
+Let $T$ have colored girth at least $g$ and
+$\mu_T(\{0\})\ge1-\beta$. For a constant depending only on $d$,
+\[
+\begin{split}
+ V_{\mu_T}(z)&\le V_{\nu_\beta}(z)+C_d/g\qquad (|z|\le3d),\\
+ G_{\mu_T}(t)&\le G_{\nu_\beta}(t)+C_d/g\qquad(t\in\R),\\
+ W_2(\mu_T,\nu_\beta)^2
+   &\le\int |z|^2\,d\nu_\beta-\int|z|^2\,d\mu_T+C_d/g .
+\end{split}
+\]
+The potential estimate remains valid with unit-modulus edge phases.
+In the phased upper bound the atom hypothesis refers to the
+eigenvalues of the phased matrix itself.
+\end{theorem}
+\begin{proof}
+Increase the constant for small $g$. For $|z|\le3d$ the finite and
+tree singular-value laws of $z-T$ lie in $[0,A]$, $A=4d$.
+Their first $m-1$ moments in the squared variable match for
+$m=\lfloor g/2\rfloor$. After hermitization, closed walks at these
+orders are either freely trivial (phases cancel in backtracking)
+or impossible by the girth assumption. Let $T_m^{\rm Ch}$ denote
+the first Chebyshev polynomial of degree $m$ and set
+\[
+ Q(y)=\frac{1-T_m^{\rm Ch}(1-2y/A^2)/
+                   T_m^{\rm Ch}(1+2s^2/A^2)}{y+s^2}.
+\]
+This is a polynomial of degree at most $m-1$ by cancellation at
+$y=-s^2$. For $0\le y\le A^2$ its relative error when approximating
+$(y+s^2)^{-1}$ is at most
+$\delta(s)=\operatorname{sech}(2m\,\operatorname{arsinh}(s/A))$.
+The integral of $sQ(x^2)$ is identical in the two laws. With
+$h(s)=\int s/(x^2+s^2)\,d\rho(x)$ this gives
+$(1+\delta)h\ge(1-\delta)h_*$ and hence $h_*-h\le\delta$.
+Integrate from the regularization $s$ to infinity, where the two
+regularized determinants agree asymptotically, then decrease $s$ to zero:
+\[
+ V_{\mu_T}(z)-U(|z|)\le\int_0^\infty\delta(s)\,ds
+ \le 2A\int_0^\infty e^{-2mu}\cosh u\,du
+ =\frac{4Am}{4m^2-1}.
+\]
+The atom argument by the maximum principle applies unchanged with
+this additive uniform error. Circle averages give the $G$ bound
+(the functions coincide for circle radii above $d$).
+
+Outside $|z|\ge2d$, the trace moments up to degree $g-1$ vanish
+for the finite matrix; the exterior discrepancy is at most
+$\sum_{j\ge g}2^{-j}/j$. For a smooth convex 1-Lipschitz test
+normalize it to vanish at the origin and multiply it by a smooth
+cutoff equal to one on $|z|\le2d$, zero outside $|z|<3d$.
+On the full disk of radius $3d$ its nonnegative Laplacian has
+mass bounded by $6\pi d$ by the divergence theorem. Terms involving
+derivatives of the cutoff have bounded integral and lie in the
+exterior annulus, where the discrepancy is exponentially small.
+The same distributional integration therefore gives convex order
+with additive error $\varepsilon=C_d/g$, first for smooth convex
+1-Lipschitz tests and then by mollification and scaling for all
+globally Lipschitz convex tests. Apply the coupling argument with
+this $\varepsilon$. Its cost is the second-moment difference
+minus $2\int x\cdot db(x)$, and the error is at most $2d\varepsilon$.
+\end{proof}
+The same Chebyshev comparison yields
+$\rho(\{0\})\le s h(s)=O_d(g^{-1})$ at $z=0$, by using the reverse
+comparison $(1-\delta)h\le(1+\delta)h_*$ and taking $s=A/m$.
+This concerns the nullity, not the algebraic multiplicity.
+We do not assert that the finite-girth error order is optimal.
+Realization of arbitrary mixtures along normal chains and the
+classification of all spectral limits are separate questions.
+\begin{thebibliography}{9}
+\bibitem{tree} requirebuzz, \emph{Joint limit sets for finite-quotient
+determinants}, first edition, 2026.
+\href{https://requirebuzz.github.io/joint-finite-quotient-determinants-v1.pdf}{PDF}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

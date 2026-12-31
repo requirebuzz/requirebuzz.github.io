@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\title{Exceptional shifts for fixed inhomogeneous Duffin--Schaeffer functions}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a fixed approximation function with divergent Duffin--Schaeffer mass, the exceptional shifts for the square-root-exponent counting law have Hausdorff dimension zero. The estimate holds with bounded denominator-dependent offsets and arbitrary finite widths when all reduced numerators are counted. Conversely, a single vanishing approximation function supported on squarefree denominators admits a rational vector space of exceptional shifts of packing dimension one and continuum algebraic dimension. One full-measure set of points works simultaneously for every nonzero shift in that space.
+\end{abstract}
+
+For a fixed $\psi:\mathbb N\to[0,\infty)$ with finite values, and a fixed bounded real sequence $(\beta_q)$, let $F_q(x,\gamma)$ count the integers $a$ coprime to $q$ with $|qx-a-\beta_q-\gamma|<\psi(q)$. Put $\alpha_q=\varphi(q)/q$, $p_q=2\alpha_q\psi(q)$, $M_N=\sum_{q\le N}p_q$ and $P_N=\sum_{q\le N}F_q$. Points $x$ lie in $\T=\R/\mathbb Z$ with normalized Lebesgue measure.
+\begin{theorem}\label{up}
+If $M_N\to\infty$, outside a set of shifts of Hausdorff dimension zero, for almost every $x$ and every $\eps>0$,
+\[
+P_N(x,\gamma)=M_N+O_{x,\gamma,\psi,\beta,\eps}(M_N^{1/2+\eps}).
+\]
+\end{theorem}
+\begin{theorem}\label{lower}
+For each countable $Y\subset\R\setminus\{0\}$ there is a single $\psi:\mathbb N\to[0,1/2]$ tending to zero, supported on squarefree integers, with $M_N\to\infty$, and a $\Q$-linear space $V\supset Y$ of Hausdorff dimension zero, packing dimension one and algebraic dimension $|\R|$. For $\beta_q=0$ a common Borel set of points $x$ of full measure has $\sup_N P_N(x,\gamma)<\infty$ for every $\gamma\in V\setminus\{0\}$.
+\end{theorem}
+
+Hauke--Treuer \cite{HT} gives a counterexample for each fixed nonzero shift by selecting its approximation function afterwards. In contrast, Theorem \ref{up} fixes the function first, while Theorem \ref{lower} strengthens the counterexample in a different direction by making both the function and the full-measure set simultaneous. Earlier countable-shift constructions for related inhomogeneous problems include \cite{Ram}.
+
+\section{An intersection formula}
+Let $\nu$ be a probability measure on $[-R,R]$ with $\nu(I)\le C|I|^s$ for all intervals and $0<s\le1$. We show, uniformly over finite sets $Q$ of denominators, with $M=\sum_Qp_q$, that
+\begin{equation}\label{v}
+\iint\left|\sum_Q(F_q-p_q)\right|^2 dx\,d\nu(\gamma)
+ \ll M(1+M)^\eps .
+\end{equation}
+Constants may depend on $R,C,s,\sup|\beta_q|,\eps$. For $q>r$ write $q=gu,r=gv$ with $(u,v)=1$, $h=u-v$, $A=v\psi(q),B=u\psi(r)$, $D=\max(A,B)$ and
+\[
+K=(1_{[-A,A]}*1_{[-B,B]})/(4AB),\qquad z=h\gamma+u\beta_r-v\beta_q.
+\]
+Zero widths may be omitted. The kernel has integral one, support in $[-2D,2D]$, supremum at most $1/(2D)$ and variation at most $1/D$. The normalized intersection is
+\begin{equation}\label{int}
+\frac{\int_{\T}F_qF_r\,dx}{p_qp_r}=\sum_{t\in\mathbb Z}C(t)K(t-z),\qquad
+C(t)=\frac{uv}{\varphi(uv)}1_{(t,uv)=1}
+\prod_{\substack{p\mid g\\p\nmid uv}}
+\frac{1-2/p+1_{p\mid t}/p}{(1-1/p)^2}.
+\end{equation}
+Indeed the solutions to $va-ub=t$ differ by $(u,v)$ times an integer, taken modulo $g$ after simultaneous integer translation of $x$. For each such solution the lift of the overlap has length $4ABK(t-z)/(guv)$. Primes dividing $uv$ force $(t,uv)=1$ and remove one class if also dividing $g$. Other primes dividing $g$ remove one or two classes according as they divide $t$ or not. This proves \eqref{int}, with orientations chosen so $z$ has the indicated sign. For $q=r$ the same formula has $u=v=1$, $g=q$, $z=0$ and $D=\psi(q)$. The smoothed lattice sum over multiples of $d$ differs from $1/d$ by at most $1/D$, by comparing to the integral on successive intervals of length $d$. Expand the product in \eqref{int}: the sum of its coefficients in the diagonal case is $1/\alpha_q$ and its mean is one. Hence $\int(F_q-p_q)^2dx\ll p_q$, even for $\psi(q)>1/2$.
+
+For $q>r$, use dyadic $u\asymp U,v\asymp V$, $1\le V\le U$, $U\ge2$. The notation $U^{o(1)}$ in estimates permits a bound $O_\eta(U^\eta)$ for every fixed $\eta>0$. Expand
+\begin{equation}\label{exp}
+ C(t)=\alpha_{uv}^{-1}\sum_{a\mid u,\,b\mid v}\mu(a)\mu(b)
+        \sum_e\lambda_e1_{abe\mid t}.
+\end{equation}
+Here $e$ is squarefree, divides $g$, and is coprime to $uv$; at each prime the factor is $b_p+c_p1_{p\mid t}$ with $b_p=1-(p-1)^{-2}$ and $c_p=p/(p-1)^2$. Thus $0\le\lambda_e\ll_\eta e^{-1+\eta}$ and $\sum_e\lambda_e/e=1$. The main term after replacing the lattice indicators by their means is exactly one. Set $T\asymp U+D$ large enough to contain every contributing $t$. Terms $e>T$ vanish for $t\ne0$; at $t=0$ each $e$ contributes zero after the $a,b$ sums, since $uv>1$. The discarded main term is $O_\eta(T^{-1+\eta})$. For $e\le T$ the absolute coefficient sum is $O_\eta(T^\eta)$, by the usual fixed-power divisor estimates (with the input exponents chosen smaller than $\eta$). For $0<|t|\ll U$ one also has $C(t)\ll U^{o(1)}$ by restricting $e$ to divisors of $t$.
+
+\section{Frostman estimates for the averaged error}
+Write $\Delta$ for the $\nu$-average of \eqref{int} minus one. Put $\rho=s^2/10000$, $L=4/s$. We will use
+\begin{align}
+D|\Delta|&\ll_\eta (U+D)^\eta, \label{coarse}\\
+D|\Delta|&\ll U^{1-s+o(1)}D^s \quad(D<U^{-L}), \label{tiny}\\
+D|\Delta|&\le W(u,v)\quad(D\le U^\rho),&
+\sum_{u,v}W(u,v)^2&\ll UV U^{-\rho}.\label{medium}
+\end{align}
+In the last line $W$ is independent of $g$, widths and offsets. The variation bound and the discarded main term give \eqref{coarse}. For \eqref{tiny} there are $O(h+1)$ possible integers in the window as $\gamma$ varies, each with probability $O((D/h)^s)$; use $h\ge1$, $C(t)\ll U^{o(1)}$ and absorb $D$.
+
+For \eqref{medium}, the $O(VU^{1-3\rho})$ pairs with $h<U^{1-3\rho}$ are handled by \eqref{coarse}. For the other pairs, let $J(h,d)$ be the interval discrepancy of the law of $h\gamma/d\bmod 1$. Uniformly in translation, the error in averaging the periodicized lattice sum of $DK$ is $O(J(h,d))$, because its variation on a period is at most one. For $j,d\ge1$ the Fej\'er kernel with length comparable to $U$ gives
+\[
+U^{-1}\sum_{h\le2U}|\widehat\nu(jh/d)|^2
+ \ll (1+j/d)(d/j)^sU^{-s}.
+\]
+Indeed the measure of $\|(j/d)(\gamma-\gamma')\|\le r$ is at most $O((1+j/d)(dr/j)^s)$ by the interval Frostman bound; insert this into the dyadic estimate for the normalized kernel $\ll\min(1,(U\|\cdot\|)^{-2})$. Erd\H{o}s--Tur\'an with cutoff $\lfloor U^{2\rho}\rfloor$, Cauchy--Schwarz, and a sum over $d\le U^{12\rho}$ now yield
+\begin{equation}\label{disc}
+U^{-1}\sum_{h\le2U}\max_{d\le U^{12\rho}} J(h,d)\ll U^{-2\rho}.
+\end{equation}
+In the nonconstant terms the loss from the $d$-sum and the square root is at most $U^{19\rho-s/2}$ times a logarithm. For each fixed $v$, each $h$ occurs at most once. Thus \eqref{disc} bounds the first moment of the contribution from $a,b,e\le U^{4\rho}$, after paying $U^{o(1)}$ in total coefficients.
+
+For the remaining terms the means contribute at most $U^{-3\rho+o(1)}$ after multiplication by $D$. Any terms at $t=0$ considered separately are bounded by $U^{o(1)}(D/h)^s$. For $e>U^{4\rho}$ the nonzero $t$ terms contribute at most $(1+D)U^{-4\rho+o(1)}$. For a remaining large $a\mid u$ relax the modulus to $a$. As $a>4D$ (for sufficiently large $U$), its contribution is bounded, apart from the coefficients, by the probability of hitting a circular interval of length $O(U^\rho/a)$ at $h\gamma/a$; the center may now depend on the pair. The same applies to $b\mid v$. If $a>U^{1-s/4}$, there are $O(U^{s/4}+1)$ possible multiples in the full range of $t$, and each has probability $O(U^{-s(1-4\rho)})$; likewise for $b$.
+For $U^{4\rho}<a\le U^{1-s/4}$, apply the same bound to a pair of independent shifts and use
+\[
+\nu\{\|h\gamma/a-c\|\le 2U^\rho/a\}^2
+ \le (\nu*\widetilde\nu)\{\|ht/a\|\le 4U^\rho/a\}.
+\]
+The difference measure obeys the same Frostman estimate. For fixed $a,v$, writing $u=aj$ yields a rotation with step $t$ and a target interval of length $O(U^{-3\rho})$, among $Y\asymp U/a\gg U^{s/4}$ consecutive indices. For $b\mid v$ group $u$ into residue classes modulo $b$ and use the same rotation. Erd\H{o}s--Tur\'an with cutoff $\lfloor U^{3\rho}\rfloor$ bounds the integrated interval discrepancy by $O(U^{-3\rho})$: for frequency $j$ the normalized geometric sum is bounded by $1_{\{\|jt\|\le Y^{-1/2}\}}+O(Y^{-1/2})$, and its exceptional probability is $O(j^{1-s}Y^{-s/2})$. The sum over $a$ costs a harmonic sum $\sum_a U/a$ per $v$; the sum over divisors $b\mid v$ costs $U$ per divisor. Square-summing the original probabilities costs only $U^{o(1)}$ from the number of divisors at a given pair. All bounds are uniform in offsets and widths. For the small-modulus terms use their first moment and the pointwise subpower bound to get a second moment; the other estimates directly give the required second moment. Combining the contributions gives \eqref{medium}.
+
+\section{Summing over division ratios}
+For nonnegative finitely supported $f,g$ and nonnegative ratio weights $w$, with $(u,v)=1$ in the dyadic ranges above, let $\theta=1/(2k)$, $k\ge2$. Then
+\begin{equation}\label{ratio}
+\sum_{q/r=u/v}f_qg_rw(u,v)
+ \ll_{k,\eta}U^\eta\|w\|_2
+ (\|f\|_1\|g\|_1)^{2\theta}
+ (\|f\|_2\|g\|_2)^{1-2\theta}.
+\end{equation}
+To see this, independently color primes with two colors; keep ratios with all numerator primes in the first color and denominator primes in the second. Every ratio survives with probability at least $\gg_\eta U^{-\eta}$ (using an arbitrarily small exponent). For a fixed coloring put independent unit-circle characters on the primes. Equal products of $k$ surviving ratios give separately equal numerator and denominator products. Each product has at most $U^{o(1)}$ representations by the fixed-order divisor bound. Thus the $2k$ norm of the ratio polynomial is $\ll U^{o(1)}\|w\|_2$. The sum in \eqref{ratio} for surviving ratios is its inner product with the product of the two polynomials with coefficients $f,g$, conjugating one of the factors and choosing the phases so the relation is $q/r=u/v$. Apply H\"older with exponents $2/(1-\theta),2/(1-\theta),1/\theta$ and interpolate each of the first two norms between $L^2$ and $L^\infty$. The resulting $\|f\|_1^\theta\|f\|_2^{1-\theta}$ may be bounded by $\|f\|_1^{2\theta}\|f\|_2^{1-2\theta}$, and likewise for $g$. Averaging over the coloring yields \eqref{ratio}.
+
+Group the widths into dyadic ranges $[P,2P),[S,2S)$, respectively. Then $D_0=\max(VP,US)$ satisfies $D_0\le D\le4D_0$. Take $f_q=p_q,g_r=p_r$ on their respective groups inside $Q$; their $L^1$ norms are at most $M$ and squared $L^2$ norms at most $4PM,4SM$. If $D|\Delta|$ is bounded by a ratio weight with norm $\le\sqrt{UV}\mathcal B$, \eqref{ratio} bounds the summed absolute averaged covariances by
+\[
+\ll U^\eta M^{1+2\theta}\mathcal B\, (PS)^{1/2-\theta}\sqrt{UV}/D_0.
+\]
+At fixed $D_0$, summing over $P,S$ costs a geometric series, replacing the final factor by $O((UV)^\theta D_0^{-2\theta})$. For $4D_0<U^{-L}$ use \eqref{tiny}: the power of $U$ after summing widths is at most $1-s+2\eta+2\theta-L(s-2\theta)$. For $U^{-L}\le 4D_0\le U^\rho$ use \eqref{medium}: the power is at most $\eta+2(1+L)\theta-\rho/2$, apart from logarithms. Both are negative with parameters sufficiently small. For $4D_0>U^\rho$, use \eqref{coarse}. The sum over these widths of $(U+D_0)^\eta D_0^{-2\theta}$ is $O_{\eta,\theta}(U^\eta)$ for $0<\eta<\theta$, with a harmless constant at the boundary; the sum thus loses at most $U^{2\eta+2\theta}$ and logarithms, before the factor $M^{1+2\theta}$. Use this estimate only up to $U\le(2+M)^{4/\rho}$; above that the pointwise bound $|\Delta|\ll U^{-\rho+\eta}$ from \eqref{coarse} gives a direct summed bound $O(M^2U^{-\rho+\eta})$ for each $U$. Choosing $\theta,\eta$ sufficiently small in terms of $s,\eps$, summing dyadic $U,V$, and adding the diagonal proves \eqref{v}.
+
+\section{Maximal inequality and dimension}
+For $B=2^\ell$, take the largest prefix with mass at most $B$. Recursively divide any consecutive interval of mass greater than one at the first term reaching half its mass, making that term a singleton child and recursing on the left and right; zero masses are immaterial. Each nonsingleton child has at most half its parent's mass, so the depth is $O(1+\ell)$ and the total mass at each level is at most $B$. Every prefix is the union of at most two completed nodes per level and a possible initial portion of one terminal node of mass at most one. Inside that last node monotonicity bounds the centered partial count by the absolute centered count of the whole node plus one. By Cauchy--Schwarz and \eqref{v} the integral of the square of the maximum is $O_\delta((1+\ell)^2 B^{1+\delta})$ for every $\delta>0$. Chebyshev and Borel--Cantelli with $\delta<2\eps$ give the assertion for $\lambda\times\nu$-almost every pair, and a countable sequence of $\eps$ suffices. Failure on a positive-measure $x$-section defines a Borel set of shifts, by Borel measurability of the joint counting conditions and integration of their indicators. If this set had positive Hausdorff dimension, a bounded part would carry a positive-exponent Frostman probability by the Borel-set form of Frostman's lemma \cite{Mat}. This contradicts the product conclusion and Fubini. Theorem \ref{up} follows.
+
+\section{Finite simultaneous blocks}
+Fix finitely many nonzero real shifts $\gamma_i$. Write $\gamma_i=c_i+\sum_l r_{il}\theta_l$ with rational coefficients and $1,\theta_1,\ldots,\theta_k$ independent over $\Q$. By rational translations of the basis elements all $c_i$ can be made nonzero: each nonconstant constraint excludes one proper rational affine hyperplane. Choose a common denominator $B$ for all coefficients. Let $S$ be a product of distinct primes $\ell\equiv1\bmod B$, excluding the divisors of all the nonzero integers $Bc_i$. The sum $\Sigma=\sum_{\ell\mid S}1/\ell$ can be arbitrarily large, by the prime number theorem for a fixed arithmetic progression and partial summation.
+
+For each $q_0\mid S$, set $d=S/q_0$. Reduced residues $a\bmod q_0$ contribute one vote to each residue $k=d a+(d-1)c_i\bmod S$. This is integral since $d\equiv1\bmod B$. There are $S$ votes. Under a uniform vote, the events $\ell\mid Bk+Bc_i$ are independent, each of probability $2/\ell$: locally the divisor omits $\ell$ with probability $1/\ell$, forcing the event, and if not omitted a unique nonzero residue is selected among $\ell-1$. Indeed $Bk+Bc_i=d(Ba+Bc_i)$, and the local counts factor by CRT. For uniform residues $k\bmod S$ the same count has independent probabilities $1/\ell$. Using Chebyshev at $3\Sigma/2$, at most $O(S/\Sigma)$ votes have a smaller count, and at most $O(S/\Sigma)$ residues have a larger count. Hence there are only $O(S/\Sigma)$ distinct voted residues. The centers $(a+c_i)/q_0$ are the translates $(k+c_i)/S$ modulo one. Their $1/(3S)$ neighborhoods have union $H_i$ of measure $O(1/\Sigma)$, with absolute constants.
+
+Choose a squarefree product $P$ of primes $p\equiv1\bmod BS$, distinct from divisors of $S$, such that
+\[
+p\gamma_i=c_i+Sm_{p,i}+e_{p,i},\qquad |e_{p,i}|<1/(10S)
+\quad\text{for every }i,
+\qquad \sum_{p\mid P}1/p\in[1,2].
+\]
+Such primes have divergent reciprocal sum even after discarding any finite initial set. In fact the vector $(p\theta_l/(BS))_l$ is equidistributed on its torus along the given progression, by the prime exponential-sum theorem of Vinogradov \cite{Vin} and Weyl's criterion: nonzero integral combinations are irrational, and imposing a congruence by a finite additive Fourier expansion only adds a rational frequency. Take a sufficiently small box about the origin; the rational terms satisfy the congruences because all denominators divide $B$. The prime number theorem for the fixed progression and partial summation give the asserted divergence. For $k=0$ the congruence alone suffices.
+
+Define the block's widths on $q=q_0P/p$ by $\psi(q)=q/(8SP)$, all other widths in the block being zero. Take at least two primes in $P$ and all sufficiently large to put these denominators beyond any earlier block. The representation is unique by coprimality of $S$ and $P$, and the block contributes
+\[
+\sum_q p_q=\frac14\,\alpha_P\sum_{p\mid P}\frac1{p-1}\gg1
+\]
+since $\sum1/p\in[1,2]$. If $x$ hits at one of these denominators, multiply the defining inequality by $p$ and divide by $q_0$. Then $Px\bmod1$ lies within distance
+\[
+1/(8S)+(|e_{p,i}|+p|\gamma-\gamma_i|)/q_0
+\]
+of a center $(pa+Sm_{p,i}+c_i)/q_0$. Its numerator before the shift is coprime to $q_0$. This distance is less than $1/(3S)$ whenever $|\gamma-\gamma_i|<1/(20S\max_{p\mid P}p)$. Consequently the preimage under $x\mapsto Px\bmod1$ of $H_i$ is a single measurable upper bound for the hit set of the entire block for \emph{all} such shifts. The map preserves Lebesgue measure. This construction uses the small-prime/large-prime separation of \cite[Section 4]{HT}; the finite simultaneous and uniform-neighborhood form is used below.
+
+\section{A simultaneous exceptional space}
+Set $D_Y=\operatorname{span}_{\Q}Y$, a countable space. Enumerate all nonzero rational affine forms with constants in $D_Y$ (zero-variable forms have nonzero constant). Construct a Cantor set on a bounded closed starting interval. At stage $n$, each parent interval has $m_n\ge2$ children, where $m_n$ is chosen so that $\log m_n\ge n(1+|\log\delta_n|)$ and $\delta_n$ is the smallest parent length. Start with equally spaced centers in the central half of each parent, then perturb them by at most a small fraction of their spacing, making the finite set of all stage centers independent modulo $D_Y$. This is achieved by successively avoiding countable spans. Evaluate the first $n$ forms at all ordered tuples of distinct centers of the required arity, including the constant forms. All these finitely many evaluations are nonzero. Use one simultaneous block for the resulting list. Make $\Sigma$ large enough that the sum of the measures of the corresponding enlarged hit sets is $\le2^{-n}$. Take the primes in $P$ larger than $n$, giving $\psi(q)\le1/(8n)$, and take all denominators beyond earlier blocks. Finally shrink children about their centers so that every form over the corresponding product of child intervals lies in the guaranteed neighborhood of its center value and avoids zero; ensure child diameters tend uniformly to zero and are smaller than a tenth of the center spacing.
+
+Let $K$ be the intersection of the nested stages. Distinct points eventually have distinct stage intervals. Thus the enforced nonvanishing gives independence of $K$ modulo $D_Y$. Also every nonempty relatively open subset of $K$ contains a whole cylinder and hence, at all subsequent stages, $m_n$ points separated at scale $\gg\delta_n/m_n$. The choice of $m_n$ makes its upper box dimension one. The countable-cover characterization of packing dimension \cite{Mat} now gives $\dim_P K=1$: if all sets of a countable covering had upper box dimension less than one, their closures in $K$ would still have upper box dimension less than one and none could have relative interior, contradicting Baire.
+
+Set $V=D_Y+\operatorname{span}_{\Q}K$. The union of all the enlarged hit sets at stage $n$ has measure at most $2^{-n}$. Its limsup has measure zero, so its complement is a single Borel full-measure set of points. For any nonzero $\gamma$ in $V$, express it as one of the enumerated forms of distinct points of $K$. At all sufficiently large stages the form is listed and the points occupy distinct intervals; the corresponding enlarged hit set covers every hit at that stage for this $\gamma$. Therefore on the common full-measure set each nonzero $\gamma$ can hit in only finitely many blocks. Every block is finite, so its total count is finite. This argument does not take an uncountable intersection of full-measure sets. The block masses diverge and the support is squarefree. The packing dimension and algebraic dimension claims follow from $K\subset V$ and its independence and cardinality. Theorem \ref{up} forces $V\setminus\{0\}$, whose counts remain bounded almost everywhere, into the zero-dimensional exceptional set; adjoining zero preserves dimension zero. This proves Theorem \ref{lower}.
+
+\begin{thebibliography}{9}
+\bibitem{HT} M. Hauke--Treuer, \emph{A complete disproof of the inhomogeneous Duffin--Schaeffer conjecture}, \href{https://arxiv.org/abs/2612.38673v1}{arXiv:2612.38673v1}, 2026.
+\bibitem{Ram} F. A. Ram\'irez, \emph{Counterexamples, covering systems, and zero-one laws for inhomogeneous approximation}, Int. J. Number Theory \textbf{13} (2017), 633--654, \href{https://arxiv.org/abs/1508.04406}{arXiv:1508.04406}.
+\bibitem{Mat} P. Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces: Fractals and Rectifiability}, Cambridge University Press, 1995, Sections 5 and 8.
+\bibitem{Vin} I. M. Vinogradov, \emph{The Method of Trigonometrical Sums in the Theory of Numbers}, Interscience, 1954 (the uniform distribution of irrational multiples of primes).
+\end{thebibliography}
+
+\noindent AI tools used: ChatGPT
+\end{document}
+

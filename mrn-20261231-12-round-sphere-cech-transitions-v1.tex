@@ -1,0 +1,326 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.03in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={The first two transitions of intrinsic Cech complexes of round spheres}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Cech}{\v Cech}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\hpo}{\operatorname{hpo}}
+\newcommand{\Sa}{\mathfrak S_{d+1}}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parskip}{1pt}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small Intrinsic \Cech\ complexes of round spheres \hfill requirebuzz\quad}
+\begin{document}
+\begin{center}
+{\Large\bfseries The first two transitions of intrinsic \Cech\ complexes\\[3pt] of round spheres\par}
+\vspace{8pt}
+{\normalsize requirebuzz}
+\end{center}
+\begin{abstract}
+We calculate the homotopy type of the nerve of all intrinsic open balls in a round sphere from the hemisphere threshold through an interval beyond the regular-simplex threshold. The first new space is a sphere of quadratic dimension. The next is its join with the space of regular simplices. We resolve the nerve by two lists of points, use an equilibrium identity to locate the transition, and identify the entire attaching map by the difference of two moment vectors. Estimates in the local model are independent of the lengths of the lists. As an application, the smallest possible maximum geodesic diameter in a partition of the unit two-sphere into twelve arbitrary sets is $\arccos(1/3)$.
+\end{abstract}
+
+\section{Statement}
+Fix $d\ge2$. Give $\sph^{d-1}\subset\R^d$ its unit round distance. Write $C(r)$ for the ordinary CW realization of the abstract nerve of the family of open geodesic balls of radius $r$ centered at all points of the sphere. Set
+\[
+ a=1/d,\qquad r_*=\arccos(-a),\qquad D=d+\frac{d(d+1)}2-2.
+\]
+Let $F$ be the space of unordered regular simplices with $d+1$ vertices on $\sph^{d-1}$. Thus $F=O(d)/\Sa=SO(d)/A_{d+1}$, with the permutation group represented on the sum-zero hyperplane.
+\begin{theorem}\label{main}
+For some $\varepsilon_d>0$,
+\[
+ C(r)\simeq
+ \begin{cases}
+ \sph^{d-1} & 0<r\le\pi/2,\\
+ \sph^D & \pi/2<r\le r_*,\\
+ \sph^D*F & r_*<r<r_*+\varepsilon_d .
+ \end{cases}
+\]
+Within each row every inclusion is a homotopy equivalence. Every inclusion crossing either of the displayed thresholds from the left or from the threshold itself to the right is nullhomotopic.
+\end{theorem}
+For $d=3$ the new spaces are $\sph^7$ and $\sph^7*(SO(3)/A_4)$. For $d=2$ the sequence begins with the known $\sph^1,\sph^3,\sph^5$ of \cite{AA}. Adams, Jauhari and Mallick \cite[Introduction and Theorem 1.1]{AJM} gave bounds on connectivity and asked about the first new type for $d\ge3$. The critical-configuration point of view for Rips filtrations in \cite{MW} motivates part of the argument. Here the inequalities run between two different lists. The closed auxiliary sublevel used below does not assert a theorem about a closed-ball nerve or a measure thickening. These complexes are not Vietoris--Rips complexes of the sphere: a simplex here has one common witness, not just pairwise distance bounds.
+
+\begin{corollary}\label{bars}
+With integral coefficients the reduced persistence module has direct interval summands of rank one in degrees $d-1$ and $D$ on $(0,\pi/2]$ and $(\pi/2,r_*]$, respectively. On the third interval it is constant up to isomorphism with groups $\widetilde H_{i-D-1}(F;\Z)$ in degree $i$. The same formulas hold with any field. For $\sph^2$ the third interval has precisely $\Z/3$ in degree $9$ and $\Z$ in degree $11$ in reduced integral homology.
+\end{corollary}
+Indeed the maps across the endpoints vanish. The last assertion follows since $SO(3)/A_4$ is a closed orientable three-manifold with binary tetrahedral fundamental group $Q_8\rtimes\Z/3$. The order-three action cycles the quaternion generators, killing the abelianization of $Q_8$ in the semidirect product. Duality gives the remaining groups. Equivalently the inverse image of $A_4$ in the unit quaternions contains $\{\pm 1,\pm i,\pm j,\pm k\}$ over the half-turns and the element $(-1+i+j+k)/2$ of order three normalizing this subgroup.
+
+\section{Two lists and an open relation}
+Write $t=-\cos r$ and $\cC_t=C(r)$. A nonempty finite set $A$ is a simplex precisely when some $y\in\sph^{d-1}$ satisfies $x\cdot y<t$ for every $x\in A$. The center is $-y$. For $p,q\ge0$ take tuples $x=(x_0,\ldots,x_p)$ and $y=(y_0,\ldots,y_q)$ and put
+\[
+ f_{pq}(x,y)=\max_{i,j} x_i\cdot y_j,\qquad X_{pq}(t)=\{f_{pq}<t\}.
+\]
+Give the tuples the product topology. Deleting entries in either list makes $X(t)$ a bisemisimplicial space. We use thick realizations, imposing face identifications only. A word can have repeated letters. Work in compactly generated spaces throughout.
+\begin{lemma}\label{comparison}
+There is a natural zigzag of homotopy equivalences between $\cC_t$ and $\|X(t)\|$. Under this comparison a map defined by averaging a continuous function over the first list with the realization weights agrees with the same average on the nerve.
+\end{lemma}
+\begin{proof}
+We recall the realization facts used here. Levelwise homotopy equivalences induce equivalences of thick realizations. The skeletal construction attaches $Z_k\times\Delta^k$ along $Z_k\times\partial\Delta^k$, a cofibration on the attaching-piece side. Homotopy invariance of pushouts along cofibrations and passage to the mapping telescope of the skeleta give the assertion, also for iterated realizations. Realization commutes with double mapping cylinders by the quotient construction. See also \cite{ERW}.
+
+Give both lists discrete topology first. Fixing a first word, the realization of all nonempty words on its available witnesses contracts by prepending any one witness and increasing its weight from zero to one. Thus projection to the allowable first words is a levelwise equivalence after realization in the second direction. Realizing first words and adding the weights of equal letters gives an equivalence to the nerve. Indeed choose a total ordering to give a section by sorted words. Concatenating a word with its sorted version and transferring weight linearly gives a homotopy from the identity to aggregation followed by the section. These constructions respect zero weights.
+
+Changing the second list to its usual topology leaves the same contraction for each fixed discrete first word. Next fix the length of the second list, now topological, and realize in the first direction. For either topology on the first list the augmentation onto the open set of allowable second words is an equivalence. This base is metrizable and every point has a neighborhood with a common fixed first letter by strictness. Choose a locally finite partition of unity with supports in such neighborhoods, order its indices, and use the corresponding fixed letters and weights as a section. Near any base point only finitely many supports occur, and after shrinking all those remaining have letters valid throughout that neighborhood. This proves continuity even for discrete letters. Concatenation as above gives the homotopy. The two augmentations commute with changing topology. This proves the comparison. The averages agree on the doubly discrete model and extend over both changes of topology.
+\end{proof}
+
+\section{Equilibrium and the gap below the simplex}
+At a configuration call a pair active when its inner product equals $f=f_{pq}$. Call the configuration stationary if there is no tangent direction strictly decreasing all active products to first order. By finite-dimensional separation this is equivalent to a convex combination of their differentials being zero.
+\begin{lemma}\label{descent}
+If $0<s<t$ and no stationary configuration in a fixed bidegree has value in $[s,t)$, the inclusion $X_{pq}(s)\to X_{pq}(t)$ is an equivalence.
+\end{lemma}
+\begin{proof}
+On a compact band free of stationary points choose local smooth vector fields decreasing each active product, then a partition of unity. In a small neighborhood all active indices are among the original ones. The maximum decreases at a uniform positive rate along the resulting field on the band, by the one-sided derivative formula for a finite maximum. Extend with a nonnegative cutoff on a slightly wider regular band. For every $s\le b<t$ the band $[s,b]$ therefore flows below $s$ in bounded time without increasing $f$. This suffices on compact families of maps and homotopies, giving a weak equivalence, hence an equivalence for these open manifolds.
+\end{proof}
+
+\begin{proposition}\label{critical}
+There is no stationary value in $(0,a)$. At $a$ the stationary configurations are exactly the two lists of vertices of a regular simplex and its negative, each label present on both sides and repetitions allowed.
+\end{proposition}
+\begin{proof}
+Let $c=f\in(0,1)$. Regard the coefficients of a balancing convex combination as a probability law on active pairs $(X,Y)$. Tangential equilibrium gives
+\[
+ \E[Y\mid X]=cX,\qquad \E[X\mid Y]=cY.
+\]
+The equations hold first at positive-mass labels and then at their positions. Both means vanish, and computing $\E[XY^T]$ in two ways gives the same second moment $M$ on either side. Now take \emph{independent} samples from the two marginals and let $u$ be their inner product. Then
+\[
+ 0\le \E[(1+u)(c-u)]=c-\tr(M^2)\le c-1/d.
+\]
+At equality $M=I/d$, and every pair of support points has product $-1$ or $a$. For any first support point $x$, zero mean of the second marginal forces mass $1/(d+1)$ at $-x$. The reverse statement also holds. Thus the supports are opposite regular simplices with uniform weights. For vertices $v_0,\ldots,v_d$ on the first side, the half-spaces $z\cdot v_i\ge-a$ cut out exactly their convex hull, by the barycentric coordinates $(1+d z\cdot v_i)/(d+1)$. Only its vertices have norm one. This also forces every zero-mass letter to be a vertex on its own side. Conversely, uniform mass on the off-diagonal pairs, distributed across repetitions, balances all tangent derivatives.
+\end{proof}
+The argument applies verbatim to a probability law on compact sets with these conditional means, by continuity on the product of the supports. This will give uniformity over all bidegrees.
+
+\section{The sphere after the hemisphere}
+Write $W=\R^d\oplus\Sym_0(d)$, using trace-free real symmetric matrices and the Frobenius inner product. Define
+\[
+ \Phi(x)=(\sqrt{1-a}\,x,xx^T-I/d),\qquad
+ \ip{\Phi(x)}{\Phi(y)}=(1+x\cdot y)(x\cdot y-a).
+\]
+In $\cC_T$, $0<T\le a$, average $\Phi$ with the simplex weights. The average is never zero. Pairing with $\Phi(w)$ for a witness $w$ gives a strictly negative result unless all letters equal $-w$, when the average is plainly nonzero. Normalize to obtain $P_T:\cC_T\to S(W)$.
+
+\begin{proposition}\label{first}
+For $0<T\le a$, $P_T$ is a homotopy equivalence.
+\end{proposition}
+\begin{proof}
+Let $B$ be the body of trace-one positive semidefinite symmetric matrices and $J=\sph^{d-1}*\partial B$. Write a point of $J$ as $(v,P,s)$ with $s$ the weight of $v$. The boundary consists of singular matrices in $B$, radially parametrized about $I/d$, so $J\cong S(W)$.
+
+Construct $g:J\to\cC_T$. Ideally use weight $s$ at $v$ and split the remaining weight among both signs of the unit directions of the columns $u_i=\sqrt P\,e_i$, with masses proportional to $|u_i|^2$, equally divided between signs. For the actual map use masses proportional to $(|u_i|^2-\lambda)_+$ for small $\lambda<1/d$. Replace each direction by a probability vector on a fixed finite net, using a continuous partition of unity supported within chordal distance $\eta$ of the direction. This smoothing gives a continuous map to a finite subcomplex. A unit vector $w$ in the kernel of $P$, signed so that $v\cdot w\le0$, witnesses the simplex condition if $\eta<T$. At the join endpoints use any representative.
+
+Before truncation and smoothing the averaged feature equals
+\[
+ \left(\sqrt{1-a}\,s v,\ (1-s)(P-I/d)+s(vv^T-I/d)\right).
+\]
+It stays nonzero as the last summand is scaled to zero. The resulting normalized map is a homeomorphism by radial parametrization and the join coordinates. The errors in the average tend uniformly to zero with $\lambda,\eta$, since the discarded mass before renormalization is at most $d\lambda$ and $\Phi$ is uniformly continuous. Hence $P_Tg$ is an equivalence. Fix such parameters with $\eta<T/4$.
+
+For $0<t\ll T$, on each simplex of $\cC_t$ let $b,M$ be its weighted mean and second moment. For any witness $w$, using $|z|\le-z+2t$ when $-1\le z<t$, we have
+\[
+ w\cdot b<t,\qquad w^TMw\le |b|+2t.
+\]
+Take $\beta>0$ small, then $0<t<T$ sufficiently small that
+\[
+ d(2\beta+2t)<1/2,\qquad
+ \sqrt{2(2\beta+2t)/\lambda}<T/2,\qquad t/\beta<T/2.
+\]
+To define $h:\cC_t\to J$ let $s$ be zero up to $|b|=\beta$, one from $|b|=2\beta$ on, and linear between. Use $v=b/|b|$ when $s>0$. When $s<1$ use
+\[
+ P=\frac{M-\ell I}{1-d\ell},\qquad \ell=\lambda_{\min}(M)\le w^TMw .
+\]
+These formulas are continuous in the join. For a column used by $g$, $|w\cdot u_i|^2\le w^TPw\le 2(2\beta+2t)$ while $|u_i|^2>\lambda$. For the mean direction the product is at most $t/\beta$. Thus the same $w$ works for all original and new letters at $T$. Straight interpolation of probability weights gives $gh\simeq(\cC_t\hookrightarrow\cC_T)$. It is continuous on each closed simplex with image in a finite subcomplex, hence continuous on the CW product with the unit interval.
+
+By Lemmas \ref{comparison} and \ref{descent} and Proposition \ref{critical} this inclusion is an equivalence. Thus $g$ has a right homotopy inverse, and $P_Tg$ supplies a left inverse. This proves the claim.
+\end{proof}
+
+\section{A uniform local model at the regular simplex}\label{local}
+Fix ordered simplex vertices $v_i$. Start with one copy of each label on each side at $(v_i,-v_i)$, $0\le i\le d$. The contacts are the $N=d(d+1)$ off-diagonal products. The differential of their vector has image the sum-zero hyperplane $H\subset\R^N$. Indeed any relation has coefficients constant in each row, since $\{v_j:j\ne i\}$ is a basis and $\sum_{j\ne i}v_j=-v_i$. The same holds in each column. The off-diagonal bipartite graph is connected, and the all-ones relation holds.
+
+Define
+\[
+ V=\{S\in\Sym(d):v_i^TSv_i=0\text{ for all }i\}.
+\]
+It lies in $\Sym_0(d)$ by $\sum v_iv_i^T=(d+1)I/d$. The $d+1$ matrices $v_iv_i^T$ are independent since their Gram matrix has diagonal one and off-diagonal $a^2$. Thus $\dim V=(d+1)(d-2)/2$. In addition to common infinitesimal rotations the kernel contains $(Sv_i,Sv_i)_i$ for $S\in V$. The sum is direct and exhausts the kernel since
+\[
+ 2(d+1)(d-1)-(N-1)=d(d-1)/2+\dim V.
+\]
+
+\paragraph{Coordinates.}
+Use a slice transverse to common rotations. More explicitly take the orthogonal complement $E$ of the kernel and form local coordinates by applying the sphere exponential in each factor to $(Sv_i,Sv_i)_i+e$ with $e\in E$, then applying a common $Q\in O(d)$. At the zero section the differential is invertible. The orbit is embedded with trivial stabilizer of the ordered configuration, so by compactness these coordinates are unique in a uniform tube. Replace $e$ by $h\in H$, the vector of contacts minus their average, using the inverse function theorem. All constructions commute with simultaneous relabelling by simplex symmetries, acting also on the frame and by conjugation on $S$.
+
+At $h=0$ all contacts have a common value $c(S)$ satisfying
+\begin{equation}\label{quadratic}
+ c(S)=a-\frac{2a}{d}\tr(S^2)+O(\norm S^3).
+\end{equation}
+Indeed the correction in $E$ is of second order and the average differential vanishes. For a path tangent to $(Sv_i,Sv_i)$ take the normalized vectors $\exp(S)v_i$ and $-\exp(-S)v_i$. The unnormalized off-diagonal product stays $a$ and each norm is $1+|Sv_i|^2+O(\norm S^3)$. Averaging gives \eqref{quadratic}. In particular $c(S)<a$ at all sufficiently small nonzero $S$.
+
+\paragraph{Arbitrary multiplicities.}
+For any two words using all labels, choose one representative per label on each side. Use the coordinates just constructed on those representatives. Express each extra letter by a tangent displacement from its representative in the moving frame, using smooth isometric tangent frames in small charts. Write $z$ for $h$ together with these displacements and $|z|_\infty$ for the maximum of the sup norm of $h$ and the individual displacement lengths. In a sufficiently small neighborhood the diagonal-label products cannot be maximal. Each remaining branch $f_e$ satisfies
+\begin{equation}\label{trans}
+\begin{aligned}
+ f_e(S,\tau z)&=c(S)+\tau L_{e,S}z+O(\tau^2|z|_\infty^2),\\
+ \partial_\tau f_e(S,\tau z)&=L_{e,S}z+O(\tau|z|_\infty^2).
+\end{aligned}
+\end{equation}
+These estimates for $0\le\tau\le1$ are uniform over word lengths. Each branch uses only the fixed representative variables and at most two individual displacements.
+
+There exists $b_0>0$ independent of all multiplicities such that
+\begin{equation}\label{growth}
+ \max_e L_{e,S}z\ge b_0|z|_\infty .
+\end{equation}
+At $S=0$ the representative branches have derivatives $h_{ij}$, with maximum at least $\norm h_\infty/(N-1)$. For an extra letter of largest displacement $u$, compare with the opposite representatives of distinct labels. The projections of the corresponding signed vertices to $v_i^\perp$ span that tangent space and sum to zero, so their support function is at least $b_1|u|$ for some $b_1>0$. These comparisons give at least $b_1|u|-\norm h_\infty$. Combining the two bounds proves \eqref{growth} at zero, and the same finite collection of branch formulas gives it for all small $S$.
+
+For any maximizing branch at $\tau>0$, comparison with a branch realizing \eqref{growth} in \eqref{trans} gives
+\[
+ \partial_\tau f_e(S,\tau z)\ge b_0|z|_\infty-O(\tau |z|_\infty^2)>0
+ \qquad(z\ne0).
+\]
+Shrink the tube once, uniformly. Radial contraction in $z$ now preserves the closed sublevel $f\le a$. In this sublevel $S=0$ forces $z=0$. Thus contraction also preserves the complement of the critical orbit. A neighborhood of that orbit in the closed sublevel, together with its punctured neighborhood, retracts in the transverse coordinate onto the $S$-disk and its punctured disk over the frame. This includes $\dim V=0$, when the punctured disk is empty.
+
+\begin{lemma}\label{gap}
+Some $\epsilon>0$ independent of $p,q$ excludes all stationary values in $(a,a+\epsilon)$.
+\end{lemma}
+\begin{proof}
+Otherwise take a sequence approaching $a$ from above. Extract Hausdorff limits of both finite point sets and a weak limit of their balancing probabilities on the product of spheres. All limiting cross products are at most $a$. The identities for the conditional expectations pass to the limit by testing against continuous functions of either variable, and the limiting law is supported on contacts. Proposition \ref{critical} and its proof force the two limiting sets, including all points outside the marginal supports, to be opposite simplices. For sufficiently large indices each cluster is present, and all points are in the uniform coordinate ranges above. If $z\ne0$ the inward derivative decreases every maximizing branch. If $z=0$ the value is at most $a$. Both contradict the choice of sequence.
+\end{proof}
+
+
+\section{The attaching diagram}
+Let $Z$ be the bisemisimplicial space $f_{pq}\le a$. Let $Z^\circ$ be obtained by removing exactly the stationary configurations at $a$. It is closed under faces in the sense of a subobject. Indeed, a configuration containing one of the critical configurations as a face can only add copies of its vertices, by the half-space argument of Proposition \ref{critical}.
+
+\begin{lemma}\label{closed}
+The maps $X(a)\to Z^\circ$ and $Z\to X(t)$, for $a<t<a+\epsilon$, are equivalences in every bidegree.
+\end{lemma}
+\begin{proof}
+For the first statement a compact family in $Z^\circ$ avoids the critical set. Its compact subset at level $a$ has a neighborhood disjoint from that set with a decreasing field as in Lemma \ref{descent}. A short flow supported there moves the family into $f<a$ and preserves that open set. This also works for homotopies. The spaces have CW type by semialgebraic triangulation.
+
+For the second statement, in a fixed bidegree triangulate the compact product of spheres compatibly with its closed semialgebraic subset $Z_{pq}$, using the ordinary semialgebraic triangulation theorem \cite{BCR}. The subcomplex has an open neighborhood $U$ retracting by deformation onto it inside $X_{pq}(t)$, by subdivision and an open star. By compactness some $s\in(a,t)$ satisfies
+\[
+ Z_{pq}\subset X_{pq}(s)\subset U\subset X_{pq}(t).
+\]
+The composite from the first to the third space and that from the second to the fourth are equivalences, the latter by Lemmas \ref{descent} and \ref{gap}. Thus all maps are equivalences. Only the gap has to be uniform in the bidegree.
+\end{proof}
+
+Let $\Gamma=\Sa$, $I=\{0,\dots,d\}$, and let $D_V$ be a small closed ball about zero in $V$. Write $A_p=I^{p+1}$ with face maps given by deletion. Define
+\[
+ Y_{pq}=O(d)\times_\Gamma(D_V\times A_p\times A_q).
+\]
+Use the diagonal action, with frame changes compensated by relabelling and conjugation. In $Y'_{pq}$ require either $S\in\partial D_V$ or that one of the two words omit at least one label. For $V=0$ the ball is a point with empty boundary. At $(Q,S)$ evaluate the two words by repeating entries of the representatives from Section \ref{local} at $h=0$. This defines a natural map of pairs $(Y,Y')\to(Z,Z^\circ)$. For incomplete words at $S=0$ the image is noncritical. For $S\ne0$ all off-diagonal products are strictly below $a$ and the diagonal ones are even smaller.
+
+\begin{proposition}\label{square}
+The commutative square
+\[
+\begin{matrix}
+ \|Y'\|&\longrightarrow&\|Y\|\\
+ \downarrow&&\downarrow\\
+ \|Z^\circ\|&\longrightarrow&\|Z\|
+\end{matrix}
+\]
+is a homotopy pushout.
+\end{proposition}
+\begin{proof}
+Fix a bidegree. The open cover by the complement of the critical set and a tube around it gives a homotopy pushout, using the intersection and the two open sets. This follows directly by interpolating with a subordinate partition of unity in the double mapping cylinder. The critical orbits are indexed by pairs of surjective words modulo simultaneous permutation. Clusters are uniquely recognizable for a sufficiently small tube, by separation of the simplex vertices on the first side and the negatives on the second. The relative labelling between sides is determined by the near-antipodal pairs. Equivalently, at fixed bidegree there are finitely many disjoint compact orbits.
+
+For each such pair the map from its ball in $Y$ into the tube and from its boundary in $Y'$ into the punctured tube gives two equivalences. Indeed the transverse contraction of Section \ref{local} acts in a product coordinate neighborhood restricted to $f\le a$, leaving the orbit and the $S$ coordinate unchanged. One may take an open $S$-ball slightly larger than $D_V$, and the boundary sphere of $D_V$ is equivalent to the punctured ball. The ball can be fixed uniformly because the separation of distinct labels and the bounds in Section \ref{local} are uniform. Terms for nonsurjective pairs occur identically on both sides of $Y'\to Y$ and do not change the homotopy pushout. This proves the assertion levelwise. The contractions need not commute with faces. The evaluated maps do, so the double mapping cylinder and the realization argument of Lemma \ref{comparison} give the stated square.
+\end{proof}
+
+\section{Identifying the map over the entire orbit}
+For a realized pair write $\mu,\nu$ for its two weighted lists regarded as probabilities. On $\|Z^\circ\|$ define
+\[
+ L(\mu,\nu)=\int\Phi\,d\mu-\int\Phi\,d\nu .
+\]
+This never vanishes. Indeed the two averages have nonpositive inner product. If they agree, both are zero. The two laws then have zero means and isotropic second moments, and the equality calculation with independent samples in Proposition \ref{critical} applies. All their positive-weight letters form the critical pair, which is excluded. The normalized map $\widehat L:\|Z^\circ\|\to S(W)$ is an equivalence. On $\|X(a)\|$ one can scale the second average to zero without passing through zero, by the same inner product inequality and the nonvanishing of the first average. Apply Lemmas \ref{comparison}, \ref{closed} and Proposition \ref{first}.
+
+Let $\Delta$ be the probability simplex on $I$ and set $K=D_V\times\Delta\times\Delta$. Aggregating letter weights induces a map
+\[
+ (\|Y\|,\|Y'\|)\longrightarrow
+ O(d)\times_\Gamma(K,\partial K).
+\]
+This is an equivalence on each of the two spaces. On a single nonempty alphabet the word space is contractible by prepending a fixed letter, and so is the corresponding simplex. The assertion for missing labels follows by gluing the finitely many face subcomplexes along their intersections. Products and the boundary of $D_V$ give the assertion on each fiber. The equivariant aggregation therefore gives equivalences of associated bundles over $F$ by the homotopy sequences of fibrations and CW type. No equivariant inverse on the word space itself is required. Projection of the larger bundle to $F$ is an equivalence.
+
+The feature difference factors through the aggregated weights. On $K$ it vanishes exactly at the central point $(0,\mathbf u,\mathbf u)$ with $\mathbf u$ uniform. Indeed for nonzero $S$ the strict inequality suffices, and for $S=0$ zero mean forces uniform weights. In the identity frame its derivative there, for sum-zero weight variations $p,q$, equals
+\begin{equation}\label{derivative}
+ (S,p,q)\longmapsto
+ \left(\sqrt{1-a}\sum_i(p_i+q_i)v_i,\
+       \sum_i(p_i-q_i)v_iv_i^T+\frac4d S\right).
+\end{equation}
+The first variations of the representative vertices on the two sides are both $Sv_i$. The opposite signs of their initial values make the second-moment variations add in the difference. This proves \eqref{derivative} using the simplex frame identity. The map is an isomorphism. The sum-zero coordinates parametrize $\R^d$ by the vertices. The sum-zero combinations of the $v_iv_i^T$ inject into $\Sym_0(d)$ and are the orthogonal complement of $V$ there.
+
+In any frame $Q$, rotate the first component by $Q$ and conjugate the second by $Q$. Thus the derivatives give a bundle isomorphism over $F$ with the trivial bundle of fiber $W$. Radially identify $\partial K$ with the unit sphere about its center in its translation space. Evaluating the normalized difference along successively smaller radial copies of this boundary gives a homotopy to the normalized derivative, continuously over $F$. This follows from the uniform differentiability on the compact frame space and invertibility of \eqref{derivative}. Consequently the map from $\|Y'\|$ to $F\times S(W)$ given by frame projection and $\widehat L$ is an equivalence.
+
+\begin{proof}[Proof of Theorem \ref{main}]
+The preceding identifications turn the diagram defining Proposition \ref{square} into
+\[
+ S(W)\ \longleftarrow\ F\times S(W)\ \longrightarrow\ F
+\]
+with the two projections. Its double mapping cylinder is the join. The map from $S(W)$ into the join is nullhomotopic by coning to any one point of $F$. Lemmas \ref{comparison}, \ref{closed} and \ref{gap} transfer the computation and the inclusion to the open nerves. Take $\varepsilon_d>0$ so that $-\cos(r_*+\varepsilon_d)<a+\epsilon$ and $r_*+\varepsilon_d<\pi$.
+
+For $0<r\le\pi/2$ finite nonempty intersections of the balls are contractible by normalized straight segments, since they satisfy strict linear inequalities with nonnegative right side. The nerve lemma for the numerable cover and its naturality for nested covers give the first row. Its map to the second row is nullhomotopic by dimension. Composing inclusions proves all remaining statements.
+\end{proof}
+
+\paragraph{A separate check on death.}
+In the construction of $g$ in Proposition \ref{first} continuously move all the column weights to just their positive signs. The same kernel witness works. There are now at most $d+1$ directions before smoothing, even if $P$ is allowed to range through all of $B$. Any $d+1$ unit vectors admit a unit $w$ with all products at most $1/d$. If their hull does not contain zero in its interior use a separating hyperplane. Otherwise take the outward normal of the facet opposite a vertex of smallest barycentric weight $p$ at zero. The facet height is at most $p/(1-p)\le1/d$. At any fixed scale above $r_*$ choose the smoothing mesh small enough to preserve strictness. Thus the map extends over $\sph^{d-1}*B$, a contractible space. This also proves death independently of the second local calculation.
+
+
+\section{An optimal twelve-part partition}
+For a metric space $A$ let $s_k(A)$ be the infimum of the largest diameter in a cover by at most $k$ sets. This agrees with the partition version, by assigning each point to one containing set. Heppes \cite{Heppes} studied this question on the two-sphere. The argument below allows arbitrary sets. For comparison, \cite{Tol} concerns the six-part problem for arbitrary bounded subsets of three-space and the rate for finite sets in that problem.
+
+\begin{theorem}\label{partition}
+For the geodesic metric on the unit two-sphere,
+\[
+ s_{12}(\sph^2)=\alpha:=\arccos(1/3),\qquad
+ \sup_{\substack{A\subset\sph^2\\1\le |A|\le N}}s_{12}(A)
+     =\alpha-\Theta(N^{-1/2}).
+\]
+In Euclidean distance, both the sphere and the solid ball of diameter one have optimal twelve-part diameter $1/\sqrt3$.
+\end{theorem}
+
+\begin{proof}
+Suppose the sphere has a cover by twelve sets of diameter strictly below $\alpha$. Choose $\delta<\alpha$ larger than the maximum of these diameters, so close to $\alpha$ that $r=\pi-\delta$ belongs to the third interval in Theorem \ref{main}. Color points by a containing set. Points at distance $>\delta$ receive distinct colors.
+
+Let $E$ be the realization of the \emph{doubly discrete} two-list space of Lemma \ref{comparison} with $d=3$ and $t=\cos\delta$. Every cross pair has distance $>\delta$. Interchange of lists and of their barycentric coordinates acts freely on $E$, since the two supports are disjoint. This is a CW space with a free cellular involution and the orbit map is a double cover. The difference of the two weighted color distributions lies in the sum-zero hyperplane of $\R^{12}$ and is nonzero because their supports are disjoint. Normalizing gives an odd map $E\to\sph^{10}$. This construction is continuous on the discrete realization even for an arbitrary coloring.
+
+But $E$ has the mod-two homology of $\sph^{11}$ by Lemma \ref{comparison} and Corollary \ref{bars}. Put $B'=E/(\Z/2)$ and let $w$ be the first Stiefel--Whitney class of the double cover. The mod-two Gysin sequence gives injections
+\[
+ H^i(B')\xrightarrow{\ \smile w\ } H^{i+1}(B')\qquad(0\le i\le10).
+\]
+Indeed for $i>0$ the preceding term $H^i(E)$ is zero, and for $i=0$ the transfer of the constant class is zero because the cover has degree two and $E$ is connected. Equivalently this sequence comes from the pair of disk and sphere bundles of the associated line bundle by the Thom isomorphism. Hence $w^{11}\ne0$, whereas an odd map to $\sph^{10}$ would pull $w$ back from $\mathbb{RP}^{10}$. This proves the lower bound.
+
+For the reverse inequality inscribe a regular dodecahedron and project its twelve faces radially to the sphere. In each pentagon the minimum vertex dot product is $1/3$. For example with $\varphi=(1+\sqrt5)/2$ the standard vertices are $(\pm1,\pm1,\pm1)$ and the cyclic permutations of $(0,\pm\varphi^{-1},\pm\varphi)$, all divided by $\sqrt3$. An edge has length $2/(\varphi\sqrt3)$ and a pentagon diagonal has length $2/\sqrt3$. For two convex combinations $x,y$ of vertices of a face, $x\cdot y\ge1/3$, which cannot decrease on normalization. Thus the bound is attained. On a sphere of diameter one the Euclidean chord at angle $\alpha$ has length $\sin(\alpha/2)=1/\sqrt3$. Coning each part to the origin also covers the ball with the same bound, since the diameter of a convex hull equals the diameter of its generating set and the radius is $1/2$.
+
+For the finite upper estimate, rotate this dodecahedron uniformly. A fixed point is within angular distance $\rho$ of any given rotated vertex with probability at most $\rho^2/4$. Take $\rho=1/(3\sqrt N)$. The union bound gives a rotation keeping all twenty vertices at least $\rho$ from every point of $A$. For a point of $A$ in a projected face write it as $x/|x|$ with $x=\sum\lambda_i v_i$ a convex combination of that face's vertices. Let $\lambda_j$ be largest. If $e$ is the edge length then
+\[
+ 1-|x|^2=\sum_{i<k}\lambda_i\lambda_k|v_i-v_k|^2
+ \ge(e^2/5)(1-\lambda_j).
+\]
+Also $|x/|x|-v_j|\le 2|x-v_j|\le 4(1-\lambda_j)$, whereas the left side is at least $2\rho/\pi$. Thus $|x|\le1-c\rho$ for an absolute $c>0$. The dot product of any two normalized points in this face is at least $(1/3)/(1-c\rho)^2$, giving a diameter at most $\alpha-c'\rho$.
+
+Conversely a maximal angular $h$-separated set is an $h$-net of cardinality $O(h^{-2})$ by disjoint caps of radius $h/2$. Choose $h=C/\sqrt N$ with $C$ sufficiently large. Extending a partition of this net to the sphere by nearest points increases maximum diameter by at most $2h$, proving the other estimate.
+\end{proof}
+
+The same argument with the middle interval gives a lower bound $D+2=d(d+3)/2$ for the number of sets of diameter strictly below $\pi/2$ covering $\sph^{d-1}$. Indeed one can take $\delta<\pi/2$ as close to $\pi/2$ as desired, and a coloring by $D+1$ colors would give an odd map to $\sph^{D-1}$ from a mod-two homology $D$-sphere.
+
+\begin{thebibliography}{9}
+\bibitem{AA} M. Adamaszek and H. Adams, The Vietoris--Rips complexes of a circle, \emph{Pacific J. Math.} \textbf{290} (2017), 1--40, Section 9. \href{https://arxiv.org/abs/1503.03669}{arXiv:1503.03669}.
+\bibitem{AJM} H. Adams, E. Jauhari and S. Mallick, Homotopy connectivity of \Cech\ complexes of spheres, \emph{Discrete Comput. Geom.} \textbf{76} (2026), 1742--1762. \href{https://arxiv.org/abs/2502.00122v2}{arXiv:2502.00122v2}.
+\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy, \emph{Real Algebraic Geometry}, Springer, 1998, Section 9.2.
+\bibitem{ERW} J. Ebert and O. Randal-Williams, Semisimplicial spaces, \emph{Algebr. Geom. Topol.} \textbf{19} (2019), 2099--2150. \href{https://arxiv.org/abs/1705.03774}{arXiv:1705.03774}.
+\bibitem{MW} F. M\'emoli and Q. Wang, Critical diameters and Vietoris--Rips filtrations, \href{https://arxiv.org/abs/2609.33009v2}{arXiv:2609.33009v2}, 2026.
+\bibitem{Heppes} A. Heppes, Decomposing the 2-sphere into domains of smallest possible diameter, \emph{Period. Math. Hungar.} \textbf{36} (1998), 171--180. \href{https://doi.org/10.1023/A:1004681709417}{doi:10.1023/A:1004681709417}.
+\bibitem{Tol} A. Tolmachev, The optimal diameter bound for partitioning three-dimensional sets into six parts, \href{https://arxiv.org/abs/2612.37824v1}{arXiv:2612.37824v1}, 2026.
+\end{thebibliography}
+
+\noindent AI assistance was used.
+\end{document}

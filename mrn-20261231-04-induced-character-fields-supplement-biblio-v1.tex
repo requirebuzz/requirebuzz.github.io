@@ -1,0 +1,56 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=29mm}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Gal}{Gal}
+\title{Induced Character Fields for Non-Galois Totally Real Fields}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the possible relative coefficient groups for a fixed totally real field and a family of ray-class characters of coprime order. In natural symmetric degree three or at least five, induction preserves the character's value field without that order restriction. A quartic field with no nontrivial automorphisms realizes the sharp quadratic loss.
+\end{abstract}
+\section{A finite-group classification}
+Let \(N\) be the Galois closure of a totally real field \(K\). Put \(G=\Gal(N/\mathbf Q)\), \(H=\Gal(N/K)\), \(U=G_N\), and use \(G_K\) for the absolute Galois group. For \(\eta\) a finite-order character of \(G_K\), let \(C(\eta)\) be its value field and \(C_I(\eta)\) the trace field of its induction to \(G_{\mathbf Q}\). The latter is the field in Kwon--Sun's Question JLS-prime \cite{KS}: it equals the field of norm-grouped Dirichlet coefficients with indices prime to a prescribed prime. Indeed, Chebotarev recovers all trace values from good-prime coefficients, and the Euler factors of the induced representation (on inertia invariants at ramified primes) depend Galois-equivariantly on its isomorphism class.
+For \(H\le J\le G\) define
+\[
+ B_J=\{g\in N_G(J):\mathbf C[J/H]\simeq
+                  \mathbf C[J/gHg^{-1}]\text{ as }J\text{-modules}\}.
+\]
+This stabilizer of a permutation character contains \(J\) normally.
+\begin{theorem}
+For \(\eta=(\theta|_{G_K})\beta\), where \(\theta\) is an odd quadratic Dirichlet character and \(\beta\) is totally even of order prime to \(|G|\), the possible groups \(\Gal(C(\eta)/C_I(\eta))\) are exactly the abelian quotients of subgroups of \(B_J/J\), for \(H\le J\le G\). One may additionally require the two character conductors to avoid finitely many primes, choosing \(\theta\) accordingly.
+\end{theorem}
+\begin{proof}
+Twisting by the rational character \(\theta\) leaves both fields unchanged. Set \(\alpha=\beta|_U\), of order \(M=\operatorname{ord}(\beta)\), and let \(J\) be its stabilizer. Write \(\widetilde J\) for the preimage in \(G_{\mathbf Q}\). There is a unique extension \(\widetilde\alpha\) to \(\widetilde J\) with values in \(\mu_M\): take the determinant of \(\Ind_U^{\widetilde J}\alpha\), divide by the determinant for the trivial character, and raise to the inverse of \(|J|\) modulo \(M\). The ratio takes values in \(\mu_M\), and on \(U\) is \(\alpha^{|J|}\). Uniqueness follows from coprimality; the restriction to \(G_K\) is \(\beta\). The assertion is immediate if \(M=1\).
+
+The \(\alpha\)-isotypic subspace of \(\Ind\beta\) is \(\widetilde\alpha\otimes\mathbf C[J/H]\) as a \(\widetilde J\)-module by the coset description. If \(\sigma\) preserves the induction then \(\alpha^\sigma=g\alpha\); the common stabilizer of \(\alpha^\sigma\) and \(\alpha\) implies \(g\in N_G(J)\). Comparing the isotypic subspaces gives \(g\in B_J\). Conversely if \(\alpha^\sigma=g\alpha\) and \(g\in B_J\), the unique extensions and the permutation module isomorphism give the same induction, first to \(\widetilde J\) up to \(g\)-conjugacy and then to \(G_{\mathbf Q}\). Such \(g\)'s form a subgroup, with kernel \(J\) on the coefficients, proving necessity.
+
+For sufficiency choose \(J\le S\le B_J\) and a surjection \(S/J\to A\). For \(A=1\) use \(\beta=1\). For each nontrivial cyclic coordinate of \(A\) of order \(d_i\), choose distinct odd \(\ell_i\equiv1\pmod{d_i}\) prime to \(|G|h_N\), and let \(\rho_i:S\to\mathbf F_{\ell_i}^{\times}\) encode the coordinate. Choose \([N:\mathbf Q]\) distinct auxiliary rational primes split completely in \(N(\mu_{\ell_i})\), all outside the forbidden set and disjoint for different \(i\). The local order-\(\ell_i\) character spaces over each auxiliary prime form a regular \(\mathbf F_{\ell_i}[G]\)-module. In each copy choose
+\[
+ v_i=\sum_{s\in S}\rho_i(s)^{-1}e_s.
+\]
+Some nonzero combination of these copies annihilates global units since their rank is \([N:\mathbf Q]-1\) and their torsion has no \(\ell_i\)-part. The ray-class sequence and \(\ell_i\nmid h_N\) extend this tuple uniquely to an order-\(\ell_i\) character \(\phi_i\) of \(U\). The support shows that scalar stabilization is exactly \(S\), which acts through \(\rho_i\). The product \(\phi=\prod_i\phi_i\) is fixed by \(J\), so extend it to \(\widetilde J\) by the determinant argument and restrict to \(G_K\) for \(\beta\). It is even and unramified at the forbidden primes: the inertia character is trivial on \(U\) there and any residual inertia image has order dividing \(|G|\), coprime to the character order.
+
+Every \(g\in S\) induces a coefficient automorphism of \(\phi\) and, by the permutation module isomorphism at the prescribed \(J\), preserves the induction. Any coefficient automorphism preserving the induction must take \(\phi\) to a conjugate, and the support of each \(\phi_i\) forces the conjugating element into \(S\). The image is exactly \(A\). In this construction the actual stabilizer of \(\phi\) can be larger than \(J\); this does not change induction from the prescribed \(\widetilde J\) or the image of \(S\).
+\end{proof}
+\section{The natural symmetric action}
+\begin{theorem}
+If \(G=S_d\) and \(H=S_{d-1}\) in the natural action, then \(C_I(\eta)=C(\eta)\) for every finite-order \(\eta\) when \(d=3\) or \(d\ge5\). In degree four the relative degree is at most two, and two occurs for a totally real field \(K\) with \(\operatorname{Aut}_{\mathbf Q}(K)=1\), even with \(\eta\) totally odd.
+\end{theorem}
+\begin{proof}
+The stabilizer of \(\eta|_U\) is \(H\) or \(G\). A coefficient automorphism preserving the induction sends \(\eta|_U\) to a conjugate. The stabilizer is unchanged, so self-normalization of \(H\) in the first case, and invariance in the second, imply this conjugate equals \(\eta|_U\). Thus \(\eta^\sigma/\eta\) is trivial or the sign character of \(H\). A lift of an odd permutation with exactly one fixed point has a trace with exactly one, nonzero, coset summand, ruling out sign. Such an element is a \((d-1)\)-cycle for odd \(d\), or the product of disjoint cycles of lengths \(2\) and \(d-3\) for even \(d\ge6\). In degree four the two quotient characters still give the bound; the sign twist preserves the trace exactly when all transposition lifts have trace zero, since the other odd class consists of four-cycles with no fixed points.
+
+Let \(\widetilde G\) be the binary octahedral group, the inverse image in \(\mathrm{SU}(2)\) of the cube rotation group \(S_4\). It is solvable. By Fehm--Legrand \cite[Theorem 1.1]{FL}, realize it over \(\mathbf Q\) with the real place split. The fixed field of the preimage \(\widetilde H\) of a point stabilizer is totally real of degree four, its closure has group \(S_4\), and self-normalization gives \(\operatorname{Aut}_{\mathbf Q}(K)=1\). The inverse image of the normal \(C_3\le S_3\) is \(C_6\); quotienting \(\widetilde H\) by its unique subgroup of order three gives \(C_4\), since a transposition lift squares to the nontrivial central element. Pull back a faithful character \(\beta\) of \(C_4\). Then \(\beta^{-1}=\beta\,\mathrm{sgn}|_{\widetilde H}\).
+
+A transposition lift \(x\) is conjugate to \(-x\): disjoint transpositions are distinct commuting half-turns about perpendicular axes, whose pure quaternion lifts anticommute. The central \(-1\) acts by \(-I\) on \(\Ind\beta\), so the trace at \(x\) is zero. It follows that \(\Ind\beta\) is unchanged under the sign twist, equivalently under conjugation of \(i\); the trace field is rational while the value field is \(\mathbf Q(i)\). Twisting by the restriction of an odd quadratic Dirichlet character makes the character totally odd without changing either field.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{KS} J. Kwon and H.-S. Sun, \emph{Cyclotomic fields are generated by cyclotomic Hecke \(L\)-values of totally real fields, II}, \href{https://arxiv.org/abs/2409.04661}{arXiv:2409.04661v1}.
+\bibitem{FL} A. Fehm and F. Legrand, \emph{A note on finite embedding problems with nilpotent kernel}, \href{https://arxiv.org/abs/2011.07536}{arXiv:2011.07536}.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}

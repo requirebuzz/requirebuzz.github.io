@@ -1,0 +1,262 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=28mm}
+\hypersetup{hidelinks,pdftitle={Integral Selmer modules in every intermediate field of the conductor-19 towers},pdfauthor={requirebuzz}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Norm}{N}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\F}{\mathbf F}
+
+\title{Integral Selmer modules in every intermediate field of the conductor-\(19\) towers}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For \(E=X_0(19)\), \(p=5,11\), and \(K_i=\Q(\zeta_{3^i})\), we compute the ordinary \(p\)-primary Selmer dual over every intermediate field in the compositum of all \(\Z_p\)-extensions of \(K_i\). It is the completed regular module of the part of the intermediate field contained in the maximal anticyclotomic subextension. We also compute the signed action in the infinite-rank tower over \(\bigcup_i K_i\), giving a Selmer corank formula in nonnormal finite fields. The resulting descent of Mordell--Weil points is an equality of full groups, not just after tensoring with \(\Q_p\).
+\end{abstract}
+
+\section{The statements}
+Throughout, \(p\in\{5,11\}\). Let \(K_i=\Q(\zeta_{3^i})\), \(i\ge1\), let \(L_i\) be the compositum of the \(\Z_p\)-extensions of \(K_i\), and let \(A_i/K_i\) be its maximal anticyclotomic subextension: complex conjugation acts by inversion on its Galois group. We use ordinary \(p\)-primary Selmer groups with the Kummer local conditions at finite levels. Over algebraic infinite extensions use the direct limit with restriction, and write \(X(F)\) for the Pontryagin dual. Set \(K_*=\bigcup_i K_i\), \(L_*=\bigcup_i L_i\), \(A_*=\bigcup_i A_i\); the inclusions follow by restriction and base change of the abelian \(\Z_p\)-extensions. Write \(C_i=\operatorname{Gal}(L_i/A_i)\).
+\begin{theorem}\label{t:finite}
+Let \(p=5\) or \(11\). For every intermediate field \(K_i\subseteq F\subseteq L_i\), with no finiteness hypothesis, there is an isomorphism
+\[
+ X(F)\simeq
+ \Z_p[[\operatorname{Gal}(F\cap A_i/K_i)]].
+\]
+It is equivariant for \(\operatorname{Gal}(F/K_i)\) via restriction and compatible with the duals of Selmer restriction, after choosing one generator at the top. The formula also holds when \(\operatorname{Gal}(F/K_i)\) has torsion.
+\end{theorem}
+\begin{theorem}\label{t:infinite}
+The field \(L_*\) is the compositum of all \(\Z_p\)-extensions of \(K_*\), and
+\[
+ \Gamma_*:=\operatorname{Gal}(L_*/K_*)=C_*\times B_*,
+ \qquad C_*\simeq\Z_p,\qquad
+ B_*=\operatorname{Gal}(A_*/K_*)\simeq\prod_{j\ge1}\Z_p.
+\]
+Let \(\Delta_*=\operatorname{Gal}(K_*/\Q)\), and choose a complement to \(\Gamma_*\) in \(\operatorname{Gal}(L_*/\Q)\). Write \(\chi\) for the character of \(\Q(\sqrt{-3})/\Q\), and let \(V=\Z_p[[B_*]]\otimes\Z_p(\chi)\), where \(C_*\) acts trivially, \(B_*\) acts by translation, and \(\delta\in\Delta_*\) takes \([b]\) to \(\chi(\delta)[\delta b\delta^{-1}]\).
+For any \(\Q\subseteq F\subseteq L_*\) and \(H=\operatorname{Gal}(L_*/F)\),
+\[
+ X(F)\simeq V_H,\qquad
+ E(F)=E(F\cap A_*),\qquad
+ \mathrm{Sha}(E/(F\cap A_*))[p^\infty]\simeq\mathrm{Sha}(E/F)[p^\infty].
+\]
+Coinvariants use closed spans, and the last isomorphism is restriction. Over infinite fields the \(p\)-primary group in the last formula means its direct limit from finite fields.
+
+For finite \(F/\Q\), let \(N\) be the image of \(H\cap\Gamma_*\) in \(B_*\). Then \(X(F)\) is \(\Z_p\)-free of rank the number of orbits on \(B_*/N\) for which \(\chi\) is trivial on the stabilizer. For example, if \(M\subset A_i\), \(M/K_i\) is finite of degree \(p^a\), and \(F\) is fixed by complex conjugation inside \(M\), then this rank is \((p^a-1)/2\).
+\end{theorem}
+
+\section{Modular-symbol calculations}
+Use the model \(y^2+y=x^3+x^2-9x-15\) for \(X_0(19)\).
+A Manin-symbol path indexed by \((c:d)\in\mathbf P^1(\F_{19})\) is \(g0\longrightarrow g\infty\), where \(g\in\mathrm{SL}_2(\Z)\) has bottom row \((c,d)\) modulo 19. Write \(M_\epsilon(c,d)\) for the following integral primitive vectors, ordered by \((0:1),\dots,(18:1),(1:0)\):
+\[
+\begin{array}{c|rrrrrrrrrr}
++&-2&0&-6&-6&-3&3&6&0&0&6\\
+-&0&0&0&0&-1&-1&0&0&0&0\\ \hline
++&6&0&0&6&3&-3&-6&-6&0&2\\
+-&0&0&0&0&1&1&0&0&0&0
+\end{array}
+\]
+They satisfy the two Manin relations, the sign relation and one Hecke relation:
+\begin{align*}
+ M(c,d)+M(d,-c)&=0,\\
+ M(c,d)+M(d,-c-d)+M(-c-d,c)&=0,\\
+ M(-c,d)&=\epsilon M(c,d),\\
+ 3M(0,1)&=M(2,1).
+\end{align*}
+The last relation follows from \(a_2(E)=0\): on \(0\to\infty\), the three Hecke paths are two copies of \(0\to\infty\) and \(1/2\to\infty\), and \(M(2,1)\) is the path \(0\to1/2\). The relation matrix for each sign has rank \(19\) modulo 5, as reproduced in the appendix, and hence rank \(19\) over \(\Q\).
+
+These vectors differ from the true signed modular symbols divided by the corresponding periods by rational factors which are \(p\)-adic units for \(p\nmid 2\cdot3\cdot19\). Indeed, the pullback of the N\'eron differential is \(2\pi i f(z)\,dz\) up to a \(p\)-unit: at the smooth infinity cusp of the good integral model, the parameter is \(q\), and the integral cotangent generator has unit leading coefficient there. The two cusps are \(0,\infty\); the relative homology is generated by the absolute homology and \(0\to\infty\). The last relation shows that three times this extra period is an absolute period, since \(0\) and \(1/2\) are equivalent cusps. The integral signed lattice differs from the projected absolute lattice only by an index dividing two. Conversely each absolute signed period is an integer combination of projected Manin symbols. These statements show integrality and primitivity at each such \(p\), and the one-dimensional kernel and the displayed primitive vectors give the asserted unit factors (one per sign).
+
+Write \(S_\epsilon(a,b)\) for the path \(a/b\to\infty\) evaluated on the displayed vector, with \(a\) read modulo \(b\). For \(0<a<b\) and coprime \(a,b\), the ordinary continued fraction has denominator sequence \(q_{-1}=0,q_0=1,\ldots,q_t=b\). Traversing successive convergents gives
+\[
+ S_\epsilon(a,b)=M_\epsilon(0,1)+
+ \sum_{\substack{1\le j\le t\\j\ \mathrm{odd}}}-M_\epsilon(q_j,q_{j-1})+
+ \sum_{\substack{1\le j\le t\\j\ \mathrm{even}}}M_\epsilon(q_{j-1},q_j).
+\]
+Set \(S_\epsilon(0,1)=M_\epsilon(0,1)\). Fourier expansion and the Gauss-sum identity show that
+\[
+ \sum_{a\in(\Z/m)^\times}\psi^{-1}(a)S_{\psi(-1)}(a,m)
+\]
+is the normalized central value \(\tau(\psi^{-1})L(E,\psi,1)/\Omega^{\psi(-1)}\) times a unit factor depending only on the sign. Here \(\tau\) denotes the primitive Gauss sum and \(\Omega^\pm\) are the N\'eron periods. Thus unit tests may be done on the symbol sum itself.
+
+\subsection{Primitive characters of conductor at least \(9\)}
+\begin{lemma}\label{lem:triple}
+For each \(i\ge2\) and each sign \(\epsilon\), some unit \(a\) modulo \(3^i\) has
+\[
+ \big(S_\epsilon(a+j3^{i-1},3^i)\big)_{j=0,1,2}
+\]
+nonconstant over the integers. It may be chosen as one of \(1,2,5\) in a fixed priority order depending on \(i\bmod36\), except when \(i\equiv1\bmod36\), where \(a=3^{(i-3)/2}+1\) works for both signs.
+\end{lemma}
+\begin{proof}
+For \(2\le i\le37\), the indices giving a constant triple for each fixed \(a\) are tabulated below. In both signs the three lists intersect only at \(37\); the moving \(a\) at \(37\) gives \((-5,4,4)\) for the positive sign and \((-1,0,-2)\) for the negative sign. The appendix reproduces the entire table.
+\[
+\begin{array}{c|l|l}
+a&+&-\\\hline
+1&10,19,28,37&3,8,10,12,17,19,21,26,28,30,35,37\\
+2&10,19,28,37&10,19,28,37\\
+5&5,14,18,33,37&8,30,37
+\end{array}
+\]
+
+For clarity we give the parabolic calculation in the generality needed later. Write \(j/3^s=b/c\) in lowest terms, including \(0/1\), with \(s\ge1\). Put \(z=j/3^s+a/3^i\) and choose \(\gamma\in\mathrm{SL}_2(\Z)\) whose first column is \((b,c)^{\mathsf T}\) and whose lower right entry is \(d\). Then
+\[
+ \gamma^{-1}z=-d/c-\frac{3^i}{c^2a}.
+\]
+If \(a\in\{1,2,5\}\), the change for \(i\mapsto i+36\) is an integer multiple of 19 as soon as \(i\ge2s\), since \(c\mid 3^s\) and \(19\cdot 2\cdot 5\mid 3^{36}-1\). Conjugating the corresponding translation by \(\gamma\) gives an element of \(\Gamma(19)\). The modular symbol from \(z\) to the fixed cusp \(b/c\) is unchanged; adding the constant path \(b/c\to\infty\) gives equality for the symbols in question. The same statement holds for the signed projections, since reflection preserves the congruence group.
+
+For the moving \(a=u+1\), with \(u=3^{(i-3)/2}\), we have \(3^i=27u^2\) and
+\[
+ \gamma^{-1}z=-d/c-\frac{27(u-1)}{c^2}-\frac{27}{c^2(u+1)}.
+\]
+Put \(u'=3^{18}u\). For \(i\ge8s+9\), the difference \(\Delta u=u'-u\) is divisible by \(19\,3^{4s+3}\). An integer translation divisible by 19 removes the change in the middle term. The fixed cusp \(w=-d/c-27(u-1)/c^2\) has reduced denominator \(C\) dividing \(c^2\). Use a new integral matrix of determinant one taking \(\infty\) to \(w\). In its inverse coordinate, the remaining change is \(c^2\Delta u/(27C^2)\), again an integer multiple of 19. Both translations act by conjugates in \(\Gamma(19)\), so the signed path integrals are unchanged. This applies to \(s=1\) starting at \(i=37\). It proves the periodicity needed for both parts of the table and the moving case.
+\end{proof}
+
+
+In the table's nonconstant triples one can choose a nonzero difference of absolute value \(9,18,27\) (positive sign) or \(1,2,3\) (negative sign). The appendix checks this directly for the chosen triple in each residue class. The fixed representatives and the moving triple therefore remain nonconstant modulo 5 and 11. These primes are primitive roots modulo every \(3^j\), since they have order two modulo 3 and \(v_3(p^2-1)=1\). The minimal polynomial of a primitive \(3^{i-1}\)-st root of unity over \(\F_p\) is
+\(\Phi_{3^{i-1}}(X)=1+X^{3^{i-2}}+X^{2\cdot3^{i-2}}\).
+Pairing \(a\) with \(-a\) in the character sum gives twice a polynomial in this root of degree less than \(3^{i-1}\). Divisibility by \(\Phi_{3^{i-1}}\) would force constancy on every triple corresponding to the subgroup of order three. Thus the normalized values for the primitive characters of conductor at least 9 are units at every prime above \(p\).
+
+\subsection{Conductor \(3\) and the trivial character}
+The quadratic character \(\chi\) of conductor \(3\) has \(S_-(1,3)=S_-(2,3)=0\).
+For \(a\) prime to \(p\), let \(t(a)\) be the representative in \([0,p-1]\) of
+\((a^{p-1}-1)/p\bmod p\). On the units modulo \(3p^2\), the following sums (separated into \(a\equiv1,2\bmod 3\)) follow from the same continued-fraction calculation:
+\[
+ \begin{array}{c|cc}
+ p &\sum S_-(a,3p^2)&\sum t(a)S_-(a,3p^2)\\\hline
+ 5 &(0,0)&(-4,4)\\
+ 11&(0,0)&(-12,12)
+ \end{array}
+\]
+The trivial-character symbol is \(S_+(0,1)=-2\).
+
+\section{The cyclotomic bound and exact control}
+Let \(K_i^{\rm cyc}\) be the cyclotomic \(\Z_p\)-extension of \(K_i\). We use the ordinary Fitting containment of Kataoka \cite[Theorem 1.5 and Remark 1.6]{Kataoka}, with the relaxed set of primes \(S=\{3\}\). On the ordinary component the theorem says that the zeroth Fitting ideal of the \(S\)-relaxed dual over \(K_i(\mu_{p^\infty})\) contains the \(S\)-imprimitive \(p\)-adic \(L\)-function. Here are the hypotheses in this application.
+
+The mod-\(p\) representation is irreducible: at 3 for \(p=5\) the polynomial is \(x^2+2x+3\), and at 7 for \(p=11\) the discriminant is \(-27\); in both cases the discriminant is nonsquare. At the split multiplicative prime 19, the Tate parameter has valuation 3 (the discriminant is \(-19^3\) and \(-c_6\equiv1\bmod19\)). Consequently inertia gives the full upper unipotent subgroup over \(\Z_p\). An irreducible mod-\(p\) conjugate supplies a second transverse fixed line; using generators of the two lines as basis gives both full elementary subgroups. They generate \(\mathrm{SL}_2(\Z_p)\), and the cyclotomic determinant is surjective. At 19, \(K_i(\mu_p)\) is unramified and the Tamagawa number is prime to \(p\), so the multiplicative-prime hypothesis holds. At 3 there is no local \(p\)-torsion: \(K_i\) is totally ramified there. For \(p=5\) the Frobenius roots are not in \(\F_5\), so their prime-to-\(p\) orders cannot divide 4; for \(p=11\) the roots 2 and 7 have order 10 while \(\ord_{\F_{11}^{\times}}(3)=5\). These exclude invariants at the residue degrees arising in \(K_i(\mu_{p^\infty})\). At \(p\) there is good ordinary reduction, \(a_p=3\), and its order modulo \(p\) is 4 or 5, respectively. It never divides \(2\cdot3^{i-1}\), nor that degree times a power of \(p\). This verifies the usual nonanomaly for the local conditions below.
+
+The trivial component for \(\operatorname{Gal}(\Q(\mu_p)/\Q)\) is a direct summand, and restriction injects the ordinary Selmer group over \(K_i^{\rm cyc}\) into the corresponding relaxed component. Its dual is a quotient, so its Fitting ideal still contains the projected \(p\)-adic \(L\)-function. We split the prime-to-\(p\) characters of \(\operatorname{Gal}(K_i/\Q)\) over an unramified coefficient ring. Using the interpolation conventions in \cite[(2.4)--(2.6)]{Kataoka}, the unramified interpolation factors at \(p\) are units for all these characters by the order check. The Euler factor at 3 for the trivial character is \(1-a_3/3+1/3=2\); the other characters are ramified at 3 and have no such factor. The modular-symbol calculations imply that the trivial component and the components of conductor at least 9 have unit constant term, hence the corresponding duals vanish.
+
+On the quadratic component the constant term is zero. The order-\(p\) character \(\eta(a)=\zeta_p^{t(a)}\) has conductor \(p^2\). Interpolation at \(\chi\eta\) is a unit times the associated full modular-symbol sum: the factor \(\alpha^{-2}\) is a unit for the ordinary root \(\alpha\), and the possibly nonunit ramified Gauss factor is retained inside the sum, not removed. With \(\varpi=\zeta_p-1\), reduction modulo \(\varpi^2\) gives \(\eta^{-1}(a)=1-\varpi t(a)\). The displayed computation makes the valuation exactly one. Taking the variable \(T=\gamma-1\) from a topological cyclotomic generator, evaluation at this character sends \(T\) to a uniformizer times a unit. Thus the quadratic \(p\)-adic \(L\)-function is \(T\) times a unit. The quotient dual is killed by \(T\) because \(\operatorname{Fitt}_0\subseteq\operatorname{Ann}\), and is cyclic by Nakayama: a module requiring at least two generators has zeroth Fitting ideal contained in the square of the maximal ideal. The point
+\[
+ P=\big(-2,(-1+\sqrt{-3})/2\big)
+\]
+has infinite order, since \(x(3P)=-503/196\) and \(3P\) is nonzero in the torsion-free formal group over the unramified local field at 7. The exact control below and the Kummer map now give
+\[
+ X(K_i^{\rm cyc})\simeq\Z_p,\qquad X(K_i)\simeq\Z_p,
+\]
+with trivial cyclotomic action. In both cases the action from \(\operatorname{Gal}(K_i/\Q)\) is \(\chi\), as the nonzero rank from \(P\) is anti-invariant.
+
+\subsection{Control at arbitrary layers}\label{s:control}
+Put \(D=E[p^\infty]\). At a \(p\)-adic field \(B\) in a finite \(p\)-extension of \(K_i\), the ordinary filtration is \(0\to D^+\to D\to D^-\to0\). The unramified \(D^-\) has no invariants by the residue-degree calculation, and \(D^+[p]\) has nontrivial cyclotomic inertia: the inertia action of order \(p-1\) cannot be killed by the \(p\)-extension of an unramified base. Thus \(D(B)=0\), also implying the global vanishing. The local Kummer condition is
+\(\ker(H^1(B,D)\to H^1(B,D^-))=H^1(B,D^+)\).
+One inclusion follows by taking divisions in the formal group of a finite-index subgroup of points. For equality, the right side is divisible of corank \([B:\Q_p]\): use local Tate duality and the vanishing of invariants of \(D^-\) on the Cartier dual side, and the local Euler characteristic. The Kummer image is divisible of the same corank and hence equal. The quotient local condition embeds into \(H^1(B,D^-)\), on which restriction is injective by inflation--restriction and the same invariant vanishing.
+
+Away from \(p\) the Kummer condition is zero. For an unramified extension, the kernel of restriction on \(H^1\) is contained in the unramified subgroup. At good primes, \(\operatorname{Frob}-1\) is surjective on \(D\) by the Weil bounds; at 19 its action is surjective on inertia invariants \(\mu_{p^\infty}\), using the Tate parameter valuation 3. Thus the unramified subgroup is zero also at 19. This applies because all these \(\Z_p\)-extensions are unramified outside \(p\). Now global inflation--restriction and the local injections show that every finite restriction identifies the lower Selmer group with the upper invariants. For infinite levels the same argument uses continuous cohomology or takes direct limits of the finite-level statement: a fixed class is represented at a finite level, and injectivity of all later restrictions means it is fixed already by every element acting there. Consequently \(X(F)\) is the appropriate group of closed coinvariants, compatibly with all restrictions.
+
+\section{Determination of the modules}
+Leopoldt for abelian fields and class field theory give
+\(\operatorname{Gal}(L_i/K_i)=C_i\times B_i\), with \(C_i\simeq\Z_p\) the cyclotomic direction and \(B_i=\operatorname{Gal}(A_i/K_i)\simeq\Z_p^{3^{i-1}}\). Indeed \(p\) is inert; the \(p\)-adic local principal units have each sign dimension \(3^{i-1}\), and the global units remove \(3^{i-1}-1\) dimensions on the plus side. The two sign factors split integrally as \(p\) is odd.
+
+For every finite \(M/K_i\) inside \(A_i\), the extension \(M/K_i^+\) is dihedral in the sense that conjugation inverts the abelian \(p\)-group. It is unramified outside \(p\). At a ramified \(p\)-adic place fixed by conjugation, \(E\) has good ordinary reduction and no local \(p\)-torsion by Section~\ref{s:control}; this is the good ordinary case of the local hypothesis in \cite[Theorems 7.1--7.2]{MR}, not the stronger splitting hypothesis of their introductory Theorem B. Applying these theorems to the odd lower Selmer corank gives
+\(\operatorname{rank}_{\Z_p}X(M)\ge[M:K_i]\). Exact control and compact Nakayama give a surjection from \(\Z_p[\operatorname{Gal}(M/K_i)]\); comparison of ranks makes its kernel torsion, hence zero. Thus all finite anticyclotomic levels have the regular module.
+
+Write \(\Lambda=\Z_p[[C_i\times B_i]]\), choose a topological generator \(c\) of \(C_i\), and apply compact Nakayama to write \(X(L_i)=\Lambda/J\). The anticyclotomic finite layers show \(J\subseteq(c-1)\) by passage to the inverse limit. The cyclotomic result shows that the image of \(J\) upon setting \(B_i=1\) is \((T)\), where \(c-1\mapsto T\). Writing \(J=(c-1)J'\), the image of \(J'\) contains a unit, so \(J'=\Lambda\). Therefore \(X(L_i)=\Lambda/(c-1)\); Theorem~\ref{t:finite} follows by exact control.
+
+\section{The infinite-rank tower and point descent}
+Because \(L_i\cap K_*=K_i\), the restriction maps exhibit \(\Gamma_*\) as the inverse limit of the finite-rank groups. They are isomorphisms on the plus directions and split surjections on the free minus directions. Their ranks grow without bound, giving the displayed product for \(B_*\).
+
+To see that all \(\Z_p\)-extensions of \(K_*\) are included, take \(f:G_{K_*}\to\Z_p\) continuous. Modulo \(p^n\), its stabilizer is open under the continuous conjugation action of \(\operatorname{Gal}(K_*/K_1)\); this follows from compactness of \(G_{K_*}\) and discreteness of the finite target. A subgroup \(\operatorname{Gal}(K_*/K_i)\) therefore fixes \(f\bmod p^n\). Since this subgroup is pro-3, normalized averages over finite orbits modulo each \(p^a\) define a continuous invariant \(\Z_p\)-valued homomorphism \(f_i\) congruent to \(f\bmod p^n\). Inflation--restriction extends \(f_i\) to \(G_{K_i}\): the relevant first and second cohomology groups with coefficients \(\Z/p^a\) vanish, and the unique extensions are compatible. Hence \(f_i\) vanishes on \(G_{L_*}\). With arbitrary \(n\), \(f\) vanishes there too.
+
+Profinite Schur--Zassenhaus splits the pro-\(p\) kernel against the pro-\(p'\) quotient \(\Delta_*\). Each \(X(L_i)\) is the regular \(B_i\)-module and its augmentation has character \(\chi\). The \(\Delta_*\)-action on a fixed \(X(L_i)\) factors through a finite prime-to-\(p\) group: the kernel above \(\operatorname{Gal}(K_i/\Q)\) maps to the pro-\(p\) group \(\operatorname{Gal}(L_i/K_i)\) trivially. Hence projection to the \(\chi\)-component of the finite group preserves the augmentation and supplies an eigenvector generator. Successive lifts of generators can be projected the same way without changing their images downstairs, so one obtains compatible generators. This gives \(X(L_*)=V\) with the stated action.
+
+For \(F\supseteq K_*\), take the inverse limit of Theorem~\ref{t:finite} for \(F\cap L_i\), since \(L_i\cap A_*=A_i\). This computes \(X(F)\) as \(V_H\), compatibly with restriction. For any other \(F\), pass through \(FK_*\). The extension \(FK_*/F\) is Galois pro-\(p'\); restriction and corestriction give exact descent to invariants on finite levels, and the result holds on the union by injectivity of restriction. Taking coinvariants under \(H/(H\cap\Gamma_*)\) proves the formula for all \(F\). For finite \(F\), the residual group acts on the finite basis \(B_*/N\) by the affine permutation action with sign twist. Each orbit contributes one free generator if its stabilizer has trivial sign; otherwise a stabilizer imposes \(2[b]=0\), killing it because \(p\) is odd. For the indicated fixed field of conjugation, inversion has just one fixed element in the finite \(p\)-group, whose orbit is killed, while every two-point orbit contributes.
+
+The cyclotomic factor \(C_i\) is contained in inertia at \(p\). Indeed there is a unique \(p\)-prime in \(K_i\), inertia in the abelian extension is stable under conjugation, and projection onto the plus side sends the inertia group onto the full cyclotomic factor, since the cyclotomic extension is totally ramified there. Thus \(C_i\) acts trivially on prime-to-\(p\) torsion by good reduction. There is no \(p\)-power torsion by control. If \(Q\in E(L_i)\), its rational Mordell--Weil class is \(C_i\)-invariant by Theorem~\ref{t:finite} and the Kummer injection at a finite layer containing \(Q\). So \(\sigma Q-Q\) is torsion for all \(\sigma\in C_i\). This is a continuous homomorphism to a finite group of order prime to \(p\) (the orbit of \(Q\) is finite and \(C_i\) fixes torsion). It vanishes, proving \(E(L_*)=E(A_*)\). Intersect with \(F\). Since \(F\cap A_*\) corresponds to \(HC_*\) and \(C_*\) acts trivially on \(V\), the Selmer groups also agree. Dividing out the identical Mordell--Weil subgroup in the Kummer exact sequence proves the assertion about \(\mathrm{Sha}[p^\infty]\). Nothing in this argument asserts that the divisible \(\mathrm{Sha}[p^\infty]\) at an arbitrary anticyclotomic layer vanishes.
+
+\appendix
+\section{Exact finite certificate}
+The following Python code uses only integer arithmetic. It checks the displayed vectors, the rank assertion, and the triples used in the proof.
+\begin{verbatim}
+V = (
+  (-2,0,-6,-6,-3,3,6,0,0,6,6,0,0,6,3,-3,-6,-6,0,2),
+  (0,0,0,0,-1,-1,0,0,0,0,0,0,0,0,1,1,0,0,0,0)
+)
+def coord(c,d):
+    c,d = c%19,d%19
+    return c*pow(d,-1,19)%19 if d else 19
+def row(*terms):
+    r = [0]*20
+    for a,b,v in terms: r[coord(a,b)] += v
+    return r
+def rank(rows,p):
+    R = [[x%p for x in r] for r in rows]
+    k = 0
+    for j in range(20):
+        i = next((i for i in range(k,len(R)) if R[i][j]),None)
+        if i is None: continue
+        R[i],R[k] = R[k],R[i]
+        u = pow(R[k][j],-1,p)
+        R[k] = [u*x%p for x in R[k]]
+        for i in range(k+1,len(R)):
+            a = R[i][j]
+            R[i] = [(x-a*y)%p for x,y in zip(R[i],R[k])]
+        k += 1
+    return k
+def S(a,b,v):
+    a %= b
+    result = v[0]
+    r,q,j = 0,1,1
+    while a:
+        c,b,a = b//a,a,b%a
+        r,q = q,c*q+r
+        result += -v[coord(q,r)] if j%2 else v[coord(r,q)]
+        j += 1
+    return result
+for e,v in zip((1,-1),V):
+    R = [row((0,1,3),(2,1,-1))]
+    for c,d in [(c,1) for c in range(19)]+[(1,0)]:
+        R.extend((row((c,d,1),(d,-c,1)),
+                  row((c,d,1),(d,-c-d,1),(-c-d,c,1)),
+                  row((-c,d,1),(c,d,-e))))
+    assert all(sum(x*y for x,y in zip(r,v)) == 0 for r in R)
+    assert rank(R,5) == 19
+    def triple(a,i):
+        return [S(a+j*3**(i-1),3**i,v) for j in range(3)]
+    for a in (1,2,5):
+        print(e,a,[i for i in range(2,38)
+                   if len(set(triple(a,i))) == 1])
+    print(e,triple(3**17+1,37))
+    diffs = {9,18,27} if e==1 else {1,2,3}
+    for i in range(2,38):
+        a = next((a for a in (1,2,5)
+                  if len(set(triple(a,i)))>1),3**17+1)
+        t = triple(a,i)
+        assert any(abs(x-y) in diffs for x in t for y in t)
+\end{verbatim}
+
+\noindent
+To reproduce the additional conductor-\(3\) sums, append:
+\begin{verbatim}
+from math import gcd
+for p in (5,11):
+    b = 3*p*p
+    for r in (1,2):
+        seq = [(a,S(a,b,V[1])) for a in range(1,b)
+               if gcd(a,b)==1 and a%3==r]
+        t = lambda a: ((pow(a,p-1,p*p)-1)//p)%p
+        print(p,r,sum(v for a,v in seq),
+                  sum(t(a)*v for a,v in seq))
+\end{verbatim}
+\begin{thebibliography}{9}
+\bibitem{Manin} Y. I. Manin, Parabolic points and zeta functions of modular curves,
+\emph{Math. USSR Izv.} \textbf{6} (1972), 19--64.
+\bibitem{Kataoka} T. Kataoka, Equivariant Iwasawa theory for elliptic curves, \emph{Math. Z.} \textbf{298} (2021), 1653--1725; \href{https://arxiv.org/abs/2008.02422}{arXiv:2008.02422}.
+\bibitem{MR} B. Mazur and K. Rubin, Finding large Selmer rank via an arithmetic theory of local constants, \emph{Ann. of Math.} \textbf{166} (2007), 579--612.
+\end{thebibliography}
+\par\medskip
+AI assistance was used.
+\end{document}
