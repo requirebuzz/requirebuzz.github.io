@@ -1,0 +1,137 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title{The Weak Closure of the Factorial Rank-One Transformation}
+\author{requirebuzz}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the factorial-construction question in Section 6 of Ryzhikov's survey on rank-one transformations. For the infinite-measure rank-one transformation with heights $n!$, $n$ cuts, and $(n-1)!$ spacers above each column, every weak operator limit of Koopman powers is a scalar in $[0,1]$ times a unitary strong limit of powers. The proof uses a recursion for matrix coefficients that preserve tower residues. The nonzero entries of this recursion disperse, as follows by comparing a delayed P\'olya process with an ordinary urn through a summable relative-entropy estimate.
+\end{abstract}
+
+\section{Statement and construction}
+Ryzhikov \cite[Section 6, p.~34]{ryz} notes that the weak closure for the factorial construction contains the nonnegative contractions that are scalar multiples of its unitary elements, and asks whether there are other elements. We show that there are none.
+
+For $n\ge2$, put $q_n=(n-1)!$, $h_n=nq_n$, and $D_n=(n+1)q_n$. At stage $n$, cut the tower of height $h_n$ into $n$ equal columns, append $q_n$ spacers above every column (including the last), and stack. For the tower base $E_n$ and its indicator $e_n$, this gives
+\[
+h_{n+1}=nD_n,\qquad q_{n+1}=nq_n,\qquad
+ E_n=\bigsqcup_{i=0}^{n-1} T^{iD_n}E_{n+1}.
+\]
+The measure of a stage-$n$ level is proportional to $q_n^{-1}$, so the tower measures grow linearly. The towers exhaust the resulting infinite measure space. The finite-stage spans of their level indicators are nested and have dense union in $L^2$: within any fixed tower, refinements partition every interval into equal subintervals of lengths tending to zero. The transformation is ergodic. Indeed, an invariant set has the same relative measure on every level of a fixed tower, and this common value is unchanged on refinement. Density on every interval of a fixed tower then forces that value to be zero or one.
+
+Write $U1_F=1_{TF}$, and let $\mathcal W$ be the weak operator closure of $\{U^k:k\in\mathbb Z\}$ and $\mathcal G$ its unitary elements. The unit ball is weak-operator compact and metrizable here, since $L^2$ is separable. A sequence of unitaries converging weakly to a unitary also converges strongly, by the norm identity for the difference on each vector.
+
+\begin{theorem}
+For this factorial transformation,
+\[
+\mathcal W=\{aV:0\le a\le1,\ V\in\mathcal G\}.
+\]
+In particular, every nonzero weak limit, after dividing by its norm, is a strong limit of powers.
+\end{theorem}
+
+\section{Operators preserving tower residues}
+\begin{lemma}\label{lem:scalar}
+Suppose $P$ commutes with $U$, is self-adjoint, and maps the set of $L^2$ functions with values in $[0,1]$ into itself. Suppose also that
+\[
+ \ip{Pe_n}{U^t e_n}=0\quad\text{when }q_n\nmid t.
+ \tag{1}
+\]
+Then $P$ is a scalar operator.
+\end{lemma}
+\begin{proof}
+For $|d|<n$, put $w_n(d)=\ip{Pe_n}{U^{dq_n}e_n}/\mu(E_n)$. These numbers are nonnegative and even in $d$. For $0\le d<n$ the levels are disjoint, so $\sum_{d=0}^{n-1}w_n(d)\le1$ by the assumption on $P$.
+
+Expand both base indicators by their $n$ descendants. If the difference of the column indices is $k$, the displacement is $(d+k(n+1))q_n$. By (1) at stage $n+1$, only $k\equiv-d\bmod n$ contributes. For $d=0$ this yields $w_n(0)=w_{n+1}(0)$. For $1\le d<n$, the two possibilities $-d,n-d$ occur in $n-d,d$ pairs, and give
+\[
+ w_n(d)=\left(1-\frac dn\right)w_{n+1}(d)
+         +\frac dn\,w_{n+1}(n+1-d).
+ \tag{2}
+\]
+Consider the inhomogeneous chain starting at $Z_n=d$ whose transition from $z$ at time $j$ is to $z$ or $j+1-z$, with respective probabilities $1-z/j$ and $z/j$. Lemma \ref{lem:urn} below gives $\max_a\Pr(Z_j=a)\to0$. Iterating (2) and using $\sum_{a=1}^{j-1}w_j(a)\le1$ yields $w_n(d)=0$ for every $1\le d<n$. By evenness and (1), all off-diagonal coefficients between levels in the same tower vanish; all normalized diagonal entries are the same at every stage. Density of the tower spans proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:urn}
+For every fixed $n\ge2$ and $1\le d<n$, the chain in (2) satisfies $\max_a\Pr(Z_j=a)\to0$.
+\end{lemma}
+\begin{proof}
+Start with $Y_n=d$ and $B_{n-1}=0$. At time $j$, draw $B_j$ with conditional success probability $Y_j/j$ using a new random input, and let $Y_{j+1}=Y_j+B_{j-1}$. Set $Z_j=Y_j$ when $B_{j-1}=0$ and $Z_j=j-Y_j$ otherwise. Inspection of the two values of $B_{j-1}$ verifies the transition in (2). In either case $1\le Y_j\le j-1$.
+
+Conditioned just on the history of $Y$, at time $j\ge n+1$ the increment has parameter $p_j=Y_{j-1}/(j-1)$. Compare it with an ordinary P\'olya urn, started from the same value at time $n+1$, with parameter $s_j=Y_j/j$ on this history. Since both color counts are positive and increase by at most one,
+\[
+ |p_j-s_j|\le j^{-1},\quad p_j\ge s_j/2,\quad
+ 1-p_j\ge(1-s_j)/2.
+\]
+For the delayed process,
+\[
+ \mathbb E[Y_{j+1}^{-1}\mid Y_{\le j}]
+ =Y_j^{-1}\left(1-\frac{p_j}{Y_j+1}\right)
+ \le Y_j^{-1}\left(1-\frac1{4j}\right).
+\]
+Likewise $(j-Y_j)^{-1}$ satisfies the same recursive bound. Each expectation is $O_{n,d}(j^{-1/4})$. The Bernoulli divergence is at most $(p_j-s_j)^2/[s_j(1-s_j)]$, by $\log x\le x-1$. Thus the divergence of the finite delayed path from the ordinary path is bounded by
+\[
+ \sum_{j\ge n+1}\frac1j
+ \mathbb E_{\mathrm{delayed}}\!\left[
+ \frac1{Y_j}+\frac1{j-Y_j}\right]<\infty,
+\]
+uniformly in the terminal time, by the chain rule for relative entropy (equivalently, by multiplying the one-step likelihood ratios).
+
+In the ordinary urn, the initial color counts are $a=d$ and $b=n+1-d$. After $l$ additions the probability of $v$ increases of the first color is
+\[
+ \frac{\binom{v+a-1}{a-1}\binom{l-v+b-1}{b-1}}
+      {\binom{l+a+b-1}{a+b-1}}
+ =O_{n,d}((1+l)^{-1}),
+\]
+uniformly in $v$. This follows by grouping paths with the same count; the displayed estimate also follows directly from the degrees of the binomial polynomials. For a terminal singleton with probabilities $u$ and $v_0$ in the delayed and ordinary urns, the two-event log-sum inequality gives $u\log(1/v_0)\le C_{n,d}+\log 2$. The maximum point mass of $Y_j$ therefore tends to zero. A value of $Z_j$ corresponds to at most two values of $Y_j$, proving the claim.
+\end{proof}
+
+\section{Weak limits and normalization}
+First, $E_n$ and $T^tE_n$ are disjoint modulo null sets if $q_n\nmid t$. The descendants of $E_n$ in every higher tower lie at multiples of $q_n$; for fixed $t$ the edge error is at most $|t|\mu(E_j)$ at stage $j$, tending to zero.
+
+Let $U^{t_i}\to Q$ weakly, passing to a subsequence on which, for each $n$, $t_i\bmod q_n$ is eventually equal to $\alpha_n$. Both $Q$ and $Q^*$ preserve the set of $L^2$ functions valued in $[0,1]$, since the set is convex and norm closed and therefore weakly closed. Both also preserve nonnegativity. If $q_n\nmid t$, the iterated weak limits yield
+\[
+ \ip{Qe_n}{U^tQe_n}
+   =\lim_i\lim_j \ip{U^{t_i}e_n}{U^{t+t_j}e_n}=0.
+\]
+Here each outer index sufficiently large has residue $\alpha_n$, so the inner coefficient is eventually zero. Lemma \ref{lem:scalar} applies to $Q^*Q$, giving $Q^*Q=a^2I$ for $0\le a\le1$. The operator $Q^*$ commutes with all powers, hence with their weak limit $Q$. Thus $QQ^*=a^2I$ as well. For $a>0$ put $V=Q/a$, a positive unitary with positive adjoint. It remains to place $V$ in $\mathcal G$.
+
+For $t\in\mathbb Z$, let $p_n(t)=\ip{Ve_n}{U^te_n}/\mu(E_n)$. Positivity and the norm bound give $0\le p_n(t)\le1$; by the residues along the approximating sequence, $p_n(t)=0$ except possibly when $t\equiv\alpha_n\bmod q_n$. The analogous statement for $V^*$ holds with residue $-\alpha_n$.
+
+For each finite measure $F$, $\int V1_F\,d\mu\le a^{-1}\mu(F)$: pair with the indicators of exhausting tower sets, use that $Q^*$ maps them to functions bounded by one, and use monotone convergence. Likewise for $V^*$. The set functions obtained by integrating $V1_F$ and $V^*1_F$ extend to measures: countable additivity on finite-measure sets follows from monotonicity and $L^2$ convergence of the partial indicators, and exhaustion gives the extension. They are invariant, dominated by $a^{-1}\mu$, and by ergodicity have constant densities $c,c'$. The corresponding integrals equal $c\int f$ and $c'\int f$ on nonnegative $L^1\cap L^2$ by simple-function approximation. The identity $V^*V=I$ implies $cc'=1$.
+
+For fixed $m<n$ the descendant positions of $E_m$ are the sums
+\[
+ H_{m,n}=\left\{\sum_{j=m}^{n-1}i_jD_j:0\le i_j<j\right\}.
+\]
+They have distinct residues modulo $q_n$. In fact, at the first differing digit $j$, the normalized coefficient of $D_j$ is $D_j/q_j=j+1\equiv1\bmod j$; all later terms are multiples of $q_{j+1}=jq_j$. Let $P_n$ be the orthogonal projection that averages on every level of the $n$th tower and is zero outside. The value of $P_nVe_m$ on its level $l$ is $\sum_{i\in H_{m,n}}p_n(l-i)$, with at most one nonzero summand. Since $P_n\to I$ strongly, $0\le Ve_m\le1$ almost everywhere, and the same argument gives $0\le V^*e_m\le1$. Hence
+\[
+ \mu(E_m)=\|Ve_m\|_2^2\le \int Ve_m\,d\mu=c\mu(E_m),
+\]
+and similarly $c'\ge1$. Therefore $c=c'=1$.
+
+Let $b_n=\max_{|t|<h_n}p_n(t)$ and choose a maximizing $t_n$. The preceding projection formula and integral identity give
+\[
+ \|P_nVe_2\|_2^2\le b_n\|P_nVe_2\|_1\le b_n\mu(E_2),
+\]
+so $b_n\to1$. For every fixed $m$, expand both copies of $e_m$ into descendants and retain the nonnegative diagonal terms to get
+\[
+ \ip{Ve_m}{U^{t_n}e_m}\ge
+ \sum_{i\in H_{m,n}}\ip{VU^ie_n}{U^{t_n+i}e_n}
+ =b_n\mu(E_m).
+\]
+Thus $U^{t_n}e_m\to Ve_m$ in norm, and commutation with $U$ and density give strong convergence on all of $L^2$. This proves $V\in\mathcal G$.
+
+\section{Realizing every scalar}
+Given $a\in[0,1]$, take integers $0\le k_n<n$ with $1-k_n/n\to a$ and put $m_n=k_nD_n$. For any fixed $j$, $q_j$ divides $m_n$ eventually. Every weak cluster point $Q$ of $U^{m_n}$ consequently satisfies (1); so does its adjoint. The self-adjoint average $(Q+Q^*)/2$ meets Lemma \ref{lem:scalar}. Since the coefficients of both operators between tower levels are nonnegative, $Q$ itself has zero off-diagonal coefficients on every tower, and equal diagonal values within each tower.
+
+For the diagonal value at stage $n$, a pair of descendants can meet after shifting by $m_n$ only when $k_n+i-j$ is a multiple of $n$, because $D_n/q_n=n+1$ is coprime to $n$. If it is zero the two descendants agree, yielding $n-k_n$ pairs. If the multiple is $n$, the induced shift of the later base is $nD_n=h_{n+1}$. It is strictly smaller than $D_{n+1}$ and nonzero, so these bases are disjoint: their descendants in any higher tower have minimum separation $D_{n+1}$. This last separation follows by comparing the highest differing digit, since all lower positions lie in one tower shorter than the next column spacing. Edge errors again vanish at fixed stage. Thus $\ip{U^{m_n}e_n}{e_n}/\mu(E_n)=1-k_n/n$. The same value holds at each fixed lower stage $j\le n$: at every intervening step, only equal child indices can contribute, by residue disjointness and divisibility of $m_n$ by $q_n$. It follows that $Q=aI$ on a dense set of matrix coefficients, hence $U^{m_n}\to aI$ weakly. Finally, for $V\in\mathcal G$, the operator $aV$ belongs to $\mathcal W$ by separate weak continuity of multiplication by a fixed operator: for every integer $k$, $aIU^k$ is a weak limit of powers, and then one takes powers tending to $V$.
+
+\begin{thebibliography}{9}
+\bibitem{ryz} V. V. Ryzhikov, \emph{Measure-preserving rank one transformations}, \href{https://arxiv.org/abs/2005.00449v3}{arXiv:2005.00449v3} (2020), Section 6, pp.~33--34.
+\end{thebibliography}
+\noindent AI assistance was used.
+\end{document}
